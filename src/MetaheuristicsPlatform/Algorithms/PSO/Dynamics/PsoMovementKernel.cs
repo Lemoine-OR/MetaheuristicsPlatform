@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Dynamics; // Keep the following 
 /// <summary>
 /// Fused particle movement kernels for built-in PSO influence policies.
 /// </summary>
-internal static class PsoMovementKernel
+internal static class PsoMovementKernel // Keep the state and operations for PsoMovementKernel together.
 { // Keep the implementation and owned state for PsoMovementKernel within this type.
     internal static void UpdateRange( // Apply the next range update within this operation.
         int start, // Receive the start through the int contract.
@@ -32,7 +32,7 @@ internal static class PsoMovementKernel
              particle++) // Advance the index of the particle being processed after accounting for the current item.
         { // Process the current item selected by the particle index.
             if (influencePolicy is // Use the specialized CanonicalBestInfluencePolicy path when the value supports that contract.
-                CanonicalBestInfluencePolicy canonical)
+                CanonicalBestInfluencePolicy canonical) // Use the completed condition to select whether this branch may proceed.
             { // Keep the work that depends on this condition within the guarded path.
                 UpdateCanonical( // Apply the change through UpdateCanonical before the following search work.
                     particle, // Pass the index of the particle being processed to UpdateCanonical.
@@ -51,7 +51,7 @@ internal static class PsoMovementKernel
             } // Rejoin the enclosing operation after handling this condition.
 
             if (influencePolicy is // Use the specialized FullyInformedInfluencePolicy path when the value supports that contract.
-                FullyInformedInfluencePolicy fips)
+                FullyInformedInfluencePolicy fips) // Use the completed condition to select whether this branch may proceed.
             { // Keep the work that depends on this condition within the guarded path.
                 UpdateFips( // Apply the change through UpdateFips before the following search work.
                     particle, // Pass the index of the particle being processed to UpdateFips.
@@ -184,7 +184,7 @@ internal static class PsoMovementKernel
         if (informers.IsEmpty) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                $"Particle {particle} has no informers.");
+                $"Particle {particle} has no informers."); // Report the diagnostic that identifies why this path cannot proceed.
         } // Continue into the operation only when the guard permits it.
 
         double coefficient = // Keep the coefficient local to the operation that uses it below.
@@ -241,7 +241,7 @@ internal static class PsoMovementKernel
         } // Finish the current indexed update before advancing d.
     } // Finish the update before the next search step observes the resulting state.
 
-    private static void ApplyAttraction(
+    private static void ApplyAttraction( // Perform apply attraction using the supplied inputs.
         int particle, // Use the index of the particle being processed supplied by the caller.
         PsoSwarmBuffers buffers, // Use the search workspace supplied by the caller.
         ReadOnlySpan<double> attraction, // Receive the attraction through the ReadOnlySpan<double> contract.
@@ -290,12 +290,12 @@ internal static class PsoMovementKernel
     } // End the update before the surrounding search consumes the resulting state.
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)] // Specify the runtime implementation policy for this operation.
-    private static double LimitVelocity(
+    private static double LimitVelocity( // Expose the result of limit velocity through the double contract.
         double velocity, // Use the particle velocity data supplied by the caller.
         ReadOnlySpan<double> limits, // Receive the limits through the ReadOnlySpan<double> contract.
         int dimension) // Use the coordinate count of the representation processed by this operation.
     { // Prepare the local state needed to produce the result of LimitVelocity.
-        if (limits.IsEmpty)
+        if (limits.IsEmpty) // Use the completed condition to select whether this branch may proceed.
         { // Resolve this case immediately instead of running the rest of the operation.
             return velocity; // Return the particle velocity data to the caller.
         } // Continue into the remaining work only when this early-return condition does not hold.
@@ -309,7 +309,7 @@ internal static class PsoMovementKernel
     } // End LimitVelocity after resolving its result or failure path.
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)] // Specify the runtime implementation policy for this operation.
-    private static void ApplyBoundary(
+    private static void ApplyBoundary( // Perform apply boundary using the supplied inputs.
         ref double position, // Receive the position through the double contract.
         ref double velocity, // Allow this operation to update the particle velocity data in the caller.
         double lower, // Use the lower bound supplied by the caller.
@@ -317,17 +317,17 @@ internal static class PsoMovementKernel
         PsoBoundaryHandling policy) // Receive the policy through the PsoBoundaryHandling contract.
     { // Apply the proposed operation to the supplied candidate or state.
         if (position >= lower && // Require all the stated predicates before taking this branch.
-            position <= upper)
+            position <= upper) // Require this additional predicate before entering the guarded branch.
         { // Resolve this case immediately instead of running the rest of the operation.
             return; // Exit this path before performing the remaining work of the operation.
         } // Continue into the remaining work only when this early-return condition does not hold.
 
-        switch (policy)
+        switch (policy) // Select the case or result associated with the current selector value.
         { // Dispatch the work using the requested mode or representation.
-            case PsoBoundaryHandling.None:
+            case PsoBoundaryHandling.None: // Select this branch when the selector matches the specified value.
                 return; // Leave the operation without executing the remaining statements.
 
-            case PsoBoundaryHandling.Clamp:
+            case PsoBoundaryHandling.Clamp: // Select this branch when the selector matches the specified value.
                 position = // Replace the position with the value returned by Clamp.
                     Math.Clamp( // Project the value into the lower and upper limits supplied below.
                         position, // Project this proposed value into the permitted interval.
@@ -335,7 +335,7 @@ internal static class PsoMovementKernel
                         upper); // Pass the upper bound to Clamp.
                 return; // Leave the operation without executing the remaining statements.
 
-            case PsoBoundaryHandling.ClampAndZeroVelocity:
+            case PsoBoundaryHandling.ClampAndZeroVelocity: // Select this branch when the selector matches the specified value.
                 position = // Replace the position with the value returned by Clamp.
                     Math.Clamp( // Project the value into the lower and upper limits supplied below.
                         position, // Project this proposed value into the permitted interval.
@@ -344,7 +344,7 @@ internal static class PsoMovementKernel
                 velocity = 0.0; // Set the velocity for later work on this path.
                 return; // Leave the operation without executing the remaining statements.
 
-            case PsoBoundaryHandling.Reflect:
+            case PsoBoundaryHandling.Reflect: // Select this branch when the selector matches the specified value.
                 Reflect( // Perform the reflect operation before continuing with this path.
                     ref position, // Allow Reflect to update position in the caller's storage.
                     ref velocity, // Pass the particle velocity data to Reflect.
@@ -358,7 +358,7 @@ internal static class PsoMovementKernel
         } // Rejoin the common path after the selected case finishes.
     } // End the update before the surrounding search consumes the resulting state.
 
-    private static void Reflect(
+    private static void Reflect( // Perform reflect using the supplied inputs.
         ref double position, // Receive the position through the double contract.
         ref double velocity, // Allow this operation to update the particle velocity data in the caller.
         double lower, // Use the lower bound supplied by the caller.

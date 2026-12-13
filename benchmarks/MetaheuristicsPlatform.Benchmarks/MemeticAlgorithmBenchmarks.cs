@@ -44,7 +44,7 @@ public class MemeticAlgorithmBenchmarks // Keep the benchmark operation with the
         }; // Keep the completed fixture settings together as one input.
 
     [Benchmark(Baseline = true)] // Use this workload as the benchmark ratio reference.
-    public double GenerationalGa()
+    public double GenerationalGa() // Expose the result of generational ga through the double contract.
     { // Enter the measured operation after fixture setup.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
             new GenerationalGeneticAlgorithmOptimizer<int>( // Construct the value used for optimizer before invoking its consumers.
@@ -62,7 +62,7 @@ public class MemeticAlgorithmBenchmarks // Keep the benchmark operation with the
     } // Finish the measurement workload after returning its observable result.
 
     [Benchmark] // Include this operation in the benchmark workload.
-    public double MemeticLayerDisabled()
+    public double MemeticLayerDisabled() // Expose the result of memetic layer disabled through the double contract.
     { // Enter the measured operation after fixture setup.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
             new MemeticAlgorithmOptimizer<int>( // Construct the value used for optimizer before invoking its consumers.
@@ -83,7 +83,7 @@ public class MemeticAlgorithmBenchmarks // Keep the benchmark operation with the
     } // Finish the measurement workload after returning its observable result.
 
     [Benchmark] // Include this operation in the benchmark workload.
-    public double MemeticEveryOffspring()
+    public double MemeticEveryOffspring() // Expose the result of memetic every offspring through the double contract.
     { // Enter the measured operation after fixture setup.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
             new MemeticAlgorithmOptimizer<int>( // Construct the value used for optimizer before invoking its consumers.
@@ -103,13 +103,13 @@ public class MemeticAlgorithmBenchmarks // Keep the benchmark operation with the
             new OptimizationOptions { Seed = 123456UL }).BestFitness; // Use a fixed input stream and return the final best objective as the benchmark result.
     } // Finish the measurement workload after returning its observable result.
 
-    private sealed class LinearProblem : IOptimizationProblem<int>
+    private sealed class LinearProblem : IOptimizationProblem<int> // Provide the IOptimizationProblem<int> contract through LinearProblem.
     { // Keep scenario setup and checks for LinearProblem together.
         public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
         public double Evaluate(int solution) => solution; // Compute the objective or decision for the state supplied by the caller.
     } // End the fixture scope for LinearProblem.
 
-    private sealed class RandomInitializer : IGeneticPopulationInitializer<int>
+    private sealed class RandomInitializer : IGeneticPopulationInitializer<int> // Provide the IGeneticPopulationInitializer<int> contract through RandomInitializer.
     { // Keep scenario setup and checks for RandomInitializer together.
         public int Create( // Construct the  consumed by the caller.
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
@@ -117,9 +117,9 @@ public class MemeticAlgorithmBenchmarks // Keep the benchmark operation with the
             random.NextInt32(0, 10000); // Draw an integer from the current random source.
     } // End the fixture scope for RandomInitializer.
 
-    private sealed class IdentityCrossover : IGeneticCrossoverMethod<int>
+    private sealed class IdentityCrossover : IGeneticCrossoverMethod<int> // Provide the IGeneticCrossoverMethod<int> contract through IdentityCrossover.
     { // Keep scenario setup and checks for IdentityCrossover together.
-        public GeneticOffspringPair<int> Crossover(
+        public GeneticOffspringPair<int> Crossover( // Expose the result of crossover through the GeneticOffspringPair<int> contract.
             int firstParent, // Receive the first parent through the int contract.
             int secondParent, // Receive the second parent through the int contract.
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
@@ -127,16 +127,16 @@ public class MemeticAlgorithmBenchmarks // Keep the benchmark operation with the
             new(firstParent, secondParent); // Produce the result of Crossover from this expression.
     } // End the fixture scope for IdentityCrossover.
 
-    private sealed class NoOpMutation : IGeneticMutationMethod<int>
+    private sealed class NoOpMutation : IGeneticMutationMethod<int> // Provide the IGeneticMutationMethod<int> contract through NoOpMutation.
     { // Keep scenario setup and checks for NoOpMutation together.
-        public int Mutate(
+        public int Mutate( // Apply the fixture mutation and return the resulting integer value.
             int solution, // Use the solution representation supplied by the caller.
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) => // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
             solution; // Produce the result of Mutate from this expression.
     } // End the fixture scope for NoOpMutation.
 
-    private sealed class OneStepLocalSearch : ILocalSearchProcedure<int>
+    private sealed class OneStepLocalSearch : ILocalSearchProcedure<int> // Provide the ILocalSearchProcedure<int> contract through OneStepLocalSearch.
     { // Keep scenario setup and checks for OneStepLocalSearch together.
         public LocalSearchProcedureResult Improve( // Run the local improvement and report its result through the shared procedure contract.
             ref int solution, // Permit the fixture operation to update the integer solution in place.

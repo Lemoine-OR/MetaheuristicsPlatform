@@ -24,6 +24,6 @@ public sealed class CrossFamilyCompositionContractTests // Group the scenarios t
             { // List the values in the order expected by the receiving operation.
                 new ReferenceCompositionEdge("search", "repair"), // Set entry 0 in the ordered data supplied by this initializer.
                 new ReferenceCompositionEdge("repair", "search") // Set entry 1 in the ordered data supplied by this initializer.
-            }));
+            })); // Apply Throws at this point before continuing.
     } // End the scenario after all assertions have been evaluated.
 } // End the fixture scope for CrossFamilyCompositionContractTests.

@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Scientific; // Keep the followin
 
 /// <summary>Implements Clerc-Kennedy Constriction Particle Swarm for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous optimization using the Clerc-Kennedy constriction analysis with phi &gt; 4</remarks>
-public sealed class ConstrictionParticleSwarmOptimizer :
+public sealed class ConstrictionParticleSwarmOptimizer : // Keep the state and operations for ConstrictionParticleSwarmOptimizer together.
     IMetaheuristic<double[], ConstrictionPsoParameters> // Provide the IMetaheuristic<double[], ConstrictionPsoParameters> contract through this implementation.
 { // Keep the implementation and owned state for ConstrictionParticleSwarmOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>

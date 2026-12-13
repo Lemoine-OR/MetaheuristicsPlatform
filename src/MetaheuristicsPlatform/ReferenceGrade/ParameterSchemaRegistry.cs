@@ -7,7 +7,7 @@ namespace MetaheuristicsPlatform.ReferenceGrade; // Keep the following types in 
 /// <param name="Description">Description associated with the entry.</param>
 /// <param name="Minimum">Optional lower bound recorded in the parameter schema.</param>
 /// <param name="Maximum">Optional upper bound recorded in the parameter schema.</param>
-public sealed record ReferenceParameterDescriptor(
+public sealed record ReferenceParameterDescriptor( // Keep the supplied values together in the ReferenceParameterDescriptor record.
     string Name, // Name used to identify the entry.
     string TypeName, // Name of the parameter type recorded in the schema.
     string DefaultValue, // Text representation of the schema default.
@@ -26,7 +26,7 @@ public sealed record ReferenceParameterDescriptor(
 
         if (Minimum is not null && // Reject the invalid input or state before the remaining operation can use it.
             Maximum is not null && // Require this additional condition before taking the guarded path.
-            Minimum > Maximum)
+            Minimum > Maximum) // Require this additional predicate before entering the guarded branch.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Parameter minimum must not exceed maximum."); // Supply this fixed value at argument 1 of ArgumentException.
     } // Return normally once the applicable validation checks have passed.

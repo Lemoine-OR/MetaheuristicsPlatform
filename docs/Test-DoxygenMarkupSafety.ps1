@@ -6,7 +6,7 @@ param( # Allow callers to select the inputs used by the documentation script.
 $ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
-function Get-DocumentationTextWithoutCodeFences(
+function Get-DocumentationTextWithoutCodeFences( # Declare the inputs for the Get-DocumentationTextWithoutCodeFences helper.
     [string]$Path) {
 
     $text = # Keep the current input text available for the checks or transformations below.
@@ -20,7 +20,7 @@ function Get-DocumentationTextWithoutCodeFences(
         '') # Pass this argument to Replace as part of the current transformation.
 } # Return control to the caller after Get-DocumentationTextWithoutCodeFences completes.
 
-function Get-InvalidDoxygenMathEscapes(
+function Get-InvalidDoxygenMathEscapes( # Declare the inputs for the Get-InvalidDoxygenMathEscapes helper.
     [string]$Text) {
 
     $patterns = # Set the patterns for the operations that follow.
@@ -78,12 +78,12 @@ $files = # Collect the files for the next processing step.
             -Filter "*.md" | # Limit the enumerated inputs to files matching this filter.
         ForEach-Object { # Apply the following mapping to each pipeline input.
             $_.FullName
-        }
+        } # Complete the work in this scope before continuing the enclosing operation.
     ) # Finish collecting the inputs for the next operation.
 
 foreach ($path in $files) { # Process the current source or artifact path before advancing the input collection.
     if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { # Require the resolved input to exist as a file.
-        continue
+        continue # Skip the remainder of this iteration and advance to the next entry.
     } # Complete the actions selected by the path existence check.
 
     $text = # Keep the current input text available for the checks or transformations below.
@@ -102,7 +102,7 @@ foreach ($path in $files) { # Process the current source or artifact path before
                 "Doxygen markup safety: '{0}' contains doubled Doxygen/TeX command escaping: {1}. " +
                 "PowerShell here-strings preserve backslashes literally; use one backslash for commands " + # Add this contribution to the accumulated value or output.
                 "and two only for TeX line breaks." # Add this contribution to the accumulated value or output.
-            ) -f
+            ) -f # Fill the placeholders using the values supplied on the following lines.
             $relative,
             (($invalid | Sort-Object -Unique) -join ", "))
     } # Complete the actions selected by the number of matches.

@@ -93,7 +93,7 @@ Require-Contains "src\MetaheuristicsPlatform\Catalog\MetaheuristicCatalog.cs" @(
 
 $catalog = (Read-Utf8 "docs\algorithm-catalog.json") | ConvertFrom-Json # Set the catalog for the operations that follow.
 $ids = @($catalog.algorithms | ForEach-Object { [string]$_.id }) # Set the ids for the operations that follow.
-foreach ($id in @(
+foreach ($id in @( # Gather the selected values as an array, even when there are zero or one results.
     "variable-neighborhood-descent", # Keep this text entry in the order expected by its consumer.
     "variable-neighborhood-search-mladenovic-hansen" # Keep this text entry in the order expected by its consumer.
 )) { # Finish collecting the input list before processing its entries.
@@ -110,7 +110,7 @@ $readme = Read-Utf8 "README.md" # Set the readme for the operations that follow.
 foreach ($marker in @( # Check the required documentation markers one at a time.
     "variable-neighborhood-descent", # Keep this text entry in the order expected by its consumer.
     "variable-neighborhood-search-mladenovic-hansen" # Keep this text entry in the order expected by its consumer.
-)) {
+)) { # Finish establishing the input list before visiting its entries.
     if (-not $readme.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "v0.25 VNS validation: README is missing '$marker'." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.

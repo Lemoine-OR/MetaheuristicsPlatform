@@ -19,10 +19,10 @@ foreach ($requiredPath in @($catalogPath, $pagePath, $sourcePath)) { # Check tha
 $catalog = [System.IO.File]::ReadAllText($catalogPath, [System.Text.Encoding]::UTF8) | ConvertFrom-Json # Set the catalog for the operations that follow.
 $entry = @($catalog.algorithms | Where-Object { [string]$_.id -eq "big-bang-big-crunch-erol-eksin-2006" }) # Set the entry for the operations that follow.
 
-if ($entry.Count -ne 1) { throw "Scientific contract expected exactly one structured catalog entry for big-bang-big-crunch-erol-eksin-2006." }
-if ([string]$entry[0].doi -ne "10.1016/j.advengsoft.2005.04.005") { throw "Scientific contract DOI mismatch for big-bang-big-crunch-erol-eksin-2006." }
-if ([string]$entry[0].class -ne "BigBangBigCrunchOptimizer") { throw "Scientific contract runtime class mismatch for big-bang-big-crunch-erol-eksin-2006." }
-if ([string]$entry[0].factoryMode -ne "direct") { throw "Scientific contract requires direct factory mode for big-bang-big-crunch-erol-eksin-2006." }
+if ($entry.Count -ne 1) { throw "Scientific contract expected exactly one structured catalog entry for big-bang-big-crunch-erol-eksin-2006." } # Choose this case from the comparison with the expected value.
+if ([string]$entry[0].doi -ne "10.1016/j.advengsoft.2005.04.005") { throw "Scientific contract DOI mismatch for big-bang-big-crunch-erol-eksin-2006." } # Choose this case from the comparison with the expected value.
+if ([string]$entry[0].class -ne "BigBangBigCrunchOptimizer") { throw "Scientific contract runtime class mismatch for big-bang-big-crunch-erol-eksin-2006." } # Choose this case from the comparison with the expected value.
+if ([string]$entry[0].factoryMode -ne "direct") { throw "Scientific contract requires direct factory mode for big-bang-big-crunch-erol-eksin-2006." } # Choose this case from the comparison with the expected value.
 
 $page = [System.IO.File]::ReadAllText($pagePath, [System.Text.Encoding]::UTF8) # Retain the page for rendering or validation.
 if (-not $page.Contains("10.1016/j.advengsoft.2005.04.005") -or -not $page.Contains("big-bang-big-crunch-erol-eksin-2006") -or -not $page.Contains("### Update equations / iterations")) { # Check that this source or generated artifact contains the required marker.

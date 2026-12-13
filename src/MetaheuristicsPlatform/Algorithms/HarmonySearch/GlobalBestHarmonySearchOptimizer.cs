@@ -16,7 +16,7 @@ namespace MetaheuristicsPlatform.Algorithms.HarmonySearch; // Group the methods 
 /// and replaces the pitch-adjustment displacement by a value copied from a randomly selected
 /// coordinate of the current best harmony.
 /// </remarks>
-public sealed class GlobalBestHarmonySearchOptimizer :
+public sealed class GlobalBestHarmonySearchOptimizer : // Keep the state and operations for GlobalBestHarmonySearchOptimizer together.
     IMetaheuristic<double[], GlobalBestHarmonySearchParameters> // Provide the IMetaheuristic<double[], GlobalBestHarmonySearchParameters> contract through this implementation.
 { // Keep the implementation and owned state for GlobalBestHarmonySearchOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -120,9 +120,9 @@ public sealed class GlobalBestHarmonySearchOptimizer :
                 TotalImprovisations: 0, // Set the total improvisations input explicitly for the target-typed constructor.
                 ReplacedWorstHarmony: false, // Set the replaced worst harmony input explicitly for the target-typed constructor.
                 HarmonyMemoryConsiderationRate: // Use the configured harmony memory consideration rate for this operation.
-                    parameters.HarmonyMemoryConsiderationRate,
+                    parameters.HarmonyMemoryConsiderationRate, // Supply the probability of taking a decision value from the harmony memory.
                 PitchAdjustmentRate: // Use the configured minimum pitch adjustment rate for this operation.
-                    parameters.MinimumPitchAdjustmentRate,
+                    parameters.MinimumPitchAdjustmentRate, // Complete the nested call or constructor before passing its value to the enclosing operation.
                 MemoryBestFitness: null, // Set the memory best fitness input explicitly for the target-typed constructor.
                 MemoryWorstFitness: null); // Set the memory worst fitness input explicitly for the target-typed constructor.
 
@@ -185,13 +185,13 @@ public sealed class GlobalBestHarmonySearchOptimizer :
                     TotalImprovisations: improvisation - 1, // Set the total improvisations input explicitly for GlobalBestHarmonySearchState.
                     ReplacedWorstHarmony: false, // Set the replaced worst harmony input explicitly for GlobalBestHarmonySearchState.
                     HarmonyMemoryConsiderationRate: // Use the configured harmony memory consideration rate for this operation.
-                        parameters.HarmonyMemoryConsiderationRate,
+                        parameters.HarmonyMemoryConsiderationRate, // Supply the probability of taking a decision value from the harmony memory.
                     PitchAdjustmentRate: // Set the pitch adjustment rate input explicitly for GlobalBestHarmonySearchState.
                         pitchAdjustmentRate, // Pass the conditional probability of adjusting a memory-derived coordinate.
                     MemoryBestFitness: // Capture the indexed entry from the objective coordinates in the state snapshot.
-                        objectiveValues[bestIndex],
+                        objectiveValues[bestIndex], // Use the objective associated with the selected best candidate.
                     MemoryWorstFitness: // Capture the indexed entry from the objective coordinates in the state snapshot.
-                        objectiveValues[currentWorst]);
+                        objectiveValues[currentWorst]); // Store the updated value for later work in this operation.
 
             ImproviseHarmony( // Construct a new harmony from the configured memory and variation rules.
                 harmonyMemory, // Supply harmonyMemory as input 1 to ImproviseHarmony.
@@ -222,11 +222,11 @@ public sealed class GlobalBestHarmonySearchOptimizer :
 
             if (replacedWorst) // Use the replaced worst flag to select this path.
             { // Keep the work that depends on this condition within the guarded path.
-                improvisedHarmony.AsSpan().CopyTo(
+                improvisedHarmony.AsSpan().CopyTo( // Supply the final input to CopyTo before using its outcome.
                     harmonyMemory[currentWorst]); // Write the copied values into this destination while preserving source order.
 
                 objectiveValues[currentWorst] = // Write the indexed entry from the objective coordinates into its indexed slot.
-                    candidateObjective;
+                    candidateObjective; // Store the updated value for later work in this operation.
             } // Rejoin the enclosing operation after handling this condition.
 
             bestIndex = // Refresh the best index before downstream comparisons or updates.
@@ -247,13 +247,13 @@ public sealed class GlobalBestHarmonySearchOptimizer :
                     TotalImprovisations: improvisation, // Set the total improvisations input explicitly for GlobalBestHarmonySearchState.
                     ReplacedWorstHarmony: replacedWorst, // Set the replaced worst harmony input explicitly for GlobalBestHarmonySearchState.
                     HarmonyMemoryConsiderationRate: // Use the configured harmony memory consideration rate for this operation.
-                        parameters.HarmonyMemoryConsiderationRate,
+                        parameters.HarmonyMemoryConsiderationRate, // Supply the probability of taking a decision value from the harmony memory.
                     PitchAdjustmentRate: // Set the pitch adjustment rate input explicitly for GlobalBestHarmonySearchState.
                         pitchAdjustmentRate, // Pass the conditional probability of adjusting a memory-derived coordinate.
                     MemoryBestFitness: // Capture the indexed entry from the objective coordinates in the state snapshot.
-                        objectiveValues[bestIndex],
+                        objectiveValues[bestIndex], // Use the objective associated with the selected best candidate.
                     MemoryWorstFitness: // Capture the indexed entry from the objective coordinates in the state snapshot.
-                        objectiveValues[worstIndex]);
+                        objectiveValues[worstIndex]); // Use the objective associated with the selected worst candidate.
 
             context.CompleteIteration( // Publish the algorithm state at the completed-iteration boundary.
                 objectiveValues[bestIndex], // Carry the indexed entry from the objective coordinates across the search step boundary.
@@ -301,7 +301,7 @@ public sealed class GlobalBestHarmonySearchOptimizer :
                 random.NextDouble() < // Draw the stochastic input from the current random source.
                 harmonyMemoryConsiderationRate; // Use the harmony memory consideration rate on the right side of the range comparison.
 
-            double value;
+            double value; // Reserve the local value for the value established below.
 
             if (memoryConsideration) // Use the memory consideration flag to select this path.
             { // Keep the work that requires this condition separate from its alternative.
@@ -347,7 +347,7 @@ public sealed class GlobalBestHarmonySearchOptimizer :
             } // Keep the validation failure inside the guard condition.
 
             destination[coordinate] = // Store this step's value in the selected entry of destination.
-                value;
+                value; // Store the updated value for later work in this operation.
         } // Finish the current indexed update before advancing coordinate.
 
         // Omran-Mahdavi GHS may copy a best-harmony value from another dimension.
@@ -396,7 +396,7 @@ public sealed class GlobalBestHarmonySearchOptimizer :
         return worstIndex; // Pass the resulting worst index back to the caller.
     } // End FindWorstIndex after resolving its result or failure path.
 
-    private static void RequireFiniteObjective(
+    private static void RequireFiniteObjective( // Guard objective processing against NaN and infinite scores.
         double objective) // Use the objective value supplied by the caller.
     { // Limit intermediate state for RequireFiniteObjective to the current operation.
         if (!double.IsFinite(objective)) // Reject the invalid input or state before the remaining operation can use it.

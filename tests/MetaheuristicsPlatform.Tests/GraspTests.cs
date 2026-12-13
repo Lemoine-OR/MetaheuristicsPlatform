@@ -97,7 +97,7 @@ public sealed class GraspTests // Group the scenarios that exercise this feature
                 new NonFiniteConstructionModel()); // Construct the value consumed as input 1 to CanonicalGraspConstructionProcedure<int, int, ThreeCandidateEnumerator>.
 
         Assert.Throws<InvalidOperationException>(() => // Check how the operation rejects this invalid input or state.
-            procedure.Construct(
+            procedure.Construct( // Supply the final input to Construct before using its outcome.
                 new DistanceProblem(), // Construct the value consumed as input 1 to Construct.
                 new AlwaysReplaceRandomSource(), // Construct the value consumed as input 2 to Construct.
                 alpha: 0.2, // Set the alpha input explicitly for Construct.
@@ -113,7 +113,7 @@ public sealed class GraspTests // Group the scenarios that exercise this feature
                 new EmptyConstructionModel()); // Construct the value consumed as input 1 to CanonicalGraspConstructionProcedure<int, int, EmptyCandidateEnumerator>.
 
         Assert.Throws<InvalidOperationException>(() => // Check how the operation rejects this invalid input or state.
-            procedure.Construct(
+            procedure.Construct( // Supply the final input to Construct before using its outcome.
                 new DistanceProblem(), // Construct the value consumed as input 1 to Construct.
                 new AlwaysReplaceRandomSource(), // Construct the value consumed as input 2 to Construct.
                 alpha: 0.2, // Set the alpha input explicitly for Construct.
@@ -192,10 +192,10 @@ public sealed class GraspTests // Group the scenarios that exercise this feature
         Assert.Contains( // Require the collection or text to contain the expected evidence.
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference => // Match scientific reference evidence using the predicate that follows.
-                reference.Doi == "10.1007/BF01096763");
+                reference.Doi == "10.1007/BF01096763"); // Apply Contains at this point before continuing.
     } // End the scenario after all assertions have been evaluated.
 
-    private sealed class DistanceProblem : IOptimizationProblem<int>
+    private sealed class DistanceProblem : IOptimizationProblem<int> // Provide the IOptimizationProblem<int> contract through DistanceProblem.
     { // Keep scenario setup and checks for DistanceProblem together.
         public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
 
@@ -203,17 +203,17 @@ public sealed class GraspTests // Group the scenarios that exercise this feature
             Math.Abs(10 - solution); // Use the magnitude so the sign does not affect this quantity.
     } // End the fixture scope for DistanceProblem.
 
-    private struct ThreeCandidateEnumerator :
+    private struct ThreeCandidateEnumerator : // Keep the fixture inputs and operations supplied by ThreeCandidateEnumerator together.
         IGraspCandidateEnumerator<int> // Provide the IGraspCandidateEnumerator<int> contract through this implementation.
     { // Keep scenario setup and checks for ThreeCandidateEnumerator together.
         private int _index; // Retain the fixture's index for use across its operations.
 
-        public ThreeCandidateEnumerator()
+        public ThreeCandidateEnumerator() // Initialize a ThreeCandidateEnumerator with the state supplied by its caller.
         { // Establish the initial state of ThreeCandidateEnumerator.
             _index = 0; // Set the index for later work on this path.
         } // Complete ThreeCandidateEnumerator construction after its initialization steps.
 
-        public bool MoveNext(out int candidate)
+        public bool MoveNext(out int candidate) // Expose the result of move next through the bool contract.
         { // Prepare the local state needed to produce the result of MoveNext.
             _index++; // Advance the index after processing the current value.
 
@@ -228,20 +228,20 @@ public sealed class GraspTests // Group the scenarios that exercise this feature
         } // End MoveNext after resolving its result or failure path.
     } // End the fixture scope for ThreeCandidateEnumerator.
 
-    private readonly struct EmptyCandidateEnumerator :
+    private readonly struct EmptyCandidateEnumerator : // Keep the fixture inputs and operations supplied by EmptyCandidateEnumerator together.
         IGraspCandidateEnumerator<int> // Provide the IGraspCandidateEnumerator<int> contract through this implementation.
     { // Keep scenario setup and checks for EmptyCandidateEnumerator together.
-        public bool MoveNext(out int candidate)
+        public bool MoveNext(out int candidate) // Expose the result of move next through the bool contract.
         { // Prepare the local state needed to produce the result of MoveNext.
             candidate = default; // Set the candidate for later work on this path.
             return false; // Report the negative outcome for this path.
         } // End MoveNext after resolving its result or failure path.
     } // End the fixture scope for EmptyCandidateEnumerator.
 
-    private sealed class OneStepConstructionModel :
+    private sealed class OneStepConstructionModel : // Keep the fixture inputs and operations supplied by OneStepConstructionModel together.
         IGraspConstructionModel<int, int, ThreeCandidateEnumerator> // Provide the IGraspConstructionModel<int, int, ThreeCandidateEnumerator> contract through this implementation.
     { // Keep scenario setup and checks for OneStepConstructionModel together.
-        public OneStepConstructionModel(GraspGreedyScoreSense sense)
+        public OneStepConstructionModel(GraspGreedyScoreSense sense) // Initialize a OneStepConstructionModel with the state supplied by its caller.
         { // Establish the initial state of OneStepConstructionModel.
             GreedyScoreSense = sense; // Set the greedy score sense for later work on this path.
         } // Complete OneStepConstructionModel construction after its initialization steps.
@@ -252,30 +252,30 @@ public sealed class GraspTests // Group the scenarios that exercise this feature
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) => 0; // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
 
-        public bool IsComplete(
+        public bool IsComplete( // Expose the predicate used to decide whether the current operation has finished.
             in int solution, // Read the integer fixture state without replacing it.
             IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
             solution != 0; // Produce the result of IsComplete from this expression.
 
-        public ThreeCandidateEnumerator GetCandidateEnumerator(
+        public ThreeCandidateEnumerator GetCandidateEnumerator( // Expose the result of get candidate enumerator through the ThreeCandidateEnumerator contract.
             in int solution, // Read the integer fixture state without replacing it.
             IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
             new(); // Start with a freshly constructed value using its default configuration.
 
-        public double EvaluateGreedyScore(
+        public double EvaluateGreedyScore( // Expose the result of evaluate greedy score through the double contract.
             in int solution, // Read the integer fixture state without replacing it.
             in int candidate, // Use the candidate solution supplied by the caller.
             IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
             candidate; // Produce the result of EvaluateGreedyScore from this expression.
 
-        public void ApplyCandidate(
+        public void ApplyCandidate( // Perform apply candidate using the supplied inputs.
             ref int solution, // Permit the fixture operation to update the integer solution in place.
             in int candidate, // Use the candidate solution supplied by the caller.
             IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
             solution = candidate; // Update the solution representation for the current search step.
     } // End the fixture scope for OneStepConstructionModel.
 
-    private sealed class AdaptiveTargetConstructionModel :
+    private sealed class AdaptiveTargetConstructionModel : // Keep the fixture inputs and operations supplied by AdaptiveTargetConstructionModel together.
         IGraspConstructionModel<int, int, ThreeCandidateEnumerator> // Provide the IGraspConstructionModel<int, int, ThreeCandidateEnumerator> contract through this implementation.
     { // Keep scenario setup and checks for AdaptiveTargetConstructionModel together.
         public int ScoreCalls { get; private set; } // Expose the score calls through this member.
@@ -287,17 +287,17 @@ public sealed class GraspTests // Group the scenarios that exercise this feature
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) => 0; // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
 
-        public bool IsComplete(
+        public bool IsComplete( // Expose the predicate used to decide whether the current operation has finished.
             in int solution, // Read the integer fixture state without replacing it.
             IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
             solution >= 5; // Produce the result of IsComplete from this expression.
 
-        public ThreeCandidateEnumerator GetCandidateEnumerator(
+        public ThreeCandidateEnumerator GetCandidateEnumerator( // Expose the result of get candidate enumerator through the ThreeCandidateEnumerator contract.
             in int solution, // Read the integer fixture state without replacing it.
             IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
             new(); // Start with a freshly constructed value using its default configuration.
 
-        public double EvaluateGreedyScore(
+        public double EvaluateGreedyScore( // Expose the result of evaluate greedy score through the double contract.
             in int solution, // Read the integer fixture state without replacing it.
             in int candidate, // Use the candidate solution supplied by the caller.
             IOptimizationProblem<int> problem) // Receive the objective and direction contract for the integer fixture.
@@ -306,14 +306,14 @@ public sealed class GraspTests // Group the scenarios that exercise this feature
             return Math.Abs(5 - (solution + candidate)); // Return the result produced by Abs directly to the caller.
         } // End EvaluateGreedyScore after resolving its result or failure path.
 
-        public void ApplyCandidate(
+        public void ApplyCandidate( // Perform apply candidate using the supplied inputs.
             ref int solution, // Permit the fixture operation to update the integer solution in place.
             in int candidate, // Use the candidate solution supplied by the caller.
             IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
             solution += candidate; // Accumulate this contribution in the solution representation.
     } // End the fixture scope for AdaptiveTargetConstructionModel.
 
-    private sealed class NonFiniteConstructionModel :
+    private sealed class NonFiniteConstructionModel : // Keep the fixture inputs and operations supplied by NonFiniteConstructionModel together.
         IGraspConstructionModel<int, int, ThreeCandidateEnumerator> // Provide the IGraspConstructionModel<int, int, ThreeCandidateEnumerator> contract through this implementation.
     { // Keep scenario setup and checks for NonFiniteConstructionModel together.
         public GraspGreedyScoreSense GreedyScoreSense => // Expose the greedy score sense through this member.
@@ -323,23 +323,23 @@ public sealed class GraspTests // Group the scenarios that exercise this feature
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) => 0; // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
 
-        public bool IsComplete(
+        public bool IsComplete( // Expose the predicate used to decide whether the current operation has finished.
             in int solution, // Read the integer fixture state without replacing it.
             IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
             false; // Produce the result of IsComplete from this expression.
 
-        public ThreeCandidateEnumerator GetCandidateEnumerator(
+        public ThreeCandidateEnumerator GetCandidateEnumerator( // Expose the result of get candidate enumerator through the ThreeCandidateEnumerator contract.
             in int solution, // Read the integer fixture state without replacing it.
             IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
             new(); // Start with a freshly constructed value using its default configuration.
 
-        public double EvaluateGreedyScore(
+        public double EvaluateGreedyScore( // Expose the result of evaluate greedy score through the double contract.
             in int solution, // Read the integer fixture state without replacing it.
             in int candidate, // Use the candidate solution supplied by the caller.
             IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
             double.NaN; // Produce the result of EvaluateGreedyScore from this expression.
 
-        public void ApplyCandidate(
+        public void ApplyCandidate( // Perform apply candidate using the supplied inputs.
             ref int solution, // Permit the fixture operation to update the integer solution in place.
             in int candidate, // Use the candidate solution supplied by the caller.
             IOptimizationProblem<int> problem) // Receive the objective and direction contract for the integer fixture.
@@ -347,7 +347,7 @@ public sealed class GraspTests // Group the scenarios that exercise this feature
         } // End the update before the surrounding search consumes the resulting state.
     } // End the fixture scope for NonFiniteConstructionModel.
 
-    private sealed class EmptyConstructionModel :
+    private sealed class EmptyConstructionModel : // Keep the fixture inputs and operations supplied by EmptyConstructionModel together.
         IGraspConstructionModel<int, int, EmptyCandidateEnumerator> // Provide the IGraspConstructionModel<int, int, EmptyCandidateEnumerator> contract through this implementation.
     { // Keep scenario setup and checks for EmptyConstructionModel together.
         public GraspGreedyScoreSense GreedyScoreSense => // Expose the greedy score sense through this member.
@@ -357,23 +357,23 @@ public sealed class GraspTests // Group the scenarios that exercise this feature
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) => 0; // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
 
-        public bool IsComplete(
+        public bool IsComplete( // Expose the predicate used to decide whether the current operation has finished.
             in int solution, // Read the integer fixture state without replacing it.
             IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
             false; // Produce the result of IsComplete from this expression.
 
-        public EmptyCandidateEnumerator GetCandidateEnumerator(
+        public EmptyCandidateEnumerator GetCandidateEnumerator( // Expose the result of get candidate enumerator through the EmptyCandidateEnumerator contract.
             in int solution, // Read the integer fixture state without replacing it.
             IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
             new(); // Start with a freshly constructed value using its default configuration.
 
-        public double EvaluateGreedyScore(
+        public double EvaluateGreedyScore( // Expose the result of evaluate greedy score through the double contract.
             in int solution, // Read the integer fixture state without replacing it.
             in int candidate, // Use the candidate solution supplied by the caller.
             IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
             0.0; // Produce the result of EvaluateGreedyScore from this expression.
 
-        public void ApplyCandidate(
+        public void ApplyCandidate( // Perform apply candidate using the supplied inputs.
             ref int solution, // Permit the fixture operation to update the integer solution in place.
             in int candidate, // Use the candidate solution supplied by the caller.
             IOptimizationProblem<int> problem) // Receive the objective and direction contract for the integer fixture.
@@ -381,17 +381,17 @@ public sealed class GraspTests // Group the scenarios that exercise this feature
         } // End the update before the surrounding search consumes the resulting state.
     } // End the fixture scope for EmptyConstructionModel.
 
-    private sealed class FixedConstructionProcedure :
+    private sealed class FixedConstructionProcedure : // Keep the fixture inputs and operations supplied by FixedConstructionProcedure together.
         IGraspConstructionProcedure<int> // Provide the IGraspConstructionProcedure<int> contract through this implementation.
     { // Keep scenario setup and checks for FixedConstructionProcedure together.
         private readonly int _solution; // Retain the fixture's solution for use across its operations.
 
-        public FixedConstructionProcedure(int solution)
+        public FixedConstructionProcedure(int solution) // Initialize a FixedConstructionProcedure with the state supplied by its caller.
         { // Establish the initial state of FixedConstructionProcedure.
             _solution = solution; // Update the solution representation for the current search step.
         } // Complete FixedConstructionProcedure construction after its initialization steps.
 
-        public GraspConstructionResult<int> Construct(
+        public GraspConstructionResult<int> Construct( // Expose the result of construct through the GraspConstructionResult<int> contract.
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
             double alpha, // Receive the alpha through the double contract.
@@ -400,7 +400,7 @@ public sealed class GraspTests // Group the scenarios that exercise this feature
             new(_solution, 1, 1); // Produce the result of Construct from this expression.
     } // End the fixture scope for FixedConstructionProcedure.
 
-    private sealed class TargetLocalSearchProcedure :
+    private sealed class TargetLocalSearchProcedure : // Keep the fixture inputs and operations supplied by TargetLocalSearchProcedure together.
         ILocalSearchProcedure<int> // Provide the ILocalSearchProcedure<int> contract through this implementation.
     { // Keep scenario setup and checks for TargetLocalSearchProcedure together.
         public LocalSearchProcedureResult Improve( // Run the local improvement and report its result through the shared procedure contract.
@@ -431,22 +431,22 @@ public sealed class GraspTests // Group the scenarios that exercise this feature
             StoppingDecision.Continue(Name); // Leave the run's termination decision to the other applicable limits.
     } // End the fixture scope for NeverStoppingCriterion.
 
-    private sealed class AlwaysReplaceRandomSource : IRandomSource
+    private sealed class AlwaysReplaceRandomSource : IRandomSource // Provide the IRandomSource contract through AlwaysReplaceRandomSource.
     { // Keep scenario setup and checks for AlwaysReplaceRandomSource together.
         public ulong Seed => 1UL; // Expose the seed through this member.
 
-        public ulong NextUInt64() => 0UL;
+        public ulong NextUInt64() => 0UL; // Return a fixed unsigned draw to make this fixture deterministic.
 
-        public double NextDouble() => 0.0;
+        public double NextDouble() => 0.0; // Expose the result of next double through the double contract.
 
-        public int NextInt32(int exclusiveMax) => 0;
+        public int NextInt32(int exclusiveMax) => 0; // Return the first eligible index for this deterministic fixture.
 
         public int NextInt32( // Implement the integer draw contract used by the controlled random fixture.
             int inclusiveMin, // Receive the inclusive min through the int contract.
             int exclusiveMax) => // Receive the exclusive max through the int contract.
             inclusiveMin; // Produce the result of NextInt32 from this expression.
 
-        public void Fill(Span<byte> buffer) =>
+        public void Fill(Span<byte> buffer) => // Perform fill using the supplied inputs.
             buffer.Clear(); // Discard the previous contents before this storage is reused.
     } // End the fixture scope for AlwaysReplaceRandomSource.
 } // End the fixture scope for GraspTests.

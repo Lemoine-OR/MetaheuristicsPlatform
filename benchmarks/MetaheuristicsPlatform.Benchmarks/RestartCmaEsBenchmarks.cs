@@ -31,7 +31,7 @@ public class RestartCmaEsBenchmarks // Keep the benchmark operation with the reu
         }; // Keep the completed fixture settings together as one input.
 
     [Benchmark] // Include this operation in the benchmark workload.
-    public double IpopCmaEs() =>
+    public double IpopCmaEs() => // Expose the result of ipop cma es through the double contract.
         new IpopCmaEsOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
             _problem, // Supply the objective, search space, and optimization sense for this run.
             _parameters, // Pass the method-specific settings to Optimize.
@@ -40,7 +40,7 @@ public class RestartCmaEsBenchmarks // Keep the benchmark operation with the reu
             new OptimizationOptions { Seed = 123UL }).BestFitness; // Construct the value consumed as input 5 to Optimize.
 
     [Benchmark] // Include this operation in the benchmark workload.
-    public double BipopCmaEs() =>
+    public double BipopCmaEs() => // Expose the result of bipop cma es through the double contract.
         new BipopCmaEsOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
             _problem, // Supply the objective, search space, and optimization sense for this run.
             _parameters, // Pass the method-specific settings to Optimize.

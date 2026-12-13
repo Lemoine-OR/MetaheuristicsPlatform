@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.Matheuristics.RINS; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Matheuristics.RINS namespace.
 
 /// <summary>Defines the settings passed to the Rins Matheuristic implementation.</summary>
-public sealed class RinsMatheuristicParameters : IMetaheuristicParameters
+public sealed class RinsMatheuristicParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through RinsMatheuristicParameters.
 { // Keep the implementation and owned state for RinsMatheuristicParameters within this type.
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 4; // Expose the iteration budget used by the search loop.

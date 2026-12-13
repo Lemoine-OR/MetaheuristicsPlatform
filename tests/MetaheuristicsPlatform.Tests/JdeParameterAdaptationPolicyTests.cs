@@ -88,10 +88,10 @@ public sealed class JdeParameterAdaptationPolicyTests // Group the scenarios tha
                 0.0, // Use this fixed numeric input at argument 2 of InRange.
                 1.0); // Use this fixed numeric input at argument 3 of InRange.
 
-            observedChangedF |=
+            observedChangedF |= // Store the value for the observed changed f update.
                 trial.DifferentialWeight != 0.5; // Compute the next observed changed f from the following expression.
 
-            observedChangedCr |=
+            observedChangedCr |= // Store the value for the observed changed cr update.
                 trial.CrossoverProbability != 0.9; // Compute the next observed changed cr from the following expression.
         } // Finish the current indexed update before advancing target.
 

@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.SymbioticOrganismsSearch; // Keep th
 
 /// <summary>Implements Symbiotic Organisms Search for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous derivative-free optimization with parameter-free mutualism, commensalism and parasitism phases</remarks>
-public sealed class SymbioticOrganismsSearchOptimizer : IMetaheuristic<double[], SymbioticOrganismsSearchParameters>
+public sealed class SymbioticOrganismsSearchOptimizer : IMetaheuristic<double[], SymbioticOrganismsSearchParameters> // Provide the IMetaheuristic<double[], SymbioticOrganismsSearchParameters> contract through SymbioticOrganismsSearchOptimizer.
 { // Keep the implementation and owned state for SymbioticOrganismsSearchOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
@@ -54,8 +54,8 @@ public sealed class SymbioticOrganismsSearchOptimizer : IMetaheuristic<double[],
         } // Finish the current indexed update before advancing iteration.
         return context.Complete(StoppingDecision.Stop("MaximumSOSIterations","The configured SOS iteration limit was reached."),state); // Finalize optimization through the shared context so its accounting is retained.
     } // End the run after its result or stopping path has been resolved.
-    private static int OtherIndex(int i,int n,int draw)=>draw>=i?draw+1:draw;
+    private static int OtherIndex(int i,int n,int draw)=>draw>=i?draw+1:draw; // Expose the result of other index through the int contract.
     private static int BestIndex(ReadOnlySpan<double> f,OptimizationSense sense){int b=0;for(int i=1;i<f.Length;i++)if(sense.IsBetter(f[i],f[b]))b=i;return b;} // Locate the candidate with the best score under the requested objective direction.
     private static double[][] CreatePopulation(int n,int d){var x=new double[n][];for(int i=0;i<n;i++)x[i]=new double[d];return x;} // Construct the population consumed by the caller.
-    private static void RequireFinite(double v){if(!double.IsFinite(v))throw new InvalidOperationException("SOS requires finite objective values.");}
+    private static void RequireFinite(double v){if(!double.IsFinite(v))throw new InvalidOperationException("SOS requires finite objective values.");} // Keep this compact implementation of RequireFinite within its method scope.
 } // End the scope of the members that make up SymbioticOrganismsSearchOptimizer.

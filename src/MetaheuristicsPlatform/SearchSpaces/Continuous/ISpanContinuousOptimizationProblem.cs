@@ -6,7 +6,7 @@ namespace MetaheuristicsPlatform.SearchSpaces.Continuous; // Keep the following 
 /// <summary>
 /// High-performance bounded continuous problem supporting allocation-free span evaluation.
 /// </summary>
-public interface ISpanContinuousOptimizationProblem :
+public interface ISpanContinuousOptimizationProblem : // Define the contract that implementations of ISpanContinuousOptimizationProblem must supply.
     IOptimizationProblem<double[]>, // Provide the IOptimizationProblem<double[]> contract through this implementation.
     IEvaluationCharacteristicsProvider // Provide the IEvaluationCharacteristicsProvider contract through this implementation.
 { // Keep the implementation and owned state for ISpanContinuousOptimizationProblem within this type.

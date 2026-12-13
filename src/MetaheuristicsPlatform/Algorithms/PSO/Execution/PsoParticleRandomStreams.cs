@@ -7,7 +7,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Execution; // Keep the following
 /// Deterministic particle-owned random streams.
 /// Stream identity is independent of thread identity and scheduling.
 /// </summary>
-public sealed class PsoParticleRandomStreams
+public sealed class PsoParticleRandomStreams // Keep the state and operations for PsoParticleRandomStreams together.
 { // Keep the implementation and owned state for PsoParticleRandomStreams within this type.
     private readonly IRandomSource[] _streams; // Keep the streams as state owned by this type.
 
@@ -63,7 +63,7 @@ public sealed class PsoParticleRandomStreams
     /// <param name="particle">The zero-based index of the particle.</param>
     /// <returns>The particle&apos;s random source.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)] // Retrieves the random stream reserved for a particle.
-    public IRandomSource Get(int particle)
+    public IRandomSource Get(int particle) // Expose the result of get through the IRandomSource contract.
     { // Resolve the requested value from the available inputs and state.
         if ((uint)particle >= // Reject the invalid input or state before the remaining operation can use it.
             (uint)_streams.Length) // Use this value on the right side of the range comparison.
@@ -72,6 +72,6 @@ public sealed class PsoParticleRandomStreams
                 nameof(particle)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
-        return _streams[particle];
+        return _streams[particle]; // Return the result of this expression to the caller.
     } // End the lookup after resolving the requested value or its failure path.
 } // End the scope of the members that make up PsoParticleRandomStreams.

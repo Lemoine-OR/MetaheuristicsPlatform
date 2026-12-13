@@ -5,7 +5,7 @@ namespace MetaheuristicsPlatform.Algorithms.AdaptiveLargeNeighborhoodSearch; // 
 /// <summary>
 /// Learns a joint weight for each destroy/repair pair and samples pairs by segmented roulette.
 /// </summary>
-public sealed class PairCoupledSegmentedRouletteOperatorSelectionStrategy :
+public sealed class PairCoupledSegmentedRouletteOperatorSelectionStrategy : // Keep the state and operations for PairCoupledSegmentedRouletteOperatorSelectionStrategy together.
     IAdaptiveLargeNeighborhoodOperatorSelectionStrategy // Provide the IAdaptiveLargeNeighborhoodOperatorSelectionStrategy contract through this implementation.
 { // Keep the implementation and owned state for PairCoupledSegmentedRouletteOperatorSelectionStrategy within this type.
     /// <summary>Gets the component identifier reported as <c>alns.advanced.selection.pair-coupled-segmented-roulette</c>.</summary>
@@ -36,7 +36,7 @@ public sealed class PairCoupledSegmentedRouletteOperatorSelectionStrategy :
             parameters); // Pass the method-specific settings to Session.
     } // Finish construction before returning the requested component or value.
 
-    private sealed class Session :
+    private sealed class Session : // Keep the state and operations for Session together.
         IAdaptiveLargeNeighborhoodOperatorSelectionSession // Provide the IAdaptiveLargeNeighborhoodOperatorSelectionSession contract through this implementation.
     { // Keep the implementation and owned state for Session within this type.
         private readonly int _repairOperatorCount; // Keep the repair operator count as state owned by this type.
@@ -45,7 +45,7 @@ public sealed class PairCoupledSegmentedRouletteOperatorSelectionStrategy :
         private readonly double[] _pairScores; // Keep the pair scores as state owned by this type.
         private readonly int[] _pairUsage; // Keep the pair usage as state owned by this type.
 
-        public Session(
+        public Session( // Initialize a Session with the state supplied by its caller.
             int destroyOperatorCount, // Use the caller's destroy operator count to scope this operation.
             int repairOperatorCount, // Use the caller's repair operator count to scope this operation.
             AdaptiveLargeNeighborhoodSearchParameters parameters) // Use the method-specific settings supplied by the caller.
@@ -80,7 +80,7 @@ public sealed class PairCoupledSegmentedRouletteOperatorSelectionStrategy :
 
         public long SegmentUpdateCount { get; private set; } // Expose the segment update count through this member.
 
-        public AdaptiveLargeNeighborhoodOperatorSelection Select(
+        public AdaptiveLargeNeighborhoodOperatorSelection Select( // Expose the result of select through the AdaptiveLargeNeighborhoodOperatorSelection contract.
             IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
             int iteration) // Use the current iteration index supplied by the caller.
         { // Keep the selection criteria and candidate bookkeeping local to this decision.
@@ -112,7 +112,7 @@ public sealed class PairCoupledSegmentedRouletteOperatorSelectionStrategy :
                 pairWeight); // Supply pairWeight as input 4 to AdaptiveLargeNeighborhoodOperatorSelection.
         } // Return the selected item or outcome before the caller applies the next update.
 
-        public void RecordOutcome(
+        public void RecordOutcome( // Perform record outcome using the supplied inputs.
             in AdaptiveLargeNeighborhoodOperatorSelection selection, // Receive the selection through the AdaptiveLargeNeighborhoodOperatorSelection contract.
             double reward) // Receive the reward through the double contract.
         { // Limit intermediate state for RecordOutcome to the current operation.
@@ -125,12 +125,12 @@ public sealed class PairCoupledSegmentedRouletteOperatorSelectionStrategy :
                     selection.RepairIndex); // Include this value in the accumulated sum.
 
             _pairScores[pairIndex] += // Accumulate the contribution in the selected entry of _pairScores.
-                reward;
+                reward; // Store the updated value for later work in this operation.
 
-            _pairUsage[pairIndex]++;
+            _pairUsage[pairIndex]++; // Advance the count or index after processing the current entry.
         } // Return control to the caller after RecordOutcome completes.
 
-        public void CompleteIteration(
+        public void CompleteIteration( // Perform complete iteration using the supplied inputs.
             int iteration) // Use the current iteration index supplied by the caller.
         { // Resolve the final state and accounting for this operation.
             if (iteration <= 0) // Handle the case where the current iteration index has no positive value.
@@ -149,16 +149,16 @@ public sealed class PairCoupledSegmentedRouletteOperatorSelectionStrategy :
                         _parameters.ReactionFactor); // Use _parameters's reaction factor as an input to UpdateWeight.
 
                 _pairScores[i] = // Store this step's value in the selected entry of _pairScores.
-                    0.0;
+                    0.0; // Store the updated value for later work in this operation.
 
                 _pairUsage[i] = // Store this step's value in the selected entry of _pairUsage.
-                    0;
+                    0; // Store the updated value for later work in this operation.
             } // Finish the current indexed update before advancing i.
 
             SegmentUpdateCount++; // Advance the segment update count before processing the next candidate.
         } // Finish publication of this operation's outcome.
 
-        public AdaptiveLargeNeighborhoodOperatorSelection GetCurrentSelectionMetrics(
+        public AdaptiveLargeNeighborhoodOperatorSelection GetCurrentSelectionMetrics( // Expose the result of get current selection metrics through the AdaptiveLargeNeighborhoodOperatorSelection contract.
             in AdaptiveLargeNeighborhoodOperatorSelection selection, // Receive the selection through the AdaptiveLargeNeighborhoodOperatorSelection contract.
             int iteration) // Use the current iteration index supplied by the caller.
         { // Resolve the requested value from the available inputs and state.
@@ -185,7 +185,7 @@ public sealed class PairCoupledSegmentedRouletteOperatorSelectionStrategy :
 /// <summary>
 /// Hendel (2022) alpha-UCB operator-pair selection adapted to generic ALNS destroy/repair pairs.
 /// </summary>
-public sealed class AlphaUcbOperatorPairSelectionStrategy :
+public sealed class AlphaUcbOperatorPairSelectionStrategy : // Keep the state and operations for AlphaUcbOperatorPairSelectionStrategy together.
     IAdaptiveLargeNeighborhoodOperatorSelectionStrategy // Provide the IAdaptiveLargeNeighborhoodOperatorSelectionStrategy contract through this implementation.
 { // Keep the implementation and owned state for AlphaUcbOperatorPairSelectionStrategy within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
@@ -197,14 +197,14 @@ public sealed class AlphaUcbOperatorPairSelectionStrategy :
         double initialAverageReward = 1.0) // Initial estimate of an operator pair's mean reward.
     { // Establish the initial state of AlphaUcbOperatorPairSelectionStrategy.
         if (!double.IsFinite(alpha) || // Reject the invalid input or state before the remaining operation can use it.
-            alpha < 0.0 ||
-            alpha > 1.0)
+            alpha < 0.0 || // Allow this condition as an alternative to the preceding predicate.
+            alpha > 1.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException(nameof(alpha)); // Stop this path and report the exception instead of returning a partial result.
         } // Keep the validation failure inside the guard condition.
 
         if (!double.IsFinite(initialAverageReward) || // Reject the invalid input or state before the remaining operation can use it.
-            initialAverageReward < 0.0)
+            initialAverageReward < 0.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException(nameof(initialAverageReward)); // Stop this path and report the exception instead of returning a partial result.
         } // Keep the validation failure inside the guard condition.
@@ -251,7 +251,7 @@ public sealed class AlphaUcbOperatorPairSelectionStrategy :
             InitialAverageReward); // Supply InitialAverageReward as input 4 to Session.
     } // Finish construction before returning the requested component or value.
 
-    private sealed class Session :
+    private sealed class Session : // Keep the state and operations for Session together.
         IAdaptiveLargeNeighborhoodOperatorSelectionSession // Provide the IAdaptiveLargeNeighborhoodOperatorSelectionSession contract through this implementation.
     { // Keep the implementation and owned state for Session within this type.
         private readonly int _repairOperatorCount; // Keep the repair operator count as state owned by this type.
@@ -259,7 +259,7 @@ public sealed class AlphaUcbOperatorPairSelectionStrategy :
         private readonly double[] _averageReward; // Keep the average reward as state owned by this type.
         private readonly int[] _plays; // Keep the plays as state owned by this type.
 
-        public Session(
+        public Session( // Initialize a Session with the state supplied by its caller.
             int destroyOperatorCount, // Use the caller's destroy operator count to scope this operation.
             int repairOperatorCount, // Use the caller's repair operator count to scope this operation.
             double alpha, // Receive the alpha through the double contract.
@@ -293,7 +293,7 @@ public sealed class AlphaUcbOperatorPairSelectionStrategy :
         public long SegmentUpdateCount => // Expose the segment update count through this member.
             0L; // Resolve the value returned as the segment update count.
 
-        public AdaptiveLargeNeighborhoodOperatorSelection Select(
+        public AdaptiveLargeNeighborhoodOperatorSelection Select( // Expose the result of select through the AdaptiveLargeNeighborhoodOperatorSelection contract.
             IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
             int iteration) // Use the current iteration index supplied by the caller.
         { // Keep the selection criteria and candidate bookkeeping local to this decision.
@@ -327,7 +327,7 @@ public sealed class AlphaUcbOperatorPairSelectionStrategy :
                 score); // Supply score as input 4 to AdaptiveLargeNeighborhoodOperatorSelection.
         } // Return the selected item or outcome before the caller applies the next update.
 
-        public void RecordOutcome(
+        public void RecordOutcome( // Perform record outcome using the supplied inputs.
             in AdaptiveLargeNeighborhoodOperatorSelection selection, // Receive the selection through the AdaptiveLargeNeighborhoodOperatorSelection contract.
             double reward) // Receive the reward through the double contract.
         { // Limit intermediate state for RecordOutcome to the current operation.
@@ -350,14 +350,14 @@ public sealed class AlphaUcbOperatorPairSelectionStrategy :
                 previousPlays + 1; // Compute the next selected buffer entry from the following expression.
         } // Return control to the caller after RecordOutcome completes.
 
-        public void CompleteIteration(
+        public void CompleteIteration( // Perform complete iteration using the supplied inputs.
             int iteration) // Use the current iteration index supplied by the caller.
         { // Resolve the final state and accounting for this operation.
             if (iteration <= 0) // Handle the case where the current iteration index has no positive value.
                 throw new ArgumentOutOfRangeException(nameof(iteration)); // Stop this path and report the exception instead of returning a partial result.
         } // Finish publication of this operation's outcome.
 
-        public AdaptiveLargeNeighborhoodOperatorSelection GetCurrentSelectionMetrics(
+        public AdaptiveLargeNeighborhoodOperatorSelection GetCurrentSelectionMetrics( // Expose the result of get current selection metrics through the AdaptiveLargeNeighborhoodOperatorSelection contract.
             in AdaptiveLargeNeighborhoodOperatorSelection selection, // Receive the selection through the AdaptiveLargeNeighborhoodOperatorSelection contract.
             int iteration) // Use the current iteration index supplied by the caller.
         { // Resolve the requested value from the available inputs and state.
@@ -381,7 +381,7 @@ public sealed class AlphaUcbOperatorPairSelectionStrategy :
                 score); // Supply score as input 4 to AdaptiveLargeNeighborhoodOperatorSelection.
         } // End the lookup after resolving the requested value or its failure path.
 
-        private int SelectPair(
+        private int SelectPair( // Expose the result of select pair through the int contract.
             IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
             int iteration) // Use the current iteration index supplied by the caller.
         { // Keep the selection criteria and candidate bookkeeping local to this decision.
@@ -396,7 +396,7 @@ public sealed class AlphaUcbOperatorPairSelectionStrategy :
 
             if (unseen.Count > 0) // Enter this case when the value reaches the upper side of the comparison boundary.
             { // Apply the case selected by the size of the inputs or current state.
-                return unseen[
+                return unseen[ // Select the indexed entry using the supplied position.
                     random.NextInt32( // Select an integer index using the supplied random stream and bounds.
                         unseen.Count)]; // Set the exclusive upper endpoint of the integer draw.
             } // Finish processing the size-dependent case.

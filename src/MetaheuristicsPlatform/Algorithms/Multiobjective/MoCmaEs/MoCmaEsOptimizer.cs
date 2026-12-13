@@ -9,12 +9,12 @@ namespace MetaheuristicsPlatform.Algorithms.Multiobjective.MoCmaEs; // Keep the 
 
 /// <summary>Implements Multi-objective CMA-ES for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous native multiobjective Pareto optimization</remarks>
-public sealed class MoCmaEsOptimizer :
+public sealed class MoCmaEsOptimizer : // Keep the state and operations for MoCmaEsOptimizer together.
     IMultiobjectiveOptimizer<MoCmaEsParameters> // Provide the IMultiobjectiveOptimizer<MoCmaEsParameters> contract through this implementation.
 { // Keep the implementation and owned state for MoCmaEsOptimizer within this type.
-    private sealed class StrategyState
+    private sealed class StrategyState // Keep the state and operations for StrategyState together.
     { // Keep the implementation and owned state for StrategyState within this type.
-        public StrategyState(
+        public StrategyState( // Initialize a StrategyState with the state supplied by its caller.
             MoCandidate candidate, // Use the candidate solution supplied by the caller.
             double[,] covariance, // Receive the covariance through the double[,] contract.
             double sigma, // Receive the sigma through the double contract.
@@ -100,7 +100,7 @@ public sealed class MoCmaEsOptimizer :
             initial // Use the result of ToList as the states for subsequent work.
                 .Select( // Project each input entry to the form consumed by the next stage.
                     candidate => // Use the candidate solution supplied by the caller.
-                        new StrategyState(
+                        new StrategyState( // Construct the StrategyState value consumed at this point.
                             candidate, // Capture the candidate solution in the state snapshot.
                             Identity(dimension), // Use the value computed by Identity as an input to StrategyState.
                             initialSigma, // Carry the computed initial sigma into StrategyState.
@@ -238,7 +238,7 @@ public sealed class MoCmaEsOptimizer :
             seed); // Pass the seed controlling the stochastic sequence to MultiobjectiveOptimizationResult.
     } // End the run after its result or stopping path has been resolved.
 
-    private static double[,] Identity(int dimension)
+    private static double[,] Identity(int dimension) // Expose the result of identity through the double[,] contract.
     { // Prepare the local state needed to produce the result of Identity.
         double[,] matrix = // Keep the matrix local to the operation that uses it below.
             new double[dimension, dimension]; // Reserve the ordered storage for matrix before its entries are used.
@@ -249,7 +249,7 @@ public sealed class MoCmaEsOptimizer :
         return matrix; // Pass the resulting matrix back to the caller.
     } // End Identity after resolving its result or failure path.
 
-    private static double[,] RankOneUpdate(
+    private static double[,] RankOneUpdate( // Expose the result of rank one update through the double[,] contract.
         double[,] covariance, // Receive the covariance through the double[,] contract.
         ReadOnlySpan<double> step, // Use the size of the proposed update supplied by the caller.
         double sigma, // Receive the sigma through the double contract.

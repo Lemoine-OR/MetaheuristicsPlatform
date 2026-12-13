@@ -7,7 +7,7 @@ namespace MetaheuristicsPlatform.Algorithms.Constructive; // Keep the following 
 /// Fixed-capacity quality/diversity elite pool for GRASP path relinking.
 /// Stored solutions are owned clones.
 /// </summary>
-public sealed class EliteSolutionPool<TSolution>
+public sealed class EliteSolutionPool<TSolution> // Keep the state and operations for EliteSolutionPool together.
 { // Keep the implementation and owned state for EliteSolutionPool within this type.
     private readonly TSolution[] _solutions; // Keep the solutions as state owned by this type.
     private readonly double[] _fitness; // Keep the fitness as state owned by this type.
@@ -321,7 +321,7 @@ public sealed class EliteSolutionPool<TSolution>
             _problem, // Initialize the constructed value using the problem definition.
             _solutionCloner); // Initialize the constructed value using the solution snapshot policy.
 
-    private int FindExactDuplicate(
+    private int FindExactDuplicate( // Expose the result of find exact duplicate through the int contract.
         in TSolution solution) // Inspect the current solution without replacing the caller's value.
     { // Prepare the local state needed to produce the result of FindExactDuplicate.
         for (int i = 0; i < _count; i++) // Process the indexed range using i to select the current entry.
@@ -330,7 +330,7 @@ public sealed class EliteSolutionPool<TSolution>
                     in solution, // Use the solution representation as an input to the comparison.
                     in _solutions[i]) == 0) // Pass the selected entry from _solutions to GetValidatedDistance.
             { // Resolve this case immediately instead of running the rest of the operation.
-                return i;
+                return i; // Return the i established by this path.
             } // Continue into the remaining work only when this early-return condition does not hold.
         } // Finish the current indexed update before advancing i.
 
@@ -371,7 +371,7 @@ public sealed class EliteSolutionPool<TSolution>
         return worstIndex; // Pass the resulting worst index back to the caller.
     } // End FindWorstIndex after resolving its result or failure path.
 
-    private bool IsSufficientlyDiverse(
+    private bool IsSufficientlyDiverse( // Expose the result of is sufficiently diverse through the bool contract.
         in TSolution solution, // Inspect the current solution without replacing the caller's value.
         int excludedIndex) // Use the caller's excluded index to scope this operation.
     { // Prepare the local state needed to produce the result of IsSufficientlyDiverse.
@@ -393,7 +393,7 @@ public sealed class EliteSolutionPool<TSolution>
         return true; // Report that the tested condition holds on this path.
     } // End IsSufficientlyDiverse after resolving its result or failure path.
 
-    private bool ReplaceDuplicateIfBetter(
+    private bool ReplaceDuplicateIfBetter( // Expose the result of replace duplicate if better through the bool contract.
         int duplicateIndex, // Use the caller's duplicate index to scope this operation.
         in TSolution solution, // Inspect the current solution without replacing the caller's value.
         double fitness, // Use the fitness data supplied by the caller.
@@ -417,7 +417,7 @@ public sealed class EliteSolutionPool<TSolution>
         return true; // Report the affirmative outcome for this path.
     } // End ReplaceDuplicateIfBetter after resolving its result or failure path.
 
-    private void AddOwned(
+    private void AddOwned( // Perform add owned using the supplied inputs.
         in TSolution solution, // Inspect the current solution without replacing the caller's value.
         double fitness) // Use the fitness data supplied by the caller.
     { // Limit intermediate state for AddOwned to the current operation.
@@ -427,7 +427,7 @@ public sealed class EliteSolutionPool<TSolution>
         _count++; // Advance the count after processing the current value.
     } // Return control to the caller after AddOwned completes.
 
-    private void ReplaceOwned(
+    private void ReplaceOwned( // Perform replace owned using the supplied inputs.
         int index, // Receive the index through the int contract.
         in TSolution solution, // Inspect the current solution without replacing the caller's value.
         double fitness) // Use the fitness data supplied by the caller.
@@ -446,7 +446,7 @@ public sealed class EliteSolutionPool<TSolution>
         } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.
 
-    private int GetValidatedDistance(
+    private int GetValidatedDistance( // Expose the result of get validated distance through the int contract.
         in TSolution first, // Receive the first through the TSolution contract.
         in TSolution second) // Receive the second through the TSolution contract.
     { // Resolve the requested value from the available inputs and state.

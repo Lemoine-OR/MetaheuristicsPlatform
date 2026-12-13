@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.Multiobjective.NsgaII; // Keep the f
 
 /// <summary>Implements NSGA-II for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous native multiobjective Pareto optimization</remarks>
-public sealed class NsgaIIOptimizer :
+public sealed class NsgaIIOptimizer : // Keep the state and operations for NsgaIIOptimizer together.
     IMultiobjectiveOptimizer<NsgaIIParameters> // Provide the IMultiobjectiveOptimizer<NsgaIIParameters> contract through this implementation.
 { // Keep the implementation and owned state for NsgaIIOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>

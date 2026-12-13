@@ -12,7 +12,7 @@ namespace MetaheuristicsPlatform.Algorithms.SA; // Keep the following types in t
 /// minimum-temperature floor.
 /// DOI: 10.1016/j.ejor.2004.03.035.
 /// </remarks>
-public sealed class TrikiAdaptiveCoolingSchedule :
+public sealed class TrikiAdaptiveCoolingSchedule : // Keep the state and operations for TrikiAdaptiveCoolingSchedule together.
     ISimulatedAnnealingStatisticalCoolingSchedule // Provide the ISimulatedAnnealingStatisticalCoolingSchedule contract through this implementation.
 { // Keep the implementation and owned state for TrikiAdaptiveCoolingSchedule within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
@@ -23,7 +23,7 @@ public sealed class TrikiAdaptiveCoolingSchedule :
     { // Establish the initial state of TrikiAdaptiveCoolingSchedule.
         if (!double.IsFinite( // Reject the invalid input or state before the remaining operation can use it.
                 targetMeanObjectiveDecrease) || // Supply targetMeanObjectiveDecrease as input 1 to IsFinite.
-            targetMeanObjectiveDecrease <= 0.0)
+            targetMeanObjectiveDecrease <= 0.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(targetMeanObjectiveDecrease)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
@@ -56,7 +56,7 @@ public sealed class TrikiAdaptiveCoolingSchedule :
             context.LevelObjectiveVariance; // Read the current level objective variance into the local variance.
 
         if (!double.IsFinite(variance) || // Reject the invalid input or state before the remaining operation can use it.
-            variance < 0.0)
+            variance < 0.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Triki cooling requires a finite non-negative level objective variance."); // Supply this fixed value at argument 1 of InvalidOperationException.

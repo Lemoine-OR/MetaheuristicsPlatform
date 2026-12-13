@@ -23,7 +23,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies; // Keep the followin
 /// The first/worst group is the central cluster.
 /// Its j-th particle is connected to the worst particle of outer cluster j.
 /// </remarks>
-public sealed class DClusterTopology : IPsoTopology
+public sealed class DClusterTopology : IPsoTopology // Provide the IPsoTopology contract through DClusterTopology.
 { // Keep the implementation and owned state for DClusterTopology within this type.
     /// <summary>Creates the communication topology with the supplied structure.</summary>
     /// <param name="clusterSize">Configured cluster size for the topology.</param>
@@ -135,7 +135,7 @@ public sealed class DClusterTopology : IPsoTopology
         return builder.Build(); // Return the result produced by Build directly to the caller.
     } // Finish construction before returning the requested component or value.
 
-    private static int CompareWorstFirst(
+    private static int CompareWorstFirst( // Expose the result of compare worst first through the int contract.
         PsoTopologyContext context, // Use the context carrying run state and services supplied by the caller.
         int first, // Receive the first through the int contract.
         int second) // Receive the second through the int contract.

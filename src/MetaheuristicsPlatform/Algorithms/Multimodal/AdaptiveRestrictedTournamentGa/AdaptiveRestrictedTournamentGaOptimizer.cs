@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.Multimodal.AdaptiveRestrictedTournam
 
 /// <summary>Implements Adaptive Restricted Tournament Selection Genetic Algorithm for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous multimodal optimization</remarks>
-public sealed class AdaptiveRestrictedTournamentGaOptimizer :
+public sealed class AdaptiveRestrictedTournamentGaOptimizer : // Keep the state and operations for AdaptiveRestrictedTournamentGaOptimizer together.
     IMultimodalOptimizer<AdaptiveRestrictedTournamentGaParameters> // Provide the IMultimodalOptimizer<AdaptiveRestrictedTournamentGaParameters> contract through this implementation.
 { // Keep the implementation and owned state for AdaptiveRestrictedTournamentGaOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -138,7 +138,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
             seed); // Pass the seed controlling the stochastic sequence to MultimodalOptimizationResult.
     } // End the run after its result or stopping path has been resolved.
 
-    private static int AdaptiveRestrictedCompetitor(
+    private static int AdaptiveRestrictedCompetitor( // Expose the result of adaptive restricted competitor through the int contract.
         IReadOnlyList<MultimodalCandidate> population, // Use the parent population supplied by the caller.
         ReadOnlySpan<double> offspring, // Receive the offspring through the ReadOnlySpan<double> contract.
         int window, // Receive the window through the int contract.

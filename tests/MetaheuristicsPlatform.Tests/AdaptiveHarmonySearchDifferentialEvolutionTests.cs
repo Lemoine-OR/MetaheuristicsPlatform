@@ -59,7 +59,7 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionTests // Group the
         double[] raw = [-1.0, 0.0, 0.25, 1.0, 2.0]; // Keep the raw local to the operation that uses it below.
         double[] clamped = // Keep the clamped local to the operation that uses it below.
             raw.Select(value => // Use the result of ToArray as the clamped for subsequent work.
-                    value > 1.0
+                    value > 1.0 // Supply this fixed value in the condition or expression above.
                         ? 1.0 // Use this value when the preceding condition holds.
                         : value <= 0.0 // Use this alternative when the preceding condition fails.
                             ? 0.001 // Use this value when the preceding condition holds.

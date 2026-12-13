@@ -129,7 +129,7 @@ $homePath = # Locate the generated home page before inspecting or updating its l
 $homeHtml = # Retain the home html for rendering or validation.
     Read-Utf8 $homePath # Compute the value assigned to the home html.
 
-if (-not $homeHtml.Contains(
+if (-not $homeHtml.Contains( # Check the presence of the expected marker in the selected input.
         "components/cma-es-components.html")) { # Identify the source or generated artifact consumed by this operation.
 
     $marker = # Specify the text landmark used to find the required section.
@@ -172,7 +172,7 @@ $algorithmPath = # Resolve the algorithm path for the file operation that follow
 $algorithmHtml = # Hold the rendered algorithm content used to construct or validate the page.
     Read-Utf8 $algorithmPath # Compute the value assigned to the algorithm html.
 
-if (-not $algorithmHtml.Contains(
+if (-not $algorithmHtml.Contains( # Check the presence of the expected marker in the selected input.
         '../components/cma-es-components.html')) { # Identify the source or generated artifact consumed by this operation.
 
     $mainEnd = # Set the main end for the operations that follow.

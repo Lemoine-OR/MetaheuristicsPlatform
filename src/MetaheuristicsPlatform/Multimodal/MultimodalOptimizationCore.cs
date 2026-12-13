@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Multimodal; // Keep the following types in the 
 /// <summary>Evaluates a bounded candidate during a search for distinct optima.</summary>
 /// <param name="solution">Solution passed to the operation.</param>
 /// <returns>The objective value of the candidate.</returns>
-public delegate double ContinuousMultimodalEvaluator(
+public delegate double ContinuousMultimodalEvaluator( // Declare the input and result contract for ContinuousMultimodalEvaluator callbacks.
     ReadOnlySpan<double> solution); // Solution passed to the operation.
 
 /// <summary>Supplies objective evaluation and bounds for a search that retains distinct optima.</summary>
@@ -25,7 +25,7 @@ public interface IContinuousMultimodalOptimizationProblem // Supplies objective 
 } // End the scope of the members that make up IContinuousMultimodalOptimizationProblem.
 
 /// <summary>Wraps a continuous bounded objective for multimodal optimization.</summary>
-public sealed class ContinuousMultimodalOptimizationProblem :
+public sealed class ContinuousMultimodalOptimizationProblem : // Keep the state and operations for ContinuousMultimodalOptimizationProblem together.
     IContinuousMultimodalOptimizationProblem // Provide the IContinuousMultimodalOptimizationProblem contract through this implementation.
 { // Keep the implementation and owned state for ContinuousMultimodalOptimizationProblem within this type.
     private readonly ContinuousMultimodalEvaluator _evaluator; // Keep the evaluator as state owned by this type.
@@ -126,7 +126,7 @@ public sealed class MultimodalOptimizationResult // Stores the optima and run ac
 
 /// <summary>Defines the execution contract for a multimodal optimizer.</summary>
 /// <typeparam name="TParameters">Algorithm-specific settings used by the optimizer.</typeparam>
-public interface IMultimodalOptimizer<in TParameters>
+public interface IMultimodalOptimizer<in TParameters> // Define the contract that implementations of IMultimodalOptimizer must supply.
     where TParameters : IMetaheuristicParameters // Require TParameters to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for IMultimodalOptimizer within this type.
     /// <summary>Runs the optimizer for the supplied problem or domain.</summary>
@@ -142,9 +142,9 @@ public interface IMultimodalOptimizer<in TParameters>
         CancellationToken cancellationToken = default); // Token used to observe cancellation during the run.
 } // End the scope of the members that make up IMultimodalOptimizer.
 
-internal sealed class MultimodalCandidate
+internal sealed class MultimodalCandidate // Keep the state and operations for MultimodalCandidate together.
 { // Keep the implementation and owned state for MultimodalCandidate within this type.
-    public MultimodalCandidate(double[] position, double objective)
+    public MultimodalCandidate(double[] position, double objective) // Initialize a MultimodalCandidate with the state supplied by its caller.
     { // Establish the initial state of MultimodalCandidate.
         Position = position; // Set the position for later work on this path.
         Objective = objective; // Set the objective for later work on this path.
@@ -162,19 +162,19 @@ internal sealed class MultimodalCandidate
     public bool Cleared { get; set; } // Expose the cleared through this member.
 } // End the scope of the members that make up MultimodalCandidate.
 
-internal static class MultimodalToolkit
+internal static class MultimodalToolkit // Keep the state and operations for MultimodalToolkit together.
 { // Keep the implementation and owned state for MultimodalToolkit within this type.
     public static IRandomSource CreateRandom( // Construct the random consumed by the caller.
         OptimizationOptions? options, // Use the configured execution controls supplied by the caller.
         out ulong seed) // Use the seed controlling the stochastic sequence supplied by the caller.
     { // Prepare the inputs and configuration assembled by CreateRandom.
-        options ??= new OptimizationOptions();
+        options ??= new OptimizationOptions(); // Store the updated value for later work in this operation.
         options.Validate(); // Check the preconditions enforced by Validate before continuing.
         seed = options.Seed; // Update the seed controlling the stochastic sequence for the current search step.
         return options.RandomSourceFactory.Create(seed); // Return the result produced by Create directly to the caller.
     } // Finish construction before returning the requested component or value.
 
-    public static double Key(
+    public static double Key( // Expose the result of key through the double contract.
         double objective, // Use the objective value supplied by the caller.
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     { // Prepare the local state needed to produce the result of Key.
@@ -183,7 +183,7 @@ internal static class MultimodalToolkit
             : -objective; // Use this alternative when the preceding condition fails.
     } // End Key after resolving its result or failure path.
 
-    public static bool Better(
+    public static bool Better( // Expose the result of better through the bool contract.
         double left, // Receive the left through the double contract.
         double right, // Receive the right through the double contract.
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
@@ -201,7 +201,7 @@ internal static class MultimodalToolkit
         return new MultimodalCandidate(position, objective); // Package this path's result using MultimodalCandidate.
     } // Finish this evaluation path before returning control to the caller.
 
-    public static List<MultimodalCandidate> Initialize(
+    public static List<MultimodalCandidate> Initialize( // Expose the result of initialize through the List<MultimodalCandidate> contract.
         IContinuousMultimodalOptimizationProblem problem, // Use the problem definition supplied by the caller.
         int size, // Receive the size through the int contract.
         IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
@@ -219,7 +219,7 @@ internal static class MultimodalToolkit
         return population; // Return the parent population to the caller.
     } // End initialization after setting up the initial search state.
 
-    public static double Distance(
+    public static double Distance( // Expose the result of distance through the double contract.
         ReadOnlySpan<double> left, // Receive the left through the ReadOnlySpan<double> contract.
         ReadOnlySpan<double> right) // Receive the right through the ReadOnlySpan<double> contract.
     { // Prepare the local state needed to produce the result of Distance.
@@ -233,7 +233,7 @@ internal static class MultimodalToolkit
         return Math.Sqrt(sum); // Return the result produced by Sqrt directly to the caller.
     } // End Distance after resolving its result or failure path.
 
-    public static int ClosestIndex(
+    public static int ClosestIndex( // Expose the result of closest index through the int contract.
         IReadOnlyList<MultimodalCandidate> population, // Use the parent population supplied by the caller.
         ReadOnlySpan<double> position) // Receive the position through the ReadOnlySpan<double> contract.
     { // Prepare the local state needed to produce the result of ClosestIndex.
@@ -256,7 +256,7 @@ internal static class MultimodalToolkit
         return best; // Return the best solution retained so far to the caller.
     } // End ClosestIndex after resolving its result or failure path.
 
-    public static int[] NearestIndices(
+    public static int[] NearestIndices( // Expose the result of nearest indices through the int[] contract.
         IReadOnlyList<MultimodalCandidate> population, // Use the parent population supplied by the caller.
         int targetIndex, // Use the target candidate index supplied by the caller.
         int count) // Receive the count through the int contract.
@@ -264,14 +264,14 @@ internal static class MultimodalToolkit
         return Enumerable.Range(0, population.Count) // Return the result produced by ToArray directly to the caller.
             .Where(index => index != targetIndex) // Keep only entries that satisfy the specified predicate.
             .OrderBy(index => // Apply the stated ordering key to the sequence.
-                Distance(
+                Distance( // Supply the final input to Distance before using its outcome.
                     population[targetIndex].Position, // Read the position value for Distance.
                     population[index].Position)) // Read the position value for Distance.
             .Take(Math.Min(count, population.Count - 1)) // Restrict the sequence to the requested number of leading entries.
             .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
     } // End NearestIndices after resolving its result or failure path.
 
-    public static double MedianNearestNeighborDistance(
+    public static double MedianNearestNeighborDistance( // Expose the result of median nearest neighbor distance through the double contract.
         IReadOnlyList<MultimodalCandidate> population) // Use the parent population supplied by the caller.
     { // Prepare the local state needed to produce the result of MedianNearestNeighborDistance.
         if (population.Count < 2) // Enter this case when the value reaches the lower side of the comparison boundary.
@@ -299,10 +299,10 @@ internal static class MultimodalToolkit
         } // Finish the current indexed update before advancing i.
 
         Array.Sort(nearest); // Order the supplied entries before the next selection or lookup.
-        return nearest[nearest.Length / 2];
+        return nearest[nearest.Length / 2]; // Return the result of this expression to the caller.
     } // End MedianNearestNeighborDistance after resolving its result or failure path.
 
-    public static double[] SbxChild(
+    public static double[] SbxChild( // Expose the result of sbx child through the double[] contract.
         ReadOnlySpan<double> first, // Receive the first through the ReadOnlySpan<double> contract.
         ReadOnlySpan<double> second, // Receive the second through the ReadOnlySpan<double> contract.
         IBoundedContinuousSearchSpace space, // Receive the space through the IBoundedContinuousSearchSpace contract.
@@ -345,7 +345,7 @@ internal static class MultimodalToolkit
         return child; // Pass the resulting child back to the caller.
     } // End SbxChild after resolving its result or failure path.
 
-    public static void PolynomialMutate(
+    public static void PolynomialMutate( // Perform polynomial mutate using the supplied inputs.
         Span<double> position, // Receive the position through the Span<double> contract.
         IBoundedContinuousSearchSpace space, // Receive the space through the IBoundedContinuousSearchSpace contract.
         IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
@@ -383,7 +383,7 @@ internal static class MultimodalToolkit
         } // Finish the current indexed update before advancing i.
     } // Return control to the caller after PolynomialMutate completes.
 
-    public static double[] DifferentialTrial(
+    public static double[] DifferentialTrial( // Expose the result of differential trial through the double[] contract.
         IReadOnlyList<MultimodalCandidate> population, // Use the parent population supplied by the caller.
         int targetIndex, // Use the target candidate index supplied by the caller.
         IReadOnlyList<int> pool, // Receive the pool through the IReadOnlyList<int> contract.
@@ -408,8 +408,8 @@ internal static class MultimodalToolkit
                 random.NextInt32( // Select an integer index using the supplied random stream and bounds.
                     available.Length)]; // Set the exclusive upper endpoint of the integer draw.
 
-        int b;
-        int c;
+        int b; // Reserve the local b for the value established below.
+        int c; // Reserve the local c for the value established below.
 
         do // Run the search or sampling step once before checking whether it must repeat.
         { // Attempt the work before checking whether another pass is needed.
@@ -455,7 +455,7 @@ internal static class MultimodalToolkit
         return trial; // Return the proposed trial representation to the caller.
     } // End DifferentialTrial after resolving its result or failure path.
 
-    public static List<MultimodalPoint> ExtractDistinctOptima(
+    public static List<MultimodalPoint> ExtractDistinctOptima( // Expose the result of extract distinct optima through the List<MultimodalPoint> contract.
         IReadOnlyList<MultimodalCandidate> population, // Use the parent population supplied by the caller.
         OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         double nicheRadius, // Receive the niche radius through the double contract.
@@ -464,7 +464,7 @@ internal static class MultimodalToolkit
         List<MultimodalPoint> optima = new(); // Keep the optima local to the operation that uses it below.
 
         foreach (MultimodalCandidate candidate in // Process each candidate from the supplied sequence.
-            population.OrderBy(c => Key(c.Objective, sense)))
+            population.OrderBy(c => Key(c.Objective, sense))) // Finish specifying the input sequence before processing its entries.
         { // Handle the current candidate from the input sequence.
             bool distinct = // Keep the distinct local to the operation that uses it below.
                 optima.All(point => // Use the result of All as the distinct for subsequent work.

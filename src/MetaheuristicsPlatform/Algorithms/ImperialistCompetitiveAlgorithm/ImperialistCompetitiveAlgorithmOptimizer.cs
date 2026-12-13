@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Algorithms.ImperialistCompetitiveAlgorithm; // 
 
 /// <summary>Implements Imperialist Competitive Algorithm for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous derivative-free optimization using countries, empires, assimilation, revolution and imperialistic competition</remarks>
-public sealed class ImperialistCompetitiveAlgorithmOptimizer :
+public sealed class ImperialistCompetitiveAlgorithmOptimizer : // Keep the state and operations for ImperialistCompetitiveAlgorithmOptimizer together.
     IMetaheuristic<double[], ImperialistCompetitiveAlgorithmParameters> // Provide the IMetaheuristic<double[], ImperialistCompetitiveAlgorithmParameters> contract through this implementation.
 { // Keep the implementation and owned state for ImperialistCompetitiveAlgorithmOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -130,13 +130,13 @@ public sealed class ImperialistCompetitiveAlgorithmOptimizer :
             state = new ImperialistCompetitiveAlgorithmState(iteration, ImperialistCompetitiveAlgorithmPhase.CompletedIteration, empires.Count, objectives[bestIndex]); // Update the current algorithm state for the current search step.
             context.CompleteIteration(state.BestFitness, state); // Perform the complete iteration operation before continuing with this path.
             StoppingDecision iterationStop = context.EvaluateStopping(state); // Check the stopping policy against the state reached at this iteration boundary.
-            if (iterationStop.ShouldStop) return context.Complete(iterationStop, state);
+            if (iterationStop.ShouldStop) return context.Complete(iterationStop, state); // Finalize immediately with the current state when the iteration checkpoint requires it.
         } // Finish the current indexed update before advancing iteration.
 
         return context.Complete(StoppingDecision.Stop("MaximumICAIterations", "The configured ICA iteration limit was reached."), state); // Finalize optimization through the shared context so its accounting is retained.
     } // End the run after its result or stopping path has been resolved.
 
-    private static void Assimilate(double[] colony, double[] imperialist, double[] candidate, double[] direction, double[] orthogonal, ImperialistCompetitiveAlgorithmParameters parameters, IRandomSource random)
+    private static void Assimilate(double[] colony, double[] imperialist, double[] candidate, double[] direction, double[] orthogonal, ImperialistCompetitiveAlgorithmParameters parameters, IRandomSource random) // Perform assimilate using the supplied inputs.
     { // Limit intermediate state for Assimilate to the current operation.
         double distanceSquared = 0.0; // Keep the distance squared local to the operation that uses it below.
         for (int d = 0; d < colony.Length; d++) { direction[d] = imperialist[d] - colony[d]; distanceSquared += direction[d] * direction[d]; } // Process the indexed range using d to select the current entry.
@@ -152,7 +152,7 @@ public sealed class ImperialistCompetitiveAlgorithmOptimizer :
         for (int d = 0; d < colony.Length; d++) { orthogonal[d] -= dot * direction[d]; normSquared += orthogonal[d] * orthogonal[d]; } // Process the indexed range using d to select the current entry.
         if (normSquared <= double.Epsilon) { Array.Clear(orthogonal, 0, orthogonal.Length); orthogonal[0] = -direction[1]; orthogonal[1] = direction[0]; normSquared = orthogonal[0]*orthogonal[0] + orthogonal[1]*orthogonal[1]; } // Enter this case when the value reaches the lower side of the comparison boundary.
         double invNorm = 1.0 / Math.Sqrt(normSquared); // Keep the inv norm local to the operation that uses it below.
-        double ca = Math.Cos(angle), sa = Math.Sin(angle);
+        double ca = Math.Cos(angle), sa = Math.Sin(angle); // Finish establishing the local ca before using it below.
         for (int d = 0; d < colony.Length; d++) candidate[d] = colony[d] + step * (ca * direction[d] + sa * orthogonal[d] * invNorm); // Process the indexed range using d to select the current entry.
     } // Return control to the caller after Assimilate completes.
 
@@ -169,7 +169,7 @@ public sealed class ImperialistCompetitiveAlgorithmOptimizer :
         return empires; // Pass the resulting empires back to the caller.
     } // Finish construction before returning the requested component or value.
 
-    private static void ImperialisticCompetition(List<Empire> empires, double[] objectives, OptimizationSense sense, double colonyWeight, IRandomSource random)
+    private static void ImperialisticCompetition(List<Empire> empires, double[] objectives, OptimizationSense sense, double colonyWeight, IRandomSource random) // Perform imperialistic competition using the supplied inputs.
     { // Limit intermediate state for ImperialisticCompetition to the current operation.
         double[] totalCosts = empires.Select(e => TotalCost(e, objectives, sense, colonyWeight)).ToArray(); // Keep the total costs local to the operation that uses it below.
         int weakest = 0; // Keep the weakest local to the operation that uses it below.
@@ -191,7 +191,7 @@ public sealed class ImperialistCompetitiveAlgorithmOptimizer :
         } // Finish processing the size-dependent case.
     } // Return control to the caller after ImperialisticCompetition completes.
 
-    private static double TotalCost(Empire e, double[] objectives, OptimizationSense sense, double weight)
+    private static double TotalCost(Empire e, double[] objectives, OptimizationSense sense, double weight) // Expose the result of total cost through the double contract.
     { // Prepare the local state needed to produce the result of TotalCost.
         double result = OrientedCost(objectives[e.ImperialistIndex], sense); // Keep the result local to the operation that uses it below.
         if (e.Colonies.Count == 0) return result; // Apply the case that requires these values to match.
@@ -199,18 +199,18 @@ public sealed class ImperialistCompetitiveAlgorithmOptimizer :
         return result + weight * mean; // Return the computed value without retaining local intermediate state.
     } // End TotalCost after resolving its result or failure path.
 
-    private static int Roulette(double[] weights, double total, IRandomSource random)
+    private static int Roulette(double[] weights, double total, IRandomSource random) // Expose the result of roulette through the int contract.
     { // Prepare the local state needed to produce the result of Roulette.
         if (!(total > 0.0) || !double.IsFinite(total)) return 0; // Take this branch when any of the stated alternatives holds.
-        double threshold = random.NextDouble() * total, cumulative = 0.0;
+        double threshold = random.NextDouble() * total, cumulative = 0.0; // Finish establishing the local threshold before using it below.
         for (int i = 0; i < weights.Length; i++) { cumulative += weights[i]; if (threshold < cumulative) return i; } // Process the indexed range using i to select the current entry.
         return weights.Length - 1; // Return the computed value without retaining local intermediate state.
     } // End Roulette after resolving its result or failure path.
 
-    private static double OrientedCost(double value, OptimizationSense sense) => sense == OptimizationSense.Minimize ? value : -value;
-    private static void SwapCountries(double[][] x, double[] f, int a, int b) { (x[a], x[b]) = (x[b], x[a]); (f[a], f[b]) = (f[b], f[a]); }
+    private static double OrientedCost(double value, OptimizationSense sense) => sense == OptimizationSense.Minimize ? value : -value; // Expose the result of oriented cost through the double contract.
+    private static void SwapCountries(double[][] x, double[] f, int a, int b) { (x[a], x[b]) = (x[b], x[a]); (f[a], f[b]) = (f[b], f[a]); } // Keep this compact implementation of SwapCountries within its method scope.
     private static int BestIndex(ReadOnlySpan<double> values, OptimizationSense sense) { int b=0; for(int i=1;i<values.Length;i++) if(sense.IsBetter(values[i],values[b])) b=i; return b; } // Locate the candidate with the best score under the requested objective direction.
     private static double[][] CreatePopulation(int count, int dimension) { var x=new double[count][]; for(int i=0;i<count;i++) x[i]=new double[dimension]; return x; } // Construct the population consumed by the caller.
-    private static void RequireFinite(double value) { if (!double.IsFinite(value)) throw new InvalidOperationException("ICA requires finite objective values."); }
-    private sealed class Empire(int imperialistIndex) { public int ImperialistIndex { get; } = imperialistIndex; public List<int> Colonies { get; } = []; }
+    private static void RequireFinite(double value) { if (!double.IsFinite(value)) throw new InvalidOperationException("ICA requires finite objective values."); } // Keep this compact implementation of RequireFinite within its method scope.
+    private sealed class Empire(int imperialistIndex) { public int ImperialistIndex { get; } = imperialistIndex; public List<int> Colonies { get; } = []; } // Keep the state and operations for Empire together.
 } // End the scope of the members that make up ImperialistCompetitiveAlgorithmOptimizer.

@@ -5,7 +5,7 @@ namespace MetaheuristicsPlatform.Algorithms.DE.State; // Keep the following type
 /// <summary>
 /// Flat target-major DE buffers.
 /// </summary>
-public sealed class DePopulationBuffers
+public sealed class DePopulationBuffers // Keep the state and operations for DePopulationBuffers together.
 { // Keep the implementation and owned state for DePopulationBuffers within this type.
     private readonly double[] _population; // Keep the population as state owned by this type.
     private readonly double[] _trialPopulation; // Keep the trial population as state owned by this type.
@@ -79,7 +79,7 @@ public sealed class DePopulationBuffers
     /// <param name="target">The zero-based target index in the population.</param>
     /// <returns>The stored parent objective.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)] // Reads the parent fitness at a target index.
-    public double GetFitness(
+    public double GetFitness( // Expose the result of get fitness through the double contract.
         int target) // The zero-based target index in the population.
     { // Resolve the requested value from the available inputs and state.
         ValidateTarget(target); // Check the target index before accessing its parent or trial storage.
@@ -90,7 +90,7 @@ public sealed class DePopulationBuffers
     /// <param name="target">Index of the target whose state is updated.</param>
     /// <param name="value">Value supplied to the operation.</param>
     [MethodImpl(MethodImplOptions.AggressiveInlining)] // Records the objective evaluation for a target.
-    public void SetFitness(
+    public void SetFitness( // Perform set fitness using the supplied inputs.
         int target, // Index of the target whose state is updated.
         double value) // Value supplied to the operation.
     { // Limit intermediate state for SetFitness to the current operation.
@@ -102,7 +102,7 @@ public sealed class DePopulationBuffers
     /// <param name="target">The zero-based target index in the population.</param>
     /// <returns>The stored trial objective.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)] // Reads the trial fitness at a target index.
-    public double GetTrialFitness(
+    public double GetTrialFitness( // Expose the result of get trial fitness through the double contract.
         int target) // The zero-based target index in the population.
     { // Resolve the requested value from the available inputs and state.
         ValidateTarget(target); // Check the target index before accessing its parent or trial storage.
@@ -113,7 +113,7 @@ public sealed class DePopulationBuffers
     /// <param name="target">Index of the target whose state is updated.</param>
     /// <param name="value">Value supplied to the operation.</param>
     [MethodImpl(MethodImplOptions.AggressiveInlining)] // Records the objective evaluation for a trial target.
-    public void SetTrialFitness(
+    public void SetTrialFitness( // Perform set trial fitness using the supplied inputs.
         int target, // Index of the target whose state is updated.
         double value) // Value supplied to the operation.
     { // Limit intermediate state for SetTrialFitness to the current operation.
@@ -125,7 +125,7 @@ public sealed class DePopulationBuffers
     /// <param name="target">The zero-based target index in the population.</param>
     /// <returns>A writable view into the parent buffer.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)] // Exposes the parent coordinates stored at a target index.
-    public Span<double> GetVector(int target)
+    public Span<double> GetVector(int target) // Expose the result of get vector through the Span<double> contract.
     { // Resolve the requested value from the available inputs and state.
         ValidateTarget(target); // Check the target index before accessing its parent or trial storage.
 
@@ -138,7 +138,7 @@ public sealed class DePopulationBuffers
     /// <param name="target">The zero-based target index in the population.</param>
     /// <returns>A read-only view into the parent buffer.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)] // Exposes the parent coordinates without granting writes.
-    public ReadOnlySpan<double> GetVectorReadOnly(int target)
+    public ReadOnlySpan<double> GetVectorReadOnly(int target) // Expose the result of get vector read only through the ReadOnlySpan<double> contract.
     { // Resolve the requested value from the available inputs and state.
         ValidateTarget(target); // Check the target index before accessing its parent or trial storage.
 
@@ -151,7 +151,7 @@ public sealed class DePopulationBuffers
     /// <param name="target">The zero-based target index in the population.</param>
     /// <returns>A writable view into the trial buffer.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)] // Exposes the trial coordinates stored at a target index.
-    public Span<double> GetTrialVector(int target)
+    public Span<double> GetTrialVector(int target) // Expose the result of get trial vector through the Span<double> contract.
     { // Resolve the requested value from the available inputs and state.
         ValidateTarget(target); // Check the target index before accessing its parent or trial storage.
 
@@ -164,7 +164,7 @@ public sealed class DePopulationBuffers
     /// <param name="target">The zero-based target index in the population.</param>
     /// <returns>A read-only view into the trial buffer.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)] // Exposes the trial coordinates without granting writes.
-    public ReadOnlySpan<double> GetTrialVectorReadOnly(int target)
+    public ReadOnlySpan<double> GetTrialVectorReadOnly(int target) // Expose the result of get trial vector read only through the ReadOnlySpan<double> contract.
     { // Resolve the requested value from the available inputs and state.
         ValidateTarget(target); // Check the target index before accessing its parent or trial storage.
 
@@ -174,7 +174,7 @@ public sealed class DePopulationBuffers
     } // End the lookup after resolving the requested value or its failure path.
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)] // Specify the runtime implementation policy for this operation.
-    private void ValidateTarget(int target)
+    private void ValidateTarget(int target) // Perform validate target using the supplied inputs.
     { // Check the preconditions handled by ValidateTarget.
         if ((uint)target >= // Reject the invalid input or state before the remaining operation can use it.
             (uint)PopulationSize) // Use this value on the right side of the range comparison.

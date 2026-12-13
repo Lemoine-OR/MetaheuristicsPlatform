@@ -62,7 +62,7 @@ if([string]$lahc[0].doi -ne "10.1016/j.ejor.2016.07.012") { # Check the stated v
     throw "Late Acceptance validation: incorrect LAHC DOI." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
-foreach($demonId in @(
+foreach($demonId in @( # Gather the selected values as an array, even when there are zero or one results.
     "acceptance.demon.budget", # Keep this text entry in the order expected by its consumer.
     "acceptance.demon.zimmermann-salamon-1992" # Keep this text entry in the order expected by its consumer.
 )) { # Finish collecting the input list before processing its entries.

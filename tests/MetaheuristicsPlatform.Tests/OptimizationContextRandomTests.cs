@@ -37,7 +37,7 @@ public sealed class OptimizationContextRandomTests // Group the scenarios that e
             new OptimizationOptions { Seed = seed }); // Construct the value consumed as input 5 to OptimizationContext<double>.
     } // Keep fixture construction outside the assertions so the test can focus on the outcome.
 
-    private sealed class ScalarProblem : IOptimizationProblem<double>
+    private sealed class ScalarProblem : IOptimizationProblem<double> // Provide the IOptimizationProblem<double> contract through ScalarProblem.
     { // Keep scenario setup and checks for ScalarProblem together.
         public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
         public double Evaluate(double solution) => solution; // Compute the objective or decision for the state supplied by the caller.

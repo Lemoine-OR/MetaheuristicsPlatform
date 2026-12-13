@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Graphs; // Keep the following types in the Meta
 /// Mutable builder for an immutable undirected neighborhood graph.
 /// Intended for topology construction, not hot per-dimension PSO updates.
 /// </summary>
-public sealed class UndirectedGraphBuilder
+public sealed class UndirectedGraphBuilder // Keep the state and operations for UndirectedGraphBuilder together.
 { // Keep the implementation and owned state for UndirectedGraphBuilder within this type.
     private readonly HashSet<ulong> _edges = []; // Keep the edges as state owned by this type.
 
@@ -114,14 +114,14 @@ public sealed class UndirectedGraphBuilder
             selfLoopCount); // Use the current self loop count for NeighborhoodGraph.
     } // End Build after resolving its result or failure path.
 
-    internal static ulong Encode(int first, int second)
+    internal static ulong Encode(int first, int second) // Expose the result of encode through the ulong contract.
     { // Prepare the local state needed to produce the result of Encode.
         uint a = (uint)Math.Min(first, second); // Keep the a local to the operation that uses it below.
         uint b = (uint)Math.Max(first, second); // Keep the b local to the operation that uses it below.
-        return ((ulong)a << 32) | b;
+        return ((ulong)a << 32) | b; // Return the result of this expression to the caller.
     } // End Encode after resolving its result or failure path.
 
-    internal static void Decode(ulong encoded, out int first, out int second)
+    internal static void Decode(ulong encoded, out int first, out int second) // Perform decode using the supplied inputs.
     { // Limit intermediate state for Decode to the current operation.
         first = (int)(encoded >> 32); // Set the first for later work on this path.
         second = (int)(encoded & uint.MaxValue); // Set the second for later work on this path.

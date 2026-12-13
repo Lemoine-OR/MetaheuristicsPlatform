@@ -3,7 +3,7 @@ namespace MetaheuristicsPlatform.Algorithms.HarmonySearch; // Group the methods 
 /// <summary>
 /// Operation type recorded by the PSF-HS Operation Type Matrix (OTM).
 /// </summary>
-public enum ParameterSettingFreeHarmonySearchOperationType
+public enum ParameterSettingFreeHarmonySearchOperationType // Define the supported values carried by ParameterSettingFreeHarmonySearchOperationType.
 { // Group the supported values of ParameterSettingFreeHarmonySearchOperationType.
     /// <summary>Chooses a coordinate using the random sampling operation.</summary>
     RandomSelection = 0, // Chooses a coordinate using the random sampling operation.
@@ -16,7 +16,7 @@ public enum ParameterSettingFreeHarmonySearchOperationType
 /// <summary>
 /// Execution stage of Parameter-Setting-Free Harmony Search.
 /// </summary>
-public enum ParameterSettingFreeHarmonySearchStage
+public enum ParameterSettingFreeHarmonySearchStage // Define the supported values carried by ParameterSettingFreeHarmonySearchStage.
 { // Group the supported values of ParameterSettingFreeHarmonySearchStage.
     /// <summary>Collects tuning information using randomized choices.</summary>
     RandomTuning = 0, // Collects tuning information using randomized choices.
@@ -29,7 +29,7 @@ public enum ParameterSettingFreeHarmonySearchStage
 /// <summary>
 /// Observable state of Parameter-Setting-Free Harmony Search.
 /// </summary>
-public readonly record struct ParameterSettingFreeHarmonySearchState(
+public readonly record struct ParameterSettingFreeHarmonySearchState( // Keep the supplied values together in the ParameterSettingFreeHarmonySearchState record.
     int Iteration, // Receive the iteration through the int contract.
     HarmonySearchPhase Phase, // Receive the phase through the HarmonySearchPhase contract.
     ParameterSettingFreeHarmonySearchStage Stage, // Receive the stage through the ParameterSettingFreeHarmonySearchStage contract.

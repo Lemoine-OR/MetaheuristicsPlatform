@@ -2,7 +2,7 @@ namespace MetaheuristicsPlatform.Evaluation.Delegates; // Keep the following typ
 
 /// <summary>Adapts a caller&apos;s improvement operation to the evaluation pipeline.</summary>
 /// <typeparam name="TSolution">Solution representation used by the search.</typeparam>
-public sealed class DelegateSolutionImprover<TSolution> :
+public sealed class DelegateSolutionImprover<TSolution> : // Keep the state and operations for DelegateSolutionImprover together.
     ISolutionImprover<TSolution> // Provide the ISolutionImprover<TSolution> contract through this implementation.
 { // Keep the implementation and owned state for DelegateSolutionImprover within this type.
     private readonly SolutionMutationDelegate<TSolution>? _byValueImprove; // Keep the by value improve as state owned by this type.
@@ -47,7 +47,7 @@ public sealed class DelegateSolutionImprover<TSolution> :
         ref TSolution solution, // Solution passed to the operation.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     { // Prepare the local state needed to produce the result of Improve.
-        if (_byRefImprove is not null)
+        if (_byRefImprove is not null) // Use the completed condition to select whether this branch may proceed.
         { // Use the optional input only after verifying that it was supplied.
             return _byRefImprove( // Return the result of the operation configured by the following arguments.
                 ref solution, // Pass the solution representation to _byRefImprove.
@@ -55,7 +55,7 @@ public sealed class DelegateSolutionImprover<TSolution> :
         } // Rejoin the common path after processing the available optional input.
 
         return _byValueImprove!( // Return the result of the operation configured by the following arguments.
-            solution,
+            solution, // Complete the nested call or constructor before passing its value to the enclosing operation.
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
     } // End Improve after resolving its result or failure path.
 } // End the scope of the members that make up DelegateSolutionImprover.

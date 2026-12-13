@@ -125,7 +125,7 @@ public sealed class PsoStaticTopologyTests // Group the scenarios that exercise 
         } // Finish the current indexed update before advancing i.
     } // End the scenario after all assertions have been evaluated.
 
-    private static PsoTopologyContext Context(int swarmSize) =>
+    private static PsoTopologyContext Context(int swarmSize) => // Expose the result of context through the PsoTopologyContext contract.
         new( // Assemble the target-typed result using the ordered inputs below.
             swarmSize, // Initialize the constructed value using the number of particles in the swarm.
             iteration: 0, // Supply the iteration value explicitly at this interface boundary.

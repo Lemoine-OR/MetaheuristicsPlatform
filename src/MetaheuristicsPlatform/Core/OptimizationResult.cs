@@ -7,7 +7,7 @@ namespace MetaheuristicsPlatform.Core; // Keep the following types in the Metahe
 /// Standard result returned by a metaheuristic run.
 /// </summary>
 /// <typeparam name="TSolution">Solution representation.</typeparam>
-public sealed record OptimizationResult<TSolution>
+public sealed record OptimizationResult<TSolution> // Group the inputs or result fields represented by OptimizationResult.
 { // Keep the implementation and owned state for OptimizationResult within this type.
     /// <summary>Gets the descriptor of the algorithm that produced the result.</summary>
     public required MetaheuristicDescriptor Algorithm { get; init; } // Gets the descriptor of the algorithm that produced the result.

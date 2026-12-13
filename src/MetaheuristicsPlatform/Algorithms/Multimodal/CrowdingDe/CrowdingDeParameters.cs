@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.Multimodal.CrowdingDe; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multimodal.CrowdingDe namespace.
 
 /// <summary>Defines the settings passed to the Crowding De implementation.</summary>
-public sealed class CrowdingDeParameters : IMetaheuristicParameters
+public sealed class CrowdingDeParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through CrowdingDeParameters.
 { // Keep the implementation and owned state for CrowdingDeParameters within this type.
     /// <summary>Gets the configured population size for the search.</summary>
     public int PopulationSize { get; init; } = 80; // Pass the configured population budget to the algorithm.

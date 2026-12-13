@@ -73,7 +73,7 @@ foreach ($marker in $optimizerMarkers) { # Visit each required marker and report
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
-if ([System.Text.RegularExpressions.Regex]::IsMatch(
+if ([System.Text.RegularExpressions.Regex]::IsMatch( # Apply the following work only when this condition is satisfied.
         $optimizer, # Pass this argument to IsMatch as part of the current transformation.
         '(?s)\?\?\s*static\s+')) { # Pass this argument to IsMatch as part of the current transformation.
     throw "Tabu Search foundation: a static lambda used as the right operand of ?? must be parenthesized." # Stop before proceeding with invalid or incomplete inputs.
@@ -87,7 +87,7 @@ $context = # Retain the context for rendering or validation.
 foreach ($marker in @( # Check the required documentation markers one at a time.
     "RegisterExternalProbeEvaluation", # Keep this text entry in the order expected by its consumer.
     "PromoteOwnedExternalProbeSnapshot" # Keep this text entry in the order expected by its consumer.
-)) {
+)) { # Finish establishing the input list before visiting its entries.
     if (-not $context.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Tabu Search foundation: OptimizationContext missing '$marker'." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
@@ -140,7 +140,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "PriorityQueue<ExpirationEntry, long>", # Keep this text entry in the order expected by its consumer.
     "TryPeek", # Keep this text entry in the order expected by its consumer.
     "TabuUntilIteration" # Keep this text entry in the order expected by its consumer.
-)) {
+)) { # Finish establishing the input list before visiting its entries.
     if (-not $memory.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Tabu Search foundation: expiration memory missing '$marker'." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
@@ -183,13 +183,13 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "10.1287/ijoc.2.1.4", # Provide the recorded publication DOI for the current documentation entry.
     "10.1287/ijoc.6.2.126", # Provide the recorded publication DOI for the current documentation entry.
     "implemented separately in v0.22" # Keep this text entry in the order expected by its consumer.
-)) {
+)) { # Finish establishing the input list before visiting its entries.
     if (-not $page.Contains($marker)) { # Treat a missing required marker as a validation failure.
         throw "Tabu Search foundation: documentation page missing '$marker'." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
-if ($page.Contains("\(") -or
+if ($page.Contains("\(") -or # Check the presence of the expected marker in the selected input.
     $page.Contains("\)")) { # Look for the expected text or key in the selected input.
     throw "Tabu Search foundation: use Doxygen inline math delimiters instead of raw parenthesized LaTeX delimiters." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.

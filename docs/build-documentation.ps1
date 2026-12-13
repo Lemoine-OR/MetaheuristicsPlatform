@@ -79,13 +79,13 @@ function Get-DoxygenPageFile([string]$RelativePage) { # Keep the work and tempor
     $relative = # Set the relative for the operations that follow.
         $RelativePage.Replace('\','/') # Compute the value assigned to the relative.
 
-    if ($relative.StartsWith(
+    if ($relative.StartsWith( # Apply the following work only when this condition is satisfied.
             'docs/', # Pass this argument to StartsWith as part of the current transformation.
             [System.StringComparison]::OrdinalIgnoreCase)) { # Pass this argument to StartsWith as part of the current transformation.
         $relative = $relative.Substring(5) # Set the relative for the operations that follow.
     } # Return to the common path after the condition-dependent work.
 
-    if ($relative.EndsWith(
+    if ($relative.EndsWith( # Apply the following work only when this condition is satisfied.
             '.md', # Identify the source or generated artifact consumed by this operation.
             [System.StringComparison]::OrdinalIgnoreCase)) { # Pass this argument to EndsWith as part of the current transformation.
         $relative = $relative.Substring(0, $relative.Length - 3) # Set the relative for the operations that follow.
@@ -93,7 +93,7 @@ function Get-DoxygenPageFile([string]$RelativePage) { # Keep the work and tempor
 
     return 'md_' + $relative.Replace('/', '_2') + '.html' # Return the stated value or end the helper on this control path.
 } # Return control to the caller after Get-DoxygenPageFile completes.
-function PageShell(
+function PageShell( # Declare the inputs for the PageShell helper.
     [string]$title,
     [string]$body,
     [string]$relativePrefix = "") {
@@ -169,7 +169,7 @@ foreach ($family in @($catalog.families)) { # Process the current scientific fam
             $_.category -eq $family.id -or
             ($_.PSObject.Properties.Name -contains "additionalCategories" -and # Allow this alternative to satisfy the check.
              @($_.additionalCategories) -contains $family.id) # Require this condition in addition to the preceding check.
-        }
+        } # Complete the work in this scope before continuing the enclosing operation.
     ).Count
     $familyCards.Add( # Add the prepared entry to the accumulated results.
         "<div class='family'><h3><a href='families/$($family.id).html'>$(Html $family.name)</a></h3><div class='meta'>$(Html $family.description)<br><strong>$count public method(s)</strong></div></div>") # Pass this argument to Add as part of the current transformation.
@@ -204,7 +204,7 @@ foreach ($family in @($catalog.families)) { # Process the current scientific fam
             $_.category -eq $family.id -or
             ($_.PSObject.Properties.Name -contains "additionalCategories" -and # Allow this alternative to satisfy the check.
              @($_.additionalCategories) -contains $family.id) # Require this condition in addition to the preceding check.
-        }
+        } # Complete the work in this scope before continuing the enclosing operation.
     ) # Finish collecting the inputs for the next operation.
     $cards = New-Object System.Collections.Generic.List[string] # Accumulate rendered cards before composing the page.
 
@@ -304,7 +304,7 @@ else { # Use the fallback path when none of the preceding conditions holds.
 
         $doxygenExitCode = $LASTEXITCODE # Set the doxygen exit code for the operations that follow.
     } # Finish this protected step before applying the associated handlers.
-    finally {
+    finally { # Run cleanup after either success or failure.
         Pop-Location # Restore the calling location after the checkout-scoped operation.
     } # Finish cleanup before control returns to the caller.
 
@@ -322,19 +322,19 @@ else { # Use the fallback path when none of the preceding conditions holds.
             $doxygenText | # Pass the selected output into the pipeline ending in Where-Object.
             Where-Object { # Keep only the entries matching the following predicate.
                 $_ -match '(?i)(^|:\s)(warning|error):'
-            }
+            } # Complete the work in this scope before continuing the enclosing operation.
         ) # Finish collecting the inputs for the next operation.
 
     if ($doxygenExitCode -ne 0) { # Check the stated validation precondition.
         throw ( # Stop before proceeding with invalid or incomplete inputs.
-            "Doxygen build failed with exit code {0}. See {1}" -f
+            "Doxygen build failed with exit code {0}. See {1}" -f # Fill the placeholders using the values supplied on the following lines.
             $doxygenExitCode,
             $doxygenBuildLog)
     } # Continue only if this validation guard passes.
 
     if ($doxygenDiagnostics.Count -gt 0) { # Check the number of matching entries before using the result.
         throw ( # Fail when the result count does not meet the contract.
-            "Doxygen emitted diagnostics despite a zero exit code. See {0}" -f
+            "Doxygen emitted diagnostics despite a zero exit code. See {0}" -f # Fill the placeholders using the values supplied on the following lines.
             $doxygenBuildLog)
     } # Continue only with the expected number of matches.
 

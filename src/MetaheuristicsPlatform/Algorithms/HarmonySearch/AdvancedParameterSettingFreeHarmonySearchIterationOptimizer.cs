@@ -18,8 +18,8 @@ namespace MetaheuristicsPlatform.Algorithms.HarmonySearch; // Group the methods 
 /// Type Matrix is used. The paper's object-dependent HMCR/bandwidth scheme
 /// is deliberately reserved for a separate public identity.
 /// </remarks>
-public sealed class AdvancedParameterSettingFreeHarmonySearchIterationOptimizer :
-    IMetaheuristic<
+public sealed class AdvancedParameterSettingFreeHarmonySearchIterationOptimizer : // Keep the state and operations for AdvancedParameterSettingFreeHarmonySearchIterationOptimizer together.
+    IMetaheuristic< // Supply the type arguments used by IMetaheuristic.
         double[], // Bind IMetaheuristic's generic slot 1 to double[].
         AdvancedParameterSettingFreeHarmonySearchIterationParameters> // Bind IMetaheuristic's generic slot 2 to AdvancedParameterSettingFreeHarmonySearchIterationParameters.
 { // Keep the implementation and owned state for AdvancedParameterSettingFreeHarmonySearchIterationOptimizer within this type.
@@ -50,7 +50,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationOptimizer 
     /// <summary>Creates the default configuration for this optimizer.</summary>
     /// <returns>Algorithm-specific parameters initialized with this implementation's defaults.</returns>
     public AdvancedParameterSettingFreeHarmonySearchIterationParameters // Expose the default configuration separately from the active run.
-        CreateDefaultParameters() =>
+        CreateDefaultParameters() => // Expose the result of create default parameters through the AdvancedParameterSettingFreeHarmonySearchIterationParameters contract.
         new(); // Start with a freshly constructed value using its default configuration.
 
     /// <summary>Runs this optimizer against the supplied problem using the configured search and stopping policies.</summary>
@@ -250,11 +250,11 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationOptimizer 
 
             if (replacedWorst) // Use the replaced worst flag to select this path.
             { // Keep the work that depends on this condition within the guarded path.
-                candidate.AsSpan().CopyTo(
+                candidate.AsSpan().CopyTo( // Supply the final input to CopyTo before using its outcome.
                     harmonyMemory[worstIndex]); // Write the copied values into this destination while preserving source order.
 
                 objectiveValues[worstIndex] = // Write the indexed entry from the objective coordinates into its indexed slot.
-                    candidateObjective;
+                    candidateObjective; // Store the updated value for later work in this operation.
             } // Rejoin the enclosing operation after handling this condition.
 
             bestIndex = // Refresh the best index before downstream comparisons or updates.
@@ -329,7 +329,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationOptimizer 
             double upper = // Read the upper bound from the relevant indexed position.
                 upperBounds[coordinate]; // Provide the initial value for the upper.
 
-            double value;
+            double value; // Reserve the local value for the value established below.
 
             if (random.NextDouble() < // Enter this case when the value reaches the lower side of the comparison boundary.
                 hmcr) // Use the hmcr on the right side of the range comparison.
@@ -368,7 +368,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationOptimizer 
             } // Keep the validation failure inside the guard condition.
 
             destination[coordinate] = // Store this step's value in the selected entry of destination.
-                value;
+                value; // Store the updated value for later work in this operation.
         } // Finish the current indexed update before advancing coordinate.
 
         searchSpace.Clamp( // Project the proposed coordinates into the search space before using them.
@@ -393,7 +393,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationOptimizer 
                 lower[i]; // Use the indexed entry from the lower bound as the reference being subtracted.
 
             if (!double.IsFinite(span) || // Reject the invalid input or state before the remaining operation can use it.
-                span <= 0.0)
+                span <= 0.0) // Allow this final alternative to satisfy the branch condition.
             { // Reject values that fail the numeric validity check before further arithmetic.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "Iteration Advanced PSF-HS requires finite positive coordinate spans."); // Supply this fixed value at argument 1 of InvalidOperationException.
@@ -401,7 +401,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationOptimizer 
         } // Finish the current indexed update before advancing i.
     } // Return normally once the applicable validation checks have passed.
 
-    private static void GetBandwidthRange(
+    private static void GetBandwidthRange( // Perform get bandwidth range using the supplied inputs.
         IBoundedContinuousSearchSpace searchSpace, // Use the bounds and dimension from the supplied continuous representation.
         double bandwidthFraction, // Receive the bandwidth fraction through the double contract.
         out double minimum, // Return the minimum through this output parameter.
@@ -481,7 +481,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationOptimizer 
         return worstIndex; // Pass the resulting worst index back to the caller.
     } // End FindWorstIndex after resolving its result or failure path.
 
-    private static void RequireFiniteObjective(
+    private static void RequireFiniteObjective( // Guard objective processing against NaN and infinite scores.
         double objective) // Use the objective value supplied by the caller.
     { // Limit intermediate state for RequireFiniteObjective to the current operation.
         if (!double.IsFinite(objective)) // Reject the invalid input or state before the remaining operation can use it.

@@ -6,7 +6,7 @@ namespace MetaheuristicsPlatform.Algorithms.GeneticAlgorithm; // Keep the follow
 /// <summary>
 /// Uniformly selects one parent from the best configured fraction of the population.
 /// </summary>
-public sealed class TruncationGeneticParentSelectionMethod<TSolution> :
+public sealed class TruncationGeneticParentSelectionMethod<TSolution> : // Keep the state and operations for TruncationGeneticParentSelectionMethod together.
     IGeneticParentSelectionMethod<TSolution> // Provide the IGeneticParentSelectionMethod<TSolution> contract through this implementation.
 { // Keep the implementation and owned state for TruncationGeneticParentSelectionMethod within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
@@ -16,8 +16,8 @@ public sealed class TruncationGeneticParentSelectionMethod<TSolution> :
         double selectedFraction = 0.5) // Fraction of ranked candidates eligible for truncation selection.
     { // Establish the initial state of TruncationGeneticParentSelectionMethod.
         if (!double.IsFinite(selectedFraction) || // Reject the invalid input or state before the remaining operation can use it.
-            selectedFraction <= 0.0 ||
-            selectedFraction > 1.0)
+            selectedFraction <= 0.0 || // Allow this condition as an alternative to the preceding predicate.
+            selectedFraction > 1.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException(nameof(selectedFraction)); // Stop this path and report the exception instead of returning a partial result.
         } // Keep the validation failure inside the guard condition.
@@ -51,7 +51,7 @@ public sealed class TruncationGeneticParentSelectionMethod<TSolution> :
                 (int)Math.Ceiling( // Compare against this second value before choosing the max.
                     population.Count * SelectedFraction)); // Use the scaled result as input 1 to Ceiling.
 
-        return ranked[random.NextInt32(eligible)];
+        return ranked[random.NextInt32(eligible)]; // Return the result of this expression to the caller.
     } // Return the selected item or outcome before the caller applies the next update.
 } // End the scope of the members that make up TruncationGeneticParentSelectionMethod.
 
@@ -59,7 +59,7 @@ public sealed class TruncationGeneticParentSelectionMethod<TSolution> :
 /// Linear rank selection with selective pressure in [1,2].
 /// Rank zero is best and receives probability s/N.
 /// </summary>
-public sealed class LinearRankingGeneticParentSelectionMethod<TSolution> :
+public sealed class LinearRankingGeneticParentSelectionMethod<TSolution> : // Keep the state and operations for LinearRankingGeneticParentSelectionMethod together.
     IGeneticParentSelectionMethod<TSolution> // Provide the IGeneticParentSelectionMethod<TSolution> contract through this implementation.
 { // Keep the implementation and owned state for LinearRankingGeneticParentSelectionMethod within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
@@ -69,8 +69,8 @@ public sealed class LinearRankingGeneticParentSelectionMethod<TSolution> :
         double selectivePressure = 1.5) // Ranking parameter controlling the bias toward higher-ranked candidates.
     { // Establish the initial state of LinearRankingGeneticParentSelectionMethod.
         if (!double.IsFinite(selectivePressure) || // Reject the invalid input or state before the remaining operation can use it.
-            selectivePressure < 1.0 ||
-            selectivePressure > 2.0)
+            selectivePressure < 1.0 || // Allow this condition as an alternative to the preceding predicate.
+            selectivePressure > 2.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException(nameof(selectivePressure)); // Stop this path and report the exception instead of returning a partial result.
         } // Keep the validation failure inside the guard condition.
@@ -119,14 +119,14 @@ public sealed class LinearRankingGeneticParentSelectionMethod<TSolution> :
                 weights, // Use the configured weight data when determining the next selection.
                 random); // Continue sampling from the stream supplied by the caller.
 
-        return ranked[rankedIndex];
+        return ranked[rankedIndex]; // Return the result of this expression to the caller.
     } // Return the selected item or outcome before the caller applies the next update.
 } // End the scope of the members that make up LinearRankingGeneticParentSelectionMethod.
 
 /// <summary>
 /// Exponential rank selection with weights exp(-decay * rank), rank zero being best.
 /// </summary>
-public sealed class ExponentialRankingGeneticParentSelectionMethod<TSolution> :
+public sealed class ExponentialRankingGeneticParentSelectionMethod<TSolution> : // Keep the state and operations for ExponentialRankingGeneticParentSelectionMethod together.
     IGeneticParentSelectionMethod<TSolution> // Provide the IGeneticParentSelectionMethod<TSolution> contract through this implementation.
 { // Keep the implementation and owned state for ExponentialRankingGeneticParentSelectionMethod within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
@@ -177,7 +177,7 @@ public sealed class ExponentialRankingGeneticParentSelectionMethod<TSolution> :
                 weights, // Use the configured weight data when determining the next selection.
                 random); // Continue sampling from the stream supplied by the caller.
 
-        return ranked[rankedIndex];
+        return ranked[rankedIndex]; // Return the result of this expression to the caller.
     } // Return the selected item or outcome before the caller applies the next update.
 } // End the scope of the members that make up ExponentialRankingGeneticParentSelectionMethod.
 
@@ -185,7 +185,7 @@ public sealed class ExponentialRankingGeneticParentSelectionMethod<TSolution> :
 /// Fitness-proportionate parent selection using explicit user-supplied non-negative weights.
 /// Objective values are never silently assumed to already be valid roulette-wheel fitnesses.
 /// </summary>
-public sealed class ExplicitFitnessProportionateGeneticParentSelectionMethod<TSolution> :
+public sealed class ExplicitFitnessProportionateGeneticParentSelectionMethod<TSolution> : // Keep the state and operations for ExplicitFitnessProportionateGeneticParentSelectionMethod together.
     IGeneticParentSelectionMethod<TSolution> // Provide the IGeneticParentSelectionMethod<TSolution> contract through this implementation.
 { // Keep the implementation and owned state for ExplicitFitnessProportionateGeneticParentSelectionMethod within this type.
     private readonly Func<GeneticPopulationMember<TSolution>,OptimizationSense,double> _weightSelector; // Keep the weight selector as state owned by this type.
@@ -240,7 +240,7 @@ public sealed class ExplicitFitnessProportionateGeneticParentSelectionMethod<TSo
     } // Return the selected item or outcome before the caller applies the next update.
 } // End the scope of the members that make up ExplicitFitnessProportionateGeneticParentSelectionMethod.
 
-internal static class GeneticSelectionUtilities
+internal static class GeneticSelectionUtilities // Keep the state and operations for GeneticSelectionUtilities together.
 { // Keep the implementation and owned state for GeneticSelectionUtilities within this type.
     public static void ValidatePopulation<TSolution>( // Check the supplied state or options before letting downstream operations use them.
         IReadOnlyList<GeneticPopulationMember<TSolution>> population, // Use the parent population supplied by the caller.
@@ -257,7 +257,7 @@ internal static class GeneticSelectionUtilities
         } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.
 
-    public static int[] RankBestFirst<TSolution>(
+    public static int[] RankBestFirst<TSolution>( // Expose the result of rank best first through the int[] contract.
         IReadOnlyList<GeneticPopulationMember<TSolution>> population, // Use the parent population supplied by the caller.
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     { // Prepare the local state needed to produce the result of RankBestFirst.
@@ -287,7 +287,7 @@ internal static class GeneticSelectionUtilities
         return indices; // Return the selected indices to the caller.
     } // End RankBestFirst after resolving its result or failure path.
 
-    public static int SampleWeights(
+    public static int SampleWeights( // Expose the result of sample weights through the int contract.
         IReadOnlyList<double> weights, // Use the configured weight data supplied by the caller.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Draw the values required by the sampling operation.

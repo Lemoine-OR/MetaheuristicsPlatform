@@ -11,7 +11,7 @@ namespace MetaheuristicsPlatform.Algorithms.Constructive; // Keep the following 
 /// is selected. Objective deltas are used when an exact evaluator is supplied; otherwise
 /// candidates are evaluated through reversible apply/evaluate/undo.
 /// </summary>
-public sealed class GreedyForwardPathRelinkingProcedure<
+public sealed class GreedyForwardPathRelinkingProcedure< // Keep the state and operations for GreedyForwardPathRelinkingProcedure together.
     TSolution, // Keep the implementation generic over TSolution.
     TMove, // Keep the implementation generic over TMove.
     TUndo, // Keep the implementation generic over TUndo.
@@ -40,7 +40,7 @@ public sealed class GreedyForwardPathRelinkingProcedure<
     } // Complete GreedyForwardPathRelinkingProcedure construction after its initialization steps.
 
     /// <inheritdoc />
-    public PathRelinkingProcedureResult<TSolution> Relink(
+    public PathRelinkingProcedureResult<TSolution> Relink( // Expose the result of relink through the PathRelinkingProcedureResult<TSolution> contract.
         in TSolution initiatingSolution, // Receive the initiating solution through the TSolution contract.
         double initiatingFitness, // Receive the initiating fitness through the double contract.
         in TSolution guidingSolution, // Receive the guiding solution through the TSolution contract.
@@ -84,7 +84,7 @@ public sealed class GreedyForwardPathRelinkingProcedure<
         long candidateEvaluations = 0; // Initialize the number of candidate objective calls before accumulating contributions.
 
         while (currentDistance > 0 && // Recheck the continuation condition before performing another pass.
-               pathSteps < maximumPathSteps)
+               pathSteps < maximumPathSteps) // Finish the continuation test before attempting the next pass.
         { // Perform one pass while the loop condition still permits progress.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
@@ -119,7 +119,7 @@ public sealed class GreedyForwardPathRelinkingProcedure<
                 StoppingDecision probeStop = // Keep the probe stop local to the operation that uses it below.
                     context.EvaluateStopping(); // Use the result of EvaluateStopping as the probe stop for subsequent work.
 
-                if (probeStop.ShouldStop)
+                if (probeStop.ShouldStop) // Use the configured stopping decision before performing more search work.
                 { // Honor the current stop decision before attempting more search work.
                     return new PathRelinkingProcedureResult<TSolution>( // Package this path's result using PathRelinkingProcedureResult<TSolution>.
                         best, // Pass the best solution retained so far to PathRelinkingProcedureResult<TSolution>.
@@ -194,14 +194,14 @@ public sealed class GreedyForwardPathRelinkingProcedure<
             StoppingDecision stepStop = // Keep the step stop local to the operation that uses it below.
                 context.EvaluateStopping(); // Use the result of EvaluateStopping as the step stop for subsequent work.
 
-            if (stepStop.ShouldStop)
+            if (stepStop.ShouldStop) // Use the configured stopping decision before performing more search work.
             { // Honor the current stop decision before attempting more search work.
                 return new PathRelinkingProcedureResult<TSolution>( // Package this path's result using PathRelinkingProcedureResult<TSolution>.
                     best, // Pass the best solution retained so far to PathRelinkingProcedureResult<TSolution>.
                     bestFitness, // Pass the best objective recorded so far to PathRelinkingProcedureResult<TSolution>.
                     pathSteps, // Supply pathSteps as input 3 to PathRelinkingProcedureResult<TSolution>.
                     candidateEvaluations, // Pass the number of candidate objective calls to PathRelinkingProcedureResult<TSolution>.
-                    currentDistance == 0,
+                    currentDistance == 0, // Supply the PathRelinkingProcedureResult<TSolution> instance constructed for this argument.
                     stepStop); // Supply stepStop as input 6 to PathRelinkingProcedureResult<TSolution>.
             } // Keep the termination handling within the positive stop branch.
         } // Return to the condition before attempting another pass.
@@ -211,14 +211,14 @@ public sealed class GreedyForwardPathRelinkingProcedure<
             bestFitness, // Pass the best objective recorded so far to PathRelinkingProcedureResult<TSolution>.
             pathSteps, // Supply pathSteps as input 3 to PathRelinkingProcedureResult<TSolution>.
             candidateEvaluations, // Pass the number of candidate objective calls to PathRelinkingProcedureResult<TSolution>.
-            currentDistance == 0,
+            currentDistance == 0, // Supply the PathRelinkingProcedureResult<TSolution> instance constructed for this argument.
             StoppingDecision.Continue( // Use the value computed by Continue as an input to PathRelinkingProcedureResult<TSolution>.
                 currentDistance == 0 // Select the argument value according to the condition of this call path.
                     ? "PathRelinkingReachedGuide" // Use this value when the preceding condition holds.
                     : "MaximumPathSteps")); // Use this alternative when the preceding condition fails.
     } // End Relink after resolving its result or failure path.
 
-    private int GetValidatedDistance(
+    private int GetValidatedDistance( // Expose the result of get validated distance through the int contract.
         in TSolution first, // Receive the first through the TSolution contract.
         in TSolution second, // Receive the second through the TSolution contract.
         IOptimizationProblem<TSolution> problem) // Use the problem definition supplied by the caller.
@@ -238,7 +238,7 @@ public sealed class GreedyForwardPathRelinkingProcedure<
         return distance; // Return the distance after accumulating the contributions from the compared inputs.
     } // End the lookup after resolving the requested value or its failure path.
 
-    private double EvaluateCandidate(
+    private double EvaluateCandidate( // Expose the result of evaluate candidate through the double contract.
         IOptimizationProblem<TSolution> problem, // Use the problem definition supplied by the caller.
         ref TSolution solution, // Allow this operation to update the caller's incumbent solution reference or value.
         double currentFitness, // Receive the recorded score of the current candidate before proposing an update.

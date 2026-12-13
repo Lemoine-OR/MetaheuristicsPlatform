@@ -7,7 +7,7 @@ using MetaheuristicsPlatform.Random; // Use the platform abstraction for control
 namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Ibea; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multiobjective.Ibea namespace.
 /// <summary>Implements Indicator-Based Evolutionary Algorithm for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous native multiobjective Pareto optimization</remarks>
-public sealed class IbeaOptimizer : IMultiobjectiveOptimizer<IbeaParameters>
+public sealed class IbeaOptimizer : IMultiobjectiveOptimizer<IbeaParameters> // Provide the IMultiobjectiveOptimizer<IbeaParameters> contract through IbeaOptimizer.
 { // Keep the implementation and owned state for IbeaOptimizer within this type.
     private const int MaximumCachedPopulation = 256; // Keep the maximum cached population as state owned by this type.
 
@@ -59,7 +59,7 @@ public sealed class IbeaOptimizer : IMultiobjectiveOptimizer<IbeaParameters>
             } // Return to the condition before attempting another pass.
             population.AddRange(children); // Append the supplied group of entries in one operation.
             if (problem is ContinuousMultiobjectiveOptimizationProblem standardProblem && // Require all the stated predicates before taking this branch.
-                population.Count <= MaximumCachedPopulation)
+                population.Count <= MaximumCachedPopulation) // Require this additional predicate before entering the guarded branch.
             { // Apply the case selected by the size of the inputs or current state.
                 TrimWithCachedContributions( // Perform the trim with cached contributions operation before continuing with this path.
                     population, parameters.PopulationSize, standardProblem.ObjectiveSenses, parameters.Kappa); // Pass the parent population to TrimWithCachedContributions.
@@ -79,7 +79,7 @@ public sealed class IbeaOptimizer : IMultiobjectiveOptimizer<IbeaParameters>
             MultiobjectiveToolkit.ResultFront(population, problem.ObjectiveSenses), // Use the value computed by ResultFront as an input to MultiobjectiveOptimizationResult.
             evaluations, parameters.MaximumGenerations, seed); // Pass the objective-evaluation count to MultiobjectiveOptimizationResult.
     } // End the run after its result or stopping path has been resolved.
-    private static void AssignFitness(
+    private static void AssignFitness( // Perform assign fitness using the supplied inputs.
         IReadOnlyList<MoCandidate> population, // Use the parent population supplied by the caller.
         IReadOnlyList<OptimizationSense> senses, // Carry one optimization direction per objective coordinate.
         double kappa) // Receive the kappa through the double contract.
@@ -95,7 +95,7 @@ public sealed class IbeaOptimizer : IMultiobjectiveOptimizer<IbeaParameters>
             population[i].Fitness = sum; // Update the fitness on the existing instance.
         } // Finish the current indexed update before advancing i.
     } // Return control to the caller after AssignFitness completes.
-    private static void TrimWithCachedContributions(
+    private static void TrimWithCachedContributions( // Perform trim with cached contributions using the supplied inputs.
         List<MoCandidate> population, // Use the parent population supplied by the caller.
         int targetCount, // Use the caller's target count to scope this operation.
         IReadOnlyList<OptimizationSense> senses, // Carry one optimization direction per objective coordinate.
@@ -169,7 +169,7 @@ public sealed class IbeaOptimizer : IMultiobjectiveOptimizer<IbeaParameters>
         return Math.Exp(-indicator / kappa); // Return the result produced by Exp directly to the caller.
     } // Complete the calculation before returning to the surrounding algorithm.
 
-    private static MoCandidate IndicatorTournament(IReadOnlyList<MoCandidate> population, IRandomSource random)
+    private static MoCandidate IndicatorTournament(IReadOnlyList<MoCandidate> population, IRandomSource random) // Expose the result of indicator tournament through the MoCandidate contract.
     { // Prepare the local state needed to produce the result of IndicatorTournament.
         MoCandidate a = population[random.NextInt32(population.Count)]; // Keep the a local to the operation that uses it below.
         MoCandidate b = population[random.NextInt32(population.Count)]; // Keep the b local to the operation that uses it below.

@@ -5,7 +5,7 @@ namespace MetaheuristicsPlatform.Algorithms.HarmonySearch; // Group the methods 
 /// <summary>
 /// Parameters of the canonical Harmony Search algorithm of Geem, Kim and Loganathan.
 /// </summary>
-public sealed class HarmonySearchParameters : IMetaheuristicParameters
+public sealed class HarmonySearchParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through HarmonySearchParameters.
 { // Keep the implementation and owned state for HarmonySearchParameters within this type.
     /// <summary>Gets the number of harmonies stored in Harmony Memory (HMS).</summary>
     public int HarmonyMemorySize { get; init; } = 20; // Gets the number of harmonies stored in Harmony Memory (HMS).
@@ -52,7 +52,7 @@ public sealed class HarmonySearchParameters : IMetaheuristicParameters
             nameof(PitchAdjustmentRate)); // Use the value computed by nameof as an input to ValidateProbability.
 
         if (!double.IsFinite(PitchAdjustmentBandwidth) || // Reject the invalid input or state before the remaining operation can use it.
-            PitchAdjustmentBandwidth < 0.0)
+            PitchAdjustmentBandwidth < 0.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(PitchAdjustmentBandwidth), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
@@ -66,8 +66,8 @@ public sealed class HarmonySearchParameters : IMetaheuristicParameters
         string parameterName) // Receive the parameter name through the string contract.
     { // Check the preconditions handled by ValidateProbability.
         if (!double.IsFinite(value) || // Reject the invalid input or state before the remaining operation can use it.
-            value < 0.0 ||
-            value > 1.0)
+            value < 0.0 || // Allow this condition as an alternative to the preceding predicate.
+            value > 1.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 parameterName, // Supply parameterName as input 1 to ArgumentOutOfRangeException.

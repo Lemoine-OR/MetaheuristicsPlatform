@@ -111,18 +111,18 @@ public sealed class ClonedTrajectoryStepExecutorTests // Group the scenarios tha
             .Instance // Read or invoke the instance member on the value produced above.
             .Create(456UL); // Read or invoke the create member on the value produced above.
 
-    private readonly record struct IntSolution(
+    private readonly record struct IntSolution( // Keep the supplied values together in the IntSolution record.
         int Value); // Receive the value through the int contract.
 
-    private readonly record struct AddMove(
+    private readonly record struct AddMove( // Keep the supplied values together in the AddMove record.
         int Delta); // Receive the delta through the int contract.
 
-    private sealed class AddMoveOperator :
-        IMoveOperator<
+    private sealed class AddMoveOperator : // Keep the fixture inputs and operations supplied by AddMoveOperator together.
+        IMoveOperator< // Supply the type arguments used by IMoveOperator.
             IntSolution, // Bind IMoveOperator's generic slot 1 to IntSolution.
             AddMove> // Bind IMoveOperator's generic slot 2 to AddMove.
     { // Keep scenario setup and checks for AddMoveOperator together.
-        public void Apply(
+        public void Apply( // Apply the selected operation to the supplied candidate or search state.
             ref IntSolution solution, // Allow this operation to update the solution representation in the caller.
             in AddMove move) // Receive the move through the AddMove contract.
         { // Apply the proposed operation to the supplied candidate or state.
@@ -133,8 +133,8 @@ public sealed class ClonedTrajectoryStepExecutorTests // Group the scenarios tha
         } // End the update before the surrounding search consumes the resulting state.
     } // End the fixture scope for AddMoveOperator.
 
-    private sealed class AddMoveDeltaEvaluator :
-        IMoveObjectiveDeltaEvaluator<
+    private sealed class AddMoveDeltaEvaluator : // Keep the fixture inputs and operations supplied by AddMoveDeltaEvaluator together.
+        IMoveObjectiveDeltaEvaluator< // Supply the type arguments used by IMoveObjectiveDeltaEvaluator.
             IntSolution, // Bind IMoveObjectiveDeltaEvaluator's generic slot 1 to IntSolution.
             AddMove> // Bind IMoveObjectiveDeltaEvaluator's generic slot 2 to AddMove.
     { // Keep scenario setup and checks for AddMoveDeltaEvaluator together.

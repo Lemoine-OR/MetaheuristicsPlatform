@@ -134,7 +134,7 @@ public sealed class ContinuousCrossEntropyTests // Group the scenarios that exer
                     new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
                     new OptimizationOptions { Seed = 3UL }, // Control the input random stream so repeated runs can be compared.
                     cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
-                        TestContext.Current.CancellationToken));
+                        TestContext.Current.CancellationToken)); // Apply Throws at this point before continuing.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -164,7 +164,7 @@ public sealed class ContinuousCrossEntropyTests // Group the scenarios that exer
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
     private static ContinuousOptimizationProblem // Construct the sphere consumed by the caller.
-        CreateSphere(int dimension) =>
+        CreateSphere(int dimension) => // Expose the result of create sphere through the ContinuousOptimizationProblem contract.
         new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 dimension, // Pass the number of decision coordinates to Uniform.

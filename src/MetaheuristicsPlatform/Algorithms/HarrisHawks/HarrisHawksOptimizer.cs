@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Algorithms.HarrisHawks; // Keep the following t
 
 /// <summary>Implements Harris Hawks Optimization for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous derivative-free optimization using surprise-pounce exploration, besiege modes and Levy rapid dives</remarks>
-public sealed class HarrisHawksOptimizer :
+public sealed class HarrisHawksOptimizer : // Keep the state and operations for HarrisHawksOptimizer together.
     IMetaheuristic<double[], HarrisHawksOptimizerParameters> // Provide the IMetaheuristic<double[], HarrisHawksOptimizerParameters> contract through this implementation.
 { // Keep the implementation and owned state for HarrisHawksOptimizer within this type.
     private const double MantegnaSigmaBeta15 = // Keep the mantegna sigma beta15 as state owned by this type.
@@ -137,7 +137,7 @@ public sealed class HarrisHawksOptimizer :
                 double e0 = 2.0 * context.Random.NextDouble() - 1.0; // Keep the e0 local to the operation that uses it below.
                 double escapingEnergy = e1 * e0; // Keep the escaping energy local to the operation that uses it below.
                 double absoluteEnergy = Math.Abs(escapingEnergy); // Keep the absolute energy local to the operation that uses it below.
-                double candidateObjective;
+                double candidateObjective; // Reserve the local candidate objective for the value established below.
 
                 if (absoluteEnergy >= 1.0) // Enter this case when the value reaches the upper side of the comparison boundary.
                 { // Keep the work that requires this condition separate from its alternative.
@@ -203,7 +203,7 @@ public sealed class HarrisHawksOptimizer :
                         Array.Copy(candidate, hawks[i], dimension); // Perform the copy operation before continuing with this path.
                         objectives[i] = candidateObjective; // Write the indexed entry from the objective coordinates into its indexed slot.
                     } // Finish the selected case before the common continuation.
-                    else if (r >= 0.5)
+                    else if (r >= 0.5) // Complete the comparison against the applicable boundary before choosing the branch.
                     { // Keep the work that requires this condition separate from its alternative.
                         double jumpStrength = // Keep the jump strength local to the operation that uses it below.
                             2.0 * // Use this value as a factor in the product.
@@ -264,9 +264,9 @@ public sealed class HarrisHawksOptimizer :
                         rapidDiveEvaluations++; // Advance the rapid dive evaluations after processing the current value.
 
                         StoppingDecision firstDiveStop = context.EvaluateStopping( // Keep the first dive stop local to the operation that uses it below.
-                            state with { RapidDiveEvaluations = rapidDiveEvaluations });
+                            state with { RapidDiveEvaluations = rapidDiveEvaluations }); // Finish establishing the local first dive stop before using it below.
 
-                        if (firstDiveStop.ShouldStop)
+                        if (firstDiveStop.ShouldStop) // Use the configured stopping decision before performing more search work.
                             return context.Complete(firstDiveStop, state); // Finalize optimization through the shared context so its accounting is retained.
 
                         if (problem.Sense.IsBetter(candidateObjective, objectives[i])) // Use the predicate's outcome to decide whether to enter the guarded work.
@@ -300,7 +300,7 @@ public sealed class HarrisHawksOptimizer :
                 } // Finish the alternative path before continuing.
 
                 state = state with // Update the current algorithm state for the current search step.
-                {
+                { // Select the fields overridden in the next snapshot.
                     RapidDiveEvaluations = rapidDiveEvaluations // Set the constructed object's rapid dive evaluations before using it.
                 }; // Complete the initialized value before exposing it to subsequent work.
 
@@ -333,7 +333,7 @@ public sealed class HarrisHawksOptimizer :
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
     } // End the run after its result or stopping path has been resolved.
 
-    private static double LevyStep(IRandomSource random)
+    private static double LevyStep(IRandomSource random) // Expose the result of levy step through the double contract.
     { // Prepare the local state needed to produce the result of LevyStep.
         double u = MantegnaSigmaBeta15 * StandardNormal(random); // Keep the u local to the operation that uses it below.
         double v = StandardNormal(random); // Keep the v local to the operation that uses it below.
@@ -341,14 +341,14 @@ public sealed class HarrisHawksOptimizer :
         return u / denominator; // Return the computed value without retaining local intermediate state.
     } // End LevyStep after resolving its result or failure path.
 
-    private static double StandardNormal(IRandomSource random)
+    private static double StandardNormal(IRandomSource random) // Expose the result of standard normal through the double contract.
     { // Prepare the local state needed to produce the result of StandardNormal.
         double u1 = Math.Max(random.NextDouble(), 1e-15); // Keep the u1 local to the operation that uses it below.
         double u2 = random.NextDouble(); // Keep the u2 local to the operation that uses it below.
         return Math.Sqrt(-2.0 * Math.Log(u1)) * Math.Cos(2.0 * Math.PI * u2); // Return the computed value without retaining local intermediate state.
     } // End StandardNormal after resolving its result or failure path.
 
-    private static void MeanPosition(double[][] population, double[] destination)
+    private static void MeanPosition(double[][] population, double[] destination) // Perform mean position using the supplied inputs.
     { // Limit intermediate state for MeanPosition to the current operation.
         Array.Clear(destination, 0, destination.Length); // Discard the previous contents before this storage is reused.
 

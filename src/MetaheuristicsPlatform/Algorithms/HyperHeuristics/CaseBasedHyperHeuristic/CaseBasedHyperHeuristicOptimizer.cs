@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.CaseBasedHyperHeuris
 
 /// <summary>Implements Case-Based Heuristic Selection for the platform.</summary>
 /// <remarks>Catalog applicability: Reusable cross-domain heuristic selection and adaptive operator control</remarks>
-public sealed class CaseBasedHyperHeuristicOptimizer :
+public sealed class CaseBasedHyperHeuristicOptimizer : // Keep the state and operations for CaseBasedHyperHeuristicOptimizer together.
     IHyperHeuristicOptimizer<CaseBasedHyperHeuristicParameters> // Provide the IHyperHeuristicOptimizer<CaseBasedHyperHeuristicParameters> contract through this implementation.
 { // Keep the implementation and owned state for CaseBasedHyperHeuristicOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -101,11 +101,11 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
             best, trace, evaluations, parameters.MaximumIterations, seed); // Pass the best solution retained so far to Result.
     } // End the run after its result or stopping path has been resolved.
 
-    private static int RetrieveCase(IReadOnlyList<CaseRecord> cases, IReadOnlyList<double> features, int count, IRandomSource random)
+    private static int RetrieveCase(IReadOnlyList<CaseRecord> cases, IReadOnlyList<double> features, int count, IRandomSource random) // Expose the result of retrieve case through the int contract.
     { // Prepare the local state needed to produce the result of RetrieveCase.
         if (cases.Count == 0) return random.NextInt32(count); // Apply the case that requires these values to match.
         return cases.OrderBy(x => HyperHeuristicToolkit.FeatureDistance(x.Features, features)).ThenByDescending(x => x.Reward).First().HeuristicIndex; // Expose the resulting heuristic index to the caller.
     } // End RetrieveCase after resolving its result or failure path.
 
-    private sealed record CaseRecord(double[] Features, int HeuristicIndex, double Reward);
+    private sealed record CaseRecord(double[] Features, int HeuristicIndex, double Reward); // Group the inputs or result fields represented by CaseRecord.
 } // End the scope of the members that make up CaseBasedHyperHeuristicOptimizer.

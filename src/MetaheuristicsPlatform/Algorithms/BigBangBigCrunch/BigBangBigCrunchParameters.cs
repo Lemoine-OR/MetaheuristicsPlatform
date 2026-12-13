@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.BigBangBigCrunch; // Keep the following types in the MetaheuristicsPlatform.Algorithms.BigBangBigCrunch namespace.
 
 /// <summary>Defines the settings passed to the Big Bang Big Crunch implementation.</summary>
-public sealed class BigBangBigCrunchParameters : IMetaheuristicParameters
+public sealed class BigBangBigCrunchParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through BigBangBigCrunchParameters.
 { // Keep the implementation and owned state for BigBangBigCrunchParameters within this type.
     /// <summary>Gets the configured population size for the search.</summary>
     public int PopulationSize { get; init; } = 30; // Pass the configured population budget to the algorithm.

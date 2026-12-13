@@ -3,9 +3,9 @@ using MetaheuristicsPlatform.Random; // Use the platform abstraction for control
 
 namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies; // Keep the following types in the MetaheuristicsPlatform.Algorithms.PSO.Topologies namespace.
 
-internal static class PsoTopologyUtilities
+internal static class PsoTopologyUtilities // Keep the state and operations for PsoTopologyUtilities together.
 { // Keep the implementation and owned state for PsoTopologyUtilities within this type.
-    internal static void AddOptionalSelfLoops(
+    internal static void AddOptionalSelfLoops( // Perform add optional self loops using the supplied inputs.
         UndirectedGraphBuilder builder, // Receive the builder through the UndirectedGraphBuilder contract.
         bool includeSelf) // Receive the include self through the bool contract.
     { // Limit intermediate state for AddOptionalSelfLoops to the current operation.

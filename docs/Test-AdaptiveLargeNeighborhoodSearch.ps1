@@ -27,7 +27,7 @@ if ([version]([string]$version.version) -lt [version]"0.53.0") { # Check the rep
     throw "Adaptive Large Neighborhood Search validation: expected repository version 0.53.0 or later." # Report that the repository version does not meet the validation requirement.
 } # Continue only for a repository version supported by this check.
 
-foreach ($relative in @(
+foreach ($relative in @( # Gather the selected values as an array, even when there are zero or one results.
     "src\MetaheuristicsPlatform\Algorithms\AdaptiveLargeNeighborhoodSearch\AdaptiveLargeNeighborhoodSearchOptimizer.cs", # Identify the source or generated artifact consumed by this operation.
     "src\MetaheuristicsPlatform\Algorithms\AdaptiveLargeNeighborhoodSearch\AdaptiveLargeNeighborhoodSearchParameters.cs", # Identify the source or generated artifact consumed by this operation.
     "src\MetaheuristicsPlatform\Algorithms\AdaptiveLargeNeighborhoodSearch\AdaptiveLargeNeighborhoodSearchOperators.cs", # Identify the source or generated artifact consumed by this operation.
@@ -65,7 +65,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "context.EvaluateStopping(", # Keep this text entry in the order expected by its consumer.
     "context.CompleteIteration(", # Keep this text entry in the order expected by its consumer.
     "MaximumAdaptiveLargeNeighborhoodSearchIterations" # Keep this text entry in the order expected by its consumer.
-)) {
+)) { # Finish establishing the input list before visiting its entries.
     if (-not $source.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Adaptive Large Neighborhood Search validation: implementation marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
@@ -80,7 +80,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "AdaptiveLargeNeighborhoodAdaptation.UpdateWeight(", # Keep this text entry in the order expected by its consumer.
     "SegmentUpdateCount", # Keep this text entry in the order expected by its consumer.
     "parameters.SegmentLength" # Keep this text entry in the order expected by its consumer.
-)) {
+)) { # Finish establishing the input list before visiting its entries.
     if (-not $selection.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Adaptive Large Neighborhood Search validation: canonical selection marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
@@ -96,7 +96,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "parameters.GlobalBestReward", # Keep this text entry in the order expected by its consumer.
     "parameters.ImprovingReward", # Keep this text entry in the order expected by its consumer.
     "parameters.AcceptedReward" # Keep this text entry in the order expected by its consumer.
-)) {
+)) { # Finish establishing the input list before visiting its entries.
     if (-not $adaptation.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Adaptive Large Neighborhood Search validation: adaptation marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
@@ -110,7 +110,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "Math.Pow(", # Keep this text entry in the order expected by its consumer.
     "Math.Exp(", # Keep this text entry in the order expected by its consumer.
     "random.NextDouble()" # Keep this text entry in the order expected by its consumer.
-)) {
+)) { # Finish establishing the input list before visiting its entries.
     if (-not $acceptance.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Adaptive Large Neighborhood Search validation: acceptance marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
@@ -119,7 +119,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
 $references = # Set the references for the operations that follow.
     Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\AdaptiveLargeNeighborhoodSearch\AdaptiveLargeNeighborhoodSearchReferences.cs" # Compute the value assigned to the references.
 
-foreach ($doi in @(
+foreach ($doi in @( # Gather the selected values as an array, even when there are zero or one results.
     "10.1287/trsc.1050.0135", # Provide the recorded publication DOI for the current documentation entry.
     "10.1016/j.cor.2005.09.012" # Provide the recorded publication DOI for the current documentation entry.
 )) { # Finish collecting the input list before processing its entries.
@@ -143,7 +143,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "private sealed class CountingRandomSource", # Keep this text entry in the order expected by its consumer.
     "public ulong NextUInt64()", # Keep this text entry in the order expected by its consumer.
     "public void Fill(" # Keep this text entry in the order expected by its consumer.
-)) {
+)) { # Finish establishing the input list before visiting its entries.
     if (-not $tests.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Adaptive Large Neighborhood Search validation: focused test marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
@@ -186,7 +186,7 @@ $components = # Set the components for the operations that follow.
     (Read-Utf8 "docs\adaptive-large-neighborhood-search-component-catalog.json") | # Compute the value assigned to the components.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
-if ([int]$components.implementedCount -ne 4 -or
+if ([int]$components.implementedCount -ne 4 -or # Choose this case from the comparison with the expected value.
     [int]$components.reviewedDeferredCount -ne 3) { # Allow this alternative to satisfy the check.
     throw "Adaptive Large Neighborhood Search validation: component counts are incorrect." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.

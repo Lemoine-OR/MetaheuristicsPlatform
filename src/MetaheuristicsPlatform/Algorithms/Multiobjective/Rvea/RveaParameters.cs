@@ -1,7 +1,7 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Rvea; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multiobjective.Rvea namespace.
 /// <summary>Defines the settings passed to the Rvea implementation.</summary>
-public sealed class RveaParameters : IMetaheuristicParameters
+public sealed class RveaParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through RveaParameters.
 { // Keep the implementation and owned state for RveaParameters within this type.
     /// <summary>Gets the configured population size for the search.</summary>
     public int PopulationSize { get; init; } = 100; // Pass the configured population budget to the algorithm.

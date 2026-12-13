@@ -17,7 +17,7 @@ function Read-Utf8([string]$Relative) { # Resolve an input relative to the confi
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 } # Return to the caller after decoding the requested file.
 
-function Require-Contains(
+function Require-Contains( # Declare the inputs for the Require-Contains helper.
     [string]$Relative,
     [string[]]$Markers) {
 
@@ -111,8 +111,8 @@ $ids = # Set the ids for the operations that follow.
     @($catalog.algorithms | # Compute the value assigned to the ids.
       ForEach-Object { [string]$_.id }) # Apply the following mapping to each pipeline input.
 
-if ($ids -notcontains
-    "guided-local-search-voudouris-tsang-1999") {
+if ($ids -notcontains # Apply the following work only when this condition is satisfied.
+    "guided-local-search-voudouris-tsang-1999") { # Finish the condition before entering the selected case.
     throw "v0.26 GLS validation: documentation catalog is missing GLS." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
@@ -123,7 +123,7 @@ if (@($catalog.algorithms).Count -lt 16) { # Check the number of matching entrie
 $readme = Read-Utf8 "README.md" # Set the readme for the operations that follow.
 foreach ($marker in @( # Check the required documentation markers one at a time.
     "guided-local-search-voudouris-tsang-1999"
-)) {
+)) { # Finish establishing the input list before visiting its entries.
     if (-not $readme.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "v0.26 GLS validation: README is missing '$marker'." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.

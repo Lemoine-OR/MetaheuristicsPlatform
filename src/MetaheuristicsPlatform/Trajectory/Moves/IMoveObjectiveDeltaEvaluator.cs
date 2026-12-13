@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Trajectory.Moves; // Keep the following types i
 /// Returning true promises that candidateObjective is the exact objective that a full
 /// evaluation would return after applying the move.
 /// </remarks>
-public interface IMoveObjectiveDeltaEvaluator<TSolution, TMove>
+public interface IMoveObjectiveDeltaEvaluator<TSolution, TMove> // Define the contract that implementations of IMoveObjectiveDeltaEvaluator must supply.
 { // Keep the implementation and owned state for IMoveObjectiveDeltaEvaluator within this type.
     /// <summary>Attempts to evaluate the proposed point through the pre-move state.</summary>
     /// <param name="solution">Current solution. The evaluator must preserve its state.</param>

@@ -19,7 +19,7 @@ namespace MetaheuristicsPlatform.Algorithms.AdaptiveLargeNeighborhoodSearch; // 
 /// <param name="AcceptedCandidates">Number of candidates recorded as accepted.</param>
 /// <param name="RejectedCandidates">Number of candidates recorded as rejected.</param>
 /// <param name="SegmentWeightUpdates">Number of segment-level weight updates.</param>
-public readonly record struct AdaptiveLargeNeighborhoodSearchState(
+public readonly record struct AdaptiveLargeNeighborhoodSearchState( // Keep the supplied values together in the AdaptiveLargeNeighborhoodSearchState record.
     int IterationsCompleted, // Number of completed iterations.
     int Segment, // Current adaptation segment index.
     int IterationInSegment, // Position of the current iteration within its adaptation segment.

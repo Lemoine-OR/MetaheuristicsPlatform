@@ -41,27 +41,27 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "return 0.5", # Keep this text entry in the order expected by its consumer.
     "searchSpace.Clamp(", # Keep this text entry in the order expected by its consumer.
     "MaximumAdvancedParameterSettingFreeHarmonySearchIterationImprovisations" # Keep this text entry in the order expected by its consumer.
-)) {
-    if (-not $optimizer.Contains($marker) -and
+)) { # Finish establishing the input list before visiting its entries.
+    if (-not $optimizer.Contains($marker) -and # Check the presence of the expected marker in the selected input.
         -not $parameters.Contains($marker)) { # Require this condition in addition to the preceding check.
         throw "Iteration APSF-HS validation: implementation marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
-foreach ($forbidden in @(
+foreach ($forbidden in @( # Gather the selected values as an array, even when there are zero or one results.
     "ParameterSettingFreeHarmonySearchOperationType", # Keep this text entry in the order expected by its consumer.
     "operationTypeMemory", # Keep this text entry in the order expected by its consumer.
     "TargetObjective", # Keep this text entry in the order expected by its consumer.
     "LossStart", # Keep this text entry in the order expected by its consumer.
     "LossObjective" # Keep this text entry in the order expected by its consumer.
 )) { # Finish collecting the input list before processing its entries.
-    if ($optimizer.Contains($forbidden) -or
+    if ($optimizer.Contains($forbidden) -or # Check the presence of the expected marker in the selected input.
         $parameters.Contains($forbidden)) { # Look for the expected text or key in the selected input.
         throw "Iteration APSF-HS validation: forbidden cross-scheme marker '$forbidden' detected." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
 } # Finish the per-entry work before advancing the enumeration.
 
-foreach ($testMarker in @(
+foreach ($testMarker in @( # Gather the selected values as an array, even when there are zero or one results.
     "PublishedHmcrEquationIsMatched", # Keep this text entry in the order expected by its consumer.
     "PublishedParEquationIsMatched", # Keep this text entry in the order expected by its consumer.
     "HmcrIncreasesWithIteration", # Keep this text entry in the order expected by its consumer.
@@ -105,7 +105,7 @@ if ([string]$entry.doi -ne "10.3390/app10072586") { # Check the stated validatio
     throw "Iteration APSF-HS validation: DOI mismatch." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
-if ($page.Contains('\\f') -or
+if ($page.Contains('\\f') -or # Check the presence of the expected marker in the selected input.
     $page.Contains('\\begin') -or # Look for the expected text or key in the selected input.
     $page.Contains('\\end')) { # Look for the expected text or key in the selected input.
     throw "Iteration APSF-HS validation: doubled Doxygen/TeX escaping detected." # Report the missing marker so the affected input can be identified.
@@ -119,7 +119,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "right-hand dimensional limit", # Keep this text entry in the order expected by its consumer.
     "object-dependent adaptive bandwidth method is possible only", # Keep this text entry in the order expected by its consumer.
     "no Operation Type Matrix" # Keep this text entry in the order expected by its consumer.
-)) {
+)) { # Finish establishing the input list before visiting its entries.
     if (-not $page.Contains($marker)) { # Treat a missing required marker as a validation failure.
         throw "Iteration APSF-HS validation: page marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.

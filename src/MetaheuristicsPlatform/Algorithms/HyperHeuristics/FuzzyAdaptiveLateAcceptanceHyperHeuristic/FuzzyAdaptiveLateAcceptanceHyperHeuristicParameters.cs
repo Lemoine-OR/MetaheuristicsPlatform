@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.FuzzyAdaptiveLateAcceptanceHyperHeuristic; // Keep the following types in the MetaheuristicsPlatform.Algorithms.HyperHeuristics.FuzzyAdaptiveLateAcceptanceHyperHeuristic namespace.
 
 /// <summary>Defines the settings passed to the Fuzzy Adaptive Late Acceptance Hyper Heuristic implementation.</summary>
-public sealed class FuzzyAdaptiveLateAcceptanceHyperHeuristicParameters : IMetaheuristicParameters
+public sealed class FuzzyAdaptiveLateAcceptanceHyperHeuristicParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through FuzzyAdaptiveLateAcceptanceHyperHeuristicParameters.
 { // Keep the implementation and owned state for FuzzyAdaptiveLateAcceptanceHyperHeuristicParameters within this type.
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 400; // Expose the iteration budget used by the search loop.

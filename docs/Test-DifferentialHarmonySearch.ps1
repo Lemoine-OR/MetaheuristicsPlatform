@@ -23,7 +23,7 @@ foreach($marker in @( # Check each required content marker against the generated
     "scaleFactor = random.NextDouble()", # Keep this text entry in the order expected by its consumer.
     "Minimize", # Keep this text entry in the order expected by its consumer.
     "maximization" # Keep this text entry in the order expected by its consumer.
-)){
+)){ # Finish establishing the input list before visiting its entries.
     if(-not $science.Contains([string]$marker)){ # Check that this source or generated artifact contains the required marker.
         throw "DHS validation: scientific marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
@@ -32,7 +32,7 @@ foreach($marker in @( # Check each required content marker against the generated
     "SupportsPublishedMinimizeOrMaximize", # Keep this text entry in the order expected by its consumer.
     "ScaleFactorIsUniformUnitInterval", # Keep this text entry in the order expected by its consumer.
     "FactoryCreatesScientificIdentity" # Keep this text entry in the order expected by its consumer.
-)){
+)){ # Finish establishing the input list before visiting its entries.
     if(-not $tests.Contains([string]$marker)){ # Check that this source or generated artifact contains the required marker.
         throw "DHS validation: focused test '$marker' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
@@ -40,7 +40,7 @@ foreach($marker in @( # Check each required content marker against the generated
 foreach($marker in @( # Check each required content marker against the generated documentation.
     "## API example","### Problem formulation","### Update equations / iterations", # Use this heading to identify and organize the associated documentation section.
     "### Assumptions","### Convergence conditions","### Scientific references" # Use this heading to identify and organize the associated documentation section.
-)){
+)){ # Finish establishing the input list before visiting its entries.
     if(-not $page.Contains($marker)){ # Check that this source or generated artifact contains the required marker.
         throw "DHS validation: page marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.

@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.Matheuristics.RINS; // Keep the foll
 
 /// <summary>Implements Relaxation Induced Neighborhood Search for the platform.</summary>
 /// <remarks>Catalog applicability: Generic MIP improvement with an incumbent, a relaxation solution and an exact subsolver.</remarks>
-public sealed class RinsMatheuristicOptimizer :
+public sealed class RinsMatheuristicOptimizer : // Keep the state and operations for RinsMatheuristicOptimizer together.
     IExactRepairMatheuristicOptimizer<RinsMatheuristicParameters> // Provide the IExactRepairMatheuristicOptimizer<RinsMatheuristicParameters> contract through this implementation.
 { // Keep the implementation and owned state for RinsMatheuristicOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -67,7 +67,7 @@ public sealed class RinsMatheuristicOptimizer :
         int relaxationSolves = 0; // Keep the relaxation solves local to the operation that uses it below.
         List<string> trace = new(parameters.MaximumIterations); // Reserve room for the recorded action trace using the configured iteration limit.
 
-        int iteration;
+        int iteration; // Reserve the local iteration for the value established below.
         for (iteration = 0; iteration < parameters.MaximumIterations; iteration++) // Index this pass using the configured iteration limit as its boundary.
         { // Enter the local work for Optimize.
             MatheuristicSolveResult relaxationResult = // Keep the relaxation result local to the operation that uses it below.
@@ -128,7 +128,7 @@ public sealed class RinsMatheuristicOptimizer :
             seed); // Pass the seed controlling the stochastic sequence to Result.
     } // End the run after its result or stopping path has been resolved.
 
-    private static IReadOnlyDictionary<int, double> BuildRinsFixings(
+    private static IReadOnlyDictionary<int, double> BuildRinsFixings( // Expose the result of build rins fixings through the IReadOnlyDictionary<int, double> contract.
         IExactRepairMatheuristicDomain domain, // Receive the domain through the IExactRepairMatheuristicDomain contract.
         MatheuristicPoint incumbent, // Use the incumbent solution supplied by the caller.
         MatheuristicPoint relaxation, // Receive the relaxation through the MatheuristicPoint contract.

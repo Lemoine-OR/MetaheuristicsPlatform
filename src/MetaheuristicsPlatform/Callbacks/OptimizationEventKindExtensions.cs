@@ -13,5 +13,5 @@ public static class OptimizationEventKindExtensions // Maps lifecycle event kind
             OptimizationEventKind.IterationCompleted => OptimizationCallbackEvents.IterationCompleted, // Supply the result associated with this explicit selector value.
             OptimizationEventKind.Completed => OptimizationCallbackEvents.Completed, // Supply the result associated with this explicit selector value.
             _ => throw new ArgumentOutOfRangeException(nameof(kind), kind, "Unsupported optimization event kind.") // Use this fallback for modes that have no more specific branch.
-        };
+        }; // Expose the result of to callback flag through the OptimizationCallbackEvents contract.
 } // End the scope of the members that make up OptimizationEventKindExtensions.

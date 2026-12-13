@@ -6,12 +6,12 @@ namespace MetaheuristicsPlatform.Algorithms.CMAES; // Keep the following types i
 /// Deterministic standard-normal sampler using the polar-free Box-Muller
 /// transform over the platform random source.
 /// </summary>
-internal sealed class CmaEsGaussianSampler
+internal sealed class CmaEsGaussianSampler // Keep the state and operations for CmaEsGaussianSampler together.
 { // Keep the implementation and owned state for CmaEsGaussianSampler within this type.
     private bool _hasSpare; // Keep the has spare as state owned by this type.
     private double _spare; // Keep the spare as state owned by this type.
 
-    public double Next(IRandomSource random)
+    public double Next(IRandomSource random) // Expose the result of next through the double contract.
     { // Prepare the local state needed to produce the result of Next.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
@@ -31,10 +31,10 @@ internal sealed class CmaEsGaussianSampler
 
         if (!double.IsFinite(u1) || // Reject the invalid input or state before the remaining operation can use it.
             !double.IsFinite(u2) || // Allow this alternative condition to satisfy the check.
-            u1 <= 0.0 ||
-            u1 > 1.0 ||
-            u2 < 0.0 ||
-            u2 >= 1.0)
+            u1 <= 0.0 || // Allow this condition as an alternative to the preceding predicate.
+            u1 > 1.0 || // Allow this condition as an alternative to the preceding predicate.
+            u2 < 0.0 || // Allow this condition as an alternative to the preceding predicate.
+            u2 >= 1.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "The random source returned an invalid uniform variate."); // Supply this fixed value at argument 1 of InvalidOperationException.
@@ -57,7 +57,7 @@ internal sealed class CmaEsGaussianSampler
         return first; // Pass the resulting first back to the caller.
     } // End Next after resolving its result or failure path.
 
-    public void Fill(
+    public void Fill( // Perform fill using the supplied inputs.
         IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         Span<double> destination) // Receive the destination through the Span<double> contract.
     { // Limit intermediate state for Fill to the current operation.

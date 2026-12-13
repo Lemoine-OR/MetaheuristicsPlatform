@@ -60,21 +60,21 @@ public sealed class NovelGlobalHarmonySearchTests // Group the scenarios that ex
         Assert.DoesNotContain( // Check that the excluded evidence is absent from the returned sequence or text.
             names, // Supply names as input 1 to DoesNotContain.
             name => // Supply a callback that the enclosing operation invokes with its current input.
-                name.Contains(
+                name.Contains( // Supply the final input to Contains before using its outcome.
                     "HarmonyMemoryConsiderationRate", // Supply the fixture text expected by Contains.
                     StringComparison.OrdinalIgnoreCase)); // Use StringComparison's ordinal ignore case as an input to Contains.
 
         Assert.DoesNotContain( // Check that the excluded evidence is absent from the returned sequence or text.
             names, // Supply names as input 1 to DoesNotContain.
             name => // Supply a callback that the enclosing operation invokes with its current input.
-                name.Contains(
+                name.Contains( // Supply the final input to Contains before using its outcome.
                     "PitchAdjustmentRate", // Supply the fixture text expected by Contains.
                     StringComparison.OrdinalIgnoreCase)); // Use StringComparison's ordinal ignore case as an input to Contains.
 
         Assert.DoesNotContain( // Check that the excluded evidence is absent from the returned sequence or text.
             names, // Supply names as input 1 to DoesNotContain.
             name => // Supply a callback that the enclosing operation invokes with its current input.
-                name.Contains(
+                name.Contains( // Supply the final input to Contains before using its outcome.
                     "Bandwidth", // Supply the fixture text expected by Contains.
                     StringComparison.OrdinalIgnoreCase)); // Use StringComparison's ordinal ignore case as an input to Contains.
     } // End the scenario after all assertions have been evaluated.
@@ -382,22 +382,22 @@ public sealed class NovelGlobalHarmonySearchTests // Group the scenarios that ex
                 Name); // Supply Name as input 1 to Continue.
     } // End the fixture scope for NeverStoppingCriterion.
 
-    private sealed class StateCaptureCallback :
+    private sealed class StateCaptureCallback : // Keep the fixture inputs and operations supplied by StateCaptureCallback together.
         IOptimizationCallback<double[]> // Provide the IOptimizationCallback<double[]> contract through this implementation.
     { // Keep scenario setup and checks for StateCaptureCallback together.
         public OptimizationCallbackEvents Events => // Expose the events through this member.
             OptimizationCallbackEvents.IterationCompleted; // Resolve the value returned as the events.
 
         public List<NovelGlobalHarmonySearchState> // Expose the completed states through this member.
-            CompletedStates { get; } =
-            [];
+            CompletedStates { get; } = // Supply the initializer used before this value is subsequently accessed.
+            []; // Expose the completed states through the property's declared accessors.
 
-        public void OnEvent(
+        public void OnEvent( // Perform on event using the supplied inputs.
             in OptimizationEvent<double[]> optimizationEvent) // Receive the optimization event through the OptimizationEvent<double[]> contract.
         { // Limit intermediate state for OnEvent to the current operation.
             if (optimizationEvent.AlgorithmData is // Require all the stated predicates before taking this branch.
-                NovelGlobalHarmonySearchState state &&
-                state.Phase ==
+                NovelGlobalHarmonySearchState state && // Require this check together with the preceding predicate.
+                state.Phase == // Evaluate the comparison used by this decision.
                     HarmonySearchPhase.CompletedImprovisation) // Compare the preceding value against this reference.
             { // Keep the work that depends on this condition within the guarded path.
                 CompletedStates.Add( // Retain the supplied entry in the destination collection.

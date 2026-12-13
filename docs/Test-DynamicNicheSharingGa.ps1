@@ -36,10 +36,10 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "### Scientific references", # Require a section that identifies the supporting scientific sources.
     "dynamic-niche-sharing-ga-miller-shaw-1996", # Keep this text entry in the order expected by its consumer.
     "10.1109/ICEC.1996.542701" # Provide the recorded publication DOI for the current documentation entry.
-)) {
+)) { # Finish establishing the input list before visiting its entries.
     if (-not $page.Contains($marker)) { # Treat a missing required marker as a validation failure.
         throw ( # Report the missing marker so the affected input can be identified.
-            "Scientific page marker missing for dynamic-niche-sharing-ga-miller-shaw-1996: {0}" -f
+            "Scientific page marker missing for dynamic-niche-sharing-ga-miller-shaw-1996: {0}" -f # Fill the placeholders using the values supplied on the following lines.
             $marker)
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.

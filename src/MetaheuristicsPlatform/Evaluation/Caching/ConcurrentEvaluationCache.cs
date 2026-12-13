@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Evaluation.Caching; // Keep the following types
 /// </summary>
 /// <typeparam name="TKey">Non-null key used to identify an evaluation.</typeparam>
 /// <typeparam name="TValue">Outcome produced by an evaluation factory.</typeparam>
-public sealed class ConcurrentEvaluationCache<TKey, TValue> :
+public sealed class ConcurrentEvaluationCache<TKey, TValue> : // Keep the state and operations for ConcurrentEvaluationCache together.
     IEvaluationCache<TKey, TValue> // Provide the IEvaluationCache<TKey, TValue> contract through this implementation.
     where TKey : notnull // Require TKey to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for ConcurrentEvaluationCache within this type.
@@ -21,7 +21,7 @@ public sealed class ConcurrentEvaluationCache<TKey, TValue> :
     { // Establish the initial state of ConcurrentEvaluationCache.
         _entries = // Set the entries for later work on this path.
             new ConcurrentDictionary<TKey, Lazy<TValue>>( // Use this value for the entries update.
-                comparer ??
+                comparer ?? // Use the fallback when the preferred value is absent.
                 EqualityComparer<TKey>.Default); // Supply the fallback when the preferred value is unavailable.
     } // Complete ConcurrentEvaluationCache construction after its initialization steps.
 
@@ -54,7 +54,7 @@ public sealed class ConcurrentEvaluationCache<TKey, TValue> :
                     key, // Supply key as input 1 to RemoveIfCurrent.
                     lazy); // Supply lazy as input 2 to RemoveIfCurrent.
 
-                throw;
+                throw; // Report the diagnostic that identifies why this path cannot proceed.
             } // Finish handling the failure before leaving this recovery path.
         } // Finish handling the existing entry before leaving the lookup branch.
 
@@ -90,7 +90,7 @@ public sealed class ConcurrentEvaluationCache<TKey, TValue> :
         var created = // Keep the created local to the operation that uses it below.
             new Lazy<TValue>( // Construct the value used for created before invoking its consumers.
                 () => // Supply a callback that the enclosing operation invokes with its current input.
-                    valueFactory(key),
+                    valueFactory(key), // Supply the Lazy<TValue> instance constructed for this argument.
                 LazyThreadSafetyMode.ExecutionAndPublication); // Read the execution and publication value for Lazy<TValue>.
 
         Lazy<TValue> selected = // Keep the selected local to the operation that uses it below.
@@ -117,7 +117,7 @@ public sealed class ConcurrentEvaluationCache<TKey, TValue> :
         _entries.Clear(); // Discard the previous contents before this storage is reused.
 
     // Propagate the original exception after attempting to remove the failed entry.
-    private TValue GetValueOrRemove(
+    private TValue GetValueOrRemove( // Expose the result of get value or remove through the TValue contract.
         TKey key, // Receive the key through the TKey contract.
         Lazy<TValue> lazy) // Receive the lazy through the Lazy<TValue> contract.
     { // Resolve the requested value from the available inputs and state.
@@ -131,12 +131,12 @@ public sealed class ConcurrentEvaluationCache<TKey, TValue> :
                 key, // Supply key as input 1 to RemoveIfCurrent.
                 lazy); // Supply lazy as input 2 to RemoveIfCurrent.
 
-            throw;
+            throw; // Report the diagnostic that identifies why this path cannot proceed.
         } // Finish handling the failure before leaving this recovery path.
     } // End the lookup after resolving the requested value or its failure path.
 
     // Compare the stored wrapper before attempting key-based removal.
-    private void RemoveIfCurrent(
+    private void RemoveIfCurrent( // Perform remove if current using the supplied inputs.
         TKey key, // Receive the key through the TKey contract.
         Lazy<TValue> lazy) // Receive the lazy through the Lazy<TValue> contract.
     { // Limit intermediate state for RemoveIfCurrent to the current operation.

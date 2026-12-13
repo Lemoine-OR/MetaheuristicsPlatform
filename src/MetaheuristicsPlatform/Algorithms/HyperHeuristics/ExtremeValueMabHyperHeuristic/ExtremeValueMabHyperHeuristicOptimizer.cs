@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.ExtremeValueMabHyper
 
 /// <summary>Implements Extreme-Value Dynamic Multi-Armed Bandit AOS for the platform.</summary>
 /// <remarks>Catalog applicability: Reusable cross-domain heuristic selection and adaptive operator control</remarks>
-public sealed class ExtremeValueMabHyperHeuristicOptimizer :
+public sealed class ExtremeValueMabHyperHeuristicOptimizer : // Keep the state and operations for ExtremeValueMabHyperHeuristicOptimizer together.
     IHyperHeuristicOptimizer<ExtremeValueMabHyperHeuristicParameters> // Provide the IHyperHeuristicOptimizer<ExtremeValueMabHyperHeuristicParameters> contract through this implementation.
 { // Keep the implementation and owned state for ExtremeValueMabHyperHeuristicOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -83,7 +83,7 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
                     domain, current, selected, random, ref evaluations); // Supply domain as input 1 to CloneAndApply.
 
             double reward = HyperHeuristicToolkit.Improvement(current.Objective, candidate.Objective, domain.Sense); // Keep the reward local to the operation that uses it below.
-            pulls[selected]++;
+            pulls[selected]++; // Advance the count or index after processing the current entry.
             rewardWindows[selected].Enqueue(reward); // Perform the enqueue operation before continuing with this path.
             while (rewardWindows[selected].Count > parameters.RewardWindow) rewardWindows[selected].Dequeue(); // Recheck the continuation condition before performing another pass.
             rewards[selected] = ExtremeReward(rewardWindows[selected]); // Store this step's value in the selected entry of rewards.
@@ -105,12 +105,12 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
             best, trace, evaluations, parameters.MaximumIterations, seed); // Pass the best solution retained so far to Result.
     } // End the run after its result or stopping path has been resolved.
 
-    private static int ExtremeUcbSelect(IReadOnlyList<int> pulls, IReadOnlyList<double> rewards, int iteration, double exploration, IRandomSource random)
+    private static int ExtremeUcbSelect(IReadOnlyList<int> pulls, IReadOnlyList<double> rewards, int iteration, double exploration, IRandomSource random) // Expose the result of extreme ucb select through the int contract.
     { // Prepare the local state needed to produce the result of ExtremeUcbSelect.
         for (int i=0;i<pulls.Count;i++) if (pulls[i]==0) return i; // Process the indexed range using i to select the current entry.
         double[] score = new double[pulls.Count]; // Keep the score local to the operation that uses it below.
         for (int i=0;i<score.Length;i++) score[i]=rewards[i]+exploration*Math.Sqrt(Math.Log(Math.Max(2,iteration+1))/pulls[i]); // Process the indexed range using i to select the current entry.
         return HyperHeuristicToolkit.BestScoreIndex(score, random); // Return the result produced by BestScoreIndex directly to the caller.
     } // End ExtremeUcbSelect after resolving its result or failure path.
-    private static double ExtremeReward(IEnumerable<double> rewards) { return rewards.Any() ? rewards.Max() : 0.0; }
+    private static double ExtremeReward(IEnumerable<double> rewards) { return rewards.Any() ? rewards.Max() : 0.0; } // Keep this compact implementation of ExtremeReward within its method scope.
 } // End the scope of the members that make up ExtremeValueMabHyperHeuristicOptimizer.

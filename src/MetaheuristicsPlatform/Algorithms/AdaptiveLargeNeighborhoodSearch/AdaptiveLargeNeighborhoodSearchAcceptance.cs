@@ -5,7 +5,7 @@ using MetaheuristicsPlatform.Trajectory; // Bring the MetaheuristicsPlatform.Tra
 namespace MetaheuristicsPlatform.Algorithms.AdaptiveLargeNeighborhoodSearch; // Keep the following types in the MetaheuristicsPlatform.Algorithms.AdaptiveLargeNeighborhoodSearch namespace.
 
 /// <summary>Applies temperature-dependent acceptance to large-neighborhood proposals with geometric cooling.</summary>
-public sealed class GeometricSimulatedAnnealingLargeNeighborhoodAcceptancePolicy :
+public sealed class GeometricSimulatedAnnealingLargeNeighborhoodAcceptancePolicy : // Keep the state and operations for GeometricSimulatedAnnealingLargeNeighborhoodAcceptancePolicy together.
     ILargeNeighborhoodAcceptancePolicy // Provide the ILargeNeighborhoodAcceptancePolicy contract through this implementation.
 { // Keep the implementation and owned state for GeometricSimulatedAnnealingLargeNeighborhoodAcceptancePolicy within this type.
     /// <summary>Creates the policy with the supplied configuration.</summary>

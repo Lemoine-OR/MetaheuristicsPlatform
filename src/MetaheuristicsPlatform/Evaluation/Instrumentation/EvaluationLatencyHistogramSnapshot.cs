@@ -4,9 +4,9 @@ namespace MetaheuristicsPlatform.Evaluation.Instrumentation; // Keep the followi
 /// Power-of-two histogram of complete pipeline latency in raw Stopwatch ticks.
 /// Bucket i contains values in approximately [2^i, 2^(i+1)) ticks.
 /// </summary>
-public sealed class EvaluationLatencyHistogramSnapshot
+public sealed class EvaluationLatencyHistogramSnapshot // Keep the state and operations for EvaluationLatencyHistogramSnapshot together.
 { // Keep the implementation and owned state for EvaluationLatencyHistogramSnapshot within this type.
-    internal EvaluationLatencyHistogramSnapshot(long[] buckets)
+    internal EvaluationLatencyHistogramSnapshot(long[] buckets) // Initialize a EvaluationLatencyHistogramSnapshot with the state supplied by its caller.
     { // Establish the initial state of EvaluationLatencyHistogramSnapshot.
         Buckets = buckets; // Set the buckets for later work on this path.
     } // Complete EvaluationLatencyHistogramSnapshot construction after its initialization steps.
@@ -17,7 +17,7 @@ public sealed class EvaluationLatencyHistogramSnapshot
     /// <summary>Total number of observations recorded by the component.</summary>
     public long TotalObservations // Total number of observations recorded by the component.
     { // Keep the property's read and write policies with its declaration.
-        get
+        get // Read the value exposed by this property.
         { // Resolve the value exposed by this property.
             long total = 0; // Initialize the running sum before accumulating contributions.
 

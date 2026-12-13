@@ -3,7 +3,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Dynamics; // Keep the following 
 /// <summary>
 /// Constant inertia-weight dynamics.
 /// </summary>
-public sealed class ConstantInertiaDynamics :
+public sealed class ConstantInertiaDynamics : // Keep the state and operations for ConstantInertiaDynamics together.
     IPsoVelocityDynamics // Provide the IPsoVelocityDynamics contract through this implementation.
 { // Keep the implementation and owned state for ConstantInertiaDynamics within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
@@ -12,7 +12,7 @@ public sealed class ConstantInertiaDynamics :
     public ConstantInertiaDynamics(double inertiaWeight) // Initializes the component with the supplied settings.
     { // Establish the initial state of ConstantInertiaDynamics.
         if (!double.IsFinite(inertiaWeight) || // Reject the invalid input or state before the remaining operation can use it.
-            inertiaWeight < 0.0)
+            inertiaWeight < 0.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(inertiaWeight)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.

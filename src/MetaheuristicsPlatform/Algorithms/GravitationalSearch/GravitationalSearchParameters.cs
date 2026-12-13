@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.GravitationalSearch; // Keep the following types in the MetaheuristicsPlatform.Algorithms.GravitationalSearch namespace.
 
 /// <summary>Defines the settings passed to the Gravitational Search implementation.</summary>
-public sealed class GravitationalSearchParameters : IMetaheuristicParameters
+public sealed class GravitationalSearchParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through GravitationalSearchParameters.
 { // Keep the implementation and owned state for GravitationalSearchParameters within this type.
     /// <summary>Gets the configured population size for the search.</summary>
     public int PopulationSize { get; init; } = 30; // Pass the configured population budget to the algorithm.

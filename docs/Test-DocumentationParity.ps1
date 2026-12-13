@@ -232,7 +232,7 @@ foreach ($algorithm in $algorithms) { # Process the current algorithm descriptor
     foreach ($field in $requiredFields) { # Handle each entry in the supplied collection before moving to the next one.
         $value = $algorithm.$field # Set the value for the operations that follow.
 
-        if ($null -eq $value -or
+        if ($null -eq $value -or # Choose this case from the comparison with the expected value.
             [string]::IsNullOrWhiteSpace([string]$value)) { # Run the IsNullOrWhiteSpace operation using the supplied arguments.
             throw "Documentation parity: '$($algorithm.id)' is missing '$field'." # Stop before proceeding with invalid or incomplete inputs.
         } # Continue only if this validation guard passes.
@@ -728,13 +728,13 @@ $version = # Read the repository version associated with the documentation.
 $currentVersion = # Set the current version for the operations that follow.
     [string]$version.version # Compute the value assigned to the current version.
 
-if ([string]::IsNullOrWhiteSpace($currentVersion) -or
+if ([string]::IsNullOrWhiteSpace($currentVersion) -or # Apply the following work only when this condition is satisfied.
     -not [regex]::IsMatch( # Allow this alternative to satisfy the check.
         $currentVersion, # Pass this argument to IsMatch as part of the current transformation.
         '^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$')) { # Pass this argument to IsMatch as part of the current transformation.
 
     throw ( # Stop before proceeding with invalid or incomplete inputs.
-        "Documentation parity: version.json contains an invalid semantic version '{0}'." -f
+        "Documentation parity: version.json contains an invalid semantic version '{0}'." -f # Fill the placeholders using the values supplied on the following lines.
         $currentVersion)
 } # Continue only if this validation guard passes.
 
@@ -755,20 +755,20 @@ $citationVersionMatches = # Set the citation version matches for the operations 
 
 if (@($citationVersionMatches).Length -ne 1) { # Check the stated validation precondition.
     throw ( # Stop before proceeding with invalid or incomplete inputs.
-        "Documentation parity: CITATION.cff must contain exactly one version key; found {0}." -f
+        "Documentation parity: CITATION.cff must contain exactly one version key; found {0}." -f # Fill the placeholders using the values supplied on the following lines.
         @($citationVersionMatches).Length)
 } # Continue only if this validation guard passes.
 
 $citationVersion = # Set the citation version for the operations that follow.
     ([string]$citationVersionMatches[0].Groups[1].Value).Trim() # Compute the value assigned to the citation version.
 
-if (-not [string]::Equals(
+if (-not [string]::Equals( # Apply the following work only when this condition is satisfied.
         $citationVersion, # Pass this argument to Equals as part of the current transformation.
         $currentVersion, # Pass this argument to Equals as part of the current transformation.
         [System.StringComparison]::Ordinal)) { # Pass this argument to Equals as part of the current transformation.
 
     throw ( # Stop before proceeding with invalid or incomplete inputs.
-        "Documentation parity: CITATION.cff version '{0}' does not match version.json '{1}'." -f
+        "Documentation parity: CITATION.cff version '{0}' does not match version.json '{1}'." -f # Fill the placeholders using the values supplied on the following lines.
         $citationVersion,
         $currentVersion)
 } # Continue only if this validation guard passes.
@@ -783,12 +783,12 @@ $changelogText = # Retain the changelog text for rendering or validation.
         (Join-Path $Root "CHANGELOG.md"), # Pass this argument to ReadAllText as part of the current transformation.
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 
-if ($changelogText.IndexOf(
+if ($changelogText.IndexOf( # Apply the following work only when this condition is satisfied.
         $changelogVersionMarker, # Pass this argument to IndexOf as part of the current transformation.
         [System.StringComparison]::Ordinal) -lt 0) { # Pass this argument to IndexOf as part of the current transformation.
 
     throw ( # Stop before proceeding with invalid or incomplete inputs.
-        "Documentation parity: CHANGELOG.md does not contain the current version marker '{0}'." -f
+        "Documentation parity: CHANGELOG.md does not contain the current version marker '{0}'." -f # Fill the placeholders using the values supplied on the following lines.
         $changelogVersionMarker)
 } # Continue only if this validation guard passes.
 
@@ -801,17 +801,17 @@ $apiStabilityText = # Retain the api stability text for rendering or validation.
         (Join-Path $Root "API-STABILITY.md"), # Pass this argument to ReadAllText as part of the current transformation.
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 
-if ($apiStabilityText.IndexOf(
+if ($apiStabilityText.IndexOf( # Apply the following work only when this condition is satisfied.
         $apiVersionMarker, # Pass this argument to IndexOf as part of the current transformation.
         [System.StringComparison]::Ordinal) -lt 0) { # Pass this argument to IndexOf as part of the current transformation.
 
     throw ( # Stop before proceeding with invalid or incomplete inputs.
-        "Documentation parity: API-STABILITY.md does not contain the current version marker '{0}'." -f
+        "Documentation parity: API-STABILITY.md does not contain the current version marker '{0}'." -f # Fill the placeholders using the values supplied on the following lines.
         $apiVersionMarker)
 } # Continue only if this validation guard passes.
 
 Write-Host ( # Emit the operation status to the runner log.
-    "CURRENT RELEASE VERSION CONTRACT GREEN: version.json, CITATION.cff, CHANGELOG.md and API-STABILITY.md agree on {0}." -f
+    "CURRENT RELEASE VERSION CONTRACT GREEN: version.json, CITATION.cff, CHANGELOG.md and API-STABILITY.md agree on {0}." -f # Fill the placeholders using the values supplied on the following lines.
     $currentVersion) -ForegroundColor Green
 
 & (Join-Path $Root "docs\Test-TextEncoding.ps1") -Root $Root
@@ -898,7 +898,7 @@ if (Test-Path -LiteralPath $testRoot -PathType Container) { # Choose this path b
                 [regex]::IsMatch( # Run the IsMatch operation using the supplied arguments.
                     $source, # Pass this argument to IsMatch as part of the current transformation.
                     $xunit2031Pattern) # Pass this argument to IsMatch as part of the current transformation.
-            }
+            } # Complete the work in this scope before continuing the enclosing operation.
         ) # Finish collecting the inputs for the next operation.
 
     if ($xunit2031Violations.Count -gt 0) { # Check the number of matching entries before using the result.

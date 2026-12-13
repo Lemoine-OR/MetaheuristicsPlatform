@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.GraphBasedHyperHeuristic; // Keep the following types in the MetaheuristicsPlatform.Algorithms.HyperHeuristics.GraphBasedHyperHeuristic namespace.
 
 /// <summary>Defines the settings passed to the Graph Based Hyper Heuristic implementation.</summary>
-public sealed class GraphBasedHyperHeuristicParameters : IMetaheuristicParameters
+public sealed class GraphBasedHyperHeuristicParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through GraphBasedHyperHeuristicParameters.
 { // Keep the implementation and owned state for GraphBasedHyperHeuristicParameters within this type.
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 400; // Expose the iteration budget used by the search loop.

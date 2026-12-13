@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.Multiobjective.NsgaII; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multiobjective.NsgaII namespace.
 
 /// <summary>Defines the settings passed to the Nsga II implementation.</summary>
-public sealed class NsgaIIParameters : IMetaheuristicParameters
+public sealed class NsgaIIParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through NsgaIIParameters.
 { // Keep the implementation and owned state for NsgaIIParameters within this type.
     /// <summary>Gets the configured population size for the search.</summary>
     public int PopulationSize { get; init; } = 80; // Pass the configured population budget to the algorithm.
@@ -33,10 +33,10 @@ public sealed class NsgaIIParameters : IMetaheuristicParameters
             MutationProbability > 1.0) // Reject mutation probabilities above the upper endpoint of the unit interval.
             throw new ArgumentOutOfRangeException(nameof(MutationProbability)); // Stop this path and report the exception instead of returning a partial result.
         if (!double.IsFinite(CrossoverDistributionIndex) || // Reject the invalid input or state before the remaining operation can use it.
-            CrossoverDistributionIndex <= 0.0)
+            CrossoverDistributionIndex <= 0.0) // Allow this final alternative to satisfy the branch condition.
             throw new ArgumentOutOfRangeException(nameof(CrossoverDistributionIndex)); // Stop this path and report the exception instead of returning a partial result.
         if (!double.IsFinite(MutationDistributionIndex) || // Reject the invalid input or state before the remaining operation can use it.
-            MutationDistributionIndex <= 0.0)
+            MutationDistributionIndex <= 0.0) // Allow this final alternative to satisfy the branch condition.
             throw new ArgumentOutOfRangeException(nameof(MutationDistributionIndex)); // Stop this path and report the exception instead of returning a partial result.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up NsgaIIParameters.

@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.Jaya; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Jaya namespace.
 
 /// <summary>Defines the settings passed to the Jaya implementation.</summary>
-public sealed class JayaParameters : IMetaheuristicParameters
+public sealed class JayaParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through JayaParameters.
 { // Keep the implementation and owned state for JayaParameters within this type.
     /// <summary>Gets the configured population size for the search.</summary>
     public int PopulationSize { get; init; } = 30; // Pass the configured population budget to the algorithm.

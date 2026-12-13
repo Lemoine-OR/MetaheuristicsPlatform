@@ -23,7 +23,7 @@ Push-Location $root # Use the selected checkout as the base for relative paths i
 try { # Keep this operation under the cleanup that follows.
     Write-Host "" # Emit the operation status to the runner log.
     Write-Host "=== BUILD RELEASE ===" -ForegroundColor Cyan # Emit the operation status to the runner log.
-    & dotnet build "MetaheuristicsPlatform.sln" -c Release
+    & dotnet build "MetaheuristicsPlatform.sln" -c Release # Run the requested SDK build, test, or library operation on this checkout.
     if ($LASTEXITCODE -ne 0) { # Check the external command status before using its output.
         throw "Release build failed." # Propagate the failing external command as an error.
     } # Proceed only when the external command completed successfully.
@@ -53,13 +53,13 @@ try { # Keep this operation under the cleanup that follows.
                 "*PsoSocialTopologyCalibrationBenchmarks*" # Keep this text entry in the order expected by its consumer.
             ) # Finish collecting the inputs for the next operation.
         } # Finish producing the outcome of this selected case.
-    }
+    } # Complete the work in this scope before continuing the enclosing operation.
 
     foreach ($filter in $filters) { # Handle each entry in the supplied collection before moving to the next one.
         Write-Host "" # Emit the operation status to the runner log.
         Write-Host "=== BENCHMARK $filter ===" -ForegroundColor Cyan # Emit the operation status to the runner log.
 
-        & dotnet run `
+        & dotnet run <# Run the requested SDK build, test, or library operation on this checkout. #> `
             -c Release <# Supply the c option for this command. #> `
             --no-build <# Supply this input to dotnet before the downstream operation. #> `
             --project $project <# Supply this input to dotnet before the downstream operation. #> `
@@ -102,6 +102,6 @@ try { # Keep this operation under the cleanup that follows.
     Write-Host "Calibration completed." -ForegroundColor Green # Emit the operation status to the runner log.
     Write-Host "Report: $reportRoot" # Emit the operation status to the runner log.
 } # Finish this protected step before applying the associated handlers.
-finally {
+finally { # Run cleanup after either success or failure.
     Pop-Location # Restore the calling location after the checkout-scoped operation.
 } # Finish cleanup before control returns to the caller.

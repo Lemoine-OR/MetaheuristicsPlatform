@@ -5,7 +5,7 @@ namespace MetaheuristicsPlatform.Algorithms.TS; // Keep tabu search policies and
 /// <summary>
 /// Decides whether a tabu candidate is allowed to override its tabu status.
 /// </summary>
-public interface ITabuAspirationCriterion
+public interface ITabuAspirationCriterion // Define the contract that implementations of ITabuAspirationCriterion must supply.
 { // Keep the implementation and owned state for ITabuAspirationCriterion within this type.
     /// <summary>
     /// Gets whether a tabu candidate objective must be evaluated before the criterion

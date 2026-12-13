@@ -6,7 +6,7 @@ using MetaheuristicsPlatform.Random; // Use the platform abstraction for control
 namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Smpso; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multiobjective.Smpso namespace.
 /// <summary>Implements SMPSO for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous native multiobjective Pareto optimization</remarks>
-public sealed class SmpsoOptimizer : IMultiobjectiveOptimizer<SmpsoParameters>
+public sealed class SmpsoOptimizer : IMultiobjectiveOptimizer<SmpsoParameters> // Provide the IMultiobjectiveOptimizer<SmpsoParameters> contract through SmpsoOptimizer.
 { // Keep the implementation and owned state for SmpsoOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
@@ -67,7 +67,7 @@ public sealed class SmpsoOptimizer : IMultiobjectiveOptimizer<SmpsoParameters>
                 { // Process the current item selected by the coordinate index.
                     double delta = 0.5 * (upper[coordinate] - lower[coordinate]); // Keep the delta local to the operation that uses it below.
                     velocity[coordinate] = chi * ( // Write the indexed entry from the particle velocity data into its indexed slot.
-                        parameters.InertiaWeight * velocity[coordinate] +
+                        parameters.InertiaWeight * velocity[coordinate] + // Include this term in the result computed by the surrounding expression.
                         c1 * random.NextDouble() * (personalBest[i].Position[coordinate] - swarm[i].Position[coordinate]) + // Add this contribution to the preceding terms.
                         c2 * random.NextDouble() * (leader.Position[coordinate] - swarm[i].Position[coordinate])); // Add this contribution to the preceding terms.
                     velocity[coordinate] = Math.Clamp(velocity[coordinate], -delta, delta); // Write the indexed entry from the particle velocity data into its indexed slot.
@@ -93,7 +93,7 @@ public sealed class SmpsoOptimizer : IMultiobjectiveOptimizer<SmpsoParameters>
             MultiobjectiveToolkit.ResultFront(archive, problem.ObjectiveSenses), // Use the value computed by ResultFront as an input to MultiobjectiveOptimizationResult.
             evaluations, parameters.MaximumIterations, seed); // Pass the objective-evaluation count to MultiobjectiveOptimizationResult.
     } // End the run after its result or stopping path has been resolved.
-    private static MoCandidate SelectLeader(IReadOnlyList<MoCandidate> archive, IRandomSource random)
+    private static MoCandidate SelectLeader(IReadOnlyList<MoCandidate> archive, IRandomSource random) // Expose the result of select leader through the MoCandidate contract.
     { // Keep the selection criteria and candidate bookkeeping local to this decision.
         int first = random.NextInt32(archive.Count); // Keep the first local to the operation that uses it below.
         int second = random.NextInt32(archive.Count); // Keep the second local to the operation that uses it below.

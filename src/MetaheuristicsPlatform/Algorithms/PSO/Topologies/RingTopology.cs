@@ -7,7 +7,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies; // Keep the followin
 /// Circular local-best topology with a configurable radius.
 /// Radius 1 gives the classical two adjacent neighbors.
 /// </summary>
-public sealed class RingTopology : IPsoTopology
+public sealed class RingTopology : IPsoTopology // Provide the IPsoTopology contract through RingTopology.
 { // Keep the implementation and owned state for RingTopology within this type.
     /// <summary>Creates the communication topology with the supplied structure.</summary>
     /// <param name="radius">Number of offsets considered in each direction around the ring.</param>
@@ -68,7 +68,7 @@ public sealed class RingTopology : IPsoTopology
         return builder.Build(); // Return the result produced by Build directly to the caller.
     } // Finish construction before returning the requested component or value.
 
-    private static int Mod(int value, int modulus)
+    private static int Mod(int value, int modulus) // Expose the result of mod through the int contract.
     { // Prepare the local state needed to produce the result of Mod.
         int result = value % modulus; // Keep the result local to the operation that uses it below.
         return result < 0 ? result + modulus : result; // Choose the caller-visible result according to the condition below.

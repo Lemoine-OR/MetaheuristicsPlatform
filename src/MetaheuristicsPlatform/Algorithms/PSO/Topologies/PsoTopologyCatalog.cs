@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies; // Keep the followin
 /// Built-in topology factory catalog.
 /// Parameterized methods expose conservative representative defaults.
 /// </summary>
-public static class PsoTopologyCatalog
+public static class PsoTopologyCatalog // Keep the state and operations for PsoTopologyCatalog together.
 { // Keep the implementation and owned state for PsoTopologyCatalog within this type.
     /// <summary>Creates representative built-in topology instances.</summary>
     public static IReadOnlyList<IPsoTopology> CreateDefaults() => // Creates representative built-in topology instances.

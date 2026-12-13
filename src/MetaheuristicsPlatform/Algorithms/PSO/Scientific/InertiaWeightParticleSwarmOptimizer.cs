@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Scientific; // Keep the followin
 
 /// <summary>Implements Inertia Weight Particle Swarm Optimization for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous derivative-free optimization using the 1998 constant inertia-weight PSO mechanism</remarks>
-public sealed class InertiaWeightParticleSwarmOptimizer :
+public sealed class InertiaWeightParticleSwarmOptimizer : // Keep the state and operations for InertiaWeightParticleSwarmOptimizer together.
     IMetaheuristic<double[], InertiaWeightPsoParameters> // Provide the IMetaheuristic<double[], InertiaWeightPsoParameters> contract through this implementation.
 { // Keep the implementation and owned state for InertiaWeightParticleSwarmOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>

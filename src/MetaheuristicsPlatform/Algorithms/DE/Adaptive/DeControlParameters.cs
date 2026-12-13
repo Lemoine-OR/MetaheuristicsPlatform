@@ -3,7 +3,7 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Keep adaptive differ
 /// <summary>
 /// Differential Evolution control parameters for one target/trial.
 /// </summary>
-public readonly record struct DeControlParameters(
+public readonly record struct DeControlParameters( // Keep the supplied values together in the DeControlParameters record.
     double DifferentialWeight, // Receive the differential weight through the double contract.
     double CrossoverProbability) // Receive the crossover probability through the double contract.
 { // Keep the implementation and owned state for DeControlParameters within this type.
@@ -11,8 +11,8 @@ public readonly record struct DeControlParameters(
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.
         if (!double.IsFinite(DifferentialWeight) || // Reject the invalid input or state before the remaining operation can use it.
-            DifferentialWeight <= 0.0 ||
-            DifferentialWeight > 2.0)
+            DifferentialWeight <= 0.0 || // Allow this condition as an alternative to the preceding predicate.
+            DifferentialWeight > 2.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(DifferentialWeight)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.

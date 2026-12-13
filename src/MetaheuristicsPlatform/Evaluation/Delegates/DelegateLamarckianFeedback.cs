@@ -3,7 +3,7 @@ namespace MetaheuristicsPlatform.Evaluation.Delegates; // Keep the following typ
 /// <summary>Adapts a feedback delegate that writes a decoded improvement into the search candidate.</summary>
 /// <typeparam name="TCandidate">Candidate or encoding supplied to the operation.</typeparam>
 /// <typeparam name="TSolution">Solution representation used by the search.</typeparam>
-public sealed class DelegateLamarckianFeedback<TCandidate, TSolution> :
+public sealed class DelegateLamarckianFeedback<TCandidate, TSolution> : // Keep the state and operations for DelegateLamarckianFeedback together.
     ILamarckianFeedback<TCandidate, TSolution> // Provide the ILamarckianFeedback<TCandidate, TSolution> contract through this implementation.
 { // Keep the implementation and owned state for DelegateLamarckianFeedback within this type.
     private readonly LamarckianFeedbackDelegate<TCandidate, TSolution> _apply; // Keep the apply as state owned by this type.

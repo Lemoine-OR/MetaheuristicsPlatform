@@ -33,7 +33,7 @@ foreach ($relative in $requiredFiles) { # Handle each entry in the supplied coll
 
 $version = Get-Content (Join-Path $Root "version.json") -Raw | ConvertFrom-Json # Set the version for the operations that follow.
 $match = [System.Text.RegularExpressions.Regex]::Match([string]$version.version, '^(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)') # Set the match for the operations that follow.
-if (-not $match.Success) { throw "Local Search core: unsupported repository version." }
+if (-not $match.Success) { throw "Local Search core: unsupported repository version." } # Apply the following work only when this condition is satisfied.
 $repoVersion = [System.Version]::new( # Set the repo version for the operations that follow.
     [int]$match.Groups['major'].Value, # Pass this argument to new as part of the current transformation.
     [int]$match.Groups['minor'].Value, # Pass this argument to new as part of the current transformation.
@@ -44,7 +44,7 @@ if ($repoVersion -lt [System.Version]::new(0, 23, 0)) { # Check the stated valid
 
 $contracts = Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\Neighborhood\NeighborhoodSearchContracts.cs" # Set the contracts for the operations that follow.
 foreach ($marker in @("LocalSearchSelectionPolicy", "FirstImprovement", "BestImprovement", "ILocalSearchProcedure")) { # Visit each required marker and report it precisely if absent.
-    if (-not $contracts.Contains($marker)) { throw "Local Search core: contracts missing '$marker'." }
+    if (-not $contracts.Contains($marker)) { throw "Local Search core: contracts missing '$marker'." } # Check the presence of the expected marker in the selected input.
 } # Finish checking this marker before advancing the required list.
 
 
@@ -63,24 +63,24 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "TryEvaluateCandidateObjective", # Keep this text entry in the order expected by its consumer.
     "CaptureUndo", # Keep this text entry in the order expected by its consumer.
     "ThrowIfCancellationRequested" # Keep this text entry in the order expected by its consumer.
-)) {
-    if (-not $engine.Contains($marker)) { throw "Local Search core: move engine missing '$marker'." }
+)) { # Finish establishing the input list before visiting its entries.
+    if (-not $engine.Contains($marker)) { throw "Local Search core: move engine missing '$marker'." } # Check the presence of the expected marker in the selected input.
 } # Finish checking this marker before advancing the required list.
 
 $localSource = Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\Neighborhood\LocalSearchOptimizers.cs" # Set the local source for the operations that follow.
 $ids = @("local-search-best-improvement", "local-search-first-improvement") # Set the ids for the operations that follow.
 foreach ($id in $ids) { # Process the current stable identifier before advancing the input collection.
-    if (-not $localSource.Contains($id)) { throw "Local Search core: runtime source missing '$id'." }
+    if (-not $localSource.Contains($id)) { throw "Local Search core: runtime source missing '$id'." } # Check the presence of the expected marker in the selected input.
 } # Complete the work for the current stable identifier before moving to the next item.
 
 $catalog = Get-Content (Join-Path $Root "docs\local-search-foundation-catalog.json") -Raw -Encoding UTF8 | ConvertFrom-Json # Set the catalog for the operations that follow.
 $catalogEntries = @($catalog.algorithms) # Collect the catalog entries for the next processing step.
-if ($catalogEntries.Count -ne 2) { throw "Local Search core: catalog must contain exactly 2 algorithms." }
+if ($catalogEntries.Count -ne 2) { throw "Local Search core: catalog must contain exactly 2 algorithms." } # Choose this case from the comparison with the expected value.
 $catalogIds = @{} # Set the catalog ids for the operations that follow.
 foreach ($entry in $catalogEntries) { # Process the current catalog entry before advancing the input collection.
     $id = [string](Get-PropertyValue $entry "id")
-    if ([string]::IsNullOrWhiteSpace($id)) { throw "Local Search core: catalog entry has no id." }
-    if ($catalogIds.ContainsKey($id)) { throw "Local Search core: duplicate id '$id'." }
+    if ([string]::IsNullOrWhiteSpace($id)) { throw "Local Search core: catalog entry has no id." } # Apply the following work only when this condition is satisfied.
+    if ($catalogIds.ContainsKey($id)) { throw "Local Search core: duplicate id '$id'." } # Apply the following work only when this condition is satisfied.
     $catalogIds[$id] = $true
     foreach ($field in @("name","doi","sourcePath","page","class","publication")) { # Handle each entry in the supplied collection before moving to the next one.
         $value = Get-PropertyValue $entry $field # Set the value for the operations that follow.
@@ -96,7 +96,7 @@ foreach ($entry in $catalogEntries) { # Process the current catalog entry before
     } # Continue only after the required path has been found.
 } # Complete the work for the current catalog entry before moving to the next item.
 foreach ($id in $ids) { # Process the current stable identifier before advancing the input collection.
-    if (-not $catalogIds.ContainsKey($id)) { throw "Local Search core: catalog missing '$id'." }
+    if (-not $catalogIds.ContainsKey($id)) { throw "Local Search core: catalog missing '$id'." } # Apply the following work only when this condition is satisfied.
 } # Complete the work for the current stable identifier before moving to the next item.
 
 $globalCatalog = Get-Content (Join-Path $Root "docs\algorithm-catalog.json") -Raw -Encoding UTF8 | ConvertFrom-Json # Set the global catalog for the operations that follow.
@@ -107,9 +107,9 @@ foreach ($id in $ids) { # Process the current stable identifier before advancing
     if (@($globalCatalog.algorithms | Where-Object id -eq $id).Count -ne 1) { # Check the number of matching entries before using the result.
         throw "Local Search core: global catalog must contain exactly one '$id'." # Fail when the result count does not meet the contract.
     } # Continue only with the expected number of matches.
-    if (-not $runtimeCatalog.Contains('"' + $id + '"')) { throw "Local Search core: runtime catalog missing '$id'." }
-    if (-not $idsSource.Contains('"' + $id + '"')) { throw "Local Search core: public IDs missing '$id'." }
-    if (-not $readme.Contains($id)) { throw "Local Search core: README missing '$id'." }
+    if (-not $runtimeCatalog.Contains('"' + $id + '"')) { throw "Local Search core: runtime catalog missing '$id'." } # Check the presence of the expected marker in the selected input.
+    if (-not $idsSource.Contains('"' + $id + '"')) { throw "Local Search core: public IDs missing '$id'." } # Check the presence of the expected marker in the selected input.
+    if (-not $readme.Contains($id)) { throw "Local Search core: README missing '$id'." } # Check the presence of the expected marker in the selected input.
 } # Complete the work for the current stable identifier before moving to the next item.
 
 
@@ -122,7 +122,7 @@ $pageMarkers = @( # Collect the page markers for the next processing step.
 foreach ($entry in $catalogEntries) { # Process the current catalog entry before advancing the input collection.
     $page = Read-Utf8 ([string]$entry.page) # Retain the page for rendering or validation.
     foreach ($marker in $pageMarkers) { # Visit each required marker and report it precisely if absent.
-        if (-not $page.Contains($marker)) { throw "Local Search core: '$($entry.id)' page missing '$marker'." }
+        if (-not $page.Contains($marker)) { throw "Local Search core: '$($entry.id)' page missing '$marker'." } # Check the presence of the expected marker in the selected input.
     } # Finish checking this marker before advancing the required list.
     if (-not $page.Contains([string]$entry.id) -or -not $page.Contains([string]$entry.doi)) { # Check that this source or generated artifact contains the required marker.
         throw "Local Search core: '$($entry.id)' page missing stable ID or DOI." # Report the missing marker so the affected input can be identified.
@@ -134,7 +134,7 @@ foreach ($entry in $catalogEntries) { # Process the current catalog entry before
 
 $tests = Read-Utf8 "tests\MetaheuristicsPlatform.Tests\LocalSearchFoundationTests.cs" # Set the tests for the operations that follow.
 $factCount = [System.Text.RegularExpressions.Regex]::Matches($tests, '\[Fact\]').Count # Record the fact count for later validation or reporting.
-if ($factCount -lt 13) { throw "Local Search core: expected at least 13 focused tests; found $factCount." }
+if ($factCount -lt 13) { throw "Local Search core: expected at least 13 focused tests; found $factCount." } # Apply the following work only when this condition is satisfied.
 $optimizeCount = [System.Text.RegularExpressions.Regex]::Matches($tests, '\.Optimize\(').Count # Record the optimize count for later validation or reporting.
 $tokenCount = [System.Text.RegularExpressions.Regex]::Matches( # Keep the count for the later report or validation condition.
     $tests, # Pass this argument to Matches as part of the current transformation.

@@ -65,15 +65,15 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "GetPitchAdjustmentBandwidth(", # Keep this text entry in the order expected by its consumer.
     "MaximumImprovedHarmonySearchImprovisations", # Keep this text entry in the order expected by its consumer.
     "FindWorstIndex(" # Keep this text entry in the order expected by its consumer.
-)) {
-    if (-not $optimizer.Contains($marker) -and
+)) { # Finish establishing the input list before visiting its entries.
+    if (-not $optimizer.Contains($marker) -and # Check the presence of the expected marker in the selected input.
         -not $parameters.Contains($marker)) { # Require this condition in addition to the preceding check.
 
         throw "Improved Harmony Search validation: implementation marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
-foreach ($formulaMarker in @(
+foreach ($formulaMarker in @( # Gather the selected values as an array, even when there are zero or one results.
     "MinimumPitchAdjustmentRate +", # Keep this text entry in the order expected by its consumer.
     "MaximumPitchAdjustmentRate -", # Keep this text entry in the order expected by its consumer.
     "Math.Exp(", # Keep this text entry in the order expected by its consumer.
@@ -86,7 +86,7 @@ foreach ($formulaMarker in @(
     } # Continue only after the expected content has been found.
 } # Finish the per-entry work before advancing the enumeration.
 
-foreach ($testMarker in @(
+foreach ($testMarker in @( # Gather the selected values as an array, even when there are zero or one results.
     "DynamicSchedulesMatchPublishedEquations", # Keep this text entry in the order expected by its consumer.
     "OneImprovisationUsesOneEvaluationAfterHarmonyMemoryInitialization", # Keep this text entry in the order expected by its consumer.
     "EvaluationBudgetMayStopDuringHarmonyMemoryInitialization", # Keep this text entry in the order expected by its consumer.
@@ -154,12 +154,12 @@ if ($ghs.Count -ne 1) { # Check the number of matching entries before using the 
     throw "Improved Harmony Search validation: GHS must remain a separate public identity." # Fail when the result count does not meet the contract.
 } # Continue only with the expected number of matches.
 
-if ($optimizer.Contains("GlobalBest") -or
+if ($optimizer.Contains("GlobalBest") -or # Check the presence of the expected marker in the selected input.
     $parameters.Contains("GlobalBest")) { # Look for the expected text or key in the selected input.
     throw "Improved Harmony Search validation: IHS must not absorb GHS global-best mechanics." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.
 
-if ($page.Contains('\\f') -or
+if ($page.Contains('\\f') -or # Check the presence of the expected marker in the selected input.
     $page.Contains('\\begin') -or # Look for the expected text or key in the selected input.
     $page.Contains('\\end')) { # Look for the expected text or key in the selected input.
 
@@ -188,7 +188,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "bw_{\max}", # Keep this text entry in the order expected by its consumer.
     "fixed HMCR", # Keep this text entry in the order expected by its consumer.
     "GHS is a separate public identity since v0.57.0" # Keep this text entry in the order expected by its consumer.
-)) {
+)) { # Finish establishing the input list before visiting its entries.
     if (-not $page.Contains($marker)) { # Treat a missing required marker as a validation failure.
         throw "Improved Harmony Search validation: page marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.

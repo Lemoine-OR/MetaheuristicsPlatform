@@ -1,7 +1,7 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 namespace MetaheuristicsPlatform.Algorithms.Multiobjective.MoCmaEs; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multiobjective.MoCmaEs namespace.
 /// <summary>Defines the settings passed to the Mo Cma Es implementation.</summary>
-public sealed class MoCmaEsParameters : IMetaheuristicParameters
+public sealed class MoCmaEsParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through MoCmaEsParameters.
 { // Keep the implementation and owned state for MoCmaEsParameters within this type.
     /// <summary>Gets the configured population size for the search.</summary>
     public int PopulationSize { get; init; } = 40; // Pass the configured population budget to the algorithm.

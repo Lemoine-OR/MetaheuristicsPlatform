@@ -7,7 +7,7 @@ namespace MetaheuristicsPlatform.Algorithms.ScatterSearch; // Keep the following
 /// initial best-quality tier + max-min diversity tier,
 /// followed by strict quality replacement of the current worst distinct member.
 /// </summary>
-public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
+public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> : // Keep the state and operations for ClassicalScatterSearchReferenceSetUpdateMethod together.
     IScatterSearchReferenceSetUpdateMethod<TSolution> // Provide the IScatterSearchReferenceSetUpdateMethod<TSolution> contract through this implementation.
 { // Keep the implementation and owned state for ClassicalScatterSearchReferenceSetUpdateMethod within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
@@ -17,7 +17,7 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
         double duplicateDistanceTolerance = 0.0) // Distance tolerance used to identify duplicate solutions.
     { // Establish the initial state of ClassicalScatterSearchReferenceSetUpdateMethod.
         if (!double.IsFinite(duplicateDistanceTolerance) || // Reject the invalid input or state before the remaining operation can use it.
-            duplicateDistanceTolerance < 0.0)
+            duplicateDistanceTolerance < 0.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(duplicateDistanceTolerance)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
@@ -56,7 +56,7 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
             throw new ArgumentOutOfRangeException(nameof(referenceSetSize)); // Stop this path and report the exception instead of returning a partial result.
 
         if (qualityReferenceSetSize <= 0 || // Reject the invalid input or state before the remaining operation can use it.
-            qualityReferenceSetSize >= referenceSetSize)
+            qualityReferenceSetSize >= referenceSetSize) // Allow this final alternative to satisfy the branch condition.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(qualityReferenceSetSize)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
@@ -77,7 +77,7 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
                     point => point, // Provide the callback that supplies this argument's behavior when invoked.
                     Comparer<ScatterSearchReferencePoint<TSolution>>.Create( // Use the value computed by Create as an input to OrderBy.
                         (left, right) => // Supply a callback that the enclosing operation invokes with its current input.
-                            CompareObjectives(
+                            CompareObjectives( // Supply the final input to CompareObjectives before using its outcome.
                                 left.Objective, // Use left's objective as an input to CompareObjectives.
                                 right.Objective, // Use right's objective as an input to CompareObjectives.
                                 sense))) // Use the objective direction as an input to the comparison.
@@ -145,7 +145,7 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
                     selected = // Set the selected for later work on this path.
                         candidate; // Use this value for the selected update.
                 } // Finish the selected case before the common continuation.
-                else if (minimumDistance == selectedDistance &&
+                else if (minimumDistance == selectedDistance && // Require this check together with the preceding predicate.
                          selected is not null && // Require this additional condition before taking the guarded path.
                          sense.IsBetter( // Require this additional condition before taking the guarded path.
                              candidate.Objective, // Use candidate's objective as an input to IsBetter.
@@ -228,7 +228,7 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
         return true; // Report that the attempted operation succeeded.
     } // Return the outcome after resolving the method's success and failure paths.
 
-    private ScatterSearchReferencePoint<TSolution> ClonePoint(
+    private ScatterSearchReferencePoint<TSolution> ClonePoint( // Expose the result of clone point through the ScatterSearchReferencePoint<TSolution> contract.
         ScatterSearchReferencePoint<TSolution> point, // Receive the point through the ScatterSearchReferencePoint<TSolution> contract.
         ISolutionCloner<TSolution> solutionCloner) => // Use the solution snapshot policy supplied by the caller.
         new( // Assemble the target-typed result using the ordered inputs below.
@@ -236,7 +236,7 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
             point.Objective, // Read the objective value for the enclosing constructor.
             isNew: true); // Set the is new input explicitly for the target-typed constructor.
 
-    private bool IsDuplicate(
+    private bool IsDuplicate( // Expose the result of is duplicate through the bool contract.
         IList<ScatterSearchReferencePoint<TSolution>> referenceSet, // Receive the reference set through the IList<ScatterSearchReferencePoint<TSolution>> contract.
         TSolution candidate, // Use the candidate solution supplied by the caller.
         IScatterSearchDistance<TSolution> distance) // Use the computed distance supplied by the caller.
@@ -256,7 +256,7 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
         return false; // Report that the tested condition fails on this path.
     } // End IsDuplicate after resolving its result or failure path.
 
-    private static double MinimumDistance(
+    private static double MinimumDistance( // Expose the result of minimum distance through the double contract.
         IList<ScatterSearchReferencePoint<TSolution>> referenceSet, // Receive the reference set through the IList<ScatterSearchReferencePoint<TSolution>> contract.
         TSolution candidate, // Use the candidate solution supplied by the caller.
         IScatterSearchDistance<TSolution> distance) // Use the computed distance supplied by the caller.
@@ -279,7 +279,7 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
         return minimum; // Pass the resulting minimum back to the caller.
     } // End MinimumDistance after resolving its result or failure path.
 
-    private static double CheckedDistance(
+    private static double CheckedDistance( // Expose the result of checked distance through the double contract.
         TSolution left, // Receive the left through the TSolution contract.
         TSolution right, // Receive the right through the TSolution contract.
         IScatterSearchDistance<TSolution> distance) // Use the computed distance supplied by the caller.
@@ -290,7 +290,7 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
                 in right); // Pass right by read-only reference to Distance.
 
         if (!double.IsFinite(value) || // Reject the invalid input or state before the remaining operation can use it.
-            value < 0.0)
+            value < 0.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Scatter Search distance functions must return a finite non-negative value."); // Supply this fixed value at argument 1 of InvalidOperationException.
@@ -299,7 +299,7 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
         return value; // Pass the resulting value back to the caller.
     } // End CheckedDistance after resolving its result or failure path.
 
-    private static int CompareObjectives(
+    private static int CompareObjectives( // Expose the result of compare objectives through the int contract.
         double left, // Receive the left through the double contract.
         double right, // Receive the right through the double contract.
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.

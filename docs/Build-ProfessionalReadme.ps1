@@ -28,7 +28,7 @@ function Read-Utf8([string]$Path) { # Define the UTF-8 reader shared by this scr
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 } # Return to the caller after decoding the requested file.
 
-function Write-Utf8NoBomLf(
+function Write-Utf8NoBomLf( # Declare the inputs for the Write-Utf8NoBomLf helper.
     [string]$Path,
     [string]$Text) {
 
@@ -61,7 +61,7 @@ function Html([string]$Text) { # Encode data before inserting it into HTML.
         [string]$Text) # Pass this argument to HtmlEncode as part of the current transformation.
 } # Keep the HTML encoding local to this helper.
 
-function Shorten(
+function Shorten( # Declare the inputs for the Shorten helper.
     [string]$Text,
     [int]$Maximum = 180) {
 
@@ -91,7 +91,7 @@ function Algorithm-Url([object]$Algorithm) { # Keep the work and temporary value
     $prefix = # Set the prefix for the operations that follow.
         "docs/pages/algorithms/" # Compute the value assigned to the prefix.
 
-    if (-not $page.StartsWith(
+    if (-not $page.StartsWith( # Apply the following work only when this condition is satisfied.
             $prefix, # Pass this argument to StartsWith as part of the current transformation.
             [System.StringComparison]::Ordinal) -or # Pass this argument to StartsWith as part of the current transformation.
         -not $page.EndsWith( # Allow this alternative to satisfy the check.
@@ -99,7 +99,7 @@ function Algorithm-Url([object]$Algorithm) { # Keep the work and temporary value
             [System.StringComparison]::OrdinalIgnoreCase)) { # Pass this argument to EndsWith as part of the current transformation.
 
         throw ( # Stop before proceeding with invalid or incomplete inputs.
-            "README generator: unexpected algorithm page path '{0}'." -f
+            "README generator: unexpected algorithm page path '{0}'." -f # Fill the placeholders using the values supplied on the following lines.
             $page)
     } # Continue only if this validation guard passes.
 
@@ -120,7 +120,7 @@ function Family-Url([string]$FamilyId) { # Keep the work and temporary values fo
         ".md") # Identify the source or generated artifact consumed by this operation.
 } # Return control to the caller after Family-Url completes.
 
-function Add-Line(
+function Add-Line( # Declare the inputs for the Add-Line helper.
     [System.Text.StringBuilder]$Builder,
     [string]$Text = "") {
 
@@ -139,7 +139,7 @@ function Add-Line(
             "`n") # Pass this argument to Append as part of the current transformation.
 } # Return control to the caller after Add-Line completes.
 
-function Add-TwoColumnTextRow(
+function Add-TwoColumnTextRow( # Declare the inputs for the Add-TwoColumnTextRow helper.
     [System.Text.StringBuilder]$Builder,
     [string]$Left,
     [string]$Right) {
@@ -166,7 +166,7 @@ function New-AlgorithmCard([object]$Algorithm) { # Keep the work and temporary v
     $displayName = # Set the display name for the operations that follow.
         [string]$Algorithm.name # Compute the value assigned to the display name.
 
-    if ([string]::Equals(
+    if ([string]::Equals( # Apply the following work only when this condition is satisfied.
             [string]$Algorithm.id, # Pass this argument to Equals as part of the current transformation.
             "grasp-path-relinking", # Pass this argument to Equals as part of the current transformation.
             [System.StringComparison]::Ordinal)) { # Pass this argument to Equals as part of the current transformation.
@@ -231,7 +231,7 @@ function New-AlgorithmCard([object]$Algorithm) { # Keep the work and temporary v
         '</td>') # Supply this markup fragment to the generated document.
 } # Return control to the caller after New-AlgorithmCard completes.
 
-function Add-AlgorithmTable(
+function Add-AlgorithmTable( # Declare the inputs for the Add-AlgorithmTable helper.
     [System.Text.StringBuilder]$Builder,
     [object[]]$Algorithms) {
 
@@ -252,8 +252,8 @@ function Add-AlgorithmTable(
         $rightIndex = # Set the right index for the operations that follow.
             $index + 1 # Compute the value assigned to the right index.
 
-        if ($rightIndex -lt
-            @($Algorithms).Length) {
+        if ($rightIndex -lt # Apply the following work only when this condition is satisfied.
+            @($Algorithms).Length) { # Finish the condition before entering the selected case.
 
             $right = # Set the right for the operations that follow.
                 New-AlgorithmCard <# Compute the value assigned to the right. #> `
@@ -281,12 +281,12 @@ function Add-AlgorithmTable(
         } # Finish the condition-dependent work before resuming the surrounding operation.
 
         Add-Line $Builder "</tr>" # Append the selected line to the document being assembled.
-    }
+    } # Complete the work in this scope before continuing the enclosing operation.
 
     Add-Line $Builder "</table>" # Append the selected line to the document being assembled.
 } # Return control to the caller after Add-AlgorithmTable completes.
 
-function Add-CompactLinks(
+function Add-CompactLinks( # Declare the inputs for the Add-CompactLinks helper.
     [System.Text.StringBuilder]$Builder,
     [object[]]$Algorithms) {
 
@@ -347,7 +347,7 @@ function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) { # Keep the 
 
         if (@($parseErrors).Length -ne 0) { # Check the stated validation precondition.
             throw ( # Stop before proceeding with invalid or incomplete inputs.
-                "README compatibility extraction: validator '{0}' does not parse." -f
+                "README compatibility extraction: validator '{0}' does not parse." -f # Fill the placeholders using the values supplied on the following lines.
                 [string]$testScript.Name)
         } # Continue only if this validation guard passes.
 
@@ -365,7 +365,7 @@ function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) { # Keep the 
         $commands = # Set the commands for the operations that follow.
             @( # Collect these pipeline results as an explicit array, including empty and single-item results.
                 $ast.FindAll( # Run the FindAll operation using the supplied arguments.
-                    {
+                    { # Begin the scoped work associated with the preceding operation.
                         param($node)
 
                         return ( # Return the stated value or end the helper on this control path.
@@ -379,7 +379,7 @@ function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) { # Keep the 
             $stringNodes = # Set the string nodes for the operations that follow.
                 @( # Collect these pipeline results as an explicit array, including empty and single-item results.
                     $command.FindAll( # Run the FindAll operation using the supplied arguments.
-                        {
+                        { # Begin the scoped work associated with the preceding operation.
                             param($node)
 
                             return ( # Return the stated value or end the helper on this control path.
@@ -391,7 +391,7 @@ function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) { # Keep the 
                         $true) | # Pass this argument to FindAll as part of the current transformation.
                     Sort-Object { # Make the result order deterministic for display or downstream comparison.
                         $_.Extent.StartOffset
-                    }
+                    } # Complete the work in this scope before continuing the enclosing operation.
                 ) # Finish collecting the inputs for the next operation.
 
             $readmeNodes = # Set the readme nodes for the operations that follow.
@@ -402,11 +402,11 @@ function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) { # Keep the 
                             [string]$_.Value, # Pass this argument to Equals as part of the current transformation.
                             "README.md", # Identify the source or generated artifact consumed by this operation.
                             [System.StringComparison]::OrdinalIgnoreCase) # Pass this argument to Equals as part of the current transformation.
-                    }
+                    } # Complete the work in this scope before continuing the enclosing operation.
                 ) # Finish collecting the inputs for the next operation.
 
             if (@($readmeNodes).Length -eq 0) { # Apply this part of the workflow only when its input or state condition holds.
-                continue
+                continue # Skip the remainder of this iteration and advance to the next entry.
             } # Return to the common path after the condition-dependent work.
 
             $readmeNode = # Set the readme node for the operations that follow.
@@ -416,19 +416,19 @@ function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) { # Keep the 
                 [int]$readmeNode.Extent.StartOffset # Compute the value assigned to the readme offset.
 
             foreach ($stringNode in $stringNodes) { # Handle each entry in the supplied collection before moving to the next one.
-                if ([int]$stringNode.Extent.StartOffset -le
-                    $readmeOffset) {
+                if ([int]$stringNode.Extent.StartOffset -le # Apply the following work only when this condition is satisfied.
+                    $readmeOffset) { # Finish the condition before entering the selected case.
 
-                    continue
+                    continue # Skip the remainder of this iteration and advance to the next entry.
                 } # Return to the common path after the condition-dependent work.
 
                 $value = # Set the value for the operations that follow.
                     [string]$stringNode.Value # Compute the value assigned to the value.
 
-                if ([string]::IsNullOrWhiteSpace(
+                if ([string]::IsNullOrWhiteSpace( # Apply the following work only when this condition is satisfied.
                         $value)) { # Pass this argument to IsNullOrWhiteSpace as part of the current transformation.
 
-                    continue
+                    continue # Skip the remainder of this iteration and advance to the next entry.
                 } # Complete the actions selected by whether the required text is present.
 
                 $requirements += # Accumulate this contribution in the requirements.
@@ -442,7 +442,7 @@ function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) { # Keep the 
         $hashtables = # Set the hashtables for the operations that follow.
             @( # Collect these pipeline results as an explicit array, including empty and single-item results.
                 $ast.FindAll( # Run the FindAll operation using the supplied arguments.
-                    {
+                    { # Begin the scoped work associated with the preceding operation.
                         param($node)
 
                         return ( # Return the stated value or end the helper on this control path.
@@ -459,31 +459,31 @@ function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) { # Keep the 
 
                 $keyValue = "" # Set the key value for the operations that follow.
 
-                if ($keyAst -is
-                    [System.Management.Automation.Language.StringConstantExpressionAst]) {
+                if ($keyAst -is # Apply the following work only when this condition is satisfied.
+                    [System.Management.Automation.Language.StringConstantExpressionAst]) { # Finish the condition before entering the selected case.
 
                     $keyValue = # Set the key value for the operations that follow.
                         [string]$keyAst.Value # Compute the value assigned to the key value.
                 } # Return to the common path after the condition-dependent work.
                 elseif ($keyAst -is
-                    [System.Management.Automation.Language.ExpandableStringExpressionAst]) {
+                    [System.Management.Automation.Language.ExpandableStringExpressionAst]) { # Finish the condition before entering the selected case.
 
                     $keyValue = # Set the key value for the operations that follow.
                         [string]$keyAst.Value # Compute the value assigned to the key value.
                 } # Return to the common path after the condition-dependent work.
 
-                if (-not [string]::Equals(
+                if (-not [string]::Equals( # Apply the following work only when this condition is satisfied.
                         $keyValue, # Pass this argument to Equals as part of the current transformation.
                         "README.md", # Identify the source or generated artifact consumed by this operation.
                         [System.StringComparison]::OrdinalIgnoreCase)) { # Pass this argument to Equals as part of the current transformation.
 
-                    continue
+                    continue # Skip the remainder of this iteration and advance to the next entry.
                 } # Return to the common path after the condition-dependent work.
 
                 $stringNodes = # Set the string nodes for the operations that follow.
                     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
                         $pair.Item2.FindAll( # Run the FindAll operation using the supplied arguments.
-                            {
+                            { # Begin the scoped work associated with the preceding operation.
                                 param($node)
 
                                 return ( # Return the stated value or end the helper on this control path.
@@ -495,17 +495,17 @@ function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) { # Keep the 
                             $true) | # Pass this argument to FindAll as part of the current transformation.
                         Sort-Object { # Make the result order deterministic for display or downstream comparison.
                             $_.Extent.StartOffset
-                        }
+                        } # Complete the work in this scope before continuing the enclosing operation.
                     ) # Finish collecting the inputs for the next operation.
 
                 foreach ($stringNode in $stringNodes) { # Handle each entry in the supplied collection before moving to the next one.
                     $value = # Set the value for the operations that follow.
                         [string]$stringNode.Value # Compute the value assigned to the value.
 
-                    if ([string]::IsNullOrWhiteSpace(
+                    if ([string]::IsNullOrWhiteSpace( # Apply the following work only when this condition is satisfied.
                             $value)) { # Pass this argument to IsNullOrWhiteSpace as part of the current transformation.
 
-                        continue
+                        continue # Skip the remainder of this iteration and advance to the next entry.
                     } # Complete the actions selected by whether the required text is present.
 
                     $requirements += # Accumulate this contribution in the requirements.
@@ -572,13 +572,13 @@ $families = # Collect the records to inspect or render in the next stage.
 
 if (@($algorithms).Length -ne 155) { # Check the stated validation precondition.
     throw ( # Stop before proceeding with invalid or incomplete inputs.
-        "README generator: expected exactly 155 algorithms for v1.0.1; found {0}." -f
+        "README generator: expected exactly 155 algorithms for v1.0.1; found {0}." -f # Fill the placeholders using the values supplied on the following lines.
         @($algorithms).Length)
 } # Continue only if this validation guard passes.
 
 if (@($families).Length -ne 8) { # Check the stated validation precondition.
     throw ( # Stop before proceeding with invalid or incomplete inputs.
-        "README generator: expected exactly 8 scientific families; found {0}." -f
+        "README generator: expected exactly 8 scientific families; found {0}." -f # Fill the placeholders using the values supplied on the following lines.
         @($families).Length)
 } # Continue only if this validation guard passes.
 
@@ -601,24 +601,24 @@ foreach ($family in $families) { # Process the current scientific family before 
     $familyId = # Set the family id for the operations that follow.
         [string]$family.id # Compute the value assigned to the family id.
 
-    if ($familyById.ContainsKey(
+    if ($familyById.ContainsKey( # Apply the following work only when this condition is satisfied.
             $familyId)) { # Pass this argument to ContainsKey as part of the current transformation.
 
         throw ( # Stop before proceeding with invalid or incomplete inputs.
-            "README generator: duplicate family ID '{0}'." -f
+            "README generator: duplicate family ID '{0}'." -f # Fill the placeholders using the values supplied on the following lines.
             $familyId)
     } # Continue only if this validation guard passes.
 
     $familyById[$familyId] =
-        $family
+        $family # Supply the family value to the operation started above.
 } # Complete the work for the current scientific family before moving to the next item.
 
 foreach ($familyId in $familyOrder) { # Handle each entry in the supplied collection before moving to the next one.
-    if (-not $familyById.ContainsKey(
+    if (-not $familyById.ContainsKey( # Apply the following work only when this condition is satisfied.
             $familyId)) { # Pass this argument to ContainsKey as part of the current transformation.
 
         throw ( # Stop before proceeding with invalid or incomplete inputs.
-            "README generator: required family '{0}' is missing." -f
+            "README generator: required family '{0}' is missing." -f # Fill the placeholders using the values supplied on the following lines.
             $familyId)
     } # Continue only if this validation guard passes.
 } # Finish the per-entry work before advancing the enumeration.
@@ -630,22 +630,22 @@ foreach ($algorithm in $algorithms) { # Process the current algorithm descriptor
     $algorithmId = # Set the algorithm id for the operations that follow.
         [string]$algorithm.id # Compute the value assigned to the algorithm id.
 
-    if ([string]::IsNullOrWhiteSpace(
+    if ([string]::IsNullOrWhiteSpace( # Apply the following work only when this condition is satisfied.
             $algorithmId)) { # Pass this argument to IsNullOrWhiteSpace as part of the current transformation.
 
         throw "README generator: blank stable algorithm ID." # Stop before proceeding with invalid or incomplete inputs.
     } # Continue only if this validation guard passes.
 
-    if ($algorithmById.ContainsKey(
+    if ($algorithmById.ContainsKey( # Apply the following work only when this condition is satisfied.
             $algorithmId)) { # Pass this argument to ContainsKey as part of the current transformation.
 
         throw ( # Stop before proceeding with invalid or incomplete inputs.
-            "README generator: duplicate stable algorithm ID '{0}'." -f
+            "README generator: duplicate stable algorithm ID '{0}'." -f # Fill the placeholders using the values supplied on the following lines.
             $algorithmId)
     } # Continue only if this validation guard passes.
 
     $algorithmById[$algorithmId] =
-        $algorithm
+        $algorithm # Supply the algorithm value to the operation started above.
 } # Complete the work for the current algorithm descriptor before moving to the next item.
 
 $familyCounts = # Set the family counts for the operations that follow.
@@ -661,7 +661,7 @@ foreach ($familyId in $familyOrder) { # Handle each entry in the supplied collec
             Where-Object { # Keep only the entries matching the following predicate.
                 [string]$_.category -eq
                 $familyId # Use this comparison value for the selection.
-            }
+            } # Complete the work in this scope before continuing the enclosing operation.
         ).Length
 
     $familyCounts[$familyId] =
@@ -671,11 +671,11 @@ foreach ($familyId in $familyOrder) { # Handle each entry in the supplied collec
         [int]$count # Compute the value assigned to the total by family.
 } # Finish the per-entry work before advancing the enumeration.
 
-if ($totalByFamily -ne
-    @($algorithms).Length) {
+if ($totalByFamily -ne # Choose this case from the comparison with the expected value.
+    @($algorithms).Length) { # Finish the condition before entering the selected case.
 
     throw ( # Stop before proceeding with invalid or incomplete inputs.
-        "README generator: family-count sum {0} does not equal catalog total {1}." -f
+        "README generator: family-count sum {0} does not equal catalog total {1}." -f # Fill the placeholders using the values supplied on the following lines.
         $totalByFamily,
         @($algorithms).Length)
 } # Continue only if this validation guard passes.
@@ -690,7 +690,7 @@ $multiobjective = # Set the multiobjective for the operations that follow.
             ([string]$_.problem).IndexOf( # Locate the marker used to anchor the next operation.
                 "ParetoMin", # Pass this argument to IndexOf as part of the current transformation.
                 [System.StringComparison]::OrdinalIgnoreCase) -ge 0 # Pass this argument to IndexOf as part of the current transformation.
-        }
+        } # Complete the work in this scope before continuing the enclosing operation.
     ) # Finish collecting the inputs for the next operation.
 
 $manyObjective = # Set the many objective for the operations that follow.
@@ -706,7 +706,7 @@ $manyObjective = # Set the many objective for the operations that follow.
             ).IndexOf(
                 "many-objective", # Pass this argument to IndexOf as part of the current transformation.
                 [System.StringComparison]::OrdinalIgnoreCase) -ge 0 # Pass this argument to IndexOf as part of the current transformation.
-        }
+        } # Complete the work in this scope before continuing the enclosing operation.
     ) # Finish collecting the inputs for the next operation.
 
 $constrained = # Set the constrained for the operations that follow.
@@ -716,7 +716,7 @@ $constrained = # Set the constrained for the operations that follow.
             ([string]$_.sourcePath).IndexOf( # Locate the marker used to anchor the next operation.
                 "/Constraints/", # Pass this argument to IndexOf as part of the current transformation.
                 [System.StringComparison]::OrdinalIgnoreCase) -ge 0 # Pass this argument to IndexOf as part of the current transformation.
-        }
+        } # Complete the work in this scope before continuing the enclosing operation.
     ) # Finish collecting the inputs for the next operation.
 
 $multimodal = # Set the multimodal for the operations that follow.
@@ -732,7 +732,7 @@ $multimodal = # Set the multimodal for the operations that follow.
             ([string]$_.applicability).IndexOf( # Locate the marker used to anchor the next operation.
                 "multi-extremal", # Pass this argument to IndexOf as part of the current transformation.
                 [System.StringComparison]::OrdinalIgnoreCase) -ge 0 # Pass this argument to IndexOf as part of the current transformation.
-        }
+        } # Complete the work in this scope before continuing the enclosing operation.
     ) # Finish collecting the inputs for the next operation.
 
 $hyperHeuristics = # Set the hyper heuristics for the operations that follow.
@@ -741,7 +741,7 @@ $hyperHeuristics = # Set the hyper heuristics for the operations that follow.
         Where-Object { # Keep only the entries matching the following predicate.
             [string]$_.category -eq
             "hyper-heuristics" # Use this comparison value for the selection.
-        }
+        } # Complete the work in this scope before continuing the enclosing operation.
     ) # Finish collecting the inputs for the next operation.
 
 $matheuristics = # Set the matheuristics for the operations that follow.
@@ -750,7 +750,7 @@ $matheuristics = # Set the matheuristics for the operations that follow.
         Where-Object { # Keep only the entries matching the following predicate.
             [string]$_.category -eq
             "matheuristics-exact-repair" # Use this comparison value for the selection.
-        }
+        } # Complete the work in this scope before continuing the enclosing operation.
     ) # Finish collecting the inputs for the next operation.
 
 $composed = # Set the composed for the operations that follow.
@@ -758,7 +758,7 @@ $composed = # Set the composed for the operations that follow.
         $algorithms | # Pass the selected output into the pipeline ending in Where-Object.
         Where-Object { # Keep only the entries matching the following predicate.
             [bool]$_.requiresComposition
-        }
+        } # Complete the work in this scope before continuing the enclosing operation.
     ) # Finish collecting the inputs for the next operation.
 
 $direct = # Set the direct for the operations that follow.
@@ -766,7 +766,7 @@ $direct = # Set the direct for the operations that follow.
         $algorithms | # Pass the selected output into the pipeline ending in Where-Object.
         Where-Object { # Keep only the entries matching the following predicate.
             -not [bool]$_.requiresComposition
-        }
+        } # Complete the work in this scope before continuing the enclosing operation.
     ) # Finish collecting the inputs for the next operation.
 
 $historicalReadmeRequirements = # Set the historical readme requirements for the operations that follow.
@@ -794,109 +794,109 @@ foreach ($knownThresholdRequirement in $knownThresholdRequirements) { # Handle e
                     [string]$_, # Pass this argument to Equals as part of the current transformation.
                     $knownThresholdRequirement, # Pass this argument to Equals as part of the current transformation.
                     [System.StringComparison]::Ordinal) # Pass this argument to Equals as part of the current transformation.
-            }
+            } # Complete the work in this scope before continuing the enclosing operation.
         ) # Finish collecting the inputs for the next operation.
 
     if (@($knownThresholdMatches).Length -ne 1) { # Check the stated validation precondition.
         throw ( # Stop before proceeding with invalid or incomplete inputs.
-            "README generator: CommandAst compatibility extractor did not recover the known Threshold Accepting requirement '{0}'." -f
+            "README generator: CommandAst compatibility extractor did not recover the known Threshold Accepting requirement '{0}'." -f # Fill the placeholders using the values supplied on the following lines.
             $knownThresholdRequirement)
     } # Continue only if this validation guard passes.
 } # Finish the per-entry work before advancing the enumeration.
 
 $scientificComponents = # Set the scientific components for the operations that follow.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
-        [pscustomobject]@{
+        [pscustomobject]@{ # Collect the named fields for the record or options supplied below.
             Title = "CMA-ES Components" # Supply the title field for the record or options passed downstream.
             Url = "https://lemoine-or.github.io/MetaheuristicsPlatform/components/cma-es-components.html" # Supply the url field for the record or options passed downstream.
             Summary = "Full, active and separable covariance adaptation, CSA, rank-one/rank-mu updates, IPOP and BIPOP restart components." # Supply the summary field for the record or options passed downstream.
             Code = "cma.*" # Supply the code field for the record or options passed downstream.
         },
-        [pscustomobject]@{
+        [pscustomobject]@{ # Collect the named fields for the record or options supplied below.
             Title = "Advanced Ant Colony Optimization" # Supply the title field for the record or options passed downstream.
             Url = "https://lemoine-or.github.io/MetaheuristicsPlatform/components/advanced-ant-colony-optimization.html" # Supply the url field for the record or options passed downstream.
             Summary = "ACS and MAX-MIN Ant System executable scientific components." # Supply the summary field for the record or options passed downstream.
             Code = "aco.*" # Supply the code field for the record or options passed downstream.
         },
-        [pscustomobject]@{
+        [pscustomobject]@{ # Collect the named fields for the record or options supplied below.
             Title = "Memetic Algorithm Components" # Supply the title field for the record or options passed downstream.
             Url = "https://lemoine-or.github.io/MetaheuristicsPlatform/components/memetic-algorithm-components.html" # Supply the url field for the record or options passed downstream.
             Summary = "Local-improvement policies plus Lamarckian and Baldwinian learning." # Supply the summary field for the record or options passed downstream.
             Code = "ma.*" # Supply the code field for the record or options passed downstream.
         },
-        [pscustomobject]@{
+        [pscustomobject]@{ # Collect the named fields for the record or options supplied below.
             Title = "PSO Communication Topology Catalog" # Supply the title field for the record or options passed downstream.
             Url = "https://lemoine-or.github.io/MetaheuristicsPlatform/components/pso-communication-topologies.html" # Supply the url field for the record or options passed downstream.
             Summary = "Implemented topology classes with exact/generic provenance and rebuild semantics." # Supply the summary field for the record or options passed downstream.
             Code = "pso.topology.*" # Supply the code field for the record or options passed downstream.
         },
-        [pscustomobject]@{
+        [pscustomobject]@{ # Collect the named fields for the record or options supplied below.
             Title = "Simulated Annealing Scientific Cooling Catalog" # Supply the title field for the record or options passed downstream.
             Url = "https://lemoine-or.github.io/MetaheuristicsPlatform/components/simulated-annealing-cooling-schedules.html" # Supply the url field for the record or options passed downstream.
             Summary = "Executable cooling schedules with literature-backed provenance." # Supply the summary field for the record or options passed downstream.
             Code = "sa.cooling.*" # Supply the code field for the record or options passed downstream.
         },
-        [pscustomobject]@{
+        [pscustomobject]@{ # Collect the named fields for the record or options supplied below.
             Title = "Tabu Search Memory and Reactive Control Catalog" # Supply the title field for the record or options passed downstream.
             Url = "https://lemoine-or.github.io/MetaheuristicsPlatform/components/tabu-search-memory-control-strategies.html" # Supply the url field for the record or options passed downstream.
             Summary = "Executable memory, tenure, intensification and diversification controls." # Supply the summary field for the record or options passed downstream.
             Code = "ts.*" # Supply the code field for the record or options passed downstream.
         },
-        [pscustomobject]@{
+        [pscustomobject]@{ # Collect the named fields for the record or options supplied below.
             Title = "Advanced Variable Neighborhood Search Variants" # Supply the title field for the record or options passed downstream.
             Url = "https://lemoine-or.github.io/MetaheuristicsPlatform/components/advanced-variable-neighborhood-search-variants.html" # Supply the url field for the record or options passed downstream.
             Summary = "RVNS, GVNS and SVNS executable variants with reviewed/deferred variants documented separately." # Supply the summary field for the record or options passed downstream.
             Code = "vns.variants" # Supply the code field for the record or options passed downstream.
         },
-        [pscustomobject]@{
+        [pscustomobject]@{ # Collect the named fields for the record or options supplied below.
             Title = "Evolutionary Path Relinking" # Supply the title field for the record or options passed downstream.
             Url = "https://lemoine-or.github.io/MetaheuristicsPlatform/components/path-relinking-strategies.html" # Supply the url field for the record or options passed downstream.
             Summary = "Direction, truncation, randomized-path and generational Evolutionary Path Relinking strategies." # Supply the summary field for the record or options passed downstream.
             Code = "pr.*" # Supply the code field for the record or options passed downstream.
         },
-        [pscustomobject]@{
+        [pscustomobject]@{ # Collect the named fields for the record or options supplied below.
             Title = "Threshold Accepting Schedule Catalog" # Supply the title field for the record or options passed downstream.
             Url = "https://lemoine-or.github.io/MetaheuristicsPlatform/components/threshold-accepting-schedules.html" # Supply the url field for the record or options passed downstream.
             Summary = "Three executable monotone threshold schedules with Dueck-Scheuer acceptance." # Supply the summary field for the record or options passed downstream.
             Code = "ta.threshold.*" # Supply the code field for the record or options passed downstream.
         },
-        [pscustomobject]@{
+        [pscustomobject]@{ # Collect the named fields for the record or options supplied below.
             Title = "Acceptance-Based Trajectory Methods" # Supply the title field for the record or options passed downstream.
             Url = "https://lemoine-or.github.io/MetaheuristicsPlatform/components/acceptance-based-trajectory-methods.html" # Supply the url field for the record or options passed downstream.
             Summary = "Great Deluge, Record-to-Record Travel, Late Acceptance and Demon families." # Supply the summary field for the record or options passed downstream.
             Code = "acceptance.*" # Supply the code field for the record or options passed downstream.
         },
-        [pscustomobject]@{
+        [pscustomobject]@{ # Collect the named fields for the record or options supplied below.
             Title = "Advanced Iterated Greedy Strategies" # Supply the title field for the record or options passed downstream.
             Url = "https://lemoine-or.github.io/MetaheuristicsPlatform/components/advanced-iterated-greedy-strategies.html" # Supply the url field for the record or options passed downstream.
             Summary = "Executable generic controls and separately reviewed published variants." # Supply the summary field for the record or options passed downstream.
             Code = "ig.*" # Supply the code field for the record or options passed downstream.
         },
-        [pscustomobject]@{
+        [pscustomobject]@{ # Collect the named fields for the record or options supplied below.
             Title = "Advanced Scatter Search Strategies" # Supply the title field for the record or options passed downstream.
             Url = "https://lemoine-or.github.io/MetaheuristicsPlatform/components/advanced-scatter-search-strategies.html" # Supply the url field for the record or options passed downstream.
             Summary = "Dynamic/tiered RefSet, rebuilding, diversity and representative subset components." # Supply the summary field for the record or options passed downstream.
             Code = "ss.*" # Supply the code field for the record or options passed downstream.
         },
-        [pscustomobject]@{
+        [pscustomobject]@{ # Collect the named fields for the record or options supplied below.
             Title = "Advanced Genetic Algorithm Operators" # Supply the title field for the record or options passed downstream.
             Url = "https://lemoine-or.github.io/MetaheuristicsPlatform/components/advanced-genetic-algorithm-operators.html" # Supply the url field for the record or options passed downstream.
             Summary = "Selection, crossover and mutation component catalogs." # Supply the summary field for the record or options passed downstream.
             Code = "ga.*" # Supply the code field for the record or options passed downstream.
         },
-        [pscustomobject]@{
+        [pscustomobject]@{ # Collect the named fields for the record or options supplied below.
             Title = "Large Neighborhood Search Components" # Supply the title field for the record or options passed downstream.
             Url = "https://lemoine-or.github.io/MetaheuristicsPlatform/components/large-neighborhood-search-components.html" # Supply the url field for the record or options passed downstream.
             Summary = "Generic destroy, repair and strict-acceptance contracts." # Supply the summary field for the record or options passed downstream.
             Code = "lns.*" # Supply the code field for the record or options passed downstream.
         },
-        [pscustomobject]@{
+        [pscustomobject]@{ # Collect the named fields for the record or options supplied below.
             Title = "Adaptive Large Neighborhood Search Components" # Supply the title field for the record or options passed downstream.
             Url = "https://lemoine-or.github.io/MetaheuristicsPlatform/components/adaptive-large-neighborhood-search-components.html" # Supply the url field for the record or options passed downstream.
             Summary = "Roulette selection, sigma scoring, segmented reaction-factor learning and canonical Metropolis acceptance." # Supply the summary field for the record or options passed downstream.
             Code = "alns.*" # Supply the code field for the record or options passed downstream.
         },
-        [pscustomobject]@{
+        [pscustomobject]@{ # Collect the named fields for the record or options supplied below.
             Title = "Advanced Adaptive Large Neighborhood Search Components" # Supply the title field for the record or options passed downstream.
             Url = "https://lemoine-or.github.io/MetaheuristicsPlatform/components/advanced-adaptive-large-neighborhood-search-components.html" # Supply the url field for the record or options passed downstream.
             Summary = "Pair-coupled roulette, alpha-UCB learning, Threshold Accepting and Record-to-Record composition." # Supply the summary field for the record or options passed downstream.
@@ -906,7 +906,7 @@ $scientificComponents = # Set the scientific components for the operations that 
 
 if (@($scientificComponents).Length -ne 16) { # Check the stated validation precondition.
     throw ( # Stop before proceeding with invalid or incomplete inputs.
-        "README generator: expected exactly 16 validated scientific component catalogs; found {0}." -f
+        "README generator: expected exactly 16 validated scientific component catalogs; found {0}." -f # Fill the placeholders using the values supplied on the following lines.
         @($scientificComponents).Length)
 } # Continue only if this validation guard passes.
 
@@ -1060,7 +1060,7 @@ $moLeft = # Set the mo left for the operations that follow.
         Where-Object { # Keep only the entries matching the following predicate.
             [string]$_.category -eq
             "evolutionary-methods" # Use this comparison value for the selection.
-        }
+        } # Complete the work in this scope before continuing the enclosing operation.
     ) # Finish collecting the inputs for the next operation.
 
 $moRight = # Set the mo right for the operations that follow.
@@ -1069,7 +1069,7 @@ $moRight = # Set the mo right for the operations that follow.
         Where-Object { # Keep only the entries matching the following predicate.
             [string]$_.category -eq
             "swarm-intelligence" # Use this comparison value for the selection.
-        }
+        } # Complete the work in this scope before continuing the enclosing operation.
     ) # Finish collecting the inputs for the next operation.
 
 Add-Line $builder '<tr>' # Append the selected line to the document being assembled.
@@ -1170,7 +1170,7 @@ for ($index = 0; # Set the index for the operations that follow.
         -Builder $builder <# Supply the builder option for this command. #> `
         -Left $left <# Supply the left option for this command. #> `
         -Right $right # Supply the right option for this command.
-}
+} # Complete the work in this scope before continuing the enclosing operation.
 
 Add-Line $builder '</table>' # Append the selected line to the document being assembled.
 Add-Line $builder # Separate generated documentation sections with an empty line.
@@ -1265,7 +1265,7 @@ foreach ($familyId in $familyOrder) { # Handle each entry in the supplied collec
             Where-Object { # Keep only the entries matching the following predicate.
                 [string]$_.category -eq
                 $familyId # Use this comparison value for the selection.
-            }
+            } # Complete the work in this scope before continuing the enclosing operation.
         ) # Finish collecting the inputs for the next operation.
 
     Add-Line $builder # Separate generated documentation sections with an empty line.
@@ -1323,7 +1323,7 @@ for ($index = 0; # Set the index for the operations that follow.
         '</td>') # Supply this markup fragment to the generated document.
 
     Add-Line $builder '</tr>' # Append the selected line to the document being assembled.
-}
+} # Complete the work in this scope before continuing the enclosing operation.
 
 Add-Line $builder '</table>' # Append the selected line to the document being assembled.
 Add-Line $builder '<!-- SCIENTIFIC-COMPONENT-CATALOG-END -->' # Append the selected line to the document being assembled.
@@ -1334,7 +1334,7 @@ $preCompatibilityContent = # Retain the pre compatibility content for rendering 
 $missingHistoricalRequirements = @() # Set the missing historical requirements for the operations that follow.
 
 foreach ($requirement in $historicalReadmeRequirements) { # Handle each entry in the supplied collection before moving to the next one.
-    if ($preCompatibilityContent.IndexOf(
+    if ($preCompatibilityContent.IndexOf( # Apply the following work only when this condition is satisfied.
             [string]$requirement, # Pass this argument to IndexOf as part of the current transformation.
             [System.StringComparison]::Ordinal) -lt 0) { # Pass this argument to IndexOf as part of the current transformation.
 
@@ -1353,11 +1353,11 @@ if (@($missingHistoricalRequirements).Length -ne 0) { # Apply this part of the w
     Add-Line $compatibilityBuilder 'The following exact legacy validation tokens are retained because historical documentation validators still declare them as README contracts:' # Append the selected line to the document being assembled.
     Add-Line $compatibilityBuilder # Append the selected line to the document being assembled.
 
-    foreach ($requirement in @(
+    foreach ($requirement in @( # Gather the selected values as an array, even when there are zero or one results.
         $missingHistoricalRequirements | # Pass the selected output into the pipeline ending in Sort-Object.
         Sort-Object -Unique # Make the result order deterministic for display or downstream comparison.
     )) { # Finish collecting the input list before processing its entries.
-        if ($requirement.IndexOf(
+        if ($requirement.IndexOf( # Apply the following work only when this condition is satisfied.
                 "`r", # Pass this argument to IndexOf as part of the current transformation.
                 [System.StringComparison]::Ordinal) -ge 0 -or # Pass this argument to IndexOf as part of the current transformation.
             $requirement.IndexOf( # Locate the marker used to anchor the next operation.
@@ -1401,17 +1401,17 @@ for ($lineIndex = 0; # Set the line index for the operations that follow.
      $lineIndex -lt @($contentLines).Length;
      $lineIndex++) {
 
-    if ([regex]::IsMatch(
+    if ([regex]::IsMatch( # Apply the following work only when this condition is satisfied.
             [string]$contentLines[$lineIndex], # Pass this argument to IsMatch as part of the current transformation.
             '[ \t]+$')) { # Pass this argument to IsMatch as part of the current transformation.
 
         throw ( # Stop before proceeding with invalid or incomplete inputs.
-            "README generator quality preflight: trailing whitespace at generated line {0}." -f
+            "README generator quality preflight: trailing whitespace at generated line {0}." -f # Fill the placeholders using the values supplied on the following lines.
             ($lineIndex + 1))
     } # Continue only if this validation guard passes.
-}
+} # Complete the work in this scope before continuing the enclosing operation.
 
-if ($content.IndexOf(
+if ($content.IndexOf( # Apply the following work only when this condition is satisfied.
         "## Documentation contract", # Use this heading to identify and organize the associated documentation section.
         [System.StringComparison]::Ordinal) -ge 0) { # Pass this argument to IndexOf as part of the current transformation.
 
@@ -1454,21 +1454,21 @@ foreach ($qualityCell in [regex]::Matches(
     } # Continue only after the expected content has been found.
 } # Finish the per-entry work before advancing the enumeration.
 
-if ([regex]::IsMatch(
+if ([regex]::IsMatch( # Apply the following work only when this condition is satisfied.
         $content, # Pass this argument to IsMatch as part of the current transformation.
         '(?is)<td\b[^>]*>\s*</td>')) { # Pass this argument to IsMatch as part of the current transformation.
 
     throw "README generator quality preflight: empty table cells are forbidden." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
-if ([regex]::IsMatch(
+if ([regex]::IsMatch( # Apply the following work only when this condition is satisfied.
         $content, # Pass this argument to IsMatch as part of the current transformation.
         '(?is)<p>\s*<a\s+href="[^"]*/components/')) { # Pass this argument to IsMatch as part of the current transformation.
 
     throw "README generator quality preflight: scientific-component links must remain inside the Scientific components table." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
-foreach ($qualityLinkedTitle in @(
+foreach ($qualityLinkedTitle in @( # Gather the selected values as an array, even when there are zero or one results.
     "GRASP with Path Relinking", # Keep this text entry in the order expected by its consumer.
     "Evolutionary Path Relinking", # Keep this text entry in the order expected by its consumer.
     "CMA-ES Components", # Keep this text entry in the order expected by its consumer.
@@ -1480,29 +1480,29 @@ foreach ($qualityLinkedTitle in @(
         [regex]::Escape($qualityLinkedTitle) + # Run the Escape operation using the supplied arguments.
         '</strong></a>' # Supply this markup fragment to the generated document.
 
-    if (-not [regex]::IsMatch(
+    if (-not [regex]::IsMatch( # Apply the following work only when this condition is satisfied.
             $content, # Pass this argument to IsMatch as part of the current transformation.
             $qualityLinkedPattern)) { # Pass this argument to IsMatch as part of the current transformation.
 
         throw ( # Stop before proceeding with invalid or incomplete inputs.
-            "README generator quality preflight: required clickable title is missing: '{0}'." -f
+            "README generator quality preflight: required clickable title is missing: '{0}'." -f # Fill the placeholders using the values supplied on the following lines.
             $qualityLinkedTitle)
     } # Continue only if this validation guard passes.
 } # Finish the per-entry work before advancing the enumeration.
 
-foreach ($qualityMarker in @(
+foreach ($qualityMarker in @( # Gather the selected values as an array, even when there are zero or one results.
     ("{0} public algorithms" -f @($algorithms).Length),
     ("{0} swarm methods" -f [int]$familyCounts["swarm-intelligence"]),
     ("{0} evolutionary methods" -f [int]$familyCounts["evolutionary-methods"]),
     ("{0} trajectory methods" -f [int]$familyCounts["trajectory-based-methods"]),
     "artificial-bee-colony-karaboga-basturk-2007" # Keep this text entry in the order expected by its consumer.
 )) { # Finish collecting the input list before processing its entries.
-    if ($content.IndexOf(
+    if ($content.IndexOf( # Apply the following work only when this condition is satisfied.
             $qualityMarker, # Pass this argument to IndexOf as part of the current transformation.
             [System.StringComparison]::Ordinal) -lt 0) { # Pass this argument to IndexOf as part of the current transformation.
 
         throw ( # Stop before proceeding with invalid or incomplete inputs.
-            "README generator quality preflight: required quality marker is missing: '{0}'." -f
+            "README generator quality preflight: required quality marker is missing: '{0}'." -f # Fill the placeholders using the values supplied on the following lines.
             $qualityMarker)
     } # Continue only if this validation guard passes.
 } # Finish the per-entry work before advancing the enumeration.
@@ -1520,12 +1520,12 @@ foreach ($qualityAlgorithm in $algorithms) { # Handle each entry in the supplied
         '(?:(?!</td>).)*' + # Add this contribution to the accumulated value or output.
         '</td>' # Supply this markup fragment to the generated document.
 
-    if (-not [regex]::IsMatch(
+    if (-not [regex]::IsMatch( # Apply the following work only when this condition is satisfied.
             $qualityAlgorithmSection.Groups["body"].Value, # Pass this argument to IsMatch as part of the current transformation.
             $qualityCardPattern)) { # Pass this argument to IsMatch as part of the current transformation.
 
         throw ( # Stop before proceeding with invalid or incomplete inputs.
-            "README generator quality preflight: stable ID '{0}' is not contained in a clickable algorithm card." -f
+            "README generator quality preflight: stable ID '{0}' is not contained in a clickable algorithm card." -f # Fill the placeholders using the values supplied on the following lines.
             $qualityId)
     } # Continue only if this validation guard passes.
 } # Finish the per-entry work before advancing the enumeration.
@@ -1539,11 +1539,11 @@ $readmePath = # Resolve the input path used for the subsequent read or validatio
         "README.md" # Identify the source or generated artifact consumed by this operation.
 
 if ($Check) { # Apply this part of the workflow only when its input or state condition holds.
-    if (-not (
+    if (-not ( # Check whether the selected path is available before using it.
         Test-Path <# Check for the expected path before reading or writing it. #> `
             -LiteralPath $readmePath <# Use this path literally so metacharacters do not change the selected input. #> `
             -PathType Leaf # Supply the path type option for this command.
-    )) {
+    )) { # Finish the condition before entering the selected case.
         throw "README generator check: README.md is missing." # Report the missing path as a validation failure.
     } # Continue only after the required path has been found.
 
@@ -1571,7 +1571,7 @@ if ($Check) { # Apply this part of the workflow only when its input or state con
             "`r", # Pass this argument to Replace as part of the current transformation.
             "`n") # Pass this argument to Replace as part of the current transformation.
 
-    if (-not [string]::Equals(
+    if (-not [string]::Equals( # Apply the following work only when this condition is satisfied.
             $actual, # Pass this argument to Equals as part of the current transformation.
             $expected, # Pass this argument to Equals as part of the current transformation.
             [System.StringComparison]::Ordinal)) { # Pass this argument to Equals as part of the current transformation.
@@ -1590,7 +1590,7 @@ Write-Utf8NoBomLf <# Invoke Write-Utf8NoBomLf with the inputs selected on this p
     -Text $content # Supply the text option for this command.
 
 Write-Host ( # Emit the operation status to the runner log.
-    "PROFESSIONAL README GENERATED: {0} algorithms, {1} families, {2} multi-objective entries, {3} many-objective entries, {4} constrained entries, {5} multimodal/niching entries; {6} historical README contract token(s) extracted from CommandAst/HashtableAst." -f
+    "PROFESSIONAL README GENERATED: {0} algorithms, {1} families, {2} multi-objective entries, {3} many-objective entries, {4} constrained entries, {5} multimodal/niching entries; {6} historical README contract token(s) extracted from CommandAst/HashtableAst." -f # Fill the placeholders using the values supplied on the following lines.
     @($algorithms).Length,
     @($families).Length,
     @($multiobjective).Length,

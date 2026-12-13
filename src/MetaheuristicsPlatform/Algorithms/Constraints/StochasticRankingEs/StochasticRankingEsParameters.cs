@@ -1,7 +1,7 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 namespace MetaheuristicsPlatform.Algorithms.Constraints.StochasticRankingEs; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Constraints.StochasticRankingEs namespace.
 /// <summary>Defines the settings passed to the Stochastic Ranking Es implementation.</summary>
-public sealed class StochasticRankingEsParameters : IMetaheuristicParameters
+public sealed class StochasticRankingEsParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through StochasticRankingEsParameters.
 { // Keep the implementation and owned state for StochasticRankingEsParameters within this type.
  /// <summary>Gets the configured mu for the search.</summary>
  /// <remarks>The property initializer supplies <c>20</c>.</remarks>

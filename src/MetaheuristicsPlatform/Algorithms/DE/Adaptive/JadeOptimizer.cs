@@ -19,7 +19,7 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Keep adaptive differ
 /// external archive of Zhang and Sanderson (2009).
 /// DOI: 10.1109/TEVC.2009.2014613.
 /// </remarks>
-public sealed class JadeOptimizer :
+public sealed class JadeOptimizer : // Keep the state and operations for JadeOptimizer together.
     IMetaheuristic<double[], JadeParameters> // Provide the IMetaheuristic<double[], JadeParameters> contract through this implementation.
 { // Keep the implementation and owned state for JadeOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -79,7 +79,7 @@ public sealed class JadeOptimizer :
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
         if (problem is not // Reject the invalid input or state before the remaining operation can use it.
-            ISpanContinuousOptimizationProblem continuousProblem)
+            ISpanContinuousOptimizationProblem continuousProblem) // Use the completed condition to select whether this branch may proceed.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new NotSupportedException( // Reject an operation outside the contract supported by this implementation.
                 "The high-performance continuous JADE implementation requires " + // Include this value in the accumulated sum.
@@ -296,7 +296,7 @@ public sealed class JadeOptimizer :
                     populationSize, // Capture the active population size in the state snapshot.
                     dimension, // Capture the number of decision coordinates in the state snapshot.
                     successes, // Carry the computed successes into JadeIterationState.
-                    archive?.Count ?? 0,
+                    archive?.Count ?? 0, // Report the current archive size and use zero when the optional archive is absent.
                     adaptation.MeanDifferentialWeight, // Read the mean differential weight value for JadeIterationState.
                     adaptation.MeanCrossoverProbability); // Read the mean crossover probability value for JadeIterationState.
 
@@ -317,7 +317,7 @@ public sealed class JadeOptimizer :
         } // Return to the condition before attempting another pass.
     } // End the run after its result or stopping path has been resolved.
 
-    private static void InitializePopulation(
+    private static void InitializePopulation( // Perform initialize population using the supplied inputs.
         DePopulationBuffers buffers, // Access the parent and trial storage through the population buffer abstraction.
         IBoundedContinuousSearchSpace searchSpace, // Use the bounds and dimension from the supplied continuous representation.
         DeExecutionOptions execution, // Receive the execution through the DeExecutionOptions contract.
@@ -342,7 +342,7 @@ public sealed class JadeOptimizer :
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
     } // End initialization after setting up the initial search state.
 
-    private static void EvaluatePopulation(
+    private static void EvaluatePopulation( // Perform evaluate population using the supplied inputs.
         ISpanContinuousOptimizationProblem problem, // Use the problem definition supplied by the caller.
         EvaluationExecutionOptions execution, // Receive the execution through the EvaluationExecutionOptions contract.
         DePopulationBuffers buffers, // Access the parent and trial storage through the population buffer abstraction.
@@ -385,7 +385,7 @@ public sealed class JadeOptimizer :
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
     } // Finish this evaluation path before returning control to the caller.
 
-    private static void CommitPopulationEvaluations(
+    private static void CommitPopulationEvaluations( // Perform commit population evaluations using the supplied inputs.
         OptimizationContext<double[]> context, // Use the context carrying run state and services supplied by the caller.
         DePopulationBuffers buffers, // Access the parent and trial storage through the population buffer abstraction.
         bool useTrialPopulation) // Receive the use trial population through the bool contract.
@@ -419,7 +419,7 @@ public sealed class JadeOptimizer :
         } // Finish the current indexed update before advancing target.
     } // Return control to the caller after CommitPopulationEvaluations completes.
 
-    private static void BuildTrialPopulation(
+    private static void BuildTrialPopulation( // Perform build trial population using the supplied inputs.
         DePopulationBuffers buffers, // Access the parent and trial storage through the population buffer abstraction.
         DeParameterBuffers parameterBuffers, // Receive the parameter buffers through the DeParameterBuffers contract.
         DeExternalArchive? archive, // Use the donor or solution archive supplied by the caller.
@@ -461,7 +461,7 @@ public sealed class JadeOptimizer :
                             random.NextInt32( // Select an integer index using the supplied random stream and bounds.
                                 pBestCount)]; // Set the exclusive upper endpoint of the integer draw.
 
-                    int r1;
+                    int r1; // Reserve the local r1 for the value established below.
 
                     do // Run the search or sampling step once before checking whether it must repeat.
                     { // Attempt the work before checking whether another pass is needed.
@@ -471,13 +471,13 @@ public sealed class JadeOptimizer :
                     } // Evaluate the continuation rule after completing this attempt.
                     while (r1 == target); // Use the condition to decide whether to repeat after the completed pass.
 
-                    bool r2FromArchive;
-                    int r2Index;
+                    bool r2FromArchive; // Reserve the local r2 from archive for the value established below.
+                    int r2Index; // Reserve the local r2 index for the value established below.
 
                     SelectR2( // Perform the select r2 operation before continuing with this path.
                         random, // Continue sampling from the stream supplied by the caller.
                         buffers.PopulationSize, // Use the configured population size when determining the next selection.
-                        archive?.Count ?? 0,
+                        archive?.Count ?? 0, // Report the current archive size and use zero when the optional archive is absent.
                         target, // Use the target candidate index when determining the next selection.
                         r1, // Supply r1 as input 5 to SelectR2.
                         out r2FromArchive, // Receive r2FromArchive as an output of SelectR2.
@@ -553,12 +553,12 @@ public sealed class JadeOptimizer :
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
     } // Return control to the caller after BuildTrialPopulation completes.
 
-    private static void SelectR2(
+    private static void SelectR2( // Perform select r2 using the supplied inputs.
         IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         int populationSize, // Use the number of active candidates rather than the allocated population capacity.
         int archiveCount, // Use the caller's archive count to scope this operation.
         int target, // Use the target candidate index supplied by the caller.
-        int r1,
+        int r1, // Perform select r2 using the supplied inputs.
         out bool fromArchive, // Return the from archive through this output parameter.
         out int index) // Return the index through this output parameter.
     { // Keep the selection criteria and candidate bookkeeping local to this decision.
@@ -575,7 +575,7 @@ public sealed class JadeOptimizer :
             if (selected < populationSize) // Enter this case when the value reaches the lower side of the comparison boundary.
             { // Keep the work that depends on this condition within the guarded path.
                 if (selected == target || // Take this branch when any of the stated alternatives holds.
-                    selected == r1)
+                    selected == r1) // Allow this final alternative to satisfy the branch condition.
                 { // Exclude the current entry from the rest of this iteration.
                     continue; // Exclude the already selected target from this pass.
                 } // Process only entries that survive this filter.
@@ -593,7 +593,7 @@ public sealed class JadeOptimizer :
         } // Return to the condition before attempting another pass.
     } // Return the selected item or outcome before the caller applies the next update.
 
-    private static double HandleBoundary(
+    private static double HandleBoundary( // Expose the result of handle boundary through the double contract.
         double value, // Receive the value through the double contract.
         double targetValue, // Receive the target value through the double contract.
         double lower, // Use the lower bound supplied by the caller.
@@ -601,15 +601,15 @@ public sealed class JadeOptimizer :
         JadeBoundaryHandling handling) // Receive the handling through the JadeBoundaryHandling contract.
     { // Prepare the local state needed to produce the result of HandleBoundary.
         if (value >= lower && // Require all the stated predicates before taking this branch.
-            value <= upper)
+            value <= upper) // Require this additional predicate before entering the guarded branch.
         { // Resolve this case immediately instead of running the rest of the operation.
             return value; // Pass the resulting value back to the caller.
         } // Continue into the remaining work only when this early-return condition does not hold.
 
-        return handling switch
+        return handling switch // Select the case or result associated with the current selector value.
         { // Choose an outcome according to the incoming mode or category.
             JadeBoundaryHandling.MidpointToTarget => // Resolve the result for this explicit selection case.
-                value < lower
+                value < lower // Use the comparison to select the applicable bound or range case.
                     ? 0.5 * (lower + targetValue) // Use this value when the preceding condition holds.
                     : 0.5 * (upper + targetValue), // Use this alternative when the preceding condition fails.
 
@@ -620,7 +620,7 @@ public sealed class JadeOptimizer :
                     upper), // Pass the upper bound to Clamp.
 
             JadeBoundaryHandling.Reflect => // Resolve the result for this explicit selection case.
-                Reflect(
+                Reflect( // Supply the final input to Reflect before using its outcome.
                     value, // Supply value as input 1 to Reflect.
                     lower, // Pass the lower bound to Reflect.
                     upper), // Pass the upper bound to Reflect.
@@ -628,10 +628,10 @@ public sealed class JadeOptimizer :
             _ => // Use this fallback for modes that have no more specific branch.
                 throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                     nameof(handling)) // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
-        };
+        }; // Return the result of this expression to the caller.
     } // End HandleBoundary after resolving its result or failure path.
 
-    private static double Reflect(
+    private static double Reflect( // Expose the result of reflect through the double contract.
         double value, // Receive the value through the double contract.
         double lower, // Use the lower bound supplied by the caller.
         double upper) // Use the upper bound supplied by the caller.
@@ -658,7 +658,7 @@ public sealed class JadeOptimizer :
             : upper - (modulo - width); // Use this alternative when the preceding condition fails.
     } // End Reflect after resolving its result or failure path.
 
-    private static int CompareGeneration(
+    private static int CompareGeneration( // Expose the result of compare generation through the int contract.
         DePopulationBuffers buffers, // Access the parent and trial storage through the population buffer abstraction.
         DeSelectionFeedback[] feedback, // Receive the feedback through the DeSelectionFeedback[] contract.
         bool[] selected, // Receive the selected through the bool[] contract.
@@ -713,7 +713,7 @@ public sealed class JadeOptimizer :
                         equal; // Allow this alternative condition to satisfy the check.
 
                     successful[target] = // Store this step's value in the selected entry of successful.
-                        strictlyBetter;
+                        strictlyBetter; // Store the updated value for later work in this operation.
 
                     double improvement = // Keep the improvement local to the operation that uses it below.
                         strictlyBetter // Resolve improvement using the condition that selects the appropriate value.
@@ -748,7 +748,7 @@ public sealed class JadeOptimizer :
         return successCount; // Pass the resulting success count back to the caller.
     } // End CompareGeneration after resolving its result or failure path.
 
-    private static void ArchiveSuccessfulParents(
+    private static void ArchiveSuccessfulParents( // Perform archive successful parents using the supplied inputs.
         DePopulationBuffers buffers, // Access the parent and trial storage through the population buffer abstraction.
         DeExternalArchive archive, // Use the donor or solution archive supplied by the caller.
         bool[] successful, // Receive the successful through the bool[] contract.
@@ -771,7 +771,7 @@ public sealed class JadeOptimizer :
         } // Finish the current indexed update before advancing target.
     } // Return control to the caller after ArchiveSuccessfulParents completes.
 
-    private static void CommitSelectedTrials(
+    private static void CommitSelectedTrials( // Perform commit selected trials using the supplied inputs.
         DePopulationBuffers buffers, // Access the parent and trial storage through the population buffer abstraction.
         bool[] selected, // Receive the selected through the bool[] contract.
         DeExecutionOptions execution, // Receive the execution through the DeExecutionOptions contract.

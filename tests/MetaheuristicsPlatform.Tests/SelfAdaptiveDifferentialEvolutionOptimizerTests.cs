@@ -90,8 +90,8 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizerTests // Group the
                         TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         Assert.True( // Require the predicate below to hold for the resulting state.
-            result.BestFitness < 1.0,
-            $"Expected canonical jDE to make substantial progress on Sphere; final={result.BestFitness:R}.");
+            result.BestFitness < 1.0, // Supply the final input to True before using its outcome.
+            $"Expected canonical jDE to make substantial progress on Sphere; final={result.BestFitness:R}."); // Apply True at this point before continuing.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -116,7 +116,7 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizerTests // Group the
                 "10.1109/TEVC.2006.872133"); // Compare the preceding value against this reference.
     } // End the scenario after all assertions have been evaluated.
 
-    private static OptimizationResult<double[]> Run(
+    private static OptimizationResult<double[]> Run( // Run the scenario with the fixture inputs and report its observed result.
         ulong seed, // Use the seed controlling the stochastic sequence supplied by the caller.
         DeExecutionMode variationMode, // Receive the variation mode through the DeExecutionMode contract.
         EvaluationExecutionMode evaluationMode) // Receive the evaluation mode through the EvaluationExecutionMode contract.
@@ -151,7 +151,7 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizerTests // Group the
     } // End Run after resolving its result or failure path.
 
     private static ContinuousOptimizationProblem // Construct the sphere problem consumed by the caller.
-        CreateSphereProblem() =>
+        CreateSphereProblem() => // Expose the result of create sphere problem through the ContinuousOptimizationProblem contract.
         new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 16, // Size this bounded fixture to the required number of coordinates.

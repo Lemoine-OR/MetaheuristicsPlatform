@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.Neighborhood; // Keep the following 
 /// Allocation-free move local search supporting first- and best-improvement selection.
 /// Candidate objectives use exact deltas when available and reversible apply/evaluate/undo otherwise.
 /// </summary>
-public sealed class MoveLocalSearchProcedure<
+public sealed class MoveLocalSearchProcedure< // Keep the state and operations for MoveLocalSearchProcedure together.
     TSolution, // Keep the implementation generic over TSolution.
     TMove, // Keep the implementation generic over TMove.
     TUndo, // Keep the implementation generic over TUndo.
@@ -108,7 +108,7 @@ public sealed class MoveLocalSearchProcedure<
                     context.RegisterExternalProbeEvaluation(candidateFitness); // Use the result of RegisterExternalProbeEvaluation as the evaluation index for subsequent work.
 
                 StoppingDecision probeStop = context.EvaluateStopping(); // Keep the probe stop local to the operation that uses it below.
-                if (probeStop.ShouldStop)
+                if (probeStop.ShouldStop) // Use the configured stopping decision before performing more search work.
                 { // Honor the current stop decision before attempting more search work.
                     return new LocalSearchProcedureResult( // Return the local-search outcome and its accounting through the common result contract.
                         currentFitness, // Pass the current fitness to LocalSearchProcedureResult.
@@ -166,7 +166,7 @@ public sealed class MoveLocalSearchProcedure<
             context.CompleteIteration(currentFitness); // Perform the complete iteration operation before continuing with this path.
 
             StoppingDecision stepStop = context.EvaluateStopping(); // Keep the step stop local to the operation that uses it below.
-            if (stepStop.ShouldStop)
+            if (stepStop.ShouldStop) // Use the configured stopping decision before performing more search work.
             { // Honor the current stop decision before attempting more search work.
                 return new LocalSearchProcedureResult( // Return the local-search outcome and its accounting through the common result contract.
                     currentFitness, // Pass the current fitness to LocalSearchProcedureResult.
@@ -183,7 +183,7 @@ public sealed class MoveLocalSearchProcedure<
             StoppingDecision.Continue("MaximumAcceptedMoves")); // Use the value computed by Continue as an input to LocalSearchProcedureResult.
     } // End Improve after resolving its result or failure path.
 
-    private double EvaluateCandidate(
+    private double EvaluateCandidate( // Expose the result of evaluate candidate through the double contract.
         IOptimizationProblem<TSolution> problem, // Use the problem definition supplied by the caller.
         ref TSolution solution, // Allow this operation to update the caller's incumbent solution reference or value.
         double currentFitness, // Receive the recorded score of the current candidate before proposing an update.

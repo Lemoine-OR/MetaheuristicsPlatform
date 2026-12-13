@@ -5,7 +5,7 @@ namespace MetaheuristicsPlatform.Execution; // Keep the following types in the M
 /// Uses coarse ranges for homogeneous work and fine-grained scheduling for
 /// expensive/high-variability evaluation.
 /// </summary>
-public static class EvaluationExecutor
+public static class EvaluationExecutor // Keep the state and operations for EvaluationExecutor together.
 { // Keep the implementation and owned state for EvaluationExecutor within this type.
     /// <summary>Invokes an action over disjoint half-open ranges covering the candidate batch.</summary>
     /// <param name="candidateCount">Positive number of candidate indices to visit.</param>
@@ -73,8 +73,8 @@ public static class EvaluationExecutor
             characteristics.VariabilityHint == // Provide the initial value for the fine grained.
                 EvaluationVariabilityHint.High || // Compare the preceding value against this reference.
             characteristics.CostHint is // Allow this alternative condition to satisfy the check.
-                EvaluationCostHint.Heavy or
-                EvaluationCostHint.VeryHeavy;
+                EvaluationCostHint.Heavy or // Accept this pattern as one of the eligible alternatives.
+                EvaluationCostHint.VeryHeavy; // Finish establishing the local fine grained before using it below.
 
         if (fineGrained) // Use the fine grained flag to select this path.
         { // Keep the work that depends on this condition within the guarded path.
@@ -85,7 +85,7 @@ public static class EvaluationExecutor
                 candidateCount, // Use the current candidate count for For.
                 parallelOptions, // Supply parallelOptions as input 3 to For.
                 candidate => // Use the candidate solution supplied by the caller.
-                    action(
+                    action( // Supply the final input to action before using its outcome.
                         candidate, // Pass the candidate solution to action.
                         candidate + 1)); // Include the candidate solution as an additive contribution.
 

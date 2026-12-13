@@ -5,7 +5,7 @@ namespace MetaheuristicsPlatform.Evaluation; // Keep the following types in the 
 /// </summary>
 /// <typeparam name="TCandidate">Search representation to update.</typeparam>
 /// <typeparam name="TSolution">Decoded solution accepted by the feedback operator.</typeparam>
-public interface ILamarckianFeedback<TCandidate, in TSolution>
+public interface ILamarckianFeedback<TCandidate, in TSolution> // Define the contract that implementations of ILamarckianFeedback must supply.
 { // Keep the implementation and owned state for ILamarckianFeedback within this type.
     /// <summary>Writes an improvement back into the candidate representation.</summary>
     /// <param name="improvedSolution">Improved decoded solution to project.</param>

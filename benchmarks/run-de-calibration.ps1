@@ -55,7 +55,7 @@ $filters = # Set the filters for the operations that follow.
                 "*DeEndToEndCalibrationBenchmarks*" # Keep this text entry in the order expected by its consumer.
             ) # Finish collecting the inputs for the next operation.
         } # Finish producing the outcome of this selected case.
-    }
+    } # Complete the work in this scope before continuing the enclosing operation.
 
 Push-Location $root # Use the selected checkout as the base for relative paths in this operation.
 
@@ -100,6 +100,6 @@ Processors: $([Environment]::ProcessorCount)
     Write-Host "DE calibration completed." -ForegroundColor Green # Emit the operation status to the runner log.
     Write-Host "Report: $report" # Emit the operation status to the runner log.
 } # Finish this protected step before applying the associated handlers.
-finally {
+finally { # Run cleanup after either success or failure.
     Pop-Location # Restore the calling location after the checkout-scoped operation.
 } # Finish cleanup before control returns to the caller.

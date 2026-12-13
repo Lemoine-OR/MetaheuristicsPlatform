@@ -3,7 +3,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Dynamics; // Keep the following 
 /// <summary>
 /// Linearly interpolated inertia schedule over a configured iteration horizon.
 /// </summary>
-public sealed class LinearInertiaDynamics :
+public sealed class LinearInertiaDynamics : // Keep the state and operations for LinearInertiaDynamics together.
     IPsoVelocityDynamics // Provide the IPsoVelocityDynamics contract through this implementation.
 { // Keep the implementation and owned state for LinearInertiaDynamics within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
@@ -17,14 +17,14 @@ public sealed class LinearInertiaDynamics :
         long transitionIterations) // Number of iterations over which the inertia weight transitions.
     { // Establish the initial state of LinearInertiaDynamics.
         if (!double.IsFinite(initialWeight) || // Reject the invalid input or state before the remaining operation can use it.
-            initialWeight < 0.0)
+            initialWeight < 0.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(initialWeight)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
         if (!double.IsFinite(finalWeight) || // Reject the invalid input or state before the remaining operation can use it.
-            finalWeight < 0.0)
+            finalWeight < 0.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(finalWeight)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.

@@ -14,7 +14,7 @@ public class JadeBenchmarks // Keep the benchmark operation with the reusable in
     private ContinuousOptimizationProblem _problem = null!; // Leave the problem for benchmark setup to initialize before measurements begin.
 
     [Params(64, 256)] // Measure separate cases for the supplied parameter values.
-    public int PopulationSize { get; set; }
+    public int PopulationSize { get; set; } // Allow benchmark or fixture setup to choose the starting population size.
 
     [Params(32, 128)] // Measure separate cases for the supplied parameter values.
     public int Dimension { get; set; } // Allow the benchmark runner to set the representation dimension for each case.
@@ -52,14 +52,14 @@ public class JadeBenchmarks // Keep the benchmark operation with the reusable in
     } // Leave the timed benchmark with its prepared inputs.
 
     [Benchmark(Baseline = true)] // Use this workload as the benchmark ratio reference.
-    public double WithoutArchive() =>
+    public double WithoutArchive() => // Expose the result of without archive through the double contract.
         Run(useArchive: false); // Execute the configured operation with the inputs provided here.
 
     [Benchmark] // Include this operation in the benchmark workload.
-    public double WithArchive() =>
+    public double WithArchive() => // Expose the result of with archive through the double contract.
         Run(useArchive: true); // Execute the configured operation with the inputs provided here.
 
-    private double Run(bool useArchive)
+    private double Run(bool useArchive) // Run the scenario with the fixture inputs and report its observed result.
     { // Prepare the local state needed to produce the result of Run.
         OptimizationResult<double[]> result = // Keep the result local to the operation that uses it below.
             new JadeOptimizer() // Use the result of Optimize as the result for subsequent work.

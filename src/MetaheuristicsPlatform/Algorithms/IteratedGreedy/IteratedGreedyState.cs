@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Algorithms.IteratedGreedy; // Keep the followin
 /// <param name="RejectedCandidates">Number of candidates recorded as rejected.</param>
 /// <param name="LocalSearchInvocations">Number of local search invocations.</param>
 /// <param name="AcceptedLocalSearchMoves">Number of moves reported as accepted by local search.</param>
-public readonly record struct IteratedGreedyState(
+public readonly record struct IteratedGreedyState( // Keep the supplied values together in the IteratedGreedyState record.
     int IterationsCompleted, // Number of completed iterations.
     double CurrentObjective, // Objective of the current search state.
     double BestObjective, // Best objective observed by the run at this checkpoint.

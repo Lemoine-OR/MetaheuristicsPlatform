@@ -51,7 +51,7 @@ $page = # Hold the rendered page text for the checks or updates below.
         $pagePath, # Select the rendered page whose content is read by this call.
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 
-foreach ($requiredText in @(
+foreach ($requiredText in @( # Gather the selected values as an array, even when there are zero or one results.
     "10.1109/SIS.2003.1202251", # Provide the recorded publication DOI for the current documentation entry.
     "bare-bones-particle-swarm-kennedy-2003", # Keep this text entry in the order expected by its consumer.
     "## API example", # Require a usage example in the checked material.
@@ -67,7 +67,7 @@ $source = # Keep the current input text available for the checks or transformati
         $sourcePath, # Pass this argument to ReadAllText as part of the current transformation.
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 
-if (-not $source.Contains("MetaheuristicAlgorithmIds.BareBonesParticleSwarm") -or
+if (-not $source.Contains("MetaheuristicAlgorithmIds.BareBonesParticleSwarm") -or # Check the presence of the expected marker in the selected input.
     -not $source.Contains("BareBonesPsoReferences")) { # Allow this alternative to satisfy the check.
     throw "Scientific source is not bound to the canonical ID/reference object." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.

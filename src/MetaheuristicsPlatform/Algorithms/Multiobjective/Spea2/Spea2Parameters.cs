@@ -1,7 +1,7 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Spea2; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multiobjective.Spea2 namespace.
 /// <summary>Defines the settings passed to the Spea2 implementation.</summary>
-public sealed class Spea2Parameters : IMetaheuristicParameters
+public sealed class Spea2Parameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through Spea2Parameters.
 { // Keep the implementation and owned state for Spea2Parameters within this type.
     /// <summary>Gets the configured population size for the search.</summary>
     public int PopulationSize { get; init; } = 80; // Pass the configured population budget to the algorithm.

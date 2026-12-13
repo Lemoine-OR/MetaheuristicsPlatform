@@ -12,7 +12,7 @@ public enum ThresholdAcceptingScheduleKind // Built-in monotone Threshold Accept
 } // Close the set of named values used by this enumeration.
 
 /// <summary>Context supplied when a threshold level is completed.</summary>
-public readonly record struct ThresholdAcceptingScheduleContext(
+public readonly record struct ThresholdAcceptingScheduleContext( // Keep the supplied values together in the ThresholdAcceptingScheduleContext record.
     long CompletedThresholdLevels, // Receive the completed threshold levels through the long contract.
     long AttemptedTransitions, // Receive the attempted transitions through the long contract.
     long AcceptedTransitions, // Receive the accepted transitions through the long contract.
@@ -32,7 +32,7 @@ public interface IThresholdAcceptingSchedule // Produces the threshold for the n
 /// <summary>
 /// Linear monotone threshold reduction.
 /// </summary>
-public sealed class LinearThresholdSchedule :
+public sealed class LinearThresholdSchedule : // Keep the state and operations for LinearThresholdSchedule together.
     IThresholdAcceptingSchedule // Provide the IThresholdAcceptingSchedule contract through this implementation.
 { // Keep the implementation and owned state for LinearThresholdSchedule within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
@@ -42,7 +42,7 @@ public sealed class LinearThresholdSchedule :
         double decrement) // Amount subtracted at each threshold update.
     { // Establish the initial state of LinearThresholdSchedule.
         if (!double.IsFinite(decrement) || // Reject the invalid input or state before the remaining operation can use it.
-            decrement <= 0.0)
+            decrement <= 0.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(decrement)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
@@ -69,7 +69,7 @@ public sealed class LinearThresholdSchedule :
 /// <summary>
 /// Geometric monotone threshold reduction.
 /// </summary>
-public sealed class GeometricThresholdSchedule :
+public sealed class GeometricThresholdSchedule : // Keep the state and operations for GeometricThresholdSchedule together.
     IThresholdAcceptingSchedule // Provide the IThresholdAcceptingSchedule contract through this implementation.
 { // Keep the implementation and owned state for GeometricThresholdSchedule within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
@@ -79,8 +79,8 @@ public sealed class GeometricThresholdSchedule :
         double alpha) // Coefficient supplied to the policy's update rule.
     { // Establish the initial state of GeometricThresholdSchedule.
         if (!double.IsFinite(alpha) || // Reject the invalid input or state before the remaining operation can use it.
-            alpha <= 0.0 ||
-            alpha >= 1.0)
+            alpha <= 0.0 || // Allow this condition as an alternative to the preceding predicate.
+            alpha >= 1.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(alpha)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
@@ -110,7 +110,7 @@ public sealed class GeometricThresholdSchedule :
 /// sequence is exhausted, the final value is retained. This is the direct generic
 /// representation of the explicit threshold-list formulation used in classical TA.
 /// </remarks>
-public sealed class ExplicitThresholdSchedule :
+public sealed class ExplicitThresholdSchedule : // Keep the state and operations for ExplicitThresholdSchedule together.
     IThresholdAcceptingSchedule // Provide the IThresholdAcceptingSchedule contract through this implementation.
 { // Keep the implementation and owned state for ExplicitThresholdSchedule within this type.
     private readonly double[] _thresholds; // Keep the thresholds as state owned by this type.
@@ -145,7 +145,7 @@ public sealed class ExplicitThresholdSchedule :
                 _thresholds[i]; // Provide the initial value for the threshold.
 
             if (!double.IsFinite(threshold) || // Reject the invalid input or state before the remaining operation can use it.
-                threshold < 0.0)
+                threshold < 0.0) // Allow this final alternative to satisfy the branch condition.
             { // Reject values that fail the numeric validity check before further arithmetic.
                 throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                     nameof(thresholds), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
@@ -180,7 +180,7 @@ public sealed class ExplicitThresholdSchedule :
                 zeroBased, // Use this as the first value in the min comparison.
                 _thresholds.Length - 1L); // Compare against this second value before choosing the min.
 
-        return
+        return // Return the result of this expression to the caller.
             _thresholds[index]; // Compute the value returned to the caller at this exit point.
     } // End the lookup after resolving the requested value or its failure path.
 } // End the scope of the members that make up ExplicitThresholdSchedule.

@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.ReferenceGrade; // Keep the following types in 
 /// <param name="PrimaryIdentifier">Primary scientific identifier recorded for the entry.</param>
 /// <param name="ReproductionMode">Mode declared for reproducing the scientific method.</param>
 /// <param name="AdaptationBoundary">Description of the boundaries of the implementation&apos;s adaptation.</param>
-public sealed record ScientificProvenanceRecord(
+public sealed record ScientificProvenanceRecord( // Keep the supplied values together in the ScientificProvenanceRecord record.
     string StableId, // Stable catalog identifier associated with the entry.
     string LibraryVersion, // Library version associated with the record.
     string PrimaryIdentifier, // Primary scientific identifier recorded for the entry.
@@ -52,7 +52,7 @@ public sealed record ScientificProvenanceRecord(
             .ToLowerInvariant(); // Read or invoke the to lower invariant member on the value produced above.
     } // Complete the calculation before returning to the surrounding algorithm.
 
-    private static void Require(
+    private static void Require( // Perform require using the supplied inputs.
         string value, // Receive the value through the string contract.
         string parameterName) // Receive the parameter name through the string contract.
     { // Limit intermediate state for Require to the current operation.

@@ -31,7 +31,7 @@ public class ParameterSettingFreeHarmonySearchBenchmarks // Keep the benchmark o
         }; // Keep the completed fixture settings together as one input.
 
     [Benchmark] // Include this operation in the benchmark workload.
-    public double ParameterSettingFreeHarmonySearch() =>
+    public double ParameterSettingFreeHarmonySearch() => // Expose the result of parameter setting free harmony search through the double contract.
         new ParameterSettingFreeHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
             _problem, // Supply the objective, search space, and optimization sense for this run.
             _parameters, // Pass the method-specific settings to Optimize.

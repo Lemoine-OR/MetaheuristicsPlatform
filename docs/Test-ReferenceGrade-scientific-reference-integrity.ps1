@@ -26,7 +26,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
         "## Versioning rule", # Use this heading to identify and organize the associated documentation section.
         "## Validation",        "reference-grade-scientific-reference-integrity", # Use this heading to identify and organize the associated documentation section.
         "v0.172.0" # Keep this text entry in the order expected by its consumer.
-)) {
+)) { # Finish establishing the input list before visiting its entries.
     if (-not $page.Contains($marker)) { # Treat a missing required marker as a validation failure.
         throw "Reference-grade page marker missing: $marker" # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
@@ -35,7 +35,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
 foreach ($marker in @( # Check the required documentation markers one at a time.
         "public static class ScientificReferenceIntegrity", # Keep this text entry in the order expected by its consumer.
         "NormalizeDoi" # Keep this text entry in the order expected by its consumer.
-)) {
+)) { # Finish establishing the input list before visiting its entries.
     if (-not $source.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Reference-grade source marker missing: $marker" # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.

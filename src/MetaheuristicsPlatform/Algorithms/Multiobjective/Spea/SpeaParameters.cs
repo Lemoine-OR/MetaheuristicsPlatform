@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Spea; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multiobjective.Spea namespace.
 
 /// <summary>Defines the settings passed to the Spea implementation.</summary>
-public sealed class SpeaParameters : IMetaheuristicParameters
+public sealed class SpeaParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through SpeaParameters.
 { // Keep the implementation and owned state for SpeaParameters within this type.
     /// <summary>Gets the configured population size for the search.</summary>
     public int PopulationSize { get; init; } = 80; // Pass the configured population budget to the algorithm.
@@ -40,7 +40,7 @@ public sealed class SpeaParameters : IMetaheuristicParameters
             throw new ArgumentOutOfRangeException(nameof(MutationProbability)); // Stop this path and report the exception instead of returning a partial result.
 
         if (!double.IsFinite(DistributionIndex) || // Reject the invalid input or state before the remaining operation can use it.
-            DistributionIndex <= 0.0)
+            DistributionIndex <= 0.0) // Reject a nonpositive distribution index before using it in variation.
             throw new ArgumentOutOfRangeException(nameof(DistributionIndex)); // Stop this path and report the exception instead of returning a partial result.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up SpeaParameters.

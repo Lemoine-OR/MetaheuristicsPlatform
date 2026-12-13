@@ -6,7 +6,7 @@ using MetaheuristicsPlatform.Trajectory.Acceptance; // Bring the MetaheuristicsP
 namespace MetaheuristicsPlatform.Algorithms.Acceptance; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Acceptance namespace.
 
 /// <summary>Classical Dueck (1993) best-record deviation acceptance.</summary>
-public sealed class RecordToRecordTravelAcceptancePolicy : ITrajectoryAcceptancePolicy
+public sealed class RecordToRecordTravelAcceptancePolicy : ITrajectoryAcceptancePolicy // Provide the ITrajectoryAcceptancePolicy contract through RecordToRecordTravelAcceptancePolicy.
 { // Keep the implementation and owned state for RecordToRecordTravelAcceptancePolicy within this type.
     /// <summary>Creates the policy with the supplied configuration.</summary>
     /// <param name="deviation">Permitted objective deviation from the current record.</param>
@@ -27,7 +27,7 @@ public sealed class RecordToRecordTravelAcceptancePolicy : ITrajectoryAcceptance
     /// <param name="random">Run-owned random source available for stochastic acceptance.</param>
     /// <returns>True when the policy accepts the transition.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)] // Decides whether to retain the proposed transition.
-    public bool ShouldAccept(
+    public bool ShouldAccept( // Expose the decision that determines whether a proposed update can replace the current state.
         in TrajectoryAcceptanceContext context, // Current, candidate, and best objectives together with the trajectory decision context.
         IRandomSource random) // Run-owned random source available for stochastic acceptance.
     { // Prepare the local state needed to produce the result of ShouldAccept.

@@ -25,7 +25,7 @@ public sealed class EvaluationExecutorTests // Group the scenarios that exercise
             { // Keep the callback's work scoped to the current invocation.
                 for (int i = start; i < end; i++) // Process the indexed range using i to select the current entry.
                 { // Process the current item selected by the i index.
-                    visits[i]++;
+                    visits[i]++; // Advance the count or index after processing the current entry.
                 } // Finish the current indexed update before advancing i.
             }, // Finish the fixture input before running or checking the operation.
             TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.

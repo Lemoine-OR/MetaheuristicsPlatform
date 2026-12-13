@@ -1,9 +1,9 @@
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Multiobjective; // Share the Pareto result and comparison contracts.
 namespace MetaheuristicsPlatform.Algorithms.Multiobjective.NsgaIII; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multiobjective.NsgaIII namespace.
-internal static class ReferenceDirectionUtilities
+internal static class ReferenceDirectionUtilities // Keep the state and operations for ReferenceDirectionUtilities together.
 { // Keep the implementation and owned state for ReferenceDirectionUtilities within this type.
-    public static double[][] DasDennis(int objectives, int divisions)
+    public static double[][] DasDennis(int objectives, int divisions) // Expose the result of das dennis through the double[][] contract.
     { // Prepare the local state needed to produce the result of DasDennis.
         if (objectives < 2) throw new ArgumentOutOfRangeException(nameof(objectives)); // Reject the invalid input or state before the remaining operation can use it.
         if (divisions < 1) throw new ArgumentOutOfRangeException(nameof(divisions)); // Reject the invalid input or state before the remaining operation can use it.
@@ -12,7 +12,7 @@ internal static class ReferenceDirectionUtilities
         Generate(result, current, 0, divisions, divisions); // Perform the generate operation before continuing with this path.
         return result.ToArray(); // Return the result produced by ToArray directly to the caller.
     } // End DasDennis after resolving its result or failure path.
-    public static double[][] NormalizeObjectives(
+    public static double[][] NormalizeObjectives( // Expose the result of normalize objectives through the double[][] contract.
         IReadOnlyList<MoCandidate> candidates, // Receive the candidates through the IReadOnlyList<MoCandidate> contract.
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
     { // Prepare the local state needed to produce the result of NormalizeObjectives.
@@ -45,7 +45,7 @@ internal static class ReferenceDirectionUtilities
                 translated[i][objective] /= Math.Max(maxima[objective], 1e-12); // Normalize the selected buffer entry by this divisor.
         return translated; // Pass the resulting translated back to the caller.
     } // End NormalizeObjectives after resolving its result or failure path.
-    public static (int Reference, double Distance) Associate(
+    public static (int Reference, double Distance) Associate( // Expose the result of associate through the (int Reference, double Distance) contract.
         ReadOnlySpan<double> point, // Receive the point through the ReadOnlySpan<double> contract.
         IReadOnlyList<double[]> directions) // Receive the directions through the IReadOnlyList<double[]> contract.
     { // Prepare the local state needed to produce the result of Associate.
@@ -74,9 +74,9 @@ internal static class ReferenceDirectionUtilities
                 bestReference = reference; // Set the best reference for later work on this path.
             } // Rejoin the enclosing operation after handling this condition.
         } // Finish the current indexed update before advancing reference.
-        return (bestReference, bestDistance);
+        return (bestReference, bestDistance); // Return the result of this expression to the caller.
     } // End Associate after resolving its result or failure path.
-    private static void Generate(
+    private static void Generate( // Perform generate using the supplied inputs.
         List<double[]> output, // Receive the output through the List<double[]> contract.
         int[] current, // Use the incumbent solution supplied by the caller.
         int index, // Receive the index through the int contract.

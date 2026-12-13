@@ -26,7 +26,7 @@ foreach ($file in $markdownFiles) { # Process the current file before advancing 
         $target = $match.Groups[1].Value.Split('#')[0] # Set the target for the operations that follow.
 
         if ([string]::IsNullOrWhiteSpace($target)) { # Choose this path based on whether the required text is present.
-            continue
+            continue # Skip the remainder of this iteration and advance to the next entry.
         } # Complete the actions selected by whether the required text is present.
 
         $resolved = # Set the resolved for the operations that follow.
@@ -57,7 +57,7 @@ if (Test-Path $site) { # Choose this path based on the path existence check.
             $target = $match.Groups[1].Value.Split('#')[0].Split('?')[0] # Set the target for the operations that follow.
 
             if ([string]::IsNullOrWhiteSpace($target)) { # Choose this path based on whether the required text is present.
-                continue
+                continue # Skip the remainder of this iteration and advance to the next entry.
             } # Complete the actions selected by whether the required text is present.
 
             $resolved = # Set the resolved for the operations that follow.

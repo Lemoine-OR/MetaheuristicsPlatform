@@ -21,7 +21,7 @@ public sealed class AdvancedAntColonyTests // Group the scenarios that exercise 
         Assert.Contains( // Require the collection or text to contain the expected evidence.
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference => // Match scientific reference evidence using the predicate that follows.
-                reference.Doi == "10.1109/4235.585892");
+                reference.Doi == "10.1109/4235.585892"); // Apply Contains at this point before continuing.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -36,7 +36,7 @@ public sealed class AdvancedAntColonyTests // Group the scenarios that exercise 
         Assert.Contains( // Require the collection or text to contain the expected evidence.
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference => // Match scientific reference evidence using the predicate that follows.
-                reference.Doi == "10.1016/S0167-739X(00)00043-1");
+                reference.Doi == "10.1016/S0167-739X(00)00043-1"); // Apply Contains at this point before continuing.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -160,19 +160,19 @@ public sealed class AdvancedAntColonyTests // Group the scenarios that exercise 
             new SumToTargetConstructionModel(), // Construct the value consumed as input 1 to the enclosing constructor.
             new ConstantAntSystemDepositPolicy<int>(0.1)); // Construct the value consumed as input 2 to the enclosing constructor.
 
-    private sealed class TargetProblem : IOptimizationProblem<int>
+    private sealed class TargetProblem : IOptimizationProblem<int> // Provide the IOptimizationProblem<int> contract through TargetProblem.
     { // Keep scenario setup and checks for TargetProblem together.
         public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
         public double Evaluate(int solution) => // Score the fixture's integer representation through its objective contract.
             Math.Abs(10 - solution) + 1.0; // Use the magnitude so the sign does not affect this quantity.
     } // End the fixture scope for TargetProblem.
 
-    private struct ThreeCandidateEnumerator :
+    private struct ThreeCandidateEnumerator : // Keep the fixture inputs and operations supplied by ThreeCandidateEnumerator together.
         IAntColonyCandidateEnumerator<int> // Provide the IAntColonyCandidateEnumerator<int> contract through this implementation.
     { // Keep scenario setup and checks for ThreeCandidateEnumerator together.
         private int _index; // Retain the fixture's index for use across its operations.
 
-        public bool MoveNext(out int component)
+        public bool MoveNext(out int component) // Expose the result of move next through the bool contract.
         { // Prepare the local state needed to produce the result of MoveNext.
             _index++; // Advance the index after processing the current value.
 
@@ -187,37 +187,37 @@ public sealed class AdvancedAntColonyTests // Group the scenarios that exercise 
         } // End MoveNext after resolving its result or failure path.
     } // End the fixture scope for ThreeCandidateEnumerator.
 
-    private sealed class SumToTargetConstructionModel :
-        IAntColonyConstructionModel<
+    private sealed class SumToTargetConstructionModel : // Keep the fixture inputs and operations supplied by SumToTargetConstructionModel together.
+        IAntColonyConstructionModel< // Supply the type arguments used by IAntColonyConstructionModel.
             int,int,int,ThreeCandidateEnumerator> // Bind IAntColonyConstructionModel's generic slot 1 to int.
     { // Keep scenario setup and checks for SumToTargetConstructionModel together.
         public int CreateInitialSolution( // Construct the initial solution consumed by the caller.
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) => 0; // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
 
-        public bool IsComplete(
+        public bool IsComplete( // Expose the predicate used to decide whether the current operation has finished.
             in int solution, // Read the integer fixture state without replacing it.
             IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
             solution >= 10; // Produce the result of IsComplete from this expression.
 
-        public ThreeCandidateEnumerator GetCandidateEnumerator(
+        public ThreeCandidateEnumerator GetCandidateEnumerator( // Expose the result of get candidate enumerator through the ThreeCandidateEnumerator contract.
             in int solution, // Read the integer fixture state without replacing it.
             IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
             new(); // Start with a freshly constructed value using its default configuration.
 
-        public int GetPheromoneKey(
+        public int GetPheromoneKey( // Expose the result of get pheromone key through the int contract.
             in int solution, // Read the integer fixture state without replacing it.
             in int component, // Receive the component through the int contract.
             IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
             (solution * 10) + component; // Produce the result of GetPheromoneKey from this expression.
 
-        public double EvaluateHeuristic(
+        public double EvaluateHeuristic( // Expose the result of evaluate heuristic through the double contract.
             in int solution, // Read the integer fixture state without replacing it.
             in int component, // Receive the component through the int contract.
             IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
             1.0 / (1.0 + Math.Abs(10 - (solution + component))); // Produce the result of EvaluateHeuristic from this expression.
 
-        public void ApplyComponent(
+        public void ApplyComponent( // Perform apply component using the supplied inputs.
             ref int solution, // Permit the fixture operation to update the integer solution in place.
             in int component, // Receive the component through the int contract.
             IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.

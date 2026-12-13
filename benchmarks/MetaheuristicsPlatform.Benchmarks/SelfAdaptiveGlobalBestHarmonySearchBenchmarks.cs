@@ -34,7 +34,7 @@ public class SelfAdaptiveGlobalBestHarmonySearchBenchmarks // Keep the benchmark
         }; // Keep the completed fixture settings together as one input.
 
     [Benchmark] // Include this operation in the benchmark workload.
-    public double SelfAdaptiveGlobalBestHarmonySearch() =>
+    public double SelfAdaptiveGlobalBestHarmonySearch() => // Expose the result of self adaptive global best harmony search through the double contract.
         new SelfAdaptiveGlobalBestHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
             _problem, // Supply the objective, search space, and optimization sense for this run.
             _parameters, // Pass the method-specific settings to Optimize.

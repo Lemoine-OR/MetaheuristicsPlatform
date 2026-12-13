@@ -379,7 +379,7 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
         Assert.Same(optimizer, created); // Verify that the operation preserves reference identity.
     } // End the scenario after all assertions have been evaluated.
 
-    private static OptimizationResult<int> RunOneGeneration(
+    private static OptimizationResult<int> RunOneGeneration( // Expose the result of run one generation through the OptimizationResult<int> contract.
         GenerationalGeneticAlgorithmOptimizer<int> optimizer, // Receive the optimizer through the GenerationalGeneticAlgorithmOptimizer<int> contract.
         int populationSize, // Use the number of active candidates rather than the allocated population capacity.
         int eliteCount) => // Use the caller's elite count to scope this operation.
@@ -397,7 +397,7 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
             new MaxIterationsStoppingCriterion(1), // Construct the value consumed as input 4 to Optimize.
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
-    private static OptimizationResult<int> RunSeeded(
+    private static OptimizationResult<int> RunSeeded( // Expose the result of run seeded through the OptimizationResult<int> contract.
         ulong seed) // Use the seed controlling the stochastic sequence supplied by the caller.
     { // Prepare the local state needed to produce the result of RunSeeded.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
@@ -429,16 +429,16 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
     private static GenerationalGeneticAlgorithmOptimizer<int> CreateIntOptimizer( // Construct the int optimizer consumed by the caller.
         IGeneticPopulationInitializer<int>? initializer = null) => // Receive the initializer through the IGeneticPopulationInitializer<int>? contract.
         new( // Assemble the target-typed result using the ordered inputs below.
-            initializer ??
+            initializer ?? // Use the fallback when the preferred value is absent.
             new CountingInitializer(0, 1, 2, 3), // Supply the fallback when the preferred value is unavailable.
             new FixedParentSelection(), // Construct the value consumed as input 2 to the enclosing constructor.
             new CountingCrossover(), // Construct the value consumed as input 3 to the enclosing constructor.
             new NoOpMutation()); // Construct the value consumed as input 4 to the enclosing constructor.
 
-    private sealed class LinearProblem :
+    private sealed class LinearProblem : // Keep the fixture inputs and operations supplied by LinearProblem together.
         IOptimizationProblem<int> // Provide the IOptimizationProblem<int> contract through this implementation.
     { // Keep scenario setup and checks for LinearProblem together.
-        public LinearProblem(
+        public LinearProblem( // Initialize a LinearProblem with the state supplied by its caller.
             OptimizationSense sense) => // Interpret objective comparisons using the caller's direction.
             Sense = sense; // Set the sense for later work on this path.
 
@@ -449,13 +449,13 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
             solution; // Use the supplied integer value directly as the fixture objective.
     } // End the fixture scope for LinearProblem.
 
-    private sealed class CountingInitializer :
+    private sealed class CountingInitializer : // Keep the fixture inputs and operations supplied by CountingInitializer together.
         IGeneticPopulationInitializer<int> // Provide the IGeneticPopulationInitializer<int> contract through this implementation.
     { // Keep scenario setup and checks for CountingInitializer together.
         private readonly int[] _values; // Retain the fixture's values for use across its operations.
         private int _index; // Retain the fixture's index for use across its operations.
 
-        public CountingInitializer(
+        public CountingInitializer( // Initialize a CountingInitializer with the state supplied by its caller.
             params int[] values) // Use the coordinate values supplied by the caller.
         { // Establish the initial state of CountingInitializer.
             _values = values; // Update the coordinate values for the current search step.
@@ -474,7 +474,7 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
         } // Keep fixture construction outside the assertions so the test can focus on the outcome.
     } // End the fixture scope for CountingInitializer.
 
-    private sealed class RandomInitializer :
+    private sealed class RandomInitializer : // Keep the fixture inputs and operations supplied by RandomInitializer together.
         IGeneticPopulationInitializer<int> // Provide the IGeneticPopulationInitializer<int> contract through this implementation.
     { // Keep scenario setup and checks for RandomInitializer together.
         public int Create( // Construct the  consumed by the caller.
@@ -483,14 +483,14 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
             random.NextInt32(-100, 101); // Draw an integer from the current random source.
     } // End the fixture scope for RandomInitializer.
 
-    private sealed class FixedParentSelection :
+    private sealed class FixedParentSelection : // Keep the fixture inputs and operations supplied by FixedParentSelection together.
         IGeneticParentSelectionMethod<int> // Provide the IGeneticParentSelectionMethod<int> contract through this implementation.
     { // Keep scenario setup and checks for FixedParentSelection together.
         private int _next; // Retain the fixture's next for use across its operations.
 
         public int Calls { get; private set; } // Expose the calls through this member.
 
-        public int SelectParent(
+        public int SelectParent( // Expose the result of select parent through the int contract.
             IReadOnlyList<GeneticPopulationMember<int>> population, // Use the parent population supplied by the caller.
             OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
@@ -505,12 +505,12 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
         } // Return the selected item or outcome before the caller applies the next update.
     } // End the fixture scope for FixedParentSelection.
 
-    private sealed class CountingCrossover :
+    private sealed class CountingCrossover : // Keep the fixture inputs and operations supplied by CountingCrossover together.
         IGeneticCrossoverMethod<int> // Provide the IGeneticCrossoverMethod<int> contract through this implementation.
     { // Keep scenario setup and checks for CountingCrossover together.
         public int Calls { get; private set; } // Expose the calls through this member.
 
-        public GeneticOffspringPair<int> Crossover(
+        public GeneticOffspringPair<int> Crossover( // Expose the result of crossover through the GeneticOffspringPair<int> contract.
             int firstParent, // Receive the first parent through the int contract.
             int secondParent, // Receive the second parent through the int contract.
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
@@ -524,10 +524,10 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
         } // End Crossover after resolving its result or failure path.
     } // End the fixture scope for CountingCrossover.
 
-    private sealed class AveragingCrossover :
+    private sealed class AveragingCrossover : // Keep the fixture inputs and operations supplied by AveragingCrossover together.
         IGeneticCrossoverMethod<int> // Provide the IGeneticCrossoverMethod<int> contract through this implementation.
     { // Keep scenario setup and checks for AveragingCrossover together.
-        public GeneticOffspringPair<int> Crossover(
+        public GeneticOffspringPair<int> Crossover( // Expose the result of crossover through the GeneticOffspringPair<int> contract.
             int firstParent, // Receive the first parent through the int contract.
             int secondParent, // Receive the second parent through the int contract.
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
@@ -542,10 +542,10 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
         } // End Crossover after resolving its result or failure path.
     } // End the fixture scope for AveragingCrossover.
 
-    private sealed class ThrowingCrossover :
+    private sealed class ThrowingCrossover : // Keep the fixture inputs and operations supplied by ThrowingCrossover together.
         IGeneticCrossoverMethod<int> // Provide the IGeneticCrossoverMethod<int> contract through this implementation.
     { // Keep scenario setup and checks for ThrowingCrossover together.
-        public GeneticOffspringPair<int> Crossover(
+        public GeneticOffspringPair<int> Crossover( // Expose the result of crossover through the GeneticOffspringPair<int> contract.
             int firstParent, // Receive the first parent through the int contract.
             int secondParent, // Receive the second parent through the int contract.
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
@@ -554,28 +554,28 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
                 "Crossover must not be invoked."); // Supply this fixed value at argument 1 of InvalidOperationException.
     } // End the fixture scope for ThrowingCrossover.
 
-    private sealed class NoOpMutation :
+    private sealed class NoOpMutation : // Keep the fixture inputs and operations supplied by NoOpMutation together.
         IGeneticMutationMethod<int> // Provide the IGeneticMutationMethod<int> contract through this implementation.
     { // Keep scenario setup and checks for NoOpMutation together.
-        public int Mutate(
+        public int Mutate( // Apply the fixture mutation and return the resulting integer value.
             int solution, // Use the solution representation supplied by the caller.
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) => // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
             solution; // Produce the result of Mutate from this expression.
     } // End the fixture scope for NoOpMutation.
 
-    private sealed class CountingMutation :
+    private sealed class CountingMutation : // Keep the fixture inputs and operations supplied by CountingMutation together.
         IGeneticMutationMethod<int> // Provide the IGeneticMutationMethod<int> contract through this implementation.
     { // Keep scenario setup and checks for CountingMutation together.
         private readonly Func<int,int> _mutation; // Retain the fixture's mutation for use across its operations.
 
-        public CountingMutation(
+        public CountingMutation( // Initialize a CountingMutation with the state supplied by its caller.
             Func<int,int> mutation) => // Receive the mutation through the Func<int,int> contract.
             _mutation = mutation; // Set the mutation for later work on this path.
 
         public int Calls { get; private set; } // Expose the calls through this member.
 
-        public int Mutate(
+        public int Mutate( // Apply the fixture mutation and return the resulting integer value.
             int solution, // Use the solution representation supplied by the caller.
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
@@ -586,10 +586,10 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
         } // End Mutate after resolving its result or failure path.
     } // End the fixture scope for CountingMutation.
 
-    private sealed class RandomStepMutation :
+    private sealed class RandomStepMutation : // Keep the fixture inputs and operations supplied by RandomStepMutation together.
         IGeneticMutationMethod<int> // Provide the IGeneticMutationMethod<int> contract through this implementation.
     { // Keep scenario setup and checks for RandomStepMutation together.
-        public int Mutate(
+        public int Mutate( // Apply the fixture mutation and return the resulting integer value.
             int solution, // Use the solution representation supplied by the caller.
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) => // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
@@ -597,10 +597,10 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
             random.NextInt32(-2, 3); // Draw an integer from the current random source.
     } // End the fixture scope for RandomStepMutation.
 
-    private sealed class ThrowingMutation :
+    private sealed class ThrowingMutation : // Keep the fixture inputs and operations supplied by ThrowingMutation together.
         IGeneticMutationMethod<int> // Provide the IGeneticMutationMethod<int> contract through this implementation.
     { // Keep scenario setup and checks for ThrowingMutation together.
-        public int Mutate(
+        public int Mutate( // Apply the fixture mutation and return the resulting integer value.
             int solution, // Use the solution representation supplied by the caller.
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) => // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
@@ -608,7 +608,7 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
                 "Mutation must not be invoked."); // Supply this fixed value at argument 1 of InvalidOperationException.
     } // End the fixture scope for ThrowingMutation.
 
-    private sealed class ReusingArrayInitializer :
+    private sealed class ReusingArrayInitializer : // Keep the fixture inputs and operations supplied by ReusingArrayInitializer together.
         IGeneticPopulationInitializer<int[]> // Provide the IGeneticPopulationInitializer<int[]> contract through this implementation.
     { // Keep scenario setup and checks for ReusingArrayInitializer together.
         private readonly int[] _shared = new int[1]; // Retain the fixture's shared for use across its operations.
@@ -625,12 +625,12 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
         } // Keep fixture construction outside the assertions so the test can focus on the outcome.
     } // End the fixture scope for ReusingArrayInitializer.
 
-    private sealed class FixedArrayParentSelection :
+    private sealed class FixedArrayParentSelection : // Keep the fixture inputs and operations supplied by FixedArrayParentSelection together.
         IGeneticParentSelectionMethod<int[]> // Provide the IGeneticParentSelectionMethod<int[]> contract through this implementation.
     { // Keep scenario setup and checks for FixedArrayParentSelection together.
         private int _next; // Retain the fixture's next for use across its operations.
 
-        public int SelectParent(
+        public int SelectParent( // Expose the result of select parent through the int contract.
             IReadOnlyList<GeneticPopulationMember<int[]>> population, // Use the parent population supplied by the caller.
             OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
@@ -644,18 +644,18 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
         } // Return the selected item or outcome before the caller applies the next update.
     } // End the fixture scope for FixedArrayParentSelection.
 
-    private sealed class RecordingArrayCrossover :
+    private sealed class RecordingArrayCrossover : // Keep the fixture inputs and operations supplied by RecordingArrayCrossover together.
         IGeneticCrossoverMethod<int[]> // Provide the IGeneticCrossoverMethod<int[]> contract through this implementation.
     { // Keep scenario setup and checks for RecordingArrayCrossover together.
         public int[]? FirstObservedParents { get; private set; } // Expose the first observed parents through this member.
 
-        public GeneticOffspringPair<int[]> Crossover(
+        public GeneticOffspringPair<int[]> Crossover( // Expose the result of crossover through the GeneticOffspringPair<int[]> contract.
             int[] firstParent, // Receive the first parent through the int[] contract.
             int[] secondParent, // Receive the second parent through the int[] contract.
             IOptimizationProblem<int[]> problem, // Use the problem definition supplied by the caller.
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         { // Prepare the local state needed to produce the result of Crossover.
-            FirstObservedParents ??=
+            FirstObservedParents ??= // Store the value for the first observed parents update.
             [ // Provide the following sequence in the order expected by its consumer.
                 firstParent[0], // Include this entry in the order expected by the collection's consumer.
                 secondParent[0] // Include this entry in the order expected by the collection's consumer.
@@ -667,17 +667,17 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
         } // End Crossover after resolving its result or failure path.
     } // End the fixture scope for RecordingArrayCrossover.
 
-    private sealed class NoOpArrayMutation :
+    private sealed class NoOpArrayMutation : // Keep the fixture inputs and operations supplied by NoOpArrayMutation together.
         IGeneticMutationMethod<int[]> // Provide the IGeneticMutationMethod<int[]> contract through this implementation.
     { // Keep scenario setup and checks for NoOpArrayMutation together.
-        public int[] Mutate(
+        public int[] Mutate( // Expose the result of mutate through the int[] contract.
             int[] solution, // Use the solution representation supplied by the caller.
             IOptimizationProblem<int[]> problem, // Use the problem definition supplied by the caller.
             IRandomSource random) => // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
             solution; // Produce the result of Mutate from this expression.
     } // End the fixture scope for NoOpArrayMutation.
 
-    private sealed class ArrayLinearProblem :
+    private sealed class ArrayLinearProblem : // Keep the fixture inputs and operations supplied by ArrayLinearProblem together.
         IOptimizationProblem<int[]> // Provide the IOptimizationProblem<int[]> contract through this implementation.
     { // Keep scenario setup and checks for ArrayLinearProblem together.
         public OptimizationSense Sense => // Expose the sense through this member.
@@ -688,13 +688,13 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
             solution[0]; // Produce the result of Evaluate from this expression.
     } // End the fixture scope for ArrayLinearProblem.
 
-    private sealed class SequenceRandomSource :
+    private sealed class SequenceRandomSource : // Keep the fixture inputs and operations supplied by SequenceRandomSource together.
         IRandomSource // Provide the IRandomSource contract through this implementation.
     { // Keep scenario setup and checks for SequenceRandomSource together.
         private readonly int[] _values; // Retain the fixture's values for use across its operations.
         private int _index; // Retain the fixture's index for use across its operations.
 
-        public SequenceRandomSource(
+        public SequenceRandomSource( // Initialize a SequenceRandomSource with the state supplied by its caller.
             params int[] values) // Use the coordinate values supplied by the caller.
         { // Establish the initial state of SequenceRandomSource.
             _values = values; // Update the coordinate values for the current search step.
@@ -702,10 +702,10 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
 
         public ulong Seed => 0UL; // Expose the seed through this member.
 
-        public ulong NextUInt64() =>
+        public ulong NextUInt64() => // Expose the result of next uint64 through the ulong contract.
             (ulong)NextInt32(int.MaxValue); // Produce the result of NextUInt64 from this expression.
 
-        public double NextDouble() =>
+        public double NextDouble() => // Expose the result of next double through the double contract.
             0.0; // Produce the result of NextDouble from this expression.
 
         public int NextInt32( // Implement the integer draw contract used by the controlled random fixture.
@@ -733,7 +733,7 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
                 NextInt32(exclusiveMax - inclusiveMin); // Draw an integer from the current random source.
         } // End NextInt32 after resolving its result or failure path.
 
-        public void Fill(
+        public void Fill( // Perform fill using the supplied inputs.
             Span<byte> buffer) => // Use the search workspace supplied by the caller.
             buffer.Clear(); // Discard the previous contents before this storage is reused.
     } // End the fixture scope for SequenceRandomSource.

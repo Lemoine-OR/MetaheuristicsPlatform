@@ -123,13 +123,13 @@ public sealed class DeAdaptiveArchitectureTests // Group the scenarios that exer
 
         var middle = // Keep the middle local to the operation that uses it below.
             start with // Provide the initial value for the middle.
-            {
+            { // Select the fields overridden in the next snapshot.
                 FunctionEvaluations = 500 // Set the constructed object's function evaluations before using it.
             }; // Complete the initialized value before exposing it to subsequent work.
 
         var end = // Keep the end local to the operation that uses it below.
             start with // Provide the initial value for the end.
-            {
+            { // Select the fields overridden in the next snapshot.
                 FunctionEvaluations = 1000 // Set the constructed object's function evaluations before using it.
             }; // Complete the initialized value before exposing it to subsequent work.
 

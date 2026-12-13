@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.BlackHole; // Keep the following typ
 
 /// <summary>Implements Black Hole Algorithm for the platform.</summary>
 /// <remarks>Catalog applicability: Positive-cost bounded continuous minimization using attraction to the current black hole and event-horizon replacement</remarks>
-public sealed class BlackHoleOptimizer : IMetaheuristic<double[], BlackHoleParameters>
+public sealed class BlackHoleOptimizer : IMetaheuristic<double[], BlackHoleParameters> // Provide the IMetaheuristic<double[], BlackHoleParameters> contract through BlackHoleOptimizer.
 { // Keep the implementation and owned state for BlackHoleOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
@@ -66,9 +66,9 @@ public sealed class BlackHoleOptimizer : IMetaheuristic<double[], BlackHoleParam
         } // Finish the current indexed update before advancing iteration.
         return context.Complete(StoppingDecision.Stop("MaximumBlackHoleIterations","The configured Black Hole iteration limit was reached."),state); // Finalize optimization through the shared context so its accounting is retained.
     } // End the run after its result or stopping path has been resolved.
-    private static double Distance(double[] a,double[] b){double s=0;for(int d=0;d<a.Length;d++){double q=a[d]-b[d];s+=q*q;}return Math.Sqrt(s);}
+    private static double Distance(double[] a,double[] b){double s=0;for(int d=0;d<a.Length;d++){double q=a[d]-b[d];s+=q*q;}return Math.Sqrt(s);} // Keep this compact implementation of Distance within its method scope.
     private static int BestIndex(ReadOnlySpan<double> f){int b=0;for(int i=1;i<f.Length;i++)if(f[i]<f[b])b=i;return b;} // Locate the candidate with the best score under the requested objective direction.
-    private static void Swap(double[][] x,double[] f,int a,int b){(x[a],x[b])=(x[b],x[a]);(f[a],f[b])=(f[b],f[a]);}
+    private static void Swap(double[][] x,double[] f,int a,int b){(x[a],x[b])=(x[b],x[a]);(f[a],f[b])=(f[b],f[a]);} // Keep this compact implementation of Swap within its method scope.
     private static double[][] CreatePopulation(int n,int d){var x=new double[n][];for(int i=0;i<n;i++)x[i]=new double[d];return x;} // Construct the population consumed by the caller.
-    private static void RequirePositive(double value){if(!double.IsFinite(value)||value<=0.0)throw new InvalidOperationException("Canonical Black Hole Algorithm requires strictly positive finite objective values.");}
+    private static void RequirePositive(double value){if(!double.IsFinite(value)||value<=0.0)throw new InvalidOperationException("Canonical Black Hole Algorithm requires strictly positive finite objective values.");} // Keep this compact implementation of RequirePositive within its method scope.
 } // End the scope of the members that make up BlackHoleOptimizer.

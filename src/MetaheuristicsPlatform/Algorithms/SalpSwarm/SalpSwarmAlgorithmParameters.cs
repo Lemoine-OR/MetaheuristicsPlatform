@@ -1,7 +1,7 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 namespace MetaheuristicsPlatform.Algorithms.SalpSwarm; // Keep the following types in the MetaheuristicsPlatform.Algorithms.SalpSwarm namespace.
 /// <summary>Defines the settings passed to the Salp Swarm Algorithm implementation.</summary>
-public sealed class SalpSwarmAlgorithmParameters : IMetaheuristicParameters
+public sealed class SalpSwarmAlgorithmParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through SalpSwarmAlgorithmParameters.
 { // Keep the implementation and owned state for SalpSwarmAlgorithmParameters within this type.
     /// <summary>Gets the configured population size for the search.</summary>
     public int PopulationSize { get; init; } = 30; // Pass the configured population budget to the algorithm.

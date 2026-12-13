@@ -7,7 +7,7 @@ namespace MetaheuristicsPlatform.Algorithms.GeneticAlgorithm; // Keep the follow
 /// Bounded Simulated Binary Crossover (SBX) for real-valued arrays.
 /// The bounded formulas follow the widely used NSGA-II form while preserving the original SBX semantics.
 /// </summary>
-public sealed class BoundedSimulatedBinaryGeneticCrossoverMethod :
+public sealed class BoundedSimulatedBinaryGeneticCrossoverMethod : // Keep the state and operations for BoundedSimulatedBinaryGeneticCrossoverMethod together.
     IGeneticCrossoverMethod<double[]> // Provide the IGeneticCrossoverMethod<double[]> contract through this implementation.
 { // Keep the implementation and owned state for BoundedSimulatedBinaryGeneticCrossoverMethod within this type.
     private readonly double[] _lowerBounds; // Keep the lower bounds as state owned by this type.
@@ -39,8 +39,8 @@ public sealed class BoundedSimulatedBinaryGeneticCrossoverMethod :
             throw new ArgumentOutOfRangeException(nameof(distributionIndex)); // Stop this path and report the exception instead of returning a partial result.
 
         if (!double.IsFinite(perVariableCrossoverProbability) || // Reject the invalid input or state before the remaining operation can use it.
-            perVariableCrossoverProbability < 0.0 ||
-            perVariableCrossoverProbability > 1.0)
+            perVariableCrossoverProbability < 0.0 || // Allow this condition as an alternative to the preceding predicate.
+            perVariableCrossoverProbability > 1.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(perVariableCrossoverProbability)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
@@ -55,7 +55,7 @@ public sealed class BoundedSimulatedBinaryGeneticCrossoverMethod :
         { // Process the current item selected by the index index.
             if (!double.IsFinite(_lowerBounds[index]) || // Reject the invalid input or state before the remaining operation can use it.
                 !double.IsFinite(_upperBounds[index]) || // Allow this alternative condition to satisfy the check.
-                _lowerBounds[index] > _upperBounds[index])
+                _lowerBounds[index] > _upperBounds[index]) // Allow this final alternative to satisfy the branch condition.
             { // Reject values that fail the numeric validity check before further arithmetic.
                 throw new ArgumentException( // Fail before using arguments that violate the input contract.
                     "Bounds must be finite and lower <= upper."); // Supply this fixed value at argument 1 of ArgumentException.
@@ -89,7 +89,7 @@ public sealed class BoundedSimulatedBinaryGeneticCrossoverMethod :
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         if (firstParent.Length != secondParent.Length || // Reject the invalid input or state before the remaining operation can use it.
-            firstParent.Length != _lowerBounds.Length)
+            firstParent.Length != _lowerBounds.Length) // Allow this final alternative to satisfy the branch condition.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "SBX parents and bound vectors must have equal lengths."); // Supply this fixed value at argument 1 of ArgumentException.
@@ -190,8 +190,8 @@ public sealed class BoundedSimulatedBinaryGeneticCrossoverMethod :
             double value = values[index]; // Keep the value local to the operation that uses it below.
 
             if (!double.IsFinite(value) || // Reject the invalid input or state before the remaining operation can use it.
-                value < _lowerBounds[index] ||
-                value > _upperBounds[index])
+                value < _lowerBounds[index] || // Allow this condition as an alternative to the preceding predicate.
+                value > _upperBounds[index]) // Allow this final alternative to satisfy the branch condition.
             { // Reject values that fail the numeric validity check before further arithmetic.
                 throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                     nameof(values), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.

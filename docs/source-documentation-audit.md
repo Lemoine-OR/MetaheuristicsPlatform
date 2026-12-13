@@ -25,12 +25,12 @@ Run `pwsh -NoProfile -File tools/Measure-SourceLineComments.ps1` from the reposi
 
 | Source group | Files measured | Code lines | With an inline comment |
 | --- | ---: | ---: | ---: |
-| Library C# | 809 | 66,672 | 63,646 |
-| Test C# | 224 | 30,341 | 29,348 |
-| Benchmark C# | 145 | 10,418 | 10,087 |
+| Library C# | 809 | 66,672 | 66,635 |
+| Test C# | 224 | 30,341 | 30,314 |
+| Benchmark C# | 145 | 10,418 | 10,411 |
 | Tool C# | 2 | 149 | 149 |
-| PowerShell | 196 | 19,470 | 16,639 |
-| **Total** | **1,376** | **127,050** | **119,869**** |
+| PowerShell | 196 | 19,470 | 17,530 |
+| **Total** | **1,376** | **127,050** | **125,039**** |
 
 ### Cross-cutting contracts
 
@@ -117,6 +117,10 @@ This batch adds 12,023 qualifying same-line English annotations across 866 C# an
 ### Residual expressions and script continuations
 
 This batch adds 5,431 qualifying same-line English annotations in 650 C# and PowerShell files. It documents search guards and state transitions, argument and expression boundaries, and script transformations and validation checks. It also removes 2,454 duplicate PowerShell continuation annotations without changing non-comment tokens. The audit reports 119,869 of 127,050 code lines with same-line comments and 7,181 remaining. Inline insertions that changed the significant source tokens were excluded.
+
+### Declaration boundaries and literal HTML templates
+
+This batch adds 5,170 English same-line annotations in 938 C# and PowerShell files. It documents remaining declaration headers, nested calls, guard boundaries, and script inputs. It also adds adjacent notes for 538 literal HTML lines in 14 PowerShell scripts while keeping the generated markup text intact. These notes are reported separately from the same-line metric. The audit reports 125,039 of 127,050 code lines with same-line comments, leaving 2,011 without them. The 538 adjacent notes cover part of that remainder.
 
 ## Source equivalence
 

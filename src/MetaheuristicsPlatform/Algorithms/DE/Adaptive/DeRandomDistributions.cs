@@ -6,7 +6,7 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Keep adaptive differ
 /// <summary>
 /// Allocation-free random-distribution helpers for adaptive DE.
 /// </summary>
-public static class DeRandomDistributions
+public static class DeRandomDistributions // Keep the state and operations for DeRandomDistributions together.
 { // Keep the implementation and owned state for DeRandomDistributions within this type.
     /// <summary>Samples the normal distribution with the given mean and spread.</summary>
     /// <param name="random">Run-owned random source available to the operation.</param>
@@ -14,7 +14,7 @@ public static class DeRandomDistributions
     /// <param name="standardDeviation">The spread parameter of the normal distribution.</param>
     /// <returns>The sampled scalar.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)] // Samples the normal distribution with the given mean and spread.
-    public static double SampleNormal(
+    public static double SampleNormal( // Expose the result of sample normal through the double contract.
         IRandomSource random, // Run-owned random source available to the operation.
         double mean, // The center of the normal distribution.
         double standardDeviation) // The spread parameter of the normal distribution.
@@ -28,13 +28,13 @@ public static class DeRandomDistributions
         } // Keep the validation failure inside the guard condition.
 
         if (!double.IsFinite(standardDeviation) || // Reject the invalid input or state before the remaining operation can use it.
-            standardDeviation <= 0.0)
+            standardDeviation <= 0.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(standardDeviation)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
-        double u1;
+        double u1; // Reserve the local u1 for the value established below.
 
         do // Run the search or sampling step once before checking whether it must repeat.
         { // Attempt the work before checking whether another pass is needed.
@@ -65,7 +65,7 @@ public static class DeRandomDistributions
     /// <param name="scale">The scale parameter of the Cauchy distribution.</param>
     /// <returns>The sampled scalar.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)] // Samples the Cauchy distribution with the given location and scale.
-    public static double SampleCauchy(
+    public static double SampleCauchy( // Expose the result of sample cauchy through the double contract.
         IRandomSource random, // Run-owned random source available to the operation.
         double location, // The center parameter of the Cauchy distribution.
         double scale) // The scale parameter of the Cauchy distribution.
@@ -79,7 +79,7 @@ public static class DeRandomDistributions
         } // Keep the validation failure inside the guard condition.
 
         if (!double.IsFinite(scale) || // Reject the invalid input or state before the remaining operation can use it.
-            scale <= 0.0)
+            scale <= 0.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(scale)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.

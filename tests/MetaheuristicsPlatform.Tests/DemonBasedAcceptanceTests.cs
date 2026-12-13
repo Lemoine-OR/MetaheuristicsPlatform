@@ -199,26 +199,26 @@ public sealed class DemonBasedAcceptanceTests // Group the scenarios that exerci
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new DemonAcceptanceParameters { InitialCredit = double.NaN }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
-            new DemonAcceptancePolicy(-0.1));
+            new DemonAcceptancePolicy(-0.1)); // Apply Throws at this point before continuing.
     } // End the scenario after all assertions have been evaluated.
 
-    private sealed class MinProblem : IOptimizationProblem<int>
+    private sealed class MinProblem : IOptimizationProblem<int> // Provide the IOptimizationProblem<int> contract through MinProblem.
     { // Keep scenario setup and checks for MinProblem together.
         public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
         public double Evaluate(int solution) => solution; // Compute the objective or decision for the state supplied by the caller.
     } // End the fixture scope for MinProblem.
 
-    private sealed class ConstantInitial : IAcceptanceTrajectoryInitialSolutionGenerator<int>
+    private sealed class ConstantInitial : IAcceptanceTrajectoryInitialSolutionGenerator<int> // Provide the IAcceptanceTrajectoryInitialSolutionGenerator<int> contract through ConstantInitial.
     { // Keep scenario setup and checks for ConstantInitial together.
         private readonly int _value; // Retain the fixture's value for use across its operations.
-        public ConstantInitial(int value) => _value = value;
+        public ConstantInitial(int value) => _value = value; // Initialize the state owned by this ConstantInitial instance.
         public int Create(IOptimizationProblem<int> problem, IRandomSource random) => _value; // Construct the  consumed by the caller.
     } // End the fixture scope for ConstantInitial.
 
-    private sealed class ConstantMove : IStochasticNeighborhood<int,int>
+    private sealed class ConstantMove : IStochasticNeighborhood<int,int> // Provide the IStochasticNeighborhood<int,int> contract through ConstantMove.
     { // Keep scenario setup and checks for ConstantMove together.
         private readonly int _move; // Retain the fixture's move for use across its operations.
-        public ConstantMove(int move) => _move = move;
+        public ConstantMove(int move) => _move = move; // Initialize the state owned by this ConstantMove instance.
 
         public bool TrySampleMove(in int solution, IRandomSource random, out int move) // Attempt sample move and expose the outcome to the caller.
         { // Attempt the operation while keeping an explicit outcome for the caller.
@@ -227,27 +227,27 @@ public sealed class DemonBasedAcceptanceTests // Group the scenarios that exerci
         } // Return the outcome after resolving the method's success and failure paths.
     } // End the fixture scope for ConstantMove.
 
-    private sealed class CountingIntMoveOperator : IReversibleMoveOperator<int,int,int>
+    private sealed class CountingIntMoveOperator : IReversibleMoveOperator<int,int,int> // Provide the IReversibleMoveOperator<int,int,int> contract through CountingIntMoveOperator.
     { // Keep scenario setup and checks for CountingIntMoveOperator together.
         public int ApplyCalls { get; private set; } // Expose the apply calls through this member.
         public int UndoCalls { get; private set; } // Expose the undo calls through this member.
 
-        public int CaptureUndo(in int solution, in int move) => solution;
+        public int CaptureUndo(in int solution, in int move) => solution; // Expose the result of capture undo through the int contract.
 
-        public void Apply(ref int solution, in int move)
+        public void Apply(ref int solution, in int move) // Apply the selected operation to the supplied candidate or search state.
         { // Apply the proposed operation to the supplied candidate or state.
             ApplyCalls++; // Advance the apply calls after processing the current value.
             solution += move; // Accumulate this contribution in the solution representation.
         } // End the update before the surrounding search consumes the resulting state.
 
-        public void Undo(ref int solution, in int move, in int undo)
+        public void Undo(ref int solution, in int move, in int undo) // Restore the state associated with the earlier change using the supplied undo information.
         { // Limit intermediate state for Undo to the current operation.
             UndoCalls++; // Advance the undo calls after processing the current value.
             solution = undo; // Update the solution representation for the current search step.
         } // Return control to the caller after Undo completes.
     } // End the fixture scope for CountingIntMoveOperator.
 
-    private sealed class IntDelta : IMoveObjectiveDeltaEvaluator<int,int>
+    private sealed class IntDelta : IMoveObjectiveDeltaEvaluator<int,int> // Provide the IMoveObjectiveDeltaEvaluator<int,int> contract through IntDelta.
     { // Keep scenario setup and checks for IntDelta together.
         public bool TryEvaluateCandidateObjective( // Attempt a candidate evaluation and use the success flag to indicate whether an objective is available.
             in int solution, // Read the integer fixture state without replacing it.
@@ -260,20 +260,20 @@ public sealed class DemonBasedAcceptanceTests // Group the scenarios that exerci
         } // Return the outcome after resolving the method's success and failure paths.
     } // End the fixture scope for IntDelta.
 
-    private sealed class FixedRandomSource : IRandomSource
+    private sealed class FixedRandomSource : IRandomSource // Provide the IRandomSource contract through FixedRandomSource.
     { // Keep scenario setup and checks for FixedRandomSource together.
         public ulong Seed => 1UL; // Expose the seed through this member.
         public int NextDoubleCalls { get; private set; } // Expose the next double calls through this member.
 
-        public ulong NextUInt64() => 0UL;
-        public double NextDouble()
+        public ulong NextUInt64() => 0UL; // Return a fixed unsigned draw to make this fixture deterministic.
+        public double NextDouble() // Supply controlled floating-point draws for the scenario.
         { // Prepare the local state needed to produce the result of NextDouble.
             NextDoubleCalls++; // Advance the next double calls after processing the current value.
             return 0.0; // Use this fixed outcome to exercise the caller's handling of the fixture.
         } // End NextDouble after resolving its result or failure path.
 
-        public int NextInt32(int exclusiveMax) => 0;
-        public int NextInt32(int inclusiveMin, int exclusiveMax) => inclusiveMin;
-        public void Fill(Span<byte> buffer) => buffer.Clear();
+        public int NextInt32(int exclusiveMax) => 0; // Return the first eligible index for this deterministic fixture.
+        public int NextInt32(int inclusiveMin, int exclusiveMax) => inclusiveMin; // Expose the result of next int32 through the int contract.
+        public void Fill(Span<byte> buffer) => buffer.Clear(); // Perform fill using the supplied inputs.
     } // End the fixture scope for FixedRandomSource.
 } // End the fixture scope for DemonBasedAcceptanceTests.

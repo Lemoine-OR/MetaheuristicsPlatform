@@ -6,7 +6,7 @@ namespace MetaheuristicsPlatform.Algorithms.HarmonySearch; // Group the methods 
 /// Parameters of Novel Global Harmony Search (NGHS) following
 /// Zou, Gao, Wu and Li (2010).
 /// </summary>
-public sealed class NovelGlobalHarmonySearchParameters :
+public sealed class NovelGlobalHarmonySearchParameters : // Keep the state and operations for NovelGlobalHarmonySearchParameters together.
     IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through this implementation.
 { // Keep the implementation and owned state for NovelGlobalHarmonySearchParameters within this type.
     /// <summary>Gets Harmony Memory Size (HMS).</summary>
@@ -42,7 +42,7 @@ public sealed class NovelGlobalHarmonySearchParameters :
         } // Continue into the operation only when the guard permits it.
 
         if (!double.IsFinite(MutationProbability) || // Reject the invalid input or state before the remaining operation can use it.
-            MutationProbability < 0.0 ||
+            MutationProbability < 0.0 || // Allow this condition as an alternative to the preceding predicate.
             MutationProbability > 1.0) // Reject mutation probabilities above the upper endpoint of the unit interval.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.

@@ -3,7 +3,7 @@ namespace MetaheuristicsPlatform.Algorithms.TS; // Keep tabu search policies and
 /// <summary>
 /// Short-term tabu memory indexed by domain attributes.
 /// </summary>
-public interface ITabuMemory<TAttribute>
+public interface ITabuMemory<TAttribute> // Define the contract that implementations of ITabuMemory must supply.
     where TAttribute : notnull // Require TAttribute to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for ITabuMemory within this type.
     /// <summary>Gets the number of attributes currently retained in memory.</summary>

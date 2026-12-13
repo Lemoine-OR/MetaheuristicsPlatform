@@ -16,7 +16,7 @@ public class AdvancedAdaptiveLargeNeighborhoodSearchBenchmarks // Keep the bench
         }; // Keep the completed fixture settings together as one input.
 
     [Benchmark] // Include this operation in the benchmark workload.
-    public int AlphaUcbPairSelection()
+    public int AlphaUcbPairSelection() // Expose the result of alpha ucb pair selection through the int contract.
     { // Enter the measured operation after fixture setup.
         IAdaptiveLargeNeighborhoodOperatorSelectionSession session = // Keep the session local to the operation that uses it below.
             new AlphaUcbOperatorPairSelectionStrategy( // Compute session from the inputs supplied in the following call.
@@ -56,7 +56,7 @@ public class AdvancedAdaptiveLargeNeighborhoodSearchBenchmarks // Keep the bench
     } // Finish the measurement workload after returning its observable result.
 
     [Benchmark] // Include this operation in the benchmark workload.
-    public int PairCoupledSegmentedRouletteSelection()
+    public int PairCoupledSegmentedRouletteSelection() // Expose the result of pair coupled segmented roulette selection through the int contract.
     { // Enter the measured operation after fixture setup.
         IAdaptiveLargeNeighborhoodOperatorSelectionSession session = // Keep the session local to the operation that uses it below.
             new PairCoupledSegmentedRouletteOperatorSelectionStrategy() // Use the result of CreateSession as the session for subsequent work.

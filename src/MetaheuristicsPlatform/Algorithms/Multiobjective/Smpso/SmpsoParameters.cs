@@ -1,7 +1,7 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Smpso; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multiobjective.Smpso namespace.
 /// <summary>Defines the settings passed to the Smpso implementation.</summary>
-public sealed class SmpsoParameters : IMetaheuristicParameters
+public sealed class SmpsoParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through SmpsoParameters.
 { // Keep the implementation and owned state for SmpsoParameters within this type.
     /// <summary>Gets the configured number of particles in the swarm.</summary>
     public int SwarmSize { get; init; } = 100; // Expose the particle count used when the swarm is initialized.
@@ -27,7 +27,7 @@ public sealed class SmpsoParameters : IMetaheuristicParameters
         if (MaximumIterations <= 0) throw new ArgumentOutOfRangeException(nameof(MaximumIterations)); // Reject the invalid input or state before the remaining operation can use it.
         if (!double.IsFinite(InertiaWeight) || InertiaWeight < 0) throw new ArgumentOutOfRangeException(nameof(InertiaWeight)); // Reject the invalid input or state before the remaining operation can use it.
         if (!double.IsFinite(MinAcceleration) || !double.IsFinite(MaxAcceleration) || // Reject the invalid input or state before the remaining operation can use it.
-            MinAcceleration <= 0 || MaxAcceleration < MinAcceleration) throw new ArgumentOutOfRangeException(nameof(MinAcceleration));
+            MinAcceleration <= 0 || MaxAcceleration < MinAcceleration) throw new ArgumentOutOfRangeException(nameof(MinAcceleration)); // Report the diagnostic that identifies why this path cannot proceed.
         if (!double.IsFinite(MutationDistributionIndex) || MutationDistributionIndex <= 0) throw new ArgumentOutOfRangeException(nameof(MutationDistributionIndex)); // Reject the invalid input or state before the remaining operation can use it.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up SmpsoParameters.

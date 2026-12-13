@@ -15,7 +15,7 @@ namespace MetaheuristicsPlatform.Algorithms.Acceptance; // Keep the following ty
 /// accepted transition, D becomes D - delta. Improving moves therefore replenish credit;
 /// worsening moves spend it. Maximization mirrors the objective orientation.
 /// </remarks>
-public sealed class DemonAcceptancePolicy : ITrajectoryAcceptancePolicy
+public sealed class DemonAcceptancePolicy : ITrajectoryAcceptancePolicy // Provide the ITrajectoryAcceptancePolicy contract through DemonAcceptancePolicy.
 { // Keep the implementation and owned state for DemonAcceptancePolicy within this type.
     /// <summary>Creates the policy with the supplied configuration.</summary>
     /// <param name="initialCredit">Credit available to the acceptance policy before the first proposal.</param>
@@ -40,7 +40,7 @@ public sealed class DemonAcceptancePolicy : ITrajectoryAcceptancePolicy
     /// <param name="random">Run-owned random source available for stochastic acceptance.</param>
     /// <returns>True when the policy accepts the transition.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)] // Decides whether to retain the proposed transition.
-    public bool ShouldAccept(
+    public bool ShouldAccept( // Expose the decision that determines whether a proposed update can replace the current state.
         in TrajectoryAcceptanceContext context, // Current, candidate, and best objectives together with the trajectory decision context.
         IRandomSource random) // Run-owned random source available for stochastic acceptance.
     { // Prepare the local state needed to produce the result of ShouldAccept.
@@ -58,7 +58,7 @@ public sealed class DemonAcceptancePolicy : ITrajectoryAcceptancePolicy
     /// Rejected candidates leave the credit unchanged.
     /// </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)] // Specify the runtime implementation policy for this operation.
-    public void CompleteTransition(
+    public void CompleteTransition( // Perform complete transition using the supplied inputs.
         OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         in TrajectoryStepResult step) // Use the size of the proposed update supplied by the caller.
     { // Resolve the final state and accounting for this operation.
@@ -80,7 +80,7 @@ public sealed class DemonAcceptancePolicy : ITrajectoryAcceptancePolicy
     } // Finish publication of this operation's outcome.
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)] // Specify the runtime implementation policy for this operation.
-    internal static double ComputeEnergyChange(
+    internal static double ComputeEnergyChange( // Expose the result of compute energy change through the double contract.
         OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         double currentObjective, // Receive the objective already associated with the incumbent solution.
         double candidateObjective) => // Use the proposed candidate objective supplied by the caller.
@@ -89,5 +89,5 @@ public sealed class DemonAcceptancePolicy : ITrajectoryAcceptancePolicy
             OptimizationSense.Minimize => candidateObjective - currentObjective, // Supply the result associated with this explicit selector value.
             OptimizationSense.Maximize => currentObjective - candidateObjective, // Supply the result associated with this explicit selector value.
             _ => throw new ArgumentOutOfRangeException(nameof(sense)) // Use this fallback for modes that have no more specific branch.
-        };
+        }; // Expose the result of compute energy change through the double contract.
 } // End the scope of the members that make up DemonAcceptancePolicy.

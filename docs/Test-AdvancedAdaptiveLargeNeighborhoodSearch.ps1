@@ -26,7 +26,7 @@ if ([version]([string]$version.version) -lt [version]"0.54.0") { # Check the rep
     throw "Advanced ALNS validation: expected repository version 0.54.0 or later." # Report that the repository version does not meet the validation requirement.
 } # Continue only for a repository version supported by this check.
 
-foreach ($relative in @(
+foreach ($relative in @( # Gather the selected values as an array, even when there are zero or one results.
     "src\MetaheuristicsPlatform\Algorithms\AdaptiveLargeNeighborhoodSearch\AdaptiveLargeNeighborhoodOperatorSelection.cs", # Identify the source or generated artifact consumed by this operation.
     "src\MetaheuristicsPlatform\Algorithms\AdaptiveLargeNeighborhoodSearch\AdvancedAdaptiveLargeNeighborhoodSelection.cs", # Identify the source or generated artifact consumed by this operation.
     "src\MetaheuristicsPlatform\Algorithms\AdaptiveLargeNeighborhoodSearch\AdvancedAdaptiveLargeNeighborhoodAcceptance.cs", # Identify the source or generated artifact consumed by this operation.
@@ -51,7 +51,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "selectionSession.Select(", # Keep this text entry in the order expected by its consumer.
     "selectionSession.RecordOutcome(", # Keep this text entry in the order expected by its consumer.
     "selectionSession.CompleteIteration(" # Keep this text entry in the order expected by its consumer.
-)) {
+)) { # Finish establishing the input list before visiting its entries.
     if (-not $optimizer.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Advanced ALNS validation: optimizer extension marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
@@ -66,7 +66,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "Math.Sqrt(", # Keep this text entry in the order expected by its consumer.
     "Math.Log(1.0 + iteration)", # Keep this text entry in the order expected by its consumer.
     "AdaptiveLargeNeighborhoodAdaptation.UpdateWeight(" # Keep this text entry in the order expected by its consumer.
-)) {
+)) { # Finish establishing the input list before visiting its entries.
     if (-not $selection.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Advanced ALNS validation: selection marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
@@ -80,7 +80,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "ThresholdAcceptancePolicy", # Keep this text entry in the order expected by its consumer.
     "RecordToRecordTravelAcceptancePolicy", # Keep this text entry in the order expected by its consumer.
     "TrajectoryAcceptanceContext" # Keep this text entry in the order expected by its consumer.
-)) {
+)) { # Finish establishing the input list before visiting its entries.
     if (-not $acceptance.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Advanced ALNS validation: acceptance marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
@@ -89,7 +89,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
 $references = # Set the references for the operations that follow.
     Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\AdaptiveLargeNeighborhoodSearch\AdvancedAdaptiveLargeNeighborhoodSearchReferences.cs" # Compute the value assigned to the references.
 
-foreach ($doi in @(
+foreach ($doi in @( # Gather the selected values as an array, even when there are zero or one results.
     "10.1002/net.21905", # Provide the recorded publication DOI for the current documentation entry.
     "10.1007/s12532-021-00209-7", # Provide the recorded publication DOI for the current documentation entry.
     "10.1007/s10732-018-9377-x" # Provide the recorded publication DOI for the current documentation entry.
@@ -110,7 +110,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "private sealed class SequenceRandomSource", # Keep this text entry in the order expected by its consumer.
     "public ulong NextUInt64()", # Keep this text entry in the order expected by its consumer.
     "public void Fill(" # Keep this text entry in the order expected by its consumer.
-)) {
+)) { # Finish establishing the input list before visiting its entries.
     if (-not $tests.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Advanced ALNS validation: focused test marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
@@ -120,7 +120,7 @@ $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     (Read-Utf8 "docs\advanced-adaptive-large-neighborhood-search-catalog.json") | # Compute the value assigned to the catalog.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
-if ([int]$catalog.implementedCount -ne 4 -or
+if ([int]$catalog.implementedCount -ne 4 -or # Choose this case from the comparison with the expected value.
     [int]$catalog.reviewedDeferredCount -ne 2) { # Allow this alternative to satisfy the check.
     throw "Advanced ALNS validation: component counts are incorrect." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.

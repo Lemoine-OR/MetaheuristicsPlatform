@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.SA; // Keep the following types in t
 /// The original 1986 schedule also controls Markov-chain length and freezing;
 /// this class implements the published temperature-decrement component.
 /// </remarks>
-public sealed class HuangStatisticalCoolingSchedule :
+public sealed class HuangStatisticalCoolingSchedule : // Keep the state and operations for HuangStatisticalCoolingSchedule together.
     ISimulatedAnnealingStatisticalCoolingSchedule // Provide the ISimulatedAnnealingStatisticalCoolingSchedule contract through this implementation.
 { // Keep the implementation and owned state for HuangStatisticalCoolingSchedule within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
@@ -19,8 +19,8 @@ public sealed class HuangStatisticalCoolingSchedule :
         double lambda = 0.6) // Configured scale parameter of the Huang cooling law.
     { // Establish the initial state of HuangStatisticalCoolingSchedule.
         if (!double.IsFinite(lambda) || // Reject the invalid input or state before the remaining operation can use it.
-            lambda <= 0.0 ||
-            lambda > 1.0)
+            lambda <= 0.0 || // Allow this condition as an alternative to the preceding predicate.
+            lambda > 1.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(lambda)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
@@ -59,7 +59,7 @@ public sealed class HuangStatisticalCoolingSchedule :
                 sigma); // Use this denominator to scale the numerator.
     } // End the lookup after resolving the requested value or its failure path.
 
-    private static double RequireStandardDeviation(
+    private static double RequireStandardDeviation( // Expose the result of require standard deviation through the double contract.
         in SimulatedAnnealingCoolingContext context) // Use the context carrying run state and services supplied by the caller.
     { // Prepare the local state needed to produce the result of RequireStandardDeviation.
         if (context.LevelObjectiveSamples < 2) // Reject the invalid input or state before the remaining operation can use it.
@@ -72,7 +72,7 @@ public sealed class HuangStatisticalCoolingSchedule :
             context.LevelObjectiveVariance; // Read the current level objective variance into the local variance.
 
         if (!double.IsFinite(variance) || // Reject the invalid input or state before the remaining operation can use it.
-            variance < 0.0)
+            variance < 0.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Huang cooling requires a finite non-negative level objective variance."); // Supply this fixed value at argument 1 of InvalidOperationException.

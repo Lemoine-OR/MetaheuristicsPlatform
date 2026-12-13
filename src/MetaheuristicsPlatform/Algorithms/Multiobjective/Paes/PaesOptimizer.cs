@@ -6,7 +6,7 @@ using MetaheuristicsPlatform.Random; // Use the platform abstraction for control
 namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Paes; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multiobjective.Paes namespace.
 /// <summary>Implements Pareto Archived Evolution Strategy for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous native multiobjective Pareto optimization</remarks>
-public sealed class PaesOptimizer : IMultiobjectiveOptimizer<PaesParameters>
+public sealed class PaesOptimizer : IMultiobjectiveOptimizer<PaesParameters> // Provide the IMultiobjectiveOptimizer<PaesParameters> contract through PaesOptimizer.
 { // Keep the implementation and owned state for PaesOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
@@ -55,7 +55,7 @@ public sealed class PaesOptimizer : IMultiobjectiveOptimizer<PaesParameters>
             int cmp = ParetoDominance.Compare(candidate.Objectives, current.Objectives, problem.ObjectiveSenses); // Keep the cmp local to the operation that uses it below.
             if (cmp < 0) // Enter this case when the value reaches the lower side of the comparison boundary.
                 current = candidate; // Update the incumbent solution for the current search step.
-            else if (cmp == 0)
+            else if (cmp == 0) // Finish evaluating the condition before choosing the permitted path.
             { // Keep the work that depends on this condition within the guarded path.
                 MultiobjectiveToolkit.InsertGridArchive(archive, candidate, parameters.ArchiveSize, parameters.GridDivisions, problem.ObjectiveSenses, random); // Perform the insert grid archive operation before continuing with this path.
                 int currentDensity = MultiobjectiveToolkit.GridDensity(archive, current, parameters.GridDivisions, problem.ObjectiveSenses); // Keep the current density local to the operation that uses it below.

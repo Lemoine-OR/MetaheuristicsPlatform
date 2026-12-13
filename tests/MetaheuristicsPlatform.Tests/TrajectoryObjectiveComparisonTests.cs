@@ -8,34 +8,34 @@ public sealed class TrajectoryObjectiveComparisonTests // Group the scenarios th
     [Theory] // Run the scenario for each supplied input case.
     [InlineData( // Supply one fixed input case to the parameterized test.
         OptimizationSense.Minimize, // Treat lower objective values as preferable.
-        1.0,
-        2.0,
-        TrajectoryTransitionQuality.Improving)]
+        1.0, // Supply metadata arguments for the attribute applied to this declaration.
+        2.0, // Supply metadata arguments for the attribute applied to this declaration.
+        TrajectoryTransitionQuality.Improving)] // Provide a fixed case for the parameterized test.
     [InlineData( // Supply one fixed input case to the parameterized test.
         OptimizationSense.Minimize, // Treat lower objective values as preferable.
-        2.0,
-        1.0,
-        TrajectoryTransitionQuality.Worsening)]
+        2.0, // Supply metadata arguments for the attribute applied to this declaration.
+        1.0, // Supply metadata arguments for the attribute applied to this declaration.
+        TrajectoryTransitionQuality.Worsening)] // Provide a fixed case for the parameterized test.
     [InlineData( // Supply one fixed input case to the parameterized test.
         OptimizationSense.Maximize, // Treat higher objective values as preferable.
-        2.0,
-        1.0,
-        TrajectoryTransitionQuality.Improving)]
+        2.0, // Supply metadata arguments for the attribute applied to this declaration.
+        1.0, // Supply metadata arguments for the attribute applied to this declaration.
+        TrajectoryTransitionQuality.Improving)] // Provide a fixed case for the parameterized test.
     [InlineData( // Supply one fixed input case to the parameterized test.
         OptimizationSense.Maximize, // Treat higher objective values as preferable.
-        1.0,
-        2.0,
-        TrajectoryTransitionQuality.Worsening)]
+        1.0, // Supply metadata arguments for the attribute applied to this declaration.
+        2.0, // Supply metadata arguments for the attribute applied to this declaration.
+        TrajectoryTransitionQuality.Worsening)] // Provide a fixed case for the parameterized test.
     [InlineData( // Supply one fixed input case to the parameterized test.
         OptimizationSense.Minimize, // Treat lower objective values as preferable.
-        2.0,
-        2.0,
-        TrajectoryTransitionQuality.Equal)]
+        2.0, // Supply metadata arguments for the attribute applied to this declaration.
+        2.0, // Supply metadata arguments for the attribute applied to this declaration.
+        TrajectoryTransitionQuality.Equal)] // Provide a fixed case for the parameterized test.
     [InlineData( // Supply one fixed input case to the parameterized test.
         OptimizationSense.Maximize, // Treat higher objective values as preferable.
-        2.0,
-        2.0,
-        TrajectoryTransitionQuality.Equal)]
+        2.0, // Supply metadata arguments for the attribute applied to this declaration.
+        2.0, // Supply metadata arguments for the attribute applied to this declaration.
+        TrajectoryTransitionQuality.Equal)] // Provide a fixed case for the parameterized test.
     public void ClassificationIsSenseAware( // Verify the scenario for classification is sense aware.
         OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         double candidate, // Use the candidate solution supplied by the caller.

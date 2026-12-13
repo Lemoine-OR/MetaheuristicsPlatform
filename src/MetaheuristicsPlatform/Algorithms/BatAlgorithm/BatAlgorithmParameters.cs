@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.BatAlgorithm; // Keep the following types in the MetaheuristicsPlatform.Algorithms.BatAlgorithm namespace.
 
 /// <summary>Defines the settings passed to the Bat Algorithm implementation.</summary>
-public sealed class BatAlgorithmParameters : IMetaheuristicParameters
+public sealed class BatAlgorithmParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through BatAlgorithmParameters.
 { // Keep the implementation and owned state for BatAlgorithmParameters within this type.
     /// <summary>Gets the configured population size for the search.</summary>
     public int PopulationSize { get; init; } = 25; // Pass the configured population budget to the algorithm.

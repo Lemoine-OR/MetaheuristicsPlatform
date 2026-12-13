@@ -19,7 +19,7 @@ public class AdaptiveHarmonySearchDifferentialEvolutionBenchmarks // Keep the be
     private readonly AdaptiveHarmonySearchDifferentialEvolutionParameters _parameters = new AdaptiveHarmonySearchDifferentialEvolutionParameters { HarmonyMemorySize = 90, MaximumImprovisations = 25, MaximumHarmonyMemorySizePerDimension = 5, MaximumFunctionEvaluationsPerDimension = 100 }; // Retain the fixture's parameters for use across its operations.
 
     [Benchmark] // Include this operation in the benchmark workload.
-    public double AdaptiveHarmonySearchDifferentialEvolution() =>
+    public double AdaptiveHarmonySearchDifferentialEvolution() => // Expose the result of adaptive harmony search differential evolution through the double contract.
         new AdaptiveHarmonySearchDifferentialEvolutionOptimizer() // Run the configured optimizer against the supplied problem.
             .Optimize( // Measure or verify the production search with the configured fixture.
                 _problem, // Supply the objective, search space, and optimization sense for this run.

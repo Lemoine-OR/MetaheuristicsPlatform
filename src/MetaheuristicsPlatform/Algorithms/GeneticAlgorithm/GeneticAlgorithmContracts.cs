@@ -6,7 +6,7 @@ namespace MetaheuristicsPlatform.Algorithms.GeneticAlgorithm; // Keep the follow
 /// <summary>
 /// Owned complete solution and its objective value inside one GA population.
 /// </summary>
-public sealed class GeneticPopulationMember<TSolution>
+public sealed class GeneticPopulationMember<TSolution> // Keep the state and operations for GeneticPopulationMember together.
 { // Keep the implementation and owned state for GeneticPopulationMember within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="solution">Solution represented by this entry.</param>
@@ -28,7 +28,7 @@ public sealed class GeneticPopulationMember<TSolution>
 /// <summary>
 /// Two complete offspring produced by one crossover event.
 /// </summary>
-public readonly record struct GeneticOffspringPair<TSolution>(
+public readonly record struct GeneticOffspringPair<TSolution>( // Keep the supplied values together in the GeneticOffspringPair record.
     TSolution First, // Receive the first through the TSolution contract.
     TSolution Second); // Receive the second through the TSolution contract.
 
@@ -36,7 +36,7 @@ public readonly record struct GeneticOffspringPair<TSolution>(
 /// Creates one complete initial population member.
 /// The optimizer invokes this method repeatedly until PopulationSize is reached.
 /// </summary>
-public interface IGeneticPopulationInitializer<TSolution>
+public interface IGeneticPopulationInitializer<TSolution> // Define the contract that implementations of IGeneticPopulationInitializer must supply.
 { // Keep the implementation and owned state for IGeneticPopulationInitializer within this type.
     /// <summary>Produces a starting solution for the supplied problem.</summary>
     /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
@@ -50,7 +50,7 @@ public interface IGeneticPopulationInitializer<TSolution>
 /// <summary>
 /// Selects one parent index from the current evaluated population.
 /// </summary>
-public interface IGeneticParentSelectionMethod<TSolution>
+public interface IGeneticParentSelectionMethod<TSolution> // Define the contract that implementations of IGeneticParentSelectionMethod must supply.
 { // Keep the implementation and owned state for IGeneticParentSelectionMethod within this type.
     /// <summary>Selects a parent from the current genetic population.</summary>
     /// <param name="population">Population from which candidates may be selected.</param>
@@ -66,7 +66,7 @@ public interface IGeneticParentSelectionMethod<TSolution>
 /// <summary>
 /// Representation-specific recombination of two parent snapshots.
 /// </summary>
-public interface IGeneticCrossoverMethod<TSolution>
+public interface IGeneticCrossoverMethod<TSolution> // Define the contract that implementations of IGeneticCrossoverMethod must supply.
 { // Keep the implementation and owned state for IGeneticCrossoverMethod within this type.
     /// <summary>Combines two parent representations using the configured crossover.</summary>
     /// <param name="firstParent">First parent supplied to crossover.</param>
@@ -85,7 +85,7 @@ public interface IGeneticCrossoverMethod<TSolution>
 /// Representation-specific mutation of one owned offspring snapshot.
 /// The implementation may mutate in place or return a replacement object.
 /// </summary>
-public interface IGeneticMutationMethod<TSolution>
+public interface IGeneticMutationMethod<TSolution> // Define the contract that implementations of IGeneticMutationMethod must supply.
 { // Keep the implementation and owned state for IGeneticMutationMethod within this type.
     /// <summary>Applies the candidate mutation used by the genetic search.</summary>
     /// <param name="solution">Solution passed to the operation.</param>
@@ -103,7 +103,7 @@ public interface IGeneticMutationMethod<TSolution>
 /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
 /// <param name="random">Run-owned random source available to the operation.</param>
 /// <returns>The initial candidate population.</returns>
-public delegate TSolution GeneticPopulationInitializerDelegate<TSolution>(
+public delegate TSolution GeneticPopulationInitializerDelegate<TSolution>( // Declare the input and result contract for GeneticPopulationInitializerDelegate callbacks.
     IOptimizationProblem<TSolution> problem, // Problem supplying the objective and any domain-specific constraints.
     IRandomSource random); // Run-owned random source available to the operation.
 
@@ -113,7 +113,7 @@ public delegate TSolution GeneticPopulationInitializerDelegate<TSolution>(
 /// <param name="sense">Direction in which objective values are compared.</param>
 /// <param name="random">Run-owned random source available to the operation.</param>
 /// <returns>The selected parent.</returns>
-public delegate int GeneticParentSelectionDelegate<TSolution>(
+public delegate int GeneticParentSelectionDelegate<TSolution>( // Declare the input and result contract for GeneticParentSelectionDelegate callbacks.
     IReadOnlyList<GeneticPopulationMember<TSolution>> population, // Population from which candidates may be selected.
     OptimizationSense sense, // Direction in which objective values are compared.
     IRandomSource random); // Run-owned random source available to the operation.
@@ -125,7 +125,7 @@ public delegate int GeneticParentSelectionDelegate<TSolution>(
 /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
 /// <param name="random">Run-owned random source available to the operation.</param>
 /// <returns>The offspring created from the two parents.</returns>
-public delegate GeneticOffspringPair<TSolution> GeneticCrossoverDelegate<TSolution>(
+public delegate GeneticOffspringPair<TSolution> GeneticCrossoverDelegate<TSolution>( // Declare the input and result contract for GeneticCrossoverDelegate callbacks.
     TSolution firstParent, // First parent supplied to crossover.
     TSolution secondParent, // Second parent supplied to crossover.
     IOptimizationProblem<TSolution> problem, // Problem supplying the objective and any domain-specific constraints.
@@ -137,14 +137,14 @@ public delegate GeneticOffspringPair<TSolution> GeneticCrossoverDelegate<TSoluti
 /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
 /// <param name="random">Run-owned random source available to the operation.</param>
 /// <returns>The result of mutating the supplied solution.</returns>
-public delegate TSolution GeneticMutationDelegate<TSolution>(
+public delegate TSolution GeneticMutationDelegate<TSolution>( // Declare the input and result contract for GeneticMutationDelegate callbacks.
     TSolution solution, // Solution passed to the operation.
     IOptimizationProblem<TSolution> problem, // Problem supplying the objective and any domain-specific constraints.
     IRandomSource random); // Run-owned random source available to the operation.
 
 /// <summary>Adapts a caller&apos;s initialization delegate to the genetic population interface.</summary>
 /// <typeparam name="TSolution">Solution representation used by the search.</typeparam>
-public sealed class DelegateGeneticPopulationInitializer<TSolution> :
+public sealed class DelegateGeneticPopulationInitializer<TSolution> : // Keep the state and operations for DelegateGeneticPopulationInitializer together.
     IGeneticPopulationInitializer<TSolution> // Provide the IGeneticPopulationInitializer<TSolution> contract through this implementation.
 { // Keep the implementation and owned state for DelegateGeneticPopulationInitializer within this type.
     private readonly GeneticPopulationInitializerDelegate<TSolution> _initializer; // Keep the initializer as state owned by this type.
@@ -172,7 +172,7 @@ public sealed class DelegateGeneticPopulationInitializer<TSolution> :
 
 /// <summary>Adapts a caller&apos;s selection delegate to the genetic parent-selection interface.</summary>
 /// <typeparam name="TSolution">Solution representation used by the search.</typeparam>
-public sealed class DelegateGeneticParentSelectionMethod<TSolution> :
+public sealed class DelegateGeneticParentSelectionMethod<TSolution> : // Keep the state and operations for DelegateGeneticParentSelectionMethod together.
     IGeneticParentSelectionMethod<TSolution> // Provide the IGeneticParentSelectionMethod<TSolution> contract through this implementation.
 { // Keep the implementation and owned state for DelegateGeneticParentSelectionMethod within this type.
     private readonly GeneticParentSelectionDelegate<TSolution> _selection; // Keep the selection as state owned by this type.
@@ -202,7 +202,7 @@ public sealed class DelegateGeneticParentSelectionMethod<TSolution> :
 
 /// <summary>Adapts a caller&apos;s crossover delegate to the genetic crossover interface.</summary>
 /// <typeparam name="TSolution">Solution representation used by the search.</typeparam>
-public sealed class DelegateGeneticCrossoverMethod<TSolution> :
+public sealed class DelegateGeneticCrossoverMethod<TSolution> : // Keep the state and operations for DelegateGeneticCrossoverMethod together.
     IGeneticCrossoverMethod<TSolution> // Provide the IGeneticCrossoverMethod<TSolution> contract through this implementation.
 { // Keep the implementation and owned state for DelegateGeneticCrossoverMethod within this type.
     private readonly GeneticCrossoverDelegate<TSolution> _crossover; // Keep the crossover as state owned by this type.
@@ -238,7 +238,7 @@ public sealed class DelegateGeneticCrossoverMethod<TSolution> :
 
 /// <summary>Adapts a caller&apos;s mutation delegate to the genetic mutation interface.</summary>
 /// <typeparam name="TSolution">Solution representation used by the search.</typeparam>
-public sealed class DelegateGeneticMutationMethod<TSolution> :
+public sealed class DelegateGeneticMutationMethod<TSolution> : // Keep the state and operations for DelegateGeneticMutationMethod together.
     IGeneticMutationMethod<TSolution> // Provide the IGeneticMutationMethod<TSolution> contract through this implementation.
 { // Keep the implementation and owned state for DelegateGeneticMutationMethod within this type.
     private readonly GeneticMutationDelegate<TSolution> _mutation; // Keep the mutation as state owned by this type.

@@ -7,7 +7,7 @@ namespace MetaheuristicsPlatform.Algorithms.LargeNeighborhoodSearch; // Keep the
 /// Destroys part of an owned candidate solution and returns domain-owned information
 /// required by the matching repair operator.
 /// </summary>
-public interface ILargeNeighborhoodDestroyOperator<TSolution,TRemoved>
+public interface ILargeNeighborhoodDestroyOperator<TSolution,TRemoved> // Define the contract that implementations of ILargeNeighborhoodDestroyOperator must supply.
 { // Keep the implementation and owned state for ILargeNeighborhoodDestroyOperator within this type.
     /// <summary>Removes selected components as part of the destruction phase.</summary>
     /// <param name="partialSolution">Partial solution passed to the operation.</param>
@@ -25,7 +25,7 @@ public interface ILargeNeighborhoodDestroyOperator<TSolution,TRemoved>
 /// <summary>
 /// Restores a complete evaluable solution after a Large Neighborhood Search destruction.
 /// </summary>
-public interface ILargeNeighborhoodRepairOperator<TSolution,TRemoved>
+public interface ILargeNeighborhoodRepairOperator<TSolution,TRemoved> // Define the contract that implementations of ILargeNeighborhoodRepairOperator must supply.
 { // Keep the implementation and owned state for ILargeNeighborhoodRepairOperator within this type.
     /// <summary>Repairs the candidate after its destruction step.</summary>
     /// <param name="partialSolution">Partial solution passed to the operation.</param>
@@ -40,14 +40,14 @@ public interface ILargeNeighborhoodRepairOperator<TSolution,TRemoved>
 } // End the scope of the members that make up ILargeNeighborhoodRepairOperator.
 
 /// <summary>Delegate signature for a domain-defined LNS destruction operator.</summary>
-public delegate TRemoved LargeNeighborhoodDestroyDelegate<TSolution,TRemoved>(
+public delegate TRemoved LargeNeighborhoodDestroyDelegate<TSolution,TRemoved>( // Declare the input and result contract for LargeNeighborhoodDestroyDelegate callbacks.
     ref TSolution partialSolution, // Receive the partial solution through the TSolution contract.
     int destructionSize, // Use the caller's destruction size to scope this operation.
     IOptimizationProblem<TSolution> problem, // Use the problem definition supplied by the caller.
     IRandomSource random); // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
 
 /// <summary>Delegate-backed LNS destruction operator.</summary>
-public sealed class DelegateLargeNeighborhoodDestroyOperator<TSolution,TRemoved> :
+public sealed class DelegateLargeNeighborhoodDestroyOperator<TSolution,TRemoved> : // Keep the state and operations for DelegateLargeNeighborhoodDestroyOperator together.
     ILargeNeighborhoodDestroyOperator<TSolution,TRemoved> // Provide the ILargeNeighborhoodDestroyOperator<TSolution,TRemoved> contract through this implementation.
 { // Keep the implementation and owned state for DelegateLargeNeighborhoodDestroyOperator within this type.
     private readonly LargeNeighborhoodDestroyDelegate<TSolution,TRemoved> _destroy; // Keep the destroy as state owned by this type.
@@ -82,14 +82,14 @@ public sealed class DelegateLargeNeighborhoodDestroyOperator<TSolution,TRemoved>
 } // End the scope of the members that make up DelegateLargeNeighborhoodDestroyOperator.
 
 /// <summary>Delegate signature for a domain-defined LNS repair operator.</summary>
-public delegate void LargeNeighborhoodRepairDelegate<TSolution,TRemoved>(
+public delegate void LargeNeighborhoodRepairDelegate<TSolution,TRemoved>( // Declare the input and result contract for LargeNeighborhoodRepairDelegate callbacks.
     ref TSolution partialSolution, // Receive the partial solution through the TSolution contract.
     in TRemoved removedComponents, // Receive the removed components through the TRemoved contract.
     IOptimizationProblem<TSolution> problem, // Use the problem definition supplied by the caller.
     IRandomSource random); // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
 
 /// <summary>Delegate-backed LNS repair operator.</summary>
-public sealed class DelegateLargeNeighborhoodRepairOperator<TSolution,TRemoved> :
+public sealed class DelegateLargeNeighborhoodRepairOperator<TSolution,TRemoved> : // Keep the state and operations for DelegateLargeNeighborhoodRepairOperator together.
     ILargeNeighborhoodRepairOperator<TSolution,TRemoved> // Provide the ILargeNeighborhoodRepairOperator<TSolution,TRemoved> contract through this implementation.
 { // Keep the implementation and owned state for DelegateLargeNeighborhoodRepairOperator within this type.
     private readonly LargeNeighborhoodRepairDelegate<TSolution,TRemoved> _repair; // Keep the repair as state owned by this type.
@@ -123,7 +123,7 @@ public sealed class DelegateLargeNeighborhoodRepairOperator<TSolution,TRemoved> 
 } // End the scope of the members that make up DelegateLargeNeighborhoodRepairOperator.
 
 /// <summary>Context supplied to an LNS incumbent-acceptance policy.</summary>
-public readonly record struct LargeNeighborhoodAcceptanceContext(
+public readonly record struct LargeNeighborhoodAcceptanceContext( // Keep the supplied values together in the LargeNeighborhoodAcceptanceContext record.
     OptimizationSense Sense, // Interpret objective comparisons using the caller's direction.
     int Iteration, // Receive the iteration through the int contract.
     double CurrentObjective, // Receive the current objective through the double contract.
@@ -133,7 +133,7 @@ public readonly record struct LargeNeighborhoodAcceptanceContext(
 /// <summary>
 /// Decides whether a fully repaired and evaluated LNS candidate replaces the incumbent.
 /// </summary>
-public interface ILargeNeighborhoodAcceptancePolicy
+public interface ILargeNeighborhoodAcceptancePolicy // Define the contract that implementations of ILargeNeighborhoodAcceptancePolicy must supply.
 { // Keep the implementation and owned state for ILargeNeighborhoodAcceptancePolicy within this type.
     /// <summary>Decides whether to retain the proposed transition.</summary>
     /// <param name="context">Search state used by this operation.</param>
@@ -148,14 +148,14 @@ public interface ILargeNeighborhoodAcceptancePolicy
 /// Canonical deterministic LNS acceptance: replace the incumbent only on strict
 /// objective improvement.
 /// </summary>
-public sealed class ImprovingOnlyLargeNeighborhoodAcceptancePolicy :
+public sealed class ImprovingOnlyLargeNeighborhoodAcceptancePolicy : // Keep the state and operations for ImprovingOnlyLargeNeighborhoodAcceptancePolicy together.
     ILargeNeighborhoodAcceptancePolicy // Provide the ILargeNeighborhoodAcceptancePolicy contract through this implementation.
 { // Keep the implementation and owned state for ImprovingOnlyLargeNeighborhoodAcceptancePolicy within this type.
     /// <summary>Shared instance exposed by the component.</summary>
     public static ImprovingOnlyLargeNeighborhoodAcceptancePolicy Instance { get; } = // Expose the instance through this member.
         new(); // Start with a freshly constructed value using its default configuration.
 
-    private ImprovingOnlyLargeNeighborhoodAcceptancePolicy()
+    private ImprovingOnlyLargeNeighborhoodAcceptancePolicy() // Initialize a ImprovingOnlyLargeNeighborhoodAcceptancePolicy with the state supplied by its caller.
     { // Establish the initial state of ImprovingOnlyLargeNeighborhoodAcceptancePolicy.
     } // Complete ImprovingOnlyLargeNeighborhoodAcceptancePolicy construction after its initialization steps.
 

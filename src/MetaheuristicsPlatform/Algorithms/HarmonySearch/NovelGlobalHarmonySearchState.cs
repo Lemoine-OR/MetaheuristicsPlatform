@@ -3,7 +3,7 @@ namespace MetaheuristicsPlatform.Algorithms.HarmonySearch; // Group the methods 
 /// <summary>
 /// Observable state of Novel Global Harmony Search.
 /// </summary>
-public readonly record struct NovelGlobalHarmonySearchState(
+public readonly record struct NovelGlobalHarmonySearchState( // Keep the supplied values together in the NovelGlobalHarmonySearchState record.
     int Iteration, // Receive the iteration through the int contract.
     HarmonySearchPhase Phase, // Receive the phase through the HarmonySearchPhase contract.
     int HarmonyMemorySize, // Use the caller's harmony memory size to scope this operation.

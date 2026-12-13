@@ -18,7 +18,7 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Keep adaptive differ
 ///
 /// DOI: 10.1109/CEC.2013.6557555.
 /// </remarks>
-public sealed class ShadeParameterAdaptationPolicy :
+public sealed class ShadeParameterAdaptationPolicy : // Keep the state and operations for ShadeParameterAdaptationPolicy together.
     IDeParameterAdaptationPolicy // Provide the IDeParameterAdaptationPolicy contract through this implementation.
 { // Keep the implementation and owned state for ShadeParameterAdaptationPolicy within this type.
     private readonly ShadeSuccessHistoryMemory _memory; // Keep the memory as state owned by this type.
@@ -34,7 +34,7 @@ public sealed class ShadeParameterAdaptationPolicy :
         double distributionScale = 0.1) // Scale of the sampling distribution used by the policy.
     { // Establish the initial state of ShadeParameterAdaptationPolicy.
         if (!double.IsFinite(distributionScale) || // Reject the invalid input or state before the remaining operation can use it.
-            distributionScale <= 0.0)
+            distributionScale <= 0.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(distributionScale)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
@@ -148,7 +148,7 @@ public sealed class ShadeParameterAdaptationPolicy :
                     0.0, // Supply the smallest value admitted by the projection.
                     1.0); // Supply the largest value admitted by the projection.
 
-            double f;
+            double f; // Reserve the local f for the value established below.
 
             do // Run the search or sampling step once before checking whether it must repeat.
             { // Attempt the work before checking whether another pass is needed.
@@ -224,7 +224,7 @@ public sealed class ShadeParameterAdaptationPolicy :
             } // Process only entries that survive this filter.
 
             if (!double.IsFinite(item.Improvement) || // Reject the invalid input or state before the remaining operation can use it.
-                item.Improvement <= 0.0)
+                item.Improvement <= 0.0) // Allow this final alternative to satisfy the branch condition.
             { // Reject values that fail the numeric validity check before further arithmetic.
                 throw new ArgumentException( // Fail before using arguments that violate the input contract.
                     "A strict successful SHADE trial must have a positive finite improvement.", // Supply this fixed value at argument 1 of ArgumentException.
@@ -243,7 +243,7 @@ public sealed class ShadeParameterAdaptationPolicy :
         } // Finish processing the size-dependent case.
 
         if (!double.IsFinite(totalImprovement) || // Reject the invalid input or state before the remaining operation can use it.
-            totalImprovement <= 0.0)
+            totalImprovement <= 0.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "SHADE success weights require positive finite total improvement."); // Supply this fixed value at argument 1 of InvalidOperationException.
@@ -309,7 +309,7 @@ public sealed class ShadeParameterAdaptationPolicy :
         int activePopulationSize) // Use the caller's active population size to scope this operation.
     { // Check the preconditions handled by ValidateActivePopulation.
         if (activePopulationSize <= 0 || // Reject the invalid input or state before the remaining operation can use it.
-            activePopulationSize > buffers.Capacity)
+            activePopulationSize > buffers.Capacity) // Allow this final alternative to satisfy the branch condition.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(activePopulationSize)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.

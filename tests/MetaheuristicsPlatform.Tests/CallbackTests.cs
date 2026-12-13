@@ -20,7 +20,7 @@ public sealed class CallbackTests // Group the scenarios that exercise this feat
         }; // Keep the completed fixture settings together as one input.
 
         var trace = new ConvergenceTraceCallback<double>( // Keep the trace local to the operation that uses it below.
-            OptimizationCallbackEvents.BestImproved |
+            OptimizationCallbackEvents.BestImproved | // Combine the specified bits with the mask used by this operation.
             OptimizationCallbackEvents.Completed); // Combine the enabled bits from both operands.
 
         var context = new OptimizationContext<double>( // Keep the context local to the operation that uses it below.
@@ -47,7 +47,7 @@ public sealed class CallbackTests // Group the scenarios that exercise this feat
         Assert.Equal(3.0, points[2].BestFitness); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
-    private sealed class ScalarProblem : IOptimizationProblem<double>
+    private sealed class ScalarProblem : IOptimizationProblem<double> // Provide the IOptimizationProblem<double> contract through ScalarProblem.
     { // Keep scenario setup and checks for ScalarProblem together.
         public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
         public double Evaluate(double solution) => solution; // Compute the objective or decision for the state supplied by the caller.

@@ -71,20 +71,20 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "improvisedHarmony.AsSpan().CopyTo(", # Keep this text entry in the order expected by its consumer.
     "UnconditionallyReplacedWorstHarmony: true", # Keep this text entry in the order expected by its consumer.
     "MaximumNovelGlobalHarmonySearchImprovisations" # Keep this text entry in the order expected by its consumer.
-)) {
+)) { # Finish establishing the input list before visiting its entries.
     if (-not $optimizer.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "NGHS validation: implementation marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
-if ($parameters.Contains("HarmonyMemoryConsiderationRate") -or
+if ($parameters.Contains("HarmonyMemoryConsiderationRate") -or # Check the presence of the expected marker in the selected input.
     $parameters.Contains("PitchAdjustmentRate") -or # Look for the expected text or key in the selected input.
     $parameters.Contains("Bandwidth")) { # Look for the expected text or key in the selected input.
 
     throw "NGHS validation: HMCR, PAR and BW must not reappear in canonical NGHS parameters." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.
 
-foreach ($parameterMarker in @(
+foreach ($parameterMarker in @( # Gather the selected values as an array, even when there are zero or one results.
     "HarmonyMemorySize { get; init; } = 5", # Keep this text entry in the order expected by its consumer.
     "MutationProbability { get; init; } = 0.005" # Keep this text entry in the order expected by its consumer.
 )) { # Finish collecting the input list before processing its entries.
@@ -93,7 +93,7 @@ foreach ($parameterMarker in @(
     } # Continue only after the expected content has been found.
 } # Finish the per-entry work before advancing the enumeration.
 
-foreach ($testMarker in @(
+foreach ($testMarker in @( # Gather the selected values as an array, even when there are zero or one results.
     "DefaultsMatchCanonicalContinuousNghsSettings", # Keep this text entry in the order expected by its consumer.
     "PublicParametersExcludeHmcrParAndBandwidth", # Keep this text entry in the order expected by its consumer.
     "ReplacementIsUnconditionalEvenWithoutStrictImprovement", # Keep this text entry in the order expected by its consumer.
@@ -110,7 +110,7 @@ foreach ($testMarker in @(
     } # Continue only after the expected content has been found.
 } # Finish the per-entry work before advancing the enumeration.
 
-if (-not $references.Contains("10.1016/j.cie.2009.11.003") -or
+if (-not $references.Contains("10.1016/j.cie.2009.11.003") -or # Check the presence of the expected marker in the selected input.
     -not $references.Contains("10.1016/j.neucom.2010.07.010")) { # Allow this alternative to satisfy the check.
 
     throw "NGHS validation: original and supporting 2010 provenance are incomplete." # Report the missing marker so the affected input can be identified.
@@ -120,7 +120,7 @@ $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     (Read-Utf8 "docs\algorithm-catalog.json") | # Compute the value assigned to the catalog.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
-foreach ($identity in @(
+foreach ($identity in @( # Gather the selected values as an array, even when there are zero or one results.
     "harmony-search-geem-kim-loganathan-2001", # Keep this text entry in the order expected by its consumer.
     "improved-harmony-search-mahdavi-fesanghary-damangir-2007", # Keep this text entry in the order expected by its consumer.
     "global-best-harmony-search-omran-mahdavi-2008", # Keep this text entry in the order expected by its consumer.
@@ -161,7 +161,7 @@ if (-not ([string]$nghs.update).Contains("\begin{aligned}")) { # Check that this
     throw "NGHS validation: aligned mathematical update block is missing." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.
 
-if ($page.Contains('\\f') -or
+if ($page.Contains('\\f') -or # Check the presence of the expected marker in the selected input.
     $page.Contains('\\begin') -or # Look for the expected text or key in the selected input.
     $page.Contains('\\end')) { # Look for the expected text or key in the selected input.
 
@@ -188,7 +188,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "unconditionally", # Keep this text entry in the order expected by its consumer.
     "no HMCR, PAR or BW", # Keep this text entry in the order expected by its consumer.
     "2x_i^{best}-x_i^{worst}" # Keep this text entry in the order expected by its consumer.
-)) {
+)) { # Finish establishing the input list before visiting its entries.
     if (-not $page.Contains($marker)) { # Treat a missing required marker as a validation failure.
         throw "NGHS validation: page marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.

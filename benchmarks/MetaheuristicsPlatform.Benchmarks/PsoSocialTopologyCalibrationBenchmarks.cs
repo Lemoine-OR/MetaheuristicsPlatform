@@ -58,7 +58,7 @@ public class PsoSocialTopologyCalibrationBenchmarks // Keep the benchmark operat
     } // Leave the timed benchmark with its prepared inputs.
 
     [Benchmark(Baseline = true)] // Use this workload as the benchmark ratio reference.
-    public OptimizationResult<double[]> CanonicalFullyConnected() =>
+    public OptimizationResult<double[]> CanonicalFullyConnected() => // Expose the result of canonical fully connected through the OptimizationResult<double[]> contract.
         Run( // Execute the configured operation with the inputs provided here.
             128, // Seed this independent run with the chosen repeatable starting state.
             new FullyConnectedTopology(), // Construct the value consumed as input 2 to Run.
@@ -67,7 +67,7 @@ public class PsoSocialTopologyCalibrationBenchmarks // Keep the benchmark operat
                 2.05)); // Supply this fixed value at argument 2 of CanonicalBestInfluencePolicy.
 
     [Benchmark] // Include this operation in the benchmark workload.
-    public OptimizationResult<double[]> CanonicalRing() =>
+    public OptimizationResult<double[]> CanonicalRing() => // Expose the result of canonical ring through the OptimizationResult<double[]> contract.
         Run( // Execute the configured operation with the inputs provided here.
             128, // Seed this independent run with the chosen repeatable starting state.
             new RingTopology(), // Construct the value consumed as input 2 to Run.
@@ -76,27 +76,27 @@ public class PsoSocialTopologyCalibrationBenchmarks // Keep the benchmark operat
                 2.05)); // Supply this fixed value at argument 2 of CanonicalBestInfluencePolicy.
 
     [Benchmark] // Include this operation in the benchmark workload.
-    public OptimizationResult<double[]> FipsFullyConnected() =>
+    public OptimizationResult<double[]> FipsFullyConnected() => // Expose the result of fips fully connected through the OptimizationResult<double[]> contract.
         Run( // Execute the configured operation with the inputs provided here.
             128, // Seed this independent run with the chosen repeatable starting state.
             new FullyConnectedTopology(), // Construct the value consumed as input 2 to Run.
             new FullyInformedInfluencePolicy(4.10)); // Construct the value consumed as input 3 to Run.
 
     [Benchmark] // Include this operation in the benchmark workload.
-    public OptimizationResult<double[]> FipsRing() =>
+    public OptimizationResult<double[]> FipsRing() => // Expose the result of fips ring through the OptimizationResult<double[]> contract.
         Run( // Execute the configured operation with the inputs provided here.
             128, // Seed this independent run with the chosen repeatable starting state.
             new RingTopology(), // Construct the value consumed as input 2 to Run.
             new FullyInformedInfluencePolicy(4.10)); // Construct the value consumed as input 3 to Run.
 
     [Benchmark] // Include this operation in the benchmark workload.
-    public OptimizationResult<double[]> DClusterFips() =>
+    public OptimizationResult<double[]> DClusterFips() => // Expose the result of dcluster fips through the OptimizationResult<double[]> contract.
         Run( // Execute the configured operation with the inputs provided here.
             110, // Seed this independent run with the chosen repeatable starting state.
             new DClusterTopology(clusterSize: 10), // Construct the value consumed as input 2 to Run.
             new FullyInformedInfluencePolicy(4.10)); // Construct the value consumed as input 3 to Run.
 
-    private OptimizationResult<double[]> Run(
+    private OptimizationResult<double[]> Run( // Run the scenario with the fixture inputs and report its observed result.
         int swarmSize, // Use the number of particles in the swarm supplied by the caller.
         IPsoTopology topology, // Receive the topology through the IPsoTopology contract.
         IPsoInfluencePolicy influence) // Receive the influence through the IPsoInfluencePolicy contract.

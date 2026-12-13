@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.Multimodal.SpeciesBasedPso; // Keep 
 
 /// <summary>Implements Species-Based Particle Swarm Optimization for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous multimodal optimization</remarks>
-public sealed class SpeciesBasedPsoOptimizer :
+public sealed class SpeciesBasedPsoOptimizer : // Keep the state and operations for SpeciesBasedPsoOptimizer together.
     IMultimodalOptimizer<SpeciesBasedPsoParameters> // Provide the IMultimodalOptimizer<SpeciesBasedPsoParameters> contract through this implementation.
 { // Keep the implementation and owned state for SpeciesBasedPsoOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -131,7 +131,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
     List<MultimodalCandidate> archive = // Compute the donor or solution archive once for the operations that follow.
         swarm // Compute the donor or solution archive using the operation and inputs below.
             .Select(candidate => // Project each input entry to the form consumed by the next stage.
-                new MultimodalCandidate(
+                new MultimodalCandidate( // Construct the MultimodalCandidate value consumed at this point.
                     (double[])candidate.PersonalBest.Clone(), // Pass the value using the double[] representation expected at this point.
                     candidate.PersonalBestObjective)) // Read the personal best objective value for MultimodalCandidate.
             .ToList(); // Materialize the sequence for stable indexed access or local changes.
@@ -150,7 +150,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         seed); // Pass the seed controlling the stochastic sequence to MultimodalOptimizationResult.
 } // End the run after its result or stopping path has been resolved.
 
-    private static int[] BuildSpecies(
+    private static int[] BuildSpecies( // Expose the result of build species through the int[] contract.
         IReadOnlyList<MultimodalCandidate> swarm, // Receive the swarm through the IReadOnlyList<MultimodalCandidate> contract.
         double radius, // Receive the radius through the double contract.
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
@@ -162,7 +162,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         int[] order = // Keep the order local to the operation that uses it below.
             Enumerable.Range(0, swarm.Count) // Use the result of ToArray as the order for subsequent work.
                 .OrderBy(index => // Apply the stated ordering key to the sequence.
-                    MultimodalToolkit.Key(
+                    MultimodalToolkit.Key( // Supply the final input to Key before using its outcome.
                         swarm[index].Objective, // Read the objective value for Key.
                         sense)) // Pass the objective direction to Key.
                 .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.

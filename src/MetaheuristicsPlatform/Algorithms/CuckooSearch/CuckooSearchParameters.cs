@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.CuckooSearch; // Keep the following types in the MetaheuristicsPlatform.Algorithms.CuckooSearch namespace.
 
 /// <summary>Defines the settings passed to the Cuckoo Search implementation.</summary>
-public sealed class CuckooSearchParameters : IMetaheuristicParameters
+public sealed class CuckooSearchParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through CuckooSearchParameters.
 { // Keep the implementation and owned state for CuckooSearchParameters within this type.
     /// <summary>Number of nests maintained by the search.</summary>
     public int NestCount { get; init; } = 25; // Number of nests maintained by the search.
@@ -24,8 +24,8 @@ public sealed class CuckooSearchParameters : IMetaheuristicParameters
         if (MaximumIterations <= 0) // Reject configurations that permit no search iteration.
             throw new ArgumentOutOfRangeException(nameof(MaximumIterations)); // Identify the invalid iteration limit in the validation error.
         if (!double.IsFinite(DiscoveryProbability) || // Reject the invalid input or state before the remaining operation can use it.
-            DiscoveryProbability <= 0.0 ||
-            DiscoveryProbability >= 1.0)
+            DiscoveryProbability <= 0.0 || // Allow this condition as an alternative to the preceding predicate.
+            DiscoveryProbability >= 1.0) // Allow this final alternative to satisfy the branch condition.
             throw new ArgumentOutOfRangeException(nameof(DiscoveryProbability)); // Stop this path and report the exception instead of returning a partial result.
         if (!double.IsFinite(LevyScale) || LevyScale <= 0.0) // Reject the invalid input or state before the remaining operation can use it.
             throw new ArgumentOutOfRangeException(nameof(LevyScale)); // Stop this path and report the exception instead of returning a partial result.

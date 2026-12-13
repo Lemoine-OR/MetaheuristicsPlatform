@@ -1,7 +1,7 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 namespace MetaheuristicsPlatform.Algorithms.Constraints.GenocopIII; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Constraints.GenocopIII namespace.
 /// <summary>Defines the settings passed to the Genocop III implementation.</summary>
-public sealed class GenocopIIIParameters : IMetaheuristicParameters
+public sealed class GenocopIIIParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through GenocopIIIParameters.
 { // Keep the implementation and owned state for GenocopIIIParameters within this type.
     /// <summary>Configured population size for the search.</summary>
     public int PopulationSize { get; init; }=60; // Configured population size for the search.

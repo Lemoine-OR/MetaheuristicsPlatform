@@ -5,7 +5,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Social; // Keep the following ty
 /// <summary>
 /// Selects the best personal-best position among topology-defined informers.
 /// </summary>
-public static class BestNeighborhoodGuideSelector
+public static class BestNeighborhoodGuideSelector // Keep the state and operations for BestNeighborhoodGuideSelector together.
 { // Keep the implementation and owned state for BestNeighborhoodGuideSelector within this type.
     /// <summary>Returns the best informer index for a particle.</summary>
     public static int Select( // Returns the best informer index for a particle.
@@ -20,7 +20,7 @@ public static class BestNeighborhoodGuideSelector
         if (neighbors.IsEmpty) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                $"Particle {particle} has no informers.");
+                $"Particle {particle} has no informers."); // Report the diagnostic that identifies why this path cannot proceed.
         } // Continue into the operation only when the guard permits it.
 
         int best = neighbors[0]; // Read the best solution retained so far from the relevant indexed position.

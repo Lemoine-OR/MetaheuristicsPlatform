@@ -120,13 +120,13 @@ $evolutionary = # Set the evolutionary for the operations that follow.
     @($catalog.implemented | # Compute the value assigned to the evolutionary.
       Where-Object id -eq "pr.evolutionary") # Keep only the entries matching the following predicate.
 
-if ($evolutionary.Count -ne 1 -or
+if ($evolutionary.Count -ne 1 -or # Choose this case from the comparison with the expected value.
     [string]$evolutionary[0].formulaMode -ne "math") { # Allow this alternative to satisfy the check.
     throw "GRASP Path Relinking validation: pr.evolutionary must be an implemented mathematical component." # Fail when the result count does not meet the contract.
 } # Continue only with the expected number of matches.
 
 foreach ($entry in @($catalog.implemented)) { # Process the current catalog entry before advancing the input collection.
-    if ([string]::IsNullOrWhiteSpace([string]$entry.formula) -or
+    if ([string]::IsNullOrWhiteSpace([string]$entry.formula) -or # Choose this case from the comparison with the expected value.
         [string]$entry.formulaMode -ne "math") { # Allow this alternative to satisfy the check.
         throw "GRASP Path Relinking validation: implemented entry '$($entry.id)' lacks a mathematical model." # Stop before proceeding with invalid or incomplete inputs.
     } # Continue only if this validation guard passes.

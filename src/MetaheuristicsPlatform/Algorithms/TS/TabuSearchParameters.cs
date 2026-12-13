@@ -23,12 +23,12 @@ public enum TabuAspirationCriterionKind // Selects the default rule for overridi
 /// <summary>
 /// Parameters for the generic short-term-memory Tabu Search engine.
 /// </summary>
-public sealed class TabuSearchParameters : IMetaheuristicParameters
+public sealed class TabuSearchParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through TabuSearchParameters.
 { // Keep the implementation and owned state for TabuSearchParameters within this type.
     /// <summary>Gets the configured tenure policy kind for the search.</summary>
     /// <remarks>The property initializer supplies <c>TabuTenurePolicyKind.Fixed</c>.</remarks>
     public TabuTenurePolicyKind TenurePolicyKind { get; init; } = // Expose the tenure policy kind through this member.
-        TabuTenurePolicyKind.Fixed;
+        TabuTenurePolicyKind.Fixed; // Expose the tenure policy kind through the property's declared accessors.
 
     /// <summary>Gets the configured fixed tabu tenure for the search.</summary>
     /// <remarks>The property initializer supplies <c>7</c>.</remarks>
@@ -47,7 +47,7 @@ public sealed class TabuSearchParameters : IMetaheuristicParameters
 
     /// <summary>Selects the default aspiration policy when a custom one is absent.</summary>
     public TabuAspirationCriterionKind AspirationCriterionKind { get; init; } = // Expose the aspiration criterion kind through this member.
-        TabuAspirationCriterionKind.BestSoFar;
+        TabuAspirationCriterionKind.BestSoFar; // Expose the aspiration criterion kind through the property's declared accessors.
 
     /// <summary>Optional aspiration policy supplied by the caller.</summary>
     public ITabuAspirationCriterion? CustomAspirationCriterion { get; init; } // Optional aspiration policy supplied by the caller.
@@ -69,7 +69,7 @@ public sealed class TabuSearchParameters : IMetaheuristicParameters
         } // Continue into the operation only when the guard permits it.
 
         if (RandomTenureMaximum < RandomTenureMinimum || // Reject the invalid input or state before the remaining operation can use it.
-            RandomTenureMaximum == int.MaxValue)
+            RandomTenureMaximum == int.MaxValue) // Allow this final alternative to satisfy the branch condition.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(RandomTenureMaximum)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
@@ -97,13 +97,13 @@ public sealed class TabuSearchParameters : IMetaheuristicParameters
         (TenurePolicyKind switch // Supply the fallback when the preferred value is unavailable.
         { // Choose an outcome according to the incoming mode or category.
             TabuTenurePolicyKind.Fixed => // Resolve the result for this explicit selection case.
-                new FixedTabuTenurePolicy(FixedTabuTenure),
+                new FixedTabuTenurePolicy(FixedTabuTenure), // Select the case or result associated with the current selector value.
             TabuTenurePolicyKind.UniformRandom => // Resolve the result for this explicit selection case.
-                new UniformRandomTabuTenurePolicy(
+                new UniformRandomTabuTenurePolicy( // Construct the UniformRandomTabuTenurePolicy value consumed at this point.
                     RandomTenureMinimum, // Supply RandomTenureMinimum as input 1 to UniformRandomTabuTenurePolicy.
                     RandomTenureMaximum), // Supply RandomTenureMaximum as input 2 to UniformRandomTabuTenurePolicy.
             _ => throw new ArgumentOutOfRangeException(nameof(TenurePolicyKind)) // Use this fallback for modes that have no more specific branch.
-        });
+        }); // Expose the result of create tenure policy through the ITabuTenurePolicy contract.
 
     /// <summary>Resolves the condition under which a tabu move can be admitted.</summary>
     /// <returns>The aspiration criterion for the search.</returns>
@@ -112,9 +112,9 @@ public sealed class TabuSearchParameters : IMetaheuristicParameters
         (AspirationCriterionKind switch // Supply the fallback when the preferred value is unavailable.
         { // Choose an outcome according to the incoming mode or category.
             TabuAspirationCriterionKind.BestSoFar => // Resolve the result for this explicit selection case.
-                new BestSoFarAspirationCriterion(),
+                new BestSoFarAspirationCriterion(), // Select the case or result associated with the current selector value.
             TabuAspirationCriterionKind.None => // Resolve the result for this explicit selection case.
-                new NoTabuAspirationCriterion(),
+                new NoTabuAspirationCriterion(), // Select the case or result associated with the current selector value.
             _ => throw new ArgumentOutOfRangeException(nameof(AspirationCriterionKind)) // Use this fallback for modes that have no more specific branch.
-        });
+        }); // Expose the result of create aspiration criterion through the ITabuAspirationCriterion contract.
 } // End the scope of the members that make up TabuSearchParameters.

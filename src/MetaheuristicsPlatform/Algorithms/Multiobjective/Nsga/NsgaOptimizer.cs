@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Nsga; // Keep the fol
 
 /// <summary>Implements Nondominated Sorting Genetic Algorithm for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous native multiobjective Pareto optimization</remarks>
-public sealed class NsgaOptimizer :
+public sealed class NsgaOptimizer : // Keep the state and operations for NsgaOptimizer together.
     IMultiobjectiveOptimizer<NsgaParameters> // Provide the IMultiobjectiveOptimizer<NsgaParameters> contract through this implementation.
 { // Keep the implementation and owned state for NsgaOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -129,7 +129,7 @@ public sealed class NsgaOptimizer :
             seed); // Pass the seed controlling the stochastic sequence to MultiobjectiveOptimizationResult.
     } // End the run after its result or stopping path has been resolved.
 
-    private static void AssignSharedRankFitness(
+    private static void AssignSharedRankFitness( // Perform assign shared rank fitness using the supplied inputs.
         IReadOnlyList<MoCandidate> population, // Use the parent population supplied by the caller.
         IReadOnlyList<OptimizationSense> senses, // Carry one optimization direction per objective coordinate.
         double radius, // Receive the radius through the double contract.

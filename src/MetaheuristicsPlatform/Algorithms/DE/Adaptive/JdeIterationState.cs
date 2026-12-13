@@ -6,7 +6,7 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Keep adaptive differ
 /// <param name="AcceptedTrials">Number of differential evolution trials accepted by selection.</param>
 /// <param name="MeanDifferentialWeight">Mean differential weight recorded for the iteration.</param>
 /// <param name="MeanCrossoverProbability">Mean crossover probability recorded for the iteration.</param>
-public readonly record struct JdeIterationState(
+public readonly record struct JdeIterationState( // Keep the supplied values together in the JdeIterationState record.
     int PopulationSize, // Number of candidates recorded in the population.
     int Dimension, // Number of coordinates in the candidate representation.
     int AcceptedTrials, // Number of differential evolution trials accepted by selection.

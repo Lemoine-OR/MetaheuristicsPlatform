@@ -26,7 +26,7 @@ public class ImprovedFeasibilityPumpOptimizerBenchmarks // Keep the benchmark op
     } // Finish the measurement workload after returning its observable result.
 
 
-    private sealed class BenchmarkDomain :
+    private sealed class BenchmarkDomain : // Keep the fixture inputs and operations supplied by BenchmarkDomain together.
         IExactRepairMatheuristicDomain // Provide the IExactRepairMatheuristicDomain contract through this implementation.
     { // Keep scenario setup and checks for BenchmarkDomain together.
         private static readonly MatheuristicVariableKind[] Kinds = // Describe the variable representation accepted by the exact-repair fixture.

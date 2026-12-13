@@ -12,7 +12,7 @@ namespace MetaheuristicsPlatform.Algorithms.IteratedGreedy; // Keep the followin
 /// v0.38.0 adds optional destruction-size control and partial-solution improvement without
 /// changing the canonical stable algorithm identity.
 /// </summary>
-public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
+public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> : // Keep the state and operations for IteratedGreedyOptimizer together.
     IMetaheuristic<TSolution,IteratedGreedyParameters> // Provide the IMetaheuristic<TSolution,IteratedGreedyParameters> contract through this implementation.
 { // Keep the implementation and owned state for IteratedGreedyOptimizer within this type.
     private readonly INeighborhoodSearchInitialSolutionGenerator<TSolution> _initial; // Keep the initial as state owned by this type.
@@ -35,14 +35,14 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
         IIteratedGreedyConstruction<TSolution,TRemoved> construction, // Construction method used to assemble a solution.
         IIteratedGreedyAcceptancePolicy acceptance, // Policy that decides whether to retain a proposed solution.
         ILocalSearchProcedure<TSolution>? localSearch = null) // Local improvement procedure used by the search.
-        : this(
-            initialSolutionGenerator,
-            destruction,
-            construction,
-            acceptance,
-            FixedIteratedGreedyDestructionSizePolicy.Instance,
+        : this( // Delegate initialization to the overload that takes the arguments below.
+            initialSolutionGenerator, // Provide initialSolutionGenerator at input 1 to the delegated constructor.
+            destruction, // Provide destruction at input 2 to the delegated constructor.
+            construction, // Provide construction at input 3 to the delegated constructor.
+            acceptance, // Provide acceptance at input 4 to the delegated constructor.
+            FixedIteratedGreedyDestructionSizePolicy.Instance, // Use the instance value for input 5 to the delegated constructor.
             partialSolutionImprovement: null, // Supply no value for argument 6 on this path.
-            localSearch: localSearch)
+            localSearch: localSearch) // Provide localSearch at input 7 to the delegated constructor.
     { // Establish the initial state of IteratedGreedyOptimizer.
     } // Complete IteratedGreedyOptimizer construction after its initialization steps.
 
@@ -168,7 +168,7 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
                 current, // Supply the incumbent solution to the evaluation operation.
                 initialState); // Supply initialState as input 2 to Evaluate.
 
-        if (_localSearch is not null)
+        if (_localSearch is not null) // Use the completed condition to select whether this branch may proceed.
         { // Use the optional input only after verifying that it was supplied.
             LocalSearchProcedureResult initialImprovement = // Keep the initial improvement local to the operation that uses it below.
                 _localSearch.Improve( // Compute initial improvement from the inputs supplied in the following call.
@@ -185,7 +185,7 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
             currentObjective = // Update the incumbent objective for the current search step.
                 initialImprovement.Fitness; // Use this value for the current objective update.
 
-            if (initialImprovement.StoppingDecision.ShouldStop)
+            if (initialImprovement.StoppingDecision.ShouldStop) // Use the configured stopping decision before performing more search work.
             { // Honor the current stop decision before attempting more search work.
                 return context.Complete( // Finalize the run using the stop decision and state supplied below.
                     initialImprovement.StoppingDecision, // Use initialImprovement's stopping decision as an input to Complete.
@@ -256,11 +256,11 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
                     problem, // Pass the problem definition to Destroy.
                     context.Random); // Use the run-owned random stream instead of drawing from unrelated state.
 
-            _partialSolutionImprovement?.Improve(
-                ref candidate,
-                in removed,
-                problem,
-                context.Random,
+            _partialSolutionImprovement?.Improve( // Complete the nested call or constructor before passing its value to the enclosing operation.
+                ref candidate, // Complete the nested call or constructor before passing its value to the enclosing operation.
+                in removed, // Complete the nested call or constructor before passing its value to the enclosing operation.
+                problem, // Complete the nested call or constructor before passing its value to the enclosing operation.
+                context.Random, // Complete the nested call or constructor before passing its value to the enclosing operation.
                 cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
             _construction.Reconstruct( // Perform the reconstruct operation before continuing with this path.
@@ -306,7 +306,7 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
                 return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
 
-            if (_localSearch is not null)
+            if (_localSearch is not null) // Use the completed condition to select whether this branch may proceed.
             { // Use the optional input only after verifying that it was supplied.
                 LocalSearchProcedureResult localResult = // Keep the local result local to the operation that uses it below.
                     _localSearch.Improve( // Compute local result from the inputs supplied in the following call.

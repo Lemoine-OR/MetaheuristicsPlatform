@@ -82,8 +82,8 @@ public sealed class CoreArchitectureConformanceTests // Group the scenarios that
         MetaheuristicDescriptor descriptor = Descriptor( // Compute the implementation descriptor once for the operations that follow.
             "neighborhood-probe", // Supply the fixture text expected by Descriptor.
             MetaheuristicSolutionModel.SingleSolution, // Use MetaheuristicSolutionModel's single solution as an input to Descriptor.
-            MetaheuristicFamily.LocalSearch | MetaheuristicFamily.TrajectoryBased,
-            MetaheuristicMechanism.Neighborhood | MetaheuristicMechanism.Trajectory);
+            MetaheuristicFamily.LocalSearch | MetaheuristicFamily.TrajectoryBased, // Supply the final input to Descriptor before using its outcome.
+            MetaheuristicMechanism.Neighborhood | MetaheuristicMechanism.Trajectory); // Finish establishing the local descriptor before using it below.
 
         var context = NewContext(descriptor); // Compute the context carrying run state and services once for the operations that follow.
         context.Start(); // Publish the start of the run before its search steps proceed.
@@ -111,7 +111,7 @@ public sealed class CoreArchitectureConformanceTests // Group the scenarios that
         Assert.Equal(7, result.Statistics.Evaluations); // Check the exact objective-call budget consumed by this scenario.
     } // End the scenario after all assertions have been evaluated.
 
-    private static OptimizationContext<double> NewContext(MetaheuristicDescriptor descriptor) =>
+    private static OptimizationContext<double> NewContext(MetaheuristicDescriptor descriptor) => // Expose the result of new context through the OptimizationContext<double> contract.
         new( // Assemble the target-typed result using the ordered inputs below.
             descriptor, // Initialize the constructed value using the implementation descriptor.
             new ScalarProblem(), // Construct the value consumed as input 2 to the enclosing constructor.
@@ -119,8 +119,8 @@ public sealed class CoreArchitectureConformanceTests // Group the scenarios that
             new MaxIterationsStoppingCriterion(3), // Construct the value consumed as input 4 to the enclosing constructor.
             new OptimizationOptions { Seed = 1UL }); // Construct the value consumed as input 5 to the enclosing constructor.
 
-    private static MetaheuristicDescriptor Descriptor(
-        string id,
+    private static MetaheuristicDescriptor Descriptor( // Expose the result of descriptor through the MetaheuristicDescriptor contract.
+        string id, // Expose the result of descriptor through the MetaheuristicDescriptor contract.
         MetaheuristicSolutionModel solutionModel, // Receive the solution model through the MetaheuristicSolutionModel contract.
         MetaheuristicFamily family, // Receive the family through the MetaheuristicFamily contract.
         MetaheuristicMechanism mechanism) => // Receive the mechanism through the MetaheuristicMechanism contract.
@@ -135,7 +135,7 @@ public sealed class CoreArchitectureConformanceTests // Group the scenarios that
             IsStochastic = false // Set the constructed object's is stochastic before using it.
         }; // Keep the completed fixture settings together as one input.
 
-    private sealed class ScalarProblem : IOptimizationProblem<double>
+    private sealed class ScalarProblem : IOptimizationProblem<double> // Provide the IOptimizationProblem<double> contract through ScalarProblem.
     { // Keep scenario setup and checks for ScalarProblem together.
         public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
 

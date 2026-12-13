@@ -12,7 +12,7 @@ public enum RestartCmaEsRegime // Restart regime exposed through the common algo
 } // Close the set of named values used by this enumeration.
 
 /// <summary>Observable state shared by IPOP-CMA-ES and BIPOP-CMA-ES.</summary>
-public sealed record RestartCmaEsState(
+public sealed record RestartCmaEsState( // Keep the supplied values together in the RestartCmaEsState record.
     int RestartIndex, // Use the caller's restart index to scope this operation.
     RestartCmaEsRegime Regime, // Receive the regime through the RestartCmaEsRegime contract.
     int GenerationInRestart, // Receive the generation in restart through the int contract.

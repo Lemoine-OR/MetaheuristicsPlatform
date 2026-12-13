@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.Matheuristics.KernelPump; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Matheuristics.KernelPump namespace.
 
 /// <summary>Defines the settings passed to the Kernel Pump Matheuristic implementation.</summary>
-public sealed class KernelPumpMatheuristicParameters : IMetaheuristicParameters
+public sealed class KernelPumpMatheuristicParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through KernelPumpMatheuristicParameters.
 { // Keep the implementation and owned state for KernelPumpMatheuristicParameters within this type.
     /// <summary>Gets the configured bucket count for the search.</summary>
     /// <remarks>The property initializer supplies <c>3</c>.</remarks>

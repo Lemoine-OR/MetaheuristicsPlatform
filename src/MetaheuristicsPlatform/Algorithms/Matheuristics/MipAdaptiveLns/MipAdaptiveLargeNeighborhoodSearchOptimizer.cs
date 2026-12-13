@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.Matheuristics.MipAdaptiveLns; // Kee
 
 /// <summary>Implements MIP-based Adaptive Large Neighborhood Search for the platform.</summary>
 /// <remarks>Catalog applicability: Combinatorial/MIP problems where exact reoptimization is an effective repair mechanism for large destroyed neighborhoods.</remarks>
-public sealed class MipAdaptiveLargeNeighborhoodSearchOptimizer :
+public sealed class MipAdaptiveLargeNeighborhoodSearchOptimizer : // Keep the state and operations for MipAdaptiveLargeNeighborhoodSearchOptimizer together.
     IExactRepairMatheuristicOptimizer<MipAdaptiveLargeNeighborhoodSearchParameters> // Provide the IExactRepairMatheuristicOptimizer<MipAdaptiveLargeNeighborhoodSearchParameters> contract through this implementation.
 { // Keep the implementation and owned state for MipAdaptiveLargeNeighborhoodSearchOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -68,7 +68,7 @@ public sealed class MipAdaptiveLargeNeighborhoodSearchOptimizer :
         List<string> trace = new(parameters.MaximumIterations); // Reserve room for the recorded action trace using the configured iteration limit.
         double destroyFraction = parameters.DestroyFraction; // Keep the destroy fraction local to the operation that uses it below.
 
-        int iteration;
+        int iteration; // Reserve the local iteration for the value established below.
         for (iteration = 0; iteration < parameters.MaximumIterations; iteration++) // Index this pass using the configured iteration limit as its boundary.
         { // Enter the local work for Optimize.
             HashSet<int> destroy = // Keep the destroy local to the operation that uses it below.
@@ -96,7 +96,7 @@ public sealed class MipAdaptiveLargeNeighborhoodSearchOptimizer :
 
             trace.Add("mip-alns-exact-repair"); // Retain the supplied entry in the destination collection.
 
-            if (exactResult.HasSolution)
+            if (exactResult.HasSolution) // Use the completed condition to select whether this branch may proceed.
             { // Keep the work that depends on this condition within the guarded path.
                 MatheuristicPoint candidate = // Keep the candidate local to the operation that uses it below.
                     exactResult.Point ?? // Provide the initial value for the candidate.
@@ -129,7 +129,7 @@ public sealed class MipAdaptiveLargeNeighborhoodSearchOptimizer :
             seed); // Pass the seed controlling the stochastic sequence to Result.
     } // End the run after its result or stopping path has been resolved.
 
-    private static HashSet<int> SelectDestroySet(
+    private static HashSet<int> SelectDestroySet( // Expose the result of select destroy set through the HashSet<int> contract.
         int variableCount, // Use the caller's variable count to scope this operation.
         double fraction, // Receive the fraction through the double contract.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.

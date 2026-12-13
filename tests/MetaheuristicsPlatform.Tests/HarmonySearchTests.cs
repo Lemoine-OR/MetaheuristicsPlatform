@@ -235,7 +235,7 @@ public sealed class HarmonySearchTests // Group the scenarios that exercise this
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
     private static ContinuousOptimizationProblem // Construct the linear problem consumed by the caller.
-        CreateLinearProblem(OptimizationSense sense) =>
+        CreateLinearProblem(OptimizationSense sense) => // Expose the result of create linear problem through the ContinuousOptimizationProblem contract.
         new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 1, // Size this bounded fixture to the required number of coordinates.
@@ -245,7 +245,7 @@ public sealed class HarmonySearchTests // Group the scenarios that exercise this
             static x => x[0]); // Provide the callback that supplies this argument's behavior when invoked.
 
     private static ContinuousOptimizationProblem // Construct the sphere consumed by the caller.
-        CreateSphere(int dimension) =>
+        CreateSphere(int dimension) => // Expose the result of create sphere through the ContinuousOptimizationProblem contract.
         new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 dimension, // Pass the number of decision coordinates to Uniform.

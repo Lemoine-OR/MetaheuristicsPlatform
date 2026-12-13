@@ -7,7 +7,7 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Random; // Keep the following typ
 /// Deterministic target-owned random streams.
 /// Parallel scheduling therefore cannot change the random sequence of a target.
 /// </summary>
-public sealed class DeTargetRandomStreams
+public sealed class DeTargetRandomStreams // Keep the state and operations for DeTargetRandomStreams together.
 { // Keep the implementation and owned state for DeTargetRandomStreams within this type.
     private readonly IRandomSource[] _streams; // Keep the streams as state owned by this type.
 
@@ -56,6 +56,6 @@ public sealed class DeTargetRandomStreams
     /// <param name="target">The zero-based target index in the population.</param>
     /// <returns>The target&apos;s random source.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)] // Retrieves the random stream reserved for a target.
-    public IRandomSource Get(int target) =>
+    public IRandomSource Get(int target) => // Expose the result of get through the IRandomSource contract.
         _streams[target]; // Produce the result of Get from this expression.
 } // End the scope of the members that make up DeTargetRandomStreams.

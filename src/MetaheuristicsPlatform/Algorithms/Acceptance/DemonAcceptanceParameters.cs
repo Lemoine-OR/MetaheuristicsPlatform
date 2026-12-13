@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.Acceptance; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Acceptance namespace.
 
 /// <summary>Defines the settings passed to the Demon Acceptance implementation.</summary>
-public sealed class DemonAcceptanceParameters : IMetaheuristicParameters
+public sealed class DemonAcceptanceParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through DemonAcceptanceParameters.
 { // Keep the implementation and owned state for DemonAcceptanceParameters within this type.
     /// <summary>
     /// Initial non-negative Demon credit/energy. The default is a library convenience;

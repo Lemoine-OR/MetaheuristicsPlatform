@@ -18,5 +18,5 @@ public enum CuckooSearchPhase // Identifies the algorithm phase reported by a se
 /// <param name="LevyFlights">Number of Lévy-flight proposals recorded in the iteration.</param>
 /// <param name="AbandonedNests">Number of nests abandoned in the iteration.</param>
 /// <param name="IterationBestFitness">Best fitness recorded for this iteration, when available.</param>
-public readonly record struct CuckooSearchState(
+public readonly record struct CuckooSearchState( // Keep the supplied values together in the CuckooSearchState record.
     int Iteration, CuckooSearchPhase Phase, int NestCount, int LevyFlights, int AbandonedNests, double? IterationBestFitness); // Iteration index recorded at the checkpoint.

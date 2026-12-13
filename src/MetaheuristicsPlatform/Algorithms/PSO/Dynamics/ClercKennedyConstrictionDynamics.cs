@@ -3,7 +3,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Dynamics; // Keep the following 
 /// <summary>
 /// Clerc-Kennedy constriction dynamics.
 /// </summary>
-public sealed class ClercKennedyConstrictionDynamics :
+public sealed class ClercKennedyConstrictionDynamics : // Keep the state and operations for ClercKennedyConstrictionDynamics together.
     IPsoVelocityDynamics // Provide the IPsoVelocityDynamics contract through this implementation.
 { // Keep the implementation and owned state for ClercKennedyConstrictionDynamics within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>

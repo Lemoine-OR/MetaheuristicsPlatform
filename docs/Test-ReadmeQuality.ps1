@@ -56,18 +56,18 @@ $readmeLines = # Set the readme lines for the operations that follow.
 for ($index = 0; $index -lt $readmeLines.Count; $index++) { # Set the index for the operations that follow.
     if (Test-HasTrailingWhitespace $readmeLines[$index]) { # Check the stated validation precondition.
         throw ( # Stop before proceeding with invalid or incomplete inputs.
-            "README quality: trailing whitespace at line {0}." -f
+            "README quality: trailing whitespace at line {0}." -f # Fill the placeholders using the values supplied on the following lines.
             ($index + 1))
     } # Continue only if this validation guard passes.
-}
+} # Complete the work in this scope before continuing the enclosing operation.
 
-if ([regex]::IsMatch(
+if ([regex]::IsMatch( # Apply the following work only when this condition is satisfied.
     $readme, # Pass this argument to IsMatch as part of the current transformation.
     '(?is)<td\b[^>]*>\s*</td>')) { # Pass this argument to IsMatch as part of the current transformation.
     throw "README quality: empty table cells are forbidden; use balanced cards or colspan." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
-if ([regex]::IsMatch(
+if ([regex]::IsMatch( # Apply the following work only when this condition is satisfied.
     $readme, # Pass this argument to IsMatch as part of the current transformation.
     '(?is)<p>\s*<a\s+href="[^"]*/components/')) { # Pass this argument to IsMatch as part of the current transformation.
     throw "README quality: scientific component cards must live inside the Scientific components table." # Stop before proceeding with invalid or incomplete inputs.
@@ -109,7 +109,7 @@ foreach ($cell in [regex]::Matches(
     } # Continue only after the expected content has been found.
 } # Finish the per-entry work before advancing the enumeration.
 
-foreach ($linkedTitle in @(
+foreach ($linkedTitle in @( # Gather the selected values as an array, even when there are zero or one results.
     "GRASP with Path Relinking", # Keep this text entry in the order expected by its consumer.
     "Evolutionary Path Relinking", # Keep this text entry in the order expected by its consumer.
     "CMA-ES Components", # Keep this text entry in the order expected by its consumer.
@@ -121,7 +121,7 @@ foreach ($linkedTitle in @(
         [regex]::Escape($linkedTitle) + # Run the Escape operation using the supplied arguments.
         '</strong></a>' # Supply this markup fragment to the generated document.
 
-    if (-not [regex]::IsMatch(
+    if (-not [regex]::IsMatch( # Apply the following work only when this condition is satisfied.
         $readme, # Pass this argument to IsMatch as part of the current transformation.
         $pattern)) { # Pass this argument to IsMatch as part of the current transformation.
         throw "README quality: '$linkedTitle' is not presented as a clickable card." # Stop before proceeding with invalid or incomplete inputs.
@@ -130,7 +130,7 @@ foreach ($linkedTitle in @(
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
     "artificial-bee-colony-karaboga-basturk-2007"
-)) {
+)) { # Finish establishing the input list before visiting its entries.
     if (-not $readme.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "README quality: expected marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
@@ -157,7 +157,7 @@ $swarmCount = # Keep the count for the later report or validation condition.
         $algorithms | # Pass the selected output into the pipeline ending in Where-Object.
         Where-Object { # Keep only the entries matching the following predicate.
             [string]$_.category -eq "swarm-intelligence"
-        }
+        } # Complete the work in this scope before continuing the enclosing operation.
     ).Count
 
 $swarmCountMarker = # Set the swarm count marker for the operations that follow.
@@ -172,7 +172,7 @@ $evolutionaryCount = # Keep the count for the later report or validation conditi
         $algorithms | # Pass the selected output into the pipeline ending in Where-Object.
         Where-Object { # Keep only the entries matching the following predicate.
             [string]$_.category -eq "evolutionary-methods"
-        }
+        } # Complete the work in this scope before continuing the enclosing operation.
     ).Count
 
 $evolutionaryCountMarker = # Set the evolutionary count marker for the operations that follow.
@@ -187,7 +187,7 @@ $trajectoryCount = # Keep the count for the later report or validation condition
         $algorithms | # Pass the selected output into the pipeline ending in Where-Object.
         Where-Object { # Keep only the entries matching the following predicate.
             [string]$_.category -eq "trajectory-based-methods"
-        }
+        } # Complete the work in this scope before continuing the enclosing operation.
     ).Count
 
 $trajectoryCountMarker = # Set the trajectory count marker for the operations that follow.
@@ -214,7 +214,7 @@ foreach ($algorithm in $algorithms) { # Process the current algorithm descriptor
         '(?:(?!</td>).)*' + # Add this contribution to the accumulated value or output.
         '</td>' # Supply this markup fragment to the generated document.
 
-    if (-not [regex]::IsMatch(
+    if (-not [regex]::IsMatch( # Apply the following work only when this condition is satisfied.
             $readme, # Pass this argument to IsMatch as part of the current transformation.
             $cardPattern)) { # Pass this argument to IsMatch as part of the current transformation.
         throw ( # Stop before proceeding with invalid or incomplete inputs.

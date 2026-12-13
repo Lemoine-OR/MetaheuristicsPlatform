@@ -18,7 +18,7 @@ public sealed class PsoFlatSocialContextTests // Group the scenarios that exerci
         buffers.GetPosition(1) // Access the selected particle's live coordinate storage.
             .CopyFrom(new[] { 4.0, 5.0 }); // Read or invoke the copy from member on the value produced above.
 
-        buffers.GetPersonalBestPosition(2)
+        buffers.GetPersonalBestPosition(2) // Supply the final input to GetPersonalBestPosition before using its outcome.
             .CopyFrom(new[] { 8.0, 9.0 }); // Read or invoke the copy from member on the value produced above.
 
         buffers.PersonalBestFitness[0] = 3.0; // Store this step's value in the selected entry of buffers.PersonalBestFitness.
@@ -56,9 +56,9 @@ public sealed class PsoFlatSocialContextTests // Group the scenarios that exerci
     } // End the scenario after all assertions have been evaluated.
 } // End the fixture scope for PsoFlatSocialContextTests.
 
-internal static class SpanTestExtensions
+internal static class SpanTestExtensions // Keep the fixture inputs and operations supplied by SpanTestExtensions together.
 { // Keep scenario setup and checks for SpanTestExtensions together.
-    public static void CopyFrom(
+    public static void CopyFrom( // Perform copy from using the supplied inputs.
         this Span<double> destination, // Receive the destination through the Span<double> contract.
         ReadOnlySpan<double> source) => // Receive the source through the ReadOnlySpan<double> contract.
         source.CopyTo(destination); // Transfer the values in source order into the selected destination.

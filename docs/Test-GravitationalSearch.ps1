@@ -19,10 +19,10 @@ foreach ($requiredPath in @($catalogPath, $pagePath, $sourcePath)) { # Check tha
 $catalog = [System.IO.File]::ReadAllText($catalogPath, [System.Text.Encoding]::UTF8) | ConvertFrom-Json # Set the catalog for the operations that follow.
 $entry = @($catalog.algorithms | Where-Object { [string]$_.id -eq "gravitational-search-algorithm-rashedi-nezamabadi-pour-saryazdi-2009" }) # Set the entry for the operations that follow.
 
-if ($entry.Count -ne 1) { throw "Scientific contract expected exactly one structured catalog entry for gravitational-search-algorithm-rashedi-nezamabadi-pour-saryazdi-2009." }
-if ([string]$entry[0].doi -ne "10.1016/j.ins.2009.03.004") { throw "Scientific contract DOI mismatch for gravitational-search-algorithm-rashedi-nezamabadi-pour-saryazdi-2009." }
-if ([string]$entry[0].class -ne "GravitationalSearchOptimizer") { throw "Scientific contract runtime class mismatch for gravitational-search-algorithm-rashedi-nezamabadi-pour-saryazdi-2009." }
-if ([string]$entry[0].factoryMode -ne "direct") { throw "Scientific contract requires direct factory mode for gravitational-search-algorithm-rashedi-nezamabadi-pour-saryazdi-2009." }
+if ($entry.Count -ne 1) { throw "Scientific contract expected exactly one structured catalog entry for gravitational-search-algorithm-rashedi-nezamabadi-pour-saryazdi-2009." } # Choose this case from the comparison with the expected value.
+if ([string]$entry[0].doi -ne "10.1016/j.ins.2009.03.004") { throw "Scientific contract DOI mismatch for gravitational-search-algorithm-rashedi-nezamabadi-pour-saryazdi-2009." } # Choose this case from the comparison with the expected value.
+if ([string]$entry[0].class -ne "GravitationalSearchOptimizer") { throw "Scientific contract runtime class mismatch for gravitational-search-algorithm-rashedi-nezamabadi-pour-saryazdi-2009." } # Choose this case from the comparison with the expected value.
+if ([string]$entry[0].factoryMode -ne "direct") { throw "Scientific contract requires direct factory mode for gravitational-search-algorithm-rashedi-nezamabadi-pour-saryazdi-2009." } # Choose this case from the comparison with the expected value.
 
 $page = [System.IO.File]::ReadAllText($pagePath, [System.Text.Encoding]::UTF8) # Retain the page for rendering or validation.
 if (-not $page.Contains("10.1016/j.ins.2009.03.004") -or -not $page.Contains("gravitational-search-algorithm-rashedi-nezamabadi-pour-saryazdi-2009") -or -not $page.Contains("### Update equations / iterations")) { # Check that this source or generated artifact contains the required marker.

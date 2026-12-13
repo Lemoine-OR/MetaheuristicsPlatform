@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Keep adaptive differ
 /// parameters and consume all selection feedback once per generation. This avoids
 /// forcing an interface dispatch into every dimension of the DE hot loop.
 /// </summary>
-public interface IDeParameterAdaptationPolicy
+public interface IDeParameterAdaptationPolicy // Define the contract that implementations of IDeParameterAdaptationPolicy must supply.
 { // Keep the implementation and owned state for IDeParameterAdaptationPolicy within this type.
     /// <summary>Gets the stable identifier of the adaptation policy.</summary>
     string Id { get; } // Gets the stable identifier of the adaptation policy.

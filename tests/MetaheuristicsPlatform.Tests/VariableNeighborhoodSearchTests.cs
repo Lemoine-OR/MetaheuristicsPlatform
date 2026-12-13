@@ -130,12 +130,12 @@ public sealed class VariableNeighborhoodSearchTests // Group the scenarios that 
     public void VndAndVnsRequireAtLeastOneNeighborhood() // Verify the scenario for vnd and vns require at least one neighborhood.
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentException>(() => // Check how the operation rejects this invalid input or state.
-            new VariableNeighborhoodDescentOptimizer<int>(
+            new VariableNeighborhoodDescentOptimizer<int>( // Construct the VariableNeighborhoodDescentOptimizer<int> value consumed at this point.
                 Initial(0), // Use the value computed by Initial as an input to VariableNeighborhoodDescentOptimizer<int>.
                 Array.Empty<ILocalSearchProcedure<int>>())); // Use the value computed by Empty as an input to VariableNeighborhoodDescentOptimizer<int>.
 
         Assert.Throws<ArgumentException>(() => // Check how the operation rejects this invalid input or state.
-            new VariableNeighborhoodSearchOptimizer<int>(
+            new VariableNeighborhoodSearchOptimizer<int>( // Construct the VariableNeighborhoodSearchOptimizer<int> value consumed at this point.
                 Initial(0), // Use the value computed by Initial as an input to VariableNeighborhoodSearchOptimizer<int>.
                 Array.Empty<ISolutionPerturbation<int>>(), // Use the value computed by Empty as an input to VariableNeighborhoodSearchOptimizer<int>.
                 new IdentityLocalSearch())); // Construct the value consumed as input 3 to VariableNeighborhoodSearchOptimizer<int>.
@@ -188,25 +188,25 @@ public sealed class VariableNeighborhoodSearchTests // Group the scenarios that 
             reference => reference.Doi == "10.1016/S0377-2217(00)00100-4"); // Provide the callback that supplies this argument's behavior when invoked.
     } // End the scenario after all assertions have been evaluated.
 
-    private static INeighborhoodSearchInitialSolutionGenerator<int> Initial(int value) =>
+    private static INeighborhoodSearchInitialSolutionGenerator<int> Initial(int value) => // Expose the result of initial through the INeighborhoodSearchInitialSolutionGenerator<int> contract.
         new DelegateNeighborhoodSearchInitialSolutionGenerator<int>((_, _) => value); // Produce the result of Initial from this expression.
 
-    private delegate void RefIntAction(ref int value);
+    private delegate void RefIntAction(ref int value); // Define the caller-supplied operation represented by RefIntAction.
 
-    private static ISolutionPerturbation<int> Perturb(RefIntAction action) =>
+    private static ISolutionPerturbation<int> Perturb(RefIntAction action) => // Expose the result of perturb through the ISolutionPerturbation<int> contract.
         new DelegateSolutionPerturbation<int>( // Produce the result of Perturb from this expression.
             (ref int solution, IOptimizationProblem<int> _, MetaheuristicsPlatform.Random.IRandomSource __) => // Supply a callback that the enclosing operation invokes with its current input.
-                action(ref solution));
+                action(ref solution)); // Expose the result of perturb through the ISolutionPerturbation<int> contract.
 
-    private sealed class CountingPerturbation : ISolutionPerturbation<int>
+    private sealed class CountingPerturbation : ISolutionPerturbation<int> // Provide the ISolutionPerturbation<int> contract through CountingPerturbation.
     { // Keep scenario setup and checks for CountingPerturbation together.
         private readonly RefIntAction _action; // Retain the fixture's action for use across its operations.
 
-        public CountingPerturbation(RefIntAction action) => _action = action;
+        public CountingPerturbation(RefIntAction action) => _action = action; // Initialize the state owned by this CountingPerturbation instance.
 
         public int Calls { get; private set; } // Expose the calls through this member.
 
-        public void Perturb(
+        public void Perturb( // Perform perturb using the supplied inputs.
             ref int solution, // Permit the fixture operation to update the integer solution in place.
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             MetaheuristicsPlatform.Random.IRandomSource random) // Use the caller's random stream supplied by the caller.
@@ -216,12 +216,12 @@ public sealed class VariableNeighborhoodSearchTests // Group the scenarios that 
         } // Return control to the caller after Perturb completes.
     } // End the fixture scope for CountingPerturbation.
 
-    private sealed class ConditionalLocalSearch : ILocalSearchProcedure<int>
+    private sealed class ConditionalLocalSearch : ILocalSearchProcedure<int> // Provide the ILocalSearchProcedure<int> contract through ConditionalLocalSearch.
     { // Keep scenario setup and checks for ConditionalLocalSearch together.
         private readonly int _from; // Retain the fixture's from for use across its operations.
         private readonly int _to; // Keep the to as state owned by this type.
 
-        public ConditionalLocalSearch(int from, int to)
+        public ConditionalLocalSearch(int from, int to) // Initialize a ConditionalLocalSearch with the state supplied by its caller.
         { // Establish the initial state of ConditionalLocalSearch.
             _from = from; // Set the from for later work on this path.
             _to = to; // Set the to for later work on this path.
@@ -267,7 +267,7 @@ public sealed class VariableNeighborhoodSearchTests // Group the scenarios that 
         } // End Improve after resolving its result or failure path.
     } // End the fixture scope for ConditionalLocalSearch.
 
-    private sealed class IdentityLocalSearch : ILocalSearchProcedure<int>
+    private sealed class IdentityLocalSearch : ILocalSearchProcedure<int> // Provide the ILocalSearchProcedure<int> contract through IdentityLocalSearch.
     { // Keep scenario setup and checks for IdentityLocalSearch together.
         public LocalSearchProcedureResult Improve( // Run the local improvement and report its result through the shared procedure contract.
             ref int solution, // Permit the fixture operation to update the integer solution in place.
@@ -282,7 +282,7 @@ public sealed class VariableNeighborhoodSearchTests // Group the scenarios that 
                 StoppingDecision.Continue("LocalOptimum")); // Use the value computed by Continue as argument 4.
     } // End the fixture scope for IdentityLocalSearch.
 
-    private sealed class TwoBasinLocalSearch : ILocalSearchProcedure<int>
+    private sealed class TwoBasinLocalSearch : ILocalSearchProcedure<int> // Provide the ILocalSearchProcedure<int> contract through TwoBasinLocalSearch.
     { // Keep scenario setup and checks for TwoBasinLocalSearch together.
         public LocalSearchProcedureResult Improve( // Run the local improvement and report its result through the shared procedure contract.
             ref int solution, // Permit the fixture operation to update the integer solution in place.
@@ -312,11 +312,11 @@ public sealed class VariableNeighborhoodSearchTests // Group the scenarios that 
         } // End Improve after resolving its result or failure path.
     } // End the fixture scope for TwoBasinLocalSearch.
 
-    private sealed class QuadraticProblem : IOptimizationProblem<int>
+    private sealed class QuadraticProblem : IOptimizationProblem<int> // Provide the IOptimizationProblem<int> contract through QuadraticProblem.
     { // Keep scenario setup and checks for QuadraticProblem together.
         private readonly int _target; // Retain the fixture's target for use across its operations.
 
-        public QuadraticProblem(int target) => _target = target;
+        public QuadraticProblem(int target) => _target = target; // Initialize the state owned by this QuadraticProblem instance.
 
         public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
 

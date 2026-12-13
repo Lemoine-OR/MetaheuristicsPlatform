@@ -7,7 +7,7 @@ using MetaheuristicsPlatform.Random; // Use the platform abstraction for control
 namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Rvea; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multiobjective.Rvea namespace.
 /// <summary>Implements RVEA for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous native multiobjective Pareto optimization</remarks>
-public sealed class RveaOptimizer : IMultiobjectiveOptimizer<RveaParameters>
+public sealed class RveaOptimizer : IMultiobjectiveOptimizer<RveaParameters> // Provide the IMultiobjectiveOptimizer<RveaParameters> contract through RveaOptimizer.
 { // Keep the implementation and owned state for RveaOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
@@ -69,7 +69,7 @@ public sealed class RveaOptimizer : IMultiobjectiveOptimizer<RveaParameters>
             MultiobjectiveToolkit.ResultFront(population, problem.ObjectiveSenses), // Use the value computed by ResultFront as an input to MultiobjectiveOptimizationResult.
             evaluations, parameters.MaximumGenerations, seed); // Pass the objective-evaluation count to MultiobjectiveOptimizationResult.
     } // End the run after its result or stopping path has been resolved.
-    private static List<MoCandidate> Select(
+    private static List<MoCandidate> Select( // Expose the result of select through the List<MoCandidate> contract.
         IReadOnlyList<MoCandidate> candidates, // Receive the candidates through the IReadOnlyList<MoCandidate> contract.
         int size, // Receive the size through the int contract.
         IReadOnlyList<OptimizationSense> senses, // Carry one optimization direction per objective coordinate.
@@ -93,7 +93,7 @@ public sealed class RveaOptimizer : IMultiobjectiveOptimizer<RveaParameters>
                 angle / // Use the angle as a factor in the product.
                 Math.Max(gamma, 1e-12)); // Use this denominator to scale the numerator.
             if (!best.TryGetValue(association.Reference, out var current) || // Take this branch when any of the stated alternatives holds.
-                apd < current.Apd)
+                apd < current.Apd) // Allow this final alternative to satisfy the branch condition.
                 best[association.Reference] = (candidates[i], apd); // Write the indexed entry from the best solution retained so far into its indexed slot.
         } // Finish the current indexed update before advancing i.
         List<MoCandidate> selected = best.Values // Keep the selected local to the operation that uses it below.
@@ -104,7 +104,7 @@ public sealed class RveaOptimizer : IMultiobjectiveOptimizer<RveaParameters>
         if (selected.Count < size) // Enter this case when the value reaches the lower side of the comparison boundary.
         { // Apply the case selected by the size of the inputs or current state.
             foreach (MoCandidate candidate in // Process each candidate from the supplied sequence.
-                MultiobjectiveToolkit.NsgaEnvironmentalSelection(candidates, size, senses))
+                MultiobjectiveToolkit.NsgaEnvironmentalSelection(candidates, size, senses)) // Finish specifying the input sequence before processing its entries.
             { // Handle the current candidate from the input sequence.
                 if (!selected.Contains(candidate) && selected.Count < size) // Require all the stated predicates before taking this branch.
                     selected.Add(candidate); // Retain the supplied entry in the destination collection.
@@ -112,7 +112,7 @@ public sealed class RveaOptimizer : IMultiobjectiveOptimizer<RveaParameters>
         } // Finish processing the size-dependent case.
         return selected; // Pass the resulting selected back to the caller.
     } // Return the selected item or outcome before the caller applies the next update.
-    private static double ReferenceGamma(double[][] references, int index)
+    private static double ReferenceGamma(double[][] references, int index) // Expose the result of reference gamma through the double contract.
     { // Prepare the local state needed to produce the result of ReferenceGamma.
         double[] first = references[index]; // Keep the first local to the operation that uses it below.
         double firstNorm = Math.Sqrt(first.Sum(value => value * value)); // Keep the first norm local to the operation that uses it below.
@@ -131,7 +131,7 @@ public sealed class RveaOptimizer : IMultiobjectiveOptimizer<RveaParameters>
         } // Finish the current indexed update before advancing j.
         return double.IsFinite(best) ? best : Math.PI / 2.0; // Choose the caller-visible result according to the condition below.
     } // End ReferenceGamma after resolving its result or failure path.
-    private static double[][] Adapt(
+    private static double[][] Adapt( // Expose the result of adapt through the double[][] contract.
         double[][] baseReferences, // Receive the base references through the double[][] contract.
         IReadOnlyList<MoCandidate> population, // Use the parent population supplied by the caller.
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.

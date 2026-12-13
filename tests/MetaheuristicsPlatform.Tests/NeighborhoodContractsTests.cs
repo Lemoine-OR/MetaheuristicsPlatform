@@ -37,32 +37,32 @@ public sealed class NeighborhoodContractsTests // Group the scenarios that exerc
             second); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
-    private sealed class IntegerNeighborhood :
-        IEnumeratedNeighborhood<
+    private sealed class IntegerNeighborhood : // Keep the fixture inputs and operations supplied by IntegerNeighborhood together.
+        IEnumeratedNeighborhood< // Supply the type arguments used by IEnumeratedNeighborhood.
             int, // Bind IEnumeratedNeighborhood's generic slot 1 to int.
             int, // Bind IEnumeratedNeighborhood's generic slot 2 to int.
             IntegerMoveEnumerator> // Bind IEnumeratedNeighborhood's generic slot 3 to IntegerMoveEnumerator.
     { // Keep scenario setup and checks for IntegerNeighborhood together.
-        public IntegerMoveEnumerator GetEnumerator(
+        public IntegerMoveEnumerator GetEnumerator( // Expose the result of get enumerator through the IntegerMoveEnumerator contract.
             in int solution) => // Use the solution representation supplied by the caller.
             new(); // Start with a freshly constructed value using its default configuration.
     } // End the fixture scope for IntegerNeighborhood.
 
-    private struct IntegerMoveEnumerator :
+    private struct IntegerMoveEnumerator : // Keep the fixture inputs and operations supplied by IntegerMoveEnumerator together.
         INeighborhoodEnumerator<int> // Provide the INeighborhoodEnumerator<int> contract through this implementation.
     { // Keep scenario setup and checks for IntegerMoveEnumerator together.
         private int _position; // Retain the fixture's position for use across its operations.
 
-        public bool MoveNext(
+        public bool MoveNext( // Expose the result of move next through the bool contract.
             out int move) // Return the move through this output parameter.
         { // Prepare the local state needed to produce the result of MoveNext.
-            switch (_position++)
+            switch (_position++) // Select the case or result associated with the current selector value.
             { // Dispatch the work using the requested mode or representation.
-                case 0:
+                case 0: // Select this branch when the selector matches the specified value.
                     move = -1; // Set the move for later work on this path.
                     return true; // Report the affirmative outcome for this path.
 
-                case 1:
+                case 1: // Select this branch when the selector matches the specified value.
                     move = +1; // Set the move for later work on this path.
                     return true; // Report the affirmative outcome for this path.
 

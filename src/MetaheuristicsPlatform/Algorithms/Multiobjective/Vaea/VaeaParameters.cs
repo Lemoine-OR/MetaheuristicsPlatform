@@ -1,7 +1,7 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Vaea; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multiobjective.Vaea namespace.
 /// <summary>Defines the settings passed to the Vaea implementation.</summary>
-public sealed class VaeaParameters : IMetaheuristicParameters
+public sealed class VaeaParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through VaeaParameters.
 { // Keep the implementation and owned state for VaeaParameters within this type.
     /// <summary>Gets the configured population size for the search.</summary>
     public int PopulationSize { get; init; } = 100; // Pass the configured population budget to the algorithm.

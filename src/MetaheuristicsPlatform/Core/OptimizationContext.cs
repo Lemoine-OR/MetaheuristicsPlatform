@@ -12,7 +12,7 @@ namespace MetaheuristicsPlatform.Core; // Keep the following types in the Metahe
 /// random-source ownership, best-so-far management, callbacks and stopping to this context.
 /// </summary>
 /// <typeparam name="TSolution">Solution representation.</typeparam>
-public sealed class OptimizationContext<TSolution>
+public sealed class OptimizationContext<TSolution> // Keep the state and operations for OptimizationContext together.
 { // Keep the implementation and owned state for OptimizationContext within this type.
     private readonly MetaheuristicDescriptor _descriptor; // Keep the descriptor as state owned by this type.
     private readonly IOptimizationProblem<TSolution> _problem; // Keep the problem as state owned by this type.
@@ -59,7 +59,7 @@ public sealed class OptimizationContext<TSolution>
         _cancellationToken = cancellationToken; // Update the caller's cancellation signal for the current search step.
         _bestFitness = _problem.Sense.WorstValue(); // Update the best objective recorded so far for the current search step.
         Random = _options.RandomSourceFactory.Create(_options.Seed) // Set the random for later work on this path.
-            ?? throw new InvalidOperationException("The random-source factory returned null.");
+            ?? throw new InvalidOperationException("The random-source factory returned null."); // Store the updated value for later work in this operation.
     } // Complete OptimizationContext construction after its initialization steps.
 
     /// <summary>Gets the optimization problem.</summary>
@@ -145,11 +145,11 @@ public sealed class OptimizationContext<TSolution>
     /// Returns whether <paramref name="fitness"/> would strictly improve the
     /// current best-so-far value.
     /// </summary>
-    public bool WouldImprove(double fitness)
+    public bool WouldImprove(double fitness) // Expose the result of would improve through the bool contract.
     { // Prepare the local state needed to produce the result of WouldImprove.
         EnsureRunning(); // Require an active run before applying this state transition.
 
-        return !_hasBestSolution ||
+        return !_hasBestSolution || // Allow this condition as an alternative to the preceding predicate.
             _problem.Sense.IsBetter( // Allow this alternative condition to satisfy the check.
                 fitness, // Pass the fitness data to IsBetter.
                 _bestFitness); // Pass the best objective recorded so far to IsBetter.
@@ -161,7 +161,7 @@ public sealed class OptimizationContext<TSolution>
     /// improve the current best; it therefore avoids creating a candidate
     /// snapshot for non-improving batched evaluations.
     /// </summary>
-    public void RegisterExternalEvaluation(
+    public void RegisterExternalEvaluation( // Perform register external evaluation using the supplied inputs.
         double fitness, // Use the fitness data supplied by the caller.
         object? algorithmData = null) // Receive the algorithm data through the object? contract.
     { // Limit intermediate state for RegisterExternalEvaluation to the current operation.
@@ -186,7 +186,7 @@ public sealed class OptimizationContext<TSolution>
     /// Registers a candidate and its externally computed fitness.
     /// The candidate is cloned only when it strictly improves the best-so-far.
     /// </summary>
-    public void RegisterExternalEvaluation(
+    public void RegisterExternalEvaluation( // Perform register external evaluation using the supplied inputs.
         TSolution solution, // Use the solution representation supplied by the caller.
         double fitness, // Use the fitness data supplied by the caller.
         object? algorithmData = null) // Receive the algorithm data through the object? contract.
@@ -230,7 +230,7 @@ public sealed class OptimizationContext<TSolution>
     /// an owned immutable snapshot for this optimization context. No second clone
     /// is performed.
     /// </summary>
-    public void RegisterOwnedExternalEvaluationSnapshot(
+    public void RegisterOwnedExternalEvaluationSnapshot( // Perform register owned external evaluation snapshot using the supplied inputs.
         TSolution ownedSnapshot, // Receive the owned snapshot through the TSolution contract.
         double fitness, // Use the fitness data supplied by the caller.
         object? algorithmData = null) // Receive the algorithm data through the object? contract.
@@ -274,7 +274,7 @@ public sealed class OptimizationContext<TSolution>
     /// algorithms that evaluate several neighbors before deciding which solution is visited.
     /// Returns the common evaluation index assigned to the probe.
     /// </summary>
-    public long RegisterExternalProbeEvaluation(
+    public long RegisterExternalProbeEvaluation( // Expose the result of register external probe evaluation through the long contract.
         double fitness, // Use the fitness data supplied by the caller.
         object? algorithmData = null) // Receive the algorithm data through the object? contract.
     { // Prepare the local state needed to produce the result of RegisterExternalProbeEvaluation.
@@ -295,7 +295,7 @@ public sealed class OptimizationContext<TSolution>
     /// Promotes a previously registered probe evaluation to best-so-far without counting a
     /// second objective evaluation. The supplied solution must already be an owned snapshot.
     /// </summary>
-    public void PromoteOwnedExternalProbeSnapshot(
+    public void PromoteOwnedExternalProbeSnapshot( // Perform promote owned external probe snapshot using the supplied inputs.
         TSolution ownedSnapshot, // Receive the owned snapshot through the TSolution contract.
         double fitness, // Use the fitness data supplied by the caller.
         long evaluationIndex, // Use the caller's evaluation index to scope this operation.
@@ -350,12 +350,12 @@ public sealed class OptimizationContext<TSolution>
     /// Evaluates cancellation and the configured stopping criterion.
     /// Algorithm-specific criteria use the same interface and may inspect State.AlgorithmState.
     /// </summary>
-    public StoppingDecision EvaluateStopping(object? algorithmState = null)
+    public StoppingDecision EvaluateStopping(object? algorithmState = null) // Expose the result of evaluate stopping through the StoppingDecision contract.
     { // Keep the evaluation state and temporary results scoped to this call.
         EnsureRunning(); // Require an active run before applying this state transition.
         _algorithmState = algorithmState; // Set the algorithm state for later work on this path.
 
-        if (_cancellationToken.IsCancellationRequested)
+        if (_cancellationToken.IsCancellationRequested) // Use the completed condition to select whether this branch may proceed.
         { // Resolve this case immediately instead of running the rest of the operation.
             return StoppingDecision.Stop("Cancellation", "Cancellation was requested."); // Return the result produced by Stop directly to the caller.
         } // Continue into the remaining work only when this early-return condition does not hold.
@@ -417,15 +417,15 @@ public sealed class OptimizationContext<TSolution>
         }; // Complete the initialized value before exposing it to subsequent work.
     } // Finish publication of this operation's outcome.
 
-    private void Emit(
+    private void Emit( // Perform emit using the supplied inputs.
         OptimizationCallbackEvents requiredFlag, // Receive the required flag through the OptimizationCallbackEvents contract.
         OptimizationEventKind kind, // Receive the kind through the OptimizationEventKind contract.
         double? currentFitness, // Use the current fitness supplied by the caller.
         object? algorithmData) // Receive the algorithm data through the object? contract.
     { // Limit intermediate state for Emit to the current operation.
         if (_callback is null || // Take this branch when any of the stated alternatives holds.
-            (_options.CallbackEvents & requiredFlag) == 0 ||
-            (_callback.Events & requiredFlag) == 0)
+            (_options.CallbackEvents & requiredFlag) == 0 || // Allow this condition as an alternative to the preceding predicate.
+            (_callback.Events & requiredFlag) == 0) // Allow this final alternative to satisfy the branch condition.
         { // Resolve this case immediately instead of running the rest of the operation.
             return; // Exit this path before performing the remaining work of the operation.
         } // Continue into the remaining work only when this early-return condition does not hold.
@@ -443,7 +443,7 @@ public sealed class OptimizationContext<TSolution>
     private TimeSpan Elapsed => // Expose the elapsed through this member.
         _clockRunning ? Stopwatch.GetElapsedTime(_clockTicks) : Stopwatch.GetElapsedTime(0, _clockTicks); // Resolve the value returned as the elapsed.
 
-    private void EnsureRunning()
+    private void EnsureRunning() // Perform ensure running using the supplied inputs.
     { // Limit intermediate state for EnsureRunning to the current operation.
         if (!_started) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.

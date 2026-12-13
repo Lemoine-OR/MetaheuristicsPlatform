@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.Constructive; // Keep the following 
 /// Domain distance used by path relinking.
 /// Zero means that the two solutions expose the same path-relinking attributes.
 /// </summary>
-public interface IPathRelinkingDistance<TSolution>
+public interface IPathRelinkingDistance<TSolution> // Define the contract that implementations of IPathRelinkingDistance must supply.
 { // Keep the implementation and owned state for IPathRelinkingDistance within this type.
     /// <summary>Returns a finite non-negative integral distance between two solutions.</summary>
     int GetDistance( // Returns a finite non-negative integral distance between two solutions.
@@ -22,7 +22,7 @@ public interface IPathRelinkingDistance<TSolution>
 /// Implementations should expose only target-directed moves. The generic engine verifies that
 /// the selected move strictly decreases the configured path distance.
 /// </summary>
-public interface IPathRelinkingNeighborhood<
+public interface IPathRelinkingNeighborhood< // Define the contract that implementations of IPathRelinkingNeighborhood must supply.
     TSolution, // Keep the implementation generic over TSolution.
     TMove, // Keep the implementation generic over TMove.
     TEnumerator> // Keep the implementation generic over TEnumerator.
@@ -36,7 +36,7 @@ public interface IPathRelinkingNeighborhood<
 } // End the scope of the members that make up IPathRelinkingNeighborhood.
 
 /// <summary>Result of one path-relinking invocation.</summary>
-public readonly record struct PathRelinkingProcedureResult<TSolution>(
+public readonly record struct PathRelinkingProcedureResult<TSolution>( // Keep the supplied values together in the PathRelinkingProcedureResult record.
     TSolution BestSolution, // Receive the best solution through the TSolution contract.
     double BestFitness, // Receive the best fitness through the double contract.
     int PathSteps, // Receive the path steps through the int contract.
@@ -48,7 +48,7 @@ public readonly record struct PathRelinkingProcedureResult<TSolution>(
 /// Reusable path-relinking procedure. It shares the active OptimizationContext so objective
 /// probes, callbacks, stopping and best-so-far promotion remain globally exact.
 /// </summary>
-public interface IPathRelinkingProcedure<TSolution>
+public interface IPathRelinkingProcedure<TSolution> // Define the contract that implementations of IPathRelinkingProcedure must supply.
 { // Keep the implementation and owned state for IPathRelinkingProcedure within this type.
     /// <summary>Explores a path from an initiating solution toward a guiding elite solution.</summary>
     PathRelinkingProcedureResult<TSolution> Relink( // Explores a path from an initiating solution toward a guiding elite solution.
@@ -67,7 +67,7 @@ public interface IPathRelinkingProcedure<TSolution>
 /// fitness is supplied explicitly so backward and mixed strategies never re-evaluate
 /// an elite endpoint merely to recover a value already known by the elite pool.
 /// </summary>
-public interface IAdvancedPathRelinkingProcedure<TSolution> :
+public interface IAdvancedPathRelinkingProcedure<TSolution> : // Define the contract that implementations of IAdvancedPathRelinkingProcedure must supply.
     IPathRelinkingProcedure<TSolution> // Provide the IPathRelinkingProcedure<TSolution> contract through this implementation.
 { // Keep the implementation and owned state for IAdvancedPathRelinkingProcedure within this type.
     /// <summary>Explores one or more paths according to the supplied execution policies.</summary>

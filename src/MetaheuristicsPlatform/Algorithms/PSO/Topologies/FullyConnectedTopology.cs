@@ -6,7 +6,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies; // Keep the followin
 /// <summary>
 /// Complete communication graph. This is the graph underlying classical global-best (gbest) PSO.
 /// </summary>
-public sealed class FullyConnectedTopology : IPsoTopology
+public sealed class FullyConnectedTopology : IPsoTopology // Provide the IPsoTopology contract through FullyConnectedTopology.
 { // Keep the implementation and owned state for FullyConnectedTopology within this type.
     /// <summary>Creates the communication topology with the supplied structure.</summary>
     /// <param name="includeSelf">Whether particles can appear in their own neighborhoods.</param>

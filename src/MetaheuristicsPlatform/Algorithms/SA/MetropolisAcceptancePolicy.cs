@@ -31,7 +31,7 @@ namespace MetaheuristicsPlatform.Algorithms.SA; // Keep the following types in t
 /// Kirkpatrick, Gelatt and Vecchi, Science 220, 671-680, 1983,
 /// DOI 10.1126/science.220.4598.671.
 /// </remarks>
-public sealed class MetropolisAcceptancePolicy :
+public sealed class MetropolisAcceptancePolicy : // Keep the state and operations for MetropolisAcceptancePolicy together.
     ITrajectoryAcceptancePolicy // Provide the ITrajectoryAcceptancePolicy contract through this implementation.
 { // Keep the implementation and owned state for MetropolisAcceptancePolicy within this type.
     /// <summary>Initializes a policy with the effective temperature of the first level.</summary>
@@ -54,7 +54,7 @@ public sealed class MetropolisAcceptancePolicy :
         double temperature) // New finite, strictly positive temperature in objective units.
     { // Limit intermediate state for SetTemperature to the current operation.
         if (!double.IsFinite(temperature) || // Reject the invalid input or state before the remaining operation can use it.
-            temperature <= 0.0)
+            temperature <= 0.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(temperature)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
@@ -109,7 +109,7 @@ public sealed class MetropolisAcceptancePolicy :
     /// <returns>The objective loss, clamped to zero for finite equal or improving values.</returns>
     /// <exception cref="ArgumentOutOfRangeException">The optimization sense is unsupported.</exception>
     [MethodImpl(MethodImplOptions.AggressiveInlining)] // Computes the objective loss in the direction opposite to improvement.
-    public static double ComputeDegradation(
+    public static double ComputeDegradation( // Expose the result of compute degradation through the double contract.
         OptimizationSense sense, // Whether smaller or larger objective values are preferred.
         double currentObjective, // Objective before the move.
         double candidateObjective) // Objective at the proposed point.
@@ -127,19 +127,19 @@ public sealed class MetropolisAcceptancePolicy :
     /// <returns>One for zero loss, otherwise the exponential of minus the loss divided by temperature.</returns>
     /// <exception cref="ArgumentOutOfRangeException">The loss or temperature is outside its domain.</exception>
     [MethodImpl(MethodImplOptions.AggressiveInlining)] // Computes the Metropolis retention probability for a given objective loss.
-    public static double AcceptanceProbability(
+    public static double AcceptanceProbability( // Expose the result of acceptance probability through the double contract.
         double degradation, // Finite, nonnegative objective loss.
         double temperature) // Finite, positive effective temperature in the same units as the loss.
     { // Prepare the local state needed to produce the result of AcceptanceProbability.
         if (!double.IsFinite(degradation) || // Reject the invalid input or state before the remaining operation can use it.
-            degradation < 0.0)
+            degradation < 0.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(degradation)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
         if (!double.IsFinite(temperature) || // Reject the invalid input or state before the remaining operation can use it.
-            temperature <= 0.0)
+            temperature <= 0.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(temperature)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.

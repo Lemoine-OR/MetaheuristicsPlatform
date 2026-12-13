@@ -1,7 +1,7 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 namespace MetaheuristicsPlatform.Algorithms.ImperialistCompetitiveAlgorithm; // Keep the following types in the MetaheuristicsPlatform.Algorithms.ImperialistCompetitiveAlgorithm namespace.
 /// <summary>Defines the settings passed to the Imperialist Competitive Algorithm implementation.</summary>
-public sealed class ImperialistCompetitiveAlgorithmParameters : IMetaheuristicParameters
+public sealed class ImperialistCompetitiveAlgorithmParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through ImperialistCompetitiveAlgorithmParameters.
 { // Keep the implementation and owned state for ImperialistCompetitiveAlgorithmParameters within this type.
  /// <summary>Gets the configured population size for the search.</summary>
  public int PopulationSize { get; init; }=40; // Gets the configured population size for the search.

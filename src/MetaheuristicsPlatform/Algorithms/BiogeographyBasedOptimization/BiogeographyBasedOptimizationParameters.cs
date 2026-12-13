@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.BiogeographyBasedOptimization; // Keep the following types in the MetaheuristicsPlatform.Algorithms.BiogeographyBasedOptimization namespace.
 
 /// <summary>Defines the settings passed to the Biogeography Based Optimization implementation.</summary>
-public sealed class BiogeographyBasedOptimizationParameters : IMetaheuristicParameters
+public sealed class BiogeographyBasedOptimizationParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through BiogeographyBasedOptimizationParameters.
 { // Keep the implementation and owned state for BiogeographyBasedOptimizationParameters within this type.
     /// <summary>Gets the configured population size for the search.</summary>
     public int PopulationSize { get; init; } = 30; // Pass the configured population budget to the algorithm.
@@ -35,8 +35,8 @@ public sealed class BiogeographyBasedOptimizationParameters : IMetaheuristicPara
         if (!double.IsFinite(MaximumEmigrationRate) || MaximumEmigrationRate <= 0.0) // Reject the invalid input or state before the remaining operation can use it.
             throw new ArgumentOutOfRangeException(nameof(MaximumEmigrationRate)); // Stop this path and report the exception instead of returning a partial result.
         if (!double.IsFinite(MaximumMutationRate) || // Reject the invalid input or state before the remaining operation can use it.
-            MaximumMutationRate < 0.0 ||
-            MaximumMutationRate > 1.0)
+            MaximumMutationRate < 0.0 || // Allow this condition as an alternative to the preceding predicate.
+            MaximumMutationRate > 1.0) // Allow this final alternative to satisfy the branch condition.
             throw new ArgumentOutOfRangeException(nameof(MaximumMutationRate)); // Stop this path and report the exception instead of returning a partial result.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up BiogeographyBasedOptimizationParameters.

@@ -197,7 +197,7 @@ public sealed class FireflyAlgorithmTests // Group the scenarios that exercise t
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
     private static ContinuousOptimizationProblem // Construct the linear problem consumed by the caller.
-        CreateLinearProblem(OptimizationSense sense) =>
+        CreateLinearProblem(OptimizationSense sense) => // Expose the result of create linear problem through the ContinuousOptimizationProblem contract.
         new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 1, // Size this bounded fixture to the required number of coordinates.
@@ -207,7 +207,7 @@ public sealed class FireflyAlgorithmTests // Group the scenarios that exercise t
             static x => x[0]); // Provide the callback that supplies this argument's behavior when invoked.
 
     private static ContinuousOptimizationProblem // Construct the constant problem consumed by the caller.
-        CreateConstantProblem(int dimension) =>
+        CreateConstantProblem(int dimension) => // Expose the result of create constant problem through the ContinuousOptimizationProblem contract.
         new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 dimension, // Pass the number of decision coordinates to Uniform.
@@ -217,7 +217,7 @@ public sealed class FireflyAlgorithmTests // Group the scenarios that exercise t
             static _ => 1.0); // Provide the callback that supplies this argument's behavior when invoked.
 
     private static ContinuousOptimizationProblem // Construct the sphere consumed by the caller.
-        CreateSphere(int dimension) =>
+        CreateSphere(int dimension) => // Expose the result of create sphere through the ContinuousOptimizationProblem contract.
         new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 dimension, // Pass the number of decision coordinates to Uniform.

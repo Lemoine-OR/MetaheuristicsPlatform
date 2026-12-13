@@ -1,7 +1,7 @@
 namespace MetaheuristicsPlatform.Algorithms.Memetic; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Memetic namespace.
 
 /// <summary>Observable state of the GA-backed memetic execution.</summary>
-public readonly record struct MemeticAlgorithmState(
+public readonly record struct MemeticAlgorithmState( // Keep the supplied values together in the MemeticAlgorithmState record.
     int Generation, // Receive the generation through the int contract.
     int PopulationCount, // Use the caller's population count to scope this operation.
     long OffspringEvaluated, // Receive the offspring evaluated through the long contract.

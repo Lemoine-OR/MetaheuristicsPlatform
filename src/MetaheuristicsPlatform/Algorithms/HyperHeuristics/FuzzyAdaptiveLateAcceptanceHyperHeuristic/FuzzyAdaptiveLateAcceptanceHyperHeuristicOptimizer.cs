@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.FuzzyAdaptiveLateAcc
 
 /// <summary>Implements Fuzzy Adaptive Late-Acceptance Hyper-Heuristic for the platform.</summary>
 /// <remarks>Catalog applicability: Reusable cross-domain heuristic selection and adaptive operator control</remarks>
-public sealed class FuzzyAdaptiveLateAcceptanceHyperHeuristicOptimizer :
+public sealed class FuzzyAdaptiveLateAcceptanceHyperHeuristicOptimizer : // Keep the state and operations for FuzzyAdaptiveLateAcceptanceHyperHeuristicOptimizer together.
     IHyperHeuristicOptimizer<FuzzyAdaptiveLateAcceptanceHyperHeuristicParameters> // Provide the IHyperHeuristicOptimizer<FuzzyAdaptiveLateAcceptanceHyperHeuristicParameters> contract through this implementation.
 { // Keep the implementation and owned state for FuzzyAdaptiveLateAcceptanceHyperHeuristicOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -107,11 +107,11 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
             best, trace, evaluations, parameters.MaximumIterations, seed); // Pass the best solution retained so far to Result.
     } // End the run after its result or stopping path has been resolved.
 
-    private static bool LateAcceptance(double candidate, double current, double historical)
+    private static bool LateAcceptance(double candidate, double current, double historical) // Expose the result of late acceptance through the bool contract.
     { // Prepare the local state needed to produce the result of LateAcceptance.
-        return candidate <= current || candidate <= historical;
+        return candidate <= current || candidate <= historical; // Return the result of this expression to the caller.
     } // End LateAcceptance after resolving its result or failure path.
-    private static int AdaptHistoryLength(int current, double reward, int minimum, int maximum)
+    private static int AdaptHistoryLength(int current, double reward, int minimum, int maximum) // Expose the result of adapt history length through the int contract.
     { // Prepare the local state needed to produce the result of AdaptHistoryLength.
         if (reward > 0.0) return Math.Max(minimum, current - 1); // Enter this case when the value reaches the upper side of the comparison boundary.
         return Math.Min(maximum, current + 1); // Return the result produced by Min directly to the caller.

@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Evaluation.Instrumentation; // Keep the followi
 /// Atomic point-in-time snapshot of aggregate pipeline metrics.
 /// Tick values use <see cref="System.Diagnostics.Stopwatch.Frequency"/>.
 /// </summary>
-public readonly record struct EvaluationPipelineMetricsSnapshot(
+public readonly record struct EvaluationPipelineMetricsSnapshot( // Keep the supplied values together in the EvaluationPipelineMetricsSnapshot record.
     long EvaluationCount, // Use the caller's evaluation count to scope this operation.
     long RepairCount, // Use the caller's repair count to scope this operation.
     long ImprovementCount, // Use the caller's improvement count to scope this operation.
@@ -49,7 +49,7 @@ public readonly record struct EvaluationPipelineMetricsSnapshot(
     public TimeSpan FeedbackTime => // Expose the feedback time through this member.
         FromStopwatchTicks(FeedbackTicks); // Resolve the value returned as the feedback time.
 
-    private static TimeSpan FromStopwatchTicks(long ticks) =>
+    private static TimeSpan FromStopwatchTicks(long ticks) => // Expose the result of from stopwatch ticks through the TimeSpan contract.
         TimeSpan.FromSeconds( // Produce the result of FromStopwatchTicks from this expression.
             (double)ticks / // Use this value as the numerator.
             System.Diagnostics.Stopwatch.Frequency); // Use this denominator to scale the numerator.

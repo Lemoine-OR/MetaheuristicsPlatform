@@ -4,7 +4,7 @@ using MetaheuristicsPlatform.Random; // Use the platform abstraction for control
 namespace MetaheuristicsPlatform.Algorithms.ScatterSearch; // Keep the following types in the MetaheuristicsPlatform.Algorithms.ScatterSearch namespace.
 
 /// <summary>Owned solution plus objective value used by Scatter Search.</summary>
-public sealed class ScatterSearchReferencePoint<TSolution>
+public sealed class ScatterSearchReferencePoint<TSolution> // Keep the state and operations for ScatterSearchReferencePoint together.
 { // Keep the implementation and owned state for ScatterSearchReferencePoint within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="solution">Solution represented by this entry.</param>
@@ -29,7 +29,7 @@ public sealed class ScatterSearchReferencePoint<TSolution>
 } // End the scope of the members that make up ScatterSearchReferencePoint.
 
 /// <summary>Subset of reference points supplied to the solution-combination method.</summary>
-public sealed class ScatterSearchSubset<TSolution>
+public sealed class ScatterSearchSubset<TSolution> // Keep the state and operations for ScatterSearchSubset together.
 { // Keep the implementation and owned state for ScatterSearchSubset within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="members">Reference points grouped into the subset.</param>
@@ -55,7 +55,7 @@ public sealed class ScatterSearchSubset<TSolution>
 /// Diversification Generation Method: creates one solution candidate.
 /// The optimizer invokes it repeatedly to construct the initial diversified population.
 /// </summary>
-public interface IScatterSearchDiversificationGenerationMethod<TSolution>
+public interface IScatterSearchDiversificationGenerationMethod<TSolution> // Define the contract that implementations of IScatterSearchDiversificationGenerationMethod must supply.
 { // Keep the implementation and owned state for IScatterSearchDiversificationGenerationMethod within this type.
     /// <summary>Produces candidates for the supplied problem.</summary>
     /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
@@ -69,7 +69,7 @@ public interface IScatterSearchDiversificationGenerationMethod<TSolution>
 /// <summary>
 /// Optional Improvement Method. It is applied to complete solutions only.
 /// </summary>
-public interface IScatterSearchImprovementMethod<TSolution>
+public interface IScatterSearchImprovementMethod<TSolution> // Define the contract that implementations of IScatterSearchImprovementMethod must supply.
 { // Keep the implementation and owned state for IScatterSearchImprovementMethod within this type.
     /// <summary>Applies local improvement to the supplied solution.</summary>
     /// <param name="solution">Solution passed to the operation.</param>
@@ -87,7 +87,7 @@ public interface IScatterSearchImprovementMethod<TSolution>
 /// Representation-specific distance used for diversity control.
 /// Distances must be finite and non-negative.
 /// </summary>
-public interface IScatterSearchDistance<TSolution>
+public interface IScatterSearchDistance<TSolution> // Define the contract that implementations of IScatterSearchDistance must supply.
 { // Keep the implementation and owned state for IScatterSearchDistance within this type.
     /// <summary>Measures separation between two candidate solutions.</summary>
     /// <param name="left">First solution to compare.</param>
@@ -102,7 +102,7 @@ public interface IScatterSearchDistance<TSolution>
 /// Reference Set Update Method: builds and maintains the RefSet.
 /// Implementations own the responsibility for cloning accepted solutions.
 /// </summary>
-public interface IScatterSearchReferenceSetUpdateMethod<TSolution>
+public interface IScatterSearchReferenceSetUpdateMethod<TSolution> // Define the contract that implementations of IScatterSearchReferenceSetUpdateMethod must supply.
 { // Keep the implementation and owned state for IScatterSearchReferenceSetUpdateMethod within this type.
     /// <summary>Builds an initial reference set from the supplied population.</summary>
     /// <param name="referenceSet">Reference set used or updated by the operation.</param>
@@ -139,7 +139,7 @@ public interface IScatterSearchReferenceSetUpdateMethod<TSolution>
 /// <summary>
 /// Subset Generation Method: selects subsets of RefSet members to combine.
 /// </summary>
-public interface IScatterSearchSubsetGenerationMethod<TSolution>
+public interface IScatterSearchSubsetGenerationMethod<TSolution> // Define the contract that implementations of IScatterSearchSubsetGenerationMethod must supply.
 { // Keep the implementation and owned state for IScatterSearchSubsetGenerationMethod within this type.
     /// <summary>Generates subsets from the current reference set.</summary>
     /// <param name="referenceSet">Reference set used or updated by the operation.</param>
@@ -151,7 +151,7 @@ public interface IScatterSearchSubsetGenerationMethod<TSolution>
 /// <summary>
 /// Solution Combination Method: maps one reference subset to one or more complete candidates.
 /// </summary>
-public interface IScatterSearchSolutionCombinationMethod<TSolution>
+public interface IScatterSearchSolutionCombinationMethod<TSolution> // Define the contract that implementations of IScatterSearchSolutionCombinationMethod must supply.
 { // Keep the implementation and owned state for IScatterSearchSolutionCombinationMethod within this type.
     /// <summary>Combines members of a reference subset into candidate solutions.</summary>
     /// <param name="subset">Subset of reference points selected for combination.</param>
@@ -169,7 +169,7 @@ public interface IScatterSearchSolutionCombinationMethod<TSolution>
 /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
 /// <param name="random">Run-owned random source available to the operation.</param>
 /// <returns>The diversified starting candidates.</returns>
-public delegate TSolution ScatterSearchDiversificationDelegate<TSolution>(
+public delegate TSolution ScatterSearchDiversificationDelegate<TSolution>( // Declare the input and result contract for ScatterSearchDiversificationDelegate callbacks.
     IOptimizationProblem<TSolution> problem, // Problem supplying the objective and any domain-specific constraints.
     IRandomSource random); // Run-owned random source available to the operation.
 
@@ -179,7 +179,7 @@ public delegate TSolution ScatterSearchDiversificationDelegate<TSolution>(
 /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
 /// <param name="random">Run-owned random source available to the operation.</param>
 /// <param name="cancellationToken">Token the operation may observe for cancellation.</param>
-public delegate void ScatterSearchImprovementDelegate<TSolution>(
+public delegate void ScatterSearchImprovementDelegate<TSolution>( // Declare the input and result contract for ScatterSearchImprovementDelegate callbacks.
     ref TSolution solution, // Solution passed to the operation.
     IOptimizationProblem<TSolution> problem, // Problem supplying the objective and any domain-specific constraints.
     IRandomSource random, // Run-owned random source available to the operation.
@@ -190,7 +190,7 @@ public delegate void ScatterSearchImprovementDelegate<TSolution>(
 /// <param name="left">First solution to compare.</param>
 /// <param name="right">Second solution to compare.</param>
 /// <returns>The measured distance between the candidates.</returns>
-public delegate double ScatterSearchDistanceDelegate<TSolution>(
+public delegate double ScatterSearchDistanceDelegate<TSolution>( // Declare the input and result contract for ScatterSearchDistanceDelegate callbacks.
     in TSolution left, // First solution to compare.
     in TSolution right); // Second solution to compare.
 
@@ -200,14 +200,14 @@ public delegate double ScatterSearchDistanceDelegate<TSolution>(
 /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
 /// <param name="random">Run-owned random source available to the operation.</param>
 /// <returns>The candidate solutions produced by combination.</returns>
-public delegate IEnumerable<TSolution> ScatterSearchCombinationDelegate<TSolution>(
+public delegate IEnumerable<TSolution> ScatterSearchCombinationDelegate<TSolution>( // Declare the input and result contract for ScatterSearchCombinationDelegate callbacks.
     ScatterSearchSubset<TSolution> subset, // Subset of reference points selected for combination.
     IOptimizationProblem<TSolution> problem, // Problem supplying the objective and any domain-specific constraints.
     IRandomSource random); // Run-owned random source available to the operation.
 
 /// <summary>Adapts a caller&apos;s diversification delegate to scatter-search initialization.</summary>
 /// <typeparam name="TSolution">Solution representation used by the search.</typeparam>
-public sealed class DelegateScatterSearchDiversificationGenerationMethod<TSolution> :
+public sealed class DelegateScatterSearchDiversificationGenerationMethod<TSolution> : // Keep the state and operations for DelegateScatterSearchDiversificationGenerationMethod together.
     IScatterSearchDiversificationGenerationMethod<TSolution> // Provide the IScatterSearchDiversificationGenerationMethod<TSolution> contract through this implementation.
 { // Keep the implementation and owned state for DelegateScatterSearchDiversificationGenerationMethod within this type.
     private readonly ScatterSearchDiversificationDelegate<TSolution> _generator; // Keep the generator as state owned by this type.
@@ -235,7 +235,7 @@ public sealed class DelegateScatterSearchDiversificationGenerationMethod<TSoluti
 
 /// <summary>Adapts a caller&apos;s improvement delegate to the scatter-search improvement step.</summary>
 /// <typeparam name="TSolution">Solution representation used by the search.</typeparam>
-public sealed class DelegateScatterSearchImprovementMethod<TSolution> :
+public sealed class DelegateScatterSearchImprovementMethod<TSolution> : // Keep the state and operations for DelegateScatterSearchImprovementMethod together.
     IScatterSearchImprovementMethod<TSolution> // Provide the IScatterSearchImprovementMethod<TSolution> contract through this implementation.
 { // Keep the implementation and owned state for DelegateScatterSearchImprovementMethod within this type.
     private readonly ScatterSearchImprovementDelegate<TSolution> _improvement; // Keep the improvement as state owned by this type.
@@ -270,7 +270,7 @@ public sealed class DelegateScatterSearchImprovementMethod<TSolution> :
 
 /// <summary>Adapts a caller&apos;s distance function to the scatter-search distance contract.</summary>
 /// <typeparam name="TSolution">Solution representation used by the search.</typeparam>
-public sealed class DelegateScatterSearchDistance<TSolution> :
+public sealed class DelegateScatterSearchDistance<TSolution> : // Keep the state and operations for DelegateScatterSearchDistance together.
     IScatterSearchDistance<TSolution> // Provide the IScatterSearchDistance<TSolution> contract through this implementation.
 { // Keep the implementation and owned state for DelegateScatterSearchDistance within this type.
     private readonly ScatterSearchDistanceDelegate<TSolution> _distance; // Keep the distance as state owned by this type.
@@ -298,7 +298,7 @@ public sealed class DelegateScatterSearchDistance<TSolution> :
 
 /// <summary>Adapts a caller&apos;s combination delegate to the scatter-search combination step.</summary>
 /// <typeparam name="TSolution">Solution representation used by the search.</typeparam>
-public sealed class DelegateScatterSearchSolutionCombinationMethod<TSolution> :
+public sealed class DelegateScatterSearchSolutionCombinationMethod<TSolution> : // Keep the state and operations for DelegateScatterSearchSolutionCombinationMethod together.
     IScatterSearchSolutionCombinationMethod<TSolution> // Provide the IScatterSearchSolutionCombinationMethod<TSolution> contract through this implementation.
 { // Keep the implementation and owned state for DelegateScatterSearchSolutionCombinationMethod within this type.
     private readonly ScatterSearchCombinationDelegate<TSolution> _combination; // Keep the combination as state owned by this type.

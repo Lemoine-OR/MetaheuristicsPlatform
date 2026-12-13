@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.Constructive; // Keep the following 
 /// q_i = z_best / A_i and p_i = q_i / sum_j q_j.
 /// For maximization, the platform uses the sense-consistent mirrored ratio q_i = A_i / z_best.
 /// </summary>
-public sealed class PraisRibeiroReactiveAlphaController
+public sealed class PraisRibeiroReactiveAlphaController // Keep the state and operations for PraisRibeiroReactiveAlphaController together.
 { // Keep the implementation and owned state for PraisRibeiroReactiveAlphaController within this type.
     private readonly double[] _alphas; // Keep the alphas as state owned by this type.
     private readonly double[] _probabilities; // Keep the probabilities as state owned by this type.
@@ -111,7 +111,7 @@ public sealed class PraisRibeiroReactiveAlphaController
 
             if (u < cumulative) // Enter this case when the value reaches the lower side of the comparison boundary.
             { // Resolve this case immediately instead of running the rest of the operation.
-                return i;
+                return i; // Return the i established by this path.
             } // Continue into the remaining work only when this early-return condition does not hold.
         } // Finish the current indexed update before advancing i.
 
@@ -123,7 +123,7 @@ public sealed class PraisRibeiroReactiveAlphaController
     /// Probability recomputation is attempted periodically after every alpha has
     /// been observed at least once.
     /// </summary>
-    public void Observe(
+    public void Observe( // Perform observe using the supplied inputs.
         int alphaIndex, // Use the caller's alpha index to scope this operation.
         double objective) // Use the objective value supplied by the caller.
     { // Limit intermediate state for Observe to the current operation.
@@ -164,13 +164,13 @@ public sealed class PraisRibeiroReactiveAlphaController
         _observations++; // Advance the observations after processing the current value.
 
         if ((_observations % _probabilityUpdatePeriod) == 0 && // Require all the stated predicates before taking this branch.
-            _distinctObserved == _alphas.Length)
+            _distinctObserved == _alphas.Length) // Require this additional predicate before entering the guarded branch.
         { // Apply the case selected by the size of the inputs or current state.
             RecomputeProbabilities(); // Perform the recompute probabilities operation before continuing with this path.
         } // Finish processing the size-dependent case.
     } // Return control to the caller after Observe completes.
 
-    private void RecomputeProbabilities()
+    private void RecomputeProbabilities() // Perform recompute probabilities using the supplied inputs.
     { // Limit intermediate state for RecomputeProbabilities to the current operation.
         if (!_hasBest) // Handle the case rejected by the predicate.
         { // Resolve this case immediately instead of running the rest of the operation.

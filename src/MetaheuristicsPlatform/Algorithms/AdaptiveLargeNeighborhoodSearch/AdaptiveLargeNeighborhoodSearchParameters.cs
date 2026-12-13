@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.AdaptiveLargeNeighborhoodSearch; // Keep the following types in the MetaheuristicsPlatform.Algorithms.AdaptiveLargeNeighborhoodSearch namespace.
 
 /// <summary>Defines the settings passed to the Adaptive Large Neighborhood Search implementation.</summary>
-public sealed class AdaptiveLargeNeighborhoodSearchParameters : IMetaheuristicParameters
+public sealed class AdaptiveLargeNeighborhoodSearchParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through AdaptiveLargeNeighborhoodSearchParameters.
 { // Keep the implementation and owned state for AdaptiveLargeNeighborhoodSearchParameters within this type.
     /// <summary>Gets the configured destruction size for the search.</summary>
     /// <remarks>The property initializer supplies <c>10</c>.</remarks>

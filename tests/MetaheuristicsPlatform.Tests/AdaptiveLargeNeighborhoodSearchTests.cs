@@ -206,7 +206,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests // Group the scenarios 
 
         Assert.Throws<ArgumentException>( // Check how the operation rejects this invalid input or state.
             () => // Defer the invalid call until the assertion can observe its exception.
-                new AdaptiveLargeNeighborhoodSearchOptimizer<int,int>(
+                new AdaptiveLargeNeighborhoodSearchOptimizer<int,int>( // Construct the AdaptiveLargeNeighborhoodSearchOptimizer<int,int> value consumed at this point.
                     new ConstantInitial(10), // Construct the value consumed as input 1 to AdaptiveLargeNeighborhoodSearchOptimizer<int,int>.
                     new[] // Build the sequence from the typed elements supplied below.
                     { // List the values in the order expected by the receiving operation.
@@ -258,7 +258,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests // Group the scenarios 
     } // End the scenario after all assertions have been evaluated.
 
     private static AdaptiveLargeNeighborhoodSearchOptimizer<int,int> // Construct the optimizer consumed by the caller.
-        CreateOptimizer(
+        CreateOptimizer( // Expose the result of create optimizer through the AdaptiveLargeNeighborhoodSearchOptimizer<int,int> contract.
             CountingDestroy destroy, // Receive the destroy through the CountingDestroy contract.
             ImprovingRepair repair) => // Receive the repair through the ImprovingRepair contract.
         new( // Assemble the target-typed result using the ordered inputs below.
@@ -277,7 +277,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests // Group the scenarios 
             }, // Complete the ordered fixture data before the next operation.
             EqualityComparer<int>.Default); // Read the default value for the enclosing constructor.
 
-    private static OptimizationResult<int> RunSeeded()
+    private static OptimizationResult<int> RunSeeded() // Expose the result of run seeded through the OptimizationResult<int> contract.
     { // Prepare the local state needed to produce the result of RunSeeded.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
             new AdaptiveLargeNeighborhoodSearchOptimizer<int,int>( // Construct the value used for optimizer before invoking its consumers.
@@ -319,7 +319,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests // Group the scenarios 
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
     } // End RunSeeded after resolving its result or failure path.
 
-    private sealed class MinProblem : IOptimizationProblem<int>
+    private sealed class MinProblem : IOptimizationProblem<int> // Provide the IOptimizationProblem<int> contract through MinProblem.
     { // Keep scenario setup and checks for MinProblem together.
         public OptimizationSense Sense => // Expose the sense through this member.
             OptimizationSense.Minimize; // Resolve the value returned as the sense.
@@ -328,12 +328,12 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests // Group the scenarios 
             solution; // Use the supplied integer value directly as the fixture objective.
     } // End the fixture scope for MinProblem.
 
-    private sealed class ConstantInitial :
+    private sealed class ConstantInitial : // Keep the fixture inputs and operations supplied by ConstantInitial together.
         INeighborhoodSearchInitialSolutionGenerator<int> // Provide the INeighborhoodSearchInitialSolutionGenerator<int> contract through this implementation.
     { // Keep scenario setup and checks for ConstantInitial together.
         private readonly int _value; // Retain the fixture's value for use across its operations.
 
-        public ConstantInitial(int value)
+        public ConstantInitial(int value) // Initialize a ConstantInitial with the state supplied by its caller.
         { // Establish the initial state of ConstantInitial.
             _value = value; // Set the value for later work on this path.
         } // Complete ConstantInitial construction after its initialization steps.
@@ -344,7 +344,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests // Group the scenarios 
             _value; // Produce the result of Create from this expression.
     } // End the fixture scope for ConstantInitial.
 
-    private sealed class CountingDestroy :
+    private sealed class CountingDestroy : // Keep the fixture inputs and operations supplied by CountingDestroy together.
         ILargeNeighborhoodDestroyOperator<int,int> // Provide the ILargeNeighborhoodDestroyOperator<int,int> contract through this implementation.
     { // Keep scenario setup and checks for CountingDestroy together.
         public int Calls { get; private set; } // Expose the calls through this member.
@@ -361,12 +361,12 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests // Group the scenarios 
         } // End Destroy after resolving its result or failure path.
     } // End the fixture scope for CountingDestroy.
 
-    private sealed class ImprovingRepair :
+    private sealed class ImprovingRepair : // Keep the fixture inputs and operations supplied by ImprovingRepair together.
         ILargeNeighborhoodRepairOperator<int,int> // Provide the ILargeNeighborhoodRepairOperator<int,int> contract through this implementation.
     { // Keep scenario setup and checks for ImprovingRepair together.
         public int Calls { get; private set; } // Expose the calls through this member.
 
-        public void Repair(
+        public void Repair( // Apply the fixture repair that enforces the representation's required state.
             ref int partialSolution, // Permit the fixture to mutate the partial integer candidate during construction.
             in int removedComponents, // Receive the removed components through the int contract.
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
@@ -377,12 +377,12 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests // Group the scenarios 
         } // End the update before the surrounding search consumes the resulting state.
     } // End the fixture scope for ImprovingRepair.
 
-    private sealed class RandomDestroy :
+    private sealed class RandomDestroy : // Keep the fixture inputs and operations supplied by RandomDestroy together.
         ILargeNeighborhoodDestroyOperator<int,int> // Provide the ILargeNeighborhoodDestroyOperator<int,int> contract through this implementation.
     { // Keep scenario setup and checks for RandomDestroy together.
         private readonly int _bias; // Retain the fixture's bias for use across its operations.
 
-        public RandomDestroy(int bias)
+        public RandomDestroy(int bias) // Initialize a RandomDestroy with the state supplied by its caller.
         { // Establish the initial state of RandomDestroy.
             _bias = bias; // Set the bias for later work on this path.
         } // Complete RandomDestroy construction after its initialization steps.
@@ -403,17 +403,17 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests // Group the scenarios 
         } // End Destroy after resolving its result or failure path.
     } // End the fixture scope for RandomDestroy.
 
-    private sealed class RandomRepair :
+    private sealed class RandomRepair : // Keep the fixture inputs and operations supplied by RandomRepair together.
         ILargeNeighborhoodRepairOperator<int,int> // Provide the ILargeNeighborhoodRepairOperator<int,int> contract through this implementation.
     { // Keep scenario setup and checks for RandomRepair together.
         private readonly int _bias; // Retain the fixture's bias for use across its operations.
 
-        public RandomRepair(int bias)
+        public RandomRepair(int bias) // Initialize a RandomRepair with the state supplied by its caller.
         { // Establish the initial state of RandomRepair.
             _bias = bias; // Set the bias for later work on this path.
         } // Complete RandomRepair construction after its initialization steps.
 
-        public void Repair(
+        public void Repair( // Apply the fixture repair that enforces the representation's required state.
             ref int partialSolution, // Permit the fixture to mutate the partial integer candidate during construction.
             in int removedComponents, // Receive the removed components through the int contract.
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
@@ -426,15 +426,15 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests // Group the scenarios 
         } // End the update before the surrounding search consumes the resulting state.
     } // End the fixture scope for RandomRepair.
 
-    private sealed class CountingRandomSource : IRandomSource
+    private sealed class CountingRandomSource : IRandomSource // Provide the IRandomSource contract through CountingRandomSource.
     { // Keep scenario setup and checks for CountingRandomSource together.
         private readonly double _nextDouble; // Retain the fixture's next double for use across its operations.
 
-        public CountingRandomSource(double nextDouble)
+        public CountingRandomSource(double nextDouble) // Initialize a CountingRandomSource with the state supplied by its caller.
         { // Establish the initial state of CountingRandomSource.
             if (!double.IsFinite(nextDouble) || // Reject the invalid input or state before the remaining operation can use it.
-                nextDouble < 0.0 ||
-                nextDouble >= 1.0)
+                nextDouble < 0.0 || // Allow this condition as an alternative to the preceding predicate.
+                nextDouble >= 1.0) // Allow this final alternative to satisfy the branch condition.
             { // Reject values that fail the numeric validity check before further arithmetic.
                 throw new ArgumentOutOfRangeException(nameof(nextDouble)); // Stop this path and report the exception instead of returning a partial result.
             } // Keep the validation failure inside the guard condition.
@@ -444,15 +444,15 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests // Group the scenarios 
 
         public ulong Seed => 0UL; // Expose the seed through this member.
         public int NextDoubleCalls { get; private set; } // Expose the next double calls through this member.
-        public ulong NextUInt64() => 0UL;
+        public ulong NextUInt64() => 0UL; // Return a fixed unsigned draw to make this fixture deterministic.
 
-        public double NextDouble()
+        public double NextDouble() // Supply controlled floating-point draws for the scenario.
         { // Prepare the local state needed to produce the result of NextDouble.
             NextDoubleCalls++; // Advance the next double calls after processing the current value.
             return _nextDouble; // Pass the resulting next double back to the caller.
         } // End NextDouble after resolving its result or failure path.
 
-        public int NextInt32(int exclusiveMax)
+        public int NextInt32(int exclusiveMax) // Expose the result of next int32 through the int contract.
         { // Prepare the local state needed to produce the result of NextInt32.
             if (exclusiveMax <= 0) // Reject the invalid input or state before the remaining operation can use it.
                 throw new ArgumentOutOfRangeException(nameof(exclusiveMax)); // Stop this path and report the exception instead of returning a partial result.
@@ -470,7 +470,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests // Group the scenarios 
             return inclusiveMin; // Pass the resulting inclusive min back to the caller.
         } // End NextInt32 after resolving its result or failure path.
 
-        public void Fill(Span<byte> buffer)
+        public void Fill(Span<byte> buffer) // Perform fill using the supplied inputs.
         { // Limit intermediate state for Fill to the current operation.
             buffer.Clear(); // Discard the previous contents before this storage is reused.
         } // Return control to the caller after Fill completes.

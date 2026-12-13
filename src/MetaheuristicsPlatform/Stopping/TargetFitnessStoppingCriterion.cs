@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Core; // Share the library's common optimization co
 namespace MetaheuristicsPlatform.Stopping; // Keep the following types in the MetaheuristicsPlatform.Stopping namespace.
 
 /// <summary>Stops when the target fitness has been reached.</summary>
-public sealed class TargetFitnessStoppingCriterion : IStoppingCriterion
+public sealed class TargetFitnessStoppingCriterion : IStoppingCriterion // Provide the IStoppingCriterion contract through TargetFitnessStoppingCriterion.
 { // Keep the implementation and owned state for TargetFitnessStoppingCriterion within this type.
     /// <summary>Creates a criterion with a fixed limit for the run.</summary>
     /// <param name="targetFitness">Inclusive objective threshold. Infinity is accepted and NaN is rejected.</param>

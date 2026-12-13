@@ -6,7 +6,7 @@ namespace MetaheuristicsPlatform.Evaluation; // Keep the following types in the 
 /// <summary>
 /// Adapts a non-Lamarckian evaluation pipeline to the standard optimization-problem API.
 /// </summary>
-public sealed class EvaluationPipelineProblemAdapter<TCandidate, TSolution> :
+public sealed class EvaluationPipelineProblemAdapter<TCandidate, TSolution> : // Keep the state and operations for EvaluationPipelineProblemAdapter together.
     IOptimizationProblem<TCandidate>, // Provide the IOptimizationProblem<TCandidate> contract through this implementation.
     IEvaluationCharacteristicsProvider // Provide the IEvaluationCharacteristicsProvider contract through this implementation.
 { // Keep the implementation and owned state for EvaluationPipelineProblemAdapter within this type.
@@ -44,7 +44,7 @@ public sealed class EvaluationPipelineProblemAdapter<TCandidate, TSolution> :
     /// <summary>Gets the concurrency capability, expected cost, and timing variability of candidate evaluation.</summary>
     /// <remarks>Declare parallel support only when concurrent evaluations against this problem instance are safe.</remarks>
     public EvaluationCharacteristics // Expose the evaluation characteristics through this member.
-        EvaluationCharacteristics =>
+        EvaluationCharacteristics => // Expose the evaluation characteristics value through the expression below.
         _pipeline.EvaluationCharacteristics; // Resolve the value returned as the evaluation characteristics.
 
     /// <summary>Evaluates the supplied solution using the configured objective or evaluator.</summary>

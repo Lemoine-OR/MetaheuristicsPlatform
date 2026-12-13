@@ -21,7 +21,7 @@ public sealed class PsoFullyConnectedFastPathTests // Group the scenarios that e
         Assert.Equal(first.BestSolution, second.BestSolution); // Check that both runs retain the same best solution.
     } // End the scenario after all assertions have been evaluated.
 
-    private static OptimizationResult<double[]> Run()
+    private static OptimizationResult<double[]> Run() // Run the scenario with the fixture inputs and report its observed result.
     { // Prepare the local state needed to produce the result of Run.
         var problem = // Keep the problem local to the operation that uses it below.
             new ContinuousOptimizationProblem( // Construct the value used for the problem definition before invoking its consumers.

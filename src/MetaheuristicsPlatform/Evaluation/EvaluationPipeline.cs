@@ -6,7 +6,7 @@ namespace MetaheuristicsPlatform.Evaluation; // Keep the following types in the 
 /// <summary>
 /// Generic composable candidate evaluation pipeline.
 /// </summary>
-public sealed class EvaluationPipeline<TCandidate, TSolution> :
+public sealed class EvaluationPipeline<TCandidate, TSolution> : // Keep the state and operations for EvaluationPipeline together.
     IEvaluationPipeline<TCandidate, TSolution> // Provide the IEvaluationPipeline<TCandidate, TSolution> contract through this implementation.
 { // Keep the implementation and owned state for EvaluationPipeline within this type.
     private readonly ISolutionDecoder<TCandidate, TSolution> _decoder; // Keep the decoder as state owned by this type.
@@ -33,7 +33,7 @@ public sealed class EvaluationPipeline<TCandidate, TSolution> :
         ISolutionRepair<TSolution>? repair = null, // Operator that repairs or reconstructs a candidate.
         ISolutionImprover<TSolution>? improver = null, // Optional local improvement stage of the evaluation pipeline.
         ImprovementFeedbackMode feedbackMode = // Controls whether an improved solution is written back to the candidate.
-            ImprovementFeedbackMode.None,
+            ImprovementFeedbackMode.None, // Initialize a EvaluationPipeline with the state supplied by its caller.
         ILamarckianFeedback<TCandidate, TSolution>? feedback = null, // Operator used to project improvements into the candidate representation.
         IEvaluationPipelineMetricsSink? metricsSink = null) // Optional receiver of evaluation measurements.
     { // Establish the initial state of EvaluationPipeline.
@@ -78,7 +78,7 @@ public sealed class EvaluationPipeline<TCandidate, TSolution> :
     /// <summary>Gets the concurrency capability, expected cost, and timing variability of candidate evaluation.</summary>
     /// <remarks>Declare parallel support only when concurrent evaluations against this problem instance are safe.</remarks>
     public EvaluationCharacteristics // Expose the evaluation characteristics through this member.
-        EvaluationCharacteristics { get; }
+        EvaluationCharacteristics { get; } // Expose the evaluation characteristics through the declared property accessors.
 
     /// <summary>Whether evaluation metrics collection is active.</summary>
     public bool InstrumentationEnabled => // Expose the instrumentation enabled through this member.
@@ -92,7 +92,7 @@ public sealed class EvaluationPipeline<TCandidate, TSolution> :
         ref TCandidate candidate, // Search representation. The pipeline may update it when its feedback policy writes back an improvement.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     { // Keep the evaluation state and temporary results scoped to this call.
-        if (_metricsSink is null)
+        if (_metricsSink is null) // Use the completed condition to select whether this branch may proceed.
         { // Handle the path where no optional value is available.
             return EvaluateUninstrumented( // Return the result of the operation configured by the following arguments.
                 ref candidate, // Supply the candidate solution to the evaluation operation.
@@ -104,8 +104,8 @@ public sealed class EvaluationPipeline<TCandidate, TSolution> :
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
     } // Finish this evaluation path before returning control to the caller.
 
-    private EvaluationPipelineResult<TSolution>
-        EvaluateUninstrumented(
+    private EvaluationPipelineResult<TSolution> // Complete the type arguments selected for EvaluationPipelineResult.
+        EvaluateUninstrumented( // Expose the result of evaluate uninstrumented through the EvaluationPipelineResult<TSolution> contract.
             ref TCandidate candidate, // Allow this operation to update the candidate solution in the caller.
             CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
     { // Keep the evaluation state and temporary results scoped to this call.
@@ -118,7 +118,7 @@ public sealed class EvaluationPipeline<TCandidate, TSolution> :
 
         bool repaired = false; // Keep the repaired local to the operation that uses it below.
 
-        if (_repair is not null)
+        if (_repair is not null) // Use the completed condition to select whether this branch may proceed.
         { // Use the optional input only after verifying that it was supplied.
             repaired = // Replace the repaired with the value returned by Repair.
                 _repair.Repair( // Use the result of Repair to refresh the repaired.
@@ -163,8 +163,8 @@ public sealed class EvaluationPipeline<TCandidate, TSolution> :
             feedbackApplied); // Supply feedbackApplied as input 5 to EvaluationPipelineResult<TSolution>.
     } // Finish this evaluation path before returning control to the caller.
 
-    private EvaluationPipelineResult<TSolution>
-        EvaluateInstrumented(
+    private EvaluationPipelineResult<TSolution> // Complete the type arguments selected for EvaluationPipelineResult.
+        EvaluateInstrumented( // Expose the result of evaluate instrumented through the EvaluationPipelineResult<TSolution> contract.
             ref TCandidate candidate, // Allow this operation to update the candidate solution in the caller.
             CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
     { // Keep the evaluation state and temporary results scoped to this call.
@@ -188,7 +188,7 @@ public sealed class EvaluationPipeline<TCandidate, TSolution> :
         bool repaired = false; // Keep the repaired local to the operation that uses it below.
         long repairTicks = 0; // Keep the repair ticks local to the operation that uses it below.
 
-        if (_repair is not null)
+        if (_repair is not null) // Use the completed condition to select whether this branch may proceed.
         { // Use the optional input only after verifying that it was supplied.
             stageStart = // Replace the stage start with the value returned by GetTimestamp.
                 System.Diagnostics.Stopwatch.GetTimestamp(); // Use the result of GetTimestamp to refresh the stage start.

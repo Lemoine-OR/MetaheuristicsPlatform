@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Random; // Use the platform abstraction for control
 namespace MetaheuristicsPlatform.Algorithms.AdaptiveLargeNeighborhoodSearch; // Keep the following types in the MetaheuristicsPlatform.Algorithms.AdaptiveLargeNeighborhoodSearch namespace.
 
 /// <summary>One destroy/repair choice emitted by an ALNS operator-selection session.</summary>
-public readonly record struct AdaptiveLargeNeighborhoodOperatorSelection(
+public readonly record struct AdaptiveLargeNeighborhoodOperatorSelection( // Keep the supplied values together in the AdaptiveLargeNeighborhoodOperatorSelection record.
     int DestroyIndex, // Use the caller's destroy index to scope this operation.
     int RepairIndex, // Use the caller's repair index to scope this operation.
     double DestroySelectionMetric, // Receive the destroy selection metric through the double contract.
@@ -12,7 +12,7 @@ public readonly record struct AdaptiveLargeNeighborhoodOperatorSelection(
 /// <summary>
 /// Stateless factory for one run-local ALNS operator-selection session.
 /// </summary>
-public interface IAdaptiveLargeNeighborhoodOperatorSelectionStrategy
+public interface IAdaptiveLargeNeighborhoodOperatorSelectionStrategy // Define the contract that implementations of IAdaptiveLargeNeighborhoodOperatorSelectionStrategy must supply.
 { // Keep the implementation and owned state for IAdaptiveLargeNeighborhoodOperatorSelectionStrategy within this type.
     /// <summary>Identifier exposed by the component for lookup and reporting.</summary>
     string Id { get; } // Identifier exposed by the component for lookup and reporting.
@@ -31,7 +31,7 @@ public interface IAdaptiveLargeNeighborhoodOperatorSelectionStrategy
 /// <summary>
 /// Run-local mutable state of an ALNS operator-selection strategy.
 /// </summary>
-public interface IAdaptiveLargeNeighborhoodOperatorSelectionSession
+public interface IAdaptiveLargeNeighborhoodOperatorSelectionSession // Define the contract that implementations of IAdaptiveLargeNeighborhoodOperatorSelectionSession must supply.
 { // Keep the implementation and owned state for IAdaptiveLargeNeighborhoodOperatorSelectionSession within this type.
     /// <summary>Identifier of the selection or adaptation strategy.</summary>
     string StrategyId { get; } // Identifier of the selection or adaptation strategy.
@@ -71,14 +71,14 @@ public interface IAdaptiveLargeNeighborhoodOperatorSelectionSession
 /// <summary>
 /// Canonical Ropke-Pisinger independently weighted segmented roulette selection.
 /// </summary>
-public sealed class IndependentSegmentedRouletteOperatorSelectionStrategy :
+public sealed class IndependentSegmentedRouletteOperatorSelectionStrategy : // Keep the state and operations for IndependentSegmentedRouletteOperatorSelectionStrategy together.
     IAdaptiveLargeNeighborhoodOperatorSelectionStrategy // Provide the IAdaptiveLargeNeighborhoodOperatorSelectionStrategy contract through this implementation.
 { // Keep the implementation and owned state for IndependentSegmentedRouletteOperatorSelectionStrategy within this type.
     /// <summary>Shared instance exposed by the component.</summary>
     public static IndependentSegmentedRouletteOperatorSelectionStrategy Instance { get; } = // Expose the instance through this member.
         new(); // Start with a freshly constructed value using its default configuration.
 
-    private IndependentSegmentedRouletteOperatorSelectionStrategy()
+    private IndependentSegmentedRouletteOperatorSelectionStrategy() // Initialize a IndependentSegmentedRouletteOperatorSelectionStrategy with the state supplied by its caller.
     { // Establish the initial state of IndependentSegmentedRouletteOperatorSelectionStrategy.
     } // Complete IndependentSegmentedRouletteOperatorSelectionStrategy construction after its initialization steps.
 
@@ -110,7 +110,7 @@ public sealed class IndependentSegmentedRouletteOperatorSelectionStrategy :
             parameters); // Pass the method-specific settings to Session.
     } // Finish construction before returning the requested component or value.
 
-    private sealed class Session :
+    private sealed class Session : // Keep the state and operations for Session together.
         IAdaptiveLargeNeighborhoodOperatorSelectionSession // Provide the IAdaptiveLargeNeighborhoodOperatorSelectionSession contract through this implementation.
     { // Keep the implementation and owned state for Session within this type.
         private readonly AdaptiveLargeNeighborhoodSearchParameters _parameters; // Keep the parameters as state owned by this type.
@@ -121,7 +121,7 @@ public sealed class IndependentSegmentedRouletteOperatorSelectionStrategy :
         private readonly int[] _destroyUsage; // Keep the destroy usage as state owned by this type.
         private readonly int[] _repairUsage; // Keep the repair usage as state owned by this type.
 
-        public Session(
+        public Session( // Initialize a Session with the state supplied by its caller.
             int destroyOperatorCount, // Use the caller's destroy operator count to scope this operation.
             int repairOperatorCount, // Use the caller's repair operator count to scope this operation.
             AdaptiveLargeNeighborhoodSearchParameters parameters) // Use the method-specific settings supplied by the caller.
@@ -157,7 +157,7 @@ public sealed class IndependentSegmentedRouletteOperatorSelectionStrategy :
 
         public long SegmentUpdateCount { get; private set; } // Expose the segment update count through this member.
 
-        public AdaptiveLargeNeighborhoodOperatorSelection Select(
+        public AdaptiveLargeNeighborhoodOperatorSelection Select( // Expose the result of select through the AdaptiveLargeNeighborhoodOperatorSelection contract.
             IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
             int iteration) // Use the current iteration index supplied by the caller.
         { // Keep the selection criteria and candidate bookkeeping local to this decision.
@@ -183,7 +183,7 @@ public sealed class IndependentSegmentedRouletteOperatorSelectionStrategy :
                 _repairWeights[repairIndex]); // Read the selected entry for input 4 to AdaptiveLargeNeighborhoodOperatorSelection.
         } // Return the selected item or outcome before the caller applies the next update.
 
-        public void RecordOutcome(
+        public void RecordOutcome( // Perform record outcome using the supplied inputs.
             in AdaptiveLargeNeighborhoodOperatorSelection selection, // Receive the selection through the AdaptiveLargeNeighborhoodOperatorSelection contract.
             double reward) // Receive the reward through the double contract.
         { // Limit intermediate state for RecordOutcome to the current operation.
@@ -191,16 +191,16 @@ public sealed class IndependentSegmentedRouletteOperatorSelectionStrategy :
                 throw new ArgumentOutOfRangeException(nameof(reward)); // Stop this path and report the exception instead of returning a partial result.
 
             _destroyScores[selection.DestroyIndex] += // Accumulate the contribution in the selected entry of _destroyScores.
-                reward;
+                reward; // Store the updated value for later work in this operation.
 
             _repairScores[selection.RepairIndex] += // Accumulate the contribution in the selected entry of _repairScores.
-                reward;
+                reward; // Store the updated value for later work in this operation.
 
-            _destroyUsage[selection.DestroyIndex]++;
-            _repairUsage[selection.RepairIndex]++;
+            _destroyUsage[selection.DestroyIndex]++; // Advance the count or index after processing the current entry.
+            _repairUsage[selection.RepairIndex]++; // Advance the count or index after processing the current entry.
         } // Return control to the caller after RecordOutcome completes.
 
-        public void CompleteIteration(
+        public void CompleteIteration( // Perform complete iteration using the supplied inputs.
             int iteration) // Use the current iteration index supplied by the caller.
         { // Resolve the final state and accounting for this operation.
             if (iteration <= 0) // Handle the case where the current iteration index has no positive value.
@@ -224,7 +224,7 @@ public sealed class IndependentSegmentedRouletteOperatorSelectionStrategy :
             SegmentUpdateCount++; // Advance the segment update count before processing the next candidate.
         } // Finish publication of this operation's outcome.
 
-        public AdaptiveLargeNeighborhoodOperatorSelection GetCurrentSelectionMetrics(
+        public AdaptiveLargeNeighborhoodOperatorSelection GetCurrentSelectionMetrics( // Expose the result of get current selection metrics through the AdaptiveLargeNeighborhoodOperatorSelection contract.
             in AdaptiveLargeNeighborhoodOperatorSelection selection, // Receive the selection through the AdaptiveLargeNeighborhoodOperatorSelection contract.
             int iteration) // Use the current iteration index supplied by the caller.
         { // Resolve the requested value from the available inputs and state.
@@ -268,10 +268,10 @@ public sealed class IndependentSegmentedRouletteOperatorSelectionStrategy :
                         reactionFactor); // Carry the computed reaction factor into UpdateWeight.
 
                 scores[i] = // Store this step's value in the selected entry of scores.
-                    0.0;
+                    0.0; // Store the updated value for later work in this operation.
 
                 usage[i] = // Store this step's value in the selected entry of usage.
-                    0;
+                    0; // Store the updated value for later work in this operation.
             } // Finish the current indexed update before advancing i.
         } // Finish the update before the next search step observes the resulting state.
     } // End the scope of the members that make up Session.

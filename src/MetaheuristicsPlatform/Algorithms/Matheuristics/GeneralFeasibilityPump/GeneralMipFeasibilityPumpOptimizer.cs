@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.Matheuristics.GeneralFeasibilityPump
 
 /// <summary>Implements General-MIP Feasibility Pump for the platform.</summary>
 /// <remarks>Catalog applicability: Mixed binary/general-integer feasibility search with exact or relaxation repair callbacks.</remarks>
-public sealed class GeneralMipFeasibilityPumpOptimizer :
+public sealed class GeneralMipFeasibilityPumpOptimizer : // Keep the state and operations for GeneralMipFeasibilityPumpOptimizer together.
     IExactRepairMatheuristicOptimizer<GeneralMipFeasibilityPumpParameters> // Provide the IExactRepairMatheuristicOptimizer<GeneralMipFeasibilityPumpParameters> contract through this implementation.
 { // Keep the implementation and owned state for GeneralMipFeasibilityPumpOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -83,14 +83,14 @@ public sealed class GeneralMipFeasibilityPumpOptimizer :
         int iteration = 0; // Initialize the current iteration index before accumulating contributions.
 
         while (relaxation is not null && // Recheck the continuation condition before performing another pass.
-               iteration < parameters.MaximumIterations)
+               iteration < parameters.MaximumIterations) // Finish the continuation test before attempting the next pass.
         { // Perform one pass while the loop condition still permits progress.
             MatheuristicPoint rounded = // Keep the rounded local to the operation that uses it below.
                 ExactRepairToolkit.RoundRelaxation( // Compute rounded from the inputs supplied in the following call.
                     domain, // Supply domain as input 1 to RoundRelaxation.
                     relaxation); // Supply relaxation as input 2 to RoundRelaxation.
 
-            if (rounded.IsIntegerFeasible)
+            if (rounded.IsIntegerFeasible) // Use the completed condition to select whether this branch may proceed.
             { // Keep the work that depends on this condition within the guarded path.
                 if (ExactRepairToolkit.Better( // Use the predicate's outcome to decide whether to enter the guarded work.
                         rounded, // Supply rounded as input 1 to Better.
@@ -155,7 +155,7 @@ public sealed class GeneralMipFeasibilityPumpOptimizer :
 
             trace.Add("general-feasibility-pump-exact-finish"); // Retain the supplied entry in the destination collection.
 
-            if (exactResult.HasSolution)
+            if (exactResult.HasSolution) // Use the completed condition to select whether this branch may proceed.
             { // Keep the work that depends on this condition within the guarded path.
                 MatheuristicPoint candidate = // Keep the candidate local to the operation that uses it below.
                     exactResult.Point ?? // Provide the initial value for the candidate.
@@ -176,7 +176,7 @@ public sealed class GeneralMipFeasibilityPumpOptimizer :
             seed); // Pass the seed controlling the stochastic sequence to Result.
     } // End the run after its result or stopping path has been resolved.
 
-    private static void PerturbTarget(
+    private static void PerturbTarget( // Perform perturb target using the supplied inputs.
         IExactRepairMatheuristicDomain domain, // Receive the domain through the IExactRepairMatheuristicDomain contract.
         double[] target, // Use the target candidate index supplied by the caller.
         double fraction, // Receive the fraction through the double contract.
@@ -186,7 +186,7 @@ public sealed class GeneralMipFeasibilityPumpOptimizer :
             Enumerable.Range(0, domain.VariableKinds.Count) // Use the result of ToArray as the integer indices for subsequent work.
                 .Where( // Keep only entries that satisfy the specified predicate.
                     index => // Supply a callback that the enclosing operation invokes with its current input.
-                        domain.VariableKinds[index] !=
+                        domain.VariableKinds[index] != // Evaluate the comparison used by this decision.
                         MatheuristicVariableKind.Continuous) // Compare the preceding value against this reference.
                 .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
@@ -221,11 +221,11 @@ public sealed class GeneralMipFeasibilityPumpOptimizer :
         } // Finish the current indexed update before advancing change.
     } // Return control to the caller after PerturbTarget completes.
 
-    private static bool EqualTargets(
+    private static bool EqualTargets( // Expose the result of equal targets through the bool contract.
         IReadOnlyList<double> left, // Receive the left through the IReadOnlyList<double> contract.
         IReadOnlyList<double> right) => // Receive the right through the IReadOnlyList<double> contract.
         left.Count == right.Count && // Produce the result of EqualTargets from this expression.
         !left.Where( // Require this additional condition before taking the guarded path.
             (value, index) => // Supply a callback that the enclosing operation invokes with its current input.
-                value != right[index]).Any();
+                value != right[index]).Any(); // Expose the result of equal targets through the bool contract.
 } // End the scope of the members that make up GeneralMipFeasibilityPumpOptimizer.

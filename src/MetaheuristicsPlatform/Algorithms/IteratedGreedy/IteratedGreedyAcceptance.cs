@@ -6,7 +6,7 @@ using MetaheuristicsPlatform.Trajectory; // Bring the MetaheuristicsPlatform.Tra
 namespace MetaheuristicsPlatform.Algorithms.IteratedGreedy; // Keep the following types in the MetaheuristicsPlatform.Algorithms.IteratedGreedy namespace.
 
 /// <summary>Acceptance data for one complete reconstructed Iterated Greedy candidate.</summary>
-public readonly record struct IteratedGreedyAcceptanceContext(
+public readonly record struct IteratedGreedyAcceptanceContext( // Keep the supplied values together in the IteratedGreedyAcceptanceContext record.
     OptimizationSense Sense, // Interpret objective comparisons using the caller's direction.
     long Iteration, // Receive the iteration through the long contract.
     double CurrentObjective, // Receive the current objective through the double contract.
@@ -34,13 +34,13 @@ public interface IIteratedGreedyAcceptancePolicy // Acceptance policy for a comp
 } // End the scope of the members that make up IIteratedGreedyAcceptancePolicy.
 
 /// <summary>Deterministic strict-improvement acceptance.</summary>
-public sealed class ImprovingOnlyIteratedGreedyAcceptancePolicy :
+public sealed class ImprovingOnlyIteratedGreedyAcceptancePolicy : // Keep the state and operations for ImprovingOnlyIteratedGreedyAcceptancePolicy together.
     IIteratedGreedyAcceptancePolicy // Provide the IIteratedGreedyAcceptancePolicy contract through this implementation.
 { // Keep the implementation and owned state for ImprovingOnlyIteratedGreedyAcceptancePolicy within this type.
     /// <summary>Shared instance exposed by the component.</summary>
     public static ImprovingOnlyIteratedGreedyAcceptancePolicy Instance { get; } = new(); // Shared instance exposed by the component.
 
-    private ImprovingOnlyIteratedGreedyAcceptancePolicy()
+    private ImprovingOnlyIteratedGreedyAcceptancePolicy() // Initialize a ImprovingOnlyIteratedGreedyAcceptancePolicy with the state supplied by its caller.
     { // Establish the initial state of ImprovingOnlyIteratedGreedyAcceptancePolicy.
     } // Complete ImprovingOnlyIteratedGreedyAcceptancePolicy construction after its initialization steps.
 
@@ -49,13 +49,13 @@ public sealed class ImprovingOnlyIteratedGreedyAcceptancePolicy :
     /// <param name="random">Run-owned random source available to the operation.</param>
     /// <returns>True when the policy accepts the transition.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)] // Decides whether to retain the proposed transition.
-    public bool ShouldAccept(
+    public bool ShouldAccept( // Expose the decision that determines whether a proposed update can replace the current state.
         in IteratedGreedyAcceptanceContext context, // Search state used by this operation.
         IRandomSource random) // Run-owned random source available to the operation.
     { // Prepare the local state needed to produce the result of ShouldAccept.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
-        return
+        return // Return the result of this expression to the caller.
             double.IsFinite(context.CandidateObjective) && // Compute the value returned to the caller at this exit point.
             TrajectoryObjectiveComparison.IsBetter( // Require this additional condition before taking the guarded path.
                 context.Sense, // Pass the configured optimization direction to IsBetter.
@@ -68,7 +68,7 @@ public sealed class ImprovingOnlyIteratedGreedyAcceptancePolicy :
 /// Constant-temperature Metropolis acceptance used by the classical Ruiz-Stützle IG
 /// when the supplied temperature has already been scaled for the application domain.
 /// </summary>
-public sealed class ConstantTemperatureIteratedGreedyAcceptancePolicy :
+public sealed class ConstantTemperatureIteratedGreedyAcceptancePolicy : // Keep the state and operations for ConstantTemperatureIteratedGreedyAcceptancePolicy together.
     IIteratedGreedyAcceptancePolicy // Provide the IIteratedGreedyAcceptancePolicy contract through this implementation.
 { // Keep the implementation and owned state for ConstantTemperatureIteratedGreedyAcceptancePolicy within this type.
     /// <summary>Creates the policy with the supplied configuration.</summary>
@@ -90,7 +90,7 @@ public sealed class ConstantTemperatureIteratedGreedyAcceptancePolicy :
     /// <param name="random">Run-owned random source available to the operation.</param>
     /// <returns>True when the policy accepts the transition.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)] // Decides whether to retain the proposed transition.
-    public bool ShouldAccept(
+    public bool ShouldAccept( // Expose the decision that determines whether a proposed update can replace the current state.
         in IteratedGreedyAcceptanceContext context, // Search state used by this operation.
         IRandomSource random) // Run-owned random source available to the operation.
     { // Prepare the local state needed to produce the result of ShouldAccept.

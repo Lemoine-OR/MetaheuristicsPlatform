@@ -69,22 +69,22 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "harmonyMemory[bestIndex][globalBestCoordinate]", # Keep this text entry in the order expected by its consumer.
     "searchSpace.Clamp(", # Keep this text entry in the order expected by its consumer.
     "MaximumGlobalBestHarmonySearchImprovisations" # Keep this text entry in the order expected by its consumer.
-)) {
-    if (-not $optimizer.Contains($marker) -and
+)) { # Finish establishing the input list before visiting its entries.
+    if (-not $optimizer.Contains($marker) -and # Check the presence of the expected marker in the selected input.
         -not $parameters.Contains($marker)) { # Require this condition in addition to the preceding check.
 
         throw "Global-best Harmony Search validation: implementation marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
-if ($parameters.Contains("Bandwidth") -or
+if ($parameters.Contains("Bandwidth") -or # Check the presence of the expected marker in the selected input.
     $optimizer.Contains("PitchAdjustmentBandwidth") -or # Look for the expected text or key in the selected input.
     $state.Contains("Bandwidth")) { # Look for the expected text or key in the selected input.
 
     throw "Global-best Harmony Search validation: GHS must not reintroduce a bandwidth parameter/state." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.
 
-foreach ($testMarker in @(
+foreach ($testMarker in @( # Gather the selected values as an array, even when there are zero or one results.
     "DynamicParScheduleMatchesPublishedEquation", # Keep this text entry in the order expected by its consumer.
     "PublicParametersContainNoBandwidth", # Keep this text entry in the order expected by its consumer.
     "OneImprovisationUsesOneEvaluationAfterHarmonyMemoryInitialization", # Keep this text entry in the order expected by its consumer.
@@ -102,7 +102,7 @@ $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     (Read-Utf8 "docs\algorithm-catalog.json") | # Compute the value assigned to the catalog.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
-foreach ($identity in @(
+foreach ($identity in @( # Gather the selected values as an array, even when there are zero or one results.
     "harmony-search-geem-kim-loganathan-2001", # Keep this text entry in the order expected by its consumer.
     "improved-harmony-search-mahdavi-fesanghary-damangir-2007", # Keep this text entry in the order expected by its consumer.
     "global-best-harmony-search-omran-mahdavi-2008", # Keep this text entry in the order expected by its consumer.
@@ -143,7 +143,7 @@ if (-not ([string]$ghs.update).Contains("\begin{aligned}")) { # Check that this 
     throw "Global-best Harmony Search validation: aligned mathematical update block is missing." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.
 
-if ($page.Contains('\\f') -or
+if ($page.Contains('\\f') -or # Check the presence of the expected marker in the selected input.
     $page.Contains('\\begin') -or # Look for the expected text or key in the selected input.
     $page.Contains('\\end')) { # Look for the expected text or key in the selected input.
 
@@ -170,7 +170,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "randomly selected decision-variable index", # Keep this text entry in the order expected by its consumer.
     "no bandwidth parameter", # Keep this text entry in the order expected by its consumer.
     "platform boundary repair" # Keep this text entry in the order expected by its consumer.
-)) {
+)) { # Finish establishing the input list before visiting its entries.
     if (-not $page.Contains($marker)) { # Treat a missing required marker as a validation failure.
         throw "Global-best Harmony Search validation: page marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.

@@ -17,7 +17,7 @@ function Read-Utf8([string]$Relative) { # Resolve an input relative to the confi
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 } # Return to the caller after decoding the requested file.
 
-function Require-Contains(
+function Require-Contains( # Declare the inputs for the Require-Contains helper.
     [string]$Relative,
     [string[]]$Markers) {
 
@@ -151,7 +151,7 @@ if ($deferred.Count -ne 2) { # Check the number of matching entries before using
 } # Continue only with the expected number of matches.
 
 foreach ($entry in @($catalog.entries)) { # Process the current catalog entry before advancing the input collection.
-    if ([string]::IsNullOrWhiteSpace(
+    if ([string]::IsNullOrWhiteSpace( # Apply the following work only when this condition is satisfied.
             [string]$entry.formulaMode) -or # Pass this argument to IsNullOrWhiteSpace as part of the current transformation.
         [string]::IsNullOrWhiteSpace( # Run the IsNullOrWhiteSpace operation using the supplied arguments.
             [string]$entry.formula)) { # Pass this argument to IsNullOrWhiteSpace as part of the current transformation.
@@ -212,7 +212,7 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
 $memeticBuilderSafety = # Set the memetic builder safety for the operations that follow.
     Read-Utf8 "docs\Build-MemeticAlgorithmDocumentation.ps1" # Compute the value assigned to the memetic builder safety.
 
-if ([regex]::IsMatch(
+if ([regex]::IsMatch( # Apply the following work only when this condition is satisfied.
         $memeticBuilderSafety, # Pass this argument to IsMatch as part of the current transformation.
         '(?<![A-Za-z0-9_])\$home(?![A-Za-z0-9_])')) { # Pass this argument to IsMatch as part of the current transformation.
     throw "Memetic Algorithm validation: builder must not use automatic `$HOME through `$home." # Stop before proceeding with invalid or incomplete inputs.

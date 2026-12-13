@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.Constraints.TessemaYenPenaltyGa; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Constraints.TessemaYenPenaltyGa namespace.
 
 /// <summary>Defines the settings passed to the Tessema Yen Penalty Ga implementation.</summary>
-public sealed class TessemaYenPenaltyGaParameters : IMetaheuristicParameters
+public sealed class TessemaYenPenaltyGaParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through TessemaYenPenaltyGaParameters.
 { // Keep the implementation and owned state for TessemaYenPenaltyGaParameters within this type.
     /// <summary>Gets the configured population size for the search.</summary>
     public int PopulationSize { get; init; } = 60; // Pass the configured population budget to the algorithm.

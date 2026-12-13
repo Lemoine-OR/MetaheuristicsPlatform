@@ -26,7 +26,7 @@ if ([version]([string]$version.version) -lt [version]"0.45.0") { # Check the rep
     throw "Advanced ACO validation: expected repository version 0.45.0 or later." # Report that the repository version does not meet the validation requirement.
 } # Continue only for a repository version supported by this check.
 
-foreach ($relative in @(
+foreach ($relative in @( # Gather the selected values as an array, even when there are zero or one results.
     "src\MetaheuristicsPlatform\Algorithms\AntColony\AntColonySystemOptimizer.cs", # Identify the source or generated artifact consumed by this operation.
     "src\MetaheuristicsPlatform\Algorithms\AntColony\MaxMinAntSystemOptimizer.cs", # Identify the source or generated artifact consumed by this operation.
     "src\MetaheuristicsPlatform\Algorithms\AntColony\AdvancedAntColonyParameters.cs", # Identify the source or generated artifact consumed by this operation.
@@ -54,7 +54,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "GlobalEvaporationRate", # Keep this text entry in the order expected by its consumer.
     "selectedKeyUpdate", # Keep this text entry in the order expected by its consumer.
     "bestPath" # Keep this text entry in the order expected by its consumer.
-)) {
+)) { # Finish establishing the input list before visiting its entries.
     if (-not $acs.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Advanced ACO validation: ACS is missing '$marker'." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
@@ -70,7 +70,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "BestSource", # Keep this text entry in the order expected by its consumer.
     "RestartAfterNonImprovingIterations", # Keep this text entry in the order expected by its consumer.
     "pheromones.Evaporate()" # Keep this text entry in the order expected by its consumer.
-)) {
+)) { # Finish establishing the input list before visiting its entries.
     if (-not $mmas.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Advanced ACO validation: MMAS is missing '$marker'." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
@@ -85,7 +85,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "selectedKeyUpdate", # Keep this text entry in the order expected by its consumer.
     "Math.Log(tau)", # Keep this text entry in the order expected by its consumer.
     "Math.Log(eta)" # Keep this text entry in the order expected by its consumer.
-)) {
+)) { # Finish establishing the input list before visiting its entries.
     if (-not $engine.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Advanced ACO validation: shared construction engine is missing '$marker'." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
@@ -100,7 +100,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "public void Set", # Keep this text entry in the order expected by its consumer.
     "public void Reset", # Keep this text entry in the order expected by its consumer.
     "Evaporate()" # Keep this text entry in the order expected by its consumer.
-)) {
+)) { # Finish establishing the input list before visiting its entries.
     if (-not $memory.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Advanced ACO validation: shared pheromone memory is missing '$marker'." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
@@ -114,7 +114,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "MmasBudgetStopsInsideColonyWithoutOvershoot", # Keep this text entry in the order expected by its consumer.
     "SameSeedProducesSameAcsResult", # Keep this text entry in the order expected by its consumer.
     "StableIdsSupportTypedFactoryRegistration" # Keep this text entry in the order expected by its consumer.
-)) {
+)) { # Finish establishing the input list before visiting its entries.
     if (-not $tests.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Advanced ACO validation: focused test '$marker' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
@@ -133,13 +133,13 @@ if ($implemented.Count -ne 8 -or $deferred.Count -ne 2) { # Check the number of 
 } # Continue only with the expected number of matches.
 
 foreach ($entry in $entries) { # Process the current catalog entry before advancing the input collection.
-    if ([string]::IsNullOrWhiteSpace([string]$entry.formulaMode) -or
+    if ([string]::IsNullOrWhiteSpace([string]$entry.formulaMode) -or # Apply the following work only when this condition is satisfied.
         [string]::IsNullOrWhiteSpace([string]$entry.formula)) { # Run the IsNullOrWhiteSpace operation using the supplied arguments.
         throw "Advanced ACO validation: '$($entry.id)' lacks a scientific model." # Stop before proceeding with invalid or incomplete inputs.
     } # Continue only if this validation guard passes.
 } # Complete the work for the current catalog entry before moving to the next item.
 
-foreach ($pageRelative in @(
+foreach ($pageRelative in @( # Gather the selected values as an array, even when there are zero or one results.
     "docs\pages\algorithms\ant-colony-system-dorigo-gambardella-1997.md", # Identify the source or generated artifact consumed by this operation.
     "docs\pages\algorithms\max-min-ant-system-stutzle-hoos-2000.md", # Identify the source or generated artifact consumed by this operation.
     "docs\pages\components\advanced-ant-colony-optimization.md" # Identify the source or generated artifact consumed by this operation.

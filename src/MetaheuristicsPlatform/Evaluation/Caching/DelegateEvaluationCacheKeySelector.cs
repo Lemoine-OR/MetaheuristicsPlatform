@@ -3,7 +3,7 @@ namespace MetaheuristicsPlatform.Evaluation.Caching; // Keep the following types
 /// <summary>Adapts a caller-supplied key function to the evaluation cache.</summary>
 /// <typeparam name="TCandidate">Candidate type accepted by the function.</typeparam>
 /// <typeparam name="TKey">Non-null cache key returned by the function.</typeparam>
-public sealed class DelegateEvaluationCacheKeySelector<TCandidate, TKey> :
+public sealed class DelegateEvaluationCacheKeySelector<TCandidate, TKey> : // Keep the state and operations for DelegateEvaluationCacheKeySelector together.
     IEvaluationCacheKeySelector<TCandidate, TKey> // Provide the IEvaluationCacheKeySelector<TCandidate, TKey> contract through this implementation.
     where TKey : notnull // Require TKey to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for DelegateEvaluationCacheKeySelector within this type.

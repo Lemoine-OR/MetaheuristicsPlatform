@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Callbacks; // Keep the following types in the M
 /// Receives standardized optimization events.
 /// </summary>
 /// <typeparam name="TSolution">Solution representation.</typeparam>
-public interface IOptimizationCallback<TSolution>
+public interface IOptimizationCallback<TSolution> // Define the contract that implementations of IOptimizationCallback must supply.
 { // Keep the implementation and owned state for IOptimizationCallback within this type.
     /// <summary>
     /// Gets the event types consumed by this callback.

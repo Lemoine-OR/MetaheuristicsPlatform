@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.TS; // Keep tabu search policies and
 /// repetition lookup remains approximately constant-time as the trajectory grows. This class
 /// implements the hash-table alternative with expected O(1) observation.
 /// </remarks>
-public sealed class ConfigurationRepetitionMemory
+public sealed class ConfigurationRepetitionMemory // Keep the state and operations for ConfigurationRepetitionMemory together.
 { // Keep the implementation and owned state for ConfigurationRepetitionMemory within this type.
     private readonly Dictionary<ulong, Entry> _entries; // Keep the entries as state owned by this type.
 
@@ -72,9 +72,9 @@ public sealed class ConfigurationRepetitionMemory
     /// <summary>Discards the stored observations and resets the memory.</summary>
     public void Clear() => _entries.Clear(); // Discards the stored observations and resets the memory.
 
-    private readonly struct Entry
+    private readonly struct Entry // Carry the values associated with Entry in a value type.
     { // Keep the implementation and owned state for Entry within this type.
-        public Entry(long lastIteration, long visitCount)
+        public Entry(long lastIteration, long visitCount) // Initialize a Entry with the state supplied by its caller.
         { // Establish the initial state of Entry.
             LastIteration = lastIteration; // Set the last iteration for later work on this path.
             VisitCount = visitCount; // Set the visit count for later work on this path.

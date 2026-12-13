@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Trajectory.Acceptance; // Keep the following ty
 /// <param name="CurrentObjective">Objective of the current search state.</param>
 /// <param name="CandidateObjective">Objective of the proposed candidate.</param>
 /// <param name="BestObjective">Best objective observed by the run at this checkpoint.</param>
-public readonly record struct TrajectoryAcceptanceContext(
+public readonly record struct TrajectoryAcceptanceContext( // Keep the supplied values together in the TrajectoryAcceptanceContext record.
     OptimizationSense Sense, // Direction used to compare objective values.
     long Iteration, // Iteration index recorded at the checkpoint.
     double CurrentObjective, // Objective of the current search state.

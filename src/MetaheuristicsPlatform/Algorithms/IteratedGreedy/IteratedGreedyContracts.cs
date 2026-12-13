@@ -7,7 +7,7 @@ namespace MetaheuristicsPlatform.Algorithms.IteratedGreedy; // Keep the followin
 /// Partially destroys an owned complete solution and returns the information required
 /// to reconstruct it. The partially destroyed solution is never evaluated by the core.
 /// </summary>
-public interface IIteratedGreedyDestruction<TSolution,TRemoved>
+public interface IIteratedGreedyDestruction<TSolution,TRemoved> // Define the contract that implementations of IIteratedGreedyDestruction must supply.
 { // Keep the implementation and owned state for IIteratedGreedyDestruction within this type.
     /// <summary>Removes selected components as part of the destruction phase.</summary>
     /// <param name="partialSolution">Partial solution passed to the operation.</param>
@@ -26,7 +26,7 @@ public interface IIteratedGreedyDestruction<TSolution,TRemoved>
 /// Reconstructs a complete solution from a partially destroyed owned solution and the
 /// removed-component state returned by the destruction operator.
 /// </summary>
-public interface IIteratedGreedyConstruction<TSolution,TRemoved>
+public interface IIteratedGreedyConstruction<TSolution,TRemoved> // Define the contract that implementations of IIteratedGreedyConstruction must supply.
 { // Keep the implementation and owned state for IIteratedGreedyConstruction within this type.
     /// <summary>Reconstructs a full solution after destruction.</summary>
     /// <param name="partialSolution">Partial solution passed to the operation.</param>
@@ -48,7 +48,7 @@ public interface IIteratedGreedyConstruction<TSolution,TRemoved>
 /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
 /// <param name="random">Run-owned random source available to the operation.</param>
 /// <returns>The components removed during destruction.</returns>
-public delegate TRemoved IteratedGreedyDestructionDelegate<TSolution,TRemoved>(
+public delegate TRemoved IteratedGreedyDestructionDelegate<TSolution,TRemoved>( // Declare the input and result contract for IteratedGreedyDestructionDelegate callbacks.
     ref TSolution partialSolution, // The candidate modified during destruction, improvement, or reconstruction.
     int destructionSize, // Number of components requested for removal.
     IOptimizationProblem<TSolution> problem, // Problem supplying the objective and any domain-specific constraints.
@@ -61,14 +61,14 @@ public delegate TRemoved IteratedGreedyDestructionDelegate<TSolution,TRemoved>(
 /// <param name="removedComponents">The removed information available to the reconstruction phase.</param>
 /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
 /// <param name="random">Run-owned random source available to the operation.</param>
-public delegate void IteratedGreedyConstructionDelegate<TSolution,TRemoved>(
+public delegate void IteratedGreedyConstructionDelegate<TSolution,TRemoved>( // Declare the input and result contract for IteratedGreedyConstructionDelegate callbacks.
     ref TSolution partialSolution, // The candidate modified during destruction, improvement, or reconstruction.
     in TRemoved removedComponents, // The removed information available to the reconstruction phase.
     IOptimizationProblem<TSolution> problem, // Problem supplying the objective and any domain-specific constraints.
     IRandomSource random); // Run-owned random source available to the operation.
 
 /// <summary>Delegate-backed Iterated Greedy destruction operator.</summary>
-public sealed class DelegateIteratedGreedyDestruction<TSolution,TRemoved> :
+public sealed class DelegateIteratedGreedyDestruction<TSolution,TRemoved> : // Keep the state and operations for DelegateIteratedGreedyDestruction together.
     IIteratedGreedyDestruction<TSolution,TRemoved> // Provide the IIteratedGreedyDestruction<TSolution,TRemoved> contract through this implementation.
 { // Keep the implementation and owned state for DelegateIteratedGreedyDestruction within this type.
     private readonly IteratedGreedyDestructionDelegate<TSolution,TRemoved> _destruction; // Keep the destruction as state owned by this type.
@@ -97,7 +97,7 @@ public sealed class DelegateIteratedGreedyDestruction<TSolution,TRemoved> :
 } // End the scope of the members that make up DelegateIteratedGreedyDestruction.
 
 /// <summary>Delegate-backed Iterated Greedy reconstruction operator.</summary>
-public sealed class DelegateIteratedGreedyConstruction<TSolution,TRemoved> :
+public sealed class DelegateIteratedGreedyConstruction<TSolution,TRemoved> : // Keep the state and operations for DelegateIteratedGreedyConstruction together.
     IIteratedGreedyConstruction<TSolution,TRemoved> // Provide the IIteratedGreedyConstruction<TSolution,TRemoved> contract through this implementation.
 { // Keep the implementation and owned state for DelegateIteratedGreedyConstruction within this type.
     private readonly IteratedGreedyConstructionDelegate<TSolution,TRemoved> _construction; // Keep the construction as state owned by this type.

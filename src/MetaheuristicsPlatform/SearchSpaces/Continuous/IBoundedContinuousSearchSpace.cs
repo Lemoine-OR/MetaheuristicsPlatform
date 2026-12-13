@@ -5,7 +5,7 @@ namespace MetaheuristicsPlatform.SearchSpaces.Continuous; // Keep the following 
 /// <summary>
 /// Defines a finite-dimensional continuous box-constrained search space.
 /// </summary>
-public interface IBoundedContinuousSearchSpace
+public interface IBoundedContinuousSearchSpace // Define the contract that implementations of IBoundedContinuousSearchSpace must supply.
 { // Keep the implementation and owned state for IBoundedContinuousSearchSpace within this type.
     /// <summary>Gets the number of decision variables.</summary>
     int Dimension { get; } // Gets the number of decision variables.

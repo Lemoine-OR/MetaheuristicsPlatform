@@ -21,16 +21,16 @@ namespace MetaheuristicsPlatform.Algorithms.TA; // Keep the following types in t
 /// Scientific basis: Dueck &amp; Scheuer (1990),
 /// DOI 10.1016/0021-9991(90)90201-B.
 /// </remarks>
-public sealed class ThresholdAcceptingOptimizer<
+public sealed class ThresholdAcceptingOptimizer< // Keep the state and operations for ThresholdAcceptingOptimizer together.
     TSolution, // Keep the implementation generic over TSolution.
     TMove, // Keep the implementation generic over TMove.
     TUndo> : // Keep the implementation generic over TUndo.
-    IMetaheuristic<
+    IMetaheuristic< // Supply the type arguments used by IMetaheuristic.
         TSolution, // Bind IMetaheuristic's generic slot 1 to TSolution.
         ThresholdAcceptingParameters> // Bind IMetaheuristic's generic slot 2 to ThresholdAcceptingParameters.
 { // Keep the implementation and owned state for ThresholdAcceptingOptimizer within this type.
     private readonly IThresholdAcceptingInitialSolutionGenerator<TSolution> // Keep the initial solution generator as state owned by this type.
-        _initialSolutionGenerator;
+        _initialSolutionGenerator; // Retain the initial solution generator within the owning type.
 
     private readonly IStochasticNeighborhood< // Keep the neighborhood as state owned by this type.
         TSolution, // Bind IStochasticNeighborhood's generic slot 1 to TSolution.
@@ -53,9 +53,9 @@ public sealed class ThresholdAcceptingOptimizer<
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public ThresholdAcceptingOptimizer( // Creates the optimizer with the components it will use to execute a run.
         IThresholdAcceptingInitialSolutionGenerator<TSolution> // Generator that supplies the initial solution for a run.
-            initialSolutionGenerator,
+            initialSolutionGenerator, // Initialize a ThresholdAcceptingOptimizer with the state supplied by its caller.
         IStochasticNeighborhood<TSolution, TMove> // Neighborhood used to produce moves from the current solution.
-            neighborhood,
+            neighborhood, // Initialize a ThresholdAcceptingOptimizer with the state supplied by its caller.
         IReversibleMoveOperator< // Operator responsible for applying a proposed move.
             TSolution, // Operator responsible for applying a proposed move.
             TMove, // Operator responsible for applying a proposed move.
@@ -120,7 +120,7 @@ public sealed class ThresholdAcceptingOptimizer<
     /// <summary>Creates the default configuration for this optimizer.</summary>
     /// <returns>Algorithm-specific parameters initialized with this implementation's defaults.</returns>
     public ThresholdAcceptingParameters // Expose the default configuration separately from the active run.
-        CreateDefaultParameters() =>
+        CreateDefaultParameters() => // Expose the result of create default parameters through the ThresholdAcceptingParameters contract.
         new(); // Start with a freshly constructed value using its default configuration.
 
     /// <summary>Runs this optimizer against the supplied problem using the configured search and stopping policies.</summary>
@@ -184,7 +184,7 @@ public sealed class ThresholdAcceptingOptimizer<
                     problem.Evaluate( // Evaluate this input using the supplied objective contract.
                         candidate), // Supply the candidate solution to the evaluation operation.
                 acceptancePolicy,
-                _deltaEvaluator);
+                _deltaEvaluator); // Finish establishing the local executor before using it below.
 
         var statistics = // Keep the statistics local to the operation that uses it below.
             new TrajectoryStatisticsAccumulator(); // Construct the value used for statistics before invoking its consumers.
@@ -196,31 +196,31 @@ public sealed class ThresholdAcceptingOptimizer<
         var initialState = // Keep the initial state local to the operation that uses it below.
             new ThresholdAcceptingState( // Construct the value used for initial state before invoking its consumers.
                 CurrentObjective: // Set the current objective input explicitly for ThresholdAcceptingState.
-                    double.NaN,
+                    double.NaN, // Supply the ThresholdAcceptingState instance constructed for this argument.
                 BestObjective: // Set the best objective input explicitly for ThresholdAcceptingState.
-                    problem.Sense.WorstValue(),
+                    problem.Sense.WorstValue(), // Supply the ThresholdAcceptingState instance constructed for this argument.
                 Threshold: // Capture the decision threshold in the state snapshot.
-                    threshold,
+                    threshold, // Supply the ThresholdAcceptingState instance constructed for this argument.
                 ThresholdLevel: // Set the threshold level input explicitly for ThresholdAcceptingState.
-                    thresholdLevel,
+                    thresholdLevel, // Supply the ThresholdAcceptingState instance constructed for this argument.
                 TransitionsInCurrentLevel: // Set the transitions in current level input explicitly for ThresholdAcceptingState.
-                    transitionsInLevel,
+                    transitionsInLevel, // Supply the ThresholdAcceptingState instance constructed for this argument.
                 AttemptedTransitions: // Set the attempted transitions input explicitly for ThresholdAcceptingState.
-                    0,
+                    0, // Supply the ThresholdAcceptingState instance constructed for this argument.
                 AcceptedTransitions: // Set the accepted transitions input explicitly for ThresholdAcceptingState.
-                    0,
+                    0, // Supply the ThresholdAcceptingState instance constructed for this argument.
                 ImprovingTransitions: // Set the improving transitions input explicitly for ThresholdAcceptingState.
-                    0,
+                    0, // Supply the ThresholdAcceptingState instance constructed for this argument.
                 EqualTransitions: // Set the equal transitions input explicitly for ThresholdAcceptingState.
-                    0,
+                    0, // Supply the ThresholdAcceptingState instance constructed for this argument.
                 WorseningTransitions: // Set the worsening transitions input explicitly for ThresholdAcceptingState.
-                    0,
+                    0, // Supply the ThresholdAcceptingState instance constructed for this argument.
                 DeltaEvaluations: // Supply the objective-call accounting for this operation or result.
-                    0,
+                    0, // Supply the ThresholdAcceptingState instance constructed for this argument.
                 FullEvaluations: // Supply the objective-call accounting for this operation or result.
-                    0,
+                    0, // Supply the ThresholdAcceptingState instance constructed for this argument.
                 ConsecutiveSamplingFailures: // Set the consecutive sampling failures input explicitly for ThresholdAcceptingState.
-                    0);
+                    0); // Finish establishing the local initial state before using it below.
 
         context.Start( // Publish the initial state before recording iteration progress.
             initialState); // Supply initialState as input 1 to Start.
@@ -253,7 +253,7 @@ public sealed class ThresholdAcceptingOptimizer<
         } // Keep the early return scoped to a positive stop decision.
 
         if (parameters.StopAtMinimumThreshold && // Require all the stated predicates before taking this branch.
-            threshold <= parameters.MinimumThreshold)
+            threshold <= parameters.MinimumThreshold) // Require this additional predicate before entering the guarded branch.
         { // Resolve this case immediately instead of running the rest of the operation.
             return // Return the result produced by Complete directly to the caller.
                 context.Complete( // Compute the value returned to the caller at this exit point.
@@ -351,22 +351,22 @@ public sealed class ThresholdAcceptingOptimizer<
                 var scheduleContext = // Keep the schedule context local to the operation that uses it below.
                     new ThresholdAcceptingScheduleContext( // Construct the value used for schedule context before invoking its consumers.
                         CompletedThresholdLevels: // Set the completed threshold levels input explicitly for ThresholdAcceptingScheduleContext.
-                            thresholdLevel,
+                            thresholdLevel, // Supply the ThresholdAcceptingScheduleContext instance constructed for this argument.
                         AttemptedTransitions: // Set the attempted transitions input explicitly for ThresholdAcceptingScheduleContext.
-                            statistics.Attempts,
+                            statistics.Attempts, // Supply the ThresholdAcceptingScheduleContext instance constructed for this argument.
                         AcceptedTransitions: // Set the accepted transitions input explicitly for ThresholdAcceptingScheduleContext.
-                            statistics.Accepted,
+                            statistics.Accepted, // Supply the ThresholdAcceptingScheduleContext instance constructed for this argument.
                         InitialThreshold: // Use the configured initial threshold for this operation.
-                            parameters.InitialThreshold,
+                            parameters.InitialThreshold, // Supply the ThresholdAcceptingScheduleContext instance constructed for this argument.
                         CurrentThreshold: // Pass the decision threshold to ThresholdAcceptingScheduleContext.
-                            threshold);
+                            threshold); // Finish establishing the local schedule context before using it below.
 
                 double nextThreshold = // Keep the next threshold local to the operation that uses it below.
                     thresholdSchedule.GetNextThreshold( // Compute next threshold from the inputs supplied in the following call.
                         in scheduleContext); // Pass scheduleContext by read-only reference to GetNextThreshold.
 
                 if (!double.IsFinite(nextThreshold) || // Reject the invalid input or state before the remaining operation can use it.
-                    nextThreshold < 0.0)
+                    nextThreshold < 0.0) // Allow this final alternative to satisfy the branch condition.
                 { // Reject values that fail the numeric validity check before further arithmetic.
                     throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                         "The Threshold Accepting schedule returned a non-finite or negative threshold."); // Supply this fixed value at argument 1 of InvalidOperationException.

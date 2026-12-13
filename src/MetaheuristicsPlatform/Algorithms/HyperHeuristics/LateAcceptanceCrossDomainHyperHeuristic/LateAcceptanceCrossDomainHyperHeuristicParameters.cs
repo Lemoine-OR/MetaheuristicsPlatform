@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.LateAcceptanceCrossDomainHyperHeuristic; // Keep the following types in the MetaheuristicsPlatform.Algorithms.HyperHeuristics.LateAcceptanceCrossDomainHyperHeuristic namespace.
 
 /// <summary>Defines the settings passed to the Late Acceptance Cross Domain Hyper Heuristic implementation.</summary>
-public sealed class LateAcceptanceCrossDomainHyperHeuristicParameters : IMetaheuristicParameters
+public sealed class LateAcceptanceCrossDomainHyperHeuristicParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through LateAcceptanceCrossDomainHyperHeuristicParameters.
 { // Keep the implementation and owned state for LateAcceptanceCrossDomainHyperHeuristicParameters within this type.
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 400; // Expose the iteration budget used by the search loop.

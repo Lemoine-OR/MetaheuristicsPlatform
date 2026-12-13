@@ -6,7 +6,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Social; // Keep the following ty
 /// Computes the stochastic attraction contribution for one particle.
 /// The caller owns and reuses the destination buffer.
 /// </summary>
-public interface IPsoInfluencePolicy
+public interface IPsoInfluencePolicy // Define the contract that implementations of IPsoInfluencePolicy must supply.
 { // Keep the implementation and owned state for IPsoInfluencePolicy within this type.
     /// <summary>Metadata used to identify and classify the implementation.</summary>
     PsoInfluenceDescriptor Descriptor { get; } // Metadata used to identify and classify the implementation.

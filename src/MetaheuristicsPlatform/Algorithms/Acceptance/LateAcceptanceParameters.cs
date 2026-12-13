@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.Acceptance; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Acceptance namespace.
 
 /// <summary>Defines the settings passed to the Late Acceptance implementation.</summary>
-public sealed class LateAcceptanceParameters : IMetaheuristicParameters
+public sealed class LateAcceptanceParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through LateAcceptanceParameters.
 { // Keep the implementation and owned state for LateAcceptanceParameters within this type.
     /// <summary>
     /// Number of objective values retained in the circular late-acceptance history.

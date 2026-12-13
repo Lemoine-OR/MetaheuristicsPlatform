@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Evaluation.Caching; // Keep the following types
 /// <typeparam name="TCandidate">Search representation submitted to evaluation.</typeparam>
 /// <typeparam name="TSolution">Decoded solution stored in each cached outcome.</typeparam>
 /// <typeparam name="TKey">Non-null identity used to compare candidates for reuse.</typeparam>
-public sealed class CachedEvaluationPipeline<TCandidate, TSolution, TKey> :
+public sealed class CachedEvaluationPipeline<TCandidate, TSolution, TKey> : // Keep the state and operations for CachedEvaluationPipeline together.
     IEvaluationPipeline<TCandidate, TSolution> // Provide the IEvaluationPipeline<TCandidate, TSolution> contract through this implementation.
     where TKey : notnull // Require TKey to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for CachedEvaluationPipeline within this type.
@@ -81,7 +81,7 @@ public sealed class CachedEvaluationPipeline<TCandidate, TSolution, TKey> :
 
     /// <summary>Gets the evaluation scheduling characteristics declared by the underlying pipeline.</summary>
     public EvaluationCharacteristics // Expose the evaluation characteristics through this member.
-        EvaluationCharacteristics =>
+        EvaluationCharacteristics => // Expose the evaluation characteristics value through the expression below.
         _inner.EvaluationCharacteristics; // Resolve the value returned as the evaluation characteristics.
 
     /// <summary>Gets the current count reported by the configured cache.</summary>
@@ -112,11 +112,11 @@ public sealed class CachedEvaluationPipeline<TCandidate, TSolution, TKey> :
             _cache.GetOrAdd( // Compute lookup from the inputs supplied in the following call.
                 key, // Supply key as input 1 to GetOrAdd.
                 _ => // Supply a callback that the enclosing operation invokes with its current input.
-                    EvaluateAndSnapshot(
+                    EvaluateAndSnapshot( // Supply the final input to EvaluateAndSnapshot before using its outcome.
                         inputCandidate, // Supply inputCandidate as input 1 to EvaluateAndSnapshot.
                         cancellationToken)); // Supply the caller's cancellation signal to the evaluation operation.
 
-        if (lookup.IsHit)
+        if (lookup.IsHit) // Use the completed condition to select whether this branch may proceed.
         { // Keep the work that requires this condition separate from its alternative.
             _metricsSink?.RecordCacheHit();
         } // Finish the selected case before the common continuation.
@@ -129,7 +129,7 @@ public sealed class CachedEvaluationPipeline<TCandidate, TSolution, TKey> :
             lookup.Value; // Read the current value into the local entry.
 
         // Replay feedback using a fresh clone so caller edits cannot mutate the stored candidate.
-        if (entry.HasCandidateSnapshot)
+        if (entry.HasCandidateSnapshot) // Use the completed condition to select whether this branch may proceed.
         { // Keep the work that depends on this condition within the guarded path.
             candidate = // Update the candidate solution for the current search step.
                 _candidateCloner!.Clone( // Capture a copy for use independently of subsequent updates.
@@ -153,8 +153,8 @@ public sealed class CachedEvaluationPipeline<TCandidate, TSolution, TKey> :
     public void ClearCache() => // Invokes the configured cache's clear operation.
         _cache.Clear(); // Discard the previous contents before this storage is reused.
 
-    private EvaluationCacheEntry<TCandidate, TSolution>
-        EvaluateAndSnapshot(
+    private EvaluationCacheEntry<TCandidate, TSolution> // Complete the type arguments selected for EvaluationCacheEntry.
+        EvaluateAndSnapshot( // Expose the result of evaluate and snapshot through the EvaluationCacheEntry<TCandidate, TSolution> contract.
             TCandidate inputCandidate, // Receive the input candidate through the TCandidate contract.
             CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
     { // Keep the evaluation state and temporary results scoped to this call.

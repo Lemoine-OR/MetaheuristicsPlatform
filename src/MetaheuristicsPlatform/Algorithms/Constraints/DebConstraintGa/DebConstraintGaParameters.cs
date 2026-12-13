@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.Constraints.DebConstraintGa; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Constraints.DebConstraintGa namespace.
 
 /// <summary>Defines the settings passed to the Deb Constraint Ga implementation.</summary>
-public sealed class DebConstraintGaParameters : IMetaheuristicParameters
+public sealed class DebConstraintGaParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through DebConstraintGaParameters.
 { // Keep the implementation and owned state for DebConstraintGaParameters within this type.
     /// <summary>Gets the configured population size for the search.</summary>
     public int PopulationSize { get; init; } = 60; // Pass the configured population budget to the algorithm.

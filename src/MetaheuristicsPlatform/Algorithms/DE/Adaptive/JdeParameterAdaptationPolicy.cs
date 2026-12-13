@@ -22,7 +22,7 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Keep adaptive differ
 /// IEEE Transactions on Evolutionary Computation 10(6), 646-657, 2006.
 /// DOI: 10.1109/TEVC.2006.872133.
 /// </remarks>
-public sealed class JdeParameterAdaptationPolicy :
+public sealed class JdeParameterAdaptationPolicy : // Keep the state and operations for JdeParameterAdaptationPolicy together.
     IDeParameterAdaptationPolicy // Provide the IDeParameterAdaptationPolicy contract through this implementation.
 { // Keep the implementation and owned state for JdeParameterAdaptationPolicy within this type.
     private readonly DeControlParameters _initialParameters; // Keep the initial parameters as state owned by this type.
@@ -52,7 +52,7 @@ public sealed class JdeParameterAdaptationPolicy :
 
         if (!double.IsFinite( // Reject the invalid input or state before the remaining operation can use it.
                 differentialWeightLowerBound) || // Supply differentialWeightLowerBound as input 1 to IsFinite.
-            differentialWeightLowerBound <= 0.0)
+            differentialWeightLowerBound <= 0.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(differentialWeightLowerBound)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
@@ -60,7 +60,7 @@ public sealed class JdeParameterAdaptationPolicy :
 
         if (!double.IsFinite( // Reject the invalid input or state before the remaining operation can use it.
                 differentialWeightRange) || // Supply differentialWeightRange as input 1 to IsFinite.
-            differentialWeightRange <= 0.0)
+            differentialWeightRange <= 0.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(differentialWeightRange)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
@@ -252,7 +252,7 @@ public sealed class JdeParameterAdaptationPolicy :
                     nameof(feedback)); // Use the value computed by nameof as an input to ArgumentException.
             } // Continue into the operation only when the guard permits it.
 
-            if (item.Accepted)
+            if (item.Accepted) // Use the completed condition to select whether this branch may proceed.
             { // Keep the work that depends on this condition within the guarded path.
                 buffers.AcceptTrial( // Perform the accept trial operation before continuing with this path.
                     target); // Pass the target candidate index to AcceptTrial.
@@ -265,8 +265,8 @@ public sealed class JdeParameterAdaptationPolicy :
         string parameterName) // Receive the parameter name through the string contract.
     { // Check the preconditions handled by ValidateProbability.
         if (!double.IsFinite(value) || // Reject the invalid input or state before the remaining operation can use it.
-            value < 0.0 ||
-            value > 1.0)
+            value < 0.0 || // Allow this condition as an alternative to the preceding predicate.
+            value > 1.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 parameterName); // Supply parameterName as input 1 to ArgumentOutOfRangeException.
@@ -278,7 +278,7 @@ public sealed class JdeParameterAdaptationPolicy :
         int activePopulationSize) // Use the caller's active population size to scope this operation.
     { // Check the preconditions handled by ValidateActivePopulation.
         if (activePopulationSize <= 0 || // Reject the invalid input or state before the remaining operation can use it.
-            activePopulationSize > buffers.Capacity)
+            activePopulationSize > buffers.Capacity) // Allow this final alternative to satisfy the branch condition.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(activePopulationSize)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.

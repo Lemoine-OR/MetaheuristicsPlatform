@@ -6,7 +6,7 @@ namespace MetaheuristicsPlatform.Algorithms.DE.State; // Keep the following type
 /// <param name="MutationStrategy">Mutation strategy recorded for this iteration.</param>
 /// <param name="CrossoverStrategy">Crossover strategy recorded for this iteration.</param>
 /// <param name="AcceptedTrials">Number of differential evolution trials accepted by selection.</param>
-public readonly record struct DeIterationState(
+public readonly record struct DeIterationState( // Keep the supplied values together in the DeIterationState record.
     int PopulationSize, // Number of candidates recorded in the population.
     int Dimension, // Number of coordinates in the candidate representation.
     DeMutationStrategy MutationStrategy, // Mutation strategy recorded for this iteration.

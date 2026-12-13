@@ -22,7 +22,7 @@ public class PsoParallelCrossoverBenchmarks // Keep the benchmark operation with
     private PsoParameters _parallel = null!; // Retain the fixture's parallel for use across its operations.
 
     [Params(48, 56, 64, 80, 96, 112, 128)] // Measure separate cases for the supplied parameter values.
-    public int SwarmSize { get; set; }
+    public int SwarmSize { get; set; } // Expose the swarm size through the declared property accessors.
 
     public int Dimension => 32; // Expose the dimension through this member.
 
@@ -64,11 +64,11 @@ public class PsoParallelCrossoverBenchmarks // Keep the benchmark operation with
     } // Leave the timed benchmark with its prepared inputs.
 
     [Benchmark(Baseline = true)] // Use this workload as the benchmark ratio reference.
-    public OptimizationResult<double[]> Sequential() =>
+    public OptimizationResult<double[]> Sequential() => // Expose the result of sequential through the OptimizationResult<double[]> contract.
         Run(_sequential); // Execute the configured operation with the inputs provided here.
 
     [Benchmark] // Include this operation in the benchmark workload.
-    public OptimizationResult<double[]> Parallel() =>
+    public OptimizationResult<double[]> Parallel() => // Expose the result of parallel through the OptimizationResult<double[]> contract.
         Run(_parallel); // Execute the configured operation with the inputs provided here.
 
     private PsoParameters Create(PsoExecutionMode mode) => // Construct the  consumed by the caller.
@@ -90,7 +90,7 @@ public class PsoParallelCrossoverBenchmarks // Keep the benchmark operation with
             } // Finish setting the selected fields before passing the constructed object onward.
         }; // Keep the completed fixture settings together as one input.
 
-    private OptimizationResult<double[]> Run(PsoParameters parameters) =>
+    private OptimizationResult<double[]> Run(PsoParameters parameters) => // Run the scenario with the fixture inputs and report its observed result.
         _optimizer.Optimize( // Run the configured optimizer against the supplied problem.
             _problem, // Supply the objective, search space, and optimization sense for this run.
             parameters, // Apply the method-specific configuration selected by the caller.

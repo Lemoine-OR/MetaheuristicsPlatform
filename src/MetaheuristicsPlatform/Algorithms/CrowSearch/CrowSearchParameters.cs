@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.CrowSearch; // Keep the following types in the MetaheuristicsPlatform.Algorithms.CrowSearch namespace.
 
 /// <summary>Defines the settings passed to the Crow Search implementation.</summary>
-public sealed class CrowSearchParameters : IMetaheuristicParameters
+public sealed class CrowSearchParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through CrowSearchParameters.
 { // Keep the implementation and owned state for CrowSearchParameters within this type.
     /// <summary>Gets the configured population size for the search.</summary>
     public int PopulationSize { get; init; } = 20; // Pass the configured population budget to the algorithm.

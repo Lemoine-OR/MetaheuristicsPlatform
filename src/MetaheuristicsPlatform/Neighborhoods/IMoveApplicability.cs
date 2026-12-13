@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Neighborhoods; // Keep the following types in t
 /// Optional applicability predicate for neighborhoods that can cheaply reject a move
 /// before application or evaluation.
 /// </summary>
-public interface IMoveApplicability<TSolution, TMove>
+public interface IMoveApplicability<TSolution, TMove> // Define the contract that implementations of IMoveApplicability must supply.
 { // Keep the implementation and owned state for IMoveApplicability within this type.
     /// <summary>Checks whether the given move can be applied to the supplied solution.</summary>
     /// <param name="solution">Solution passed to the operation.</param>

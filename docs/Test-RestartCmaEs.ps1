@@ -26,7 +26,7 @@ if ([version]([string]$version.version) -lt [version]"0.48.0") { # Check the rep
     throw "Restart CMA-ES validation: expected repository version 0.48.0 or later." # Report that the repository version does not meet the validation requirement.
 } # Continue only for a repository version supported by this check.
 
-foreach ($relative in @(
+foreach ($relative in @( # Gather the selected values as an array, even when there are zero or one results.
     "src\MetaheuristicsPlatform\Algorithms\CMAES\RestartCmaEsKernel.cs", # Identify the source or generated artifact consumed by this operation.
     "src\MetaheuristicsPlatform\Algorithms\CMAES\RestartCmaEsParameters.cs", # Identify the source or generated artifact consumed by this operation.
     "src\MetaheuristicsPlatform\Algorithms\CMAES\RestartCmaEsState.cs", # Identify the source or generated artifact consumed by this operation.
@@ -55,13 +55,13 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "largeBudget <= smallBudget", # Keep this text entry in the order expected by its consumer.
     "uniform *", # Keep this text entry in the order expected by its consumer.
     "sigma0 *" # Keep this text entry in the order expected by its consumer.
-)) {
+)) { # Finish establishing the input list before visiting its entries.
     if (-not $kernel.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Restart CMA-ES validation: kernel is missing '$marker'." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
-if (($kernel.Split(
+if (($kernel.Split( # Choose this case from the comparison with the expected value.
         [string[]]@("new OptimizationContext<double[]>"), # Pass this argument to Split as part of the current transformation.
         [System.StringSplitOptions]::None).Count - 1) -ne 1) { # Pass this argument to Split as part of the current transformation.
     throw "Restart CMA-ES validation: exactly one global OptimizationContext must be created." # Fail when the result count does not meet the contract.
@@ -71,14 +71,14 @@ $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     (Read-Utf8 "docs\cma-es-component-catalog.json") | # Compute the value assigned to the catalog.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
-foreach ($id in @(
+foreach ($id in @( # Gather the selected values as an array, even when there are zero or one results.
     "cma.restart.ipop", # Keep this text entry in the order expected by its consumer.
     "cma.restart.bipop" # Keep this text entry in the order expected by its consumer.
 )) { # Finish collecting the input list before processing its entries.
     $entry = # Select the catalog entry associated with this documentation target.
         @($catalog.entries | Where-Object { [string]$_.id -eq $id }) # Compute the value assigned to the entry.
 
-    if ($entry.Count -ne 1 -or
+    if ($entry.Count -ne 1 -or # Choose this case from the comparison with the expected value.
         [string]$entry[0].status -ne "implemented" -or # Allow this alternative to satisfy the check.
         [string]$entry[0].formulaMode -ne "math" -or # Allow this alternative to satisfy the check.
         [string]::IsNullOrWhiteSpace([string]$entry[0].doi)) { # Run the IsNullOrWhiteSpace operation using the supplied arguments.
@@ -95,13 +95,13 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "GlobalEvaluationBudgetNeverOvershootsAcrossRestarts", # Keep this text entry in the order expected by its consumer.
     "BipopIsDeterministicForSameSeed", # Keep this text entry in the order expected by its consumer.
     "RestartIdsAreRegisteredByFactory" # Keep this text entry in the order expected by its consumer.
-)) {
+)) { # Finish establishing the input list before visiting its entries.
     if (-not $tests.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Restart CMA-ES validation: focused test '$marker' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
-foreach ($pageRelative in @(
+foreach ($pageRelative in @( # Gather the selected values as an array, even when there are zero or one results.
     "docs\pages\algorithms\ipop-cma-es-auger-hansen-2005.md", # Identify the source or generated artifact consumed by this operation.
     "docs\pages\algorithms\bipop-cma-es-hansen-2009.md" # Identify the source or generated artifact consumed by this operation.
 )) { # Finish collecting the input list before processing its entries.

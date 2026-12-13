@@ -20,7 +20,7 @@ public class PsoOptimizerBenchmarks // Keep the benchmark operation with the reu
     public int Dimension { get; set; } // Allow the benchmark runner to set the representation dimension for each case.
 
     [Params(40, 256)] // Measure separate cases for the supplied parameter values.
-    public int SwarmSize { get; set; }
+    public int SwarmSize { get; set; } // Expose the swarm size through the declared property accessors.
 
     [GlobalSetup] // Prepare fixture state outside the timed benchmark iterations.
     public void Setup() // Prepare reusable input outside the measured workload.
@@ -54,14 +54,14 @@ public class PsoOptimizerBenchmarks // Keep the benchmark operation with the reu
     } // Leave the timed benchmark with its prepared inputs.
 
     [Benchmark(Baseline = true)] // Use this workload as the benchmark ratio reference.
-    public OptimizationResult<double[]> SequentialCanonical() =>
+    public OptimizationResult<double[]> SequentialCanonical() => // Expose the result of sequential canonical through the OptimizationResult<double[]> contract.
         Run(PsoExecutionMode.Sequential); // Execute the configured operation with the inputs provided here.
 
     [Benchmark] // Include this operation in the benchmark workload.
-    public OptimizationResult<double[]> ParallelCanonical() =>
+    public OptimizationResult<double[]> ParallelCanonical() => // Expose the result of parallel canonical through the OptimizationResult<double[]> contract.
         Run(PsoExecutionMode.Parallel); // Execute the configured operation with the inputs provided here.
 
-    private OptimizationResult<double[]> Run(
+    private OptimizationResult<double[]> Run( // Run the scenario with the fixture inputs and report its observed result.
         PsoExecutionMode mode) // Receive the mode through the PsoExecutionMode contract.
     { // Prepare the local state needed to produce the result of Run.
         var parameters = // Collect the settings used to define this fixture's search behavior.

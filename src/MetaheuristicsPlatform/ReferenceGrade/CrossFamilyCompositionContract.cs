@@ -23,7 +23,7 @@ public enum ReferenceCompositionRole // Identifies the responsibility of an algo
 /// <param name="NodeId">Identifier of the node within the composition graph.</param>
 /// <param name="StableAlgorithmId">Catalog identifier of the algorithm associated with the node.</param>
 /// <param name="Role">Role assigned to the node in the composition.</param>
-public sealed record ReferenceCompositionNode(
+public sealed record ReferenceCompositionNode( // Keep the supplied values together in the ReferenceCompositionNode record.
     string NodeId, // Identifier of the node within the composition graph.
     string StableAlgorithmId, // Catalog identifier of the algorithm associated with the node.
     ReferenceCompositionRole Role); // Role assigned to the node in the composition.
@@ -31,7 +31,7 @@ public sealed record ReferenceCompositionNode(
 /// <summary>Represents a directed connection between composition nodes.</summary>
 /// <param name="FromNodeId">Identifier of the edge&apos;s source node.</param>
 /// <param name="ToNodeId">Identifier of the edge&apos;s destination node.</param>
-public sealed record ReferenceCompositionEdge(
+public sealed record ReferenceCompositionEdge( // Keep the supplied values together in the ReferenceCompositionEdge record.
     string FromNodeId, // Identifier of the edge's source node.
     string ToNodeId); // Identifier of the edge's destination node.
 
@@ -67,7 +67,7 @@ public sealed class CrossFamilyCompositionContract // Describes a directed compo
                 "A reference composition requires at least one node."); // Supply this fixed value at argument 1 of ArgumentException.
 
         if (Nodes.Any(x => // Reject the invalid input or state before the remaining operation can use it.
-                string.IsNullOrWhiteSpace(x.NodeId) ||
+                string.IsNullOrWhiteSpace(x.NodeId) || // Allow this condition as an alternative to the preceding predicate.
                 string.IsNullOrWhiteSpace(x.StableAlgorithmId))) // Allow this alternative condition to satisfy the check.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Composition node identities must not be empty."); // Supply this fixed value at argument 1 of ArgumentException.
@@ -93,8 +93,8 @@ public sealed class CrossFamilyCompositionContract // Describes a directed compo
             Visit(id, graph, visiting, visited); // Perform the visit operation before continuing with this path.
     } // Return normally once the applicable validation checks have passed.
 
-    private static void Visit(
-        string id,
+    private static void Visit( // Perform visit using the supplied inputs.
+        string id, // Perform visit using the supplied inputs.
         IReadOnlyDictionary<string, List<string>> graph, // Receive the graph through the IReadOnlyDictionary<string, List<string>> contract.
         HashSet<string> visiting, // Receive the visiting through the HashSet<string> contract.
         HashSet<string> visited) // Receive the visited through the HashSet<string> contract.

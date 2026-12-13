@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.Constructive; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Constructive namespace.
 
 /// <summary>Parameters for GRASP with elite-memory path relinking.</summary>
-public sealed class GraspPathRelinkingParameters : IMetaheuristicParameters
+public sealed class GraspPathRelinkingParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through GraspPathRelinkingParameters.
 { // Keep the implementation and owned state for GraspPathRelinkingParameters within this type.
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; set; } = 100; // Expose the iteration budget used by the search loop.
@@ -30,12 +30,12 @@ public sealed class GraspPathRelinkingParameters : IMetaheuristicParameters
     /// <summary>Gets the configured path direction for the search.</summary>
     /// <remarks>The property initializer supplies <c>PathRelinkingDirectionStrategy.Forward</c>.</remarks>
     public PathRelinkingDirectionStrategy PathDirection { get; set; } = // Expose the path direction through this member.
-        PathRelinkingDirectionStrategy.Forward;
+        PathRelinkingDirectionStrategy.Forward; // Expose the path direction through the property's declared accessors.
 
     /// <summary>Gets the configured path move selection for the search.</summary>
     /// <remarks>The property initializer supplies <c>PathRelinkingMoveSelectionStrategy.Greedy</c>.</remarks>
     public PathRelinkingMoveSelectionStrategy PathMoveSelection { get; set; } = // Expose the path move selection through this member.
-        PathRelinkingMoveSelectionStrategy.Greedy;
+        PathRelinkingMoveSelectionStrategy.Greedy; // Expose the path move selection through the property's declared accessors.
 
     /// <summary>Gets the configured path fraction for the search.</summary>
     /// <remarks>The property initializer supplies <c>1.0</c>.</remarks>
@@ -68,14 +68,14 @@ public sealed class GraspPathRelinkingParameters : IMetaheuristicParameters
     /// the two complete traversals required by back-and-forward path relinking.
     /// </summary>
     public PathRelinkingDirectionStrategy EvolutionaryPathDirection { get; set; } = // Expose the evolutionary path direction through this member.
-        PathRelinkingDirectionStrategy.Mixed;
+        PathRelinkingDirectionStrategy.Mixed; // Expose the evolutionary path direction through the property's declared accessors.
 
     /// <summary>
     /// Randomized adaptive selection is the default to avoid deterministic replay when
     /// elite pairs recur across evolutionary intensification.
     /// </summary>
     public PathRelinkingMoveSelectionStrategy EvolutionaryPathMoveSelection { get; set; } = // Expose the evolutionary path move selection through this member.
-        PathRelinkingMoveSelectionStrategy.GreedyRandomizedAdaptive;
+        PathRelinkingMoveSelectionStrategy.GreedyRandomizedAdaptive; // Expose the evolutionary path move selection through the property's declared accessors.
 
     /// <summary>Gets the configured evolutionary path fraction for the search.</summary>
     /// <remarks>The property initializer supplies <c>1.0</c>.</remarks>
@@ -146,7 +146,7 @@ public sealed class GraspPathRelinkingParameters : IMetaheuristicParameters
             throw new ArgumentOutOfRangeException(nameof(MaximumEvolutionaryPathSteps)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
-        CreatePathRelinkingExecutionOptions().Validate();
-        CreateEvolutionaryPathRelinkingExecutionOptions().Validate();
+        CreatePathRelinkingExecutionOptions().Validate(); // Apply Validate at this point before continuing.
+        CreateEvolutionaryPathRelinkingExecutionOptions().Validate(); // Apply Validate at this point before continuing.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up GraspPathRelinkingParameters.

@@ -13,7 +13,7 @@ namespace MetaheuristicsPlatform.Algorithms.Acceptance; // Keep the following ty
 /// <param name="DeltaEvaluations">Number of evaluations attributed to the delta path.</param>
 /// <param name="FullEvaluations">Number of evaluations attributed to the full evaluation path.</param>
 /// <param name="ConsecutiveSamplingFailures">Number of successive neighborhood samples that supplied no move.</param>
-public readonly record struct GreatDelugeState(
+public readonly record struct GreatDelugeState( // Keep the supplied values together in the GreatDelugeState record.
     double CurrentObjective, // Objective of the current search state.
     double BestObjective, // Best objective observed by the run at this checkpoint.
     double WaterLevel, // Acceptance level currently used by Great Deluge.

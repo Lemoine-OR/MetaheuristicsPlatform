@@ -12,7 +12,7 @@ namespace MetaheuristicsPlatform.ReferenceGrade; // Keep the following types in 
 /// <param name="DatasetFingerprint">Fingerprint of the recorded dataset.</param>
 /// <param name="ProvenanceFingerprint">Canonical fingerprint of the scientific provenance record.</param>
 /// <param name="RuntimeId">Identifier of the runtime associated with the run.</param>
-public sealed record ReproducibilityManifest(
+public sealed record ReproducibilityManifest( // Keep the supplied values together in the ReproducibilityManifest record.
     string AlgorithmId, // Stable identifier of the algorithm associated with the record.
     string LibraryVersion, // Library version associated with the record.
     ulong Seed, // Seed recorded for the optimization run.
@@ -40,13 +40,13 @@ public sealed record ReproducibilityManifest(
 
         var canonical = new SortedDictionary<string, string>(StringComparer.Ordinal) // Keep the canonical local to the operation that uses it below.
         { // Supply the configuration values before the constructed object is used.
-            ["algorithmId"] = AlgorithmId.Trim(),
-            ["datasetFingerprint"] = DatasetFingerprint.Trim(),
-            ["libraryVersion"] = LibraryVersion.Trim(),
-            ["parameterFingerprint"] = ParameterFingerprint.Trim(),
-            ["provenanceFingerprint"] = ProvenanceFingerprint.Trim(),
-            ["runtimeId"] = RuntimeId.Trim(),
-            ["seed"] = Seed.ToString(System.Globalization.CultureInfo.InvariantCulture)
+            ["algorithmId"] = AlgorithmId.Trim(), // Set this named entry before the object is used by subsequent operations.
+            ["datasetFingerprint"] = DatasetFingerprint.Trim(), // Set this named entry before the object is used by subsequent operations.
+            ["libraryVersion"] = LibraryVersion.Trim(), // Set this named entry before the object is used by subsequent operations.
+            ["parameterFingerprint"] = ParameterFingerprint.Trim(), // Set this named entry before the object is used by subsequent operations.
+            ["provenanceFingerprint"] = ProvenanceFingerprint.Trim(), // Set this named entry before the object is used by subsequent operations.
+            ["runtimeId"] = RuntimeId.Trim(), // Set this named entry before the object is used by subsequent operations.
+            ["seed"] = Seed.ToString(System.Globalization.CultureInfo.InvariantCulture) // Supply the final input to ToString before using its outcome.
         }; // Complete the initialized value before exposing it to subsequent work.
 
         byte[] payload = // Keep the payload local to the operation that uses it below.
@@ -57,7 +57,7 @@ public sealed record ReproducibilityManifest(
             .ToLowerInvariant(); // Read or invoke the to lower invariant member on the value produced above.
     } // End CanonicalFingerprint after resolving its result or failure path.
 
-    private static void Require(string value, string name)
+    private static void Require(string value, string name) // Perform require using the supplied inputs.
     { // Limit intermediate state for Require to the current operation.
         if (string.IsNullOrWhiteSpace(value)) // Reject the invalid input or state before the remaining operation can use it.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.

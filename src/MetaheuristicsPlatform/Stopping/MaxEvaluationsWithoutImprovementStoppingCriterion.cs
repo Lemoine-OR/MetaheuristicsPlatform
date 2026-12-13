@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Core; // Share the library's common optimization co
 namespace MetaheuristicsPlatform.Stopping; // Keep the following types in the MetaheuristicsPlatform.Stopping namespace.
 
 /// <summary>Stops after a maximum number of objective evaluations without strict best-so-far improvement.</summary>
-public sealed class MaxEvaluationsWithoutImprovementStoppingCriterion : IStoppingCriterion
+public sealed class MaxEvaluationsWithoutImprovementStoppingCriterion : IStoppingCriterion // Provide the IStoppingCriterion contract through MaxEvaluationsWithoutImprovementStoppingCriterion.
 { // Keep the implementation and owned state for MaxEvaluationsWithoutImprovementStoppingCriterion within this type.
     /// <summary>Creates a criterion with a fixed limit for the run.</summary>
     /// <param name="maxEvaluationsWithoutImprovement">Positive number of evaluations to allow since the last strict improvement.</param>
@@ -39,7 +39,7 @@ public sealed class MaxEvaluationsWithoutImprovementStoppingCriterion : IStoppin
         return stagnantEvaluations >= MaxEvaluationsWithoutImprovement // Choose the caller-visible result according to the condition below.
             ? StoppingDecision.Stop( // Use this value when the preceding condition holds.
                 Name, // Supply Name as input 1 to Stop.
-                $"No strict improvement for {stagnantEvaluations} objective evaluations.")
+                $"No strict improvement for {stagnantEvaluations} objective evaluations.") // Supply the final input to Stop before using its outcome.
             : StoppingDecision.Continue(Name); // Use this alternative when the preceding condition fails.
     } // Finish this evaluation path before returning control to the caller.
 } // End the scope of the members that make up MaxEvaluationsWithoutImprovementStoppingCriterion.

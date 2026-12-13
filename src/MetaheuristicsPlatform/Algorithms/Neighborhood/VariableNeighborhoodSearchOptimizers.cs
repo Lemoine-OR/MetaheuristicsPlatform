@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.Neighborhood; // Keep the following 
 /// Standalone Variable Neighborhood Descent (VND) over an ordered sequence of reusable
 /// local-search procedures.
 /// </summary>
-public sealed class VariableNeighborhoodDescentOptimizer<TSolution> :
+public sealed class VariableNeighborhoodDescentOptimizer<TSolution> : // Keep the state and operations for VariableNeighborhoodDescentOptimizer together.
     IMetaheuristic<TSolution, VariableNeighborhoodDescentParameters> // Provide the IMetaheuristic<TSolution, VariableNeighborhoodDescentParameters> contract through this implementation.
 { // Keep the implementation and owned state for VariableNeighborhoodDescentOptimizer within this type.
     private readonly INeighborhoodSearchInitialSolutionGenerator<TSolution> _initialGenerator; // Keep the initial generator as state owned by this type.
@@ -65,7 +65,7 @@ public sealed class VariableNeighborhoodDescentOptimizer<TSolution> :
     public VariableNeighborhoodDescentParameters CreateDefaultParameters() => new(); // Construct the default parameters consumed by the caller.
 
     /// <inheritdoc />
-    public OptimizationResult<TSolution> Optimize(
+    public OptimizationResult<TSolution> Optimize( // Run the configured search using the objective, representation, and controls provided by the caller.
         IOptimizationProblem<TSolution> problem, // Use the problem definition supplied by the caller.
         VariableNeighborhoodDescentParameters parameters, // Use the method-specific settings supplied by the caller.
         ISolutionCloner<TSolution> solutionCloner, // Use the solution snapshot policy supplied by the caller.
@@ -111,12 +111,12 @@ public sealed class VariableNeighborhoodDescentOptimizer<TSolution> :
             solutionCloner, // Pass the solution snapshot policy to Improve.
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
-        if (result.StoppingDecision.ShouldStop)
+        if (result.StoppingDecision.ShouldStop) // Use the configured stopping decision before performing more search work.
         { // Honor the current stop decision before attempting more search work.
             return context.Complete(result.StoppingDecision); // Finalize optimization through the shared context so its accounting is retained.
         } // Keep the termination handling within the positive stop branch.
 
-        if (result.IsLocalOptimum)
+        if (result.IsLocalOptimum) // Use the completed condition to select whether this branch may proceed.
         { // Resolve this case immediately instead of running the rest of the operation.
             return context.Complete( // Finalize the run using the stop decision and state supplied below.
                 StoppingDecision.Stop( // Use the value computed by Stop as an input to Complete.
@@ -136,7 +136,7 @@ public sealed class VariableNeighborhoodDescentOptimizer<TSolution> :
 /// The optimizer systematically changes the shaking neighborhood, applies a reusable
 /// local-search procedure, and restarts at the first neighborhood after a strict improvement.
 /// </summary>
-public sealed class VariableNeighborhoodSearchOptimizer<TSolution> :
+public sealed class VariableNeighborhoodSearchOptimizer<TSolution> : // Keep the state and operations for VariableNeighborhoodSearchOptimizer together.
     IMetaheuristic<TSolution, VariableNeighborhoodSearchParameters> // Provide the IMetaheuristic<TSolution, VariableNeighborhoodSearchParameters> contract through this implementation.
 { // Keep the implementation and owned state for VariableNeighborhoodSearchOptimizer within this type.
     private readonly INeighborhoodSearchInitialSolutionGenerator<TSolution> _initialGenerator; // Keep the initial generator as state owned by this type.
@@ -198,7 +198,7 @@ public sealed class VariableNeighborhoodSearchOptimizer<TSolution> :
     public VariableNeighborhoodSearchParameters CreateDefaultParameters() => new(); // Construct the default parameters consumed by the caller.
 
     /// <inheritdoc />
-    public OptimizationResult<TSolution> Optimize(
+    public OptimizationResult<TSolution> Optimize( // Run the configured search using the objective, representation, and controls provided by the caller.
         IOptimizationProblem<TSolution> problem, // Use the problem definition supplied by the caller.
         VariableNeighborhoodSearchParameters parameters, // Use the method-specific settings supplied by the caller.
         ISolutionCloner<TSolution> solutionCloner, // Use the solution snapshot policy supplied by the caller.
@@ -323,7 +323,7 @@ public sealed class VariableNeighborhoodSearchOptimizer<TSolution> :
 } // End the scope of the members that make up VariableNeighborhoodSearchOptimizer.
 
 /// <summary>Observable state supplied to stopping criteria during Variable Neighborhood Search.</summary>
-public readonly record struct VariableNeighborhoodSearchState(
+public readonly record struct VariableNeighborhoodSearchState( // Keep the supplied values together in the VariableNeighborhoodSearchState record.
     int CyclesCompleted, // Receive the cycles completed through the int contract.
     int NeighborhoodIndex, // Use the caller's neighborhood index to scope this operation.
     int NeighborhoodCount, // Use the caller's neighborhood count to scope this operation.

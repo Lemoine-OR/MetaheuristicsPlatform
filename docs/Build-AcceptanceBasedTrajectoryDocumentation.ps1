@@ -10,7 +10,7 @@ Set-StrictMode -Version Latest # Surface missing variables and other invalid ope
 function Html([string]$Value) { [System.Net.WebUtility]::HtmlEncode($Value) }
 function Write-Utf8File([string]$p,[string]$c) { # Define how the script writes generated text to disk.
     $d=Split-Path -Parent $p
-    if ($d -and -not (Test-Path -LiteralPath $d)) { New-Item -ItemType Directory -Force -Path $d | Out-Null }
+    if ($d -and -not (Test-Path -LiteralPath $d)) { New-Item -ItemType Directory -Force -Path $d | Out-Null } # Check whether the selected path is available before using it.
     [System.IO.File]::WriteAllText($p,$c,[System.Text.UTF8Encoding]::new($false)) # Write the entire prepared artifact using the supplied encoding.
 } # Finish the write before subsequent steps consume the generated artifact.
 
@@ -30,11 +30,22 @@ foreach($entry in @($catalog.entries)){ # Process the current catalog entry befo
         "math" {'<div class="math">\['+$f+'\]</div>'}
         "prose" {'<div class="formula-note">'+$f+'</div>'}
         default {throw "Unsupported formulaMode '$($entry.formulaMode)'."}
-    }
+    } # Complete the work in this scope before continuing the enclosing operation.
     $badge=if([string]$entry.status -eq "implemented"){"implemented"}else{"reviewed / deferred"} # Set the badge for the operations that follow.
     $cards.Add("<div class='card'><h3>$(Html([string]$entry.name)) <span class='badge'>$badge</span></h3><div class='meta'>$(Html([string]$entry.kind))</div>$fh<span class='id'>$(Html([string]$entry.id))</span></div>") # Add the prepared entry to the accumulated results.
 } # Complete the work for the current catalog entry before moving to the next item.
 
+# The following notes describe lines inside the literal template.
+# Markup line 1. Select standards-mode HTML rendering.
+# Markup line 3. Begin the page-level renderer setup.
+# Markup line 4. Load the formula renderer without blocking parsing of the page.
+# Markup line 5. Begin the visible page.
+# Markup line 6. Group the links used to navigate the documentation site.
+# Markup line 7. Begin the primary documentation content.
+# Markup line 9. Lay out the generated cards in the site grid.
+# Markup line 10. Begin a visually grouped documentation section.
+# Markup line 11. Begin a visually grouped documentation section.
+# Markup line 12. Finish the main documentation sections.
 $page=@"
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Acceptance-Based Trajectory Methods &middot; MetaheuristicsPlatform</title><link rel="stylesheet" href="../assets/site.css">
@@ -65,7 +76,7 @@ if(-not $homeContent.Contains("components/acceptance-based-trajectory-methods.ht
     Write-Utf8File $homePath $homeContent # Persist the prepared artifact using the agreed UTF-8 encoding.
 } # Complete the actions selected by the expected content check.
 
-foreach($id in @(
+foreach($id in @( # Gather the selected values as an array, even when there are zero or one results.
     "great-deluge-dueck-1993", # Keep this text entry in the order expected by its consumer.
     "record-to-record-travel-dueck-1993", # Keep this text entry in the order expected by its consumer.
     "late-acceptance-hill-climbing-burke-bykov-2017", # Keep this text entry in the order expected by its consumer.

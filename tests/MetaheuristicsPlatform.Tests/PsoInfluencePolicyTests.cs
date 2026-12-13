@@ -225,16 +225,16 @@ public sealed class PsoInfluencePolicyTests // Group the scenarios that exercise
             OptimizationSense.Minimize); // Read the minimize value for PsoSocialContext.
     } // Keep fixture construction outside the assertions so the test can focus on the outcome.
 
-    private sealed class ConstantHalfRandomSource : IRandomSource
+    private sealed class ConstantHalfRandomSource : IRandomSource // Provide the IRandomSource contract through ConstantHalfRandomSource.
     { // Keep scenario setup and checks for ConstantHalfRandomSource together.
         public ulong Seed => 0UL; // Expose the seed through this member.
 
-        public ulong NextUInt64() =>
+        public ulong NextUInt64() => // Expose the result of next uint64 through the ulong contract.
             0x8000000000000000UL; // Produce the result of NextUInt64 from this expression.
 
-        public double NextDouble() => 0.5;
+        public double NextDouble() => 0.5; // Expose the result of next double through the double contract.
 
-        public int NextInt32(int exclusiveMax) =>
+        public int NextInt32(int exclusiveMax) => // Expose the result of next int32 through the int contract.
             exclusiveMax <= 0 // Produce the result of NextInt32 from this expression.
                 ? throw new ArgumentOutOfRangeException(nameof(exclusiveMax)) // Use this value when the preceding condition holds.
                 : exclusiveMax / 2; // Use this alternative when the preceding condition fails.
@@ -252,7 +252,7 @@ public sealed class PsoInfluencePolicyTests // Group the scenarios that exercise
                 ((exclusiveMax - inclusiveMin) / 2); // Include this value in the accumulated sum.
         } // End NextInt32 after resolving its result or failure path.
 
-        public void Fill(Span<byte> buffer) =>
+        public void Fill(Span<byte> buffer) => // Perform fill using the supplied inputs.
             buffer.Fill(128); // Initialize the selected region with a uniform value.
     } // End the fixture scope for ConstantHalfRandomSource.
 } // End the fixture scope for PsoInfluencePolicyTests.

@@ -11,13 +11,13 @@ namespace MetaheuristicsPlatform.Catalog; // Keep the following types in the Met
 /// Simulated Annealing neighborhoods/moves, are registered explicitly with the same ID.
 /// This preserves strong typing instead of returning a weak common object API.
 /// </remarks>
-public static class MetaheuristicFactory
+public static class MetaheuristicFactory // Keep the state and operations for MetaheuristicFactory together.
 { // Keep the implementation and owned state for MetaheuristicFactory within this type.
     private static readonly ConcurrentDictionary<string, Func<object>> // Keep the registrations as state owned by this type.
-        Registrations =
+        Registrations = // Supply the initializer used before this value is subsequently accessed.
         new(StringComparer.Ordinal); // Construct the value used for registrations before invoking its consumers.
 
-    static MetaheuristicFactory()
+    static MetaheuristicFactory() // Initialize a MetaheuristicFactory with the state supplied by its caller.
     { // Establish the initial state of MetaheuristicFactory.
         RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.ParticleSwarm, // Use MetaheuristicAlgorithmIds's particle swarm as an input to RegisterAssemblyType.
@@ -540,7 +540,7 @@ public static class MetaheuristicFactory
         if (replace) // Use the replace flag to select this path.
         { // Keep the work that depends on this condition within the guarded path.
             Registrations[id] = // Store this step's value in the selected entry of Registrations.
-                boxedFactory;
+                boxedFactory; // Store the updated value for later work in this operation.
 
             return; // Exit this path before performing the remaining work of the operation.
         } // Rejoin the enclosing operation after handling this condition.
@@ -550,7 +550,7 @@ public static class MetaheuristicFactory
                 boxedFactory)) // Supply boxedFactory as input 2 to TryAdd.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                $"A factory is already registered for algorithm id '{id}'.");
+                $"A factory is already registered for algorithm id '{id}'."); // Report the diagnostic that identifies why this path cannot proceed.
         } // Continue into the operation only when the guard permits it.
     } // Return control to the caller after Register completes.
 
@@ -577,7 +577,7 @@ public static class MetaheuristicFactory
                     : string.Empty; // Use this alternative when the preceding condition fails.
 
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                $"No runtime factory is registered for algorithm id '{id}'.{compositionHint}");
+                $"No runtime factory is registered for algorithm id '{id}'.{compositionHint}"); // Report the diagnostic that identifies why this path cannot proceed.
         } // Rejoin the enclosing operation after handling this condition.
 
         object instance = // Keep the instance local to the operation that uses it below.
@@ -593,8 +593,8 @@ public static class MetaheuristicFactory
         return typed; // Pass the resulting typed back to the caller.
     } // Finish construction before returning the requested component or value.
 
-    private static void RegisterAssemblyType(
-        string id,
+    private static void RegisterAssemblyType( // Perform register assembly type using the supplied inputs.
+        string id, // Perform register assembly type using the supplied inputs.
         string fullTypeName) // Receive the full type name through the string contract.
     { // Limit intermediate state for RegisterAssemblyType to the current operation.
         Type? type = // Keep the type local to the operation that uses it below.
@@ -615,8 +615,8 @@ public static class MetaheuristicFactory
         Registrations.TryAdd( // Perform the try add operation before continuing with this path.
             id, // Supply id as input 1 to TryAdd.
             () => // Supply a callback that the enclosing operation invokes with its current input.
-                Activator.CreateInstance(type) ??
+                Activator.CreateInstance(type) ?? // Use the fallback when the preferred value is absent.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                    $"Unable to instantiate '{fullTypeName}'."));
+                    $"Unable to instantiate '{fullTypeName}'.")); // Apply TryAdd at this point before continuing.
     } // Return control to the caller after RegisterAssemblyType completes.
 } // End the scope of the members that make up MetaheuristicFactory.

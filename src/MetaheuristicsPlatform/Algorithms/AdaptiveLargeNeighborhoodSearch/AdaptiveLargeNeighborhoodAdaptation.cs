@@ -39,7 +39,7 @@ public static class AdaptiveLargeNeighborhoodAdaptation // Tracks scores and wei
         { // Process the current item selected by the i index.
             cumulative += weights[i]; // Accumulate this contribution in the cumulative.
             if (target < cumulative) // Enter this case when the value reaches the lower side of the comparison boundary.
-                return i;
+                return i; // Return the i established by this path.
         } // Finish the current indexed update before advancing i.
 
         return weights.Count - 1; // Return the computed value without retaining local intermediate state.

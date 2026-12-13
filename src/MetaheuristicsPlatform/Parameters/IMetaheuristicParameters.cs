@@ -3,7 +3,7 @@ namespace MetaheuristicsPlatform.Parameters; // Keep the following types in the 
 /// <summary>
 /// Contract implemented by every strongly typed algorithm-specific parameter object.
 /// </summary>
-public interface IMetaheuristicParameters
+public interface IMetaheuristicParameters // Define the contract that implementations of IMetaheuristicParameters must supply.
 { // Keep the implementation and owned state for IMetaheuristicParameters within this type.
     /// <summary>
     /// Validates the parameter set and throws an argument-related exception when invalid.

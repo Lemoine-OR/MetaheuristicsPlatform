@@ -69,7 +69,7 @@ public sealed class ParameterSettingFreeHarmonySearchTests // Group the scenario
                 HarmonyMemorySize = 4, // Fix the number of retained harmonies in the fixture.
                 RehearsalMemoryCycles = 3, // Set the constructed object's rehearsal memory cycles before using it.
                 MaximumImprovisations = 20 // Set the constructed object's maximum improvisations before using it.
-            }.GetRehearsalImprovisations());
+            }.GetRehearsalImprovisations()); // Apply Equal at this point before continuing.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             5, // Supply the expected value from the fixture's contract.
@@ -78,7 +78,7 @@ public sealed class ParameterSettingFreeHarmonySearchTests // Group the scenario
                 HarmonyMemorySize = 4, // Fix the number of retained harmonies in the fixture.
                 RehearsalMemoryCycles = 3, // Set the constructed object's rehearsal memory cycles before using it.
                 MaximumImprovisations = 5 // Set the constructed object's maximum improvisations before using it.
-            }.GetRehearsalImprovisations());
+            }.GetRehearsalImprovisations()); // Apply Equal at this point before continuing.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -382,22 +382,22 @@ public sealed class ParameterSettingFreeHarmonySearchTests // Group the scenario
                 Name); // Supply Name as input 1 to Continue.
     } // End the fixture scope for NeverStoppingCriterion.
 
-    private sealed class StateCaptureCallback :
+    private sealed class StateCaptureCallback : // Keep the fixture inputs and operations supplied by StateCaptureCallback together.
         IOptimizationCallback<double[]> // Provide the IOptimizationCallback<double[]> contract through this implementation.
     { // Keep scenario setup and checks for StateCaptureCallback together.
         public OptimizationCallbackEvents Events => // Expose the events through this member.
             OptimizationCallbackEvents.IterationCompleted; // Resolve the value returned as the events.
 
         public List<ParameterSettingFreeHarmonySearchState> // Expose the completed states through this member.
-            CompletedStates { get; } =
-            [];
+            CompletedStates { get; } = // Supply the initializer used before this value is subsequently accessed.
+            []; // Expose the completed states through the property's declared accessors.
 
-        public void OnEvent(
+        public void OnEvent( // Perform on event using the supplied inputs.
             in OptimizationEvent<double[]> optimizationEvent) // Receive the optimization event through the OptimizationEvent<double[]> contract.
         { // Limit intermediate state for OnEvent to the current operation.
             if (optimizationEvent.AlgorithmData is // Require all the stated predicates before taking this branch.
-                ParameterSettingFreeHarmonySearchState state &&
-                state.Phase ==
+                ParameterSettingFreeHarmonySearchState state && // Require this check together with the preceding predicate.
+                state.Phase == // Evaluate the comparison used by this decision.
                     HarmonySearchPhase.CompletedImprovisation) // Compare the preceding value against this reference.
             { // Keep the work that depends on this condition within the guarded path.
                 CompletedStates.Add( // Retain the supplied entry in the destination collection.

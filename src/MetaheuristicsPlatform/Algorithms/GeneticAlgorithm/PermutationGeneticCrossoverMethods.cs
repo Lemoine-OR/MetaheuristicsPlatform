@@ -4,7 +4,7 @@ using MetaheuristicsPlatform.Random; // Use the platform abstraction for control
 namespace MetaheuristicsPlatform.Algorithms.GeneticAlgorithm; // Keep the following types in the MetaheuristicsPlatform.Algorithms.GeneticAlgorithm namespace.
 
 /// <summary>Partially mapped crossover (PMX) for permutation arrays.</summary>
-public sealed class PartiallyMappedGeneticCrossoverMethod<T> :
+public sealed class PartiallyMappedGeneticCrossoverMethod<T> : // Keep the state and operations for PartiallyMappedGeneticCrossoverMethod together.
     IGeneticCrossoverMethod<T[]> // Provide the IGeneticCrossoverMethod<T[]> contract through this implementation.
     where T : notnull // Require T to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for PartiallyMappedGeneticCrossoverMethod within this type.
@@ -127,7 +127,7 @@ public sealed class PartiallyMappedGeneticCrossoverMethod<T> :
 } // End the scope of the members that make up PartiallyMappedGeneticCrossoverMethod.
 
 /// <summary>Order crossover OX1 for permutation arrays.</summary>
-public sealed class OrderGeneticCrossoverMethod<T> :
+public sealed class OrderGeneticCrossoverMethod<T> : // Keep the state and operations for OrderGeneticCrossoverMethod together.
     IGeneticCrossoverMethod<T[]> // Provide the IGeneticCrossoverMethod<T[]> contract through this implementation.
     where T : notnull // Require T to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for OrderGeneticCrossoverMethod within this type.
@@ -239,7 +239,7 @@ public sealed class OrderGeneticCrossoverMethod<T> :
     } // Finish construction before returning the requested component or value.
 } // End the scope of the members that make up OrderGeneticCrossoverMethod.
 
-internal static class PermutationGeneticCrossoverUtilities
+internal static class PermutationGeneticCrossoverUtilities // Keep the state and operations for PermutationGeneticCrossoverUtilities together.
 { // Keep the implementation and owned state for PermutationGeneticCrossoverUtilities within this type.
     public static void ValidateParents<T>( // Check the supplied state or options before letting downstream operations use them.
         T[] firstParent, // Receive the first parent through the T[] contract.
@@ -266,7 +266,7 @@ internal static class PermutationGeneticCrossoverUtilities
             new HashSet<T>(secondParent, comparer); // Construct the value used for second set before invoking its consumers.
 
         if (firstSet.Count != firstParent.Length || // Reject the invalid input or state before the remaining operation can use it.
-            secondSet.Count != secondParent.Length)
+            secondSet.Count != secondParent.Length) // Allow this final alternative to satisfy the branch condition.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Permutation crossover requires unique alleles in each parent."); // Supply this fixed value at argument 1 of ArgumentException.

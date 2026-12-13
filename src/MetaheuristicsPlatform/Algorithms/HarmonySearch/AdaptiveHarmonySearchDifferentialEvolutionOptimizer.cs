@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Algorithms.HarmonySearch; // Group the methods 
 
 /// <summary>Implements Adaptive Harmony Search with Differential Evolution for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous derivative-free minimization.</remarks>
-public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
+public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer : // Keep the state and operations for AdaptiveHarmonySearchDifferentialEvolutionOptimizer together.
     IMetaheuristic<double[], AdaptiveHarmonySearchDifferentialEvolutionParameters> // Provide the IMetaheuristic<double[], AdaptiveHarmonySearchDifferentialEvolutionParameters> contract through this implementation.
 { // Keep the implementation and owned state for AdaptiveHarmonySearchDifferentialEvolutionOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -33,7 +33,7 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
 
     /// <summary>Creates the recommended default algorithm-specific parameters.</summary>
     public AdaptiveHarmonySearchDifferentialEvolutionParameters // Creates the recommended default algorithm-specific parameters.
-        CreateDefaultParameters() => new();
+        CreateDefaultParameters() => new(); // Expose the result of create default parameters through the AdaptiveHarmonySearchDifferentialEvolutionParameters contract.
 
     /// <summary>Runs this optimizer against the supplied problem using the configured search and stopping policies.</summary>
     /// <param name="problem">Problem that supplies the objective and its optimization direction.</param>
@@ -119,7 +119,7 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
             nfe++; // Advance the nfe after processing the current value.
 
             StoppingDecision initStop = context.EvaluateStopping(state); // Keep the init stop local to the operation that uses it below.
-            if (initStop.ShouldStop)
+            if (initStop.ShouldStop) // Use the configured stopping decision before performing more search work.
             { // Honor the current stop decision before attempting more search work.
                 return context.Complete(initStop, state); // Finalize optimization through the shared context so its accounting is retained.
             } // Keep the termination handling within the positive stop branch.
@@ -185,7 +185,7 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
             bool replaced = candidateFitness < oldWorst; // Keep the replaced local to the operation that uses it below.
             if (replaced) // Use the replaced flag to select this path.
             { // Keep the work that depends on this condition within the guarded path.
-                candidate.AsSpan().CopyTo(memory[worst]);
+                candidate.AsSpan().CopyTo(memory[worst]); // Apply CopyTo at this point before continuing.
                 fitness[worst] = candidateFitness; // Write the indexed entry from the fitness data into its indexed slot.
                 successfulPar.Add(par); // Retain the supplied entry in the destination collection.
                 successfulF.Add(scale); // Retain the supplied entry in the destination collection.
@@ -193,7 +193,7 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
             } // Rejoin the enclosing operation after handling this condition.
 
             if (improvisation % parameters.LearningPeriod == 0 && // Require all the stated predicates before taking this branch.
-                successfulDelta.Count > 0)
+                successfulDelta.Count > 0) // Require this additional predicate before entering the guarded branch.
             { // Apply the case selected by the size of the inputs or current state.
                 parMean = WeightedLehmerMean(successfulPar, successfulDelta); // Replace the par mean with the value returned by WeightedLehmerMean.
                 fMean = WeightedLehmerMean(successfulF, successfulDelta); // Replace the f mean with the value returned by WeightedLehmerMean.
@@ -258,7 +258,7 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
     } // End the run after its result or stopping path has been resolved.
 
-    private static void Improvise(
+    private static void Improvise( // Perform improvise using the supplied inputs.
         double[][] memory, // Receive the memory through the double[][] contract.
         int activeHms, // Receive the active hms through the int contract.
         Span<double> candidate, // Use the candidate solution supplied by the caller.
@@ -304,7 +304,7 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
         searchSpace.Clamp(candidate); // Project the proposed coordinates into the search space before using them.
     } // Return control to the caller after Improvise completes.
 
-    private static int[] SelectFourDistinct(
+    private static int[] SelectFourDistinct( // Expose the result of select four distinct through the int[] contract.
         int count, // Receive the count through the int contract.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Keep the selection criteria and candidate bookkeeping local to this decision.
@@ -317,8 +317,8 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
         int[] result = new int[4]; // Keep the result local to the operation that uses it below.
         for (int i = 0; i < result.Length; i++) // Visit each element of result in index order.
         { // Process the current item selected by the i index.
-            int value;
-            bool duplicate;
+            int value; // Reserve the local value for the value established below.
+            bool duplicate; // Reserve the local duplicate for the value established below.
             do // Run the search or sampling step once before checking whether it must repeat.
             { // Attempt the work before checking whether another pass is needed.
                 value = random.NextInt32(count); // Replace the value with the value returned by NextInt32.
@@ -338,7 +338,7 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
         return result; // Pass the resulting result back to the caller.
     } // Return the selected item or outcome before the caller applies the next update.
 
-    private static double NextGaussian(
+    private static double NextGaussian( // Expose the result of next gaussian through the double contract.
         IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         double mean, // Use the current mean supplied by the caller.
         double standardDeviation) // Receive the standard deviation through the double contract.
@@ -351,7 +351,7 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
         return mean + (standardDeviation * z); // Return the computed value without retaining local intermediate state.
     } // End NextGaussian after resolving its result or failure path.
 
-    private static double ClampAdaptiveSample(double value)
+    private static double ClampAdaptiveSample(double value) // Expose the result of clamp adaptive sample through the double contract.
     { // Prepare the local state needed to produce the result of ClampAdaptiveSample.
         if (value > 1.0) // Enter this case when the value reaches the upper side of the comparison boundary.
         { // Resolve this case immediately instead of running the rest of the operation.
@@ -364,7 +364,7 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
         return value; // Pass the resulting value back to the caller.
     } // End ClampAdaptiveSample after resolving its result or failure path.
 
-    private static double WeightedLehmerMean(
+    private static double WeightedLehmerMean( // Expose the result of weighted lehmer mean through the double contract.
         IReadOnlyList<double> samples, // Receive the samples through the IReadOnlyList<double> contract.
         IReadOnlyList<double> improvements) // Receive the improvements through the IReadOnlyList<double> contract.
     { // Prepare the local state needed to produce the result of WeightedLehmerMean.
@@ -414,7 +414,7 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
         return index; // Pass the resulting index back to the caller.
     } // End FindWorstIndex after resolving its result or failure path.
 
-    private static void RequireFiniteObjective(double value)
+    private static void RequireFiniteObjective(double value) // Perform require finite objective using the supplied inputs.
     { // Limit intermediate state for RequireFiniteObjective to the current operation.
         if (!double.IsFinite(value)) // Guard against NaN or infinite values before subsequent numerical work.
         { // Reject values that fail the numeric validity check before further arithmetic.

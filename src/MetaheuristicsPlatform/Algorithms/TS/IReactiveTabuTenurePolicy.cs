@@ -3,7 +3,7 @@ namespace MetaheuristicsPlatform.Algorithms.TS; // Keep tabu search policies and
 /// <summary>
 /// Stateful feedback controller for Reactive Tabu Search tenure and escape requests.
 /// </summary>
-public interface IReactiveTabuTenurePolicy
+public interface IReactiveTabuTenurePolicy // Define the contract that implementations of IReactiveTabuTenurePolicy must supply.
 { // Keep the implementation and owned state for IReactiveTabuTenurePolicy within this type.
     /// <summary>Tabu tenure currently used by the policy.</summary>
     int CurrentTenure { get; } // Tabu tenure currently used by the policy.

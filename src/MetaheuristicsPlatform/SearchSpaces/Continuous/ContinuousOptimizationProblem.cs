@@ -6,7 +6,7 @@ namespace MetaheuristicsPlatform.SearchSpaces.Continuous; // Keep the following 
 /// <summary>
 /// Standard bounded continuous optimization problem backed by a span-based objective.
 /// </summary>
-public sealed class ContinuousOptimizationProblem :
+public sealed class ContinuousOptimizationProblem : // Keep the state and operations for ContinuousOptimizationProblem together.
     ISpanContinuousOptimizationProblem // Provide the ISpanContinuousOptimizationProblem contract through this implementation.
 { // Keep the implementation and owned state for ContinuousOptimizationProblem within this type.
     private readonly ContinuousObjective _objective; // Keep the objective as state owned by this type.
@@ -25,9 +25,9 @@ public sealed class ContinuousOptimizationProblem :
         ContinuousObjective objective, // Callback invoked with the candidate coordinates.
         bool supportsParallelEvaluation = false, // Whether the objective and any shared state tolerate simultaneous evaluations.
         EvaluationCostHint evaluationCostHint = // Expected relative cost of one evaluation.
-            EvaluationCostHint.Light,
+            EvaluationCostHint.Light, // Initialize a ContinuousOptimizationProblem with the state supplied by its caller.
         EvaluationVariabilityHint evaluationVariabilityHint = // Expected spread of evaluation durations.
-            EvaluationVariabilityHint.Uniform)
+            EvaluationVariabilityHint.Uniform) // Initialize a ContinuousOptimizationProblem with the state supplied by its caller.
     { // Establish the initial state of ContinuousOptimizationProblem.
         SearchSpace = // Set the search space for later work on this path.
             searchSpace ?? // Compute the next search space from the following expression.
@@ -56,7 +56,7 @@ public sealed class ContinuousOptimizationProblem :
 
     /// <summary>Gets the scheduling capabilities and hints supplied at construction.</summary>
     public EvaluationCharacteristics // Expose the evaluation characteristics through this member.
-        EvaluationCharacteristics { get; }
+        EvaluationCharacteristics { get; } // Expose the evaluation characteristics through the declared property accessors.
 
     /// <summary>Gets whether simultaneous objective evaluations were declared safe.</summary>
     public bool SupportsParallelEvaluation => // Expose the supports parallel evaluation through this member.

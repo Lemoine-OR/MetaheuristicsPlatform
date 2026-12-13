@@ -26,7 +26,7 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Keep adaptive differ
 /// IEEE Transactions on Evolutionary Computation 10(6), 646-657, 2006.
 /// DOI: 10.1109/TEVC.2006.872133.
 /// </remarks>
-public sealed class SelfAdaptiveDifferentialEvolutionOptimizer :
+public sealed class SelfAdaptiveDifferentialEvolutionOptimizer : // Keep the state and operations for SelfAdaptiveDifferentialEvolutionOptimizer together.
     IMetaheuristic<double[], JdeParameters> // Provide the IMetaheuristic<double[], JdeParameters> contract through this implementation.
 { // Keep the implementation and owned state for SelfAdaptiveDifferentialEvolutionOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -84,7 +84,7 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizer :
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
         if (problem is not // Reject the invalid input or state before the remaining operation can use it.
-            ISpanContinuousOptimizationProblem continuousProblem)
+            ISpanContinuousOptimizationProblem continuousProblem) // Use the completed condition to select whether this branch may proceed.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new NotSupportedException( // Reject an operation outside the contract supported by this implementation.
                 "The high-performance continuous jDE implementation requires " + // Include this value in the accumulated sum.
@@ -296,7 +296,7 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizer :
             sumCr / populationSize); // Use the normalized result as input 5 to JdeIterationState.
     } // Finish construction before returning the requested component or value.
 
-    private static void InitializePopulation(
+    private static void InitializePopulation( // Perform initialize population using the supplied inputs.
         DePopulationBuffers buffers, // Access the parent and trial storage through the population buffer abstraction.
         IBoundedContinuousSearchSpace searchSpace, // Use the bounds and dimension from the supplied continuous representation.
         DeExecutionOptions execution, // Receive the execution through the DeExecutionOptions contract.
@@ -321,7 +321,7 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizer :
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
     } // End initialization after setting up the initial search state.
 
-    private static void EvaluatePopulation(
+    private static void EvaluatePopulation( // Perform evaluate population using the supplied inputs.
         ISpanContinuousOptimizationProblem problem, // Use the problem definition supplied by the caller.
         EvaluationExecutionOptions execution, // Receive the execution through the EvaluationExecutionOptions contract.
         DePopulationBuffers buffers, // Access the parent and trial storage through the population buffer abstraction.
@@ -365,7 +365,7 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizer :
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
     } // Finish this evaluation path before returning control to the caller.
 
-    private static void CommitPopulationEvaluations(
+    private static void CommitPopulationEvaluations( // Perform commit population evaluations using the supplied inputs.
         OptimizationContext<double[]> context, // Use the context carrying run state and services supplied by the caller.
         DePopulationBuffers buffers, // Access the parent and trial storage through the population buffer abstraction.
         bool useTrialPopulation) // Receive the use trial population through the bool contract.
@@ -399,7 +399,7 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizer :
         } // Finish the current indexed update before advancing target.
     } // Return control to the caller after CommitPopulationEvaluations completes.
 
-    private static void BuildTrialPopulation(
+    private static void BuildTrialPopulation( // Perform build trial population using the supplied inputs.
         DePopulationBuffers buffers, // Access the parent and trial storage through the population buffer abstraction.
         DeParameterBuffers parameterBuffers, // Receive the parameter buffers through the DeParameterBuffers contract.
         IBoundedContinuousSearchSpace searchSpace, // Use the bounds and dimension from the supplied continuous representation.
@@ -483,19 +483,19 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizer :
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
     } // Return control to the caller after BuildTrialPopulation completes.
 
-    private static double HandleBoundary(
+    private static double HandleBoundary( // Expose the result of handle boundary through the double contract.
         double value, // Receive the value through the double contract.
         double lower, // Use the lower bound supplied by the caller.
         double upper, // Use the upper bound supplied by the caller.
         DeBoundaryHandling handling) // Receive the handling through the DeBoundaryHandling contract.
     { // Prepare the local state needed to produce the result of HandleBoundary.
         if (value >= lower && // Require all the stated predicates before taking this branch.
-            value <= upper)
+            value <= upper) // Require this additional predicate before entering the guarded branch.
         { // Resolve this case immediately instead of running the rest of the operation.
             return value; // Pass the resulting value back to the caller.
         } // Continue into the remaining work only when this early-return condition does not hold.
 
-        return handling switch
+        return handling switch // Select the case or result associated with the current selector value.
         { // Choose an outcome according to the incoming mode or category.
             DeBoundaryHandling.Clamp => // Resolve the result for this explicit selection case.
                 Math.Clamp( // Project the value into the lower and upper limits supplied below.
@@ -504,7 +504,7 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizer :
                     upper), // Pass the upper bound to Clamp.
 
             DeBoundaryHandling.Reflect => // Resolve the result for this explicit selection case.
-                Reflect(
+                Reflect( // Supply the final input to Reflect before using its outcome.
                     value, // Supply value as input 1 to Reflect.
                     lower, // Pass the lower bound to Reflect.
                     upper), // Pass the upper bound to Reflect.
@@ -512,10 +512,10 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizer :
             _ => // Use this fallback for modes that have no more specific branch.
                 throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                     nameof(handling)) // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
-        };
+        }; // Return the result of this expression to the caller.
     } // End HandleBoundary after resolving its result or failure path.
 
-    private static double Reflect(
+    private static double Reflect( // Expose the result of reflect through the double contract.
         double value, // Receive the value through the double contract.
         double lower, // Use the lower bound supplied by the caller.
         double upper) // Use the upper bound supplied by the caller.
@@ -542,7 +542,7 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizer :
             : upper - (modulo - width); // Use this alternative when the preceding condition fails.
     } // End Reflect after resolving its result or failure path.
 
-    private static int SelectGeneration(
+    private static int SelectGeneration( // Expose the result of select generation through the int contract.
         DePopulationBuffers buffers, // Access the parent and trial storage through the population buffer abstraction.
         DeParameterBuffers parameterBuffers, // Receive the parameter buffers through the DeParameterBuffers contract.
         DeSelectionFeedback[] feedback, // Receive the feedback through the DeSelectionFeedback[] contract.

@@ -5,7 +5,7 @@ namespace MetaheuristicsPlatform.SearchSpaces.Continuous; // Keep the following 
 /// <summary>
 /// Immutable box-constrained continuous search space.
 /// </summary>
-public sealed class BoundedContinuousSearchSpace : IBoundedContinuousSearchSpace
+public sealed class BoundedContinuousSearchSpace : IBoundedContinuousSearchSpace // Provide the IBoundedContinuousSearchSpace contract through BoundedContinuousSearchSpace.
 { // Keep the implementation and owned state for BoundedContinuousSearchSpace within this type.
     private readonly double[] _lowerBounds; // Keep the lower bounds as state owned by this type.
     private readonly double[] _upperBounds; // Keep the upper bounds as state owned by this type.
@@ -14,7 +14,7 @@ public sealed class BoundedContinuousSearchSpace : IBoundedContinuousSearchSpace
     /// Initializes a bounded continuous search space from component-wise bounds.
     /// Defensive copies are created.
     /// </summary>
-    public BoundedContinuousSearchSpace(
+    public BoundedContinuousSearchSpace( // Initialize a BoundedContinuousSearchSpace with the state supplied by its caller.
         IReadOnlyList<double> lowerBounds, // Receive the lower bounds through the IReadOnlyList<double> contract.
         IReadOnlyList<double> upperBounds) // Receive the upper bounds through the IReadOnlyList<double> contract.
     { // Establish the initial state of BoundedContinuousSearchSpace.
@@ -43,27 +43,27 @@ public sealed class BoundedContinuousSearchSpace : IBoundedContinuousSearchSpace
             { // Reject values that fail the numeric validity check before further arithmetic.
                 throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                     nameof(lowerBounds), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
-                    $"Lower bound at dimension {i} must be finite.");
+                    $"Lower bound at dimension {i} must be finite."); // Report the diagnostic that identifies why this path cannot proceed.
             } // Keep the validation failure inside the guard condition.
 
             if (!double.IsFinite(upper)) // Reject the invalid input or state before the remaining operation can use it.
             { // Reject values that fail the numeric validity check before further arithmetic.
                 throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                     nameof(upperBounds), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
-                    $"Upper bound at dimension {i} must be finite.");
+                    $"Upper bound at dimension {i} must be finite."); // Report the diagnostic that identifies why this path cannot proceed.
             } // Keep the validation failure inside the guard condition.
 
             if (lower >= upper) // Reject the invalid input or state before the remaining operation can use it.
             { // Stop at the input or state boundary when the preceding guard fails.
                 throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                    $"Lower bound must be strictly smaller than upper bound at dimension {i}.");
+                    $"Lower bound must be strictly smaller than upper bound at dimension {i}."); // Report the diagnostic that identifies why this path cannot proceed.
             } // Continue into the operation only when the guard permits it.
 
             double width = upper - lower; // Keep the width local to the operation that uses it below.
             if (!double.IsFinite(width)) // Reject the invalid input or state before the remaining operation can use it.
             { // Reject values that fail the numeric validity check before further arithmetic.
                 throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                    $"The interval width at dimension {i} must be finite.");
+                    $"The interval width at dimension {i} must be finite."); // Report the diagnostic that identifies why this path cannot proceed.
             } // Keep the validation failure inside the guard condition.
 
             _lowerBounds[i] = lower; // Store this step's value in the selected entry of _lowerBounds.
@@ -100,7 +100,7 @@ public sealed class BoundedContinuousSearchSpace : IBoundedContinuousSearchSpace
     public ReadOnlySpan<double> UpperBounds => _upperBounds; // Expose the upper bounds through this member.
 
     /// <inheritdoc />
-    public void Sample(IRandomSource random, Span<double> destination)
+    public void Sample(IRandomSource random, Span<double> destination) // Perform sample using the supplied inputs.
     { // Draw the values required by the sampling operation.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
         ValidateDimension(destination.Length, nameof(destination)); // Check the preconditions enforced by ValidateDimension before continuing.
@@ -114,7 +114,7 @@ public sealed class BoundedContinuousSearchSpace : IBoundedContinuousSearchSpace
     } // End the sampling operation with the resulting value or output slots.
 
     /// <inheritdoc />
-    public bool Contains(ReadOnlySpan<double> position)
+    public bool Contains(ReadOnlySpan<double> position) // Expose the result of contains through the bool contract.
     { // Prepare the local state needed to produce the result of Contains.
         if (position.Length != _lowerBounds.Length) // Handle the case where the compared values differ.
         { // Apply the case selected by the size of the inputs or current state.
@@ -125,8 +125,8 @@ public sealed class BoundedContinuousSearchSpace : IBoundedContinuousSearchSpace
         { // Process the current item selected by the i index.
             double value = position[i]; // Keep the value local to the operation that uses it below.
             if (double.IsNaN(value) || // Take this branch when any of the stated alternatives holds.
-                value < _lowerBounds[i] ||
-                value > _upperBounds[i])
+                value < _lowerBounds[i] || // Allow this condition as an alternative to the preceding predicate.
+                value > _upperBounds[i]) // Allow this final alternative to satisfy the branch condition.
             { // Resolve this case immediately instead of running the rest of the operation.
                 return false; // Report the negative outcome for this path.
             } // Continue into the remaining work only when this early-return condition does not hold.
@@ -136,7 +136,7 @@ public sealed class BoundedContinuousSearchSpace : IBoundedContinuousSearchSpace
     } // End Contains after resolving its result or failure path.
 
     /// <inheritdoc />
-    public void Clamp(Span<double> position)
+    public void Clamp(Span<double> position) // Perform clamp using the supplied inputs.
     { // Limit intermediate state for Clamp to the current operation.
         ValidateDimension(position.Length, nameof(position)); // Check the preconditions enforced by ValidateDimension before continuing.
 
@@ -147,7 +147,7 @@ public sealed class BoundedContinuousSearchSpace : IBoundedContinuousSearchSpace
             if (double.IsNaN(value)) // Reject the invalid input or state before the remaining operation can use it.
             { // Stop at the input or state boundary when the preceding guard fails.
                 throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                    $"Position contains NaN at dimension {i}.",
+                    $"Position contains NaN at dimension {i}.", // Supply the ArgumentException instance constructed for this argument.
                     nameof(position)); // Use the value computed by nameof as an input to ArgumentException.
             } // Continue into the operation only when the guard permits it.
 
@@ -160,7 +160,7 @@ public sealed class BoundedContinuousSearchSpace : IBoundedContinuousSearchSpace
         if (dimension != _lowerBounds.Length) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                $"Expected dimension {_lowerBounds.Length}, received {dimension}.",
+                $"Expected dimension {_lowerBounds.Length}, received {dimension}.", // Supply the ArgumentException instance constructed for this argument.
                 parameterName); // Supply parameterName as input 2 to ArgumentException.
         } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.

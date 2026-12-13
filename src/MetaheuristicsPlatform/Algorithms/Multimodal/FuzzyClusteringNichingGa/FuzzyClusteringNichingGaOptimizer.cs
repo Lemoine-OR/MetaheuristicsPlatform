@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.Multimodal.FuzzyClusteringNichingGa;
 
 /// <summary>Implements Fuzzy-Clustering Niching Genetic Algorithm for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous multimodal optimization</remarks>
-public sealed class FuzzyClusteringNichingGaOptimizer :
+public sealed class FuzzyClusteringNichingGaOptimizer : // Keep the state and operations for FuzzyClusteringNichingGaOptimizer together.
     IMultimodalOptimizer<FuzzyClusteringNichingGaParameters> // Provide the IMultimodalOptimizer<FuzzyClusteringNichingGaParameters> contract through this implementation.
 { // Keep the implementation and owned state for FuzzyClusteringNichingGaOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -130,7 +130,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         seed); // Pass the seed controlling the stochastic sequence to MultimodalOptimizationResult.
 } // End the run after its result or stopping path has been resolved.
 
-    private static List<MultimodalCandidate> SelectByFuzzyClusters(
+    private static List<MultimodalCandidate> SelectByFuzzyClusters( // Expose the result of select by fuzzy clusters through the List<MultimodalCandidate> contract.
         IReadOnlyList<MultimodalCandidate> population, // Use the parent population supplied by the caller.
         int populationSize, // Use the number of active candidates rather than the allocated population capacity.
         int clusterCount, // Use the caller's cluster count to scope this operation.
@@ -160,16 +160,16 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
             selected.AddRange( // Append the supplied group of entries in one operation.
                 population // Use the value computed by Take as an input to AddRange.
                     .Where((candidate, index) => // Keep only entries that satisfy the specified predicate.
-                        assignment[index] == cluster)
+                        assignment[index] == cluster) // Finish passing the inputs required by this operation.
                     .OrderBy(candidate => // Apply the stated ordering key to the sequence.
-                        MultimodalToolkit.Key(
+                        MultimodalToolkit.Key( // Supply the final input to Key before using its outcome.
                             candidate.Objective, // Use candidate's objective as an input to Key.
                             sense)) // Pass the objective direction to Key.
                     .Take(perCluster)); // Restrict the sequence to the requested number of leading entries.
 
         foreach (MultimodalCandidate candidate in // Process each candidate from the supplied sequence.
-            population.OrderBy(item =>
-                MultimodalToolkit.Key(
+            population.OrderBy(item => // Provide the callback evaluated by the enclosing operation.
+                MultimodalToolkit.Key( // Supply the final input to Key before using its outcome.
                     item.Objective, // Use item's objective as an input to Key.
                     sense))) // Pass the objective direction to Key.
         { // Handle the current candidate from the input sequence.
@@ -185,7 +185,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
             .ToList(); // Materialize the sequence for stable indexed access or local changes.
     } // Return the selected item or outcome before the caller applies the next update.
 
-    private static int[] FuzzyClusterAssignment(
+    private static int[] FuzzyClusterAssignment( // Expose the result of fuzzy cluster assignment through the int[] contract.
         IReadOnlyList<MultimodalCandidate> population, // Use the parent population supplied by the caller.
         int clusterCount, // Use the caller's cluster count to scope this operation.
         double fuzziness) // Receive the fuzziness through the double contract.
@@ -194,7 +194,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
             population // Use the result of ToArray as the centers for subsequent work.
                 .Take(clusterCount) // Restrict the sequence to the requested number of leading entries.
                 .Select(candidate => // Project each input entry to the form consumed by the next stage.
-                    (double[])candidate.Position.Clone())
+                    (double[])candidate.Position.Clone()) // Finish passing the inputs required by this operation.
                 .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
         int[] assignment = // Keep the assignment local to the operation that uses it below.
@@ -205,7 +205,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
             double[][] weighted = // Keep the weighted local to the operation that uses it below.
                 centers // Use the result of ToArray as the weighted for subsequent work.
                     .Select(center => // Project each input entry to the form consumed by the next stage.
-                        new double[center.Length])
+                        new double[center.Length]) // Finish passing the inputs required by this operation.
                     .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
             double[] weights = // Allocate storage for the configured weight data before filling its entries.

@@ -5,7 +5,7 @@ namespace MetaheuristicsPlatform.Algorithms.TS; // Keep tabu search policies and
 /// <summary>
 /// Parameters for the Battiti-Tecchiolli Reactive Tabu Search implementation.
 /// </summary>
-public sealed class ReactiveTabuSearchParameters : IMetaheuristicParameters
+public sealed class ReactiveTabuSearchParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through ReactiveTabuSearchParameters.
 { // Keep the implementation and owned state for ReactiveTabuSearchParameters within this type.
     /// <summary>Gets the configured initial tabu tenure for the search.</summary>
     /// <remarks>The property initializer supplies <c>1</c>.</remarks>
@@ -52,7 +52,7 @@ public sealed class ReactiveTabuSearchParameters : IMetaheuristicParameters
 
     /// <summary>Selects the default aspiration policy when a custom one is absent.</summary>
     public TabuAspirationCriterionKind AspirationCriterionKind { get; init; } = // Expose the aspiration criterion kind through this member.
-        TabuAspirationCriterionKind.BestSoFar;
+        TabuAspirationCriterionKind.BestSoFar; // Expose the aspiration criterion kind through the property's declared accessors.
 
     /// <summary>Optional aspiration policy supplied by the caller.</summary>
     public ITabuAspirationCriterion? CustomAspirationCriterion { get; init; } // Optional aspiration policy supplied by the caller.
@@ -77,20 +77,20 @@ public sealed class ReactiveTabuSearchParameters : IMetaheuristicParameters
         } // Continue into the operation only when the guard permits it.
 
         if (InitialTabuTenure < MinimumTabuTenure || // Reject the invalid input or state before the remaining operation can use it.
-            InitialTabuTenure > MaximumTabuTenure)
+            InitialTabuTenure > MaximumTabuTenure) // Allow this final alternative to satisfy the branch condition.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(InitialTabuTenure)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
         if (!double.IsFinite(TenureIncreaseFactor) || // Reject the invalid input or state before the remaining operation can use it.
-            TenureIncreaseFactor <= 1.0)
+            TenureIncreaseFactor <= 1.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException(nameof(TenureIncreaseFactor)); // Stop this path and report the exception instead of returning a partial result.
         } // Keep the validation failure inside the guard condition.
 
         if (!double.IsFinite(TenureDecreaseFactor) || // Reject the invalid input or state before the remaining operation can use it.
-            TenureDecreaseFactor <= 0.0 ||
-            TenureDecreaseFactor >= 1.0)
+            TenureDecreaseFactor <= 0.0 || // Allow this condition as an alternative to the preceding predicate.
+            TenureDecreaseFactor >= 1.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException(nameof(TenureDecreaseFactor)); // Stop this path and report the exception instead of returning a partial result.
         } // Keep the validation failure inside the guard condition.
@@ -102,8 +102,8 @@ public sealed class ReactiveTabuSearchParameters : IMetaheuristicParameters
         } // Continue into the operation only when the guard permits it.
 
         if (!double.IsFinite(CycleLengthMovingAverageAlpha) || // Reject the invalid input or state before the remaining operation can use it.
-            CycleLengthMovingAverageAlpha <= 0.0 ||
-            CycleLengthMovingAverageAlpha > 1.0)
+            CycleLengthMovingAverageAlpha <= 0.0 || // Allow this condition as an alternative to the preceding predicate.
+            CycleLengthMovingAverageAlpha > 1.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(CycleLengthMovingAverageAlpha)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
@@ -116,7 +116,7 @@ public sealed class ReactiveTabuSearchParameters : IMetaheuristicParameters
         } // Continue into the operation only when the guard permits it.
 
         if (!double.IsFinite(DiversificationCycleMultiplier) || // Reject the invalid input or state before the remaining operation can use it.
-            DiversificationCycleMultiplier <= 0.0)
+            DiversificationCycleMultiplier <= 0.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(DiversificationCycleMultiplier)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
@@ -129,7 +129,7 @@ public sealed class ReactiveTabuSearchParameters : IMetaheuristicParameters
         } // Continue into the operation only when the guard permits it.
 
         if (!double.IsFinite(FrequencyPenaltyWeight) || // Reject the invalid input or state before the remaining operation can use it.
-            FrequencyPenaltyWeight < 0.0)
+            FrequencyPenaltyWeight < 0.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException(nameof(FrequencyPenaltyWeight)); // Stop this path and report the exception instead of returning a partial result.
         } // Keep the validation failure inside the guard condition.
@@ -174,10 +174,10 @@ public sealed class ReactiveTabuSearchParameters : IMetaheuristicParameters
         (AspirationCriterionKind switch // Supply the fallback when the preferred value is unavailable.
         { // Choose an outcome according to the incoming mode or category.
             TabuAspirationCriterionKind.BestSoFar => // Resolve the result for this explicit selection case.
-                new BestSoFarAspirationCriterion(),
+                new BestSoFarAspirationCriterion(), // Select the case or result associated with the current selector value.
             TabuAspirationCriterionKind.None => // Resolve the result for this explicit selection case.
-                new NoTabuAspirationCriterion(),
+                new NoTabuAspirationCriterion(), // Select the case or result associated with the current selector value.
             _ => throw new ArgumentOutOfRangeException( // Use this fallback for modes that have no more specific branch.
                 nameof(AspirationCriterionKind)) // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
-        });
+        }); // Expose the result of create aspiration criterion through the ITabuAspirationCriterion contract.
 } // End the scope of the members that make up ReactiveTabuSearchParameters.

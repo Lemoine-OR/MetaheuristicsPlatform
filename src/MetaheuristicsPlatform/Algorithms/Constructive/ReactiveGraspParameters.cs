@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.Constructive; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Constructive namespace.
 
 /// <summary>Parameters for Reactive GRASP following Prais and Ribeiro.</summary>
-public sealed class ReactiveGraspParameters : IMetaheuristicParameters
+public sealed class ReactiveGraspParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through ReactiveGraspParameters.
 { // Keep the implementation and owned state for ReactiveGraspParameters within this type.
     private double[] _alphaValues = // Keep the alpha values as state owned by this type.
     [ // Provide the following sequence in the order expected by its consumer.
@@ -20,8 +20,8 @@ public sealed class ReactiveGraspParameters : IMetaheuristicParameters
     /// </summary>
     public double[] AlphaValues // Expose the alpha values through this member.
     { // Keep the property's read and write policies with its declaration.
-        get => _alphaValues;
-        set => _alphaValues =
+        get => _alphaValues; // Read the value exposed by this property.
+        set => _alphaValues = // Store the value for the alpha values update.
             value ?? throw new ArgumentNullException(nameof(value)); // Compute the next alpha values from the following expression.
     } // Close the access contract before the next type member.
 

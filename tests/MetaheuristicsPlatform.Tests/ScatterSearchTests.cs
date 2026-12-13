@@ -15,7 +15,7 @@ public sealed class ScatterSearchTests // Group the scenarios that exercise this
             CreateOptimizer( // Compute optimizer from the inputs supplied in the following call.
                 new QueueDiversification(0, 1, 5, 10), // Construct the value consumed as input 1 to CreateOptimizer.
                 static subset => // Supply a callback that the enclosing operation invokes with its current input.
-                    new[] { Average(subset) });
+                    new[] { Average(subset) }); // Finish establishing the local optimizer before using it below.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             "scatter-search-marti-laguna-glover-2006", // Supply the expected value from the fixture's contract.
@@ -190,7 +190,7 @@ public sealed class ScatterSearchTests // Group the scenarios that exercise this
                 (subset, problem, random) => // Supply a callback that the enclosing operation invokes with its current input.
                 { // Keep the callback's work scoped to the current invocation.
                     trace.Add("combine"); // Retain the supplied entry in the destination collection.
-                    return new[] { Average(subset) };
+                    return new[] { Average(subset) }; // Return the result of this expression to the caller.
                 }); // Finish supplying the callback before returning from the enclosing call.
 
         var optimizer = // Prepare the concrete optimizer used by this fixture.
@@ -229,7 +229,7 @@ public sealed class ScatterSearchTests // Group the scenarios that exercise this
             CreateOptimizer( // Compute optimizer from the inputs supplied in the following call.
                 new QueueDiversification(0, 2, 8, 10), // Construct the value consumed as input 1 to CreateOptimizer.
                 static subset => // Supply a callback that the enclosing operation invokes with its current input.
-                    new[] { 100 + Average(subset) });
+                    new[] { 100 + Average(subset) }); // Finish establishing the local optimizer before using it below.
 
         OptimizationResult<int> result = // Retain the integer optimization result for the assertions that follow.
             optimizer.Optimize( // Exercise the configured search through its usual entry point.
@@ -267,7 +267,7 @@ public sealed class ScatterSearchTests // Group the scenarios that exercise this
         var combination = // Keep the combination local to the operation that uses it below.
             new DelegateScatterSearchSolutionCombinationMethod<MutableBox>( // Construct the value used for combination before invoking its consumers.
                 (subset, problem, random) => // Supply a callback that the enclosing operation invokes with its current input.
-                    new[] { subset.Members[0].Solution });
+                    new[] { subset.Members[0].Solution }); // Finish establishing the local combination before using it below.
 
         int improvementCallCount = 0; // Track the improvement call count separately from the candidate data.
 
@@ -358,7 +358,7 @@ public sealed class ScatterSearchTests // Group the scenarios that exercise this
             }; // Complete the ordered fixture data before the next operation.
 
         Assert.Throws<InvalidOperationException>(() => // Check how the operation rejects this invalid input or state.
-            updater.Initialize(
+            updater.Initialize( // Supply the final input to Initialize before using its outcome.
                 new List<ScatterSearchReferencePoint<int>>(), // Construct the value consumed as input 1 to Initialize.
                 population, // Use the parent population when building the requested state or component.
                 2, // Use this fixed numeric input at argument 3 of Initialize.
@@ -375,24 +375,24 @@ public sealed class ScatterSearchTests // Group the scenarios that exercise this
             diversification, // Supply diversification as input 1 to the enclosing constructor.
             new DelegateScatterSearchSolutionCombinationMethod<int>( // Construct the value consumed as input 2 to the enclosing constructor.
                 (subset, problem, random) => // Supply a callback that the enclosing operation invokes with its current input.
-                    combination(subset)),
+                    combination(subset)), // Complete the nested call or constructor before passing its value to the enclosing operation.
             new AbsoluteDistance()); // Construct the value consumed as input 3 to the enclosing constructor.
 
-    private static ScatterSearchReferencePoint<int> Point(
+    private static ScatterSearchReferencePoint<int> Point( // Expose the result of point through the ScatterSearchReferencePoint<int> contract.
         int value) => // Receive the value through the int contract.
         new( // Assemble the target-typed result using the ordered inputs below.
             value, // Supply value as input 1 to the enclosing constructor.
             value, // Supply value as input 2 to the enclosing constructor.
             true); // Use this fixed value in constructor argument 3.
 
-    private static int Average(
+    private static int Average( // Expose the result of average through the int contract.
         ScatterSearchSubset<int> subset) => // Receive the subset through the ScatterSearchSubset<int> contract.
         (int)Math.Round( // Produce the result of Average from this expression.
             subset.Members.Average( // Use the value computed by Average as an input to Round.
                 static point => point.Solution), // Provide the callback that supplies this argument's behavior when invoked.
             MidpointRounding.AwayFromZero); // Use MidpointRounding's away from zero as an input to Round.
 
-    private sealed class MinProblem :
+    private sealed class MinProblem : // Keep the fixture inputs and operations supplied by MinProblem together.
         IOptimizationProblem<int> // Provide the IOptimizationProblem<int> contract through this implementation.
     { // Keep scenario setup and checks for MinProblem together.
         public OptimizationSense Sense => // Expose the sense through this member.
@@ -403,29 +403,29 @@ public sealed class ScatterSearchTests // Group the scenarios that exercise this
             solution; // Use the supplied integer value directly as the fixture objective.
     } // End the fixture scope for MinProblem.
 
-    private sealed class QueueDiversification :
+    private sealed class QueueDiversification : // Keep the fixture inputs and operations supplied by QueueDiversification together.
         IScatterSearchDiversificationGenerationMethod<int> // Provide the IScatterSearchDiversificationGenerationMethod<int> contract through this implementation.
     { // Keep scenario setup and checks for QueueDiversification together.
         private readonly Queue<int> _values; // Retain the fixture's values for use across its operations.
 
-        public QueueDiversification(
+        public QueueDiversification( // Initialize a QueueDiversification with the state supplied by its caller.
             params int[] values) => // Use the coordinate values supplied by the caller.
             _values = // Update the coordinate values for the current search step.
                 new Queue<int>(values); // Use this value for the values update.
 
-        public int Generate(
+        public int Generate( // Expose the result of generate through the int contract.
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) => // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
             _values.Dequeue(); // Produce the result of Generate from this expression.
     } // End the fixture scope for QueueDiversification.
 
-    private sealed class TraceDiversification :
+    private sealed class TraceDiversification : // Keep the fixture inputs and operations supplied by TraceDiversification together.
         IScatterSearchDiversificationGenerationMethod<int> // Provide the IScatterSearchDiversificationGenerationMethod<int> contract through this implementation.
     { // Keep scenario setup and checks for TraceDiversification together.
         private readonly List<string> _trace; // Retain the shared trace used to check the order of fixture operations.
         private readonly Queue<int> _values; // Retain the fixture's values for use across its operations.
 
-        public TraceDiversification(
+        public TraceDiversification( // Initialize a TraceDiversification with the state supplied by its caller.
             List<string> trace, // Receive the trace through the List<string> contract.
             params int[] values) // Use the coordinate values supplied by the caller.
         { // Establish the initial state of TraceDiversification.
@@ -434,7 +434,7 @@ public sealed class ScatterSearchTests // Group the scenarios that exercise this
                 new Queue<int>(values); // Use this value for the values update.
         } // Complete TraceDiversification construction after its initialization steps.
 
-        public int Generate(
+        public int Generate( // Expose the result of generate through the int contract.
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         { // Prepare the local state needed to produce the result of Generate.
@@ -443,16 +443,16 @@ public sealed class ScatterSearchTests // Group the scenarios that exercise this
         } // End Generate after resolving its result or failure path.
     } // End the fixture scope for TraceDiversification.
 
-    private sealed class TraceImprovement :
+    private sealed class TraceImprovement : // Keep the fixture inputs and operations supplied by TraceImprovement together.
         IScatterSearchImprovementMethod<int> // Provide the IScatterSearchImprovementMethod<int> contract through this implementation.
     { // Keep scenario setup and checks for TraceImprovement together.
         private readonly List<string> _trace; // Retain the shared trace used to check the order of fixture operations.
 
-        public TraceImprovement(
+        public TraceImprovement( // Initialize a TraceImprovement with the state supplied by its caller.
             List<string> trace) => // Receive the trace through the List<string> contract.
             _trace = trace; // Set the trace for later work on this path.
 
-        public void Improve(
+        public void Improve( // Perform improve using the supplied inputs.
             ref int solution, // Permit the fixture operation to update the integer solution in place.
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
@@ -463,33 +463,33 @@ public sealed class ScatterSearchTests // Group the scenarios that exercise this
         } // Return control to the caller after Improve completes.
     } // End the fixture scope for TraceImprovement.
 
-    private sealed class AbsoluteDistance :
+    private sealed class AbsoluteDistance : // Keep the fixture inputs and operations supplied by AbsoluteDistance together.
         IScatterSearchDistance<int> // Provide the IScatterSearchDistance<int> contract through this implementation.
     { // Keep scenario setup and checks for AbsoluteDistance together.
-        public double Distance(
+        public double Distance( // Expose the result of distance through the double contract.
             in int left, // Receive the left through the int contract.
             in int right) => // Receive the right through the int contract.
             Math.Abs(left - right); // Use the magnitude so the sign does not affect this quantity.
     } // End the fixture scope for AbsoluteDistance.
 
-    private sealed class NonFiniteDistance :
+    private sealed class NonFiniteDistance : // Keep the fixture inputs and operations supplied by NonFiniteDistance together.
         IScatterSearchDistance<int> // Provide the IScatterSearchDistance<int> contract through this implementation.
     { // Keep scenario setup and checks for NonFiniteDistance together.
-        public double Distance(
+        public double Distance( // Expose the result of distance through the double contract.
             in int left, // Receive the left through the int contract.
             in int right) => // Receive the right through the int contract.
             double.NaN; // Produce the result of Distance from this expression.
     } // End the fixture scope for NonFiniteDistance.
 
-    private sealed class MutableBox
+    private sealed class MutableBox // Keep the fixture inputs and operations supplied by MutableBox together.
     { // Keep scenario setup and checks for MutableBox together.
-        public MutableBox(int value) =>
+        public MutableBox(int value) => // Store the supplied state as part of constructing MutableBox.
             Value = value; // Set the value for later work on this path.
 
         public int Value { get; set; } // Expose the value through this member.
     } // End the fixture scope for MutableBox.
 
-    private sealed class BoxMinProblem :
+    private sealed class BoxMinProblem : // Keep the fixture inputs and operations supplied by BoxMinProblem together.
         IOptimizationProblem<MutableBox> // Provide the IOptimizationProblem<MutableBox> contract through this implementation.
     { // Keep scenario setup and checks for BoxMinProblem together.
         public OptimizationSense Sense => // Expose the sense through this member.
@@ -500,34 +500,34 @@ public sealed class ScatterSearchTests // Group the scenarios that exercise this
             solution.Value; // Produce the result of Evaluate from this expression.
     } // End the fixture scope for BoxMinProblem.
 
-    private sealed class BoxCloner :
+    private sealed class BoxCloner : // Keep the fixture inputs and operations supplied by BoxCloner together.
         ISolutionCloner<MutableBox> // Provide the ISolutionCloner<MutableBox> contract through this implementation.
     { // Keep scenario setup and checks for BoxCloner together.
-        public MutableBox Clone(
+        public MutableBox Clone( // Expose the result of clone through the MutableBox contract.
             MutableBox solution) => // Use the solution representation supplied by the caller.
             new(solution.Value); // Produce the result of Clone from this expression.
     } // End the fixture scope for BoxCloner.
 
-    private sealed class BoxDiversification :
+    private sealed class BoxDiversification : // Keep the fixture inputs and operations supplied by BoxDiversification together.
         IScatterSearchDiversificationGenerationMethod<MutableBox> // Provide the IScatterSearchDiversificationGenerationMethod<MutableBox> contract through this implementation.
     { // Keep scenario setup and checks for BoxDiversification together.
         private readonly Queue<MutableBox> _values; // Retain the fixture's values for use across its operations.
 
-        public BoxDiversification(
+        public BoxDiversification( // Initialize a BoxDiversification with the state supplied by its caller.
             params MutableBox[] values) => // Use the coordinate values supplied by the caller.
             _values = // Update the coordinate values for the current search step.
                 new Queue<MutableBox>(values); // Use this value for the values update.
 
-        public MutableBox Generate(
+        public MutableBox Generate( // Expose the result of generate through the MutableBox contract.
             IOptimizationProblem<MutableBox> problem, // Use the problem definition supplied by the caller.
             IRandomSource random) => // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
             _values.Dequeue(); // Produce the result of Generate from this expression.
     } // End the fixture scope for BoxDiversification.
 
-    private sealed class BoxDistance :
+    private sealed class BoxDistance : // Keep the fixture inputs and operations supplied by BoxDistance together.
         IScatterSearchDistance<MutableBox> // Provide the IScatterSearchDistance<MutableBox> contract through this implementation.
     { // Keep scenario setup and checks for BoxDistance together.
-        public double Distance(
+        public double Distance( // Expose the result of distance through the double contract.
             in MutableBox left, // Receive the left through the MutableBox contract.
             in MutableBox right) => // Receive the right through the MutableBox contract.
             Math.Abs(left.Value - right.Value); // Use the magnitude so the sign does not affect this quantity.

@@ -11,7 +11,7 @@ function Html([string]$Value) { # Encode data before inserting it into HTML.
     return [System.Net.WebUtility]::HtmlEncode($Value) # Return the stated value or end the helper on this control path.
 } # Keep the HTML encoding local to this helper.
 
-function Write-Utf8(
+function Write-Utf8( # Declare the inputs for the Write-Utf8 helper.
     [string]$Path,
     [string]$Content) {
 
@@ -58,6 +58,10 @@ $cards = # Accumulate rendered cards before composing the page.
     New-Object System.Collections.Generic.List[string] # Compute the value assigned to the cards.
 
 foreach ($entry in @($catalog.executable)) { # Process the current catalog entry before advancing the input collection.
+    # The following notes describe lines inside the literal template.
+    # Markup line 1. Wrap the content associated with one catalog entry.
+    # Markup line 2. Label the following section in the document outline.
+    # Markup line 4. Display the stable catalog key alongside its description.
     $cards.Add(@"
 <div class="card">
 <h3>$(Html ([string]$entry.acronym)) &mdash; $(Html ([string]$entry.id)) <span class="badge">executable</span></h3>
@@ -68,6 +72,10 @@ foreach ($entry in @($catalog.executable)) { # Process the current catalog entry
 } # Complete the work for the current catalog entry before moving to the next item.
 
 foreach ($entry in @($catalog.reviewedDeferred)) { # Process the current catalog entry before advancing the input collection.
+    # The following notes describe lines inside the literal template.
+    # Markup line 1. Wrap the content associated with one catalog entry.
+    # Markup line 2. Label the following section in the document outline.
+    # Markup line 4. Display the stable catalog key alongside its description.
     $cards.Add(@"
 <div class="card">
 <h3>$(Html ([string]$entry.acronym)) &mdash; $(Html ([string]$entry.id)) <span class="badge">reviewed / deferred</span></h3>
@@ -88,6 +96,36 @@ foreach ($reference in @($catalog.references)) { # Handle each entry in the supp
         "</code>") # Supply this markup fragment to the generated document.
 } # Finish the per-entry work before advancing the enumeration.
 
+# The following notes describe lines inside the literal template.
+# Markup line 1. Select standards-mode HTML rendering.
+# Markup line 2. Declare the root element and the generated document language.
+# Markup line 3. Begin the metadata and dependency declarations.
+# Markup line 4. Declare the character encoding used for citations and formulas.
+# Markup line 5. Scale the page for the reader's device width.
+# Markup line 7. Load the documentation site's shared presentation rules.
+# Markup line 8. Finish the document metadata before the visible page.
+# Markup line 9. Begin the visible page.
+# Markup line 10. Group site identity and navigation at the top of the page.
+# Markup line 11. Provide the branded link back to the documentation home page.
+# Markup line 12. Group the links used to navigate the documentation site.
+# Markup line 13. Provide this destination as a navigation link.
+# Markup line 14. Provide this destination as a navigation link.
+# Markup line 15. Provide this destination as a navigation link.
+# Markup line 16. Provide this destination as a navigation link.
+# Markup line 17. Provide this destination as a navigation link.
+# Markup line 18. Close the navigation link group.
+# Markup line 19. Close the header wrapper before the primary content.
+# Markup line 20. Begin the primary documentation content.
+# Markup line 21. Label the following section in the document outline.
+# Markup line 23. Lay out the generated cards in the site grid.
+# Markup line 24. Place the prepared component cards into the page in their existing order.
+# Markup line 26. Begin a visually grouped documentation section.
+# Markup line 27. Label the following section in the document outline.
+# Markup line 30. Begin a visually grouped documentation section.
+# Markup line 31. Label the following section in the document outline.
+# Markup line 34. Finish the main documentation sections.
+# Markup line 35. Add the shared site attribution after the documentation content.
+# Markup line 36. Close the visible page after its content has been emitted.
 $page = @"
 <!doctype html>
 <html lang="en">
@@ -144,6 +182,10 @@ $homeContent = # Hold the home page text while updating its navigation.
         $homePath, # Pass this argument to ReadAllText as part of the current transformation.
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 
+# The following notes describe lines inside the literal template.
+# Markup line 1. Wrap the content associated with one catalog entry.
+# Markup line 2. Label the following section in the document outline.
+# Markup line 4. Display the stable catalog key alongside its description.
 $homeCard = @"
 <div class="card">
 <h3><a href="components/advanced-variable-neighborhood-search-variants.html">Advanced Variable Neighborhood Search Variants</a></h3>
@@ -155,7 +197,7 @@ $homeCard = @"
 $componentsMarker = # Set the components marker for the operations that follow.
     '<h2 id="components">Scientific components</h2>' # Compute the value assigned to the components marker.
 
-if ($homeContent.Contains(
+if ($homeContent.Contains( # Check the presence of the expected marker in the selected input.
     "components/advanced-variable-neighborhood-search-variants.html")) { # Identify the source or generated artifact consumed by this operation.
     # Idempotent no-op.
 } # Complete the actions selected by the expected content check.
@@ -182,6 +224,9 @@ else { # Use the fallback path when none of the preceding conditions holds.
         throw "Advanced VNS documentation: unable to inject Scientific components." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
 
+    # The following notes describe lines inside the literal template.
+    # Markup line 1. Label the following section in the document outline.
+    # Markup line 2. Lay out the generated cards in the site grid.
     $newSection = @"
 <h2 id="components">Scientific components</h2>
 <div class="grid">
@@ -197,7 +242,7 @@ $homeCard
 
 Write-Utf8 $homePath $homeContent # Write the prepared text using the agreed UTF-8 encoding.
 
-foreach ($algorithmPageName in @(
+foreach ($algorithmPageName in @( # Gather the selected values as an array, even when there are zero or one results.
     "variable-neighborhood-search-mladenovic-hansen.html", # Identify the source or generated artifact consumed by this operation.
     "reduced-variable-neighborhood-search.html", # Identify the source or generated artifact consumed by this operation.
     "general-variable-neighborhood-search.html", # Identify the source or generated artifact consumed by this operation.
@@ -215,9 +260,12 @@ foreach ($algorithmPageName in @(
             $algorithmPath, # Pass this argument to ReadAllText as part of the current transformation.
             [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 
-    if (-not $content.Contains(
+    if (-not $content.Contains( # Check the presence of the expected marker in the selected input.
         "components/advanced-variable-neighborhood-search-variants.html")) { # Identify the source or generated artifact consumed by this operation.
 
+        # The following notes describe lines inside the literal template.
+        # Markup line 1. Begin a visually grouped documentation section.
+        # Markup line 2. Label the following section in the document outline.
         $section = @"
 <div class="section">
 <h2>Advanced VNS variant catalog</h2>

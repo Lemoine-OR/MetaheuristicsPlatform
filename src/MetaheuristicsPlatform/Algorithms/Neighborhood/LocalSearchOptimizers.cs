@@ -12,7 +12,7 @@ namespace MetaheuristicsPlatform.Algorithms.Neighborhood; // Keep the following 
 /// <typeparam name="TMove">Representation of a proposed move.</typeparam>
 /// <typeparam name="TUndo">Undo token produced when applying a move.</typeparam>
 /// <typeparam name="TEnumerator">Value-type cursor over proposed moves.</typeparam>
-public abstract class LocalSearchOptimizerBase<
+public abstract class LocalSearchOptimizerBase< // Keep the state and operations for LocalSearchOptimizerBase together.
     TSolution, // Keep the implementation generic over TSolution.
     TMove, // Keep the implementation generic over TMove.
     TUndo, // Keep the implementation generic over TUndo.
@@ -106,7 +106,7 @@ public abstract class LocalSearchOptimizerBase<
             solutionCloner, // Pass the solution snapshot policy to Improve.
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
-        if (result.StoppingDecision.ShouldStop)
+        if (result.StoppingDecision.ShouldStop) // Use the configured stopping decision before performing more search work.
             return context.Complete(result.StoppingDecision); // Finalize optimization through the shared context so its accounting is retained.
 
         string criterion = result.IsLocalOptimum ? "LocalOptimum" : "MaximumAcceptedMoves"; // Keep the criterion local to the operation that uses it below.
@@ -118,7 +118,7 @@ public abstract class LocalSearchOptimizerBase<
 } // End the scope of the members that make up LocalSearchOptimizerBase.
 
 /// <summary>Steepest-descent / best-improvement local search.</summary>
-public sealed class BestImprovementLocalSearchOptimizer<
+public sealed class BestImprovementLocalSearchOptimizer< // Keep the state and operations for BestImprovementLocalSearchOptimizer together.
     TSolution, // Keep the implementation generic over TSolution.
     TMove, // Keep the implementation generic over TMove.
     TUndo, // Keep the implementation generic over TUndo.
@@ -137,9 +137,9 @@ public sealed class BestImprovementLocalSearchOptimizer<
         IReversibleMoveOperator<TSolution, TMove, TUndo> moveOperator, // Operator responsible for applying a proposed move.
         IMoveObjectiveDeltaEvaluator<TSolution, TMove>? deltaEvaluator = null, // Optional evaluator for objective changes attributable to a move.
         IMoveApplicability<TSolution, TMove>? moveApplicability = null) // Optional predicate that determines whether a move can be applied.
-        : base(initialGenerator, neighborhood, moveOperator,
-            LocalSearchSelectionPolicy.BestImprovement,
-            deltaEvaluator, moveApplicability) { }
+        : base(initialGenerator, neighborhood, moveOperator, // Pass the shared construction inputs to the base implementation.
+            LocalSearchSelectionPolicy.BestImprovement, // Use the best improvement value for input 4 to the delegated constructor.
+            deltaEvaluator, moveApplicability) { } // Provide deltaEvaluator at input 5 to the delegated constructor.
 
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public override MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
@@ -158,7 +158,7 @@ public sealed class BestImprovementLocalSearchOptimizer<
 } // End the scope of the members that make up BestImprovementLocalSearchOptimizer.
 
 /// <summary>First-descent / first-improvement local search.</summary>
-public sealed class FirstImprovementLocalSearchOptimizer<
+public sealed class FirstImprovementLocalSearchOptimizer< // Keep the state and operations for FirstImprovementLocalSearchOptimizer together.
     TSolution, // Keep the implementation generic over TSolution.
     TMove, // Keep the implementation generic over TMove.
     TUndo, // Keep the implementation generic over TUndo.
@@ -177,9 +177,9 @@ public sealed class FirstImprovementLocalSearchOptimizer<
         IReversibleMoveOperator<TSolution, TMove, TUndo> moveOperator, // Operator responsible for applying a proposed move.
         IMoveObjectiveDeltaEvaluator<TSolution, TMove>? deltaEvaluator = null, // Optional evaluator for objective changes attributable to a move.
         IMoveApplicability<TSolution, TMove>? moveApplicability = null) // Optional predicate that determines whether a move can be applied.
-        : base(initialGenerator, neighborhood, moveOperator,
-            LocalSearchSelectionPolicy.FirstImprovement,
-            deltaEvaluator, moveApplicability) { }
+        : base(initialGenerator, neighborhood, moveOperator, // Pass the shared construction inputs to the base implementation.
+            LocalSearchSelectionPolicy.FirstImprovement, // Use the first improvement value for input 4 to the delegated constructor.
+            deltaEvaluator, moveApplicability) { } // Provide deltaEvaluator at input 5 to the delegated constructor.
 
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public override MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.

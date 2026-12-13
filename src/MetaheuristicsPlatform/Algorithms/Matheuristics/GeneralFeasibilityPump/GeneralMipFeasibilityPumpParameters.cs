@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.Matheuristics.GeneralFeasibilityPump; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Matheuristics.GeneralFeasibilityPump namespace.
 
 /// <summary>Defines the settings passed to the General Mip Feasibility Pump implementation.</summary>
-public sealed class GeneralMipFeasibilityPumpParameters : IMetaheuristicParameters
+public sealed class GeneralMipFeasibilityPumpParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through GeneralMipFeasibilityPumpParameters.
 { // Keep the implementation and owned state for GeneralMipFeasibilityPumpParameters within this type.
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 24; // Expose the iteration budget used by the search loop.

@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.IteratedGreedy; // Keep the following types in the MetaheuristicsPlatform.Algorithms.IteratedGreedy namespace.
 
 /// <summary>Defines the settings passed to the Iterated Greedy implementation.</summary>
-public sealed class IteratedGreedyParameters : IMetaheuristicParameters
+public sealed class IteratedGreedyParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through IteratedGreedyParameters.
 { // Keep the implementation and owned state for IteratedGreedyParameters within this type.
     /// <summary>
     /// Number of solution components requested from the destruction operator.

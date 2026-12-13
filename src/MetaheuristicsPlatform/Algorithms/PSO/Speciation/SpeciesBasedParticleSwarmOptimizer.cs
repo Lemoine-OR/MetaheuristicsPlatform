@@ -12,7 +12,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Speciation; // Keep the followin
 /// Species-based PSO in the static multimodal mode of Parrott and Li (2006).
 /// Species seeds are reconstructed each iteration from dominating personal bests.
 /// </summary>
-public sealed class SpeciesBasedParticleSwarmOptimizer :
+public sealed class SpeciesBasedParticleSwarmOptimizer : // Keep the state and operations for SpeciesBasedParticleSwarmOptimizer together.
     IMetaheuristic<double[], SpeciesBasedPsoParameters> // Provide the IMetaheuristic<double[], SpeciesBasedPsoParameters> contract through this implementation.
 { // Keep the implementation and owned state for SpeciesBasedParticleSwarmOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -166,7 +166,7 @@ public sealed class SpeciesBasedParticleSwarmOptimizer :
             context.CompleteIteration(personalBestFitness[globalBest], state); // Perform the complete iteration operation before continuing with this path.
 
             StoppingDecision iterationStop = context.EvaluateStopping(state); // Check the stopping policy against the state reached at this iteration boundary.
-            if (iterationStop.ShouldStop) return context.Complete(iterationStop, state);
+            if (iterationStop.ShouldStop) return context.Complete(iterationStop, state); // Finalize immediately with the current state when the iteration checkpoint requires it.
         } // Finish the current indexed update before advancing iteration.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.

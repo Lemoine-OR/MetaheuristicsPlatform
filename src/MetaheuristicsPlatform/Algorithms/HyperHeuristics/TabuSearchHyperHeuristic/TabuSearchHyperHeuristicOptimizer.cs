@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.TabuSearchHyperHeuri
 
 /// <summary>Implements Tabu-Search Hyper-Heuristic for the platform.</summary>
 /// <remarks>Catalog applicability: Reusable cross-domain heuristic selection and adaptive operator control</remarks>
-public sealed class TabuSearchHyperHeuristicOptimizer :
+public sealed class TabuSearchHyperHeuristicOptimizer : // Keep the state and operations for TabuSearchHyperHeuristicOptimizer together.
     IHyperHeuristicOptimizer<TabuSearchHyperHeuristicParameters> // Provide the IHyperHeuristicOptimizer<TabuSearchHyperHeuristicParameters> contract through this implementation.
 { // Keep the implementation and owned state for TabuSearchHyperHeuristicOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -84,7 +84,7 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
             double signed = HyperHeuristicToolkit.SignedImprovement(current.Objective, candidate.Objective, domain.Sense); // Keep the signed local to the operation that uses it below.
             scores[selected] = (1.0 - parameters.LearningRate) * scores[selected] + parameters.LearningRate * Math.Max(0.0, signed); // Store this step's value in the selected entry of scores.
             if (signed > 0.0) current = candidate; // Enter this case when the value reaches the upper side of the comparison boundary.
-            else tabuUntil[selected] = iteration + parameters.TabuTenure;
+            else tabuUntil[selected] = iteration + parameters.TabuTenure; // Store the updated value for later work in this operation.
 
             if (HyperHeuristicToolkit.Better( // Use the predicate's outcome to decide whether to enter the guarded work.
                     current.Objective, // Use current's objective as an input to Better.
@@ -102,7 +102,7 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
             best, trace, evaluations, parameters.MaximumIterations, seed); // Pass the best solution retained so far to Result.
     } // End the run after its result or stopping path has been resolved.
 
-    private static int SelectNonTabuHeuristic(IReadOnlyList<double> scores, IReadOnlyList<int> tabuUntil, int iteration, double exploration, IRandomSource random)
+    private static int SelectNonTabuHeuristic(IReadOnlyList<double> scores, IReadOnlyList<int> tabuUntil, int iteration, double exploration, IRandomSource random) // Expose the result of select non tabu heuristic through the int contract.
     { // Keep the selection criteria and candidate bookkeeping local to this decision.
         int best = -1; double bestValue = double.NegativeInfinity; // Keep the best available while comparing subsequent candidates.
         for (int i = 0; i < scores.Count; i++) // Process the indexed range using i to select the current entry.

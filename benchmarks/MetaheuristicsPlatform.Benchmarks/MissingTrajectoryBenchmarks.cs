@@ -48,62 +48,62 @@ public class MissingTrajectoryBenchmarks // Keep the benchmark operation with th
     private MaxEvaluationsStoppingCriterion _stopping = null!; // Retain the fixture's stopping for use across its operations.
 
     [Params(1024, 8192)] // Measure separate cases for the supplied parameter values.
-    public int EvaluationBudget { get; set; }
+    public int EvaluationBudget { get; set; } // Expose the evaluation budget through the declared property accessors.
 
     [GlobalSetup] // Prepare fixture state outside the timed benchmark iterations.
-    public void Setup() => _stopping = new MaxEvaluationsStoppingCriterion(EvaluationBudget);
+    public void Setup() => _stopping = new MaxEvaluationsStoppingCriterion(EvaluationBudget); // Perform setup using the supplied inputs.
 
-    [Benchmark(Description = "simulated-annealing-metropolis")]
-    public OptimizationResult<int> SimulatedAnnealing() =>
+    [Benchmark(Description = "simulated-annealing-metropolis")] // Register this operation as a measured workload.
+    public OptimizationResult<int> SimulatedAnnealing() => // Expose the result of simulated annealing through the OptimizationResult<int> contract.
         Run(new SimulatedAnnealingOptimizer<int, int, int>( // Execute the configured operation with the inputs provided here.
             new DelegateSimulatedAnnealingInitialSolutionGenerator<int>(Initial), // Construct the value consumed as input 1 to SimulatedAnnealingOptimizer<int, int, int>.
             _neighborhood, _moves, _moves), _annealing); // Supply _neighborhood as input 2 to SimulatedAnnealingOptimizer<int, int, int>.
 
-    [Benchmark(Description = "threshold-accepting-dueck-scheuer-1990")]
-    public OptimizationResult<int> ThresholdAccepting() =>
+    [Benchmark(Description = "threshold-accepting-dueck-scheuer-1990")] // Register this operation as a measured workload.
+    public OptimizationResult<int> ThresholdAccepting() => // Expose the result of threshold accepting through the OptimizationResult<int> contract.
         Run(new ThresholdAcceptingOptimizer<int, int, int>( // Execute the configured operation with the inputs provided here.
             new DelegateThresholdAcceptingInitialSolutionGenerator<int>(Initial), // Construct the value consumed as input 1 to ThresholdAcceptingOptimizer<int, int, int>.
             _neighborhood, _moves, _moves), _threshold); // Supply _neighborhood as input 2 to ThresholdAcceptingOptimizer<int, int, int>.
 
-    [Benchmark(Description = "great-deluge-dueck-1993")]
-    public OptimizationResult<int> GreatDeluge() =>
+    [Benchmark(Description = "great-deluge-dueck-1993")] // Register this operation as a measured workload.
+    public OptimizationResult<int> GreatDeluge() => // Expose the result of great deluge through the OptimizationResult<int> contract.
         Run(new GreatDelugeOptimizer<int, int, int>( // Execute the configured operation with the inputs provided here.
             new DelegateAcceptanceTrajectoryInitialSolutionGenerator<int>(Initial), // Construct the value consumed as input 1 to GreatDelugeOptimizer<int, int, int>.
             _neighborhood, _moves, _moves), _deluge); // Supply _neighborhood as input 2 to GreatDelugeOptimizer<int, int, int>.
 
-    [Benchmark(Description = "record-to-record-travel-dueck-1993")]
-    public OptimizationResult<int> RecordToRecordTravel() =>
+    [Benchmark(Description = "record-to-record-travel-dueck-1993")] // Register this operation as a measured workload.
+    public OptimizationResult<int> RecordToRecordTravel() => // Expose the result of record to record travel through the OptimizationResult<int> contract.
         Run(new RecordToRecordTravelOptimizer<int, int, int>( // Execute the configured operation with the inputs provided here.
             new DelegateAcceptanceTrajectoryInitialSolutionGenerator<int>(Initial), // Construct the value consumed as input 1 to RecordToRecordTravelOptimizer<int, int, int>.
             _neighborhood, _moves, _moves), _record); // Supply _neighborhood as input 2 to RecordToRecordTravelOptimizer<int, int, int>.
 
-    [Benchmark(Description = "late-acceptance-hill-climbing-burke-bykov-2017")]
-    public OptimizationResult<int> LateAcceptanceHillClimbing() =>
+    [Benchmark(Description = "late-acceptance-hill-climbing-burke-bykov-2017")] // Register this operation as a measured workload.
+    public OptimizationResult<int> LateAcceptanceHillClimbing() => // Expose the result of late acceptance hill climbing through the OptimizationResult<int> contract.
         Run(new LateAcceptanceHillClimbingOptimizer<int, int, int>( // Execute the configured operation with the inputs provided here.
             new DelegateAcceptanceTrajectoryInitialSolutionGenerator<int>(Initial), // Construct the value consumed as input 1 to LateAcceptanceHillClimbingOptimizer<int, int, int>.
             _neighborhood, _moves, _moves), _late); // Supply _neighborhood as input 2 to LateAcceptanceHillClimbingOptimizer<int, int, int>.
 
-    [Benchmark(Description = "demon-based-acceptance-talbi-2009")]
-    public OptimizationResult<int> DemonBasedAcceptance() =>
+    [Benchmark(Description = "demon-based-acceptance-talbi-2009")] // Register this operation as a measured workload.
+    public OptimizationResult<int> DemonBasedAcceptance() => // Expose the result of demon based acceptance through the OptimizationResult<int> contract.
         Run(new DemonBasedAcceptanceOptimizer<int, int, int>( // Execute the configured operation with the inputs provided here.
             new DelegateAcceptanceTrajectoryInitialSolutionGenerator<int>(Initial), // Construct the value consumed as input 1 to DemonBasedAcceptanceOptimizer<int, int, int>.
             _neighborhood, _moves, _moves), _demon); // Supply _neighborhood as input 2 to DemonBasedAcceptanceOptimizer<int, int, int>.
 
-    [Benchmark(Description = "tabu-search-glover")]
-    public OptimizationResult<int> TabuSearch() =>
+    [Benchmark(Description = "tabu-search-glover")] // Register this operation as a measured workload.
+    public OptimizationResult<int> TabuSearch() => // Expose the result of tabu search through the OptimizationResult<int> contract.
         Run(new TabuSearchOptimizer<int, int, int, int, RingEnumerator>( // Execute the configured operation with the inputs provided here.
             new DelegateTabuSearchInitialSolutionGenerator<int>(Initial), // Construct the value consumed as input 1 to TabuSearchOptimizer<int, int, int, int, RingEnumerator>.
             _neighborhood, _moves, _attributes, _moves), _tabu); // Supply _neighborhood as input 2 to TabuSearchOptimizer<int, int, int, int, RingEnumerator>.
 
-    [Benchmark(Description = "reactive-tabu-search-battiti-tecchiolli-1994")]
-    public OptimizationResult<int> ReactiveTabuSearch() =>
+    [Benchmark(Description = "reactive-tabu-search-battiti-tecchiolli-1994")] // Register this operation as a measured workload.
+    public OptimizationResult<int> ReactiveTabuSearch() => // Expose the result of reactive tabu search through the OptimizationResult<int> contract.
         Run(new ReactiveTabuSearchOptimizer<int, int, int, int, RingEnumerator>( // Execute the configured operation with the inputs provided here.
             new DelegateTabuSearchInitialSolutionGenerator<int>(Initial), // Construct the value consumed as input 1 to ReactiveTabuSearchOptimizer<int, int, int, int, RingEnumerator>.
             _neighborhood, _moves, _attributes, // Supply _neighborhood as input 2 to ReactiveTabuSearchOptimizer<int, int, int, int, RingEnumerator>.
             new DelegateTabuSearchSolutionSignatureProvider<int>(static (in int position) => (ulong)position), // Construct the value consumed as input 5 to ReactiveTabuSearchOptimizer<int, int, int, int, RingEnumerator>.
             _moves), _reactive); // Supply _moves as input 6 to ReactiveTabuSearchOptimizer<int, int, int, int, RingEnumerator>.
 
-    private OptimizationResult<int> Run<TParameters>(
+    private OptimizationResult<int> Run<TParameters>( // Run the scenario with the fixture inputs and report its observed result.
         IMetaheuristic<int, TParameters> optimizer, // Receive the optimizer through the IMetaheuristic<int, TParameters> contract.
         TParameters parameters) // Use the method-specific settings supplied by the caller.
         where TParameters : IMetaheuristicParameters // Require TParameters to satisfy the operations used by this generic implementation.
@@ -111,19 +111,19 @@ public class MissingTrajectoryBenchmarks // Keep the benchmark operation with th
         return optimizer.Optimize(_problem, parameters, _cloner, _stopping, _options); // Return the result produced by Optimize directly to the caller.
     } // End Run after resolving its result or failure path.
 
-    private static int Initial(IOptimizationProblem<int> problem, IRandomSource random) => InitialSolution;
+    private static int Initial(IOptimizationProblem<int> problem, IRandomSource random) => InitialSolution; // Expose the result of initial through the int contract.
 
-    private static int Candidate(int solution, int move) => (solution + move) & (DomainSize - 1);
+    private static int Candidate(int solution, int move) => (solution + move) & (DomainSize - 1); // Expose the result of candidate through the int contract.
 
-    private static int Step(int index) => (index & 1) == 0 ? (index / 2) + 1 : -((index / 2) + 1);
+    private static int Step(int index) => (index & 1) == 0 ? (index / 2) + 1 : -((index / 2) + 1); // Expose the result of step through the int contract.
 
-    private sealed class RuggedRingProblem : IOptimizationProblem<int>
+    private sealed class RuggedRingProblem : IOptimizationProblem<int> // Provide the IOptimizationProblem<int> contract through RuggedRingProblem.
     { // Keep scenario setup and checks for RuggedRingProblem together.
         public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
 
         public double Evaluate(int solution) => Objective(solution); // Compute the objective or decision for the state supplied by the caller.
 
-        public static double Objective(int solution)
+        public static double Objective(int solution) // Expose the result of objective through the double contract.
         { // Prepare the local state needed to produce the result of Objective.
             // The ring wraps both moves and distance. The bounded ripple creates local minima near the target.
             int distance = Math.Abs(solution - 777); // Compute the computed distance once for the operations that follow.
@@ -133,7 +133,7 @@ public class MissingTrajectoryBenchmarks // Keep the benchmark operation with th
         } // End Objective after resolving its result or failure path.
     } // End the fixture scope for RuggedRingProblem.
 
-    private sealed class RingNeighborhood :
+    private sealed class RingNeighborhood : // Keep the fixture inputs and operations supplied by RingNeighborhood together.
         IStochasticNeighborhood<int, int>, // Provide the IStochasticNeighborhood<int, int> contract through this implementation.
         IEnumeratedNeighborhood<int, int, RingEnumerator> // Provide the IEnumeratedNeighborhood<int, int, RingEnumerator> contract through this implementation.
     { // Keep scenario setup and checks for RingNeighborhood together.
@@ -143,14 +143,14 @@ public class MissingTrajectoryBenchmarks // Keep the benchmark operation with th
             return true; // Report that the attempted operation succeeded.
         } // Return the outcome after resolving the method's success and failure paths.
 
-        public RingEnumerator GetEnumerator(in int solution) => new();
+        public RingEnumerator GetEnumerator(in int solution) => new(); // Expose the result of get enumerator through the RingEnumerator contract.
     } // End the fixture scope for RingNeighborhood.
 
-    private struct RingEnumerator : INeighborhoodEnumerator<int>
+    private struct RingEnumerator : INeighborhoodEnumerator<int> // Provide the INeighborhoodEnumerator<int> contract through RingEnumerator.
     { // Keep scenario setup and checks for RingEnumerator together.
         private int _index; // Retain the fixture's index for use across its operations.
 
-        public bool MoveNext(out int move)
+        public bool MoveNext(out int move) // Expose the result of move next through the bool contract.
         { // Prepare the local state needed to produce the result of MoveNext.
             if (_index == MoveCount) // Apply the case that requires these values to match.
             { // Apply the case selected by the size of the inputs or current state.
@@ -163,13 +163,13 @@ public class MissingTrajectoryBenchmarks // Keep the benchmark operation with th
         } // End MoveNext after resolving its result or failure path.
     } // End the fixture scope for RingEnumerator.
 
-    private sealed class RingMoves : IReversibleMoveOperator<int, int, int>, IMoveObjectiveDeltaEvaluator<int, int>
+    private sealed class RingMoves : IReversibleMoveOperator<int, int, int>, IMoveObjectiveDeltaEvaluator<int, int> // Provide the IReversibleMoveOperator<int, int, int> contract through RingMoves.
     { // Keep scenario setup and checks for RingMoves together.
-        public int CaptureUndo(in int solution, in int move) => solution;
+        public int CaptureUndo(in int solution, in int move) => solution; // Expose the result of capture undo through the int contract.
 
-        public void Apply(ref int solution, in int move) => solution = Candidate(solution, move);
+        public void Apply(ref int solution, in int move) => solution = Candidate(solution, move); // Apply the selected operation to the supplied candidate or search state.
 
-        public void Undo(ref int solution, in int move, in int undo) => solution = undo;
+        public void Undo(ref int solution, in int move, in int undo) => solution = undo; // Restore the state associated with the earlier change using the supplied undo information.
 
         public bool TryEvaluateCandidateObjective(in int solution, double currentObjective, in int move, // Attempt evaluate candidate objective and expose the outcome to the caller.
             out double candidateObjective) // Use the proposed candidate objective supplied by the caller.
@@ -179,10 +179,10 @@ public class MissingTrajectoryBenchmarks // Keep the benchmark operation with th
         } // Return the outcome after resolving the method's success and failure paths.
     } // End the fixture scope for RingMoves.
 
-    private sealed class RingTabuAttributes : ITabuAttributeProvider<int, int, int>
+    private sealed class RingTabuAttributes : ITabuAttributeProvider<int, int, int> // Provide the ITabuAttributeProvider<int, int, int> contract through RingTabuAttributes.
     { // Keep scenario setup and checks for RingTabuAttributes together.
-        public int GetCandidateAttribute(in int solution, in int move) => Candidate(solution, move);
+        public int GetCandidateAttribute(in int solution, in int move) => Candidate(solution, move); // Expose the result of get candidate attribute through the int contract.
 
-        public int GetAttributeToForbid(in int solution, in int move) => solution;
+        public int GetAttributeToForbid(in int solution, in int move) => solution; // Expose the result of get attribute to forbid through the int contract.
     } // End the fixture scope for RingTabuAttributes.
 } // End the fixture scope for MissingTrajectoryBenchmarks.

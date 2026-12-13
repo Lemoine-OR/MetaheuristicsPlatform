@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Algorithms.HarmonySearch; // Group the methods 
 
 /// <summary>Implements Exploratory Harmony Search for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous derivative-free global numerical optimization.</remarks>
-public sealed class ExploratoryHarmonySearchOptimizer :
+public sealed class ExploratoryHarmonySearchOptimizer : // Keep the state and operations for ExploratoryHarmonySearchOptimizer together.
     IMetaheuristic<double[], ExploratoryHarmonySearchParameters> // Provide the IMetaheuristic<double[], ExploratoryHarmonySearchParameters> contract through this implementation.
 { // Keep the implementation and owned state for ExploratoryHarmonySearchOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -158,7 +158,7 @@ public sealed class ExploratoryHarmonySearchOptimizer :
 
             if (replacedWorst) // Use the replaced worst flag to select this path.
             { // Keep the work that depends on this condition within the guarded path.
-                candidate.AsSpan().CopyTo(harmonyMemory[worstIndex]);
+                candidate.AsSpan().CopyTo(harmonyMemory[worstIndex]); // Apply CopyTo at this point before continuing.
                 objectiveValues[worstIndex] = candidateObjective; // Write the indexed entry from the objective coordinates into its indexed slot.
             } // Rejoin the enclosing operation after handling this condition.
 
@@ -289,7 +289,7 @@ public sealed class ExploratoryHarmonySearchOptimizer :
         return index; // Pass the resulting index back to the caller.
     } // End FindWorstIndex after resolving its result or failure path.
 
-    private static void RequireFiniteObjective(double value)
+    private static void RequireFiniteObjective(double value) // Perform require finite objective using the supplied inputs.
     { // Limit intermediate state for RequireFiniteObjective to the current operation.
         if (!double.IsFinite(value)) // Guard against NaN or infinite values before subsequent numerical work.
         { // Reject values that fail the numeric validity check before further arithmetic.

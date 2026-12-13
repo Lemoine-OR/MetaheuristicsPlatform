@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.Neighborhood; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Neighborhood namespace.
 
 /// <summary>Parameters shared by first- and best-improvement local search.</summary>
-public sealed class LocalSearchParameters : IMetaheuristicParameters
+public sealed class LocalSearchParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through LocalSearchParameters.
 { // Keep the implementation and owned state for LocalSearchParameters within this type.
     /// <summary>Maximum number of improving moves accepted by the standalone descent.</summary>
     public int MaximumAcceptedMoves { get; init; } = int.MaxValue; // Maximum number of improving moves accepted by the standalone descent.
@@ -19,7 +19,7 @@ public sealed class LocalSearchParameters : IMetaheuristicParameters
 } // End the scope of the members that make up LocalSearchParameters.
 
 /// <summary>Parameters for sequential multi-start local search.</summary>
-public sealed class MultiStartLocalSearchParameters : IMetaheuristicParameters
+public sealed class MultiStartLocalSearchParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through MultiStartLocalSearchParameters.
 { // Keep the implementation and owned state for MultiStartLocalSearchParameters within this type.
     /// <summary>
     /// Maximum number of independently generated starts. This is an algorithmic safety cap;
@@ -38,7 +38,7 @@ public sealed class MultiStartLocalSearchParameters : IMetaheuristicParameters
 } // End the scope of the members that make up MultiStartLocalSearchParameters.
 
 /// <summary>Parameters for the Lourenço-Martin-Stützle iterated-local-search framework.</summary>
-public sealed class IteratedLocalSearchParameters : IMetaheuristicParameters
+public sealed class IteratedLocalSearchParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through IteratedLocalSearchParameters.
 { // Keep the implementation and owned state for IteratedLocalSearchParameters within this type.
     /// <summary>
     /// Maximum number of perturbation/local-search cycles after the initial descent.
@@ -47,7 +47,7 @@ public sealed class IteratedLocalSearchParameters : IMetaheuristicParameters
 
     /// <summary>Built-in incumbent acceptance rule.</summary>
     public NeighborhoodAcceptanceKind Acceptance { get; init; } = // Expose the acceptance through this member.
-        NeighborhoodAcceptanceKind.ImprovingOnly;
+        NeighborhoodAcceptanceKind.ImprovingOnly; // Expose the acceptance through the property's declared accessors.
 
     /// <inheritdoc />
     public void Validate() // Check the supplied state or options before letting downstream operations use them.

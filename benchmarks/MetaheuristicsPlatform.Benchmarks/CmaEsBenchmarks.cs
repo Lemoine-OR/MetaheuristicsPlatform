@@ -24,7 +24,7 @@ public class CmaEsBenchmarks // Keep the benchmark operation with the reusable i
         new(); // Construct the value that holds the solution snapshot policy.
 
     [Benchmark] // Include this operation in the benchmark workload.
-    public double CanonicalFullCovarianceCmaEs()
+    public double CanonicalFullCovarianceCmaEs() // Expose the result of canonical full covariance cma es through the double contract.
     { // Enter the measured operation after fixture setup.
         OptimizationResult<double[]> result = // Keep the result local to the operation that uses it below.
             _optimizer.Optimize( // Compute result from the inputs supplied in the following call.

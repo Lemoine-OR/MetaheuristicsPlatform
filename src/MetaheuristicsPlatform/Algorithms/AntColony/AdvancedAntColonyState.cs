@@ -1,7 +1,7 @@
 namespace MetaheuristicsPlatform.Algorithms.AntColony; // Keep the following types in the MetaheuristicsPlatform.Algorithms.AntColony namespace.
 
 /// <summary>Runtime state shared by the advanced ACO algorithms.</summary>
-public readonly record struct AdvancedAntColonyState(
+public readonly record struct AdvancedAntColonyState( // Keep the supplied values together in the AdvancedAntColonyState record.
     int IterationsCompleted, // Receive the iterations completed through the int contract.
     long AntsConstructed, // Receive the ants constructed through the long contract.
     long ConstructionSteps, // Receive the construction steps through the long contract.

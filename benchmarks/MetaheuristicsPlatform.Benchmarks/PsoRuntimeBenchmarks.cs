@@ -14,7 +14,7 @@ public class PsoRuntimeBenchmarks // Keep the benchmark operation with the reusa
     public int Dimension { get; set; } // Allow the benchmark runner to set the representation dimension for each case.
 
     [Params(32, 256, 1024)] // Measure separate cases for the supplied parameter values.
-    public int SwarmSize { get; set; }
+    public int SwarmSize { get; set; } // Expose the swarm size through the declared property accessors.
 
     [GlobalSetup] // Prepare fixture state outside the timed benchmark iterations.
     public void Setup() // Prepare reusable input outside the measured workload.
@@ -45,7 +45,7 @@ public class PsoRuntimeBenchmarks // Keep the benchmark operation with the reusa
     } // Leave the timed benchmark with its prepared inputs.
 
     [Benchmark(Baseline = true)] // Use this workload as the benchmark ratio reference.
-    public void SequentialFlatTraversal()
+    public void SequentialFlatTraversal() // Perform sequential flat traversal using the supplied inputs.
     { // Enter the measured operation after fixture setup.
         for (int particle = 0; // Process the particle at the current swarm index.
              particle < SwarmSize; // Keep this pass within the range ending at SwarmSize.
@@ -70,7 +70,7 @@ public class PsoRuntimeBenchmarks // Keep the benchmark operation with the reusa
     } // Finish the measurement workload after returning its observable result.
 
     [Benchmark] // Include this operation in the benchmark workload.
-    public void ParallelRangeTraversal()
+    public void ParallelRangeTraversal() // Perform parallel range traversal using the supplied inputs.
     { // Enter the measured operation after fixture setup.
         PsoRangeExecutor.ForParticles( // Perform the for particles operation before continuing with this path.
             SwarmSize, // Use the current swarm size for ForParticles.

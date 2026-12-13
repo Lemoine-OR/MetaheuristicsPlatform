@@ -8,10 +8,10 @@ param( # Allow callers to select the inputs used by the documentation script.
 $ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
-function Resolve-NativeExecutable(
+function Resolve-NativeExecutable( # Declare the inputs for the Resolve-NativeExecutable helper.
     [Parameter(Mandatory = $true)]
     [string]$CommandName
-) {
+) { # Begin the scoped work associated with the preceding operation.
     $commandObjects = # Set the command objects for the operations that follow.
         @( # Collect these pipeline results as an explicit array, including empty and single-item results.
             Get-Command <# Invoke Get-Command with the inputs selected on this path. #> `
@@ -34,14 +34,14 @@ function Resolve-NativeExecutable(
         } # Complete the actions selected by whether the required text is present.
 
         if ([string]::IsNullOrWhiteSpace($candidatePath)) { # Choose this path based on whether the required text is present.
-            continue
+            continue # Skip the remainder of this iteration and advance to the next entry.
         } # Complete the actions selected by whether the required text is present.
 
         $fullPath = # Resolve the full path for the file operation that follows.
             [System.IO.Path]::GetFullPath($candidatePath) # Compute the value assigned to the full path.
 
         if (-not [System.IO.File]::Exists($fullPath)) { # Choose this path based on the path existence check.
-            continue
+            continue # Skip the remainder of this iteration and advance to the next entry.
         } # Complete the actions selected by the path existence check.
 
         if ($resolvedPaths -notcontains $fullPath) { # Apply this part of the workflow only when its input or state condition holds.
@@ -51,17 +51,17 @@ function Resolve-NativeExecutable(
 
     if ($resolvedPaths.Count -eq 0) { # Check the number of matching entries before using the result.
         throw ( # Fail when the result count does not meet the contract.
-            "Unable to resolve native executable '{0}' to an existing file." -f
+            "Unable to resolve native executable '{0}' to an existing file." -f # Fill the placeholders using the values supplied on the following lines.
             $CommandName)
     } # Continue only with the expected number of matches.
 
     return [string]$resolvedPaths[0] # Return the stated value or end the helper on this control path.
 } # Return control to the caller after Resolve-NativeExecutable completes.
 
-function Resolve-RepositoryCommit(
+function Resolve-RepositoryCommit( # Declare the inputs for the Resolve-RepositoryCommit helper.
     [Parameter(Mandatory = $true)]
     [string]$RepositoryRoot
-) {
+) { # Begin the scoped work associated with the preceding operation.
     $gitExe = # Set the git exe for the operations that follow.
         Resolve-NativeExecutable <# Compute the value assigned to the git exe. #> `
             -CommandName "git.exe" # Supply the command name option for this command.
@@ -70,7 +70,7 @@ function Resolve-RepositoryCommit(
         New-Object System.Diagnostics.ProcessStartInfo # Compute the value assigned to the git start info.
 
     $gitStartInfo.FileName =
-        $gitExe
+        $gitExe # Supply the gitExe value to the operation started above.
 
     $gitStartInfo.Arguments =
         "rev-parse HEAD"
@@ -79,22 +79,22 @@ function Resolve-RepositoryCommit(
         [System.IO.Path]::GetFullPath($RepositoryRoot) # Run the GetFullPath operation using the supplied arguments.
 
     $gitStartInfo.UseShellExecute =
-        $false
+        $false # Supply the false value to the operation started above.
 
     $gitStartInfo.RedirectStandardOutput =
-        $true
+        $true # Supply the true value to the operation started above.
 
     $gitStartInfo.RedirectStandardError =
-        $true
+        $true # Supply the true value to the operation started above.
 
     $gitStartInfo.CreateNoWindow =
-        $true
+        $true # Supply the true value to the operation started above.
 
     $gitProcess = # Set the git process for the operations that follow.
         New-Object System.Diagnostics.Process # Compute the value assigned to the git process.
 
     $gitProcess.StartInfo =
-        $gitStartInfo
+        $gitStartInfo # Supply the gitStartInfo value to the operation started above.
 
     try { # Keep this operation under the cleanup that follows.
         if (-not $gitProcess.Start()) { # Check the stated validation precondition.
@@ -117,24 +117,24 @@ function Resolve-RepositoryCommit(
 
         if ($gitProcess.ExitCode -ne 0) { # Check the stated validation precondition.
             throw ( # Stop before proceeding with invalid or incomplete inputs.
-                "Unable to prove release commit from repository root '{0}'. Exit={1}. {2}" -f
+                "Unable to prove release commit from repository root '{0}'. Exit={1}. {2}" -f # Fill the placeholders using the values supplied on the following lines.
                 $RepositoryRoot,
                 $gitProcess.ExitCode,
                 $gitError)
         } # Continue only if this validation guard passes.
 
-        if (-not [regex]::IsMatch(
+        if (-not [regex]::IsMatch( # Apply the following work only when this condition is satisfied.
                 $gitOutput, # Pass this argument to IsMatch as part of the current transformation.
                 '^[0-9a-fA-F]{40}$')) { # Pass this argument to IsMatch as part of the current transformation.
 
             throw ( # Stop before proceeding with invalid or incomplete inputs.
-                "git rev-parse HEAD returned an invalid commit id: '{0}'." -f
+                "git rev-parse HEAD returned an invalid commit id: '{0}'." -f # Fill the placeholders using the values supplied on the following lines.
                 $gitOutput)
         } # Continue only if this validation guard passes.
 
         return $gitOutput.ToLowerInvariant() # Return the stated value or end the helper on this control path.
     } # Finish this protected step before applying the associated handlers.
-    finally {
+    finally { # Run cleanup after either success or failure.
         $gitProcess.Dispose() # Run the Dispose operation using the supplied arguments.
     } # Finish cleanup before control returns to the caller.
 } # Return control to the caller after Resolve-RepositoryCommit completes.
@@ -205,12 +205,12 @@ if ([string]::IsNullOrWhiteSpace($CommitId)) { # Choose this path based on wheth
             -RepositoryRoot $rootFull # Supply the repository root option for this command.
 } # Complete the actions selected by whether the required text is present.
 else { # Use the fallback path when none of the preceding conditions holds.
-    if (-not [regex]::IsMatch(
+    if (-not [regex]::IsMatch( # Apply the following work only when this condition is satisfied.
             $CommitId, # Pass this argument to IsMatch as part of the current transformation.
             '^[0-9a-fA-F]{40}$')) { # Pass this argument to IsMatch as part of the current transformation.
 
         throw ( # Stop before proceeding with invalid or incomplete inputs.
-            "Prepare-ReleaseAssets CommitId must be exactly 40 hexadecimal characters; found '{0}'." -f
+            "Prepare-ReleaseAssets CommitId must be exactly 40 hexadecimal characters; found '{0}'." -f # Fill the placeholders using the values supplied on the following lines.
             $CommitId)
     } # Continue only if this validation guard passes.
 
@@ -218,7 +218,7 @@ else { # Use the fallback path when none of the preceding conditions holds.
         $CommitId.ToLowerInvariant() # Compute the value assigned to the commit.
 } # Finish the condition-dependent work before resuming the surrounding operation.
 
-[pscustomobject]@{
+[pscustomobject]@{ # Collect the named fields for the record or options supplied below.
     ReleaseVersion = $releaseVersion # Supply the release version field for the record or options passed downstream.
     BuildVersion = $releaseVersion # Supply the build version field for the record or options passed downstream.
     Tag = $tag # Supply the tag field for the record or options passed downstream.

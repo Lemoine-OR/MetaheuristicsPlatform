@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.BigBangBigCrunch; // Keep the follow
 
 /// <summary>Implements Big Bang-Big Crunch for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous derivative-free optimization using alternating random expansion and a shrinking Big-Crunch representative</remarks>
-public sealed class BigBangBigCrunchOptimizer :
+public sealed class BigBangBigCrunchOptimizer : // Keep the state and operations for BigBangBigCrunchOptimizer together.
     IMetaheuristic<double[], BigBangBigCrunchParameters> // Provide the IMetaheuristic<double[], BigBangBigCrunchParameters> contract through this implementation.
 { // Keep the implementation and owned state for BigBangBigCrunchOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -125,8 +125,8 @@ public sealed class BigBangBigCrunchOptimizer :
                     return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
             } // Finish the current indexed update before advancing i.
 
-            (population, nextPopulation) = (nextPopulation, population);
-            (objectives, nextObjectives) = (nextObjectives, objectives);
+            (population, nextPopulation) = (nextPopulation, population); // Store the updated value for later work in this operation.
+            (objectives, nextObjectives) = (nextObjectives, objectives); // Store the updated value for later work in this operation.
 
             int currentBest = BestIndex(objectives, problem.Sense); // Keep the current best local to the operation that uses it below.
             state = new BigBangBigCrunchState( // Update the current algorithm state for the current search step.
@@ -164,7 +164,7 @@ public sealed class BigBangBigCrunchOptimizer :
         return best; // Return the best solution retained so far to the caller.
     } // End BestIndex after resolving its result or failure path.
 
-    private static double NextStandardNormal(double u1Raw, double u2)
+    private static double NextStandardNormal(double u1Raw, double u2) // Expose the result of next standard normal through the double contract.
     { // Prepare the local state needed to produce the result of NextStandardNormal.
         double u1 = 1.0 - u1Raw; // Keep the u1 local to the operation that uses it below.
         return Math.Sqrt(-2.0 * Math.Log(u1)) * Math.Cos(2.0 * Math.PI * u2); // Return the computed value without retaining local intermediate state.

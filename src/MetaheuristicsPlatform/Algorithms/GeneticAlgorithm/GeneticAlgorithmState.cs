@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.GeneticAlgorithm; // Keep the follow
 /// Algorithm-specific state exposed through the common optimization lifecycle.
 /// Counters are cumulative for the current run.
 /// </summary>
-public readonly record struct GeneticAlgorithmState(
+public readonly record struct GeneticAlgorithmState( // Keep the supplied values together in the GeneticAlgorithmState record.
     int Generation, // Receive the generation through the int contract.
     int PopulationCount, // Use the caller's population count to scope this operation.
     long OffspringEvaluated, // Receive the offspring evaluated through the long contract.

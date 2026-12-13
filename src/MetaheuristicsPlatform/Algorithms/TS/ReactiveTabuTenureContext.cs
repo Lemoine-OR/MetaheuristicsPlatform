@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.TS; // Keep tabu search policies and
 /// Feedback supplied to a reactive tabu-tenure controller after a visited configuration
 /// has been recorded.
 /// </summary>
-public readonly struct ReactiveTabuTenureContext
+public readonly struct ReactiveTabuTenureContext // Carry the values associated with ReactiveTabuTenureContext in a value type.
 { // Keep the implementation and owned state for ReactiveTabuTenureContext within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="iteration">Search iteration associated with the observation.</param>

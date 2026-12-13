@@ -16,7 +16,7 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Keep adaptive differ
 ///
 /// DOI: 10.1109/TEVC.2009.2014613.
 /// </remarks>
-public sealed class JadeParameterAdaptationPolicy :
+public sealed class JadeParameterAdaptationPolicy : // Keep the state and operations for JadeParameterAdaptationPolicy together.
     IDeParameterAdaptationPolicy // Provide the IDeParameterAdaptationPolicy contract through this implementation.
 { // Keep the implementation and owned state for JadeParameterAdaptationPolicy within this type.
     /// <summary>Creates the policy with the supplied configuration.</summary>
@@ -46,15 +46,15 @@ public sealed class JadeParameterAdaptationPolicy :
         } // Continue into the operation only when the guard permits it.
 
         if (!double.IsFinite(adaptationRate) || // Reject the invalid input or state before the remaining operation can use it.
-            adaptationRate <= 0.0 ||
-            adaptationRate > 1.0)
+            adaptationRate <= 0.0 || // Allow this condition as an alternative to the preceding predicate.
+            adaptationRate > 1.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(adaptationRate)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
         if (!double.IsFinite(distributionScale) || // Reject the invalid input or state before the remaining operation can use it.
-            distributionScale <= 0.0)
+            distributionScale <= 0.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(distributionScale)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
@@ -157,7 +157,7 @@ public sealed class JadeParameterAdaptationPolicy :
                     0.0, // Supply the smallest value admitted by the projection.
                     1.0); // Supply the largest value admitted by the projection.
 
-            double f;
+            double f; // Reserve the local f for the value established below.
 
             do // Run the search or sampling step once before checking whether it must repeat.
             { // Attempt the work before checking whether another pass is needed.
@@ -280,8 +280,8 @@ public sealed class JadeParameterAdaptationPolicy :
         string parameterName) // Receive the parameter name through the string contract.
     { // Check the preconditions handled by ValidateUnitInterval.
         if (!double.IsFinite(value) || // Reject the invalid input or state before the remaining operation can use it.
-            value < 0.0 ||
-            value > 1.0)
+            value < 0.0 || // Allow this condition as an alternative to the preceding predicate.
+            value > 1.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 parameterName); // Supply parameterName as input 1 to ArgumentOutOfRangeException.
@@ -293,7 +293,7 @@ public sealed class JadeParameterAdaptationPolicy :
         int activePopulationSize) // Use the caller's active population size to scope this operation.
     { // Check the preconditions handled by ValidateActivePopulation.
         if (activePopulationSize <= 0 || // Reject the invalid input or state before the remaining operation can use it.
-            activePopulationSize > buffers.Capacity)
+            activePopulationSize > buffers.Capacity) // Allow this final alternative to satisfy the branch condition.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(activePopulationSize)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.

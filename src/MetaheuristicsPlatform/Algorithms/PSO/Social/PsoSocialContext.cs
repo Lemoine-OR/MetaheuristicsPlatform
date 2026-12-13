@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Social; // Keep the following ty
 /// Borrowed read-only PSO state required by guide selection and influence policies.
 /// Production execution uses flat particle-major buffers.
 /// </summary>
-public sealed class PsoSocialContext
+public sealed class PsoSocialContext // Keep the state and operations for PsoSocialContext together.
 { // Keep the implementation and owned state for PsoSocialContext within this type.
     private readonly double[] _positions; // Keep the positions as state owned by this type.
     private readonly double[] _personalBestPositions; // Keep the personal best positions as state owned by this type.
@@ -58,10 +58,10 @@ public sealed class PsoSocialContext
             checked(swarmSize * dimension); // Provide the initial value for the expected vector length.
 
         if (_positions.Length != expectedVectorLength || // Reject the invalid input or state before the remaining operation can use it.
-            _personalBestPositions.Length !=
+            _personalBestPositions.Length != // Evaluate the comparison used by this decision.
                 expectedVectorLength || // Compare the preceding value against this reference.
-            _personalBestFitness.Length != swarmSize ||
-            graph.NodeCount != swarmSize)
+            _personalBestFitness.Length != swarmSize || // Allow this condition as an alternative to the preceding predicate.
+            graph.NodeCount != swarmSize) // Allow this final alternative to satisfy the branch condition.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Flat particle buffers, fitness buffer and graph dimensions must agree."); // Supply this fixed value at argument 1 of ArgumentException.
@@ -76,7 +76,7 @@ public sealed class PsoSocialContext
     /// Initializes a no-copy social view whose informer structure is implicit in
     /// a specialized fast path and therefore does not require a materialized graph.
     /// </summary>
-    public PsoSocialContext(
+    public PsoSocialContext( // Initialize a PsoSocialContext with the state supplied by its caller.
         double[] positions, // Use the particle coordinates supplied by the caller.
         double[] personalBestPositions, // Receive the personal best positions through the double[] contract.
         double[] personalBestFitness, // Receive the personal best fitness through the double[] contract.
@@ -113,8 +113,8 @@ public sealed class PsoSocialContext
             checked(swarmSize * dimension); // Provide the initial value for the expected vector length.
 
         if (_positions.Length != expectedVectorLength || // Reject the invalid input or state before the remaining operation can use it.
-            _personalBestPositions.Length != expectedVectorLength ||
-            _personalBestFitness.Length != swarmSize)
+            _personalBestPositions.Length != expectedVectorLength || // Allow this condition as an alternative to the preceding predicate.
+            _personalBestFitness.Length != swarmSize) // Allow this final alternative to satisfy the branch condition.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Flat particle buffers and fitness buffer dimensions must agree."); // Supply this fixed value at argument 1 of ArgumentException.
@@ -129,7 +129,7 @@ public sealed class PsoSocialContext
     /// Compatibility constructor for tests and callers using jagged arrays.
     /// Arrays are flattened once. Production PSO execution should use the flat constructor.
     /// </summary>
-    public PsoSocialContext(
+    public PsoSocialContext( // Initialize a PsoSocialContext with the state supplied by its caller.
         IReadOnlyList<double[]> positions, // Use the particle coordinates supplied by the caller.
         IReadOnlyList<double[]> personalBestPositions, // Receive the personal best positions through the IReadOnlyList<double[]> contract.
         double[] personalBestFitness, // Receive the personal best fitness through the double[] contract.
@@ -152,9 +152,9 @@ public sealed class PsoSocialContext
 
         if (positions.Count != // Reject the invalid input or state before the remaining operation can use it.
                 personalBestPositions.Count || // Compare the preceding value against this reference.
-            positions.Count !=
+            positions.Count != // Evaluate the comparison used by this decision.
                 personalBestFitness.Length || // Compare the preceding value against this reference.
-            positions.Count != graph.NodeCount)
+            positions.Count != graph.NodeCount) // Allow this final alternative to satisfy the branch condition.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Particle state lengths and graph node count must agree."); // Supply this fixed value at argument 1 of ArgumentException.
@@ -211,7 +211,7 @@ public sealed class PsoSocialContext
                     nameof(personalBestPositions)); // Compute the particle's historical best state using the operation and inputs below.
 
             if (position.Length != Dimension || // Reject the invalid input or state before the remaining operation can use it.
-                personalBest.Length != Dimension)
+                personalBest.Length != Dimension) // Allow this final alternative to satisfy the branch condition.
             { // Stop at the input or state boundary when the preceding guard fails.
                 throw new ArgumentException( // Fail before using arguments that violate the input contract.
                     "All current and personal-best positions must share one dimension."); // Supply this fixed value at argument 1 of ArgumentException.
@@ -254,7 +254,7 @@ public sealed class PsoSocialContext
     /// <param name="particle">Index of the particle being processed.</param>
     /// <returns>The coordinates of the particle&apos;s current position.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)] // Obtains the current position of a particle.
-    public ReadOnlySpan<double> GetPosition(
+    public ReadOnlySpan<double> GetPosition( // Expose the result of get position through the ReadOnlySpan<double> contract.
         int particle) => // Index of the particle being processed.
         _positions.AsSpan( // Produce the result of GetPosition from this expression.
             Offset(particle), // Use the value computed by Offset as an input to AsSpan.
@@ -264,8 +264,8 @@ public sealed class PsoSocialContext
     /// <param name="particle">Index of the particle being processed.</param>
     /// <returns>Coordinates of the particle&apos;s best-known position.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)] // Obtains the personal-best position recorded for a particle.
-    public ReadOnlySpan<double>
-        GetPersonalBestPosition(
+    public ReadOnlySpan<double> // Complete the type arguments selected for ReadOnlySpan.
+        GetPersonalBestPosition( // Expose the result of get personal best position through the ReadOnlySpan<double> contract.
             int particle) => // Index of the particle being processed.
         _personalBestPositions.AsSpan( // Produce the result of GetPersonalBestPosition from this expression.
             Offset(particle), // Use the value computed by Offset as an input to AsSpan.
@@ -275,22 +275,22 @@ public sealed class PsoSocialContext
     /// <param name="particle">Index of the particle being processed.</param>
     /// <returns>Fitness of the particle&apos;s best-known position.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)] // Obtains the personal-best fitness recorded for a particle.
-    public double GetPersonalBestFitness(
+    public double GetPersonalBestFitness( // Expose the result of get personal best fitness through the double contract.
         int particle) // Index of the particle being processed.
     { // Resolve the requested value from the available inputs and state.
         ValidateParticle(particle); // Check the preconditions enforced by ValidateParticle before continuing.
-        return _personalBestFitness[particle];
+        return _personalBestFitness[particle]; // Return the result of this expression to the caller.
     } // End the lookup after resolving the requested value or its failure path.
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)] // Specify the runtime implementation policy for this operation.
-    private int Offset(int particle)
+    private int Offset(int particle) // Expose the result of offset through the int contract.
     { // Prepare the local state needed to produce the result of Offset.
         ValidateParticle(particle); // Check the preconditions enforced by ValidateParticle before continuing.
         return particle * Dimension; // Return the computed value without retaining local intermediate state.
     } // End Offset after resolving its result or failure path.
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)] // Specify the runtime implementation policy for this operation.
-    private void ValidateParticle(int particle)
+    private void ValidateParticle(int particle) // Perform validate particle using the supplied inputs.
     { // Check the preconditions handled by ValidateParticle.
         if ((uint)particle >= (uint)SwarmSize) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.

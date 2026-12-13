@@ -121,7 +121,7 @@ $homePath = # Locate the generated home page before inspecting or updating its l
 $homeHtml = # Retain the home html for rendering or validation.
     Read-Utf8 $homePath # Compute the value assigned to the home html.
 
-if (-not $homeHtml.Contains(
+if (-not $homeHtml.Contains( # Check the presence of the expected marker in the selected input.
         "components/advanced-ant-colony-optimization.html")) { # Identify the source or generated artifact consumed by this operation.
 
     $marker = # Specify the text landmark used to find the required section.
@@ -158,7 +158,7 @@ if (-not $homeHtml.Contains(
     Write-Utf8 $homePath $homeHtml # Write the prepared text using the agreed UTF-8 encoding.
 } # Complete the actions selected by the expected content check.
 
-foreach ($algorithmId in @(
+foreach ($algorithmId in @( # Gather the selected values as an array, even when there are zero or one results.
     "ant-system-dorigo-maniezzo-colorni-1996", # Keep this text entry in the order expected by its consumer.
     "ant-colony-system-dorigo-gambardella-1997", # Keep this text entry in the order expected by its consumer.
     "max-min-ant-system-stutzle-hoos-2000" # Keep this text entry in the order expected by its consumer.
@@ -169,7 +169,7 @@ foreach ($algorithmId in @(
     $algorithmHtml = # Hold the rendered algorithm content used to construct or validate the page.
         Read-Utf8 $algorithmPath # Compute the value assigned to the algorithm html.
 
-    if (-not $algorithmHtml.Contains(
+    if (-not $algorithmHtml.Contains( # Check the presence of the expected marker in the selected input.
             '../components/advanced-ant-colony-optimization.html')) { # Identify the source or generated artifact consumed by this operation.
 
         $mainEnd = # Set the main end for the operations that follow.

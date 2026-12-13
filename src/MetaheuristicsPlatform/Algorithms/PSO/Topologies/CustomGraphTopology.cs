@@ -6,7 +6,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies; // Keep the followin
 /// <summary>
 /// Uses a caller-provided immutable communication graph.
 /// </summary>
-public sealed class CustomGraphTopology : IPsoTopology
+public sealed class CustomGraphTopology : IPsoTopology // Provide the IPsoTopology contract through CustomGraphTopology.
 { // Keep the implementation and owned state for CustomGraphTopology within this type.
     private readonly NeighborhoodGraph _graph; // Keep the graph as state owned by this type.
 

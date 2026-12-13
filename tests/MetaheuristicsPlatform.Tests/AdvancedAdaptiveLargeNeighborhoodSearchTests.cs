@@ -86,11 +86,11 @@ public sealed class AdvancedAdaptiveLargeNeighborhoodSearchTests // Group the sc
                     iteration); // Use the current iteration index when determining the next selection.
 
             seen.Add( // Retain the supplied entry in the destination collection.
-                (selection.DestroyIndex, selection.RepairIndex));
+                (selection.DestroyIndex, selection.RepairIndex)); // Apply Add at this point before continuing.
 
             double reward = // Keep the reward local to the operation that uses it below.
                 selection.DestroyIndex == 0 && // Resolve reward using the condition that selects the appropriate value.
-                selection.RepairIndex == 0
+                selection.RepairIndex == 0 // Supply this fixed value in the condition or expression above.
                     ? 20.0 // Use this value when the preceding condition holds.
                     : 0.0; // Use this alternative when the preceding condition fails.
 
@@ -205,23 +205,23 @@ public sealed class AdvancedAdaptiveLargeNeighborhoodSearchTests // Group the sc
                 initialAverageReward: -1.0)); // Set the initial average reward input explicitly for AlphaUcbOperatorPairSelectionStrategy.
     } // End the scenario after all assertions have been evaluated.
 
-    private sealed class SequenceRandomSource :
+    private sealed class SequenceRandomSource : // Keep the fixture inputs and operations supplied by SequenceRandomSource together.
         IRandomSource // Provide the IRandomSource contract through this implementation.
     { // Keep scenario setup and checks for SequenceRandomSource together.
         private readonly Queue<double> _doubles; // Retain the fixture's doubles for use across its operations.
         private readonly Queue<int> _ints; // Retain the fixture's ints for use across its operations.
 
-        public SequenceRandomSource(
+        public SequenceRandomSource( // Initialize a SequenceRandomSource with the state supplied by its caller.
             IEnumerable<double>? doubles = null, // Receive the doubles through the IEnumerable<double>? contract.
             IEnumerable<int>? ints = null) // Receive the ints through the IEnumerable<int>? contract.
         { // Establish the initial state of SequenceRandomSource.
             _doubles = // Set the doubles for later work on this path.
                 new Queue<double>( // Use this value for the doubles update.
-                    doubles ?? Array.Empty<double>());
+                    doubles ?? Array.Empty<double>()); // Store the updated value for later work in this operation.
 
             _ints = // Set the ints for later work on this path.
                 new Queue<int>( // Use this value for the ints update.
-                    ints ?? Array.Empty<int>());
+                    ints ?? Array.Empty<int>()); // Store the updated value for later work in this operation.
         } // Complete SequenceRandomSource construction after its initialization steps.
 
         public ulong Seed => // Expose the seed through this member.
@@ -229,10 +229,10 @@ public sealed class AdvancedAdaptiveLargeNeighborhoodSearchTests // Group the sc
 
         public int NextDoubleCalls { get; private set; } // Expose the next double calls through this member.
 
-        public ulong NextUInt64() =>
+        public ulong NextUInt64() => // Expose the result of next uint64 through the ulong contract.
             0UL; // Produce the result of NextUInt64 from this expression.
 
-        public double NextDouble()
+        public double NextDouble() // Supply controlled floating-point draws for the scenario.
         { // Prepare the local state needed to produce the result of NextDouble.
             NextDoubleCalls++; // Advance the next double calls after processing the current value.
 
@@ -253,7 +253,7 @@ public sealed class AdvancedAdaptiveLargeNeighborhoodSearchTests // Group the sc
                     ? _ints.Dequeue() // Use this value when the preceding condition holds.
                     : 0; // Use this alternative when the preceding condition fails.
 
-            return
+            return // Return the result of this expression to the caller.
                 Math.Abs(value) % // Use the magnitude so the sign does not affect this quantity.
                 exclusiveMax; // Use this divisor to determine the remainder.
         } // End NextInt32 after resolving its result or failure path.
@@ -271,7 +271,7 @@ public sealed class AdvancedAdaptiveLargeNeighborhoodSearchTests // Group the sc
                     exclusiveMax - inclusiveMin); // Set the exclusive upper endpoint of the integer draw.
         } // End NextInt32 after resolving its result or failure path.
 
-        public void Fill(
+        public void Fill( // Perform fill using the supplied inputs.
             Span<byte> buffer) // Use the search workspace supplied by the caller.
         { // Limit intermediate state for Fill to the current operation.
             buffer.Clear(); // Discard the previous contents before this storage is reused.

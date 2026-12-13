@@ -51,7 +51,7 @@ if (-not (Test-Path -LiteralPath $pagePath)) { # Check that the required path ex
 $page = # Hold the rendered page text for the checks or updates below.
     Get-Content -LiteralPath $pagePath -Raw -Encoding UTF8 # Load the specified input for the parsing or validation that follows.
 
-if ($page.Contains("\(") -or
+if ($page.Contains("\(") -or # Check the presence of the expected marker in the selected input.
     $page.Contains("\)")) { # Look for the expected text or key in the selected input.
     throw "SA cooling catalog validation: Doxygen Markdown must use \f$...\f$ for inline mathematics, not \(...\)." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.
@@ -66,7 +66,7 @@ if (-not (Test-Path -LiteralPath $coolingDocumentationBuilderPath)) { # Check th
 $coolingDocumentationBuilderSource = # Set the cooling documentation builder source for the operations that follow.
     Get-Content -LiteralPath $coolingDocumentationBuilderPath -Raw -Encoding UTF8 # Load the specified input for the parsing or validation that follows.
 
-if ([System.Text.RegularExpressions.Regex]::IsMatch(
+if ([System.Text.RegularExpressions.Regex]::IsMatch( # Apply the following work only when this condition is satisfied.
         $coolingDocumentationBuilderSource, # Pass this argument to IsMatch as part of the current transformation.
         '(?im)\$home\b')) { # Pass this argument to IsMatch as part of the current transformation.
     throw "SA cooling catalog validation: documentation builder must not use PowerShell automatic variable name HOME (case-insensitive)." # Stop before proceeding with invalid or incomplete inputs.
@@ -98,7 +98,7 @@ $optimizerSource = Get-Content -LiteralPath $optimizerPath -Raw -Encoding UTF8 #
 foreach ($entry in $entries) { # Process the current catalog entry before advancing the input collection.
     foreach ($field in $requiredFields) { # Handle each entry in the supplied collection before moving to the next one.
         $value = $entry.$field # Set the value for the operations that follow.
-        if ($null -eq $value -or
+        if ($null -eq $value -or # Choose this case from the comparison with the expected value.
             [string]::IsNullOrWhiteSpace([string]$value)) { # Run the IsNullOrWhiteSpace operation using the supplied arguments.
             throw "SA cooling catalog validation: '$($entry.id)' is missing '$field'." # Stop before proceeding with invalid or incomplete inputs.
         } # Continue only if this validation guard passes.
@@ -116,7 +116,7 @@ foreach ($entry in $entries) { # Process the current catalog entry before advanc
     } # Continue only after the expected content has been found.
 
     $doi = [string]$entry.doi # Set the doi for the operations that follow.
-    if (-not [string]::IsNullOrWhiteSpace($doi) -and
+    if (-not [string]::IsNullOrWhiteSpace($doi) -and # Check the presence of the expected marker in the selected input.
         -not $page.Contains($doi)) { # Require this condition in addition to the preceding check.
         throw "SA cooling catalog validation: scientific page is missing DOI '$doi' for '$id'." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
@@ -127,7 +127,7 @@ foreach ($entry in $entries) { # Process the current catalog entry before advanc
 
             foreach ($field in @("kind","implementationClass","sourcePath")) { # Handle each entry in the supplied collection before moving to the next one.
                 $value = $entry.$field # Set the value for the operations that follow.
-                if ($null -eq $value -or
+                if ($null -eq $value -or # Choose this case from the comparison with the expected value.
                     [string]::IsNullOrWhiteSpace([string]$value)) { # Run the IsNullOrWhiteSpace operation using the supplied arguments.
                     throw "SA cooling catalog validation: implemented entry '$id' is missing '$field'." # Stop before proceeding with invalid or incomplete inputs.
                 } # Continue only if this validation guard passes.
@@ -182,7 +182,7 @@ foreach ($entry in $entries) { # Process the current catalog entry before advanc
         default {
             throw "SA cooling catalog validation: unsupported availability '$($entry.availability)' for '$id'."
         } # Finish producing the outcome of this selected case.
-    }
+    } # Complete the work in this scope before continuing the enclosing operation.
 } # Complete the work for the current catalog entry before moving to the next item.
 
 if ($implemented -ne 10) { # Check the stated validation precondition.
@@ -201,7 +201,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "ISimulatedAnnealingStatisticalCoolingSchedule", # Keep this text entry in the order expected by its consumer.
     "SimulatedAnnealingLevelStatisticsAccumulator", # Keep this text entry in the order expected by its consumer.
     "LevelObjectiveVariance" # Keep this text entry in the order expected by its consumer.
-)) {
+)) { # Finish establishing the input list before visiting its entries.
     if (-not $optimizerSource.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "SA cooling catalog validation: optimizer integration marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
@@ -234,7 +234,7 @@ if ($repositoryVersion -lt $minimumSupportedVersion) { # Check the stated valida
 } # Continue only if this validation guard passes.
 
 Write-Host ( # Emit the operation status to the runner log.
-    "SA cooling catalog validation passed: {0} implemented, {1} reviewed-composite, {2} total reviewed entries." -f
+    "SA cooling catalog validation passed: {0} implemented, {1} reviewed-composite, {2} total reviewed entries." -f # Fill the placeholders using the values supplied on the following lines.
     $implemented,
     $reviewedComposite,
     $entries.Count) -ForegroundColor Green

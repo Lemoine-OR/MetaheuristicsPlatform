@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.DynamicMabHyperHeuristic; // Keep the following types in the MetaheuristicsPlatform.Algorithms.HyperHeuristics.DynamicMabHyperHeuristic namespace.
 
 /// <summary>Defines the settings passed to the Dynamic Mab Hyper Heuristic implementation.</summary>
-public sealed class DynamicMabHyperHeuristicParameters : IMetaheuristicParameters
+public sealed class DynamicMabHyperHeuristicParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through DynamicMabHyperHeuristicParameters.
 { // Keep the implementation and owned state for DynamicMabHyperHeuristicParameters within this type.
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 400; // Expose the iteration budget used by the search loop.

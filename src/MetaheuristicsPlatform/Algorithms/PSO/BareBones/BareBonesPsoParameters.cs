@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.PSO.BareBones; // Keep the following types in the MetaheuristicsPlatform.Algorithms.PSO.BareBones namespace.
 
 /// <summary>Defines the settings passed to the Bare Bones Pso implementation.</summary>
-public sealed class BareBonesPsoParameters : IMetaheuristicParameters
+public sealed class BareBonesPsoParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through BareBonesPsoParameters.
 { // Keep the implementation and owned state for BareBonesPsoParameters within this type.
     /// <summary>Gets the configured number of particles in the swarm.</summary>
     public int SwarmSize { get; init; } = 40; // Expose the particle count used when the swarm is initialized.

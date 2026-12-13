@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Core; // Keep the following types in the Metahe
 /// Common metadata contract for every metaheuristic.
 /// </summary>
 /// <typeparam name="TSolution">Solution representation.</typeparam>
-public interface IMetaheuristic<TSolution>
+public interface IMetaheuristic<TSolution> // Define the contract that implementations of IMetaheuristic must supply.
 { // Keep the implementation and owned state for IMetaheuristic within this type.
     /// <summary>Gets metadata and scientific classification for this algorithm implementation.</summary>
     MetaheuristicDescriptor Descriptor { get; } // Gets metadata and scientific classification for this algorithm implementation.
@@ -20,7 +20,7 @@ public interface IMetaheuristic<TSolution>
 /// </summary>
 /// <typeparam name="TSolution">Solution representation.</typeparam>
 /// <typeparam name="TParameters">Algorithm-specific parameter type.</typeparam>
-public interface IMetaheuristic<TSolution, TParameters> : IMetaheuristic<TSolution>
+public interface IMetaheuristic<TSolution, TParameters> : IMetaheuristic<TSolution> // Provide the IMetaheuristic<TSolution> contract through IMetaheuristic.
     where TParameters : IMetaheuristicParameters // Require TParameters to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for IMetaheuristic within this type.
     /// <summary>Creates the recommended default algorithm-specific parameters.</summary>

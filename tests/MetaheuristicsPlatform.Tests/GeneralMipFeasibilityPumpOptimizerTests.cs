@@ -35,7 +35,7 @@ public sealed class GeneralMipFeasibilityPumpOptimizerTests // Group the scenari
     } // End the scenario after all assertions have been evaluated.
 
 
-    private sealed class TestDomain :
+    private sealed class TestDomain : // Keep the fixture inputs and operations supplied by TestDomain together.
         IExactRepairMatheuristicDomain // Provide the IExactRepairMatheuristicDomain contract through this implementation.
     { // Keep scenario setup and checks for TestDomain together.
         private static readonly MatheuristicVariableKind[] Kinds = // Describe the variable representation accepted by the exact-repair fixture.

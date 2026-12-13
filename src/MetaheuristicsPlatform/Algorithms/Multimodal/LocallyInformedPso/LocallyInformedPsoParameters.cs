@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.Multimodal.LocallyInformedPso; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multimodal.LocallyInformedPso namespace.
 
 /// <summary>Defines the settings passed to the Locally Informed Pso implementation.</summary>
-public sealed class LocallyInformedPsoParameters : IMetaheuristicParameters
+public sealed class LocallyInformedPsoParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through LocallyInformedPsoParameters.
 { // Keep the implementation and owned state for LocallyInformedPsoParameters within this type.
     /// <summary>Gets the configured number of particles in the swarm.</summary>
     public int SwarmSize { get; init; } = 80; // Expose the particle count used when the swarm is initialized.

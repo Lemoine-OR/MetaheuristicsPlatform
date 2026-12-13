@@ -12,7 +12,7 @@ public class ShadeBenchmarks // Keep the benchmark operation with the reusable i
     private ContinuousOptimizationProblem _problem = null!; // Leave the problem for benchmark setup to initialize before measurements begin.
 
     [Params(64, 256)] // Measure separate cases for the supplied parameter values.
-    public int PopulationSize { get; set; }
+    public int PopulationSize { get; set; } // Allow benchmark or fixture setup to choose the starting population size.
 
     [Params(32, 128)] // Measure separate cases for the supplied parameter values.
     public int Dimension { get; set; } // Allow the benchmark runner to set the representation dimension for each case.
@@ -46,7 +46,7 @@ public class ShadeBenchmarks // Keep the benchmark operation with the reusable i
     } // Leave the timed benchmark with its prepared inputs.
 
     [Benchmark(Baseline = true)] // Use this workload as the benchmark ratio reference.
-    public double Jade()
+    public double Jade() // Expose the result of jade through the double contract.
     { // Enter the measured operation after fixture setup.
         OptimizationResult<double[]> result = // Keep the result local to the operation that uses it below.
             new JadeOptimizer() // Use the result of Optimize as the result for subsequent work.
@@ -68,7 +68,7 @@ public class ShadeBenchmarks // Keep the benchmark operation with the reusable i
     } // Finish the measurement workload after returning its observable result.
 
     [Benchmark] // Include this operation in the benchmark workload.
-    public double Shade()
+    public double Shade() // Expose the result of shade through the double contract.
     { // Enter the measured operation after fixture setup.
         OptimizationResult<double[]> result = // Keep the result local to the operation that uses it below.
             new ShadeOptimizer() // Use the result of Optimize as the result for subsequent work.

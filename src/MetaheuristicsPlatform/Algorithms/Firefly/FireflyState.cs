@@ -12,7 +12,7 @@ public enum FireflyPhase // Lifecycle phase of the Firefly Algorithm.
 } // Close the set of named values used by this enumeration.
 
 /// <summary>Observable state of the Firefly Algorithm.</summary>
-public readonly record struct FireflyState(
+public readonly record struct FireflyState( // Keep the supplied values together in the FireflyState record.
     int Iteration, // Receive the iteration through the int contract.
     FireflyPhase Phase, // Receive the phase through the FireflyPhase contract.
     int PopulationSize, // Use the caller's population size to scope this operation.

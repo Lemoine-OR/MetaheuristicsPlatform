@@ -7,7 +7,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies; // Keep the followin
 /// One central hub connected to every other particle.
 /// Kennedy and Mendes (2002) call this structure "star".
 /// </summary>
-public sealed class HubAndSpokeTopology : IPsoTopology
+public sealed class HubAndSpokeTopology : IPsoTopology // Provide the IPsoTopology contract through HubAndSpokeTopology.
 { // Keep the implementation and owned state for HubAndSpokeTopology within this type.
     /// <summary>Creates the communication topology with the supplied structure.</summary>
     /// <param name="hubIndex">Index of the particle that acts as the hub.</param>

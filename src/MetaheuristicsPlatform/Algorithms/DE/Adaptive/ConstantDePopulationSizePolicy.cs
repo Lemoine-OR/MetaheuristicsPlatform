@@ -1,7 +1,7 @@
 namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Keep adaptive differential evolution variants with their parameter policies.
 
 /// <summary>Keeps the differential-evolution population budget constant.</summary>
-public sealed class ConstantDePopulationSizePolicy :
+public sealed class ConstantDePopulationSizePolicy : // Keep the state and operations for ConstantDePopulationSizePolicy together.
     IDePopulationSizePolicy // Provide the IDePopulationSizePolicy contract through this implementation.
 { // Keep the implementation and owned state for ConstantDePopulationSizePolicy within this type.
     /// <summary>Gets the stable identifier of the population-size policy.</summary>

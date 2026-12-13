@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.MothFlame; // Keep the following typ
 
 /// <summary>Implements Moth-Flame Optimization for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous derivative-free optimization with logarithmic moth-to-flame spirals and a linearly decreasing flame count</remarks>
-public sealed class MothFlameOptimizer :
+public sealed class MothFlameOptimizer : // Keep the state and operations for MothFlameOptimizer together.
     IMetaheuristic<double[], MothFlameOptimizerParameters> // Provide the IMetaheuristic<double[], MothFlameOptimizerParameters> contract through this implementation.
 { // Keep the implementation and owned state for MothFlameOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -188,8 +188,8 @@ public sealed class MothFlameOptimizer :
                 problem.Sense, // Carry the problem's minimize or maximize direction into this operation.
                 dimension); // Use the number of decision coordinates when determining the next selection.
 
-            (moths, nextMoths) =
-                (nextMoths, moths);
+            (moths, nextMoths) = // Assign the returned values to their respective local slots.
+                (nextMoths, moths); // Store the updated value for later work in this operation.
 
             state = new MothFlameOptimizerState( // Update the current algorithm state for the current search step.
                 iteration, // Capture the current iteration index in the state snapshot.
@@ -225,7 +225,7 @@ public sealed class MothFlameOptimizer :
         return population; // Return the parent population to the caller.
     } // Finish construction before returning the requested component or value.
 
-    private static void InitializeFlames(
+    private static void InitializeFlames( // Perform initialize flames using the supplied inputs.
         double[][] moths, // Receive the moths through the double[][] contract.
         double[] objectives, // Use the objective coordinates supplied by the caller.
         double[][] flames, // Receive the flames through the double[][] contract.
@@ -243,7 +243,7 @@ public sealed class MothFlameOptimizer :
         } // Finish the current indexed update before advancing rank.
     } // End initialization after setting up the initial search state.
 
-    private static void MergeAndSelectFlames(
+    private static void MergeAndSelectFlames( // Perform merge and select flames using the supplied inputs.
         double[][] moths, // Receive the moths through the double[][] contract.
         double[] objectives, // Use the objective coordinates supplied by the caller.
         double[][] flames, // Receive the flames through the double[][] contract.
@@ -273,7 +273,7 @@ public sealed class MothFlameOptimizer :
         } // Finish the current indexed update before advancing rank.
     } // Return control to the caller after MergeAndSelectFlames completes.
 
-    private static int[] RankBestFirst(
+    private static int[] RankBestFirst( // Expose the result of rank best first through the int[] contract.
         ReadOnlySpan<double> values, // Use the coordinate values supplied by the caller.
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     { // Prepare the local state needed to produce the result of RankBestFirst.

@@ -3,7 +3,7 @@ namespace MetaheuristicsPlatform.Random; // Keep the following types in the Meta
 /// <summary>
 /// Creates deterministic random sources from explicit seeds.
 /// </summary>
-public interface IRandomSourceFactory
+public interface IRandomSourceFactory // Define the contract that implementations of IRandomSourceFactory must supply.
 { // Keep the implementation and owned state for IRandomSourceFactory within this type.
     /// <summary>Gets a stable implementation identifier for experiment metadata.</summary>
     string Id { get; } // Gets a stable implementation identifier for experiment metadata.

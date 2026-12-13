@@ -4,7 +4,7 @@ using MetaheuristicsPlatform.Random; // Use the platform abstraction for control
 namespace MetaheuristicsPlatform.Algorithms.Acceptance; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Acceptance namespace.
 
 /// <summary>Creates the starting solution for stochastic acceptance-based trajectories.</summary>
-public interface IAcceptanceTrajectoryInitialSolutionGenerator<TSolution>
+public interface IAcceptanceTrajectoryInitialSolutionGenerator<TSolution> // Define the contract that implementations of IAcceptanceTrajectoryInitialSolutionGenerator must supply.
 { // Keep the implementation and owned state for IAcceptanceTrajectoryInitialSolutionGenerator within this type.
     /// <summary>Produces a starting solution for the supplied problem.</summary>
     /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
@@ -14,7 +14,7 @@ public interface IAcceptanceTrajectoryInitialSolutionGenerator<TSolution>
 } // End the scope of the members that make up IAcceptanceTrajectoryInitialSolutionGenerator.
 
 /// <summary>Delegate-backed acceptance-trajectory initial-solution generator.</summary>
-public sealed class DelegateAcceptanceTrajectoryInitialSolutionGenerator<TSolution> :
+public sealed class DelegateAcceptanceTrajectoryInitialSolutionGenerator<TSolution> : // Keep the state and operations for DelegateAcceptanceTrajectoryInitialSolutionGenerator together.
     IAcceptanceTrajectoryInitialSolutionGenerator<TSolution> // Provide the IAcceptanceTrajectoryInitialSolutionGenerator<TSolution> contract through this implementation.
 { // Keep the implementation and owned state for DelegateAcceptanceTrajectoryInitialSolutionGenerator within this type.
     private readonly Func<IOptimizationProblem<TSolution>, IRandomSource, TSolution> _factory; // Keep the factory as state owned by this type.

@@ -11,7 +11,7 @@ namespace MetaheuristicsPlatform.Algorithms.CMAES; // Keep the following types i
 /// Canonical full-covariance CMA-ES with positive logarithmic recombination,
 /// rank-one/rank-mu covariance adaptation and cumulative step-size adaptation.
 /// </summary>
-public sealed class CmaEsOptimizer :
+public sealed class CmaEsOptimizer : // Keep the state and operations for CmaEsOptimizer together.
     IMetaheuristic<double[], CmaEsParameters> // Provide the IMetaheuristic<double[], CmaEsParameters> contract through this implementation.
 { // Keep the implementation and owned state for CmaEsOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -70,7 +70,7 @@ public sealed class CmaEsOptimizer :
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
         if (problem is not // Reject the invalid input or state before the remaining operation can use it.
-            ISpanContinuousOptimizationProblem continuousProblem)
+            ISpanContinuousOptimizationProblem continuousProblem) // Use the completed condition to select whether this branch may proceed.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new NotSupportedException( // Reject an operation outside the contract supported by this implementation.
                 "CMA-ES requires ISpanContinuousOptimizationProblem."); // Supply this fixed value at argument 1 of NotSupportedException.
@@ -330,7 +330,7 @@ public sealed class CmaEsOptimizer :
                 } // Keep the validation failure inside the guard condition.
 
                 fitness[k] = // Write the indexed entry from the fitness data into its indexed slot.
-                    objective;
+                    objective; // Store the updated value for later work in this operation.
 
                 if (!generationBest.HasValue || // Take this branch when any of the stated alternatives holds.
                     problem.Sense.IsBetter( // Allow this alternative condition to satisfy the check.
@@ -344,7 +344,7 @@ public sealed class CmaEsOptimizer :
                 StoppingDecision partialStop = // Keep the partial stop local to the operation that uses it below.
                     context.EvaluateStopping(state); // Check the configured stopping policy against the current run snapshot.
 
-                if (partialStop.ShouldStop)
+                if (partialStop.ShouldStop) // Use the configured stopping decision before performing more search work.
                 { // Honor the current stop decision before attempting more search work.
                     // No covariance/mean update from a partial generation.
                     return context.Complete( // Finalize the run using the stop decision and state supplied below.
@@ -356,7 +356,7 @@ public sealed class CmaEsOptimizer :
             Array.Sort( // Order the supplied entries before the next selection or lookup.
                 order, // Supply order as input 1 to Sort.
                 (left, right) => // Supply a callback that the enclosing operation invokes with its current input.
-                    CompareFitness(
+                    CompareFitness( // Supply the final input to CompareFitness before using its outcome.
                         problem.Sense, // Carry the problem's minimize or maximize direction into this operation.
                         fitness[left], // Use the indexed entry from the fitness data as an input to the comparison.
                         fitness[right])); // Use the indexed entry from the fitness data as an input to the comparison.
@@ -510,12 +510,12 @@ public sealed class CmaEsOptimizer :
                     } // Keep the validation failure inside the guard condition.
 
                     covariance[rc] = // Store this step's value in the selected entry of covariance.
-                        updated;
+                        updated; // Store the updated value for later work in this operation.
 
                     covariance[ // Store this step's value in the selected entry of covariance.
                         (column * dimension) + // Include this value in the accumulated sum.
                         row] = // Include the row in the accumulated sum.
-                        updated;
+                        updated; // Store the updated value for later work in this operation.
                 } // Finish the current indexed update before advancing column.
             } // Finish the current indexed update before advancing row.
 
@@ -526,7 +526,7 @@ public sealed class CmaEsOptimizer :
                      1.0)); // Subtract this value from the first term.
 
             if (!double.IsFinite(sigma) || // Reject the invalid input or state before the remaining operation can use it.
-                sigma <= 0.0)
+                sigma <= 0.0) // Allow this final alternative to satisfy the branch condition.
             { // Reject values that fail the numeric validity check before further arithmetic.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "CMA-ES step-size adaptation produced an invalid sigma."); // Supply this fixed value at argument 1 of InvalidOperationException.
@@ -546,7 +546,7 @@ public sealed class CmaEsOptimizer :
                 covariance); // Supply covariance as input 3 to ReconstructPositiveDefinite.
 
             if (!double.IsFinite(conditionNumber) || // Reject the invalid input or state before the remaining operation can use it.
-                conditionNumber <= 0.0)
+                conditionNumber <= 0.0) // Allow this final alternative to satisfy the branch condition.
             { // Reject values that fail the numeric validity check before further arithmetic.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "CMA-ES covariance condition estimate is invalid."); // Supply this fixed value at argument 1 of InvalidOperationException.
@@ -568,7 +568,7 @@ public sealed class CmaEsOptimizer :
             StoppingDecision generationStop = // Keep the generation stop local to the operation that uses it below.
                 context.EvaluateStopping(state); // Check the configured stopping policy against the current run snapshot.
 
-            if (generationStop.ShouldStop)
+            if (generationStop.ShouldStop) // Use the configured stopping decision before performing more search work.
             { // Honor the current stop decision before attempting more search work.
                 return context.Complete( // Finalize the run using the stop decision and state supplied below.
                     generationStop, // Supply generationStop as input 1 to Complete.
@@ -583,7 +583,7 @@ public sealed class CmaEsOptimizer :
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
     } // End the run after its result or stopping path has been resolved.
 
-    private static double[] BuildPositiveWeights(
+    private static double[] BuildPositiveWeights( // Expose the result of build positive weights through the double[] contract.
         int parentCount) // Use the caller's parent count to scope this operation.
     { // Prepare the local state needed to produce the result of BuildPositiveWeights.
         double[] weights = // Allocate storage for the configured weight data before filling its entries.
@@ -601,7 +601,7 @@ public sealed class CmaEsOptimizer :
                 Math.Log(rank + 1.0); // Compute the configured weight data using the operation and inputs below.
 
             weights[rank] = // Write the indexed entry from the configured weight data into its indexed slot.
-                weight;
+                weight; // Store the updated value for later work in this operation.
 
             sum += // Accumulate this contribution in the running sum.
                 weight; // Use this value for the sum update.
@@ -612,20 +612,20 @@ public sealed class CmaEsOptimizer :
              rank++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the rank index.
             weights[rank] /= // Normalize the indexed entry from the configured weight data by the supplied divisor.
-                sum;
+                sum; // Store the updated value for later work in this operation.
         } // Finish the current indexed update before advancing rank.
 
         return weights; // Return the configured weight data to the caller.
     } // End BuildPositiveWeights after resolving its result or failure path.
 
-    private static double[] ResolveInitialMean(
+    private static double[] ResolveInitialMean( // Expose the result of resolve initial mean through the double[] contract.
         IBoundedContinuousSearchSpace searchSpace, // Use the bounds and dimension from the supplied continuous representation.
         CmaEsParameters parameters) // Use the method-specific settings supplied by the caller.
     { // Resolve the requested value from the available inputs and state.
         int dimension = // Resolve the number of coordinates before allocating or traversing candidate storage.
             searchSpace.Dimension; // Read the current dimension into the local dimension.
 
-        if (parameters.InitialMean is not null)
+        if (parameters.InitialMean is not null) // Use the completed condition to select whether this branch may proceed.
         { // Use the optional input only after verifying that it was supplied.
             if (parameters.InitialMean.Length != dimension) // Reject the invalid input or state before the remaining operation can use it.
             { // Stop at the input or state boundary when the preceding guard fails.
@@ -666,11 +666,11 @@ public sealed class CmaEsOptimizer :
         return center; // Pass the resulting center back to the caller.
     } // End the lookup after resolving the requested value or its failure path.
 
-    private static double ResolveInitialStepSize(
+    private static double ResolveInitialStepSize( // Expose the result of resolve initial step size through the double contract.
         IBoundedContinuousSearchSpace searchSpace, // Use the bounds and dimension from the supplied continuous representation.
         CmaEsParameters parameters) // Use the method-specific settings supplied by the caller.
     { // Resolve the requested value from the available inputs and state.
-        if (parameters.InitialStepSize.HasValue)
+        if (parameters.InitialStepSize.HasValue) // Use the completed condition to select whether this branch may proceed.
         { // Resolve this case immediately instead of running the rest of the operation.
             return parameters.InitialStepSize.Value; // Expose the resulting value to the caller.
         } // Continue into the remaining work only when this early-return condition does not hold.
@@ -703,7 +703,7 @@ public sealed class CmaEsOptimizer :
             rmsWidth; // Use the rms width as a factor in the product.
 
         if (!double.IsFinite(sigma) || // Reject the invalid input or state before the remaining operation can use it.
-            sigma <= 0.0)
+            sigma <= 0.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Unable to derive a valid default CMA-ES initial step size."); // Supply this fixed value at argument 1 of InvalidOperationException.
@@ -712,7 +712,7 @@ public sealed class CmaEsOptimizer :
         return sigma; // Pass the resulting sigma back to the caller.
     } // End the lookup after resolving the requested value or its failure path.
 
-    private static double EuclideanNorm(
+    private static double EuclideanNorm( // Expose the result of euclidean norm through the double contract.
         ReadOnlySpan<double> vector) // Receive the vector through the ReadOnlySpan<double> contract.
     { // Prepare the local state needed to produce the result of EuclideanNorm.
         double squared = 0.0; // Keep the squared local to the operation that uses it below.
@@ -727,7 +727,7 @@ public sealed class CmaEsOptimizer :
         return Math.Sqrt(squared); // Return the result produced by Sqrt directly to the caller.
     } // End EuclideanNorm after resolving its result or failure path.
 
-    private static int CompareFitness(
+    private static int CompareFitness( // Expose the result of compare fitness through the int contract.
         OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         double left, // Receive the left through the double contract.
         double right) // Receive the right through the double contract.

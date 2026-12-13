@@ -15,7 +15,7 @@ namespace MetaheuristicsPlatform.Algorithms.Acceptance; // Keep the following ty
 /// is replaced only by a strict improvement of the resulting current objective.
 /// Maximization is mirrored through <see cref="OptimizationSense"/>.
 /// </remarks>
-public sealed class LateAcceptancePolicy : ITrajectoryAcceptancePolicy
+public sealed class LateAcceptancePolicy : ITrajectoryAcceptancePolicy // Provide the ITrajectoryAcceptancePolicy contract through LateAcceptancePolicy.
 { // Keep the implementation and owned state for LateAcceptancePolicy within this type.
     private readonly double[] _history; // Keep the history as state owned by this type.
     private int _index; // Keep the index as state owned by this type.
@@ -50,13 +50,13 @@ public sealed class LateAcceptancePolicy : ITrajectoryAcceptancePolicy
     /// <param name="random">Run-owned random source available for stochastic acceptance.</param>
     /// <returns>True when the policy accepts the transition.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)] // Decides whether to retain the proposed transition.
-    public bool ShouldAccept(
+    public bool ShouldAccept( // Expose the decision that determines whether a proposed update can replace the current state.
         in TrajectoryAcceptanceContext context, // Current, candidate, and best objectives together with the trajectory decision context.
         IRandomSource random) // Run-owned random source available for stochastic acceptance.
     { // Prepare the local state needed to produce the result of ShouldAccept.
         double historyReference = _history[_index]; // Keep the history reference local to the operation that uses it below.
 
-        return
+        return // Return the result of this expression to the caller.
             TrajectoryObjectiveComparison.IsBetter( // Compute the value returned to the caller at this exit point.
                 context.Sense, // Pass the configured optimization direction to IsBetter.
                 context.CandidateObjective, // Use context's candidate objective as an input to IsBetter.
@@ -72,7 +72,7 @@ public sealed class LateAcceptancePolicy : ITrajectoryAcceptancePolicy
     /// current state, whether the candidate was accepted or rejected.
     /// </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)] // Specify the runtime implementation policy for this operation.
-    public void CompleteTransition(
+    public void CompleteTransition( // Perform complete transition using the supplied inputs.
         OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         double resultingObjective) // Receive the resulting objective through the double contract.
     { // Resolve the final state and accounting for this operation.
@@ -90,7 +90,7 @@ public sealed class LateAcceptancePolicy : ITrajectoryAcceptancePolicy
     } // Finish publication of this operation's outcome.
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)] // Specify the runtime implementation policy for this operation.
-    private static bool IsNoWorse(
+    private static bool IsNoWorse( // Expose the result of is no worse through the bool contract.
         OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         double candidate, // Use the candidate solution supplied by the caller.
         double current) => // Use the incumbent solution supplied by the caller.

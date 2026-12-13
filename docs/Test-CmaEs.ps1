@@ -66,7 +66,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "context.Evaluate(", # Keep this text entry in the order expected by its consumer.
     "context.EvaluateStopping", # Keep this text entry in the order expected by its consumer.
     "MaximumCmaEsGenerations" # Keep this text entry in the order expected by its consumer.
-)) {
+)) { # Finish establishing the input list before visiting its entries.
     if (-not $optimizer.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "CMA-ES validation: optimizer is missing '$marker'." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
@@ -80,7 +80,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "ApplyInverseSquareRoot", # Keep this text entry in the order expected by its consumer.
     "minimumEigenvalue", # Keep this text entry in the order expected by its consumer.
     "axisScales" # Keep this text entry in the order expected by its consumer.
-)) {
+)) { # Finish establishing the input list before visiting its entries.
     if (-not $eigen.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "CMA-ES validation: eigensolver is missing '$marker'." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
@@ -95,7 +95,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "SameSeedProducesSameResult", # Keep this text entry in the order expected by its consumer.
     "CanonicalIdIsRegisteredByFactory", # Keep this text entry in the order expected by its consumer.
     "InitialMeanMustBelongToBoundedSearchSpace" # Keep this text entry in the order expected by its consumer.
-)) {
+)) { # Finish establishing the input list before visiting its entries.
     if (-not $tests.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "CMA-ES validation: focused test '$marker' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
@@ -107,7 +107,7 @@ $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
 
 $entries = @($catalog.entries) # Collect the entries for the next processing step.
 
-foreach ($foundationId in @(
+foreach ($foundationId in @( # Gather the selected values as an array, even when there are zero or one results.
     "cma.sampling.multivariate-normal", # Keep this text entry in the order expected by its consumer.
     "cma.recombination.logarithmic-positive", # Keep this text entry in the order expected by its consumer.
     "cma.path.cumulation", # Keep this text entry in the order expected by its consumer.
@@ -118,13 +118,13 @@ foreach ($foundationId in @(
     $foundation = # Set the foundation for the operations that follow.
         @($entries | Where-Object { [string]$_.id -eq $foundationId }) # Compute the value assigned to the foundation.
 
-    if ($foundation.Count -ne 1 -or
+    if ($foundation.Count -ne 1 -or # Choose this case from the comparison with the expected value.
         [string]$foundation[0].status -ne "implemented") { # Allow this alternative to satisfy the check.
         throw "CMA-ES validation: foundation identity '$foundationId' is missing, duplicated or not implemented." # Fail when the result count does not meet the contract.
     } # Continue only with the expected number of matches.
 } # Finish the per-entry work before advancing the enumeration.
 
-foreach ($id in @(
+foreach ($id in @( # Gather the selected values as an array, even when there are zero or one results.
     "cma.sampling.multivariate-normal", # Keep this text entry in the order expected by its consumer.
     "cma.recombination.logarithmic-positive", # Keep this text entry in the order expected by its consumer.
     "cma.path.cumulation", # Keep this text entry in the order expected by its consumer.
@@ -162,13 +162,13 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "### Scientific references", # Require a section that identifies the supporting scientific sources.
     "10.1162/106365601750190398", # Provide the recorded publication DOI for the current documentation entry.
     "10.1162/106365603321828970" # Provide the recorded publication DOI for the current documentation entry.
-)) {
+)) { # Finish establishing the input list before visiting its entries.
     if (-not $page.Contains($marker)) { # Treat a missing required marker as a validation failure.
         throw "CMA-ES validation: scientific page is missing '$marker'." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
-foreach ($pageRelative in @(
+foreach ($pageRelative in @( # Gather the selected values as an array, even when there are zero or one results.
     "docs\pages\algorithms\cma-es-hansen-ostermeier-2001.md", # Identify the source or generated artifact consumed by this operation.
     "docs\pages\components\cma-es-components.md" # Identify the source or generated artifact consumed by this operation.
 )) { # Finish collecting the input list before processing its entries.

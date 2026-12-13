@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.ReinforcementLearningGreatDelugeHyperHeuristic; // Keep the following types in the MetaheuristicsPlatform.Algorithms.HyperHeuristics.ReinforcementLearningGreatDelugeHyperHeuristic namespace.
 
 /// <summary>Defines the settings passed to the Reinforcement Learning Great Deluge Hyper Heuristic implementation.</summary>
-public sealed class ReinforcementLearningGreatDelugeHyperHeuristicParameters : IMetaheuristicParameters
+public sealed class ReinforcementLearningGreatDelugeHyperHeuristicParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through ReinforcementLearningGreatDelugeHyperHeuristicParameters.
 { // Keep the implementation and owned state for ReinforcementLearningGreatDelugeHyperHeuristicParameters within this type.
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 400; // Expose the iteration budget used by the search loop.

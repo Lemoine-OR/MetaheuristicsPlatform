@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO; // Keep the following types in 
 /// <summary>
 /// Strongly typed parameters for continuous Particle Swarm Optimization.
 /// </summary>
-public sealed class PsoParameters :
+public sealed class PsoParameters : // Keep the state and operations for PsoParameters together.
     IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through this implementation.
 { // Keep the implementation and owned state for PsoParameters within this type.
     private PsoExecutionOptions _movementExecution = // Keep the movement execution as state owned by this type.
@@ -21,39 +21,39 @@ public sealed class PsoParameters :
 
     /// <summary>Topology used to determine particle neighborhoods.</summary>
     public IPsoTopology Topology { get; init; } = // Expose the topology through this member.
-        new FullyConnectedTopology();
+        new FullyConnectedTopology(); // Expose the topology through the property's declared accessors.
 
     /// <summary>The policy that selects the particle influences used in the velocity update.</summary>
     public IPsoInfluencePolicy InfluencePolicy { get; init; } = // Expose the influence policy through this member.
-        new CanonicalBestInfluencePolicy(
+        new CanonicalBestInfluencePolicy( // Construct the CanonicalBestInfluencePolicy value consumed at this point.
             cognitiveCoefficient: 2.05, // Set the cognitive coefficient input explicitly for CanonicalBestInfluencePolicy.
             socialCoefficient: 2.05); // Set the social coefficient input explicitly for CanonicalBestInfluencePolicy.
 
     /// <summary>Policy used to compute velocity coefficients.</summary>
     public IPsoVelocityDynamics VelocityDynamics { get; init; } = // Expose the velocity dynamics through this member.
-        new ClercKennedyConstrictionDynamics(
+        new ClercKennedyConstrictionDynamics( // Construct the ClercKennedyConstrictionDynamics value consumed at this point.
             phi: 4.10); // Set the phi input explicitly for ClercKennedyConstrictionDynamics.
 
     /// <summary>Fraction of the coordinate range used to initialize particle velocities.</summary>
     public double InitialVelocityRangeFraction { get; init; } = // Expose the initial velocity range fraction through this member.
-        0.5;
+        0.5; // Expose the initial velocity range fraction through the property's declared accessors.
 
     /// <summary>Gets the configured velocity limit range fraction for the search.</summary>
     /// <remarks>The property initializer supplies <c>1.0</c>.</remarks>
     public double? VelocityLimitRangeFraction { get; init; } = // Expose the velocity limit range fraction through this member.
-        1.0;
+        1.0; // Expose the velocity limit range fraction through the property's declared accessors.
 
     /// <summary>Policy used to handle candidate coordinates outside the search bounds.</summary>
     public PsoBoundaryHandling BoundaryHandling { get; init; } = // Expose the boundary handling through this member.
-        PsoBoundaryHandling.Clamp;
+        PsoBoundaryHandling.Clamp; // Expose the boundary handling through the property's declared accessors.
 
     /// <summary>
     /// Execution controls for homogeneous PSO movement/social kernels.
     /// </summary>
     public PsoExecutionOptions MovementExecution // Expose the movement execution through this member.
     { // Keep the property's read and write policies with its declaration.
-        get => _movementExecution;
-        init =>
+        get => _movementExecution; // Read the value exposed by this property.
+        init => // Use the following expression to initialize or update the property.
             _movementExecution = // Set the movement execution for later work on this path.
                 value ?? // Compute the next movement execution from the following expression.
                 throw new ArgumentNullException( // Report the missing input before using it in this operation.
@@ -65,8 +65,8 @@ public sealed class PsoParameters :
     /// </summary>
     public PsoExecutionOptions Execution // Expose the execution through this member.
     { // Keep the property's read and write policies with its declaration.
-        get => _movementExecution;
-        init =>
+        get => _movementExecution; // Read the value exposed by this property.
+        init => // Use the following expression to initialize or update the property.
             _movementExecution = // Set the movement execution for later work on this path.
                 value ?? // Compute the next movement execution from the following expression.
                 throw new ArgumentNullException( // Report the missing input before using it in this operation.
@@ -83,7 +83,7 @@ public sealed class PsoParameters :
     /// Compatibility master switch. False forces sequential objective evaluation.
     /// </summary>
     public bool EnableParallelObjectiveEvaluation { get; init; } = // Expose the enable parallel objective evaluation through this member.
-        true;
+        true; // Expose the enable parallel objective evaluation through the property's declared accessors.
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
@@ -102,7 +102,7 @@ public sealed class PsoParameters :
 
         if (!double.IsFinite( // Reject the invalid input or state before the remaining operation can use it.
                 InitialVelocityRangeFraction) || // Supply InitialVelocityRangeFraction as input 1 to IsFinite.
-            InitialVelocityRangeFraction < 0.0)
+            InitialVelocityRangeFraction < 0.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(InitialVelocityRangeFraction)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
@@ -111,7 +111,7 @@ public sealed class PsoParameters :
         if (VelocityLimitRangeFraction.HasValue && // Reject the invalid input or state before the remaining operation can use it.
             (!double.IsFinite( // Require this additional condition before taking the guarded path.
                  VelocityLimitRangeFraction.Value) || // Use VelocityLimitRangeFraction's value as an input to IsFinite.
-             VelocityLimitRangeFraction.Value <= 0.0))
+             VelocityLimitRangeFraction.Value <= 0.0)) // Require this additional predicate before entering the guarded branch.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(VelocityLimitRangeFraction)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.

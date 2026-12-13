@@ -24,11 +24,11 @@ public class PsoParallelShapeSensitivityBenchmarks // Keep the benchmark operati
     private int _dimension; // Retain the fixture's dimension for use across its operations.
 
     [Params( // Measure separate cases for the supplied parameter values.
-        "32x128",
-        "64x64",
-        "128x32",
-        "256x16")]
-    public string Shape { get; set; } = null!;
+        "32x128", // Supply metadata arguments for the attribute applied to this declaration.
+        "64x64", // Supply metadata arguments for the attribute applied to this declaration.
+        "128x32", // Supply metadata arguments for the attribute applied to this declaration.
+        "256x16")] // Supply the parameter cases used by the benchmark runner.
+    public string Shape { get; set; } = null!; // Expose the shape through the property's declared accessors.
 
     [GlobalSetup] // Prepare fixture state outside the timed benchmark iterations.
     public void Setup() // Prepare reusable input outside the measured workload.
@@ -72,11 +72,11 @@ public class PsoParallelShapeSensitivityBenchmarks // Keep the benchmark operati
     } // Leave the timed benchmark with its prepared inputs.
 
     [Benchmark(Baseline = true)] // Use this workload as the benchmark ratio reference.
-    public OptimizationResult<double[]> Sequential() =>
+    public OptimizationResult<double[]> Sequential() => // Expose the result of sequential through the OptimizationResult<double[]> contract.
         Run(_sequential); // Execute the configured operation with the inputs provided here.
 
     [Benchmark] // Include this operation in the benchmark workload.
-    public OptimizationResult<double[]> Parallel() =>
+    public OptimizationResult<double[]> Parallel() => // Expose the result of parallel through the OptimizationResult<double[]> contract.
         Run(_parallel); // Execute the configured operation with the inputs provided here.
 
     private PsoParameters Create(PsoExecutionMode mode) => // Construct the  consumed by the caller.
@@ -98,7 +98,7 @@ public class PsoParallelShapeSensitivityBenchmarks // Keep the benchmark operati
             } // Finish setting the selected fields before passing the constructed object onward.
         }; // Keep the completed fixture settings together as one input.
 
-    private OptimizationResult<double[]> Run(PsoParameters parameters) =>
+    private OptimizationResult<double[]> Run(PsoParameters parameters) => // Run the scenario with the fixture inputs and report its observed result.
         _optimizer.Optimize( // Run the configured optimizer against the supplied problem.
             _problem, // Supply the objective, search space, and optimization sense for this run.
             parameters, // Apply the method-specific configuration selected by the caller.

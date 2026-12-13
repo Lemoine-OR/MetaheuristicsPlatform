@@ -16,7 +16,7 @@ public enum ArtificialBeeColonyPhase // Canonical ABC lifecycle phase.
 } // Close the set of named values used by this enumeration.
 
 /// <summary>Observable state of the Artificial Bee Colony optimizer.</summary>
-public sealed record ArtificialBeeColonyState(
+public sealed record ArtificialBeeColonyState( // Keep the supplied values together in the ArtificialBeeColonyState record.
     int Cycle, // Receive the cycle through the int contract.
     ArtificialBeeColonyPhase Phase, // Receive the phase through the ArtificialBeeColonyPhase contract.
     int FoodSourceCount, // Use the caller's food source count to scope this operation.

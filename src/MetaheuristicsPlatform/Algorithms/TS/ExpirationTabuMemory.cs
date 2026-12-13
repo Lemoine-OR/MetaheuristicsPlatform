@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Algorithms.TS; // Keep tabu search policies and
 /// stale priority-queue records are ignored when their expiration no longer matches the
 /// dictionary.
 /// </remarks>
-public sealed class ExpirationTabuMemory<TAttribute> :
+public sealed class ExpirationTabuMemory<TAttribute> : // Keep the state and operations for ExpirationTabuMemory together.
     ITabuMemory<TAttribute> // Provide the ITabuMemory<TAttribute> contract through this implementation.
     where TAttribute : notnull // Require TAttribute to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for ExpirationTabuMemory within this type.
@@ -44,12 +44,12 @@ public sealed class ExpirationTabuMemory<TAttribute> :
         while (_expirations.TryPeek( // Recheck the continuation condition before performing another pass.
                    out ExpirationEntry entry, // Receive the entry produced by TryPeek in this scope.
                    out long expiration) && // Receive the expiration produced by TryPeek in this scope.
-               expiration < iteration)
+               expiration < iteration) // Finish the continuation test before attempting the next pass.
         { // Perform one pass while the loop condition still permits progress.
             _expirations.Dequeue(); // Perform the dequeue operation before continuing with this path.
 
             if (_tabuUntil.TryGetValue(entry.Attribute, out long current) && // Require all the stated predicates before taking this branch.
-                current == entry.TabuUntilIteration)
+                current == entry.TabuUntilIteration) // Require this additional predicate before entering the guarded branch.
             { // Keep the work that depends on this condition within the guarded path.
                 _tabuUntil.Remove(entry.Attribute); // Exclude the selected entry from the collection before later consumers inspect it.
             } // Rejoin the enclosing operation after handling this condition.
@@ -96,9 +96,9 @@ public sealed class ExpirationTabuMemory<TAttribute> :
             tabuUntilIteration); // Supply tabuUntilIteration as input 2 to Enqueue.
     } // Return control to the caller after Register completes.
 
-    private readonly struct ExpirationEntry
+    private readonly struct ExpirationEntry // Carry the values associated with ExpirationEntry in a value type.
     { // Keep the implementation and owned state for ExpirationEntry within this type.
-        public ExpirationEntry(
+        public ExpirationEntry( // Initialize a ExpirationEntry with the state supplied by its caller.
             TAttribute attribute, // Receive the attribute through the TAttribute contract.
             long tabuUntilIteration) // Receive the tabu until iteration through the long contract.
         { // Establish the initial state of ExpirationEntry.

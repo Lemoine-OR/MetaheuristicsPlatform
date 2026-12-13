@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Core; // Share the library's common optimization co
 namespace MetaheuristicsPlatform.Stopping; // Keep the following types in the MetaheuristicsPlatform.Stopping namespace.
 
 /// <summary>Stops after a maximum number of completed iterations.</summary>
-public sealed class MaxIterationsStoppingCriterion : IStoppingCriterion
+public sealed class MaxIterationsStoppingCriterion : IStoppingCriterion // Provide the IStoppingCriterion contract through MaxIterationsStoppingCriterion.
 { // Keep the implementation and owned state for MaxIterationsStoppingCriterion within this type.
     /// <summary>Creates a criterion with a fixed limit for the run.</summary>
     /// <param name="maxIterations">Positive number of completed iterations to allow.</param>

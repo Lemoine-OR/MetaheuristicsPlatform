@@ -12,7 +12,7 @@ namespace MetaheuristicsPlatform.Algorithms.Acceptance; // Keep the following ty
 /// High-performance final-form Late Acceptance Hill-Climbing optimizer.
 /// Scientific basis: Burke &amp; Bykov (2017), DOI 10.1016/j.ejor.2016.07.012.
 /// </summary>
-public sealed class LateAcceptanceHillClimbingOptimizer<TSolution,TMove,TUndo> :
+public sealed class LateAcceptanceHillClimbingOptimizer<TSolution,TMove,TUndo> : // Keep the state and operations for LateAcceptanceHillClimbingOptimizer together.
     IMetaheuristic<TSolution,LateAcceptanceParameters> // Provide the IMetaheuristic<TSolution,LateAcceptanceParameters> contract through this implementation.
 { // Keep the implementation and owned state for LateAcceptanceHillClimbingOptimizer within this type.
     private readonly IAcceptanceTrajectoryInitialSolutionGenerator<TSolution> _initial; // Keep the initial as state owned by this type.

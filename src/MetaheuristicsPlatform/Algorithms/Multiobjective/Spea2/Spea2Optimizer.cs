@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Spea2; // Keep the fo
 
 /// <summary>Implements SPEA2 for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous native multiobjective Pareto optimization</remarks>
-public sealed class Spea2Optimizer :
+public sealed class Spea2Optimizer : // Keep the state and operations for Spea2Optimizer together.
     IMultiobjectiveOptimizer<Spea2Parameters> // Provide the IMultiobjectiveOptimizer<Spea2Parameters> contract through this implementation.
 { // Keep the implementation and owned state for Spea2Optimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -144,7 +144,7 @@ public sealed class Spea2Optimizer :
             seed); // Pass the seed controlling the stochastic sequence to MultiobjectiveOptimizationResult.
     } // End the run after its result or stopping path has been resolved.
 
-    private static void AssignFitness(
+    private static void AssignFitness( // Perform assign fitness using the supplied inputs.
         IReadOnlyList<MoCandidate> candidates, // Receive the candidates through the IReadOnlyList<MoCandidate> contract.
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
     { // Limit intermediate state for AssignFitness to the current operation.
@@ -158,7 +158,7 @@ public sealed class Spea2Optimizer :
                         candidates[i].Objectives, // Read the objectives value for Compare.
                         candidates[j].Objectives, // Read the objectives value for Compare.
                         senses) < 0) // Interpret each objective coordinate in its own optimization direction.
-                    strength[i]++;
+                    strength[i]++; // Advance the count or index after processing the current entry.
 
         // Array-backed senses have no user-defined indexer. Keep the original
         // distance path for custom collections.
@@ -223,7 +223,7 @@ public sealed class Spea2Optimizer :
         } // Finish the current indexed update before advancing i.
     } // Return control to the caller after AssignFitness completes.
 
-    private static List<MoCandidate> EnvironmentalSelection(
+    private static List<MoCandidate> EnvironmentalSelection( // Expose the result of environmental selection through the List<MoCandidate> contract.
         IReadOnlyList<MoCandidate> union, // Receive the union through the IReadOnlyList<MoCandidate> contract.
         int archiveSize, // Use the caller's archive size to scope this operation.
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.

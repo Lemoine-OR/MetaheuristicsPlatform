@@ -26,7 +26,7 @@ public sealed class PsoParallelDeterminismTests // Group the scenarios that exer
         Assert.Equal(sequential, parallel); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
-    private static double[] Run(
+    private static double[] Run( // Run the scenario with the fixture inputs and report its observed result.
         PsoExecutionMode mode, // Receive the mode through the PsoExecutionMode contract.
         int swarmSize, // Use the number of particles in the swarm supplied by the caller.
         int dimension) // Use the coordinate count of the representation processed by this operation.

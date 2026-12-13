@@ -10,7 +10,7 @@ public enum MemeticLearningMode // Inheritance semantics after individual local 
 } // Close the set of named values used by this enumeration.
 
 /// <summary>Information exposed to the learning policy after local search.</summary>
-public readonly record struct MemeticLearningContext(
+public readonly record struct MemeticLearningContext( // Keep the supplied values together in the MemeticLearningContext record.
     double GenotypeObjective, // Receive the genotype objective through the double contract.
     double PhenotypeObjective, // Receive the phenotype objective through the double contract.
     bool Improved); // Receive the improved through the bool contract.
@@ -19,7 +19,7 @@ public readonly record struct MemeticLearningContext(
 /// Determines whether the locally improved phenotype is inherited and which objective
 /// value participates in evolutionary selection.
 /// </summary>
-public readonly record struct MemeticLearningDecision(
+public readonly record struct MemeticLearningDecision( // Keep the supplied values together in the MemeticLearningDecision record.
     bool InheritImprovedPhenotype, // Receive the inherit improved phenotype through the bool contract.
     double SelectionObjective); // Receive the selection objective through the double contract.
 
@@ -42,7 +42,7 @@ public interface IMemeticLearningPolicy // Defines how a local improvement is in
 /// <summary>
 /// Lamarckian learning: the locally improved phenotype replaces the inherited genotype.
 /// </summary>
-public sealed class LamarckianMemeticLearningPolicy :
+public sealed class LamarckianMemeticLearningPolicy : // Keep the state and operations for LamarckianMemeticLearningPolicy together.
     IMemeticLearningPolicy // Provide the IMemeticLearningPolicy contract through this implementation.
 { // Keep the implementation and owned state for LamarckianMemeticLearningPolicy within this type.
     /// <summary>Identifier exposed by the component for lookup and reporting.</summary>
@@ -67,7 +67,7 @@ public sealed class LamarckianMemeticLearningPolicy :
 /// Baldwinian learning: the genotype is retained while selection observes the learned
 /// phenotype objective.
 /// </summary>
-public sealed class BaldwinianMemeticLearningPolicy :
+public sealed class BaldwinianMemeticLearningPolicy : // Keep the state and operations for BaldwinianMemeticLearningPolicy together.
     IMemeticLearningPolicy // Provide the IMemeticLearningPolicy contract through this implementation.
 { // Keep the implementation and owned state for BaldwinianMemeticLearningPolicy within this type.
     /// <summary>Identifier exposed by the component for lookup and reporting.</summary>

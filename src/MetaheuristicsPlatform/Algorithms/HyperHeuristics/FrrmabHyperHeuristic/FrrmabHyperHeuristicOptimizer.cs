@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.FrrmabHyperHeuristic
 
 /// <summary>Implements Fitness-Rate-Rank Multi-Armed Bandit for the platform.</summary>
 /// <remarks>Catalog applicability: Reusable cross-domain heuristic selection and adaptive operator control</remarks>
-public sealed class FrrmabHyperHeuristicOptimizer :
+public sealed class FrrmabHyperHeuristicOptimizer : // Keep the state and operations for FrrmabHyperHeuristicOptimizer together.
     IHyperHeuristicOptimizer<FrrmabHyperHeuristicParameters> // Provide the IHyperHeuristicOptimizer<FrrmabHyperHeuristicParameters> contract through this implementation.
 { // Keep the implementation and owned state for FrrmabHyperHeuristicOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -83,7 +83,7 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
                     domain, current, selected, random, ref evaluations); // Supply domain as input 1 to CloneAndApply.
 
             double reward = HyperHeuristicToolkit.Improvement(current.Objective, candidate.Objective, domain.Sense); // Keep the reward local to the operation that uses it below.
-            pulls[selected]++;
+            pulls[selected]++; // Advance the count or index after processing the current entry.
             rewards[selected] += (reward - rewards[selected]) / pulls[selected]; // Accumulate the contribution in the selected entry of rewards.
             if (reward > 0.0) current = candidate; // Enter this case when the value reaches the upper side of the comparison boundary.
             rewards[selected] *= parameters.Decay; // Scale the selected entry of rewards in place.
@@ -104,7 +104,7 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
             best, trace, evaluations, parameters.MaximumIterations, seed); // Pass the best solution retained so far to Result.
     } // End the run after its result or stopping path has been resolved.
 
-    private static int FitnessRateRank(IReadOnlyList<int> pulls, IReadOnlyList<double> rewards, int iteration, double exploration, IRandomSource random)
+    private static int FitnessRateRank(IReadOnlyList<int> pulls, IReadOnlyList<double> rewards, int iteration, double exploration, IRandomSource random) // Expose the result of fitness rate rank through the int contract.
     { // Prepare the local state needed to produce the result of FitnessRateRank.
         for (int i=0;i<pulls.Count;i++) if (pulls[i]==0) return i; // Process the indexed range using i to select the current entry.
         double[] score = new double[pulls.Count]; // Keep the score local to the operation that uses it below.

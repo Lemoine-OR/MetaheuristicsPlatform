@@ -20,7 +20,7 @@ public sealed class TrajectoryStatisticsAccumulatorTests // Group the scenarios 
                 CandidateObjective: 8.0, // Set the candidate objective input explicitly for TrajectoryStepResult.
                 ResultingObjective: 8.0, // Set the resulting objective input explicitly for TrajectoryStepResult.
                 Quality: // Set the quality input explicitly for TrajectoryStepResult.
-                    TrajectoryTransitionQuality.Improving);
+                    TrajectoryTransitionQuality.Improving); // Finish establishing the local improving before using it below.
 
         var worsening = // Keep the worsening local to the operation that uses it below.
             new TrajectoryStepResult( // Construct the value used for worsening before invoking its consumers.
@@ -32,7 +32,7 @@ public sealed class TrajectoryStatisticsAccumulatorTests // Group the scenarios 
                 CandidateObjective: 9.0, // Set the candidate objective input explicitly for TrajectoryStepResult.
                 ResultingObjective: 8.0, // Set the resulting objective input explicitly for TrajectoryStepResult.
                 Quality: // Set the quality input explicitly for TrajectoryStepResult.
-                    TrajectoryTransitionQuality.Worsening);
+                    TrajectoryTransitionQuality.Worsening); // Finish establishing the local worsening before using it below.
 
         statistics.Record( // Run Record at this point so subsequent work observes the recorded state.
             in improving); // Pass improving by read-only reference to Record.

@@ -6,7 +6,7 @@ using MetaheuristicsPlatform.Random; // Use the platform abstraction for control
 namespace MetaheuristicsPlatform.Algorithms.Multiobjective.SmsEmoa; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multiobjective.SmsEmoa namespace.
 /// <summary>Implements SMS-EMOA for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous native multiobjective Pareto optimization</remarks>
-public sealed class SmsEmoaOptimizer : IMultiobjectiveOptimizer<SmsEmoaParameters>
+public sealed class SmsEmoaOptimizer : IMultiobjectiveOptimizer<SmsEmoaParameters> // Provide the IMultiobjectiveOptimizer<SmsEmoaParameters> contract through SmsEmoaOptimizer.
 { // Keep the implementation and owned state for SmsEmoaOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
@@ -52,7 +52,7 @@ public sealed class SmsEmoaOptimizer : IMultiobjectiveOptimizer<SmsEmoaParameter
             population.Add(MultiobjectiveToolkit.Evaluate(problem, child, ref evaluations)); // Retain the supplied entry in the destination collection.
             List<List<MoCandidate>> fronts = MultiobjectiveToolkit.SortFronts(population, problem.ObjectiveSenses); // Keep the fronts local to the operation that uses it below.
             List<MoCandidate> worstFront = fronts[^1]; // Keep the worst front local to the operation that uses it below.
-            int removeIndex;
+            int removeIndex; // Reserve the local remove index for the value established below.
             if (worstFront.Count == 1) // Apply the case that requires these values to match.
                 removeIndex = population.IndexOf(worstFront[0]); // Refresh the remove index before downstream comparisons or updates.
             else // Select the alternative path when the preceding guard does not hold.

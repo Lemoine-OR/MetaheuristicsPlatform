@@ -3,7 +3,7 @@ namespace MetaheuristicsPlatform.Evaluation.Instrumentation; // Keep the followi
 /// <summary>
 /// Raw Stopwatch-tick timings for one completed pipeline evaluation.
 /// </summary>
-public readonly record struct EvaluationPipelineMeasurement(
+public readonly record struct EvaluationPipelineMeasurement( // Keep the supplied values together in the EvaluationPipelineMeasurement record.
     long DecodeTicks, // Receive the decode ticks through the long contract.
     long RepairTicks, // Receive the repair ticks through the long contract.
     long ImproveTicks, // Receive the improve ticks through the long contract.

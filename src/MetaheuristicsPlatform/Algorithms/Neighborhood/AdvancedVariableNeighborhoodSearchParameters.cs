@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.Neighborhood; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Neighborhood namespace.
 
 /// <summary>Parameters for Reduced Variable Neighborhood Search (RVNS).</summary>
-public sealed class ReducedVariableNeighborhoodSearchParameters :
+public sealed class ReducedVariableNeighborhoodSearchParameters : // Keep the state and operations for ReducedVariableNeighborhoodSearchParameters together.
     IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through this implementation.
 { // Keep the implementation and owned state for ReducedVariableNeighborhoodSearchParameters within this type.
     /// <summary>Maximum number of complete shaking-neighborhood cycles.</summary>
@@ -20,7 +20,7 @@ public sealed class ReducedVariableNeighborhoodSearchParameters :
 } // End the scope of the members that make up ReducedVariableNeighborhoodSearchParameters.
 
 /// <summary>Parameters for General Variable Neighborhood Search (GVNS).</summary>
-public sealed class GeneralVariableNeighborhoodSearchParameters :
+public sealed class GeneralVariableNeighborhoodSearchParameters : // Keep the state and operations for GeneralVariableNeighborhoodSearchParameters together.
     IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through this implementation.
 { // Keep the implementation and owned state for GeneralVariableNeighborhoodSearchParameters within this type.
     /// <summary>Maximum number of complete shaking-neighborhood cycles.</summary>
@@ -45,7 +45,7 @@ public sealed class GeneralVariableNeighborhoodSearchParameters :
 } // End the scope of the members that make up GeneralVariableNeighborhoodSearchParameters.
 
 /// <summary>Parameters for Skewed Variable Neighborhood Search (SVNS).</summary>
-public sealed class SkewedVariableNeighborhoodSearchParameters :
+public sealed class SkewedVariableNeighborhoodSearchParameters : // Keep the state and operations for SkewedVariableNeighborhoodSearchParameters together.
     IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through this implementation.
 { // Keep the implementation and owned state for SkewedVariableNeighborhoodSearchParameters within this type.
     /// <summary>Maximum number of complete shaking-neighborhood cycles.</summary>

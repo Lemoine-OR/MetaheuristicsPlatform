@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.Multimodal.DynamicNicheSharingGa; //
 
 /// <summary>Implements Dynamic Niche Sharing Genetic Algorithm for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous multimodal optimization</remarks>
-public sealed class DynamicNicheSharingGaOptimizer :
+public sealed class DynamicNicheSharingGaOptimizer : // Keep the state and operations for DynamicNicheSharingGaOptimizer together.
     IMultimodalOptimizer<DynamicNicheSharingGaParameters> // Provide the IMultimodalOptimizer<DynamicNicheSharingGaParameters> contract through this implementation.
 { // Keep the implementation and owned state for DynamicNicheSharingGaOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -130,7 +130,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         seed); // Pass the seed controlling the stochastic sequence to MultimodalOptimizationResult.
 } // End the run after its result or stopping path has been resolved.
 
-    private static List<MultimodalCandidate> SelectBySharedFitness(
+    private static List<MultimodalCandidate> SelectBySharedFitness( // Expose the result of select by shared fitness through the List<MultimodalCandidate> contract.
         IReadOnlyList<MultimodalCandidate> population, // Use the parent population supplied by the caller.
         int populationSize, // Use the number of active candidates rather than the allocated population capacity.
         double alpha, // Receive the alpha through the double contract.
@@ -141,7 +141,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
 
         double minimumKey = // Keep the minimum key local to the operation that uses it below.
             population.Min(candidate => // Use the result of Min as the minimum key for subsequent work.
-                MultimodalToolkit.Key(
+                MultimodalToolkit.Key( // Supply the final input to Key before using its outcome.
                     candidate.Objective, // Use candidate's objective as an input to Key.
                     sense)); // Pass the objective direction to Key.
 
@@ -184,7 +184,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
             .ToList(); // Materialize the sequence for stable indexed access or local changes.
     } // Return the selected item or outcome before the caller applies the next update.
 
-    private static double DynamicSharingRadius(
+    private static double DynamicSharingRadius( // Expose the result of dynamic sharing radius through the double contract.
         IReadOnlyList<MultimodalCandidate> population) // Use the parent population supplied by the caller.
     { // Prepare the local state needed to produce the result of DynamicSharingRadius.
         return Math.Max( // Return the result of the operation configured by the following arguments.

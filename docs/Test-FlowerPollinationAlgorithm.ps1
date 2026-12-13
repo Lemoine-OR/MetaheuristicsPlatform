@@ -15,10 +15,10 @@ $pagePath = # Resolve the documentation page in the configured checkout.
 $sourcePath = # Resolve the input path used for the subsequent read or validation.
     Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\FlowerPollination\FlowerPollinationOptimizer.cs" # Resolve the child location relative to the selected base path.
 
-foreach ($requiredPath in @(
+foreach ($requiredPath in @( # Gather the selected values as an array, even when there are zero or one results.
     $catalogPath, # Supply the path to the catalog used by this check.
     $pagePath, # Select the rendered page whose content is read by this call.
-    $sourcePath
+    $sourcePath # Supply the sourcePath value to the operation started above.
 )) { # Finish collecting the input list before processing its entries.
     if (-not (Test-Path -LiteralPath $requiredPath -PathType Leaf)) { # Require this source artifact to exist as a file.
         throw "Scientific contract missing required file '$requiredPath'." # Report the specific required path that was absent.
@@ -60,7 +60,7 @@ $page = # Hold the rendered page text for the checks or updates below.
         $pagePath, # Select the rendered page whose content is read by this call.
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 
-if (-not $page.Contains("10.1007/978-3-642-32894-7_27") -or
+if (-not $page.Contains("10.1007/978-3-642-32894-7_27") -or # Check the presence of the expected marker in the selected input.
     -not $page.Contains("flower-pollination-algorithm-yang-2012") -or # Allow this alternative to satisfy the check.
     -not $page.Contains("### Update equations / iterations")) { # Allow this alternative to satisfy the check.
     throw "Scientific contract page lacks structured identity/equation sections." # Report the missing marker so the affected input can be identified.
@@ -71,7 +71,7 @@ $source = # Keep the current input text available for the checks or transformati
         $sourcePath, # Pass this argument to ReadAllText as part of the current transformation.
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 
-if (-not $source.Contains("MetaheuristicAlgorithmIds.FlowerPollinationAlgorithm") -or
+if (-not $source.Contains("MetaheuristicAlgorithmIds.FlowerPollinationAlgorithm") -or # Check the presence of the expected marker in the selected input.
     -not $source.Contains("FlowerPollinationReferences")) { # Allow this alternative to satisfy the check.
     throw "Scientific contract source is not bound to the canonical ID/reference object." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.

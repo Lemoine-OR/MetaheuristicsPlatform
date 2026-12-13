@@ -222,10 +222,10 @@ public sealed class ReactiveGraspTests // Group the scenarios that exercise this
         Assert.Contains( // Require the collection or text to contain the expected evidence.
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference => // Match scientific reference evidence using the predicate that follows.
-                reference.Doi == "10.1287/ijoc.12.3.164.12639");
+                reference.Doi == "10.1287/ijoc.12.3.164.12639"); // Apply Contains at this point before continuing.
     } // End the scenario after all assertions have been evaluated.
 
-    private sealed class PositiveMinimizationProblem :
+    private sealed class PositiveMinimizationProblem : // Keep the fixture inputs and operations supplied by PositiveMinimizationProblem together.
         IOptimizationProblem<int> // Provide the IOptimizationProblem<int> contract through this implementation.
     { // Keep scenario setup and checks for PositiveMinimizationProblem together.
         public OptimizationSense Sense => // Expose the sense through this member.
@@ -235,10 +235,10 @@ public sealed class ReactiveGraspTests // Group the scenarios that exercise this
             Math.Max(1.0, solution); // Resolve the extremum of the supplied values before using it below.
     } // End the fixture scope for PositiveMinimizationProblem.
 
-    private sealed class PositiveFixedConstructionProcedure :
+    private sealed class PositiveFixedConstructionProcedure : // Keep the fixture inputs and operations supplied by PositiveFixedConstructionProcedure together.
         IGraspConstructionProcedure<int> // Provide the IGraspConstructionProcedure<int> contract through this implementation.
     { // Keep scenario setup and checks for PositiveFixedConstructionProcedure together.
-        public GraspConstructionResult<int> Construct(
+        public GraspConstructionResult<int> Construct( // Expose the result of construct through the GraspConstructionResult<int> contract.
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
             double alpha, // Receive the alpha through the double contract.
@@ -254,7 +254,7 @@ public sealed class ReactiveGraspTests // Group the scenarios that exercise this
         } // End Construct after resolving its result or failure path.
     } // End the fixture scope for PositiveFixedConstructionProcedure.
 
-    private sealed class NoOpLocalSearchProcedure :
+    private sealed class NoOpLocalSearchProcedure : // Keep the fixture inputs and operations supplied by NoOpLocalSearchProcedure together.
         ILocalSearchProcedure<int> // Provide the ILocalSearchProcedure<int> contract through this implementation.
     { // Keep scenario setup and checks for NoOpLocalSearchProcedure together.
         public LocalSearchProcedureResult Improve( // Run the local improvement and report its result through the shared procedure contract.
@@ -274,30 +274,30 @@ public sealed class ReactiveGraspTests // Group the scenarios that exercise this
         } // End Improve after resolving its result or failure path.
     } // End the fixture scope for NoOpLocalSearchProcedure.
 
-    private sealed class FixedDoubleRandomSource :
+    private sealed class FixedDoubleRandomSource : // Keep the fixture inputs and operations supplied by FixedDoubleRandomSource together.
         IRandomSource // Provide the IRandomSource contract through this implementation.
     { // Keep scenario setup and checks for FixedDoubleRandomSource together.
         private readonly double _value; // Retain the fixture's value for use across its operations.
 
-        public FixedDoubleRandomSource(double value)
+        public FixedDoubleRandomSource(double value) // Initialize a FixedDoubleRandomSource with the state supplied by its caller.
         { // Establish the initial state of FixedDoubleRandomSource.
             _value = value; // Set the value for later work on this path.
         } // Complete FixedDoubleRandomSource construction after its initialization steps.
 
         public ulong Seed => 1UL; // Expose the seed through this member.
 
-        public ulong NextUInt64() => 0UL;
+        public ulong NextUInt64() => 0UL; // Return a fixed unsigned draw to make this fixture deterministic.
 
-        public double NextDouble() => _value;
+        public double NextDouble() => _value; // Expose the result of next double through the double contract.
 
-        public int NextInt32(int exclusiveMax) => 0;
+        public int NextInt32(int exclusiveMax) => 0; // Return the first eligible index for this deterministic fixture.
 
         public int NextInt32( // Implement the integer draw contract used by the controlled random fixture.
             int inclusiveMin, // Receive the inclusive min through the int contract.
             int exclusiveMax) => // Receive the exclusive max through the int contract.
             inclusiveMin; // Produce the result of NextInt32 from this expression.
 
-        public void Fill(Span<byte> buffer) =>
+        public void Fill(Span<byte> buffer) => // Perform fill using the supplied inputs.
             buffer.Clear(); // Discard the previous contents before this storage is reused.
     } // End the fixture scope for FixedDoubleRandomSource.
 } // End the fixture scope for ReactiveGraspTests.

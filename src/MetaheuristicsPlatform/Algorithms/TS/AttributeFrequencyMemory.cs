@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.TS; // Keep tabu search policies and
 /// Glover for diversification and strategic bias. The memory stores only visit counts; the
 /// optimizer decides how those counts influence candidate ranking.
 /// </remarks>
-public sealed class AttributeFrequencyMemory<TAttribute>
+public sealed class AttributeFrequencyMemory<TAttribute> // Keep the state and operations for AttributeFrequencyMemory together.
     where TAttribute : notnull // Require TAttribute to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for AttributeFrequencyMemory within this type.
     private readonly Dictionary<TAttribute, long> _frequency; // Keep the frequency as state owned by this type.

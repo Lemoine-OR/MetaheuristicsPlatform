@@ -1,7 +1,7 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 namespace MetaheuristicsPlatform.Algorithms.SineCosine; // Keep the following types in the MetaheuristicsPlatform.Algorithms.SineCosine namespace.
 /// <summary>Defines the settings passed to the Sine Cosine Algorithm implementation.</summary>
-public sealed class SineCosineAlgorithmParameters : IMetaheuristicParameters
+public sealed class SineCosineAlgorithmParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through SineCosineAlgorithmParameters.
 { // Keep the implementation and owned state for SineCosineAlgorithmParameters within this type.
     /// <summary>Gets the configured population size for the search.</summary>
     public int PopulationSize { get; init; } = 30; // Pass the configured population budget to the algorithm.

@@ -3,7 +3,7 @@ namespace MetaheuristicsPlatform.Core; // Keep the following types in the Metahe
 /// <summary>
 /// Common statistics produced by every optimization run.
 /// </summary>
-public readonly record struct OptimizationRunStatistics(
+public readonly record struct OptimizationRunStatistics( // Keep the supplied values together in the OptimizationRunStatistics record.
     long Iterations, // Receive the iterations through the long contract.
     long Evaluations, // Receive the evaluations through the long contract.
     long Improvements, // Receive the improvements through the long contract.

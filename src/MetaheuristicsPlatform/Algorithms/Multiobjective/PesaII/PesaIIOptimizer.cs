@@ -6,7 +6,7 @@ using MetaheuristicsPlatform.Random; // Use the platform abstraction for control
 namespace MetaheuristicsPlatform.Algorithms.Multiobjective.PesaII; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multiobjective.PesaII namespace.
 /// <summary>Implements PESA-II for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous native multiobjective Pareto optimization</remarks>
-public sealed class PesaIIOptimizer : IMultiobjectiveOptimizer<PesaIIParameters>
+public sealed class PesaIIOptimizer : IMultiobjectiveOptimizer<PesaIIParameters> // Provide the IMultiobjectiveOptimizer<PesaIIParameters> contract through PesaIIOptimizer.
 { // Keep the implementation and owned state for PesaIIOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.

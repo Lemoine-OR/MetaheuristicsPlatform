@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.Matheuristics.ImprovedFeasibilityPum
 
 /// <summary>Implements Improved Feasibility Pump for the platform.</summary>
 /// <remarks>Catalog applicability: MIP feasibility search where objective quality matters in addition to attaining integrality.</remarks>
-public sealed class ImprovedFeasibilityPumpOptimizer :
+public sealed class ImprovedFeasibilityPumpOptimizer : // Keep the state and operations for ImprovedFeasibilityPumpOptimizer together.
     IExactRepairMatheuristicOptimizer<ImprovedFeasibilityPumpParameters> // Provide the IExactRepairMatheuristicOptimizer<ImprovedFeasibilityPumpParameters> contract through this implementation.
 { // Keep the implementation and owned state for ImprovedFeasibilityPumpOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -82,14 +82,14 @@ public sealed class ImprovedFeasibilityPumpOptimizer :
         int iteration = 0; // Initialize the current iteration index before accumulating contributions.
 
         while (relaxation is not null && // Recheck the continuation condition before performing another pass.
-               iteration < parameters.MaximumIterations)
+               iteration < parameters.MaximumIterations) // Finish the continuation test before attempting the next pass.
         { // Perform one pass while the loop condition still permits progress.
             MatheuristicPoint rounded = // Keep the rounded local to the operation that uses it below.
                 ExactRepairToolkit.RoundRelaxation( // Compute rounded from the inputs supplied in the following call.
                     domain, // Supply domain as input 1 to RoundRelaxation.
                     relaxation); // Supply relaxation as input 2 to RoundRelaxation.
 
-            if (rounded.IsIntegerFeasible)
+            if (rounded.IsIntegerFeasible) // Use the completed condition to select whether this branch may proceed.
             { // Keep the work that depends on this condition within the guarded path.
                 if (ExactRepairToolkit.Better( // Use the predicate's outcome to decide whether to enter the guarded work.
                         rounded, // Supply rounded as input 1 to Better.
@@ -134,7 +134,7 @@ public sealed class ImprovedFeasibilityPumpOptimizer :
             seed); // Pass the seed controlling the stochastic sequence to Result.
     } // End the run after its result or stopping path has been resolved.
 
-    private static ExactRepairRequest WeightedPumpStep(
+    private static ExactRepairRequest WeightedPumpStep( // Expose the result of weighted pump step through the ExactRepairRequest contract.
         IReadOnlyList<double> target, // Use the target candidate index supplied by the caller.
         double objectiveWeight, // Receive the objective weight through the double contract.
         int nodeLimit) => // Use the caller's node limit to scope this operation.

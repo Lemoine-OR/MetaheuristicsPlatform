@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Algorithms.HarmonySearch; // Group the methods 
 
 /// <summary>Implements Novel Self-Adaptive Harmony Search for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous derivative-free minimization.</remarks>
-public sealed class NovelSelfAdaptiveHarmonySearchOptimizer :
+public sealed class NovelSelfAdaptiveHarmonySearchOptimizer : // Keep the state and operations for NovelSelfAdaptiveHarmonySearchOptimizer together.
     IMetaheuristic<double[], NovelSelfAdaptiveHarmonySearchParameters> // Provide the IMetaheuristic<double[], NovelSelfAdaptiveHarmonySearchParameters> contract through this implementation.
 { // Keep the implementation and owned state for NovelSelfAdaptiveHarmonySearchOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -164,7 +164,7 @@ public sealed class NovelSelfAdaptiveHarmonySearchOptimizer :
 
             if (replacedWorst) // Use the replaced worst flag to select this path.
             { // Keep the work that depends on this condition within the guarded path.
-                candidate.AsSpan().CopyTo(harmonyMemory[worstIndex]);
+                candidate.AsSpan().CopyTo(harmonyMemory[worstIndex]); // Apply CopyTo at this point before continuing.
                 objectiveValues[worstIndex] = candidateObjective; // Write the indexed entry from the objective coordinates into its indexed slot.
             } // Rejoin the enclosing operation after handling this condition.
 
@@ -247,7 +247,7 @@ public sealed class NovelSelfAdaptiveHarmonySearchOptimizer :
                 destination[coordinate] = // Store this step's value in the selected entry of destination.
                     harmonyMemory[random.NextInt32(harmonyMemory.Length)][coordinate]; // Read the selected indexed value into the selected buffer entry.
             } // Finish the selected case before the common continuation.
-            else if (fstd > parameters.FitnessStandardDeviationThreshold)
+            else if (fstd > parameters.FitnessStandardDeviationThreshold) // Complete the comparison against the applicable boundary before choosing the branch.
             { // Keep the work that requires this condition separate from its alternative.
                 destination[coordinate] = // Store this step's value in the selected entry of destination.
                     lower[coordinate] + // Include the indexed entry from the lower bound as an additive contribution.
@@ -262,7 +262,7 @@ public sealed class NovelSelfAdaptiveHarmonySearchOptimizer :
                     best + random.NextDouble() * (worst - best); // Include the best solution retained so far as an additive contribution.
             } // Finish the alternative path before continuing.
 
-            double perturbation;
+            double perturbation; // Reserve the local perturbation for the value established below.
             if (fstd > parameters.FitnessStandardDeviationThreshold) // Enter this case when the value reaches the upper side of the comparison boundary.
             { // Keep the work that requires this condition separate from its alternative.
                 double schedule = // Keep the schedule local to the operation that uses it below.
@@ -319,7 +319,7 @@ public sealed class NovelSelfAdaptiveHarmonySearchOptimizer :
         return index; // Pass the resulting index back to the caller.
     } // End FindWorstIndex after resolving its result or failure path.
 
-    private static void RequireFiniteObjective(double value)
+    private static void RequireFiniteObjective(double value) // Perform require finite objective using the supplied inputs.
     { // Limit intermediate state for RequireFiniteObjective to the current operation.
         if (!double.IsFinite(value)) // Guard against NaN or infinite values before subsequent numerical work.
         { // Reject values that fail the numeric validity check before further arithmetic.

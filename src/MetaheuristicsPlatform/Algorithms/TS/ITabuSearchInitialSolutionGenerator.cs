@@ -6,7 +6,7 @@ namespace MetaheuristicsPlatform.Algorithms.TS; // Keep tabu search policies and
 /// <summary>
 /// Creates the starting point of a Tabu Search trajectory.
 /// </summary>
-public interface ITabuSearchInitialSolutionGenerator<TSolution>
+public interface ITabuSearchInitialSolutionGenerator<TSolution> // Define the contract that implementations of ITabuSearchInitialSolutionGenerator must supply.
 { // Keep the implementation and owned state for ITabuSearchInitialSolutionGenerator within this type.
     /// <summary>Produces the solution used to start the tabu trajectory.</summary>
     /// <param name="problem">Problem whose domain and objective define the search.</param>

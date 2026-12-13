@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Algorithms.ScatterSearch; // Keep the following
 /// diversification generation, improvement, reference-set update,
 /// subset generation and solution combination.
 /// </summary>
-public sealed class ScatterSearchOptimizer<TSolution> :
+public sealed class ScatterSearchOptimizer<TSolution> : // Keep the state and operations for ScatterSearchOptimizer together.
     IMetaheuristic<TSolution,ScatterSearchParameters> // Provide the IMetaheuristic<TSolution,ScatterSearchParameters> contract through this implementation.
 { // Keep the implementation and owned state for ScatterSearchOptimizer within this type.
     private readonly IScatterSearchDiversificationGenerationMethod<TSolution> _diversification; // Keep the diversification as state owned by this type.
@@ -31,13 +31,13 @@ public sealed class ScatterSearchOptimizer<TSolution> :
         IScatterSearchSolutionCombinationMethod<TSolution> combination, // Procedure used to combine selected reference points.
         IScatterSearchDistance<TSolution> distance, // Distance function or component used to compare solutions.
         IScatterSearchImprovementMethod<TSolution>? improvement = null) // Improvement method or callback applied to the candidate.
-        : this(
-            diversification,
-            improvement,
+        : this( // Delegate initialization to the overload that takes the arguments below.
+            diversification, // Provide diversification at input 1 to the delegated constructor.
+            improvement, // Provide improvement at input 2 to the delegated constructor.
             new ClassicalScatterSearchReferenceSetUpdateMethod<TSolution>(), // Construct the value consumed as argument 3.
             new PairwiseNewScatterSearchSubsetGenerationMethod<TSolution>(), // Construct the value consumed as argument 4.
-            combination,
-            distance)
+            combination, // Provide combination at input 5 to the delegated constructor.
+            distance) // Provide the computed distance at input 6 to the delegated constructor.
     { // Establish the initial state of ScatterSearchOptimizer.
     } // Complete ScatterSearchOptimizer construction after its initialization steps.
 
@@ -55,13 +55,13 @@ public sealed class ScatterSearchOptimizer<TSolution> :
         IScatterSearchSubsetGenerationMethod<TSolution> subsetGeneration, // Procedure used to select subsets for solution combination.
         IScatterSearchSolutionCombinationMethod<TSolution> combination, // Procedure used to combine selected reference points.
         IScatterSearchDistance<TSolution> distance) // Distance function or component used to compare solutions.
-        : this(
-            diversification,
-            improvement,
-            referenceSetUpdate,
-            subsetGeneration,
-            combination,
-            distance,
+        : this( // Delegate initialization to the overload that takes the arguments below.
+            diversification, // Provide diversification at input 1 to the delegated constructor.
+            improvement, // Provide improvement at input 2 to the delegated constructor.
+            referenceSetUpdate, // Provide referenceSetUpdate at input 3 to the delegated constructor.
+            subsetGeneration, // Provide subsetGeneration at input 4 to the delegated constructor.
+            combination, // Provide combination at input 5 to the delegated constructor.
+            distance, // Provide the computed distance at input 6 to the delegated constructor.
             referenceSetRebuilding: null) // Supply no value for argument 7 on this path.
     { // Establish the initial state of ScatterSearchOptimizer.
     } // Complete ScatterSearchOptimizer construction after its initialization steps.
@@ -211,7 +211,7 @@ public sealed class ScatterSearchOptimizer<TSolution> :
                     problem, // Pass the problem definition to Generate.
                     context.Random); // Use the run-owned random stream instead of drawing from unrelated state.
 
-            if (_improvement is not null)
+            if (_improvement is not null) // Use the completed condition to select whether this branch may proceed.
             { // Use the optional input only after verifying that it was supplied.
                 _improvement.Improve( // Perform the improve operation before continuing with this path.
                     ref solution, // Pass the solution representation to Improve.
@@ -249,7 +249,7 @@ public sealed class ScatterSearchOptimizer<TSolution> :
             StoppingDecision initialStop = // Keep the initial stop local to the operation that uses it below.
                 context.EvaluateStopping(state); // Check the configured stopping policy against the current run snapshot.
 
-            if (initialStop.ShouldStop)
+            if (initialStop.ShouldStop) // Use the configured stopping decision before performing more search work.
                 return context.Complete(initialStop, state); // Finalize optimization through the shared context so its accounting is retained.
         } // Finish the current indexed update before advancing i.
 
@@ -341,7 +341,7 @@ public sealed class ScatterSearchOptimizer<TSolution> :
                     TSolution candidate = // Compute the candidate solution once for the operations that follow.
                         solutionCloner.Clone(rawCandidate); // Compute the candidate solution using the operation and inputs below.
 
-                    if (_improvement is not null)
+                    if (_improvement is not null) // Use the completed condition to select whether this branch may proceed.
                     { // Use the optional input only after verifying that it was supplied.
                         _improvement.Improve( // Perform the improve operation before continuing with this path.
                             ref candidate, // Pass the candidate solution to Improve.
@@ -441,7 +441,7 @@ public sealed class ScatterSearchOptimizer<TSolution> :
             if (referenceSetUpdates == updatesBeforeIteration) // Apply the case that requires these values to match.
             { // Keep the work that depends on this condition within the guarded path.
                 if (_referenceSetRebuilding is not null && // Require all the stated predicates before taking this branch.
-                    referenceSetRebuilds < parameters.MaximumReferenceSetRebuilds)
+                    referenceSetRebuilds < parameters.MaximumReferenceSetRebuilds) // Require this additional predicate before entering the guarded branch.
                 { // Keep the work that depends on this condition within the guarded path.
                     var rebuildPopulation = // Keep the rebuild population local to the operation that uses it below.
                         new List<ScatterSearchReferencePoint<TSolution>>( // Construct the value used for rebuild population before invoking its consumers.
@@ -458,7 +458,7 @@ public sealed class ScatterSearchOptimizer<TSolution> :
                                 problem, // Pass the problem definition to Generate.
                                 context.Random); // Use the run-owned random stream instead of drawing from unrelated state.
 
-                        if (_improvement is not null)
+                        if (_improvement is not null) // Use the completed condition to select whether this branch may proceed.
                         { // Use the optional input only after verifying that it was supplied.
                             _improvement.Improve( // Perform the improve operation before continuing with this path.
                                 ref rebuildSolution, // Allow Improve to update rebuildSolution in the caller's storage.
@@ -495,7 +495,7 @@ public sealed class ScatterSearchOptimizer<TSolution> :
                         StoppingDecision rebuildStop = // Keep the rebuild stop local to the operation that uses it below.
                             context.EvaluateStopping(state); // Check the configured stopping policy against the current run snapshot.
 
-                        if (rebuildStop.ShouldStop)
+                        if (rebuildStop.ShouldStop) // Use the configured stopping decision before performing more search work.
                             return context.Complete(rebuildStop, state); // Finalize optimization through the shared context so its accounting is retained.
                     } // Finish the current indexed update before advancing rebuildIndex.
 

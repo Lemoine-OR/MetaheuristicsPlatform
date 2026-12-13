@@ -3,7 +3,7 @@ namespace MetaheuristicsPlatform.Algorithms.HarmonySearch; // Group the methods 
 /// <summary>
 /// Observable state of iteration-dependent Advanced PSF-HS.
 /// </summary>
-public readonly record struct AdvancedParameterSettingFreeHarmonySearchIterationState(
+public readonly record struct AdvancedParameterSettingFreeHarmonySearchIterationState( // Keep the supplied values together in the AdvancedParameterSettingFreeHarmonySearchIterationState record.
     int Iteration, // Receive the iteration through the int contract.
     HarmonySearchPhase Phase, // Receive the phase through the HarmonySearchPhase contract.
     int HarmonyMemorySize, // Use the caller's harmony memory size to scope this operation.

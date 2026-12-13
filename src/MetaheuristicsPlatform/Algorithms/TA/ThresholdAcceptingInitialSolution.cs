@@ -4,7 +4,7 @@ using MetaheuristicsPlatform.Random; // Use the platform abstraction for control
 namespace MetaheuristicsPlatform.Algorithms.TA; // Keep the following types in the MetaheuristicsPlatform.Algorithms.TA namespace.
 
 /// <summary>Creates the starting solution of a Threshold Accepting trajectory.</summary>
-public interface IThresholdAcceptingInitialSolutionGenerator<TSolution>
+public interface IThresholdAcceptingInitialSolutionGenerator<TSolution> // Define the contract that implementations of IThresholdAcceptingInitialSolutionGenerator must supply.
 { // Keep the implementation and owned state for IThresholdAcceptingInitialSolutionGenerator within this type.
     /// <summary>Produces a starting solution for the supplied problem.</summary>
     /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
@@ -16,7 +16,7 @@ public interface IThresholdAcceptingInitialSolutionGenerator<TSolution>
 } // End the scope of the members that make up IThresholdAcceptingInitialSolutionGenerator.
 
 /// <summary>Delegate-backed Threshold Accepting initial-solution generator.</summary>
-public sealed class DelegateThresholdAcceptingInitialSolutionGenerator<TSolution> :
+public sealed class DelegateThresholdAcceptingInitialSolutionGenerator<TSolution> : // Keep the state and operations for DelegateThresholdAcceptingInitialSolutionGenerator together.
     IThresholdAcceptingInitialSolutionGenerator<TSolution> // Provide the IThresholdAcceptingInitialSolutionGenerator<TSolution> contract through this implementation.
 { // Keep the implementation and owned state for DelegateThresholdAcceptingInitialSolutionGenerator within this type.
     private readonly Func< // Keep the factory as state owned by this type.

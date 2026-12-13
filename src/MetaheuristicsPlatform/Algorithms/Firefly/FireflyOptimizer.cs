@@ -12,7 +12,7 @@ namespace MetaheuristicsPlatform.Algorithms.Firefly; // Keep the following types
 /// Canonical bounded-continuous Firefly Algorithm of Yang with distance-decaying
 /// attractiveness and additive uniform randomization.
 /// </summary>
-public sealed class FireflyOptimizer :
+public sealed class FireflyOptimizer : // Keep the state and operations for FireflyOptimizer together.
     IMetaheuristic<double[], FireflyParameters> // Provide the IMetaheuristic<double[], FireflyParameters> contract through this implementation.
 { // Keep the implementation and owned state for FireflyOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -211,7 +211,7 @@ public sealed class FireflyOptimizer :
                         movedObjective); // Supply movedObjective as input 1 to RequireFiniteObjective.
 
                     objectiveValues[i] = // Write the indexed entry from the objective coordinates into its indexed slot.
-                        movedObjective;
+                        movedObjective; // Store the updated value for later work in this operation.
 
                     totalMoves++; // Advance the total moves after processing the current value.
                     iterationMoves++; // Advance the iteration moves after processing the current value.
@@ -224,7 +224,7 @@ public sealed class FireflyOptimizer :
 
                     state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                         state with // Produce the next snapshot by overriding selected fields of the current state.
-                        {
+                        { // Select the fields overridden in the next snapshot.
                             TotalMoves = totalMoves, // Set the constructed object's total moves before using it.
                             IterationMoves = iterationMoves, // Set the constructed object's iteration moves before using it.
                             IterationBestFitness = iterationBest // Set the constructed object's iteration best fitness before using it.
@@ -280,7 +280,7 @@ public sealed class FireflyOptimizer :
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
     } // End the run after its result or stopping path has been resolved.
 
-    private static void MoveTowardBrighterFirefly(
+    private static void MoveTowardBrighterFirefly( // Perform move toward brighter firefly using the supplied inputs.
         double[] current, // Use the incumbent solution supplied by the caller.
         ReadOnlySpan<double> brighter, // Receive the brighter through the ReadOnlySpan<double> contract.
         FireflyParameters parameters, // Use the method-specific settings supplied by the caller.
@@ -337,14 +337,14 @@ public sealed class FireflyOptimizer :
             } // Keep the validation failure inside the guard condition.
 
             current[coordinate] = // Write the indexed entry from the incumbent solution into its indexed slot.
-                updated;
+                updated; // Store the updated value for later work in this operation.
         } // Finish the current indexed update before advancing coordinate.
 
         searchSpace.Clamp( // Project the proposed coordinates into the search space before using them.
             current.AsSpan()); // Project this proposed value into the permitted interval.
     } // Return control to the caller after MoveTowardBrighterFirefly completes.
 
-    private static double SquaredDistance(
+    private static double SquaredDistance( // Expose the result of squared distance through the double contract.
         ReadOnlySpan<double> left, // Receive the left through the ReadOnlySpan<double> contract.
         ReadOnlySpan<double> right) // Receive the right through the ReadOnlySpan<double> contract.
     { // Prepare the local state needed to produce the result of SquaredDistance.
@@ -364,7 +364,7 @@ public sealed class FireflyOptimizer :
         return sum; // Return the running sum to the caller.
     } // End SquaredDistance after resolving its result or failure path.
 
-    private static double? FindBestObjective(
+    private static double? FindBestObjective( // Expose the result of find best objective through the double? contract.
         ReadOnlySpan<double> objectiveValues, // Use the objective coordinates supplied by the caller.
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     { // Prepare the local state needed to produce the result of FindBestObjective.
@@ -398,7 +398,7 @@ public sealed class FireflyOptimizer :
         return current; // Return the incumbent solution to the caller.
     } // Finish the update before the next search step observes the resulting state.
 
-    private static void RequireFiniteObjective(
+    private static void RequireFiniteObjective( // Guard objective processing against NaN and infinite scores.
         double objective) // Use the objective value supplied by the caller.
     { // Limit intermediate state for RequireFiniteObjective to the current operation.
         if (!double.IsFinite(objective)) // Reject the invalid input or state before the remaining operation can use it.

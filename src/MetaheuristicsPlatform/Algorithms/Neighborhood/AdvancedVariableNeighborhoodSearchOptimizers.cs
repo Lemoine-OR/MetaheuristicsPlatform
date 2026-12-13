@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.Neighborhood; // Keep the following 
 /// Reduced Variable Neighborhood Search (RVNS): shaking plus neighborhood change,
 /// deliberately omitting the local-improvement phase.
 /// </summary>
-public sealed class ReducedVariableNeighborhoodSearchOptimizer<TSolution> :
+public sealed class ReducedVariableNeighborhoodSearchOptimizer<TSolution> : // Keep the state and operations for ReducedVariableNeighborhoodSearchOptimizer together.
     IMetaheuristic<TSolution, ReducedVariableNeighborhoodSearchParameters> // Provide the IMetaheuristic<TSolution, ReducedVariableNeighborhoodSearchParameters> contract through this implementation.
 { // Keep the implementation and owned state for ReducedVariableNeighborhoodSearchOptimizer within this type.
     private readonly INeighborhoodSearchInitialSolutionGenerator<TSolution> _initialGenerator; // Keep the initial generator as state owned by this type.
@@ -149,7 +149,7 @@ public sealed class ReducedVariableNeighborhoodSearchOptimizer<TSolution> :
                 _shakingNeighborhoods.Length, acceptedCandidates, 0, 0)); // Use _shakingNeighborhoods's length as an input to CreateState.
     } // End the run after its result or stopping path has been resolved.
 
-    private static ISolutionPerturbation<TSolution>[] CopyShakingNeighborhoods(
+    private static ISolutionPerturbation<TSolution>[] CopyShakingNeighborhoods( // Expose the result of copy shaking neighborhoods through the ISolutionPerturbation<TSolution>[] contract.
         IReadOnlyList<ISolutionPerturbation<TSolution>> shakingNeighborhoods) // Receive the shaking neighborhoods through the IReadOnlyList<ISolutionPerturbation<TSolution>> contract.
     { // Perform this transfer without exposing intermediate buffer state.
         ArgumentNullException.ThrowIfNull(shakingNeighborhoods); // Apply the ThrowIfNull guard before using the current inputs.
@@ -196,7 +196,7 @@ public sealed class ReducedVariableNeighborhoodSearchOptimizer<TSolution> :
 /// <summary>
 /// General Variable Neighborhood Search (GVNS): VNS shaking followed by reusable VND.
 /// </summary>
-public sealed class GeneralVariableNeighborhoodSearchOptimizer<TSolution> :
+public sealed class GeneralVariableNeighborhoodSearchOptimizer<TSolution> : // Keep the state and operations for GeneralVariableNeighborhoodSearchOptimizer together.
     IMetaheuristic<TSolution, GeneralVariableNeighborhoodSearchParameters> // Provide the IMetaheuristic<TSolution, GeneralVariableNeighborhoodSearchParameters> contract through this implementation.
 { // Keep the implementation and owned state for GeneralVariableNeighborhoodSearchOptimizer within this type.
     private readonly INeighborhoodSearchInitialSolutionGenerator<TSolution> _initialGenerator; // Keep the initial generator as state owned by this type.
@@ -383,7 +383,7 @@ public sealed class GeneralVariableNeighborhoodSearchOptimizer<TSolution> :
                 acceptedCandidates, acceptedLocalMoves, 0)); // Carry the computed accepted candidates into CreateState.
     } // End the run after its result or stopping path has been resolved.
 
-    private static ISolutionPerturbation<TSolution>[] CopyShakingNeighborhoods(
+    private static ISolutionPerturbation<TSolution>[] CopyShakingNeighborhoods( // Expose the result of copy shaking neighborhoods through the ISolutionPerturbation<TSolution>[] contract.
         IReadOnlyList<ISolutionPerturbation<TSolution>> shakingNeighborhoods) // Receive the shaking neighborhoods through the IReadOnlyList<ISolutionPerturbation<TSolution>> contract.
     { // Perform this transfer without exposing intermediate buffer state.
         ArgumentNullException.ThrowIfNull(shakingNeighborhoods); // Apply the ThrowIfNull guard before using the current inputs.
@@ -431,7 +431,7 @@ public sealed class GeneralVariableNeighborhoodSearchOptimizer<TSolution> :
 /// Skewed Variable Neighborhood Search (SVNS): permits sufficiently distant
 /// recentering while the common context independently protects best-so-far.
 /// </summary>
-public sealed class SkewedVariableNeighborhoodSearchOptimizer<TSolution> :
+public sealed class SkewedVariableNeighborhoodSearchOptimizer<TSolution> : // Keep the state and operations for SkewedVariableNeighborhoodSearchOptimizer together.
     IMetaheuristic<TSolution, SkewedVariableNeighborhoodSearchParameters> // Provide the IMetaheuristic<TSolution, SkewedVariableNeighborhoodSearchParameters> contract through this implementation.
 { // Keep the implementation and owned state for SkewedVariableNeighborhoodSearchOptimizer within this type.
     private readonly INeighborhoodSearchInitialSolutionGenerator<TSolution> _initialGenerator; // Keep the initial generator as state owned by this type.
@@ -630,7 +630,7 @@ public sealed class SkewedVariableNeighborhoodSearchOptimizer<TSolution> :
                 acceptedCandidates, acceptedLocalMoves, skewedAcceptances)); // Carry the computed accepted candidates into CreateState.
     } // End the run after its result or stopping path has been resolved.
 
-    private static ISolutionPerturbation<TSolution>[] CopyShakingNeighborhoods(
+    private static ISolutionPerturbation<TSolution>[] CopyShakingNeighborhoods( // Expose the result of copy shaking neighborhoods through the ISolutionPerturbation<TSolution>[] contract.
         IReadOnlyList<ISolutionPerturbation<TSolution>> shakingNeighborhoods) // Receive the shaking neighborhoods through the IReadOnlyList<ISolutionPerturbation<TSolution>> contract.
     { // Perform this transfer without exposing intermediate buffer state.
         ArgumentNullException.ThrowIfNull(shakingNeighborhoods); // Apply the ThrowIfNull guard before using the current inputs.

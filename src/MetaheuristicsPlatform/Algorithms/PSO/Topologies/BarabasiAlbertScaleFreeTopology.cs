@@ -11,7 +11,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies; // Keep the followin
 /// Zhang and Yi's SFIPSO, which couples a modified scale-free topology with fitness,
 /// spatial information and fully-informed social influence.
 /// </remarks>
-public sealed class BarabasiAlbertScaleFreeTopology : IPsoTopology
+public sealed class BarabasiAlbertScaleFreeTopology : IPsoTopology // Provide the IPsoTopology contract through BarabasiAlbertScaleFreeTopology.
 { // Keep the implementation and owned state for BarabasiAlbertScaleFreeTopology within this type.
     /// <summary>Creates the communication topology with the supplied structure.</summary>
     /// <param name="initialCliqueSize">Number of nodes in the initial clique.</param>
@@ -29,7 +29,7 @@ public sealed class BarabasiAlbertScaleFreeTopology : IPsoTopology
         } // Continue into the operation only when the guard permits it.
 
         if (edgesPerNewNode <= 0 || // Reject the invalid input or state before the remaining operation can use it.
-            edgesPerNewNode > initialCliqueSize)
+            edgesPerNewNode > initialCliqueSize) // Allow this final alternative to satisfy the branch condition.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(edgesPerNewNode)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
@@ -81,8 +81,8 @@ public sealed class BarabasiAlbertScaleFreeTopology : IPsoTopology
             for (int j = i + 1; j < InitialCliqueSize; j++) // Process the indexed range using j to select the current entry.
             { // Process the current item selected by the j index.
                 builder.AddEdge(i, j); // Perform the add edge operation before continuing with this path.
-                degrees[i]++;
-                degrees[j]++;
+                degrees[i]++; // Advance the count or index after processing the current entry.
+                degrees[j]++; // Advance the count or index after processing the current entry.
             } // Finish the current indexed update before advancing j.
         } // Finish the current indexed update before advancing i.
 
@@ -105,8 +105,8 @@ public sealed class BarabasiAlbertScaleFreeTopology : IPsoTopology
             foreach (int target in selected) // Process each target from the supplied sequence.
             { // Handle the current target from the input sequence.
                 builder.AddEdge(node, target); // Perform the add edge operation before continuing with this path.
-                degrees[node]++;
-                degrees[target]++;
+                degrees[node]++; // Advance the count or index after processing the current entry.
+                degrees[target]++; // Advance the count or index after processing the current entry.
             } // Finish the current target before advancing the sequence.
         } // Finish the current indexed update before advancing node.
 
@@ -114,7 +114,7 @@ public sealed class BarabasiAlbertScaleFreeTopology : IPsoTopology
         return builder.Build(); // Return the result produced by Build directly to the caller.
     } // Finish construction before returning the requested component or value.
 
-    private static int SelectPreferentialTarget(
+    private static int SelectPreferentialTarget( // Expose the result of select preferential target through the int contract.
         int[] degrees, // Receive the degrees through the int[] contract.
         int exclusiveUpperBound, // Receive the exclusive upper bound through the int contract.
         HashSet<int> excluded, // Receive the excluded through the HashSet<int> contract.
@@ -143,7 +143,7 @@ public sealed class BarabasiAlbertScaleFreeTopology : IPsoTopology
             cumulative += Math.Max(1, degrees[i]); // Accumulate this contribution in the cumulative.
             if (draw < cumulative) // Enter this case when the value reaches the lower side of the comparison boundary.
             { // Resolve this case immediately instead of running the rest of the operation.
-                return i;
+                return i; // Return the i established by this path.
             } // Continue into the remaining work only when this early-return condition does not hold.
         } // Finish the current indexed update before advancing i.
 
@@ -151,7 +151,7 @@ public sealed class BarabasiAlbertScaleFreeTopology : IPsoTopology
         { // Process the current item selected by the i index.
             if (!excluded.Contains(i)) // Handle the case rejected by the predicate.
             { // Resolve this case immediately instead of running the rest of the operation.
-                return i;
+                return i; // Return the i established by this path.
             } // Continue into the remaining work only when this early-return condition does not hold.
         } // Finish the current indexed update before advancing i.
 

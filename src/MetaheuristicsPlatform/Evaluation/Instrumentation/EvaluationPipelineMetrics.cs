@@ -3,7 +3,7 @@ namespace MetaheuristicsPlatform.Evaluation.Instrumentation; // Keep the followi
 /// <summary>
 /// Lock-free aggregate metrics sink for evaluation pipelines.
 /// </summary>
-public sealed class EvaluationPipelineMetrics :
+public sealed class EvaluationPipelineMetrics : // Keep the state and operations for EvaluationPipelineMetrics together.
     IEvaluationPipelineMetricsSink // Provide the IEvaluationPipelineMetricsSink contract through this implementation.
 { // Keep the implementation and owned state for EvaluationPipelineMetrics within this type.
     private const int HistogramBucketCount = 64; // Keep the histogram bucket count as state owned by this type.
@@ -33,19 +33,19 @@ public sealed class EvaluationPipelineMetrics :
         Interlocked.Increment( // Account for this event atomically across concurrent workers.
             ref _evaluationCount); // Allow Increment to update _evaluationCount in the caller's storage.
 
-        if (measurement.WasRepaired)
+        if (measurement.WasRepaired) // Use the completed condition to select whether this branch may proceed.
         { // Keep the work that depends on this condition within the guarded path.
             Interlocked.Increment( // Account for this event atomically across concurrent workers.
                 ref _repairCount); // Allow Increment to update _repairCount in the caller's storage.
         } // Rejoin the enclosing operation after handling this condition.
 
-        if (measurement.WasImproved)
+        if (measurement.WasImproved) // Use the completed condition to select whether this branch may proceed.
         { // Keep the work that depends on this condition within the guarded path.
             Interlocked.Increment( // Account for this event atomically across concurrent workers.
                 ref _improvementCount); // Allow Increment to update _improvementCount in the caller's storage.
         } // Rejoin the enclosing operation after handling this condition.
 
-        if (measurement.FeedbackApplied)
+        if (measurement.FeedbackApplied) // Use the completed condition to select whether this branch may proceed.
         { // Keep the work that depends on this condition within the guarded path.
             Interlocked.Increment( // Account for this event atomically across concurrent workers.
                 ref _feedbackCount); // Allow Increment to update _feedbackCount in the caller's storage.
@@ -125,7 +125,7 @@ public sealed class EvaluationPipelineMetrics :
     /// <summary>Copies the accumulated total evaluation latency distribution.</summary>
     /// <returns>A snapshot of the latency histogram.</returns>
     public EvaluationLatencyHistogramSnapshot // Copies the accumulated total evaluation latency distribution.
-        GetTotalLatencyHistogram()
+        GetTotalLatencyHistogram() // Expose the result of get total latency histogram through the EvaluationLatencyHistogramSnapshot contract.
     { // Resolve the requested value from the available inputs and state.
         long[] copy = // Keep the copy local to the operation that uses it below.
             new long[HistogramBucketCount]; // Reserve the ordered storage for copy before its entries are used.
@@ -204,7 +204,7 @@ public sealed class EvaluationPipelineMetrics :
         } // Finish the current indexed update before advancing i.
     } // Complete the reset before another operation uses this state.
 
-    private static int GetHistogramBucket(
+    private static int GetHistogramBucket( // Expose the result of get histogram bucket through the int contract.
         long ticks) // Receive the ticks through the long contract.
     { // Resolve the requested value from the available inputs and state.
         ulong value = // Keep the value local to the operation that uses it below.

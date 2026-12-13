@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.CrowSearch; // Keep the following ty
 
 /// <summary>Implements Crow Search Algorithm for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous derivative-free optimization using personal hiding-place memory, crow following, flight length and awareness-controlled random relocation</remarks>
-public sealed class CrowSearchOptimizer :
+public sealed class CrowSearchOptimizer : // Keep the state and operations for CrowSearchOptimizer together.
     IMetaheuristic<double[], CrowSearchParameters> // Provide the IMetaheuristic<double[], CrowSearchParameters> contract through this implementation.
 { // Keep the implementation and owned state for CrowSearchOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -105,8 +105,8 @@ public sealed class CrowSearchOptimizer :
 
             for (int i = 0; i < n; i++) // Process all n indexed items in order.
             { // Process the current item selected by the i index.
-                int followedCrow;
-                do { followedCrow = context.Random.NextInt32(n); } while (followedCrow == i);
+                int followedCrow; // Reserve the local followed crow for the value established below.
+                do { followedCrow = context.Random.NextInt32(n); } while (followedCrow == i); // Finish the current pass before deciding whether it must repeat.
 
                 double awarenessDraw = context.Random.NextDouble(); // Keep the awareness draw local to the operation that uses it below.
                 if (awarenessDraw >= parameters.AwarenessProbability) // Enter this case when the value reaches the upper side of the comparison boundary.
@@ -141,8 +141,8 @@ public sealed class CrowSearchOptimizer :
                     return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
             } // Finish the current indexed update before advancing i.
 
-            (positions, nextPositions) = (nextPositions, positions);
-            (objectives, nextObjectives) = (nextObjectives, objectives);
+            (positions, nextPositions) = (nextPositions, positions); // Store the updated value for later work in this operation.
+            (objectives, nextObjectives) = (nextObjectives, objectives); // Store the updated value for later work in this operation.
 
             double bestMemory = BestObjective(memoryObjectives, problem.Sense); // Keep the best memory available while comparing subsequent candidates.
             state = new CrowSearchState( // Update the current algorithm state for the current search step.
@@ -172,7 +172,7 @@ public sealed class CrowSearchOptimizer :
         return result; // Pass the resulting result back to the caller.
     } // Finish construction before returning the requested component or value.
 
-    private static double BestObjective(ReadOnlySpan<double> values, OptimizationSense sense)
+    private static double BestObjective(ReadOnlySpan<double> values, OptimizationSense sense) // Expose the result of best objective through the double contract.
     { // Prepare the local state needed to produce the result of BestObjective.
         double best = values[0]; // Read the best solution retained so far from the relevant indexed position.
         for (int i = 1; i < values.Length; i++) // Process the indexed range using i to select the current entry.

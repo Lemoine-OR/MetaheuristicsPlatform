@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.Multiobjective.MoeadDe; // Keep the 
 
 /// <summary>Implements MOEA/D-DE for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous native multiobjective Pareto optimization</remarks>
-public sealed class MoeadDeOptimizer :
+public sealed class MoeadDeOptimizer : // Keep the state and operations for MoeadDeOptimizer together.
     IMultiobjectiveOptimizer<MoeadDeParameters> // Provide the IMultiobjectiveOptimizer<MoeadDeParameters> contract through this implementation.
 { // Keep the implementation and owned state for MoeadDeOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -243,7 +243,7 @@ public sealed class MoeadDeOptimizer :
                 Enumerable.Range(0, n) // Use the result of ToArray to refresh the selected buffer entry.
                     .OrderBy( // Apply the stated ordering key to the sequence.
                         other => // Supply a callback that the enclosing operation invokes with its current input.
-                            DistanceSquared(
+                            DistanceSquared( // Supply the final input to DistanceSquared before using its outcome.
                                 weights[index], // Use the indexed entry from the configured weight data as an input to the comparison.
                                 weights[other])) // Use the indexed entry from the configured weight data as an input to the comparison.
                     .Take(size) // Restrict the sequence to the requested number of leading entries.
@@ -253,7 +253,7 @@ public sealed class MoeadDeOptimizer :
         return result; // Pass the resulting result back to the caller.
     } // Finish construction before returning the requested component or value.
 
-    private static double DistanceSquared(
+    private static double DistanceSquared( // Expose the result of distance squared through the double contract.
         ReadOnlySpan<double> first, // Receive the first through the ReadOnlySpan<double> contract.
         ReadOnlySpan<double> second) // Receive the second through the ReadOnlySpan<double> contract.
     { // Prepare the local state needed to produce the result of DistanceSquared.

@@ -5,7 +5,7 @@ namespace MetaheuristicsPlatform.Evaluation; // Keep the following types in the 
 /// <summary>
 /// Batch execution helper for independent candidates.
 /// </summary>
-public static class EvaluationPipelineBatchExecutor
+public static class EvaluationPipelineBatchExecutor // Keep the state and operations for EvaluationPipelineBatchExecutor together.
 { // Keep the implementation and owned state for EvaluationPipelineBatchExecutor within this type.
     /// <summary>Evaluates a candidate batch under the selected execution policy and writes the fitness values.</summary>
     /// <typeparam name="TCandidate">Candidate or encoding supplied to the operation.</typeparam>
@@ -63,7 +63,7 @@ public static class EvaluationPipelineBatchExecutor
                             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
                     fitness[candidateIndex] = // Write the indexed entry from the fitness data into its indexed slot.
-                        result.Fitness;
+                        result.Fitness; // Store the updated value for later work in this operation.
                 } // Finish the current indexed update before advancing candidateIndex.
             }, // Finish supplying this expression's values before proceeding to its consumer.
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.

@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.Constraints.DominanceTournamentGa; /
 
 /// <summary>Implements Dominance-Based Tournament Genetic Algorithm for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous constrained optimization</remarks>
-public sealed class DominanceTournamentGaOptimizer : IConstrainedOptimizer<DominanceTournamentGaParameters>
+public sealed class DominanceTournamentGaOptimizer : IConstrainedOptimizer<DominanceTournamentGaParameters> // Provide the IConstrainedOptimizer<DominanceTournamentGaParameters> contract through DominanceTournamentGaOptimizer.
 { // Keep the implementation and owned state for DominanceTournamentGaOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
@@ -36,9 +36,9 @@ public ConstrainedOptimizationResult Optimize(IContinuousConstrainedOptimization
         population=ConstraintToolkit.Select(population.Concat(offspring),parameters.PopulationSize,(left,right)=>{int order=DominanceCompare(left,right,problem.Sense);return order!=0?order:ConstraintToolkit.DebCompare(left,right,problem.Sense);});} // Update the parent population for the current search step.
     ConstrainedCandidate best=ConstraintToolkit.BestByDeb(population,problem.Sense);return new ConstrainedOptimizationResult(ConstraintToolkit.ToPoint(best),evaluations,parameters.MaximumGenerations,seed); // Compute the best solution retained so far once for the operations that follow.
 } // End the run after its result or stopping path has been resolved.
-private static int DominanceCompare(ConstrainedCandidate left, ConstrainedCandidate right, OptimizationSense sense)
+private static int DominanceCompare(ConstrainedCandidate left, ConstrainedCandidate right, OptimizationSense sense) // Expose the result of dominance compare through the int contract.
 { // Prepare the local state needed to produce the result of DominanceCompare.
-    double lf=ConstraintToolkit.ObjectiveKey(left.Objective,sense), rf=ConstraintToolkit.ObjectiveKey(right.Objective,sense); double lv=left.Constraints.TotalViolation, rv=right.Constraints.TotalViolation;
-    bool l=lf<=rf&&lv<=rv, r=rf<=lf&&rv<=lv; if(l&&!r)return -1;if(r&&!l)return 1;return 0;
+    double lf=ConstraintToolkit.ObjectiveKey(left.Objective,sense), rf=ConstraintToolkit.ObjectiveKey(right.Objective,sense); double lv=left.Constraints.TotalViolation, rv=right.Constraints.TotalViolation; // Finish establishing the local lv before using it below.
+    bool l=lf<=rf&&lv<=rv, r=rf<=lf&&rv<=lv; if(l&&!r)return -1;if(r&&!l)return 1;return 0; // Return the result of this expression to the caller.
 } // End DominanceCompare after resolving its result or failure path.
 } // End the scope of the members that make up DominanceTournamentGaOptimizer.

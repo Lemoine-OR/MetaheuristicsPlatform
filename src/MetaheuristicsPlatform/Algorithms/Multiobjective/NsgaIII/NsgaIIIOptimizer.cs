@@ -6,7 +6,7 @@ using MetaheuristicsPlatform.Random; // Use the platform abstraction for control
 namespace MetaheuristicsPlatform.Algorithms.Multiobjective.NsgaIII; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multiobjective.NsgaIII namespace.
 /// <summary>Implements NSGA-III for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous native multiobjective Pareto optimization</remarks>
-public sealed class NsgaIIIOptimizer : IMultiobjectiveOptimizer<NsgaIIIParameters>
+public sealed class NsgaIIIOptimizer : IMultiobjectiveOptimizer<NsgaIIIParameters> // Provide the IMultiobjectiveOptimizer<NsgaIIIParameters> contract through NsgaIIIOptimizer.
 { // Keep the implementation and owned state for NsgaIIIOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
@@ -64,7 +64,7 @@ public sealed class NsgaIIIOptimizer : IMultiobjectiveOptimizer<NsgaIIIParameter
             MultiobjectiveToolkit.ResultFront(population, problem.ObjectiveSenses), // Use the value computed by ResultFront as an input to MultiobjectiveOptimizationResult.
             evaluations, parameters.MaximumGenerations, seed); // Pass the objective-evaluation count to MultiobjectiveOptimizationResult.
     } // End the run after its result or stopping path has been resolved.
-    private static List<MoCandidate> Select(
+    private static List<MoCandidate> Select( // Expose the result of select through the List<MoCandidate> contract.
         IReadOnlyList<MoCandidate> candidates, // Receive the candidates through the IReadOnlyList<MoCandidate> contract.
         int size, // Receive the size through the int contract.
         IReadOnlyList<OptimizationSense> senses, // Carry one optimization direction per objective coordinate.
@@ -98,7 +98,7 @@ public sealed class NsgaIIIOptimizer : IMultiobjectiveOptimizer<NsgaIIIParameter
         } // Finish the current indexed update before advancing i.
         int[] nicheCount = new int[references.Length]; // Track the niche count separately from the candidate data.
         foreach (MoCandidate candidate in selected) // Process each candidate from the supplied sequence.
-            nicheCount[association[candidate].Reference]++;
+            nicheCount[association[candidate].Reference]++; // Advance the count or index after processing the current entry.
         List<MoCandidate> remaining = new(lastFront); // Keep the remaining local to the operation that uses it below.
         while (selected.Count < size && remaining.Count > 0) // Recheck the continuation condition before performing another pass.
         { // Perform one pass while the loop condition still permits progress.
@@ -117,7 +117,7 @@ public sealed class NsgaIIIOptimizer : IMultiobjectiveOptimizer<NsgaIIIParameter
                 : niche[random.NextInt32(niche.Count)]; // Use this alternative when the preceding condition fails.
             selected.Add(chosen); // Retain the supplied entry in the destination collection.
             remaining.Remove(chosen); // Exclude the selected entry from the collection before later consumers inspect it.
-            nicheCount[reference]++;
+            nicheCount[reference]++; // Advance the count or index after processing the current entry.
         } // Return to the condition before attempting another pass.
         return selected; // Pass the resulting selected back to the caller.
     } // Return the selected item or outcome before the caller applies the next update.

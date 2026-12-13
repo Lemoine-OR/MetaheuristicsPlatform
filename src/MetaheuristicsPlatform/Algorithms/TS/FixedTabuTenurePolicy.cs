@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Random; // Use the platform abstraction for control
 namespace MetaheuristicsPlatform.Algorithms.TS; // Keep tabu search policies and trajectory implementations in the same family.
 
 /// <summary>Uses a constant short-term tabu tenure.</summary>
-public sealed class FixedTabuTenurePolicy : ITabuTenurePolicy
+public sealed class FixedTabuTenurePolicy : ITabuTenurePolicy // Provide the ITabuTenurePolicy contract through FixedTabuTenurePolicy.
 { // Keep the implementation and owned state for FixedTabuTenurePolicy within this type.
     /// <summary>Creates the policy with the supplied configuration.</summary>
     /// <param name="tenure">Number of iterations for which the policy registers a restriction.</param>

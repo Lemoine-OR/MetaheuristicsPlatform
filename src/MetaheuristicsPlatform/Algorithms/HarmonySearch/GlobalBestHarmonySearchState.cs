@@ -7,7 +7,7 @@ namespace MetaheuristicsPlatform.Algorithms.HarmonySearch; // Group the methods 
 /// GHS has no bandwidth parameter. A dedicated state type avoids representing an absent
 /// scientific parameter as a numerical zero in the public runtime state.
 /// </remarks>
-public readonly record struct GlobalBestHarmonySearchState(
+public readonly record struct GlobalBestHarmonySearchState( // Keep the supplied values together in the GlobalBestHarmonySearchState record.
     int Iteration, // Receive the iteration through the int contract.
     HarmonySearchPhase Phase, // Receive the phase through the HarmonySearchPhase contract.
     int HarmonyMemorySize, // Use the caller's harmony memory size to scope this operation.

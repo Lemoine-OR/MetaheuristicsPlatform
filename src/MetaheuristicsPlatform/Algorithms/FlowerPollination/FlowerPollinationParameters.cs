@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.FlowerPollination; // Keep the following types in the MetaheuristicsPlatform.Algorithms.FlowerPollination namespace.
 
 /// <summary>Defines the settings passed to the Flower Pollination implementation.</summary>
-public sealed class FlowerPollinationParameters : IMetaheuristicParameters
+public sealed class FlowerPollinationParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through FlowerPollinationParameters.
 { // Keep the implementation and owned state for FlowerPollinationParameters within this type.
     /// <summary>Gets the configured population size for the search.</summary>
     public int PopulationSize { get; init; } = 25; // Pass the configured population budget to the algorithm.
@@ -24,8 +24,8 @@ public sealed class FlowerPollinationParameters : IMetaheuristicParameters
         if (MaximumIterations <= 0) // Reject configurations that permit no search iteration.
             throw new ArgumentOutOfRangeException(nameof(MaximumIterations)); // Identify the invalid iteration limit in the validation error.
         if (!double.IsFinite(GlobalPollinationProbability) || // Reject the invalid input or state before the remaining operation can use it.
-            GlobalPollinationProbability <= 0.0 ||
-            GlobalPollinationProbability >= 1.0)
+            GlobalPollinationProbability <= 0.0 || // Allow this condition as an alternative to the preceding predicate.
+            GlobalPollinationProbability >= 1.0) // Allow this final alternative to satisfy the branch condition.
             throw new ArgumentOutOfRangeException(nameof(GlobalPollinationProbability)); // Stop this path and report the exception instead of returning a partial result.
         if (!double.IsFinite(LevyScale) || LevyScale <= 0.0) // Reject the invalid input or state before the remaining operation can use it.
             throw new ArgumentOutOfRangeException(nameof(LevyScale)); // Stop this path and report the exception instead of returning a partial result.

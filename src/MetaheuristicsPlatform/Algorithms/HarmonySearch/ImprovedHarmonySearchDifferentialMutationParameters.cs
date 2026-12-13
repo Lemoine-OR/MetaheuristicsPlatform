@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.HarmonySearch; // Group the methods built around harmony-memory improvisation.
 
 /// <summary>Defines the settings passed to the Improved Harmony Search Differential Mutation implementation.</summary>
-public sealed class ImprovedHarmonySearchDifferentialMutationParameters : IMetaheuristicParameters
+public sealed class ImprovedHarmonySearchDifferentialMutationParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through ImprovedHarmonySearchDifferentialMutationParameters.
 { // Keep the implementation and owned state for ImprovedHarmonySearchDifferentialMutationParameters within this type.
     /// <summary>Gets the configured number of solutions retained in harmony memory.</summary>
     public int HarmonyMemorySize { get; init; } = 10; // Expose the capacity used when harmony memory is initialized.
@@ -29,8 +29,8 @@ public sealed class ImprovedHarmonySearchDifferentialMutationParameters : IMetah
             throw new ArgumentOutOfRangeException(nameof(MaximumImprovisations)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
         if (!double.IsFinite(HarmonyMemoryConsiderationRate) || // Reject the invalid input or state before the remaining operation can use it.
-            HarmonyMemoryConsiderationRate < 0.0 ||
-            HarmonyMemoryConsiderationRate > 1.0)
+            HarmonyMemoryConsiderationRate < 0.0 || // Allow this condition as an alternative to the preceding predicate.
+            HarmonyMemoryConsiderationRate > 1.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException(nameof(HarmonyMemoryConsiderationRate)); // Stop this path and report the exception instead of returning a partial result.
         } // Keep the validation failure inside the guard condition.

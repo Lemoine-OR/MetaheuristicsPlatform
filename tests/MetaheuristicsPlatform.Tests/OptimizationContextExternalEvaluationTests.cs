@@ -45,7 +45,7 @@ public sealed class OptimizationContextExternalEvaluationTests // Group the scen
     } // End the scenario after all assertions have been evaluated.
 
     private static OptimizationContext<double[]> // Construct the context consumed by the caller.
-        CreateContext()
+        CreateContext() // Expose the result of create context through the OptimizationContext<double[]> contract.
     { // Assemble the fixture supplied by CreateContext.
         var descriptor = // Keep the descriptor local to the operation that uses it below.
             new MetaheuristicDescriptor // Construct the value used for the implementation descriptor before invoking its consumers.
@@ -63,7 +63,7 @@ public sealed class OptimizationContextExternalEvaluationTests // Group the scen
             new MaxIterationsStoppingCriterion(1)); // Construct the value consumed as input 4 to OptimizationContext<double[]>.
     } // Keep fixture construction outside the assertions so the test can focus on the outcome.
 
-    private sealed class ArrayProblem :
+    private sealed class ArrayProblem : // Keep the fixture inputs and operations supplied by ArrayProblem together.
         IOptimizationProblem<double[]> // Provide the IOptimizationProblem<double[]> contract through this implementation.
     { // Keep scenario setup and checks for ArrayProblem together.
         public OptimizationSense Sense => // Expose the sense through this member.

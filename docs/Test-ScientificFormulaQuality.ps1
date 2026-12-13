@@ -17,7 +17,7 @@ function Read-Utf8([string]$Relative) { # Resolve an input relative to the confi
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 } # Return to the caller after decoding the requested file.
 
-function Assert-BalancedBraces(
+function Assert-BalancedBraces( # Declare the inputs for the Assert-BalancedBraces helper.
     [string]$Id,
     [string]$Field,
     [string]$Formula) {
@@ -41,7 +41,7 @@ function Assert-BalancedBraces(
     } # Continue only if this validation guard passes.
 } # Return control to the caller after Assert-BalancedBraces completes.
 
-function Assert-TeXContent(
+function Assert-TeXContent( # Declare the inputs for the Assert-TeXContent helper.
     [string]$Id,
     [string]$Field,
     [string]$Formula) {
@@ -50,7 +50,7 @@ function Assert-TeXContent(
         throw "Scientific formula quality: '$Id' has empty '$Field' mathematics." # Stop before proceeding with invalid or incomplete inputs.
     } # Continue only if this validation guard passes.
 
-    if ($Formula.Contains('\[') -or
+    if ($Formula.Contains('\[') -or # Check the presence of the expected marker in the selected input.
         $Formula.Contains('\]') -or # Look for the expected text or key in the selected input.
         $Formula.Contains('\f[') -or # Look for the expected text or key in the selected input.
         $Formula.Contains('\f]') -or # Look for the expected text or key in the selected input.
@@ -60,7 +60,7 @@ function Assert-TeXContent(
 
     Assert-BalancedBraces -Id $Id -Field $Field -Formula $Formula # Invoke Assert-BalancedBraces with the inputs selected on this path.
 
-    foreach ($rule in @(
+    foreach ($rule in @( # Gather the selected values as an array, even when there are zero or one results.
         '(?i)\bmin\s+f\s*\(', # Keep this text entry in the order expected by its consumer.
         '(?i)(?<!\\)\bx\s+in\s+x\b', # Keep this text entry in the order expected by its consumer.
         '(?i)\bShake\b', # Keep this text entry in the order expected by its consumer.
@@ -143,7 +143,7 @@ foreach ($algorithm in $algorithms) { # Process the current algorithm descriptor
 $componentMathCount = 0 # Record the component math count for later validation or reporting.
 $componentProseCount = 0 # Record the component prose count for later validation or reporting.
 
-foreach ($catalogRelative in @(
+foreach ($catalogRelative in @( # Gather the selected values as an array, even when there are zero or one results.
     "docs\sa-cooling-catalog.json", # Identify the source or generated artifact consumed by this operation.
     "docs\threshold-accepting-schedule-catalog.json", # Identify the source or generated artifact consumed by this operation.
     "docs\acceptance-based-trajectory-catalog.json", # Identify the source or generated artifact consumed by this operation.
@@ -187,7 +187,7 @@ foreach ($catalogRelative in @(
                     throw "Scientific formula quality: '$($entry.id)' has empty prose model description." # Stop before proceeding with invalid or incomplete inputs.
                 } # Continue only if this validation guard passes.
 
-                if ($formula.Contains('\begin') -or
+                if ($formula.Contains('\begin') -or # Check the presence of the expected marker in the selected input.
                     $formula.Contains('\frac') -or # Look for the expected text or key in the selected input.
                     $formula.Contains('\sum')) { # Look for the expected text or key in the selected input.
                     throw "Scientific formula quality: '$($entry.id)' is marked prose but still contains TeX mathematics." # Report the missing marker so the affected input can be identified.
@@ -199,7 +199,7 @@ foreach ($catalogRelative in @(
             default {
                 throw "Scientific formula quality: '$($entry.id)' has unsupported formulaMode '$mode'."
             } # Finish producing the outcome of this selected case.
-        }
+        } # Complete the work in this scope before continuing the enclosing operation.
     } # Complete the work for the current catalog entry before moving to the next item.
 } # Finish the per-entry work before advancing the enumeration.
 
@@ -229,7 +229,7 @@ foreach ($entry in $pathRelinkingEntries) { # Process the current catalog entry 
                 throw "Scientific formula quality: '$($entry.id)' has empty prose model description." # Stop before proceeding with invalid or incomplete inputs.
             } # Continue only if this validation guard passes.
 
-            if ($formula.Contains('\begin') -or
+            if ($formula.Contains('\begin') -or # Check the presence of the expected marker in the selected input.
                 $formula.Contains('\frac') -or # Look for the expected text or key in the selected input.
                 $formula.Contains('\sum')) { # Look for the expected text or key in the selected input.
                 throw "Scientific formula quality: '$($entry.id)' is marked prose but still contains TeX mathematics." # Report the missing marker so the affected input can be identified.
@@ -241,7 +241,7 @@ foreach ($entry in $pathRelinkingEntries) { # Process the current catalog entry 
         default {
             throw "Scientific formula quality: '$($entry.id)' has unsupported formulaMode '$mode'."
         } # Finish producing the outcome of this selected case.
-    }
+    } # Complete the work in this scope before continuing the enclosing operation.
 } # Complete the work for the current catalog entry before moving to the next item.
 $builder = Read-Utf8 "docs\build-documentation.ps1" # Set the builder for the operations that follow.
 
@@ -253,7 +253,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     '$apiExampleHtml', # Keep this text entry in the order expected by its consumer.
     'science-link', # Keep this text entry in the order expected by its consumer.
     'mathjax@3.2.2/es5/tex-chtml.js' # Keep this text entry in the order expected by its consumer.
-)) {
+)) { # Finish establishing the input list before visiting its entries.
     if (-not $builder.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Scientific formula quality: documentation builder is missing '$marker'." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
@@ -268,7 +268,7 @@ if ($implementationCount -ne 1) { # Check the stated validation precondition.
     throw "Scientific formula quality: portal builder must render the catalog implementation summary exactly once; found $implementationCount occurrences." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
-foreach ($specialBuilder in @(
+foreach ($specialBuilder in @( # Gather the selected values as an array, even when there are zero or one results.
     "docs\Build-SimulatedAnnealingCoolingDocumentation.ps1", # Identify the source or generated artifact consumed by this operation.
     "docs\Build-ThresholdAcceptingScheduleDocumentation.ps1", # Identify the source or generated artifact consumed by this operation.
     "docs\Build-AcceptanceBasedTrajectoryDocumentation.ps1", # Identify the source or generated artifact consumed by this operation.
@@ -289,7 +289,7 @@ foreach ($specialBuilder in @(
         'formulaMode', # Keep this text entry in the order expected by its consumer.
         'formula-note', # Keep this text entry in the order expected by its consumer.
         'mathjax@3.2.2/es5/tex-chtml.js' # Keep this text entry in the order expected by its consumer.
-    )) {
+    )) { # Finish establishing the input list before visiting its entries.
         if (-not $specialSource.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
             throw "Scientific formula quality: '$specialBuilder' is missing '$marker'." # Report the missing marker so the affected input can be identified.
         } # Continue only after the expected content has been found.
@@ -302,16 +302,16 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     'MATHJAX_VERSION        = MathJax_3', # Keep this text entry in the order expected by its consumer.
     'MATHJAX_FORMAT         = chtml', # Keep this text entry in the order expected by its consumer.
     'MATHJAX_RELPATH        = https://cdn.jsdelivr.net/npm/mathjax@3.2.2' # Keep this text entry in the order expected by its consumer.
-)) {
+)) { # Finish establishing the input list before visiting its entries.
     if (-not $doxyfile.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Scientific formula quality: Doxyfile is missing pinned MathJax marker '$marker'." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
 Write-Host ( # Emit the operation status to the runner log.
-    "Scientific formula quality validation passed: {0} algorithms, {1} aligned update blocks, {2} component math models, {3} prose-only composite models." -f
+    "Scientific formula quality validation passed: {0} algorithms, {1} aligned update blocks, {2} component math models, {3} prose-only composite models." -f # Fill the placeholders using the values supplied on the following lines.
     $algorithms.Count,
     $algorithms.Count,
     $componentMathCount,
-    $componentProseCount
+    $componentProseCount # Supply the componentProseCount value to the operation started above.
 ) -ForegroundColor Green

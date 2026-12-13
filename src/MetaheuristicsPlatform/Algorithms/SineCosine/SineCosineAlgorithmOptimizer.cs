@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.SineCosine; // Keep the following ty
 
 /// <summary>Implements Sine Cosine Algorithm for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous derivative-free optimization with sine/cosine oscillation around the best destination</remarks>
-public sealed class SineCosineAlgorithmOptimizer :
+public sealed class SineCosineAlgorithmOptimizer : // Keep the state and operations for SineCosineAlgorithmOptimizer together.
     IMetaheuristic<double[], SineCosineAlgorithmParameters> // Provide the IMetaheuristic<double[], SineCosineAlgorithmParameters> contract through this implementation.
 { // Keep the implementation and owned state for SineCosineAlgorithmOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -148,7 +148,7 @@ public sealed class SineCosineAlgorithmOptimizer :
                     return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
             } // Finish the current indexed update before advancing i.
 
-            (agents, next) = (next, agents);
+            (agents, next) = (next, agents); // Store the updated value for later work in this operation.
             bestIndex = BestIndex(objectives, problem.Sense); // Refresh the best index before downstream comparisons or updates.
 
             state = new SineCosineAlgorithmState( // Update the current algorithm state for the current search step.

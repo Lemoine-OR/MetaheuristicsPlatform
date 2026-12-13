@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Algorithms.MultiVerseOptimizer; // Keep the fol
 
 /// <summary>Implements Multi-Verse Optimizer for the platform.</summary>
 /// <remarks>Catalog applicability: Non-negative-cost bounded continuous minimization using white-hole exchange and best-universe wormholes</remarks>
-public sealed class MultiVerseOptimizer : IMetaheuristic<double[], MultiVerseOptimizerParameters>
+public sealed class MultiVerseOptimizer : IMetaheuristic<double[], MultiVerseOptimizerParameters> // Provide the IMetaheuristic<double[], MultiVerseOptimizerParameters> contract through MultiVerseOptimizer.
 { // Keep the implementation and owned state for MultiVerseOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; }=new(){Id=MetaheuristicAlgorithmIds.MultiVerseOptimizer,Name="Multi-Verse Optimizer",Acronym="MVO",SolutionModel=MetaheuristicSolutionModel.Population,Families=MetaheuristicFamily.Other,Mechanisms=MetaheuristicMechanism.Adaptive,SearchSpaces=SearchSpaceKind.Continuous,IsStochastic=true,References=[MultiVerseOptimizerReferences.MirjaliliMirjaliliHatamlou2016]}; // Expose the metadata used to identify the optimizer in catalog and run results.
@@ -57,8 +57,8 @@ public sealed class MultiVerseOptimizer : IMetaheuristic<double[], MultiVerseOpt
         } // Finish the current indexed update before advancing iteration.
         return context.Complete(StoppingDecision.Stop("MaximumMVOIterations","The configured MVO iteration limit was reached."),state); // Finalize optimization through the shared context so its accounting is retained.
     } // End the run after its result or stopping path has been resolved.
-    private static int OriginalRoulette(double[] normalizedRates,IRandomSource random){double total=0;for(int i=0;i<normalizedRates.Length;i++)total-=normalizedRates[i];if(total==0.0)return 0;double p=random.NextDouble()*total,c=0;for(int i=0;i<normalizedRates.Length;i++){c-=normalizedRates[i];if(c>p)return i;}return 0;}
+    private static int OriginalRoulette(double[] normalizedRates,IRandomSource random){double total=0;for(int i=0;i<normalizedRates.Length;i++)total-=normalizedRates[i];if(total==0.0)return 0;double p=random.NextDouble()*total,c=0;for(int i=0;i<normalizedRates.Length;i++){c-=normalizedRates[i];if(c>p)return i;}return 0;} // Keep this compact implementation of OriginalRoulette within its method scope.
     private static int BestIndex(ReadOnlySpan<double> f){int b=0;for(int i=1;i<f.Length;i++)if(f[i]<f[b])b=i;return b;} // Locate the candidate with the best score under the requested objective direction.
     private static double[][] CreatePopulation(int n,int d){var x=new double[n][];for(int i=0;i<n;i++)x[i]=new double[d];return x;} // Construct the population consumed by the caller.
-    private static void RequireNonNegative(double v){if(!double.IsFinite(v)||v<0.0)throw new InvalidOperationException("Canonical MVO requires finite non-negative inflation rates.");}
+    private static void RequireNonNegative(double v){if(!double.IsFinite(v)||v<0.0)throw new InvalidOperationException("Canonical MVO requires finite non-negative inflation rates.");} // Keep this compact implementation of RequireNonNegative within its method scope.
 } // End the scope of the members that make up MultiVerseOptimizer.

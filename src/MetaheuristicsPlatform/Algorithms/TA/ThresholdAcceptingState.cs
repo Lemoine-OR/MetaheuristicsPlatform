@@ -1,7 +1,7 @@
 namespace MetaheuristicsPlatform.Algorithms.TA; // Keep the following types in the MetaheuristicsPlatform.Algorithms.TA namespace.
 
 /// <summary>Observable runtime state for Threshold Accepting.</summary>
-public readonly record struct ThresholdAcceptingState(
+public readonly record struct ThresholdAcceptingState( // Keep the supplied values together in the ThresholdAcceptingState record.
     double CurrentObjective, // Receive the current objective through the double contract.
     double BestObjective, // Receive the best objective through the double contract.
     double Threshold, // Receive the threshold through the double contract.

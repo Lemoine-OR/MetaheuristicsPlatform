@@ -11,7 +11,7 @@ namespace MetaheuristicsPlatform.Algorithms.AdaptiveLargeNeighborhoodSearch; // 
 /// <summary>Runs adaptive large neighborhood search using selected destroy and repair operators.</summary>
 /// <typeparam name="TSolution">Solution representation used by the search.</typeparam>
 /// <typeparam name="TRemoved">Information removed during destruction and retained for repair.</typeparam>
-public sealed class AdaptiveLargeNeighborhoodSearchOptimizer<TSolution,TRemoved> :
+public sealed class AdaptiveLargeNeighborhoodSearchOptimizer<TSolution,TRemoved> : // Keep the state and operations for AdaptiveLargeNeighborhoodSearchOptimizer together.
     IMetaheuristic<TSolution,AdaptiveLargeNeighborhoodSearchParameters> // Provide the IMetaheuristic<TSolution,AdaptiveLargeNeighborhoodSearchParameters> contract through this implementation.
 { // Keep the implementation and owned state for AdaptiveLargeNeighborhoodSearchOptimizer within this type.
     private readonly INeighborhoodSearchInitialSolutionGenerator<TSolution> _initial; // Keep the initial as state owned by this type.
@@ -31,11 +31,11 @@ public sealed class AdaptiveLargeNeighborhoodSearchOptimizer<TSolution,TRemoved>
         IEnumerable<AdaptiveLargeNeighborhoodDestroyOperator<TSolution,TRemoved>> destroyOperators, // Destroy operations available to the adaptive selection policy.
         IEnumerable<AdaptiveLargeNeighborhoodRepairOperator<TSolution,TRemoved>> repairOperators, // Repair operations available to the adaptive selection policy.
         IEqualityComparer<TSolution> solutionComparer) // Comparer used when deciding whether solutions are equivalent.
-        : this(
-            initialSolutionGenerator,
-            destroyOperators,
-            repairOperators,
-            solutionComparer,
+        : this( // Delegate initialization to the overload that takes the arguments below.
+            initialSolutionGenerator, // Provide initialSolutionGenerator at input 1 to the delegated constructor.
+            destroyOperators, // Provide destroyOperators at input 2 to the delegated constructor.
+            repairOperators, // Provide repairOperators at input 3 to the delegated constructor.
+            solutionComparer, // Provide solutionComparer at input 4 to the delegated constructor.
             acceptanceOverride: null, // Supply no value for argument 5 on this path.
             selectionStrategy: null) // Supply no value for argument 6 on this path.
     { // Establish the initial state of AdaptiveLargeNeighborhoodSearchOptimizer.
@@ -53,12 +53,12 @@ public sealed class AdaptiveLargeNeighborhoodSearchOptimizer<TSolution,TRemoved>
         IEnumerable<AdaptiveLargeNeighborhoodRepairOperator<TSolution,TRemoved>> repairOperators, // Repair operations available to the adaptive selection policy.
         IEqualityComparer<TSolution> solutionComparer, // Comparer used when deciding whether solutions are equivalent.
         ILargeNeighborhoodAcceptancePolicy? acceptanceOverride) // Optional acceptance component that replaces the default policy.
-        : this(
-            initialSolutionGenerator,
-            destroyOperators,
-            repairOperators,
-            solutionComparer,
-            acceptanceOverride,
+        : this( // Delegate initialization to the overload that takes the arguments below.
+            initialSolutionGenerator, // Provide initialSolutionGenerator at input 1 to the delegated constructor.
+            destroyOperators, // Provide destroyOperators at input 2 to the delegated constructor.
+            repairOperators, // Provide repairOperators at input 3 to the delegated constructor.
+            solutionComparer, // Provide solutionComparer at input 4 to the delegated constructor.
+            acceptanceOverride, // Provide acceptanceOverride at input 5 to the delegated constructor.
             selectionStrategy: null) // Supply no value for argument 6 on this path.
     { // Establish the initial state of AdaptiveLargeNeighborhoodSearchOptimizer.
     } // Complete AdaptiveLargeNeighborhoodSearchOptimizer construction after its initialization steps.
@@ -373,7 +373,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchOptimizer<TSolution,TRemoved>
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                 state with // Produce the next snapshot by overriding selected fields of the current state.
-                {
+                { // Select the fields overridden in the next snapshot.
                     BestObjective = context.State.BestFitness, // Set the constructed object's best objective before using it.
                     LastCandidateObjective = candidateObjective, // Set the constructed object's last candidate objective before using it.
                     LastCandidateNovel = isNovel // Set the constructed object's last candidate novel before using it.
@@ -491,7 +491,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchOptimizer<TSolution,TRemoved>
         if (materialized.Length == 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                $"Adaptive LNS {poolName} operator pool must be non-empty.");
+                $"Adaptive LNS {poolName} operator pool must be non-empty."); // Report the diagnostic that identifies why this path cannot proceed.
         } // Continue into the operation only when the guard permits it.
 
         var seen = // Keep the seen local to the operation that uses it below.
@@ -503,13 +503,13 @@ public sealed class AdaptiveLargeNeighborhoodSearchOptimizer<TSolution,TRemoved>
             if (string.IsNullOrWhiteSpace(id)) // Reject the invalid input or state before the remaining operation can use it.
             { // Stop at the input or state boundary when the preceding guard fails.
                 throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                    $"Adaptive LNS {poolName} operator IDs must be non-empty.");
+                    $"Adaptive LNS {poolName} operator IDs must be non-empty."); // Report the diagnostic that identifies why this path cannot proceed.
             } // Continue into the operation only when the guard permits it.
 
             if (!seen.Add(id)) // Reject the invalid input or state before the remaining operation can use it.
             { // Stop at the input or state boundary when the preceding guard fails.
                 throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                    $"Adaptive LNS {poolName} operator ID '{id}' is duplicated.");
+                    $"Adaptive LNS {poolName} operator ID '{id}' is duplicated."); // Report the diagnostic that identifies why this path cannot proceed.
             } // Continue into the operation only when the guard permits it.
         } // Finish the current id before advancing the sequence.
     } // Return normally once the applicable validation checks have passed.
@@ -553,7 +553,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchOptimizer<TSolution,TRemoved>
             rejectedCandidates, // Supply rejectedCandidates as input 17 to the enclosing constructor.
             segmentWeightUpdates); // Supply segmentWeightUpdates as input 18 to the enclosing constructor.
 
-    private static void RequireFiniteObjective(
+    private static void RequireFiniteObjective( // Guard objective processing against NaN and infinite scores.
         double objective) // Use the objective value supplied by the caller.
     { // Limit intermediate state for RequireFiniteObjective to the current operation.
         if (!double.IsFinite(objective)) // Reject the invalid input or state before the remaining operation can use it.

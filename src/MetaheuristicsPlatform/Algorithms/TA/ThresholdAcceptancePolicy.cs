@@ -13,7 +13,7 @@ namespace MetaheuristicsPlatform.Algorithms.TA; // Keep the following types in t
 /// exactly when its sense-aware objective degradation is no larger than the active
 /// threshold. No acceptance random draw and no exponential evaluation are required.
 /// </remarks>
-public sealed class ThresholdAcceptancePolicy :
+public sealed class ThresholdAcceptancePolicy : // Keep the state and operations for ThresholdAcceptancePolicy together.
     ITrajectoryAcceptancePolicy // Provide the ITrajectoryAcceptancePolicy contract through this implementation.
 { // Keep the implementation and owned state for ThresholdAcceptancePolicy within this type.
     /// <summary>Creates the policy with the supplied configuration.</summary>
@@ -33,7 +33,7 @@ public sealed class ThresholdAcceptancePolicy :
         double threshold) // Use the decision threshold supplied by the caller.
     { // Limit intermediate state for SetThreshold to the current operation.
         if (!double.IsFinite(threshold) || // Reject the invalid input or state before the remaining operation can use it.
-            threshold < 0.0)
+            threshold < 0.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(threshold)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
@@ -45,7 +45,7 @@ public sealed class ThresholdAcceptancePolicy :
 
     /// <inheritdoc />
     [MethodImpl(MethodImplOptions.AggressiveInlining)] // Specify the runtime implementation policy for this operation.
-    public bool ShouldAccept(
+    public bool ShouldAccept( // Expose the decision that determines whether a proposed update can replace the current state.
         in TrajectoryAcceptanceContext context, // Use the context carrying run state and services supplied by the caller.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Prepare the local state needed to produce the result of ShouldAccept.

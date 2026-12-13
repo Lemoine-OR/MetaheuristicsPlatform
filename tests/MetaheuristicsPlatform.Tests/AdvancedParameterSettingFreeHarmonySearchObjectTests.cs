@@ -158,7 +158,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests // Grou
                         new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
                         new OptimizationOptions { Seed = 10UL }, // Control the input random stream so repeated runs can be compared.
                         cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
-                            TestContext.Current.CancellationToken));
+                            TestContext.Current.CancellationToken)); // Apply Throws at this point before continuing.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.

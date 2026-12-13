@@ -1,7 +1,7 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Ibea; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multiobjective.Ibea namespace.
 /// <summary>Defines the settings passed to the Ibea implementation.</summary>
-public sealed class IbeaParameters : IMetaheuristicParameters
+public sealed class IbeaParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through IbeaParameters.
 { // Keep the implementation and owned state for IbeaParameters within this type.
     /// <summary>Gets the configured population size for the search.</summary>
     public int PopulationSize { get; init; } = 80; // Pass the configured population budget to the algorithm.

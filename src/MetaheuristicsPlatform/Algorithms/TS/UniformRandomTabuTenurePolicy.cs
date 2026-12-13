@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Algorithms.TS; // Keep tabu search policies and
 /// the reactive tenure adaptation of Battiti and Tecchiolli (1994), which requires cycle
 /// detection and is intentionally outside this v0.21 foundation.
 /// </remarks>
-public sealed class UniformRandomTabuTenurePolicy : ITabuTenurePolicy
+public sealed class UniformRandomTabuTenurePolicy : ITabuTenurePolicy // Provide the ITabuTenurePolicy contract through UniformRandomTabuTenurePolicy.
 { // Keep the implementation and owned state for UniformRandomTabuTenurePolicy within this type.
     /// <summary>Creates the policy with the supplied configuration.</summary>
     /// <param name="minimumTenure">Lower bound on the tabu tenure.</param>
@@ -26,7 +26,7 @@ public sealed class UniformRandomTabuTenurePolicy : ITabuTenurePolicy
         } // Continue into the operation only when the guard permits it.
 
         if (maximumTenure < minimumTenure || // Reject the invalid input or state before the remaining operation can use it.
-            maximumTenure == int.MaxValue)
+            maximumTenure == int.MaxValue) // Allow this final alternative to satisfy the branch condition.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(maximumTenure)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.

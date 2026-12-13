@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.GraphBasedHyperHeuri
 
 /// <summary>Implements Graph-Based Hyper-Heuristic for the platform.</summary>
 /// <remarks>Catalog applicability: Reusable cross-domain heuristic selection and adaptive operator control</remarks>
-public sealed class GraphBasedHyperHeuristicOptimizer :
+public sealed class GraphBasedHyperHeuristicOptimizer : // Keep the state and operations for GraphBasedHyperHeuristicOptimizer together.
     IHyperHeuristicOptimizer<GraphBasedHyperHeuristicParameters> // Provide the IHyperHeuristicOptimizer<GraphBasedHyperHeuristicParameters> contract through this implementation.
 { // Keep the implementation and owned state for GraphBasedHyperHeuristicOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -80,10 +80,10 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
             for (int trial=0; trial<Math.Max(4,count); trial++) // Process the indexed range using trial to select the current entry.
             { // Process the current item selected by the trial index.
                 int i=random.NextInt32(count); // Keep the i local to the operation that uses it below.
-                int j;
-                do { j=random.NextInt32(count); } while(j==i);
+                int j; // Reserve the local j for the value established below.
+                do { j=random.NextInt32(count); } while(j==i); // Finish the current pass before deciding whether it must repeat.
                 int[] candidatePermutation=(int[])permutation.Clone(); // Keep the candidate permutation local to the operation that uses it below.
-                (candidatePermutation[i],candidatePermutation[j])=(candidatePermutation[j],candidatePermutation[i]);
+                (candidatePermutation[i],candidatePermutation[j])=(candidatePermutation[j],candidatePermutation[i]); // Store the updated value for later work in this operation.
                 string move=MoveKey(candidatePermutation[i],candidatePermutation[j]); // Keep the move local to the operation that uses it below.
                 SequenceEvaluation candidate=EvaluateHeuristicPermutation(domain,candidatePermutation,random,ref evaluations); // Compute the candidate solution once for the operations that follow.
                 bool tabu=tabuUntil.TryGetValue(move,out int until) && until>iteration; // Keep the tabu local to the operation that uses it below.
@@ -105,7 +105,7 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
             best.Solution,best.Objective,trace,evaluations,parameters.MaximumIterations,seed); // Read the solution value for HyperHeuristicOptimizationResult.
     } // End the run after its result or stopping path has been resolved.
 
-    private static SequenceEvaluation EvaluateHeuristicPermutation(
+    private static SequenceEvaluation EvaluateHeuristicPermutation( // Expose the result of evaluate heuristic permutation through the SequenceEvaluation contract.
         IHyperHeuristicDomain domain, // Receive the domain through the IHyperHeuristicDomain contract.
         IReadOnlyList<int> permutation, // Receive the permutation through the IReadOnlyList<int> contract.
         IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
@@ -119,25 +119,25 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
         return new SequenceEvaluation(permutation.ToArray(),solution,objective); // Package this path's result using SequenceEvaluation.
     } // Finish this evaluation path before returning control to the caller.
 
-    private static void Shuffle(Span<int> values, IRandomSource random)
+    private static void Shuffle(Span<int> values, IRandomSource random) // Perform shuffle using the supplied inputs.
     { // Limit intermediate state for Shuffle to the current operation.
         for(int i=values.Length-1;i>0;i--) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
             int j=random.NextInt32(i+1); // Keep the j local to the operation that uses it below.
-            (values[i],values[j])=(values[j],values[i]);
+            (values[i],values[j])=(values[j],values[i]); // Store the updated value for later work in this operation.
         } // Finish the current indexed update before advancing i.
     } // Return control to the caller after Shuffle completes.
 
-    private static string MoveKey(int first,int second)
+    private static string MoveKey(int first,int second) // Expose the result of move key through the string contract.
     { // Prepare the local state needed to produce the result of MoveKey.
         int low=Math.Min(first,second); // Keep the low local to the operation that uses it below.
         int high=Math.Max(first,second); // Keep the high local to the operation that uses it below.
         return low.ToString(System.Globalization.CultureInfo.InvariantCulture)+":"+high.ToString(System.Globalization.CultureInfo.InvariantCulture); // Return the computed value without retaining local intermediate state.
     } // End MoveKey after resolving its result or failure path.
 
-    private sealed class SequenceEvaluation
+    private sealed class SequenceEvaluation // Keep the state and operations for SequenceEvaluation together.
     { // Keep the implementation and owned state for SequenceEvaluation within this type.
-        public SequenceEvaluation(int[] permutation,IHyperHeuristicSolution solution,double objective)
+        public SequenceEvaluation(int[] permutation,IHyperHeuristicSolution solution,double objective) // Initialize a SequenceEvaluation with the state supplied by its caller.
         { // Establish the initial state of SequenceEvaluation.
             Permutation=permutation; Solution=solution.Clone(); Objective=objective; // Set the permutation for later work on this path.
         } // Complete SequenceEvaluation construction after its initialization steps.

@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Spea; // Keep the fol
 
 /// <summary>Implements Strength Pareto Evolutionary Algorithm for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous native multiobjective Pareto optimization</remarks>
-public sealed class SpeaOptimizer :
+public sealed class SpeaOptimizer : // Keep the state and operations for SpeaOptimizer together.
     IMultiobjectiveOptimizer<SpeaParameters> // Provide the IMultiobjectiveOptimizer<SpeaParameters> contract through this implementation.
 { // Keep the implementation and owned state for SpeaOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -161,7 +161,7 @@ public sealed class SpeaOptimizer :
             seed); // Pass the seed controlling the stochastic sequence to MultiobjectiveOptimizationResult.
     } // End the run after its result or stopping path has been resolved.
 
-    private static void AssignStrengthFitness(
+    private static void AssignStrengthFitness( // Perform assign strength fitness using the supplied inputs.
         IReadOnlyList<MoCandidate> union, // Receive the union through the IReadOnlyList<MoCandidate> contract.
         IReadOnlyList<MoCandidate> archive, // Use the donor or solution archive supplied by the caller.
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
@@ -210,7 +210,7 @@ public sealed class SpeaOptimizer :
                     : 0.0; // Use this alternative when the preceding condition fails.
     } // Return control to the caller after AssignStrengthFitness completes.
 
-    private static List<MoCandidate> EnvironmentalSelection(
+    private static List<MoCandidate> EnvironmentalSelection( // Expose the result of environmental selection through the List<MoCandidate> contract.
         IReadOnlyList<MoCandidate> union, // Receive the union through the IReadOnlyList<MoCandidate> contract.
         int archiveSize, // Use the caller's archive size to scope this operation.
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.

@@ -359,22 +359,22 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchTests // Group the scenar
                 Name); // Supply Name as input 1 to Continue.
     } // End the fixture scope for NeverStoppingCriterion.
 
-    private sealed class StateCaptureCallback :
+    private sealed class StateCaptureCallback : // Keep the fixture inputs and operations supplied by StateCaptureCallback together.
         IOptimizationCallback<double[]> // Provide the IOptimizationCallback<double[]> contract through this implementation.
     { // Keep scenario setup and checks for StateCaptureCallback together.
         public OptimizationCallbackEvents Events => // Expose the events through this member.
             OptimizationCallbackEvents.IterationCompleted; // Resolve the value returned as the events.
 
         public List<SelfAdaptiveGlobalBestHarmonySearchState> // Expose the completed states through this member.
-            CompletedStates { get; } =
-            [];
+            CompletedStates { get; } = // Supply the initializer used before this value is subsequently accessed.
+            []; // Expose the completed states through the property's declared accessors.
 
-        public void OnEvent(
+        public void OnEvent( // Perform on event using the supplied inputs.
             in OptimizationEvent<double[]> optimizationEvent) // Receive the optimization event through the OptimizationEvent<double[]> contract.
         { // Limit intermediate state for OnEvent to the current operation.
             if (optimizationEvent.AlgorithmData is // Require all the stated predicates before taking this branch.
-                SelfAdaptiveGlobalBestHarmonySearchState state &&
-                state.Phase ==
+                SelfAdaptiveGlobalBestHarmonySearchState state && // Require this check together with the preceding predicate.
+                state.Phase == // Evaluate the comparison used by this decision.
                     HarmonySearchPhase.CompletedImprovisation) // Compare the preceding value against this reference.
             { // Keep the work that depends on this condition within the guarded path.
                 CompletedStates.Add( // Retain the supplied entry in the destination collection.

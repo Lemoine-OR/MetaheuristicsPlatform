@@ -38,7 +38,7 @@ $text = # Keep the current input text available for the checks or transformation
 # appears at the end of the source file, and is not part of the public API.
 # Remove only this private helper from Doxygen's input stream while preserving
 # the real compiled C# source unchanged.
-if ($InputFile.EndsWith(
+if ($InputFile.EndsWith( # Apply the following work only when this condition is satisfied.
     "GuidedLocalSearchOptimizer.cs", # Identify the source or generated artifact consumed by this operation.
     [System.StringComparison]::OrdinalIgnoreCase)) { # Pass this argument to EndsWith as part of the current transformation.
 

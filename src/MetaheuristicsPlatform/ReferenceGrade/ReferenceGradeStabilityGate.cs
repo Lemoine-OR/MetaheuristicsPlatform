@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.ReferenceGrade; // Keep the following types in 
 /// <param name="Composition">Cross-family composition supplied to the gate.</param>
 /// <param name="RandomTrace">Random-stream trace supplied to the gate.</param>
 /// <param name="References">Locked scientific references supplied to the gate.</param>
-public sealed record ReferenceGradeGateInput(
+public sealed record ReferenceGradeGateInput( // Keep the supplied values together in the ReferenceGradeGateInput record.
     ScientificProvenanceRecord Provenance, // Scientific provenance supplied to the gate.
     ReproducibilityManifest Reproducibility, // Reproducibility manifest supplied to the gate.
     ParameterSchemaRegistry ParameterSchemas, // Parameter schemas supplied to the gate.
@@ -23,7 +23,7 @@ public sealed record ReferenceGradeGateInput(
 /// <param name="ProvenanceFingerprint">Canonical fingerprint of the scientific provenance record.</param>
 /// <param name="ReproducibilityFingerprint">Canonical fingerprint of the reproducibility manifest.</param>
 /// <param name="ReferenceFingerprint">Canonical fingerprint of the locked references.</param>
-public sealed record ReferenceGradeGateReport(
+public sealed record ReferenceGradeGateReport( // Keep the supplied values together in the ReferenceGradeGateReport record.
     bool IsGreen, // Whether the reference-grade checks passed.
     IReadOnlyList<string> Checks, // Labels of the checks recorded by the gate.
     string ProvenanceFingerprint, // Canonical fingerprint of the scientific provenance record.

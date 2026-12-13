@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.Matheuristics.KernelSearch; // Keep 
 
 /// <summary>Implements Kernel Search for the platform.</summary>
 /// <remarks>Catalog applicability: Binary-selection MILPs where relaxation values/reduced costs can rank promising active variables.</remarks>
-public sealed class KernelSearchMatheuristicOptimizer :
+public sealed class KernelSearchMatheuristicOptimizer : // Keep the state and operations for KernelSearchMatheuristicOptimizer together.
     IExactRepairMatheuristicOptimizer<KernelSearchMatheuristicParameters> // Provide the IExactRepairMatheuristicOptimizer<KernelSearchMatheuristicParameters> contract through this implementation.
 { // Keep the implementation and owned state for KernelSearchMatheuristicOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -126,7 +126,7 @@ public sealed class KernelSearchMatheuristicOptimizer :
                 best = candidate; // Update the best solution retained so far for the current search step.
 
             foreach (int active in // Process each active from the supplied sequence.
-                ExactRepairToolkit.ActiveBinaryIndices(
+                ExactRepairToolkit.ActiveBinaryIndices( // Supply the final input to ActiveBinaryIndices before using its outcome.
                     domain, // Supply domain as input 1 to ActiveBinaryIndices.
                     candidate)) // Pass the candidate solution to ActiveBinaryIndices.
                 if (allowed.Contains(active)) // Use the predicate's outcome to decide whether to enter the guarded work.
@@ -142,7 +142,7 @@ public sealed class KernelSearchMatheuristicOptimizer :
             seed); // Pass the seed controlling the stochastic sequence to Result.
     } // End the run after its result or stopping path has been resolved.
 
-    private static List<int[]> BuildKernelBuckets(
+    private static List<int[]> BuildKernelBuckets( // Expose the result of build kernel buckets through the List<int[]> contract.
         IExactRepairMatheuristicDomain domain, // Receive the domain through the IExactRepairMatheuristicDomain contract.
         MatheuristicPoint relaxation, // Receive the relaxation through the MatheuristicPoint contract.
         int kernelSize, // Use the caller's kernel size to scope this operation.
@@ -155,10 +155,10 @@ public sealed class KernelSearchMatheuristicOptimizer :
         int[] ranked = // Keep the ranked local to the operation that uses it below.
             binary.OrderByDescending( // Compute ranked from the inputs supplied in the following call.
                     index => // Supply a callback that the enclosing operation invokes with its current input.
-                        relaxation.Values[index])
+                        relaxation.Values[index]) // Finish passing the inputs required by this operation.
                 .ThenBy( // Apply the stated ordering key to the sequence.
                     index => // Supply a callback that the enclosing operation invokes with its current input.
-                        relaxation.ReducedCosts.Count ==
+                        relaxation.ReducedCosts.Count == // Evaluate the comparison used by this decision.
                             domain.VariableKinds.Count // Compare the preceding value against this reference.
                             ? Math.Abs( // Use this value when the preceding condition holds.
                                 relaxation.ReducedCosts[index]) // Pass the selected entry from relaxation.ReducedCosts to Abs.

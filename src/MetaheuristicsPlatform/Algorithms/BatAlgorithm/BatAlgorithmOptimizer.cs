@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.BatAlgorithm; // Keep the following 
 
 /// <summary>Implements Bat Algorithm for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous derivative-free optimization with frequency-tuned motion, pulse-rate local search and loudness acceptance</remarks>
-public sealed class BatAlgorithmOptimizer :
+public sealed class BatAlgorithmOptimizer : // Keep the state and operations for BatAlgorithmOptimizer together.
     IMetaheuristic<double[], BatAlgorithmParameters> // Provide the IMetaheuristic<double[], BatAlgorithmParameters> contract through this implementation.
 { // Keep the implementation and owned state for BatAlgorithmOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -184,7 +184,7 @@ public sealed class BatAlgorithmOptimizer :
                     ( // Use this value as a factor in the product.
                         parameters.MaximumFrequency - // Use this value as the starting value of the difference.
                         parameters.MinimumFrequency // Subtract this value from the first term.
-                    ) *
+                    ) * // Include this contribution in the product.
                     context.Random.NextDouble(); // Draw the stochastic input from the current random source.
 
                 for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
@@ -193,7 +193,7 @@ public sealed class BatAlgorithmOptimizer :
                         ( // Use this value as a factor in the product.
                             positions[i][d] - // Use the indexed entry from the indexed entry from the particle coordinates as the starting value of the difference.
                             best[d] // Use the indexed entry from the best solution retained so far as the reference being subtracted.
-                        ) *
+                        ) * // Include this contribution in the product.
                         frequency; // Use the frequency as a factor in the product.
 
                     candidate[d] = // Write the indexed entry from the candidate solution into its indexed slot.
@@ -208,7 +208,7 @@ public sealed class BatAlgorithmOptimizer :
                         ( // Use this value as the starting value of the difference.
                             2.0 * // Use this value as a factor in the product.
                             context.Random.NextDouble() // Draw the stochastic input from the current random source.
-                        ) -
+                        ) - // Use this value to compute the difference.
                         1.0; // Subtract this value from the first term.
 
                     for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
@@ -245,13 +245,13 @@ public sealed class BatAlgorithmOptimizer :
                         dimension); // Pass the number of decision coordinates to Copy.
 
                     objectives[i] = // Write the indexed entry from the objective coordinates into its indexed slot.
-                        candidateObjective;
+                        candidateObjective; // Store the updated value for later work in this operation.
 
                     bestObjective = // Update the best objective recorded so far for the current search step.
                         candidateObjective; // Use this value for the best objective update.
 
                     loudness[i] *= // Scale the selected entry of loudness in place.
-                        parameters.LoudnessDecay;
+                        parameters.LoudnessDecay; // Store the updated value for later work in this operation.
 
                     pulseRates[i] = // Store this step's value in the selected entry of pulseRates.
                         parameters.InitialPulseRate * // Use this value as a factor in the product.
@@ -260,14 +260,14 @@ public sealed class BatAlgorithmOptimizer :
                             Math.Exp( // Subtract this value from the first term.
                                 -parameters.PulseGrowth * // Use this value as a factor in the product.
                                 iteration) // Use the current iteration index in the multiplicative term.
-                        );
+                        ); // Store the updated value for later work in this operation.
 
                     acceptedMoves++; // Advance the accepted-move count after accounting for the current item.
                 } // Rejoin the enclosing operation after handling this condition.
 
                 state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                     state with // Produce the next snapshot by overriding selected fields of the current state.
-                    {
+                    { // Select the fields overridden in the next snapshot.
                         AcceptedMoves = acceptedMoves, // Set the constructed object's accepted moves before using it.
                         MeanLoudness = loudness.Average() // Set the constructed object's mean loudness before using it.
                     }; // Complete the initialized value before exposing it to subsequent work.

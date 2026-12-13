@@ -3,7 +3,7 @@ namespace MetaheuristicsPlatform.Evaluation; // Keep the following types in the 
 /// <summary>
 /// Determines whether and how an improved phenotype affects the candidate representation.
 /// </summary>
-public enum ImprovementFeedbackMode
+public enum ImprovementFeedbackMode // Define the supported values carried by ImprovementFeedbackMode.
 { // Group the supported values of ImprovementFeedbackMode.
     /// <summary>No improvement stage is executed.</summary>
     None = 0, // No improvement stage is executed.

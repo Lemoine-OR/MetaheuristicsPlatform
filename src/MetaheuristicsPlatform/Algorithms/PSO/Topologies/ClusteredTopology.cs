@@ -11,7 +11,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies; // Keep the followin
 /// This is a reusable generalized clustered graph. It is not presented as the exact
 /// FourClusters adjacency matrix from Mendes et al. (2004).
 /// </remarks>
-public sealed class ClusteredTopology : IPsoTopology
+public sealed class ClusteredTopology : IPsoTopology // Provide the IPsoTopology contract through ClusteredTopology.
 { // Keep the implementation and owned state for ClusteredTopology within this type.
     /// <summary>Creates the communication topology with the supplied structure.</summary>
     /// <param name="clusterCount">Number of clusters used to organize the topology.</param>
@@ -101,7 +101,7 @@ public sealed class ClusteredTopology : IPsoTopology
         return builder.Build(); // Return the result produced by Build directly to the caller.
     } // Finish construction before returning the requested component or value.
 
-    private List<int[]> BuildClusters(int swarmSize)
+    private List<int[]> BuildClusters(int swarmSize) // Expose the result of build clusters through the List<int[]> contract.
     { // Prepare the local state needed to produce the result of BuildClusters.
         List<int[]> clusters = []; // Keep the clusters local to the operation that uses it below.
         int baseSize = swarmSize / ClusterCount; // Keep the base size local to the operation that uses it below.

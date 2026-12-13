@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Keep adaptive differ
 /// L-SHADE configuration using the tuned settings reported by
 /// Tanabe and Fukunaga (CEC 2014).
 /// </summary>
-public sealed class LShadeParameters :
+public sealed class LShadeParameters : // Keep the state and operations for LShadeParameters together.
     IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through this implementation.
 { // Keep the implementation and owned state for LShadeParameters within this type.
     /// <summary>
@@ -19,34 +19,34 @@ public sealed class LShadeParameters :
     /// <summary>Gets the configured initial population size multiplier for the search.</summary>
     /// <remarks>The property initializer supplies <c>18.0</c>.</remarks>
     public double InitialPopulationSizeMultiplier { get; init; } = // Expose the initial population size multiplier through this member.
-        18.0;
+        18.0; // Expose the initial population size multiplier through the property's declared accessors.
 
     /// <summary>Configured lower bound on population size.</summary>
     public int MinimumPopulationSize { get; init; } = // Expose the minimum population size through this member.
-        4;
+        4; // Expose the minimum population size through the property's declared accessors.
 
     /// <summary>Gets the configured archive size ratio for the search.</summary>
     /// <remarks>The property initializer supplies <c>2.6</c>.</remarks>
     public double ArchiveSizeRatio { get; init; } = // Expose the archive size ratio through this member.
-        2.6;
+        2.6; // Expose the archive size ratio through the property's declared accessors.
 
     /// <summary>Fraction of the ranked population eligible for p-best selection.</summary>
     public double PBestFraction { get; init; } = // Expose the pbest fraction through this member.
-        0.11;
+        0.11; // Expose the pbest fraction through the property's declared accessors.
 
     /// <summary>Gets the configured memory size for the search.</summary>
     /// <remarks>The property initializer supplies <c>6</c>.</remarks>
     public int MemorySize { get; init; } = // Expose the memory size through this member.
-        6;
+        6; // Expose the memory size through the property's declared accessors.
 
     /// <summary>Value assigned to the adaptation memory at initialization.</summary>
     public double InitialMemoryValue { get; init; } = // Expose the initial memory value through this member.
-        0.5;
+        0.5; // Expose the initial memory value through the property's declared accessors.
 
     /// <summary>Gets the configured distribution scale for the search.</summary>
     /// <remarks>The property initializer supplies <c>0.1</c>.</remarks>
     public double DistributionScale { get; init; } = // Expose the distribution scale through this member.
-        0.1;
+        0.1; // Expose the distribution scale through the property's declared accessors.
 
     /// <summary>
     /// Explicit MAX_NFE. Zero resolves to
@@ -57,15 +57,15 @@ public sealed class LShadeParameters :
     /// <summary>Gets the configured function evaluations per dimension for the search.</summary>
     /// <remarks>The property initializer supplies <c>10_000</c>.</remarks>
     public long FunctionEvaluationsPerDimension { get; init; } = // Expose the function evaluations per dimension through this member.
-        10_000;
+        10_000; // Expose the function evaluations per dimension through the property's declared accessors.
 
     /// <summary>Controls whether the search uses its external archive.</summary>
     public bool UseExternalArchive { get; init; } = // Expose the use external archive through this member.
-        true;
+        true; // Expose the use external archive through the property's declared accessors.
 
     /// <summary>Policy used to handle candidate coordinates outside the search bounds.</summary>
     public JadeBoundaryHandling BoundaryHandling { get; init; } = // Expose the boundary handling through this member.
-        JadeBoundaryHandling.MidpointToTarget;
+        JadeBoundaryHandling.MidpointToTarget; // Expose the boundary handling through the property's declared accessors.
 
     /// <summary>Execution options for candidate generation.</summary>
     public DeExecutionOptions VariationExecution { get; init; } = // Expose the variation execution through this member.
@@ -86,7 +86,7 @@ public sealed class LShadeParameters :
 
         if (!double.IsFinite( // Reject the invalid input or state before the remaining operation can use it.
                 InitialPopulationSizeMultiplier) || // Supply InitialPopulationSizeMultiplier as input 1 to IsFinite.
-            InitialPopulationSizeMultiplier <= 0.0)
+            InitialPopulationSizeMultiplier <= 0.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(InitialPopulationSizeMultiplier)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
@@ -100,15 +100,15 @@ public sealed class LShadeParameters :
         } // Continue into the operation only when the guard permits it.
 
         if (!double.IsFinite(ArchiveSizeRatio) || // Reject the invalid input or state before the remaining operation can use it.
-            ArchiveSizeRatio <= 0.0)
+            ArchiveSizeRatio <= 0.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(ArchiveSizeRatio)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
         if (!double.IsFinite(PBestFraction) || // Reject the invalid input or state before the remaining operation can use it.
-            PBestFraction <= 0.0 ||
-            PBestFraction > 1.0)
+            PBestFraction <= 0.0 || // Allow this condition as an alternative to the preceding predicate.
+            PBestFraction > 1.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(PBestFraction)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
@@ -164,7 +164,7 @@ public sealed class LShadeParameters :
             InitialPopulationSize > 0 // Resolve resolved using the condition that selects the appropriate value.
                 ? InitialPopulationSize // Use this value when the preceding condition holds.
                 : checked( // Use this alternative when the preceding condition fails.
-                    (int)Math.Round(
+                    (int)Math.Round( // Supply the final input to Round before using its outcome.
                         dimension * // Use the number of decision coordinates in the multiplicative term.
                         InitialPopulationSizeMultiplier, // Use the initial population size multiplier as a factor in the product.
                         MidpointRounding.AwayFromZero)); // Use MidpointRounding's away from zero as an input to Round.
@@ -212,7 +212,7 @@ public sealed class LShadeParameters :
         return Math.Max( // Return the result of the operation configured by the following arguments.
             1, // Use this as the first value in the max comparison.
             checked( // Compare against this second value before choosing the max.
-                (int)Math.Round(
+                (int)Math.Round( // Supply the final input to Round before using its outcome.
                     populationSize * // Use the active population size in the multiplicative term.
                     ArchiveSizeRatio, // Use the archive size ratio as a factor in the product.
                     MidpointRounding.AwayFromZero))); // Use MidpointRounding's away from zero as an input to Round.

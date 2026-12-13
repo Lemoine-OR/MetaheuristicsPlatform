@@ -55,15 +55,15 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "operationTypeMemory[worstIndex, coordinate]", # Keep this text entry in the order expected by its consumer.
     "PitchAdjustmentBandwidthFractionOfRange", # Keep this text entry in the order expected by its consumer.
     "MaximumParameterSettingFreeHarmonySearchImprovisations" # Keep this text entry in the order expected by its consumer.
-)) {
-    if (-not $optimizer.Contains($marker) -and
+)) { # Finish establishing the input list before visiting its entries.
+    if (-not $optimizer.Contains($marker) -and # Check the presence of the expected marker in the selected input.
         -not $parameters.Contains($marker) -and # Require this condition in addition to the preceding check.
         -not $state.Contains($marker)) { # Require this condition in addition to the preceding check.
         throw "PSF-HS validation: implementation marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
-if (-not $optimizer.Contains(
+if (-not $optimizer.Contains( # Check the presence of the expected marker in the selected input.
         "memoryOrPitch == 0") -or # Pass this argument to Contains as part of the current transformation.
     -not $optimizer.Contains( # Allow this alternative to satisfy the check.
         "? 0.0")) { # Pass this argument to Contains as part of the current transformation.
@@ -71,7 +71,7 @@ if (-not $optimizer.Contains(
     throw "PSF-HS validation: zero-denominator defensive PAR completion is missing." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.
 
-foreach ($testMarker in @(
+foreach ($testMarker in @( # Gather the selected values as an array, even when there are zero or one results.
     "DefaultsPreserveConventionalRehearsalSettings", # Keep this text entry in the order expected by its consumer.
     "RehearsalCountIsMemoryCyclesTimesHmsCappedByNi", # Keep this text entry in the order expected by its consumer.
     "ConstantProblemLeavesInitialRandomOtmAndYieldsZeroAdaptiveRates", # Keep this text entry in the order expected by its consumer.
@@ -102,12 +102,12 @@ $ids = # Set the ids for the operations that follow.
     ) # Finish collecting the inputs for the next operation.
 
 foreach ($identity in $ids) { # Handle each entry in the supplied collection before moving to the next one.
-    if (@(
+    if (@( # Choose this case from the comparison with the expected value.
         $catalog.algorithms | # Pass the selected output into the pipeline ending in Where-Object.
         Where-Object { # Filter the catalog records using their stable identifiers.
             [string]$_.id -eq $identity
         } # Finish matching the requested catalog identity.
-    ).Count -ne 1) {
+    ).Count -ne 1) { # Finish the condition before entering the selected case.
         throw "PSF-HS validation: identity '$identity' must occur exactly once." # Fail when the result count does not meet the contract.
     } # Continue only with the expected number of matches.
 } # Finish the per-entry work before advancing the enumeration.
@@ -125,7 +125,7 @@ if ([string]$psf.doi -ne "10.1016/j.amc.2010.09.049") { # Check the stated valid
     throw "PSF-HS validation: primary DOI mismatch." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
-if ($page.Contains('\\f') -or
+if ($page.Contains('\\f') -or # Check the presence of the expected marker in the selected input.
     $page.Contains('\\begin') -or # Look for the expected text or key in the selected input.
     $page.Contains('\\end')) { # Look for the expected text or key in the selected input.
     throw "PSF-HS validation: doubled Doxygen/TeX escaping detected." # Report the missing marker so the affected input can be identified.
@@ -143,7 +143,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "strictly better candidate", # Keep this text entry in the order expected by its consumer.
     "0/0", # Keep this text entry in the order expected by its consumer.
     "10.1016/j.amc.2010.09.049" # Provide the recorded publication DOI for the current documentation entry.
-)) {
+)) { # Finish establishing the input list before visiting its entries.
     if (-not $page.Contains($marker)) { # Treat a missing required marker as a validation failure.
         throw "PSF-HS validation: page marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.

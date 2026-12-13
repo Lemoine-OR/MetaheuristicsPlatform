@@ -158,7 +158,7 @@ public sealed class LocalSearchFoundationTests // Group the scenarios that exerc
     public void MoveProcedureRejectsUnknownSelectionPolicy() // Verify the scenario for move procedure rejects unknown selection policy.
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
-            new MoveLocalSearchProcedure<int, StepMove, int, LineEnumerator>(
+            new MoveLocalSearchProcedure<int, StepMove, int, LineEnumerator>( // Construct the MoveLocalSearchProcedure<int, StepMove, int, LineEnumerator> value consumed at this point.
                 new LineNeighborhood(), // Construct the value consumed as input 1 to MoveLocalSearchProcedure<int, StepMove, int, LineEnumerator>.
                 new StepMoveOperator(), // Construct the value consumed as input 2 to MoveLocalSearchProcedure<int, StepMove, int, LineEnumerator>.
                 (LocalSearchSelectionPolicy)999)); // Pass the value using the LocalSearchSelectionPolicy representation expected at this point.
@@ -205,20 +205,20 @@ public sealed class LocalSearchFoundationTests // Group the scenarios that exerc
             MetaheuristicAlgorithmIds.LocalSearchFirstImprovement); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
-    private static INeighborhoodSearchInitialSolutionGenerator<int> Initial(int value) =>
+    private static INeighborhoodSearchInitialSolutionGenerator<int> Initial(int value) => // Expose the result of initial through the INeighborhoodSearchInitialSolutionGenerator<int> contract.
         new DelegateNeighborhoodSearchInitialSolutionGenerator<int>((_, _) => value); // Produce the result of Initial from this expression.
 
-    private readonly struct StepMove
+    private readonly struct StepMove // Keep the fixture inputs and operations supplied by StepMove together.
     { // Keep scenario setup and checks for StepMove together.
-        public StepMove(int delta) => Delta = delta;
+        public StepMove(int delta) => Delta = delta; // Initialize the state owned by this StepMove instance.
         public int Delta { get; } // Expose the delta through this member.
     } // End the fixture scope for StepMove.
 
-    private struct LineEnumerator : INeighborhoodEnumerator<StepMove>
+    private struct LineEnumerator : INeighborhoodEnumerator<StepMove> // Provide the INeighborhoodEnumerator<StepMove> contract through LineEnumerator.
     { // Keep scenario setup and checks for LineEnumerator together.
         private int _index; // Retain the fixture's index for use across its operations.
 
-        public bool MoveNext(out StepMove move)
+        public bool MoveNext(out StepMove move) // Expose the result of move next through the bool contract.
         { // Prepare the local state needed to produce the result of MoveNext.
             _index++; // Advance the index after processing the current value.
             if (_index == 1) // Apply the case that requires these values to match.
@@ -236,16 +236,16 @@ public sealed class LocalSearchFoundationTests // Group the scenarios that exerc
         } // End MoveNext after resolving its result or failure path.
     } // End the fixture scope for LineEnumerator.
 
-    private sealed class LineNeighborhood : IEnumeratedNeighborhood<int, StepMove, LineEnumerator>
+    private sealed class LineNeighborhood : IEnumeratedNeighborhood<int, StepMove, LineEnumerator> // Provide the IEnumeratedNeighborhood<int, StepMove, LineEnumerator> contract through LineNeighborhood.
     { // Keep scenario setup and checks for LineNeighborhood together.
-        public LineEnumerator GetEnumerator(in int solution) => new();
+        public LineEnumerator GetEnumerator(in int solution) => new(); // Expose the result of get enumerator through the LineEnumerator contract.
     } // End the fixture scope for LineNeighborhood.
 
-    private struct TwoStepEnumerator : INeighborhoodEnumerator<StepMove>
+    private struct TwoStepEnumerator : INeighborhoodEnumerator<StepMove> // Provide the INeighborhoodEnumerator<StepMove> contract through TwoStepEnumerator.
     { // Keep scenario setup and checks for TwoStepEnumerator together.
         private int _index; // Retain the fixture's index for use across its operations.
 
-        public bool MoveNext(out StepMove move)
+        public bool MoveNext(out StepMove move) // Expose the result of move next through the bool contract.
         { // Prepare the local state needed to produce the result of MoveNext.
             _index++; // Advance the index after processing the current value.
             if (_index == 1) // Apply the case that requires these values to match.
@@ -263,35 +263,35 @@ public sealed class LocalSearchFoundationTests // Group the scenarios that exerc
         } // End MoveNext after resolving its result or failure path.
     } // End the fixture scope for TwoStepEnumerator.
 
-    private sealed class TwoStepNeighborhood : IEnumeratedNeighborhood<int, StepMove, TwoStepEnumerator>
+    private sealed class TwoStepNeighborhood : IEnumeratedNeighborhood<int, StepMove, TwoStepEnumerator> // Provide the IEnumeratedNeighborhood<int, StepMove, TwoStepEnumerator> contract through TwoStepNeighborhood.
     { // Keep scenario setup and checks for TwoStepNeighborhood together.
-        public TwoStepEnumerator GetEnumerator(in int solution) => new();
+        public TwoStepEnumerator GetEnumerator(in int solution) => new(); // Expose the result of get enumerator through the TwoStepEnumerator contract.
     } // End the fixture scope for TwoStepNeighborhood.
 
-    private sealed class StepMoveOperator : IReversibleMoveOperator<int, StepMove, int>
+    private sealed class StepMoveOperator : IReversibleMoveOperator<int, StepMove, int> // Provide the IReversibleMoveOperator<int, StepMove, int> contract through StepMoveOperator.
     { // Keep scenario setup and checks for StepMoveOperator together.
         public int ApplyCount { get; private set; } // Expose the apply count through this member.
         public int UndoCount { get; private set; } // Expose the undo count through this member.
 
-        public int CaptureUndo(in int solution, in StepMove move) => solution;
+        public int CaptureUndo(in int solution, in StepMove move) => solution; // Expose the result of capture undo through the int contract.
 
-        public void Apply(ref int solution, in StepMove move)
+        public void Apply(ref int solution, in StepMove move) // Apply the selected operation to the supplied candidate or search state.
         { // Apply the proposed operation to the supplied candidate or state.
             ApplyCount++; // Advance the apply count before processing the next candidate.
             solution += move.Delta; // Accumulate this contribution in the solution representation.
         } // End the update before the surrounding search consumes the resulting state.
 
-        public void Undo(ref int solution, in StepMove move, in int undo)
+        public void Undo(ref int solution, in StepMove move, in int undo) // Restore the state associated with the earlier change using the supplied undo information.
         { // Limit intermediate state for Undo to the current operation.
             UndoCount++; // Advance the undo count before processing the next candidate.
             solution = undo; // Update the solution representation for the current search step.
         } // Return control to the caller after Undo completes.
     } // End the fixture scope for StepMoveOperator.
 
-    private sealed class QuadraticDelta : IMoveObjectiveDeltaEvaluator<int, StepMove>
+    private sealed class QuadraticDelta : IMoveObjectiveDeltaEvaluator<int, StepMove> // Provide the IMoveObjectiveDeltaEvaluator<int, StepMove> contract through QuadraticDelta.
     { // Keep scenario setup and checks for QuadraticDelta together.
         private readonly int _target; // Retain the fixture's target for use across its operations.
-        public QuadraticDelta(int target) => _target = target;
+        public QuadraticDelta(int target) => _target = target; // Initialize the state owned by this QuadraticDelta instance.
 
         public bool TryEvaluateCandidateObjective( // Attempt a candidate evaluation and use the success flag to indicate whether an objective is available.
             in int solution, // Read the integer fixture state without replacing it.
@@ -305,28 +305,28 @@ public sealed class LocalSearchFoundationTests // Group the scenarios that exerc
         } // Return the outcome after resolving the method's success and failure paths.
     } // End the fixture scope for QuadraticDelta.
 
-    private sealed class QuadraticProblem : IOptimizationProblem<int>
+    private sealed class QuadraticProblem : IOptimizationProblem<int> // Provide the IOptimizationProblem<int> contract through QuadraticProblem.
     { // Keep scenario setup and checks for QuadraticProblem together.
         private readonly int _target; // Retain the fixture's target for use across its operations.
-        public QuadraticProblem(int target) => _target = target;
+        public QuadraticProblem(int target) => _target = target; // Initialize the state owned by this QuadraticProblem instance.
         public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
         public double Evaluate(int solution) => // Score the fixture's integer representation through its objective contract.
             (solution - _target) * (double)(solution - _target); // Produce the result of Evaluate from this expression.
     } // End the fixture scope for QuadraticProblem.
 
-    private sealed class PeakProblem : IOptimizationProblem<int>
+    private sealed class PeakProblem : IOptimizationProblem<int> // Provide the IOptimizationProblem<int> contract through PeakProblem.
     { // Keep scenario setup and checks for PeakProblem together.
         private readonly int _target; // Retain the fixture's target for use across its operations.
-        public PeakProblem(int target) => _target = target;
+        public PeakProblem(int target) => _target = target; // Initialize the state owned by this PeakProblem instance.
         public OptimizationSense Sense => OptimizationSense.Maximize; // Define the fixture objective so larger values are preferred.
         public double Evaluate(int solution) => // Score the fixture's integer representation through its objective contract.
             -(solution - _target) * (double)(solution - _target); // Produce the result of Evaluate from this expression.
     } // End the fixture scope for PeakProblem.
 
-    private sealed class PeakDelta : IMoveObjectiveDeltaEvaluator<int, StepMove>
+    private sealed class PeakDelta : IMoveObjectiveDeltaEvaluator<int, StepMove> // Provide the IMoveObjectiveDeltaEvaluator<int, StepMove> contract through PeakDelta.
     { // Keep scenario setup and checks for PeakDelta together.
         private readonly int _target; // Retain the fixture's target for use across its operations.
-        public PeakDelta(int target) => _target = target;
+        public PeakDelta(int target) => _target = target; // Initialize the state owned by this PeakDelta instance.
 
         public bool TryEvaluateCandidateObjective( // Attempt a candidate evaluation and use the success flag to indicate whether an objective is available.
             in int solution, // Read the integer fixture state without replacing it.

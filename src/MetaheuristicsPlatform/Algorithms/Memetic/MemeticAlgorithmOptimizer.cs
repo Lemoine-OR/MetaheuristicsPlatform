@@ -12,7 +12,7 @@ namespace MetaheuristicsPlatform.Algorithms.Memetic; // Keep the following types
 /// Canonical GA-backed memetic algorithm: shared generational evolutionary search plus
 /// configurable local improvement and Lamarckian/Baldwinian learning.
 /// </summary>
-public sealed class MemeticAlgorithmOptimizer<TSolution> :
+public sealed class MemeticAlgorithmOptimizer<TSolution> : // Keep the state and operations for MemeticAlgorithmOptimizer together.
     IMetaheuristic<TSolution,MemeticAlgorithmParameters> // Provide the IMetaheuristic<TSolution,MemeticAlgorithmParameters> contract through this implementation.
 { // Keep the implementation and owned state for MemeticAlgorithmOptimizer within this type.
     private readonly MemeticGeneticExecutionExtension<TSolution> _memeticExtension; // Keep the memetic extension as state owned by this type.
@@ -34,15 +34,15 @@ public sealed class MemeticAlgorithmOptimizer<TSolution> :
         IMemeticLocalSearchPolicy? localSearchPolicy = null, // Policy that determines when to apply local search.
         IMemeticLearningPolicy? learningPolicy = null, // Policy that controls how local improvements are written back.
         int tournamentSize = 2) // Number of candidates compared in a selection tournament.
-        : this(
-            initializer,
+        : this( // Delegate initialization to the overload that takes the arguments below.
+            initializer, // Provide initializer at input 1 to the delegated constructor.
             new TournamentGeneticParentSelectionMethod<TSolution>( // Construct the value consumed as argument 2.
                 tournamentSize), // Use the current tournament size for TournamentGeneticParentSelectionMethod<TSolution>.
-            crossover,
-            mutation,
-            localSearch,
-            localSearchPolicy,
-            learningPolicy)
+            crossover, // Provide crossover at input 3 to the delegated constructor.
+            mutation, // Provide mutation at input 4 to the delegated constructor.
+            localSearch, // Provide localSearch at input 5 to the delegated constructor.
+            localSearchPolicy, // Provide localSearchPolicy at input 6 to the delegated constructor.
+            learningPolicy) // Provide learningPolicy at input 7 to the delegated constructor.
     { // Establish the initial state of MemeticAlgorithmOptimizer.
     } // Complete MemeticAlgorithmOptimizer construction after its initialization steps.
 
@@ -66,9 +66,9 @@ public sealed class MemeticAlgorithmOptimizer<TSolution> :
         _memeticExtension = // Set the memetic extension for later work on this path.
             new MemeticGeneticExecutionExtension<TSolution>( // Use this value for the memetic extension update.
                 localSearch, // Supply localSearch as input 1 to MemeticGeneticExecutionExtension<TSolution>.
-                localSearchPolicy ??
+                localSearchPolicy ?? // Use the fallback when the preferred value is absent.
                     new EveryOffspringMemeticLocalSearchPolicy(), // Supply the fallback when the preferred value is unavailable.
-                learningPolicy ??
+                learningPolicy ?? // Use the fallback when the preferred value is absent.
                     new LamarckianMemeticLearningPolicy()); // Supply the fallback when the preferred value is unavailable.
 
         _engine = // Set the engine for later work on this path.

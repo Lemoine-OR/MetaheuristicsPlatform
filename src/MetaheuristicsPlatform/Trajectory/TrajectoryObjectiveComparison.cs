@@ -12,29 +12,29 @@ public static class TrajectoryObjectiveComparison // Compares trajectory objecti
     /// <param name="reference">The reference objective in the comparison.</param>
     /// <returns>Whether the candidate improves upon the reference.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)] // Tests for strict improvement in the configured optimization direction.
-    public static bool IsBetter(
+    public static bool IsBetter( // Expose the result of is better through the bool contract.
         OptimizationSense sense, // Direction in which objective values are compared.
         double candidate, // Candidate considered by the operation.
         double reference) => // The reference objective in the comparison.
         sense switch // Produce the result of IsBetter from this expression.
         { // Choose an outcome according to the incoming mode or category.
             OptimizationSense.Minimize => // Resolve the result for this explicit selection case.
-                candidate < reference,
+                candidate < reference, // Select the case or result associated with the current selector value.
 
             OptimizationSense.Maximize => // Resolve the result for this explicit selection case.
-                candidate > reference,
+                candidate > reference, // Select the case or result associated with the current selector value.
 
             _ => // Use this fallback for modes that have no more specific branch.
                 throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                     nameof(sense)) // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
-        };
+        }; // Expose the result of is better through the bool contract.
 
     /// <summary>Tests whether the candidate has the same objective as the reference.</summary>
     /// <param name="candidate">Candidate considered by the operation.</param>
     /// <param name="reference">The reference objective in the comparison.</param>
     /// <returns>Whether their objective values are equivalent.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)] // Tests whether the candidate has the same objective as the reference.
-    public static bool IsEqual(
+    public static bool IsEqual( // Expose the result of is equal through the bool contract.
         double candidate, // Candidate considered by the operation.
         double reference) => // The reference objective in the comparison.
         candidate == reference; // Produce the result of IsEqual from this expression.
@@ -44,7 +44,7 @@ public static class TrajectoryObjectiveComparison // Compares trajectory objecti
     /// the current solution. Improving and equal candidates have zero degradation.
     /// </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)] // Specify the runtime implementation policy for this operation.
-    public static double ComputeDegradation(
+    public static double ComputeDegradation( // Expose the result of compute degradation through the double contract.
         OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         double currentObjective, // Receive the objective already associated with the incumbent solution.
         double candidateObjective) // Use the proposed candidate objective supplied by the caller.
@@ -63,7 +63,7 @@ public static class TrajectoryObjectiveComparison // Compares trajectory objecti
                 _ => // Use this fallback for modes that have no more specific branch.
                     throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                         nameof(sense)) // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
-            };
+            }; // Finish preparing the degradation for subsequent use.
 
         return Math.Max( // Return the result of the operation configured by the following arguments.
             0.0, // Use this as the first value in the max comparison.
@@ -76,7 +76,7 @@ public static class TrajectoryObjectiveComparison // Compares trajectory objecti
     /// <param name="current">The incumbent objective in the comparison.</param>
     /// <returns>The move quality in the specified optimization direction.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)] // Classifies a candidate objective relative to the incumbent.
-    public static TrajectoryTransitionQuality Classify(
+    public static TrajectoryTransitionQuality Classify( // Expose the result of classify through the TrajectoryTransitionQuality contract.
         OptimizationSense sense, // Direction in which objective values are compared.
         double candidate, // Candidate considered by the operation.
         double current) // The incumbent objective in the comparison.

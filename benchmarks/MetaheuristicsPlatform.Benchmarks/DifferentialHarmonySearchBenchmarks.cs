@@ -19,7 +19,7 @@ public class DifferentialHarmonySearchBenchmarks // Keep the benchmark operation
     private readonly DifferentialHarmonySearchParameters _parameters = new DifferentialHarmonySearchParameters { HarmonyMemorySize = 10, MaximumImprovisations = 25 }; // Retain the fixture's parameters for use across its operations.
 
     [Benchmark] // Include this operation in the benchmark workload.
-    public double DifferentialHarmonySearch() =>
+    public double DifferentialHarmonySearch() => // Expose the result of differential harmony search through the double contract.
         new DifferentialHarmonySearchOptimizer() // Run the configured optimizer against the supplied problem.
             .Optimize( // Measure or verify the production search with the configured fixture.
                 _problem, // Supply the objective, search space, and optimization sense for this run.

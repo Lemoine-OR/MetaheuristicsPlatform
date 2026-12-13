@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Grea; // Keep the fol
 
 /// <summary>Implements Grid-Based Evolutionary Algorithm for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous native multiobjective Pareto optimization</remarks>
-public sealed class GreaOptimizer :
+public sealed class GreaOptimizer : // Keep the state and operations for GreaOptimizer together.
     IMultiobjectiveOptimizer<GreaParameters> // Provide the IMultiobjectiveOptimizer<GreaParameters> contract through this implementation.
 { // Keep the implementation and owned state for GreaOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -139,7 +139,7 @@ public sealed class GreaOptimizer :
             seed); // Pass the seed controlling the stochastic sequence to MultiobjectiveOptimizationResult.
     } // End the run after its result or stopping path has been resolved.
 
-    private static void AssignGridFitness(
+    private static void AssignGridFitness( // Perform assign grid fitness using the supplied inputs.
         IReadOnlyList<MoCandidate> population, // Use the parent population supplied by the caller.
         int divisions, // Receive the divisions through the int contract.
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
@@ -209,7 +209,7 @@ public sealed class GreaOptimizer :
         } // Finish the current indexed update before advancing i.
     } // Return control to the caller after AssignGridFitness completes.
 
-    private static List<MoCandidate> EnvironmentalSelection(
+    private static List<MoCandidate> EnvironmentalSelection( // Expose the result of environmental selection through the List<MoCandidate> contract.
         IReadOnlyList<MoCandidate> union, // Receive the union through the IReadOnlyList<MoCandidate> contract.
         int size, // Receive the size through the int contract.
         int divisions, // Receive the divisions through the int contract.

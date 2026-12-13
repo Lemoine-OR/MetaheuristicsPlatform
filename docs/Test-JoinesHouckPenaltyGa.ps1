@@ -3,7 +3,7 @@ param([string]$Root = (Split-Path -Parent $PSScriptRoot)) # Default to the repos
 $ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 $pagePath = Join-Path $Root "docs\pages\algorithms\nonstationary-penalty-ga-joines-houck-1994.md" # Resolve the input path used for the subsequent read or validation.
-if (-not (Test-Path -LiteralPath $pagePath -PathType Leaf)) { throw "Scientific page is missing for nonstationary-penalty-ga-joines-houck-1994." }
+if (-not (Test-Path -LiteralPath $pagePath -PathType Leaf)) { throw "Scientific page is missing for nonstationary-penalty-ga-joines-houck-1994." } # Check whether the selected path is available before using it.
 $page = [System.IO.File]::ReadAllText($pagePath,[System.Text.Encoding]::UTF8) # Load the rendered page with explicit UTF-8 decoding.
 foreach ($marker in @( # Check the required documentation markers one at a time.
         "## General description", # Require an overview of the algorithm.
@@ -25,6 +25,6 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
 )) { if (-not $page.Contains($marker)) { throw ("Scientific page marker missing for nonstationary-penalty-ga-joines-houck-1994: {0}" -f $marker) } }
 $catalog=[System.IO.File]::ReadAllText((Join-Path $Root "docs\algorithm-catalog.json"),[System.Text.Encoding]::UTF8)|ConvertFrom-Json # Set the catalog for the operations that follow.
 $entries=@($catalog.algorithms|Where-Object { [string]$_.id -eq "nonstationary-penalty-ga-joines-houck-1994" }) # Collect the entries for the next processing step.
-if ($entries.Count -ne 1) { throw "Scientific catalog identity count mismatch for nonstationary-penalty-ga-joines-houck-1994." }
-if ([string]$entries[0].doi -ne "10.1109/ICEC.1994.349995") { throw "Scientific catalog DOI mismatch for nonstationary-penalty-ga-joines-houck-1994." }
+if ($entries.Count -ne 1) { throw "Scientific catalog identity count mismatch for nonstationary-penalty-ga-joines-houck-1994." } # Choose this case from the comparison with the expected value.
+if ([string]$entries[0].doi -ne "10.1109/ICEC.1994.349995") { throw "Scientific catalog DOI mismatch for nonstationary-penalty-ga-joines-houck-1994." } # Choose this case from the comparison with the expected value.
 Write-Host "Scientific structured contract GREEN: nonstationary-penalty-ga-joines-houck-1994" -ForegroundColor Green # Emit the operation status to the runner log.

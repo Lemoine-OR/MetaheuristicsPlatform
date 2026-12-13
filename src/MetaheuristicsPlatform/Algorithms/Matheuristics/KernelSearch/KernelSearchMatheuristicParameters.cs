@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.Matheuristics.KernelSearch; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Matheuristics.KernelSearch namespace.
 
 /// <summary>Defines the settings passed to the Kernel Search Matheuristic implementation.</summary>
-public sealed class KernelSearchMatheuristicParameters : IMetaheuristicParameters
+public sealed class KernelSearchMatheuristicParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through KernelSearchMatheuristicParameters.
 { // Keep the implementation and owned state for KernelSearchMatheuristicParameters within this type.
     /// <summary>Gets the configured kernel size for the search.</summary>
     /// <remarks>The property initializer supplies <c>2</c>.</remarks>

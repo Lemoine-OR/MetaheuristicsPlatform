@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Keep adaptive differ
 /// IEEE CEC 2013, 71-78.
 /// DOI: 10.1109/CEC.2013.6557555.
 /// </remarks>
-public sealed class ShadeSuccessHistoryMemory
+public sealed class ShadeSuccessHistoryMemory // Keep the state and operations for ShadeSuccessHistoryMemory together.
 { // Keep the implementation and owned state for ShadeSuccessHistoryMemory within this type.
     private readonly double[] _differentialWeights; // Keep the differential weights as state owned by this type.
     private readonly double[] _crossoverProbabilities; // Keep the crossover probabilities as state owned by this type.
@@ -30,8 +30,8 @@ public sealed class ShadeSuccessHistoryMemory
         } // Continue into the operation only when the guard permits it.
 
         if (!double.IsFinite(initialValue) || // Reject the invalid input or state before the remaining operation can use it.
-            initialValue <= 0.0 ||
-            initialValue > 1.0)
+            initialValue <= 0.0 || // Allow this condition as an alternative to the preceding predicate.
+            initialValue > 1.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(initialValue)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
@@ -78,7 +78,7 @@ public sealed class ShadeSuccessHistoryMemory
     { // Resolve the requested value from the available inputs and state.
         ValidateIndex(index); // Check the preconditions enforced by ValidateIndex before continuing.
 
-        return _differentialWeights[index];
+        return _differentialWeights[index]; // Return the result of this expression to the caller.
     } // End the lookup after resolving the requested value or its failure path.
 
     /// <summary>Reads the crossover probability associated with a stored index.</summary>
@@ -89,7 +89,7 @@ public sealed class ShadeSuccessHistoryMemory
     { // Resolve the requested value from the available inputs and state.
         ValidateIndex(index); // Check the preconditions enforced by ValidateIndex before continuing.
 
-        return _crossoverProbabilities[index];
+        return _crossoverProbabilities[index]; // Return the result of this expression to the caller.
     } // End the lookup after resolving the requested value or its failure path.
 
     /// <summary>Stores the successful-parameter means in history and advances the write position.</summary>
@@ -100,26 +100,26 @@ public sealed class ShadeSuccessHistoryMemory
         double weightedLehmerMeanF) // The weighted Lehmer mean of successful differential weights.
     { // Keep the intermediate state for Update local to this update.
         if (!double.IsFinite(weightedArithmeticMeanCr) || // Reject the invalid input or state before the remaining operation can use it.
-            weightedArithmeticMeanCr < 0.0 ||
-            weightedArithmeticMeanCr > 1.0)
+            weightedArithmeticMeanCr < 0.0 || // Allow this condition as an alternative to the preceding predicate.
+            weightedArithmeticMeanCr > 1.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(weightedArithmeticMeanCr)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
         if (!double.IsFinite(weightedLehmerMeanF) || // Reject the invalid input or state before the remaining operation can use it.
-            weightedLehmerMeanF <= 0.0 ||
-            weightedLehmerMeanF > 1.0)
+            weightedLehmerMeanF <= 0.0 || // Allow this condition as an alternative to the preceding predicate.
+            weightedLehmerMeanF > 1.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(weightedLehmerMeanF)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
         _crossoverProbabilities[Position] = // Store this step's value in the selected entry of _crossoverProbabilities.
-            weightedArithmeticMeanCr;
+            weightedArithmeticMeanCr; // Store the updated value for later work in this operation.
 
         _differentialWeights[Position] = // Store this step's value in the selected entry of _differentialWeights.
-            weightedLehmerMeanF;
+            weightedLehmerMeanF; // Store the updated value for later work in this operation.
 
         Position++; // Advance the position after processing the current value.
 

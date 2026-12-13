@@ -63,6 +63,10 @@ foreach($entry in @($catalog.entries)) { # Process the current catalog entry bef
             '</div>' # Supply this markup fragment to the generated document.
         } # Finish the condition-dependent work before resuming the surrounding operation.
 
+    # The following notes describe lines inside the literal template.
+    # Markup line 1. Wrap the content associated with one catalog entry.
+    # Markup line 2. Label the following section in the document outline.
+    # Markup line 6. Display the stable catalog key alongside its description.
     $cards.Add(@"
 <div class="card">
 <h3>$(Html ([string]$entry.name)) <span class="badge">$(Html ([string]$entry.status))</span></h3>
@@ -85,6 +89,40 @@ foreach($reference in @($catalog.references)) { # Handle each entry in the suppl
         "</code>") # Supply this markup fragment to the generated document.
 } # Finish the per-entry work before advancing the enumeration.
 
+# The following notes describe lines inside the literal template.
+# Markup line 1. Select standards-mode HTML rendering.
+# Markup line 2. Declare the root element and the generated document language.
+# Markup line 3. Begin the metadata and dependency declarations.
+# Markup line 4. Declare the character encoding used for citations and formulas.
+# Markup line 5. Scale the page for the reader's device width.
+# Markup line 7. Load the documentation site's shared presentation rules.
+# Markup line 8. Begin the page-level renderer setup.
+# Markup line 9. Configure the delimiters the renderer recognizes as inline mathematics.
+# Markup line 10. Finish the renderer setup before rendering the content.
+# Markup line 11. Load the formula renderer without blocking parsing of the page.
+# Markup line 12. Finish the document metadata before the visible page.
+# Markup line 13. Begin the visible page.
+# Markup line 14. Group site identity and navigation at the top of the page.
+# Markup line 15. Provide the branded link back to the documentation home page.
+# Markup line 16. Group the links used to navigate the documentation site.
+# Markup line 17. Provide this destination as a navigation link.
+# Markup line 18. Provide this destination as a navigation link.
+# Markup line 19. Provide this destination as a navigation link.
+# Markup line 20. Provide this destination as a navigation link.
+# Markup line 21. Provide this destination as a navigation link.
+# Markup line 22. Close the navigation link group.
+# Markup line 23. Close the header wrapper before the primary content.
+# Markup line 24. Begin the primary documentation content.
+# Markup line 25. Label the following section in the document outline.
+# Markup line 27. Lay out the generated cards in the site grid.
+# Markup line 28. Place the prepared component cards into the page in their existing order.
+# Markup line 30. Begin a visually grouped documentation section.
+# Markup line 31. Label the following section in the document outline.
+# Markup line 34. Begin a visually grouped documentation section.
+# Markup line 35. Label the following section in the document outline.
+# Markup line 38. Finish the main documentation sections.
+# Markup line 39. Add the shared site attribution after the documentation content.
+# Markup line 40. Close the visible page after its content has been emitted.
 $page = @"
 <!doctype html>
 <html lang="en">
@@ -145,6 +183,10 @@ $homeContent = # Hold the home page text while updating its navigation.
         $homePath, # Pass this argument to ReadAllText as part of the current transformation.
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 
+# The following notes describe lines inside the literal template.
+# Markup line 1. Wrap the content associated with one catalog entry.
+# Markup line 2. Label the following section in the document outline.
+# Markup line 4. Display the stable catalog key alongside its description.
 $homeCard = @"
 <div class="card">
 <h3><a href="components/advanced-genetic-algorithm-operators.html">Advanced Genetic Algorithm Operators</a></h3>

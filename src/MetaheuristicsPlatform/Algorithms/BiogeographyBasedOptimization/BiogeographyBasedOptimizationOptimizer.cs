@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Algorithms.BiogeographyBasedOptimization; // Ke
 
 /// <summary>Implements Biogeography-Based Optimization for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous derivative-free optimization using rank-based immigration, emigration, mutation and elitism</remarks>
-public sealed class BiogeographyBasedOptimizationOptimizer :
+public sealed class BiogeographyBasedOptimizationOptimizer : // Keep the state and operations for BiogeographyBasedOptimizationOptimizer together.
     IMetaheuristic<double[], BiogeographyBasedOptimizationParameters> // Provide the IMetaheuristic<double[], BiogeographyBasedOptimizationParameters> contract through this implementation.
 { // Keep the implementation and owned state for BiogeographyBasedOptimizationOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -202,7 +202,7 @@ public sealed class BiogeographyBasedOptimizationOptimizer :
                 RequireFinite(objectives[i]); // Validate the current objective before it can affect ranking or selection.
 
                 state = state with // Update the current algorithm state for the current search step.
-                {
+                { // Select the fields overridden in the next snapshot.
                     MigrationEvents = migrationEvents, // Set the constructed object's migration events before using it.
                     MutationEvents = mutationEvents // Set the constructed object's mutation events before using it.
                 }; // Complete the initialized value before exposing it to subsequent work.
@@ -241,7 +241,7 @@ public sealed class BiogeographyBasedOptimizationOptimizer :
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
     } // End the run after its result or stopping path has been resolved.
 
-    private static int[] Rank(
+    private static int[] Rank( // Expose the result of rank through the int[] contract.
         ReadOnlySpan<double> values, // Use the coordinate values supplied by the caller.
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     { // Prepare the local state needed to produce the result of Rank.
@@ -268,7 +268,7 @@ public sealed class BiogeographyBasedOptimizationOptimizer :
         return order; // Pass the resulting order back to the caller.
     } // End Rank after resolving its result or failure path.
 
-    private static double[][] ClonePopulation(
+    private static double[][] ClonePopulation( // Expose the result of clone population through the double[][] contract.
         double[][] population) // Use the parent population supplied by the caller.
     { // Prepare the local state needed to produce the result of ClonePopulation.
         var clone = // Keep the clone local to the operation that uses it below.
@@ -280,7 +280,7 @@ public sealed class BiogeographyBasedOptimizationOptimizer :
         return clone; // Pass the resulting clone back to the caller.
     } // End ClonePopulation after resolving its result or failure path.
 
-    private static int Roulette(
+    private static int Roulette( // Expose the result of roulette through the int contract.
         ReadOnlySpan<double> weights, // Use the configured weight data supplied by the caller.
         IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         int excludedIndex) // Use the caller's excluded index to scope this operation.
@@ -295,7 +295,7 @@ public sealed class BiogeographyBasedOptimizationOptimizer :
 
         if (!(total > 0.0) || !double.IsFinite(total)) // Take this branch when any of the stated alternatives holds.
         { // Handle the relevant numerical validity case before proceeding.
-            int fallback;
+            int fallback; // Reserve the local fallback for the value established below.
 
             do // Run the search or sampling step once before checking whether it must repeat.
             { // Attempt the work before checking whether another pass is needed.
@@ -320,20 +320,20 @@ public sealed class BiogeographyBasedOptimizationOptimizer :
             cumulative += weights[i]; // Accumulate this contribution in the cumulative.
 
             if (threshold <= cumulative) // Enter this case when the value reaches the lower side of the comparison boundary.
-                return i;
+                return i; // Return the i established by this path.
         } // Finish the current indexed update before advancing i.
 
         for (int i = weights.Length - 1; i >= 0; i--) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
             if (i != excludedIndex) // Handle the case where the compared values differ.
-                return i;
+                return i; // Return the i established by this path.
         } // Finish the current indexed update before advancing i.
 
         throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
             "BBO source selection failed."); // Supply this fixed value at argument 1 of InvalidOperationException.
     } // End Roulette after resolving its result or failure path.
 
-    private static double[] BuildEquilibriumSpeciesProbabilities(
+    private static double[] BuildEquilibriumSpeciesProbabilities( // Expose the result of build equilibrium species probabilities through the double[] contract.
         int populationSize, // Use the number of active candidates rather than the allocated population capacity.
         double maximumImmigration, // Receive the maximum immigration through the double contract.
         double maximumEmigration) // Receive the maximum emigration through the double contract.
@@ -384,7 +384,7 @@ public sealed class BiogeographyBasedOptimizationOptimizer :
         return probabilities; // Pass the resulting probabilities back to the caller.
     } // End BuildEquilibriumSpeciesProbabilities after resolving its result or failure path.
 
-    private static double BestObjective(
+    private static double BestObjective( // Expose the result of best objective through the double contract.
         ReadOnlySpan<double> values, // Use the coordinate values supplied by the caller.
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     { // Prepare the local state needed to produce the result of BestObjective.

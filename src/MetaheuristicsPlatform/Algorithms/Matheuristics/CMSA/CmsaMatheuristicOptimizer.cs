@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.Matheuristics.CMSA; // Keep the foll
 
 /// <summary>Implements Construct, Merge, Solve &amp; Adapt for the platform.</summary>
 /// <remarks>Catalog applicability: Component-based combinatorial optimization where candidate solutions identify active binary components and a reduced instance can be solved exactly.</remarks>
-public sealed class CmsaMatheuristicOptimizer :
+public sealed class CmsaMatheuristicOptimizer : // Keep the state and operations for CmsaMatheuristicOptimizer together.
     IExactRepairMatheuristicOptimizer<CmsaMatheuristicParameters> // Provide the IExactRepairMatheuristicOptimizer<CmsaMatheuristicParameters> contract through this implementation.
 { // Keep the implementation and owned state for CmsaMatheuristicOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -68,7 +68,7 @@ public sealed class CmsaMatheuristicOptimizer :
         List<string> trace = new(parameters.MaximumIterations); // Reserve room for the recorded action trace using the configured iteration limit.
         Dictionary<int, int> ages = new(); // Keep the ages local to the operation that uses it below.
 
-        int iteration;
+        int iteration; // Reserve the local iteration for the value established below.
         for (iteration = 0; iteration < parameters.MaximumIterations; iteration++) // Index this pass using the configured iteration limit as its boundary.
         { // Enter the local work for Optimize.
             HashSet<int> components = new(); // Keep the components local to the operation that uses it below.
@@ -86,7 +86,7 @@ public sealed class CmsaMatheuristicOptimizer :
                         random); // Use the caller's random stream when building the requested state or component.
 
                 foreach (int active in // Process each active from the supplied sequence.
-                    ExactRepairToolkit.ActiveBinaryIndices(
+                    ExactRepairToolkit.ActiveBinaryIndices( // Supply the final input to ActiveBinaryIndices before using its outcome.
                         domain, // Supply domain as input 1 to ActiveBinaryIndices.
                         sample)) // Supply sample as input 2 to ActiveBinaryIndices.
                     components.Add(active); // Retain the supplied entry in the destination collection.
@@ -107,7 +107,7 @@ public sealed class CmsaMatheuristicOptimizer :
 
             HashSet<int> used = new(); // Keep the used local to the operation that uses it below.
 
-            if (exactResult.HasSolution)
+            if (exactResult.HasSolution) // Use the completed condition to select whether this branch may proceed.
             { // Keep the work that depends on this condition within the guarded path.
                 MatheuristicPoint candidate = // Keep the candidate local to the operation that uses it below.
                     exactResult.Point ?? // Provide the initial value for the candidate.
@@ -115,7 +115,7 @@ public sealed class CmsaMatheuristicOptimizer :
                         "CMSA exact solve returned no point."); // Supply this fixed value at argument 1 of InvalidOperationException.
 
                 foreach (int active in // Process each active from the supplied sequence.
-                    ExactRepairToolkit.ActiveBinaryIndices(
+                    ExactRepairToolkit.ActiveBinaryIndices( // Supply the final input to ActiveBinaryIndices before using its outcome.
                         domain, // Supply domain as input 1 to ActiveBinaryIndices.
                         candidate)) // Pass the candidate solution to ActiveBinaryIndices.
                     used.Add(active); // Retain the supplied entry in the destination collection.
@@ -162,10 +162,10 @@ public sealed class CmsaMatheuristicOptimizer :
         int[] expired = // Keep the expired local to the operation that uses it below.
             ages.Where( // Compute expired from the inputs supplied in the following call.
                     pair => // Supply a callback that the enclosing operation invokes with its current input.
-                        pair.Value > maximumAge)
+                        pair.Value > maximumAge) // Finish passing the inputs required by this operation.
                 .Select( // Project each input entry to the form consumed by the next stage.
                     pair => // Supply a callback that the enclosing operation invokes with its current input.
-                        pair.Key)
+                        pair.Key) // Finish passing the inputs required by this operation.
                 .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
         foreach (int component in expired) // Process each component from the supplied sequence.

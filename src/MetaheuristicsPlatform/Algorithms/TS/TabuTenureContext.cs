@@ -3,7 +3,7 @@ namespace MetaheuristicsPlatform.Algorithms.TS; // Keep tabu search policies and
 /// <summary>
 /// Runtime information supplied to a tabu-tenure policy after a move is selected.
 /// </summary>
-public readonly struct TabuTenureContext
+public readonly struct TabuTenureContext // Carry the values associated with TabuTenureContext in a value type.
 { // Keep the implementation and owned state for TabuTenureContext within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="iteration">Search iteration associated with the observation.</param>

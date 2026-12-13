@@ -18,5 +18,5 @@ public enum BatAlgorithmPhase // Identifies the algorithm phase reported by a se
 /// <param name="AcceptedMoves">Number of moves accepted in the iteration.</param>
 /// <param name="MeanLoudness">Mean loudness reported for the bat population.</param>
 /// <param name="IterationBestFitness">Best fitness recorded for this iteration, when available.</param>
-public readonly record struct BatAlgorithmState(
+public readonly record struct BatAlgorithmState( // Keep the supplied values together in the BatAlgorithmState record.
     int Iteration, BatAlgorithmPhase Phase, int PopulationSize, int AcceptedMoves, double MeanLoudness, double? IterationBestFitness); // Iteration index recorded at the checkpoint.

@@ -90,55 +90,55 @@ public class MissingConstructiveBenchmarks // Keep the benchmark operation with 
         MaximumIterations = 16 // Bound the number of search updates this fixture can run.
     }; // Keep the completed fixture settings together as one input.
 
-    [Benchmark(Description = "grasp-feo-resende-1995")]
-    public OptimizationResult<int> Grasp() =>
+    [Benchmark(Description = "grasp-feo-resende-1995")] // Register this operation as a measured workload.
+    public OptimizationResult<int> Grasp() => // Expose the result of grasp through the OptimizationResult<int> contract.
         _grasp.Optimize(Problem, _graspParameters, Cloner, Stop, Options); // Run the configured optimizer against the supplied problem.
 
-    [Benchmark(Description = "reactive-grasp-prais-ribeiro-2000")]
-    public OptimizationResult<int> ReactiveGrasp() =>
+    [Benchmark(Description = "reactive-grasp-prais-ribeiro-2000")] // Register this operation as a measured workload.
+    public OptimizationResult<int> ReactiveGrasp() => // Expose the result of reactive grasp through the OptimizationResult<int> contract.
         _reactive.Optimize(Problem, _reactiveParameters, Cloner, Stop, Options); // Run the configured optimizer against the supplied problem.
 
-    [Benchmark(Description = "grasp-path-relinking")]
-    public OptimizationResult<int> GraspPathRelinking() =>
+    [Benchmark(Description = "grasp-path-relinking")] // Register this operation as a measured workload.
+    public OptimizationResult<int> GraspPathRelinking() => // Expose the result of grasp path relinking through the OptimizationResult<int> contract.
         _relinking.Optimize(Problem, _relinkingParameters, Cloner, Stop, Options); // Run the configured optimizer against the supplied problem.
 
-    [Benchmark(Description = "scatter-search-marti-laguna-glover-2006")]
-    public OptimizationResult<int> ScatterSearch() =>
+    [Benchmark(Description = "scatter-search-marti-laguna-glover-2006")] // Register this operation as a measured workload.
+    public OptimizationResult<int> ScatterSearch() => // Expose the result of scatter search through the OptimizationResult<int> contract.
         _scatter.Optimize(Problem, _scatterParameters, Cloner, Stop, Options); // Run the configured optimizer against the supplied problem.
 
-    [Benchmark(Description = "iterated-greedy-ruiz-stutzle-2007")]
-    public OptimizationResult<int> IteratedGreedy() =>
+    [Benchmark(Description = "iterated-greedy-ruiz-stutzle-2007")] // Register this operation as a measured workload.
+    public OptimizationResult<int> IteratedGreedy() => // Expose the result of iterated greedy through the OptimizationResult<int> contract.
         _iterated.Optimize(Problem, _iteratedParameters, Cloner, Stop, Options); // Run the configured optimizer against the supplied problem.
 
-    private static int Hamming(int left, int right) => BitOperations.PopCount((uint)(left ^ right));
+    private static int Hamming(int left, int right) => BitOperations.PopCount((uint)(left ^ right)); // Expose the result of hamming through the int contract.
 
-    private static int RandomSubset(IRandomSource random) => CompleteFromMask(ItemMask, random);
+    private static int RandomSubset(IRandomSource random) => CompleteFromMask(ItemMask, random); // Expose the result of random subset through the int contract.
 
-    private static int CompleteFromMask(int pool, IRandomSource random)
+    private static int CompleteFromMask(int pool, IRandomSource random) // Expose the result of complete from mask through the int contract.
     { // Resolve the final state and accounting for this operation.
         int subset = 0; // Keep the subset local to the operation that uses it below.
         while (BitOperations.PopCount((uint)subset) < SelectionSize) // Recheck the continuation condition before performing another pass.
         { // Perform one pass while the loop condition still permits progress.
             int bit = PickBit(pool, random); // Keep the bit local to the operation that uses it below.
-            subset |= bit;
-            pool ^= bit;
+            subset |= bit; // Store the updated value for later work in this operation.
+            pool ^= bit; // Store the updated value for later work in this operation.
         } // Return to the condition before attempting another pass.
 
         return subset; // Pass the resulting subset back to the caller.
     } // Finish publication of this operation's outcome.
 
-    private static int PickBit(int mask, IRandomSource random)
+    private static int PickBit(int mask, IRandomSource random) // Expose the result of pick bit through the int contract.
     { // Prepare the local state needed to produce the result of PickBit.
         int index = random.NextInt32(BitOperations.PopCount((uint)mask)); // Keep the index local to the operation that uses it below.
         for (int i = 0; i < index; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
-            mask &= mask - 1;
+            mask &= mask - 1; // Store the updated value for later work in this operation.
         } // Finish the current indexed update before advancing i.
 
-        return mask & -mask;
+        return mask & -mask; // Return the result of this expression to the caller.
     } // End PickBit after resolving its result or failure path.
 
-    private static int GreedyComplete(int partial)
+    private static int GreedyComplete(int partial) // Expose the result of greedy complete through the int contract.
     { // Prepare the local state needed to produce the result of GreedyComplete.
         while (BitOperations.PopCount((uint)partial) < SelectionSize) // Recheck the continuation condition before performing another pass.
         { // Perform one pass while the loop condition still permits progress.
@@ -155,28 +155,28 @@ public class MissingConstructiveBenchmarks // Keep the benchmark operation with 
                 } // Rejoin the enclosing operation after handling this condition.
             } // Return to the condition before attempting another pass.
 
-            partial |= bestBit;
+            partial |= bestBit; // Store the updated value for later work in this operation.
         } // Return to the condition before attempting another pass.
 
         return partial; // Pass the resulting partial back to the caller.
     } // End GreedyComplete after resolving its result or failure path.
 
-    private static int DestroySubset(
+    private static int DestroySubset( // Expose the result of destroy subset through the int contract.
         ref int subset, int destructionSize, IOptimizationProblem<int> problem, IRandomSource random) // Receive the subset through the int contract.
     { // Prepare the local state needed to produce the result of DestroySubset.
         for (int i = 0; i < destructionSize; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
-            subset ^= PickBit(subset, random);
+            subset ^= PickBit(subset, random); // Store the updated value for later work in this operation.
         } // Finish the current indexed update before advancing i.
 
         return destructionSize; // Pass the resulting destruction size back to the caller.
     } // End DestroySubset after resolving its result or failure path.
 
-    private static void ReconstructSubset(
+    private static void ReconstructSubset( // Perform reconstruct subset using the supplied inputs.
         ref int subset, in int removedCount, IOptimizationProblem<int> problem, IRandomSource random) => // Receive the subset through the int contract.
         subset = GreedyComplete(subset); // Replace the subset with the value returned by GreedyComplete.
 
-    private sealed class SubsetProblem : IOptimizationProblem<int>
+    private sealed class SubsetProblem : IOptimizationProblem<int> // Provide the IOptimizationProblem<int> contract through SubsetProblem.
     { // Keep scenario setup and checks for SubsetProblem together.
         public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
 
@@ -190,7 +190,7 @@ public class MissingConstructiveBenchmarks // Keep the benchmark operation with 
             return Cost(subset); // Return the result produced by Cost directly to the caller.
         } // End Evaluate after resolving its result or failure path.
 
-        public static int Cost(int subset)
+        public static int Cost(int subset) // Expose the result of cost through the int contract.
         { // Prepare the local state needed to produce the result of Cost.
             // Adjacent choices interact, so the greedy scores depend on the partial subset.
             int cost = 1 + 7 * BitOperations.PopCount((uint)(subset & (subset >> 1))); // Keep the cost local to the operation that uses it below.
@@ -205,46 +205,46 @@ public class MissingConstructiveBenchmarks // Keep the benchmark operation with 
         } // End Cost after resolving its result or failure path.
     } // End the fixture scope for SubsetProblem.
 
-    private sealed class SubsetConstruction : IGraspConstructionModel<int, int, BitEnumerator>
+    private sealed class SubsetConstruction : IGraspConstructionModel<int, int, BitEnumerator> // Provide the IGraspConstructionModel<int, int, BitEnumerator> contract through SubsetConstruction.
     { // Keep scenario setup and checks for SubsetConstruction together.
         public GraspGreedyScoreSense GreedyScoreSense => GraspGreedyScoreSense.Minimize; // Expose the greedy score sense through this member.
 
         public int CreateInitialSolution(IOptimizationProblem<int> problem, IRandomSource random) => 0; // Construct the initial solution consumed by the caller.
 
-        public bool IsComplete(in int solution, IOptimizationProblem<int> problem) =>
+        public bool IsComplete(in int solution, IOptimizationProblem<int> problem) => // Expose the result of is complete through the bool contract.
             BitOperations.PopCount((uint)solution) == SelectionSize; // Produce the result of IsComplete from this expression.
 
-        public BitEnumerator GetCandidateEnumerator(in int solution, IOptimizationProblem<int> problem) =>
+        public BitEnumerator GetCandidateEnumerator(in int solution, IOptimizationProblem<int> problem) => // Expose the result of get candidate enumerator through the BitEnumerator contract.
             new(ItemMask ^ solution); // Produce the result of GetCandidateEnumerator from this expression.
 
-        public double EvaluateGreedyScore(in int solution, in int candidate, IOptimizationProblem<int> problem) =>
+        public double EvaluateGreedyScore(in int solution, in int candidate, IOptimizationProblem<int> problem) => // Expose the result of evaluate greedy score through the double contract.
             SubsetProblem.Cost(solution | candidate); // Produce the result of EvaluateGreedyScore from this expression.
 
-        public void ApplyCandidate(ref int solution, in int candidate, IOptimizationProblem<int> problem) =>
+        public void ApplyCandidate(ref int solution, in int candidate, IOptimizationProblem<int> problem) => // Perform apply candidate using the supplied inputs.
             solution |= candidate; // Produce the result of ApplyCandidate from this expression.
     } // End the fixture scope for SubsetConstruction.
 
-    private struct BitEnumerator(int available) : IGraspCandidateEnumerator<int>
+    private struct BitEnumerator(int available) : IGraspCandidateEnumerator<int> // Provide the IGraspCandidateEnumerator<int> contract through BitEnumerator.
     { // Keep scenario setup and checks for BitEnumerator together.
         private int _available = available; // Retain the fixture's available for use across its operations.
 
-        public bool MoveNext(out int bit)
+        public bool MoveNext(out int bit) // Expose the result of move next through the bool contract.
         { // Prepare the local state needed to produce the result of MoveNext.
             bit = _available & -_available; // Set the bit for later work on this path.
-            _available ^= bit;
+            _available ^= bit; // Store the updated value for later work in this operation.
             return bit != 0; // Use the comparison outcome as the method's result.
         } // End MoveNext after resolving its result or failure path.
     } // End the fixture scope for BitEnumerator.
 
-    private struct ExchangeEnumerator(int removals, int additions) : INeighborhoodEnumerator<int>
+    private struct ExchangeEnumerator(int removals, int additions) : INeighborhoodEnumerator<int> // Provide the INeighborhoodEnumerator<int> contract through ExchangeEnumerator.
     { // Keep scenario setup and checks for ExchangeEnumerator together.
         private BitEnumerator _removals = new(removals); // Retain the fixture's removals for use across its operations.
         private BitEnumerator _additions; // Retain the fixture's additions for use across its operations.
         private int _removed; // Retain the fixture's removed for use across its operations.
 
-        public bool MoveNext(out int move)
+        public bool MoveNext(out int move) // Expose the result of move next through the bool contract.
         { // Prepare the local state needed to produce the result of MoveNext.
-            int added;
+            int added; // Reserve the local added for the value established below.
             while (!_additions.MoveNext(out added)) // Recheck the continuation condition before performing another pass.
             { // Perform one pass while the loop condition still permits progress.
                 if (!_removals.MoveNext(out _removed)) // Handle the case rejected by the predicate.
@@ -261,27 +261,27 @@ public class MissingConstructiveBenchmarks // Keep the benchmark operation with 
         } // End MoveNext after resolving its result or failure path.
     } // End the fixture scope for ExchangeEnumerator.
 
-    private sealed class ExchangeNeighborhood :
+    private sealed class ExchangeNeighborhood : // Keep the fixture inputs and operations supplied by ExchangeNeighborhood together.
         IEnumeratedNeighborhood<int, int, ExchangeEnumerator>, // Provide the IEnumeratedNeighborhood<int, int, ExchangeEnumerator> contract through this implementation.
         IPathRelinkingNeighborhood<int, int, ExchangeEnumerator>, // Provide the IPathRelinkingNeighborhood<int, int, ExchangeEnumerator> contract through this implementation.
         IPathRelinkingDistance<int> // Provide the IPathRelinkingDistance<int> contract through this implementation.
     { // Keep scenario setup and checks for ExchangeNeighborhood together.
-        public ExchangeEnumerator GetEnumerator(in int solution) =>
+        public ExchangeEnumerator GetEnumerator(in int solution) => // Expose the result of get enumerator through the ExchangeEnumerator contract.
             new(solution, ItemMask ^ solution); // Produce the result of GetEnumerator from this expression.
 
-        public ExchangeEnumerator GetEnumerator(in int current, in int guiding, IOptimizationProblem<int> problem) =>
+        public ExchangeEnumerator GetEnumerator(in int current, in int guiding, IOptimizationProblem<int> problem) => // Expose the result of get enumerator through the ExchangeEnumerator contract.
             new(current & ~guiding, guiding & ~current); // Produce the result of GetEnumerator from this expression.
 
-        public int GetDistance(in int first, in int second, IOptimizationProblem<int> problem) =>
+        public int GetDistance(in int first, in int second, IOptimizationProblem<int> problem) => // Expose the result of get distance through the int contract.
             Hamming(first, second); // Produce the result of GetDistance from this expression.
     } // End the fixture scope for ExchangeNeighborhood.
 
-    private sealed class ExchangeOperator : IReversibleMoveOperator<int, int, int>
+    private sealed class ExchangeOperator : IReversibleMoveOperator<int, int, int> // Provide the IReversibleMoveOperator<int, int, int> contract through ExchangeOperator.
     { // Keep scenario setup and checks for ExchangeOperator together.
-        public int CaptureUndo(in int solution, in int move) => solution;
+        public int CaptureUndo(in int solution, in int move) => solution; // Expose the result of capture undo through the int contract.
 
-        public void Apply(ref int solution, in int move) => solution ^= move;
+        public void Apply(ref int solution, in int move) => solution ^= move; // Apply the selected operation to the supplied candidate or search state.
 
-        public void Undo(ref int solution, in int move, in int undo) => solution = undo;
+        public void Undo(ref int solution, in int move, in int undo) => solution = undo; // Restore the state associated with the earlier change using the supplied undo information.
     } // End the fixture scope for ExchangeOperator.
 } // End the fixture scope for MissingConstructiveBenchmarks.

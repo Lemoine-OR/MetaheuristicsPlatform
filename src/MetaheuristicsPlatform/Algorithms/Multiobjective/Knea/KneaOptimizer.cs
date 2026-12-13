@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Knea; // Keep the fol
 
 /// <summary>Implements Knee Point Driven Evolutionary Algorithm for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous native multiobjective Pareto optimization</remarks>
-public sealed class KneaOptimizer :
+public sealed class KneaOptimizer : // Keep the state and operations for KneaOptimizer together.
     IMultiobjectiveOptimizer<KneaParameters> // Provide the IMultiobjectiveOptimizer<KneaParameters> contract through this implementation.
 { // Keep the implementation and owned state for KneaOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -141,7 +141,7 @@ public sealed class KneaOptimizer :
             seed); // Pass the seed controlling the stochastic sequence to MultiobjectiveOptimizationResult.
     } // End the run after its result or stopping path has been resolved.
 
-    private static List<MoCandidate> EnvironmentalSelection(
+    private static List<MoCandidate> EnvironmentalSelection( // Expose the result of environmental selection through the List<MoCandidate> contract.
         IReadOnlyList<MoCandidate> candidates, // Receive the candidates through the IReadOnlyList<MoCandidate> contract.
         int size, // Receive the size through the int contract.
         int neighbors, // Receive the neighbors through the int contract.
@@ -175,7 +175,7 @@ public sealed class KneaOptimizer :
                     .ThenByDescending(candidate => candidate.Crowding) // Read or invoke the then by descending member on the value produced above.
                     .Take(size - selected.Count)); // Restrict the sequence to the requested number of leading entries.
 
-            break;
+            break; // Leave the current loop or selector after resolving this case.
         } // Finish the current front before advancing the sequence.
 
         return selected // Return the result produced by ToList directly to the caller.
@@ -183,7 +183,7 @@ public sealed class KneaOptimizer :
             .ToList(); // Materialize the sequence for stable indexed access or local changes.
     } // End EnvironmentalSelection after resolving its result or failure path.
 
-    private static void AssignKneeFitness(
+    private static void AssignKneeFitness( // Perform assign knee fitness using the supplied inputs.
         IReadOnlyList<MoCandidate> candidates, // Receive the candidates through the IReadOnlyList<MoCandidate> contract.
         int neighbors, // Receive the neighbors through the int contract.
         double preference, // Receive the preference through the double contract.
@@ -197,7 +197,7 @@ public sealed class KneaOptimizer :
             candidates // Use the result of ToArray as the normalized for subsequent work.
                 .Select( // Project each input entry to the form consumed by the next stage.
                     candidate => // Use the candidate solution supplied by the caller.
-                        MultiobjectiveAdvancedToolkit.NormalizeObjectives(
+                        MultiobjectiveAdvancedToolkit.NormalizeObjectives( // Supply the final input to NormalizeObjectives before using its outcome.
                             candidate, // Pass the candidate solution to NormalizeObjectives.
                             candidates, // Supply candidates as input 2 to NormalizeObjectives.
                             senses)) // Pass the directions for the objective coordinates to NormalizeObjectives.
@@ -220,7 +220,7 @@ public sealed class KneaOptimizer :
                     .Where(index => index != i) // Keep only entries that satisfy the specified predicate.
                     .OrderBy( // Apply the stated ordering key to the sequence.
                         index => // Supply a callback that the enclosing operation invokes with its current input.
-                            Euclidean(
+                            Euclidean( // Supply the final input to Euclidean before using its outcome.
                                 normalized[i], // Pass the selected entry from normalized to Euclidean.
                                 normalized[index])) // Pass the selected entry from normalized to Euclidean.
                     .Take(neighborCount) // Restrict the sequence to the requested number of leading entries.
@@ -266,7 +266,7 @@ public sealed class KneaOptimizer :
         } // Finish the current indexed update before advancing i.
     } // Return control to the caller after AssignKneeFitness completes.
 
-    private static double Euclidean(
+    private static double Euclidean( // Expose the result of euclidean through the double contract.
         ReadOnlySpan<double> first, // Receive the first through the ReadOnlySpan<double> contract.
         ReadOnlySpan<double> second) // Receive the second through the ReadOnlySpan<double> contract.
     { // Prepare the local state needed to produce the result of Euclidean.

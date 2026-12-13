@@ -148,7 +148,7 @@ foreach ($algorithm in @($catalog.algorithms)) { # Process the current algorithm
     $expectedHref = # Set the expected href for the operations that follow.
         '../api/' + $doxygenFile # Compute the value assigned to the expected href.
 
-    if (-not $html.Contains('class="science-link"') -or
+    if (-not $html.Contains('class="science-link"') -or # Check the presence of the expected marker in the selected input.
         -not $html.Contains('href="' + $expectedHref + '"')) { # Allow this alternative to satisfy the check.
         throw "Rendered portal quality: '$($algorithm.id)' is missing its canonical scientific-documentation link." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
@@ -164,41 +164,41 @@ foreach ($algorithm in @($catalog.algorithms)) { # Process the current algorithm
 } # Complete the work for the current algorithm descriptor before moving to the next item.
 
 $componentChecks = @( # Set the component checks for the operations that follow.
-    @{
+    @{ # Collect the named fields for the record or options supplied below.
         catalog = "docs\sa-cooling-catalog.json" # Supply the catalog field for the record or options passed downstream.
         page = "components\simulated-annealing-cooling-schedules.html" # Supply the page field for the record or options passed downstream.
     },
-    @{
+    @{ # Collect the named fields for the record or options supplied below.
         catalog = "docs\threshold-accepting-schedule-catalog.json" # Supply the catalog field for the record or options passed downstream.
         page = "components\threshold-accepting-schedules.html" # Supply the page field for the record or options passed downstream.
-    },    @{
+    },    @{ # Collect the named fields for the record or options supplied below.
         catalog = "docs\acceptance-based-trajectory-catalog.json" # Supply the catalog field for the record or options passed downstream.
         page = "components\acceptance-based-trajectory-methods.html" # Supply the page field for the record or options passed downstream.
-    },    @{
+    },    @{ # Collect the named fields for the record or options supplied below.
         catalog = "docs\ts-memory-control-catalog.json" # Supply the catalog field for the record or options passed downstream.
         page = "components\tabu-search-memory-control-strategies.html" # Supply the page field for the record or options passed downstream.
     },
-    @{
+    @{ # Collect the named fields for the record or options supplied below.
         catalog = "docs\advanced-iterated-greedy-catalog.json" # Supply the catalog field for the record or options passed downstream.
         page = "components\advanced-iterated-greedy-strategies.html" # Supply the page field for the record or options passed downstream.
     },
-    @{
+    @{ # Collect the named fields for the record or options supplied below.
         catalog = "docs\advanced-scatter-search-catalog.json" # Supply the catalog field for the record or options passed downstream.
         page = "components\advanced-scatter-search-strategies.html" # Supply the page field for the record or options passed downstream.
     },
-    @{
+    @{ # Collect the named fields for the record or options supplied below.
         catalog = "docs\advanced-genetic-algorithm-catalog.json" # Supply the catalog field for the record or options passed downstream.
         page = "components\advanced-genetic-algorithm-operators.html" # Supply the page field for the record or options passed downstream.
     },
-    @{
+    @{ # Collect the named fields for the record or options supplied below.
         catalog = "docs\memetic-algorithm-catalog.json" # Supply the catalog field for the record or options passed downstream.
         page = "components\memetic-algorithm-components.html" # Supply the page field for the record or options passed downstream.
     },
-    @{
+    @{ # Collect the named fields for the record or options supplied below.
         catalog = "docs\advanced-ant-colony-optimization-catalog.json" # Supply the catalog field for the record or options passed downstream.
         page = "components\advanced-ant-colony-optimization.html" # Supply the page field for the record or options passed downstream.
     },
-    @{
+    @{ # Collect the named fields for the record or options supplied below.
         catalog = "docs\cma-es-component-catalog.json" # Supply the catalog field for the record or options passed downstream.
         page = "components\cma-es-components.html" # Supply the page field for the record or options passed downstream.
     } # Finish the mapping of field names to values before publishing this record or option set.
@@ -238,7 +238,7 @@ foreach ($check in $componentChecks) { # Handle each entry in the supplied colle
             } # Finish producing the outcome of this selected case.
 
             "prose" {
-                if (-not $componentHtml.Contains('<div class="formula-note">') -or
+                if (-not $componentHtml.Contains('<div class="formula-note">') -or # Check the presence of the expected marker in the selected input.
                     -not $componentHtml.Contains($encoded)) { # Allow this alternative to satisfy the check.
                     throw "Rendered portal quality: component '$($entry.id)' prose model is missing." # Report the missing marker so the affected input can be identified.
                 } # Continue only after the expected content has been found.
@@ -258,14 +258,14 @@ foreach ($check in $componentChecks) { # Handle each entry in the supplied colle
             default {
                 throw "Rendered portal quality: unsupported formulaMode '$($entry.formulaMode)' for '$($entry.id)'."
             } # Finish producing the outcome of this selected case.
-        }
+        } # Complete the work in this scope before continuing the enclosing operation.
     } # Complete the work for the current catalog entry before moving to the next item.
 } # Finish the per-entry work before advancing the enumeration.
 
 $thresholdAcceptingPortal = # Set the threshold accepting portal for the operations that follow.
     Read-Utf8Path (Join-Path $Site "algorithms\threshold-accepting-dueck-scheuer-1990.html") # Compute the value assigned to the threshold accepting portal.
 
-if (-not $thresholdAcceptingPortal.Contains(
+if (-not $thresholdAcceptingPortal.Contains( # Check the presence of the expected marker in the selected input.
     '../components/threshold-accepting-schedules.html')) { # Identify the source or generated artifact consumed by this operation.
     throw "Rendered portal quality: Threshold Accepting portal page is missing the schedule-catalog link." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.
@@ -276,7 +276,7 @@ $thresholdAcceptingDoxygen = # Set the threshold accepting doxygen for the opera
 if (-not (Test-Path -LiteralPath $thresholdAcceptingDoxygen)) { # Check that the required path exists before accessing it.
     throw "Rendered portal quality: canonical Threshold Accepting schedule Doxygen page is missing." # Report the missing path as a validation failure.
 } # Continue only after the required path has been found.
-foreach ($dueckAlgorithm in @(
+foreach ($dueckAlgorithm in @( # Gather the selected values as an array, even when there are zero or one results.
     "great-deluge-dueck-1993", # Keep this text entry in the order expected by its consumer.
     "record-to-record-travel-dueck-1993", # Keep this text entry in the order expected by its consumer.
     "late-acceptance-hill-climbing-burke-bykov-2017", # Keep this text entry in the order expected by its consumer.
@@ -285,7 +285,7 @@ foreach ($dueckAlgorithm in @(
     $dueckPortal = # Set the dueck portal for the operations that follow.
         Read-Utf8Path (Join-Path $Site ("algorithms\" + $dueckAlgorithm + ".html")) # Compute the value assigned to the dueck portal.
 
-    if (-not $dueckPortal.Contains(
+    if (-not $dueckPortal.Contains( # Check the presence of the expected marker in the selected input.
         '../components/acceptance-based-trajectory-methods.html')) { # Identify the source or generated artifact consumed by this operation.
         throw "Rendered portal quality: '$dueckAlgorithm' is missing its acceptance-family link." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
@@ -328,7 +328,7 @@ foreach ($entry in @($pathRelinkingCatalog.reviewedDeferred)) { # Process the cu
     $encoded = # Set the encoded for the operations that follow.
         [System.Net.WebUtility]::HtmlEncode([string]$entry.formula) # Compute the value assigned to the encoded.
 
-    if (-not $pathRelinkingHtml.Contains('<div class="formula-note">') -or
+    if (-not $pathRelinkingHtml.Contains('<div class="formula-note">') -or # Check the presence of the expected marker in the selected input.
         -not $pathRelinkingHtml.Contains($encoded)) { # Allow this alternative to satisfy the check.
         throw "Rendered portal quality: Path Relinking component '$($entry.id)' prose model is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
@@ -348,7 +348,7 @@ foreach ($entry in @($pathRelinkingCatalog.reviewedDeferred)) { # Process the cu
 $graspPathRelinkingPortal = # Set the grasp path relinking portal for the operations that follow.
     Read-Utf8Path (Join-Path $Site "algorithms\grasp-path-relinking.html") # Compute the value assigned to the grasp path relinking portal.
 
-if (-not $graspPathRelinkingPortal.Contains(
+if (-not $graspPathRelinkingPortal.Contains( # Check the presence of the expected marker in the selected input.
     '../components/path-relinking-strategies.html')) { # Identify the source or generated artifact consumed by this operation.
     throw "Rendered portal quality: GRASP-PR portal page is missing the Advanced Path Relinking component link." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.
@@ -356,7 +356,7 @@ if (-not $graspPathRelinkingPortal.Contains(
 $geneticAlgorithmPortal = # Set the genetic algorithm portal for the operations that follow.
     Read-Utf8Path (Join-Path $Site "algorithms\genetic-algorithm-generational.html") # Compute the value assigned to the genetic algorithm portal.
 
-if (-not $geneticAlgorithmPortal.Contains(
+if (-not $geneticAlgorithmPortal.Contains( # Check the presence of the expected marker in the selected input.
     '../components/advanced-genetic-algorithm-operators.html')) { # Identify the source or generated artifact consumed by this operation.
     throw "Rendered portal quality: Generational GA portal page is missing the Advanced Genetic Algorithm operator link." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.
@@ -371,7 +371,7 @@ if (-not (Test-Path -LiteralPath $advancedGeneticDoxygen)) { # Check that the re
 $memeticAlgorithmPortal = # Set the memetic algorithm portal for the operations that follow.
     Read-Utf8Path (Join-Path $Site "algorithms\memetic-algorithm-moscato-1989.html") # Compute the value assigned to the memetic algorithm portal.
 
-if (-not $memeticAlgorithmPortal.Contains(
+if (-not $memeticAlgorithmPortal.Contains( # Check the presence of the expected marker in the selected input.
     '../components/memetic-algorithm-components.html')) { # Identify the source or generated artifact consumed by this operation.
     throw "Rendered portal quality: Memetic Algorithm portal page is missing the Memetic components link." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.
@@ -427,7 +427,7 @@ foreach ($apiPage in $apiHtmlFiles) { # Handle each entry in the supplied collec
 
             if ($src -match '(?i)/es5/es5/') { # Check the stated validation precondition.
                 throw ( # Stop before proceeding with invalid or incomplete inputs.
-                    "Rendered portal quality: Doxygen page '{0}' contains a duplicated MathJax /es5/es5/ path: {1}" -f
+                    "Rendered portal quality: Doxygen page '{0}' contains a duplicated MathJax /es5/es5/ path: {1}" -f # Fill the placeholders using the values supplied on the following lines.
                     $apiPage.Name,
                     $src)
             } # Continue only if this validation guard passes.
@@ -440,7 +440,7 @@ foreach ($apiPage in $apiHtmlFiles) { # Handle each entry in the supplied collec
 
         if (-not $validPinnedScript) { # Check the stated validation precondition.
             throw ( # Stop before proceeding with invalid or incomplete inputs.
-                "Rendered portal quality: Doxygen page '{0}' does not use an accepted pinned MathJax 3.2.2 CHTML bundle. Observed: {1}" -f
+                "Rendered portal quality: Doxygen page '{0}' does not use an accepted pinned MathJax 3.2.2 CHTML bundle. Observed: {1}" -f # Fill the placeholders using the values supplied on the following lines.
                 $apiPage.Name,
                 ($observedSources -join ', '))
         } # Continue only if this validation guard passes.
@@ -452,12 +452,12 @@ if ($mathJaxApiPages -eq 0) { # Check the stated validation precondition.
 } # Continue only if this validation guard passes.
 
 Write-Host ( # Emit the operation status to the runner log.
-    "Rendered portal quality validation passed: {0} algorithm pages, {1} algorithm formula blocks, {2} canonical API examples, {3} scientific links, {4} component math models, {5} prose composite models, {6} pinned-MathJax Doxygen pages." -f
+    "Rendered portal quality validation passed: {0} algorithm pages, {1} algorithm formula blocks, {2} canonical API examples, {3} scientific links, {4} component math models, {5} prose composite models, {6} pinned-MathJax Doxygen pages." -f # Fill the placeholders using the values supplied on the following lines.
     @($catalog.algorithms).Count,
     $checkedFormulaBlocks,
     $checkedApiExamples,
     $checkedScienceLinks,
     $componentMathBlocks,
     $componentProseModels,
-    $mathJaxApiPages
+    $mathJaxApiPages # Supply the mathJaxApiPages value to the operation started above.
 ) -ForegroundColor Green

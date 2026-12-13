@@ -13,7 +13,7 @@ namespace MetaheuristicsPlatform.Algorithms.SA; // Keep the following types in t
 /// temperature law.
 /// DOI: 10.1016/S0378-4371(96)00271-3.
 /// </remarks>
-public sealed class TsallisStarioloGeneralizedCoolingSchedule :
+public sealed class TsallisStarioloGeneralizedCoolingSchedule : // Keep the state and operations for TsallisStarioloGeneralizedCoolingSchedule together.
     ISimulatedAnnealingCoolingSchedule // Provide the ISimulatedAnnealingCoolingSchedule contract through this implementation.
 { // Keep the implementation and owned state for TsallisStarioloGeneralizedCoolingSchedule within this type.
     private const double LogarithmicLimitTolerance = // Keep the logarithmic limit tolerance as state owned by this type.
@@ -26,8 +26,8 @@ public sealed class TsallisStarioloGeneralizedCoolingSchedule :
         double visitingQ) // Generalized visiting coefficient used to compute temperature.
     { // Establish the initial state of TsallisStarioloGeneralizedCoolingSchedule.
         if (!double.IsFinite(visitingQ) || // Reject the invalid input or state before the remaining operation can use it.
-            visitingQ < 1.0 ||
-            visitingQ >= 3.0)
+            visitingQ < 1.0 || // Allow this condition as an alternative to the preceding predicate.
+            visitingQ >= 3.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(visitingQ), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.

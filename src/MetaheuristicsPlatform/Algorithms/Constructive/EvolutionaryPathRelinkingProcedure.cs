@@ -7,7 +7,7 @@ namespace MetaheuristicsPlatform.Algorithms.Constructive; // Keep the following 
 /// <summary>
 /// Result of the generational evolutionary path-relinking intensification phase.
 /// </summary>
-public readonly record struct EvolutionaryPathRelinkingResult<TSolution>(
+public readonly record struct EvolutionaryPathRelinkingResult<TSolution>( // Keep the supplied values together in the EvolutionaryPathRelinkingResult record.
     TSolution BestSolution, // Receive the best solution through the TSolution contract.
     double BestFitness, // Receive the best fitness through the double contract.
     int GenerationsCompleted, // Receive the generations completed through the int contract.
@@ -27,7 +27,7 @@ public readonly record struct EvolutionaryPathRelinkingResult<TSolution>(
 /// Evolution stops when the new generation best does not strictly improve the previous
 /// generation best, or when the configured safety cap/global stopping criterion is reached.
 /// </remarks>
-public sealed class EvolutionaryPathRelinkingProcedure<TSolution>
+public sealed class EvolutionaryPathRelinkingProcedure<TSolution> // Keep the state and operations for EvolutionaryPathRelinkingProcedure together.
 { // Keep the implementation and owned state for EvolutionaryPathRelinkingProcedure within this type.
     private readonly IPathRelinkingProcedure<TSolution> _pathRelinking; // Keep the path relinking as state owned by this type.
     private readonly ILocalSearchProcedure<TSolution> _localSearch; // Keep the local search as state owned by this type.
@@ -172,10 +172,10 @@ public sealed class EvolutionaryPathRelinkingProcedure<TSolution>
 
                     pairRelinkings++; // Advance the pair relinkings after processing the current value.
 
-                    PathRelinkingProcedureResult<TSolution> relinkingResult;
+                    PathRelinkingProcedureResult<TSolution> relinkingResult; // Reserve the local relinking result for the value established below.
 
                     if (_pathRelinking is // Use the specialized IAdvancedPathRelinkingProcedure<TSolution> path when the value supports that contract.
-                        IAdvancedPathRelinkingProcedure<TSolution> advancedPathRelinking)
+                        IAdvancedPathRelinkingProcedure<TSolution> advancedPathRelinking) // Use the completed condition to select whether this branch may proceed.
                     { // Keep the work that requires this condition separate from its alternative.
                         relinkingResult = // Replace the relinking result with the value returned by RelinkAdvanced.
                             advancedPathRelinking.RelinkAdvanced( // Use the result of RelinkAdvanced to refresh the relinking result.
@@ -207,7 +207,7 @@ public sealed class EvolutionaryPathRelinkingProcedure<TSolution>
                     candidateEvaluations += // Accumulate this contribution in the number of candidate objective calls.
                         relinkingResult.CandidateEvaluations; // Use this value for the candidate evaluations update.
 
-                    if (relinkingResult.StoppingDecision.ShouldStop)
+                    if (relinkingResult.StoppingDecision.ShouldStop) // Use the configured stopping decision before performing more search work.
                     { // Honor the current stop decision before attempting more search work.
                         return new EvolutionaryPathRelinkingResult<TSolution>( // Package this path's result using EvolutionaryPathRelinkingResult<TSolution>.
                             bestSolution, // Pass the best solution retained so far to EvolutionaryPathRelinkingResult<TSolution>.

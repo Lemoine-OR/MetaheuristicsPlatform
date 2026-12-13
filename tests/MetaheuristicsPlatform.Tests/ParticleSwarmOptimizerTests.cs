@@ -68,14 +68,14 @@ public sealed class ParticleSwarmOptimizerTests // Group the scenarios that exer
                 result.BestFitness)); // Pass the best recorded fitness to IsFinite.
 
         Assert.True( // Require the predicate below to hold for the resulting state.
-            result.BestFitness >= 0.0);
+            result.BestFitness >= 0.0); // Apply True at this point before continuing.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             5, // Supply the expected value from the fixture's contract.
             result.BestSolution.Length); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
-    private static OptimizationResult<double[]> Run(
+    private static OptimizationResult<double[]> Run( // Run the scenario with the fixture inputs and report its observed result.
         PsoExecutionMode executionMode, // Receive the execution mode through the PsoExecutionMode contract.
         bool parallelObjective) // Receive the parallel objective through the bool contract.
     { // Prepare the local state needed to produce the result of Run.

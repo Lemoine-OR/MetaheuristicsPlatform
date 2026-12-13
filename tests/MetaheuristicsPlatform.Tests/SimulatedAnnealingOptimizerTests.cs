@@ -99,8 +99,8 @@ public sealed class SimulatedAnnealingOptimizerTests // Group the scenarios that
                 "10.1126/science.220.4598.671"); // Compare the preceding value against this reference.
     } // End the scenario after all assertions have been evaluated.
 
-    private static OptimizationResult<IntSolution>
-        Run(ulong seed) =>
+    private static OptimizationResult<IntSolution> // Run the scenario with the fixture inputs and report its observed result.
+        Run(ulong seed) => // Expose the result of run through the OptimizationResult<IntSolution> contract.
         CreateOptimizer() // Produce the result of Run from this expression.
             .Optimize( // Measure or verify the production search with the configured fixture.
                 new QuadraticProblem(), // Construct the value consumed as input 1 to Optimize.
@@ -127,18 +127,18 @@ public sealed class SimulatedAnnealingOptimizerTests // Group the scenarios that
         new( // Assemble the target-typed result using the ordered inputs below.
             new DelegateSimulatedAnnealingInitialSolutionGenerator<IntSolution>( // Construct the value consumed as input 1 to the enclosing constructor.
                 static (_, _) => // Supply a callback that the enclosing operation invokes with its current input.
-                    new IntSolution(10)),
+                    new IntSolution(10)), // Complete the nested call or constructor before passing its value to the enclosing operation.
             new TowardZeroNeighborhood(), // Construct the value consumed as input 2 to the enclosing constructor.
             new AddMoveOperator(), // Construct the value consumed as input 3 to the enclosing constructor.
             new QuadraticDeltaEvaluator()); // Construct the value consumed as input 4 to the enclosing constructor.
 
-    private readonly record struct IntSolution(
+    private readonly record struct IntSolution( // Keep the supplied values together in the IntSolution record.
         int Value); // Receive the value through the int contract.
 
-    private readonly record struct AddMove(
+    private readonly record struct AddMove( // Keep the supplied values together in the AddMove record.
         int Delta); // Receive the delta through the int contract.
 
-    private sealed class QuadraticProblem :
+    private sealed class QuadraticProblem : // Keep the fixture inputs and operations supplied by QuadraticProblem together.
         IOptimizationProblem<IntSolution> // Provide the IOptimizationProblem<IntSolution> contract through this implementation.
     { // Keep scenario setup and checks for QuadraticProblem together.
         public OptimizationSense Sense => // Expose the sense through this member.
@@ -150,8 +150,8 @@ public sealed class SimulatedAnnealingOptimizerTests // Group the scenarios that
             solution.Value; // Use this value as a factor in the product.
     } // End the fixture scope for QuadraticProblem.
 
-    private sealed class TowardZeroNeighborhood :
-        IStochasticNeighborhood<
+    private sealed class TowardZeroNeighborhood : // Keep the fixture inputs and operations supplied by TowardZeroNeighborhood together.
+        IStochasticNeighborhood< // Supply the type arguments used by IStochasticNeighborhood.
             IntSolution, // Bind IStochasticNeighborhood's generic slot 1 to IntSolution.
             AddMove> // Bind IStochasticNeighborhood's generic slot 2 to AddMove.
     { // Keep scenario setup and checks for TowardZeroNeighborhood together.
@@ -171,18 +171,18 @@ public sealed class SimulatedAnnealingOptimizerTests // Group the scenarios that
         } // Return the outcome after resolving the method's success and failure paths.
     } // End the fixture scope for TowardZeroNeighborhood.
 
-    private sealed class AddMoveOperator :
-        IReversibleMoveOperator<
+    private sealed class AddMoveOperator : // Keep the fixture inputs and operations supplied by AddMoveOperator together.
+        IReversibleMoveOperator< // Supply the type arguments used by IReversibleMoveOperator.
             IntSolution, // Bind IReversibleMoveOperator's generic slot 1 to IntSolution.
             AddMove, // Bind IReversibleMoveOperator's generic slot 2 to AddMove.
             int> // Bind IReversibleMoveOperator's generic slot 3 to int.
     { // Keep scenario setup and checks for AddMoveOperator together.
-        public int CaptureUndo(
+        public int CaptureUndo( // Capture the fixture's undo information before the proposed mutation can change the solution.
             in IntSolution solution, // Use the solution representation supplied by the caller.
             in AddMove move) => // Receive the move through the AddMove contract.
             solution.Value; // Produce the result of CaptureUndo from this expression.
 
-        public void Apply(
+        public void Apply( // Apply the selected operation to the supplied candidate or search state.
             ref IntSolution solution, // Allow this operation to update the solution representation in the caller.
             in AddMove move) // Receive the move through the AddMove contract.
         { // Apply the proposed operation to the supplied candidate or state.
@@ -192,7 +192,7 @@ public sealed class SimulatedAnnealingOptimizerTests // Group the scenarios that
                     move.Delta); // Include this value in the accumulated sum.
         } // End the update before the surrounding search consumes the resulting state.
 
-        public void Undo(
+        public void Undo( // Restore fixture state using the information captured before the update.
             ref IntSolution solution, // Allow this operation to update the solution representation in the caller.
             in AddMove move, // Receive the move through the AddMove contract.
             in int undo) // Receive the undo through the int contract.
@@ -203,8 +203,8 @@ public sealed class SimulatedAnnealingOptimizerTests // Group the scenarios that
         } // Return control to the caller after Undo completes.
     } // End the fixture scope for AddMoveOperator.
 
-    private sealed class QuadraticDeltaEvaluator :
-        IMoveObjectiveDeltaEvaluator<
+    private sealed class QuadraticDeltaEvaluator : // Keep the fixture inputs and operations supplied by QuadraticDeltaEvaluator together.
+        IMoveObjectiveDeltaEvaluator< // Supply the type arguments used by IMoveObjectiveDeltaEvaluator.
             IntSolution, // Bind IMoveObjectiveDeltaEvaluator's generic slot 1 to IntSolution.
             AddMove> // Bind IMoveObjectiveDeltaEvaluator's generic slot 2 to AddMove.
     { // Keep scenario setup and checks for QuadraticDeltaEvaluator together.

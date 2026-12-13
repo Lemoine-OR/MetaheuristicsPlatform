@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.Matheuristics.DINS; // Keep the foll
 
 /// <summary>Implements Distance Induced Neighborhood Search for the platform.</summary>
 /// <remarks>Catalog applicability: Generic MIP incumbent improvement using a relaxation-guided distance neighborhood.</remarks>
-public sealed class DinsMatheuristicOptimizer :
+public sealed class DinsMatheuristicOptimizer : // Keep the state and operations for DinsMatheuristicOptimizer together.
     IExactRepairMatheuristicOptimizer<DinsMatheuristicParameters> // Provide the IExactRepairMatheuristicOptimizer<DinsMatheuristicParameters> contract through this implementation.
 { // Keep the implementation and owned state for DinsMatheuristicOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -67,7 +67,7 @@ public sealed class DinsMatheuristicOptimizer :
         int relaxationSolves = 0; // Keep the relaxation solves local to the operation that uses it below.
         List<string> trace = new(parameters.MaximumIterations); // Reserve room for the recorded action trace using the configured iteration limit.
 
-        int iteration;
+        int iteration; // Reserve the local iteration for the value established below.
         for (iteration = 0; iteration < parameters.MaximumIterations; iteration++) // Index this pass using the configured iteration limit as its boundary.
         { // Enter the local work for Optimize.
             MatheuristicSolveResult relaxationResult = // Keep the relaxation result local to the operation that uses it below.
@@ -125,7 +125,7 @@ public sealed class DinsMatheuristicOptimizer :
             seed); // Pass the seed controlling the stochastic sequence to Result.
     } // End the run after its result or stopping path has been resolved.
 
-    private static ExactRepairRequest BuildDistanceInducedRequest(
+    private static ExactRepairRequest BuildDistanceInducedRequest( // Expose the result of build distance induced request through the ExactRepairRequest contract.
         IExactRepairMatheuristicDomain domain, // Receive the domain through the IExactRepairMatheuristicDomain contract.
         MatheuristicPoint incumbent, // Use the incumbent solution supplied by the caller.
         MatheuristicPoint relaxation, // Receive the relaxation through the MatheuristicPoint contract.

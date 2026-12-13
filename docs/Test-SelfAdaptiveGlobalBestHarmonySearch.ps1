@@ -72,26 +72,26 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "harmonyMemory[bestIndex][coordinate]", # Keep this text entry in the order expected by its consumer.
     "searchSpace.Clamp(", # Keep this text entry in the order expected by its consumer.
     "MaximumSelfAdaptiveGlobalBestHarmonySearchImprovisations" # Keep this text entry in the order expected by its consumer.
-)) {
-    if (-not $optimizer.Contains($marker) -and
+)) { # Finish establishing the input list before visiting its entries.
+    if (-not $optimizer.Contains($marker) -and # Check the presence of the expected marker in the selected input.
         -not $parameters.Contains($marker)) { # Require this condition in addition to the preceding check.
         throw "SGHS validation: implementation marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
-if ($optimizer.Contains("globalBestCoordinate") -or
+if ($optimizer.Contains("globalBestCoordinate") -or # Check the presence of the expected marker in the selected input.
     $optimizer.Contains("harmonyMemory[bestIndex][globalBestCoordinate]")) { # Look for the expected text or key in the selected input.
     throw "SGHS validation: GHS random cross-coordinate best assignment must not survive in SGHS." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.
 
-if ($optimizer.IndexOf("value +=") -lt 0 -or
+if ($optimizer.IndexOf("value +=") -lt 0 -or # Apply the following work only when this condition is satisfied.
     $optimizer.IndexOf("harmonyMemory[bestIndex][coordinate]") -lt 0 -or # Locate the marker used to anchor the next operation.
     $optimizer.IndexOf("value +=") -gt # Locate the marker used to anchor the next operation.
         $optimizer.IndexOf("harmonyMemory[bestIndex][coordinate]")) { # Locate the marker used to anchor the next operation.
     throw "SGHS validation: memory perturbation must precede the corresponding-coordinate best overwrite." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
-foreach ($constantMarker in @(
+foreach ($constantMarker in @( # Gather the selected values as an array, even when there are zero or one results.
     "HarmonyMemoryConsiderationRateMinimum = 0.9", # Keep this text entry in the order expected by its consumer.
     "HarmonyMemoryConsiderationRateMaximum = 1.0", # Keep this text entry in the order expected by its consumer.
     "PitchAdjustmentRateMinimum = 0.0", # Keep this text entry in the order expected by its consumer.
@@ -109,7 +109,7 @@ foreach ($constantMarker in @(
     } # Continue only after the expected content has been found.
 } # Finish the per-entry work before advancing the enumeration.
 
-foreach ($testMarker in @(
+foreach ($testMarker in @( # Gather the selected values as an array, even when there are zero or one results.
     "DefaultsMatchPublishedSghsLearningSettings", # Keep this text entry in the order expected by its consumer.
     "BandwidthScheduleMatchesPublishedPiecewiseRule", # Keep this text entry in the order expected by its consumer.
     "SampledRatesRemainInsidePublishedRanges", # Keep this text entry in the order expected by its consumer.
@@ -126,7 +126,7 @@ foreach ($testMarker in @(
     } # Continue only after the expected content has been found.
 } # Finish the per-entry work before advancing the enumeration.
 
-if ($tests.Contains("OptimizationCallbackEvents.All") -or
+if ($tests.Contains("OptimizationCallbackEvents.All") -or # Check the presence of the expected marker in the selected input.
     -not $tests.Contains( # Allow this alternative to satisfy the check.
         "OptimizationCallbackEvents.IterationCompleted")) { # Pass this argument to Contains as part of the current transformation.
 
@@ -144,7 +144,7 @@ $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     (Read-Utf8 "docs\algorithm-catalog.json") | # Compute the value assigned to the catalog.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
-foreach ($identity in @(
+foreach ($identity in @( # Gather the selected values as an array, even when there are zero or one results.
     "harmony-search-geem-kim-loganathan-2001", # Keep this text entry in the order expected by its consumer.
     "improved-harmony-search-mahdavi-fesanghary-damangir-2007", # Keep this text entry in the order expected by its consumer.
     "global-best-harmony-search-omran-mahdavi-2008", # Keep this text entry in the order expected by its consumer.
@@ -185,7 +185,7 @@ if (-not ([string]$sghs.update).Contains("\begin{aligned}")) { # Check that this
     throw "SGHS validation: aligned mathematical update block is missing." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.
 
-if ($page.Contains('\\f') -or
+if ($page.Contains('\\f') -or # Check the presence of the expected marker in the selected input.
     $page.Contains('\\begin') -or # Look for the expected text or key in the selected input.
     $page.Contains('\\end')) { # Look for the expected text or key in the selected input.
     throw "SGHS validation: doubled Doxygen/TeX command escaping detected." # Report the missing marker so the affected input can be identified.
@@ -214,7 +214,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "successful improvisations", # Keep this text entry in the order expected by its consumer.
     "rejection sampling", # Keep this text entry in the order expected by its consumer.
     "defensive completion" # Keep this text entry in the order expected by its consumer.
-)) {
+)) { # Finish establishing the input list before visiting its entries.
     if (-not $page.Contains($marker)) { # Treat a missing required marker as a validation failure.
         throw "SGHS validation: page marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.

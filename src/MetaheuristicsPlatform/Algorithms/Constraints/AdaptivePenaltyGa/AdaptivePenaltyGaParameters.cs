@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.Constraints.AdaptivePenaltyGa; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Constraints.AdaptivePenaltyGa namespace.
 
 /// <summary>Defines the settings passed to the Adaptive Penalty Ga implementation.</summary>
-public sealed class AdaptivePenaltyGaParameters : IMetaheuristicParameters
+public sealed class AdaptivePenaltyGaParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through AdaptivePenaltyGaParameters.
 { // Keep the implementation and owned state for AdaptivePenaltyGaParameters within this type.
     /// <summary>Gets the configured population size for the search.</summary>
     public int PopulationSize { get; init; } = 60; // Pass the configured population budget to the algorithm.

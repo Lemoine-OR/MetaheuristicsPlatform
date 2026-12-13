@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.PSO.Speciation; // Keep the following types in the MetaheuristicsPlatform.Algorithms.PSO.Speciation namespace.
 
 /// <summary>Defines the settings passed to the Species Based Pso implementation.</summary>
-public sealed class SpeciesBasedPsoParameters : IMetaheuristicParameters
+public sealed class SpeciesBasedPsoParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through SpeciesBasedPsoParameters.
 { // Keep the implementation and owned state for SpeciesBasedPsoParameters within this type.
     /// <summary>Gets the configured number of particles in the swarm.</summary>
     public int SwarmSize { get; init; } = 50; // Expose the particle count used when the swarm is initialized.
@@ -27,8 +27,8 @@ public sealed class SpeciesBasedPsoParameters : IMetaheuristicParameters
         if (SwarmSize <= 1) throw new ArgumentOutOfRangeException(nameof(SwarmSize)); // Reject the invalid input or state before the remaining operation can use it.
         if (MaximumIterations <= 0) throw new ArgumentOutOfRangeException(nameof(MaximumIterations)); // Reject the invalid input or state before the remaining operation can use it.
         if (!double.IsFinite(SpeciesRadiusFraction) || // Reject the invalid input or state before the remaining operation can use it.
-            SpeciesRadiusFraction <= 0.0 ||
-            SpeciesRadiusFraction > 1.0)
+            SpeciesRadiusFraction <= 0.0 || // Allow this condition as an alternative to the preceding predicate.
+            SpeciesRadiusFraction > 1.0) // Allow this final alternative to satisfy the branch condition.
             throw new ArgumentOutOfRangeException(nameof(SpeciesRadiusFraction)); // Stop this path and report the exception instead of returning a partial result.
 
         RequireFiniteNonNegative(InertiaWeight, nameof(InertiaWeight)); // Enforce the constraint checked by RequireFiniteNonNegative before using the value below.
@@ -37,7 +37,7 @@ public sealed class SpeciesBasedPsoParameters : IMetaheuristicParameters
         RequireFiniteNonNegative(InitialVelocityRangeFraction, nameof(InitialVelocityRangeFraction)); // Enforce the constraint checked by RequireFiniteNonNegative before using the value below.
     } // Return normally once the applicable validation checks have passed.
 
-    private static void RequireFiniteNonNegative(double value, string name)
+    private static void RequireFiniteNonNegative(double value, string name) // Perform require finite non negative using the supplied inputs.
     { // Limit intermediate state for RequireFiniteNonNegative to the current operation.
         if (!double.IsFinite(value) || value < 0.0) // Reject the invalid input or state before the remaining operation can use it.
             throw new ArgumentOutOfRangeException(name); // Stop this path and report the exception instead of returning a partial result.

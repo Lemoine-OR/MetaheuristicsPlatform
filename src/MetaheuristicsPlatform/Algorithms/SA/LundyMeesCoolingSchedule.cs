@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.SA; // Keep the following types in t
 /// Mathematical Programming 34(1), 111-124, 1986.
 /// DOI: 10.1007/BF01582166.
 /// </remarks>
-public sealed class LundyMeesCoolingSchedule :
+public sealed class LundyMeesCoolingSchedule : // Keep the state and operations for LundyMeesCoolingSchedule together.
     ISimulatedAnnealingCoolingSchedule // Provide the ISimulatedAnnealingCoolingSchedule contract through this implementation.
 { // Keep the implementation and owned state for LundyMeesCoolingSchedule within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
@@ -19,7 +19,7 @@ public sealed class LundyMeesCoolingSchedule :
         double beta) // Coefficient controlling the temperature decrement in Lundy–Mees cooling.
     { // Establish the initial state of LundyMeesCoolingSchedule.
         if (!double.IsFinite(beta) || // Reject the invalid input or state before the remaining operation can use it.
-            beta <= 0.0)
+            beta <= 0.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(beta)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
@@ -45,7 +45,7 @@ public sealed class LundyMeesCoolingSchedule :
             context.CurrentTemperature; // Read the current current temperature into the local temperature.
 
         if (!double.IsFinite(temperature) || // Reject the invalid input or state before the remaining operation can use it.
-            temperature <= 0.0)
+            temperature <= 0.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(context)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.

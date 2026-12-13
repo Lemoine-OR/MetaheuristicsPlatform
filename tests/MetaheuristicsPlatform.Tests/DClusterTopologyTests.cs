@@ -92,7 +92,7 @@ public sealed class DClusterTopologyTests // Group the scenarios that exercise t
             currentFitness: fitness); // Pass the fitness data to PsoTopologyContext.
 
         Assert.Throws<ArgumentException>(() => // Check how the operation rejects this invalid input or state.
-            topology.CreateGraph(
+            topology.CreateGraph( // Supply the final input to CreateGraph before using its outcome.
                 context, // Use the context carrying run state and services when building the requested state or component.
                 new Xoshiro256StarStarRandomSource(1UL))); // Construct the value consumed as input 2 to CreateGraph.
     } // End the scenario after all assertions have been evaluated.
@@ -107,6 +107,6 @@ public sealed class DClusterTopologyTests // Group the scenarios that exercise t
         Assert.Contains( // Require the collection or text to contain the expected evidence.
             topology.Descriptor.References, // Supply the value or collection used by this containment assertion.
             reference => // Match scientific reference evidence using the predicate that follows.
-                reference.Doi == "10.1007/s11047-014-9465-2");
+                reference.Doi == "10.1007/s11047-014-9465-2"); // Apply Contains at this point before continuing.
     } // End the scenario after all assertions have been evaluated.
 } // End the fixture scope for DClusterTopologyTests.

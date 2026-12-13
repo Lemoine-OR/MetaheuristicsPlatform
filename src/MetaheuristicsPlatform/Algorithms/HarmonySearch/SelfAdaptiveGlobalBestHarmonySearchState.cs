@@ -3,7 +3,7 @@ namespace MetaheuristicsPlatform.Algorithms.HarmonySearch; // Group the methods 
 /// <summary>
 /// Observable state of Self-Adaptive Global-best Harmony Search.
 /// </summary>
-public readonly record struct SelfAdaptiveGlobalBestHarmonySearchState(
+public readonly record struct SelfAdaptiveGlobalBestHarmonySearchState( // Keep the supplied values together in the SelfAdaptiveGlobalBestHarmonySearchState record.
     int Iteration, // Receive the iteration through the int contract.
     HarmonySearchPhase Phase, // Receive the phase through the HarmonySearchPhase contract.
     int HarmonyMemorySize, // Use the caller's harmony memory size to scope this operation.

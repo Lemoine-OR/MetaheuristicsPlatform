@@ -4,13 +4,13 @@ namespace MetaheuristicsPlatform.Algorithms.TS; // Keep tabu search policies and
 /// <typeparam name="TSolution">Solution representation used by the search.</typeparam>
 /// <param name="solution">Solution passed to the operation.</param>
 /// <returns>The configuration signature.</returns>
-public delegate ulong TabuSearchSolutionSignatureFactory<TSolution>(
+public delegate ulong TabuSearchSolutionSignatureFactory<TSolution>( // Declare the input and result contract for TabuSearchSolutionSignatureFactory callbacks.
     in TSolution solution); // Solution passed to the operation.
 
 /// <summary>
 /// Delegate adapter for reactive-search configuration signatures.
 /// </summary>
-public sealed class DelegateTabuSearchSolutionSignatureProvider<TSolution> :
+public sealed class DelegateTabuSearchSolutionSignatureProvider<TSolution> : // Keep the state and operations for DelegateTabuSearchSolutionSignatureProvider together.
     ITabuSearchSolutionSignatureProvider<TSolution> // Provide the ITabuSearchSolutionSignatureProvider<TSolution> contract through this implementation.
 { // Keep the implementation and owned state for DelegateTabuSearchSolutionSignatureProvider within this type.
     private readonly TabuSearchSolutionSignatureFactory<TSolution> _factory; // Keep the factory as state owned by this type.

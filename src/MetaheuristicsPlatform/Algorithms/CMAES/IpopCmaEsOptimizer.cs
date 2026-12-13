@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Algorithms.CMAES; // Keep the following types i
 /// IPOP-CMA-ES of Auger and Hansen (2005): every restart increases
 /// the CMA-ES population size geometrically, canonically by a factor of two.
 /// </summary>
-public sealed class IpopCmaEsOptimizer :
+public sealed class IpopCmaEsOptimizer : // Keep the state and operations for IpopCmaEsOptimizer together.
     IMetaheuristic<double[], RestartCmaEsParameters> // Provide the IMetaheuristic<double[], RestartCmaEsParameters> contract through this implementation.
 { // Keep the implementation and owned state for IpopCmaEsOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>

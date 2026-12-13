@@ -17,7 +17,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Social; // Keep the following ty
 /// particle's informers. Independent random multipliers are sampled per
 /// informer and dimension.
 /// </remarks>
-public sealed class FullyInformedInfluencePolicy : IPsoInfluencePolicy
+public sealed class FullyInformedInfluencePolicy : IPsoInfluencePolicy // Provide the IPsoInfluencePolicy contract through FullyInformedInfluencePolicy.
 { // Keep the implementation and owned state for FullyInformedInfluencePolicy within this type.
     /// <summary>Creates the policy with the supplied configuration.</summary>
     /// <param name="totalAccelerationCoefficient">Total acceleration assigned across informers.</param>
@@ -26,7 +26,7 @@ public sealed class FullyInformedInfluencePolicy : IPsoInfluencePolicy
         double totalAccelerationCoefficient) // Total acceleration assigned across informers.
     { // Establish the initial state of FullyInformedInfluencePolicy.
         if (!double.IsFinite(totalAccelerationCoefficient) || // Reject the invalid input or state before the remaining operation can use it.
-            totalAccelerationCoefficient < 0.0)
+            totalAccelerationCoefficient < 0.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(totalAccelerationCoefficient)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
@@ -83,7 +83,7 @@ public sealed class FullyInformedInfluencePolicy : IPsoInfluencePolicy
         if (informers.IsEmpty) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                $"Particle {particle} has no informers.");
+                $"Particle {particle} has no informers."); // Report the diagnostic that identifies why this path cannot proceed.
         } // Continue into the operation only when the guard permits it.
 
         destination.Clear(); // Discard the previous contents before this storage is reused.

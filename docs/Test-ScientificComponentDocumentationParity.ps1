@@ -18,7 +18,7 @@ function Read-Utf8([string]$Relative) { # Resolve an input relative to the confi
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 } # Return to the caller after decoding the requested file.
 
-function Require-Contains(
+function Require-Contains( # Declare the inputs for the Require-Contains helper.
     [string]$Relative,
     [string[]]$Markers) {
 
@@ -83,7 +83,7 @@ if ($defaultEntries.Count -ne 8) { # Check the number of matching entries before
 $parameterDefaults = # Set the parameter defaults for the operations that follow.
     @($entries | Where-Object { [bool]$_.isPsoParameterDefault }) # Compute the value assigned to the parameter defaults.
 
-if ($parameterDefaults.Count -ne 1 -or
+if ($parameterDefaults.Count -ne 1 -or # Choose this case from the comparison with the expected value.
     [string]$parameterDefaults[0].id -ne "fully-connected") { # Allow this alternative to satisfy the check.
     throw "PSO topology documentation: Fully Connected must be the unique PsoParameters default." # Fail when the result count does not meet the contract.
 } # Continue only with the expected number of matches.
@@ -95,7 +95,7 @@ if ($dcluster.Count -ne 1) { # Check the number of matching entries before using
     throw "PSO topology documentation: DCluster entry is missing." # Fail when the result count does not meet the contract.
 } # Continue only with the expected number of matches.
 
-if ([string]$dcluster[0].dynamics -ne "FitnessDynamic" -or
+if ([string]$dcluster[0].dynamics -ne "FitnessDynamic" -or # Choose this case from the comparison with the expected value.
     [string]$dcluster[0].requiredData -ne "CurrentFitness") { # Allow this alternative to satisfy the check.
     throw "PSO topology documentation: DCluster dynamic metadata is incorrect." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
@@ -439,18 +439,18 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "components/large-neighborhood-search-components.html", # Identify the source or generated artifact consumed by this operation.
     "components/adaptive-large-neighborhood-search-components.html", # Identify the source or generated artifact consumed by this operation.
     "components/advanced-adaptive-large-neighborhood-search-components.html" # Identify the source or generated artifact consumed by this operation.
-)) {
+)) { # Finish establishing the input list before visiting its entries.
     if (-not $readme.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "README documentation parity: missing '$marker'." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
-if ($readme.Contains("</table>`n###") -or
+if ($readme.Contains("</table>`n###") -or # Check the presence of the expected marker in the selected input.
     $readme.Contains("</table>`r`n###")) { # Look for the expected text or key in the selected input.
     throw "README rendering parity: a Markdown family heading immediately follows an HTML table without a blank line." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.
 
-foreach ($heading in @(
+foreach ($heading in @( # Gather the selected values as an array, even when there are zero or one results.
     "### Swarm intelligence", # Use this heading to identify and organize the associated documentation section.
     "### Evolutionary methods", # Use this heading to identify and organize the associated documentation section.
     "### Trajectory-based methods", # Use this heading to identify and organize the associated documentation section.

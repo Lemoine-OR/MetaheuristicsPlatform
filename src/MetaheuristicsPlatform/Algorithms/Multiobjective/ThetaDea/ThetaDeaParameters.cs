@@ -1,7 +1,7 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 namespace MetaheuristicsPlatform.Algorithms.Multiobjective.ThetaDea; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multiobjective.ThetaDea namespace.
 /// <summary>Defines the settings passed to the Theta Dea implementation.</summary>
-public sealed class ThetaDeaParameters : IMetaheuristicParameters
+public sealed class ThetaDeaParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through ThetaDeaParameters.
 { // Keep the implementation and owned state for ThetaDeaParameters within this type.
     /// <summary>Gets the configured population size for the search.</summary>
     public int PopulationSize { get; init; } = 100; // Pass the configured population budget to the algorithm.

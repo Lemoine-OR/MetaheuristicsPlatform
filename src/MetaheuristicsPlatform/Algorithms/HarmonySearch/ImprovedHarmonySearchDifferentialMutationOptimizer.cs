@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Algorithms.HarmonySearch; // Group the methods 
 
 /// <summary>Implements Improved Harmony Search Based on Differential Mutation Operator for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous derivative-free minimization.</remarks>
-public sealed class ImprovedHarmonySearchDifferentialMutationOptimizer :
+public sealed class ImprovedHarmonySearchDifferentialMutationOptimizer : // Keep the state and operations for ImprovedHarmonySearchDifferentialMutationOptimizer together.
     IMetaheuristic<double[], ImprovedHarmonySearchDifferentialMutationParameters> // Provide the IMetaheuristic<double[], ImprovedHarmonySearchDifferentialMutationParameters> contract through this implementation.
 { // Keep the implementation and owned state for ImprovedHarmonySearchDifferentialMutationOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -164,7 +164,7 @@ public sealed class ImprovedHarmonySearchDifferentialMutationOptimizer :
 
             if (replacedWorst) // Use the replaced worst flag to select this path.
             { // Keep the work that depends on this condition within the guarded path.
-                candidate.AsSpan().CopyTo(harmonyMemory[worstIndex]);
+                candidate.AsSpan().CopyTo(harmonyMemory[worstIndex]); // Apply CopyTo at this point before continuing.
                 objectiveValues[worstIndex] = candidateObjective; // Write the indexed entry from the objective coordinates into its indexed slot.
             } // Rejoin the enclosing operation after handling this condition.
 
@@ -221,14 +221,14 @@ public sealed class ImprovedHarmonySearchDifferentialMutationOptimizer :
             if (random.NextDouble() < parameters.HarmonyMemoryConsiderationRate) // Enter this case when the value reaches the lower side of the comparison boundary.
             { // Keep the work that requires this condition separate from its alternative.
                 int j = random.NextInt32(harmonyMemory.Length); // Keep the j local to the operation that uses it below.
-                int r1;
+                int r1; // Reserve the local r1 for the value established below.
                 do // Run the search or sampling step once before checking whether it must repeat.
                 { // Attempt the work before checking whether another pass is needed.
                     r1 = random.NextInt32(harmonyMemory.Length); // Replace the r1 with the value returned by NextInt32.
                 } // Evaluate the continuation rule after completing this attempt.
                 while (r1 == j); // Use the condition to decide whether to repeat after the completed pass.
 
-                int r2;
+                int r2; // Reserve the local r2 for the value established below.
                 do // Run the search or sampling step once before checking whether it must repeat.
                 { // Attempt the work before checking whether another pass is needed.
                     r2 = random.NextInt32(harmonyMemory.Length); // Replace the r2 with the value returned by NextInt32.
@@ -287,7 +287,7 @@ public sealed class ImprovedHarmonySearchDifferentialMutationOptimizer :
         return index; // Pass the resulting index back to the caller.
     } // End FindWorstIndex after resolving its result or failure path.
 
-    private static void RequireFiniteObjective(double value)
+    private static void RequireFiniteObjective(double value) // Perform require finite objective using the supplied inputs.
     { // Limit intermediate state for RequireFiniteObjective to the current operation.
         if (!double.IsFinite(value)) // Guard against NaN or infinite values before subsequent numerical work.
         { // Reject values that fail the numeric validity check before further arithmetic.

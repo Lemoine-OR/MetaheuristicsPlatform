@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.ComprehensiveLearning; // Keep t
 
 /// <summary>Implements Comprehensive Learning Particle Swarm Optimizer for the platform.</summary>
 /// <remarks>Catalog applicability: Multimodal bounded continuous global optimization using dimension-wise exemplars learned from different particles</remarks>
-public sealed class ComprehensiveLearningParticleSwarmOptimizer :
+public sealed class ComprehensiveLearningParticleSwarmOptimizer : // Keep the state and operations for ComprehensiveLearningParticleSwarmOptimizer together.
     IMetaheuristic<double[], ComprehensiveLearningPsoParameters> // Provide the IMetaheuristic<double[], ComprehensiveLearningPsoParameters> contract through this implementation.
 { // Keep the implementation and owned state for ComprehensiveLearningParticleSwarmOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -156,7 +156,7 @@ public sealed class ComprehensiveLearningParticleSwarmOptimizer :
                 } // Keep the improvement update within the successful comparison branch.
                 else // Select the alternative path when the preceding guard does not hold.
                 { // Handle the complementary case after the preceding condition failed.
-                    stagnation[particle]++;
+                    stagnation[particle]++; // Advance the count or index after processing the current entry.
                 } // Finish the alternative path before continuing.
 
                 StoppingDecision stop = context.EvaluateStopping(state); // Check whether the current evaluation counters or state require termination.
@@ -168,7 +168,7 @@ public sealed class ComprehensiveLearningParticleSwarmOptimizer :
             context.CompleteIteration(personalBestFitness[bestIndex], state); // Perform the complete iteration operation before continuing with this path.
 
             StoppingDecision iterationStop = context.EvaluateStopping(state); // Check the stopping policy against the state reached at this iteration boundary.
-            if (iterationStop.ShouldStop) return context.Complete(iterationStop, state);
+            if (iterationStop.ShouldStop) return context.Complete(iterationStop, state); // Finalize immediately with the current state when the iteration checkpoint requires it.
         } // Finish the current indexed update before advancing iteration.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
@@ -176,7 +176,7 @@ public sealed class ComprehensiveLearningParticleSwarmOptimizer :
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
     } // End the run after its result or stopping path has been resolved.
 
-    private static void RefreshExemplars(
+    private static void RefreshExemplars( // Perform refresh exemplars using the supplied inputs.
         int particle, // Use the index of the particle being processed supplied by the caller.
         int[] destination, // Receive the destination through the int[] contract.
         ReadOnlySpan<double> personalBestFitness, // Receive the personal best fitness through the ReadOnlySpan<double> contract.
@@ -234,12 +234,12 @@ public sealed class ComprehensiveLearningParticleSwarmOptimizer :
         } // Rejoin the enclosing operation after handling this condition.
     } // Return control to the caller after RefreshExemplars completes.
 
-    private static int RandomOtherParticle(
+    private static int RandomOtherParticle( // Expose the result of random other particle through the int contract.
         int particle, // Use the index of the particle being processed supplied by the caller.
         int swarmSize, // Use the number of particles in the swarm supplied by the caller.
         OptimizationContext<double[]> context) // Use the context carrying run state and services supplied by the caller.
     { // Prepare the local state needed to produce the result of RandomOtherParticle.
-        int candidate;
+        int candidate; // Reserve the local candidate for the value established below.
         do // Run the search or sampling step once before checking whether it must repeat.
         { // Attempt the work before checking whether another pass is needed.
             candidate = (int)(context.Random.NextDouble() * swarmSize); // Update the candidate solution for the current search step.

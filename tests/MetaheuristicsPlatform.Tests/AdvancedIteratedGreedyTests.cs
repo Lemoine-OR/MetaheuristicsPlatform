@@ -187,23 +187,23 @@ public sealed class AdvancedIteratedGreedyTests // Group the scenarios that exer
     public void InvalidAdaptiveDestructionParametersAreRejected() // Verify the scenario for invalid adaptive destruction parameters are rejected.
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
-            new StagnationEscalatingIteratedGreedyDestructionSizePolicy(
+            new StagnationEscalatingIteratedGreedyDestructionSizePolicy( // Construct the StagnationEscalatingIteratedGreedyDestructionSizePolicy value consumed at this point.
                 0, 3, 1)); // Supply this fixed value at argument 1 of StagnationEscalatingIteratedGreedyDestructionSizePolicy.
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
-            new StagnationEscalatingIteratedGreedyDestructionSizePolicy(
+            new StagnationEscalatingIteratedGreedyDestructionSizePolicy( // Construct the StagnationEscalatingIteratedGreedyDestructionSizePolicy value consumed at this point.
                 4, 3, 1)); // Supply this fixed value at argument 1 of StagnationEscalatingIteratedGreedyDestructionSizePolicy.
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
-            new StagnationEscalatingIteratedGreedyDestructionSizePolicy(
+            new StagnationEscalatingIteratedGreedyDestructionSizePolicy( // Construct the StagnationEscalatingIteratedGreedyDestructionSizePolicy value consumed at this point.
                 1, 3, 0)); // Supply this fixed value at argument 1 of StagnationEscalatingIteratedGreedyDestructionSizePolicy.
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
-            new StagnationEscalatingIteratedGreedyDestructionSizePolicy(
+            new StagnationEscalatingIteratedGreedyDestructionSizePolicy( // Construct the StagnationEscalatingIteratedGreedyDestructionSizePolicy value consumed at this point.
                 1, 3, 1, 0)); // Supply this fixed value at argument 1 of StagnationEscalatingIteratedGreedyDestructionSizePolicy.
     } // End the scenario after all assertions have been evaluated.
 
-    private static int Select(
+    private static int Select( // Expose the result of select through the int contract.
         IIteratedGreedyDestructionSizePolicy policy, // Receive the policy through the IIteratedGreedyDestructionSizePolicy contract.
         int stagnation) // Receive the stagnation through the int contract.
     { // Keep the selection criteria and candidate bookkeeping local to this decision.
@@ -221,7 +221,7 @@ public sealed class AdvancedIteratedGreedyTests // Group the scenarios that exer
                 in context); // Use the context carrying run state and services when determining the next selection.
     } // Return the selected item or outcome before the caller applies the next update.
 
-    private sealed class MinProblem :
+    private sealed class MinProblem : // Keep the fixture inputs and operations supplied by MinProblem together.
         IOptimizationProblem<int> // Provide the IOptimizationProblem<int> contract through this implementation.
     { // Keep scenario setup and checks for MinProblem together.
         public OptimizationSense Sense => // Expose the sense through this member.
@@ -232,12 +232,12 @@ public sealed class AdvancedIteratedGreedyTests // Group the scenarios that exer
             solution; // Use the supplied integer value directly as the fixture objective.
     } // End the fixture scope for MinProblem.
 
-    private sealed class ConstantInitial :
+    private sealed class ConstantInitial : // Keep the fixture inputs and operations supplied by ConstantInitial together.
         MetaheuristicsPlatform.Algorithms.Neighborhood.INeighborhoodSearchInitialSolutionGenerator<int> // Provide the MetaheuristicsPlatform.Algorithms.Neighborhood.INeighborhoodSearchInitialSolutionGenerator<int> contract through this implementation.
     { // Keep scenario setup and checks for ConstantInitial together.
         private readonly int _value; // Retain the fixture's value for use across its operations.
 
-        public ConstantInitial(
+        public ConstantInitial( // Initialize a ConstantInitial with the state supplied by its caller.
             int value) => // Receive the value through the int contract.
             _value = value; // Set the value for later work on this path.
 
@@ -247,12 +247,12 @@ public sealed class AdvancedIteratedGreedyTests // Group the scenarios that exer
             _value; // Produce the result of Create from this expression.
     } // End the fixture scope for ConstantInitial.
 
-    private sealed class RecordingDestruction :
+    private sealed class RecordingDestruction : // Keep the fixture inputs and operations supplied by RecordingDestruction together.
         IIteratedGreedyDestruction<int,int> // Provide the IIteratedGreedyDestruction<int,int> contract through this implementation.
     { // Keep scenario setup and checks for RecordingDestruction together.
         private readonly List<int> _sizes; // Retain the fixture's sizes for use across its operations.
 
-        public RecordingDestruction(
+        public RecordingDestruction( // Initialize a RecordingDestruction with the state supplied by its caller.
             List<int> sizes) => // Receive the sizes through the List<int> contract.
             _sizes = sizes; // Set the sizes for later work on this path.
 
@@ -273,10 +273,10 @@ public sealed class AdvancedIteratedGreedyTests // Group the scenarios that exer
         } // End Destroy after resolving its result or failure path.
     } // End the fixture scope for RecordingDestruction.
 
-    private sealed class WorseningConstruction :
+    private sealed class WorseningConstruction : // Keep the fixture inputs and operations supplied by WorseningConstruction together.
         IIteratedGreedyConstruction<int,int> // Provide the IIteratedGreedyConstruction<int,int> contract through this implementation.
     { // Keep scenario setup and checks for WorseningConstruction together.
-        public void Reconstruct(
+        public void Reconstruct( // Perform reconstruct using the supplied inputs.
             ref int partialSolution, // Permit the fixture to mutate the partial integer candidate during construction.
             in int removedComponents, // Receive the removed components through the int contract.
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
@@ -287,10 +287,10 @@ public sealed class AdvancedIteratedGreedyTests // Group the scenarios that exer
         } // Return control to the caller after Reconstruct completes.
     } // End the fixture scope for WorseningConstruction.
 
-    private sealed class ImprovingConstruction :
+    private sealed class ImprovingConstruction : // Keep the fixture inputs and operations supplied by ImprovingConstruction together.
         IIteratedGreedyConstruction<int,int> // Provide the IIteratedGreedyConstruction<int,int> contract through this implementation.
     { // Keep scenario setup and checks for ImprovingConstruction together.
-        public void Reconstruct(
+        public void Reconstruct( // Perform reconstruct using the supplied inputs.
             ref int partialSolution, // Permit the fixture to mutate the partial integer candidate during construction.
             in int removedComponents, // Receive the removed components through the int contract.
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
@@ -301,12 +301,12 @@ public sealed class AdvancedIteratedGreedyTests // Group the scenarios that exer
         } // Return control to the caller after Reconstruct completes.
     } // End the fixture scope for ImprovingConstruction.
 
-    private sealed class TraceDestruction :
+    private sealed class TraceDestruction : // Keep the fixture inputs and operations supplied by TraceDestruction together.
         IIteratedGreedyDestruction<int,int> // Provide the IIteratedGreedyDestruction<int,int> contract through this implementation.
     { // Keep scenario setup and checks for TraceDestruction together.
         private readonly List<string> _trace; // Retain the shared trace used to check the order of fixture operations.
 
-        public TraceDestruction(
+        public TraceDestruction( // Initialize a TraceDestruction with the state supplied by its caller.
             List<string> trace) => // Receive the trace through the List<string> contract.
             _trace = trace; // Set the trace for later work on this path.
 
@@ -322,16 +322,16 @@ public sealed class AdvancedIteratedGreedyTests // Group the scenarios that exer
         } // End Destroy after resolving its result or failure path.
     } // End the fixture scope for TraceDestruction.
 
-    private sealed class TracePartialImprovement :
+    private sealed class TracePartialImprovement : // Keep the fixture inputs and operations supplied by TracePartialImprovement together.
         IIteratedGreedyPartialSolutionImprovement<int,int> // Provide the IIteratedGreedyPartialSolutionImprovement<int,int> contract through this implementation.
     { // Keep scenario setup and checks for TracePartialImprovement together.
         private readonly List<string> _trace; // Retain the shared trace used to check the order of fixture operations.
 
-        public TracePartialImprovement(
+        public TracePartialImprovement( // Initialize a TracePartialImprovement with the state supplied by its caller.
             List<string> trace) => // Receive the trace through the List<string> contract.
             _trace = trace; // Set the trace for later work on this path.
 
-        public void Improve(
+        public void Improve( // Perform improve using the supplied inputs.
             ref int partialSolution, // Permit the fixture to mutate the partial integer candidate during construction.
             in int removedComponents, // Receive the removed components through the int contract.
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
@@ -344,16 +344,16 @@ public sealed class AdvancedIteratedGreedyTests // Group the scenarios that exer
         } // Return control to the caller after Improve completes.
     } // End the fixture scope for TracePartialImprovement.
 
-    private sealed class TraceConstruction :
+    private sealed class TraceConstruction : // Keep the fixture inputs and operations supplied by TraceConstruction together.
         IIteratedGreedyConstruction<int,int> // Provide the IIteratedGreedyConstruction<int,int> contract through this implementation.
     { // Keep scenario setup and checks for TraceConstruction together.
         private readonly List<string> _trace; // Retain the shared trace used to check the order of fixture operations.
 
-        public TraceConstruction(
+        public TraceConstruction( // Initialize a TraceConstruction with the state supplied by its caller.
             List<string> trace) => // Receive the trace through the List<string> contract.
             _trace = trace; // Set the trace for later work on this path.
 
-        public void Reconstruct(
+        public void Reconstruct( // Perform reconstruct using the supplied inputs.
             ref int partialSolution, // Permit the fixture to mutate the partial integer candidate during construction.
             in int removedComponents, // Receive the removed components through the int contract.
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
@@ -364,7 +364,7 @@ public sealed class AdvancedIteratedGreedyTests // Group the scenarios that exer
         } // Return control to the caller after Reconstruct completes.
     } // End the fixture scope for TraceConstruction.
 
-    private sealed class CandidateObjectiveAwareStoppingCriterion :
+    private sealed class CandidateObjectiveAwareStoppingCriterion : // Keep the fixture inputs and operations supplied by CandidateObjectiveAwareStoppingCriterion together.
         IStoppingCriterion // Provide the IStoppingCriterion contract through this implementation.
     { // Keep scenario setup and checks for CandidateObjectiveAwareStoppingCriterion together.
         public string Name => // Expose the name through this member.

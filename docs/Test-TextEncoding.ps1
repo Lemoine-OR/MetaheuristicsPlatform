@@ -45,12 +45,12 @@ $roots = @( # Set the roots for the operations that follow.
 
 $files = New-Object System.Collections.Generic.List[System.IO.FileInfo] # Collect the files for the next processing step.
 foreach ($candidate in $roots) { # Handle each entry in the supplied collection before moving to the next one.
-    if (-not (Test-Path -LiteralPath $candidate)) { continue }
+    if (-not (Test-Path -LiteralPath $candidate)) { continue } # Check whether the selected path is available before using it.
     $item = Get-Item -LiteralPath $candidate # Set the item for the operations that follow.
     if ($item.PSIsContainer) { # Apply this part of the workflow only when its input or state condition holds.
         Get-ChildItem -LiteralPath $candidate -Recurse -File | ForEach-Object { # Collect the matching file-system entries before applying downstream filters.
-            if ($extensions -contains $_.Extension.ToLowerInvariant()) { $files.Add($_) }
-        }
+            if ($extensions -contains $_.Extension.ToLowerInvariant()) { $files.Add($_) } # Apply the following work only when this condition is satisfied.
+        } # Complete the work in this scope before continuing the enclosing operation.
     } # Return to the common path after the condition-dependent work.
     elseif ($extensions -contains $item.Extension.ToLowerInvariant()) { # Apply this part of the workflow only when its input or state condition holds.
         $files.Add($item) # Add the prepared entry to the accumulated results.

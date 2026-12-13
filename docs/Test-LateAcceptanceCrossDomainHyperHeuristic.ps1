@@ -36,10 +36,10 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
         "10.1109/UKCI.2013.6651310", # Provide the recorded publication DOI for the current documentation entry.
         "## Reproduction mode", # Require the documentation to state how the result can be reproduced.
         "mechanism-preserving-platform-adaptation" # Keep this text entry in the order expected by its consumer.
-)) {
+)) { # Finish establishing the input list before visiting its entries.
     if (-not $page.Contains($marker)) { # Treat a missing required marker as a validation failure.
         throw ( # Report the missing marker so the affected input can be identified.
-            "Hyper-heuristic page marker missing for late-acceptance-selection-hh-jackson-ozcan-drake-2013: {0}" -f
+            "Hyper-heuristic page marker missing for late-acceptance-selection-hh-jackson-ozcan-drake-2013: {0}" -f # Fill the placeholders using the values supplied on the following lines.
             $marker)
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.

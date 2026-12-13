@@ -17,7 +17,7 @@ public class DeEndToEndCalibrationBenchmarks // Keep the benchmark operation wit
     private ContinuousOptimizationProblem _problem = null!; // Leave the problem for benchmark setup to initialize before measurements begin.
 
     [Params(64, 256)] // Measure separate cases for the supplied parameter values.
-    public int PopulationSize { get; set; }
+    public int PopulationSize { get; set; } // Allow benchmark or fixture setup to choose the starting population size.
 
     [Params(32, 128)] // Measure separate cases for the supplied parameter values.
     public int Dimension { get; set; } // Allow the benchmark runner to set the representation dimension for each case.
@@ -55,18 +55,18 @@ public class DeEndToEndCalibrationBenchmarks // Keep the benchmark operation wit
     } // Leave the timed benchmark with its prepared inputs.
 
     [Benchmark(Baseline = true)] // Use this workload as the benchmark ratio reference.
-    public double Sequential() =>
+    public double Sequential() => // Expose the result of sequential through the double contract.
         Run( // Execute the configured operation with the inputs provided here.
             DeExecutionMode.Sequential, // Exercise the execution policy that processes differential evolution targets serially.
             EvaluationExecutionMode.Sequential); // Use EvaluationExecutionMode's sequential as an input to Run.
 
     [Benchmark] // Include this operation in the benchmark workload.
-    public double Parallel() =>
+    public double Parallel() => // Expose the result of parallel through the double contract.
         Run( // Execute the configured operation with the inputs provided here.
             DeExecutionMode.Parallel, // Use DeExecutionMode's parallel as an input to Run.
             EvaluationExecutionMode.Parallel); // Use EvaluationExecutionMode's parallel as an input to Run.
 
-    private double Run(
+    private double Run( // Run the scenario with the fixture inputs and report its observed result.
         DeExecutionMode variationMode, // Receive the variation mode through the DeExecutionMode contract.
         EvaluationExecutionMode evaluationMode) // Receive the evaluation mode through the EvaluationExecutionMode contract.
     { // Prepare the local state needed to produce the result of Run.

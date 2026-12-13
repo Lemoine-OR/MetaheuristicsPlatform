@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.Multimodal.AdaptiveNichingPso; // Ke
 
 /// <summary>Implements Adaptive Niching Particle Swarm Optimization for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous multimodal optimization</remarks>
-public sealed class AdaptiveNichingPsoOptimizer :
+public sealed class AdaptiveNichingPsoOptimizer : // Keep the state and operations for AdaptiveNichingPsoOptimizer together.
     IMultimodalOptimizer<AdaptiveNichingPsoParameters> // Provide the IMultimodalOptimizer<AdaptiveNichingPsoParameters> contract through this implementation.
 { // Keep the implementation and owned state for AdaptiveNichingPsoOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -128,7 +128,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
     List<MultimodalCandidate> archive = // Compute the donor or solution archive once for the operations that follow.
         swarm // Compute the donor or solution archive using the operation and inputs below.
             .Select(candidate => // Project each input entry to the form consumed by the next stage.
-                new MultimodalCandidate(
+                new MultimodalCandidate( // Construct the MultimodalCandidate value consumed at this point.
                     (double[])candidate.PersonalBest.Clone(), // Pass the value using the double[] representation expected at this point.
                     candidate.PersonalBestObjective)) // Read the personal best objective value for MultimodalCandidate.
             .ToList(); // Materialize the sequence for stable indexed access or local changes.
@@ -147,7 +147,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         seed); // Pass the seed controlling the stochastic sequence to MultimodalOptimizationResult.
 } // End the run after its result or stopping path has been resolved.
 
-    private static double AdaptiveNicheRadius(
+    private static double AdaptiveNicheRadius( // Expose the result of adaptive niche radius through the double contract.
         IReadOnlyList<MultimodalCandidate> swarm) // Receive the swarm through the IReadOnlyList<MultimodalCandidate> contract.
     { // Prepare the local state needed to produce the result of AdaptiveNicheRadius.
         return Math.Max( // Return the result of the operation configured by the following arguments.
@@ -156,7 +156,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
             1e-12); // Compare against this second value before choosing the max.
     } // End AdaptiveNicheRadius after resolving its result or failure path.
 
-    private static int AdaptiveLeader(
+    private static int AdaptiveLeader( // Expose the result of adaptive leader through the int contract.
         IReadOnlyList<MultimodalCandidate> swarm, // Receive the swarm through the IReadOnlyList<MultimodalCandidate> contract.
         int index, // Receive the index through the int contract.
         double radius, // Receive the radius through the double contract.

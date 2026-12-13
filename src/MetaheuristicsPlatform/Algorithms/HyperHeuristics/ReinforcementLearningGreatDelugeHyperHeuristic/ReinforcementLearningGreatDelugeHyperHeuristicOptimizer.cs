@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.ReinforcementLearnin
 
 /// <summary>Implements Reinforcement Learning Great-Deluge Hyper-Heuristic for the platform.</summary>
 /// <remarks>Catalog applicability: Reusable cross-domain heuristic selection and adaptive operator control</remarks>
-public sealed class ReinforcementLearningGreatDelugeHyperHeuristicOptimizer :
+public sealed class ReinforcementLearningGreatDelugeHyperHeuristicOptimizer : // Keep the state and operations for ReinforcementLearningGreatDelugeHyperHeuristicOptimizer together.
     IHyperHeuristicOptimizer<ReinforcementLearningGreatDelugeHyperHeuristicParameters> // Provide the IHyperHeuristicOptimizer<ReinforcementLearningGreatDelugeHyperHeuristicParameters> contract through this implementation.
 { // Keep the implementation and owned state for ReinforcementLearningGreatDelugeHyperHeuristicOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -105,14 +105,14 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
             best, trace, evaluations, parameters.MaximumIterations, seed); // Pass the best solution retained so far to Result.
     } // End the run after its result or stopping path has been resolved.
 
-    private static int SelectReinforcementHeuristic(IReadOnlyList<double> utility, double exploration, IRandomSource random)
+    private static int SelectReinforcementHeuristic(IReadOnlyList<double> utility, double exploration, IRandomSource random) // Expose the result of select reinforcement heuristic through the int contract.
     { // Keep the selection criteria and candidate bookkeeping local to this decision.
         if (random.NextDouble() < Math.Min(1.0, exploration)) return random.NextInt32(utility.Count); // Enter this case when the value reaches the lower side of the comparison boundary.
         return HyperHeuristicToolkit.BestScoreIndex(utility, random); // Return the result produced by BestScoreIndex directly to the caller.
     } // Return the selected item or outcome before the caller applies the next update.
 
-    private static bool GreatDelugeAccept(double candidate, double current, double level)
+    private static bool GreatDelugeAccept(double candidate, double current, double level) // Expose the result of great deluge accept through the bool contract.
     { // Prepare the local state needed to produce the result of GreatDelugeAccept.
-        return candidate <= current || candidate <= level;
+        return candidate <= current || candidate <= level; // Return the result of this expression to the caller.
     } // End GreatDelugeAccept after resolving its result or failure path.
 } // End the scope of the members that make up ReinforcementLearningGreatDelugeHyperHeuristicOptimizer.

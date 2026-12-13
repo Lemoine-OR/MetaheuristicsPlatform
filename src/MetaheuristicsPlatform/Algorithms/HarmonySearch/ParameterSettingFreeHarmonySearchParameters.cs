@@ -6,7 +6,7 @@ namespace MetaheuristicsPlatform.Algorithms.HarmonySearch; // Group the methods 
 /// Parameters of Parameter-Setting-Free Harmony Search (PSF-HS)
 /// following Geem and Sim (2010).
 /// </summary>
-public sealed class ParameterSettingFreeHarmonySearchParameters :
+public sealed class ParameterSettingFreeHarmonySearchParameters : // Keep the state and operations for ParameterSettingFreeHarmonySearchParameters together.
     IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through this implementation.
 { // Keep the implementation and owned state for ParameterSettingFreeHarmonySearchParameters within this type.
     /// <summary>Gets Harmony Memory Size (HMS).</summary>
@@ -60,7 +60,7 @@ public sealed class ParameterSettingFreeHarmonySearchParameters :
         } // Continue into the operation only when the guard permits it.
 
         if (!double.IsFinite(PitchAdjustmentBandwidthFractionOfRange) || // Reject the invalid input or state before the remaining operation can use it.
-            PitchAdjustmentBandwidthFractionOfRange < 0.0)
+            PitchAdjustmentBandwidthFractionOfRange < 0.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(PitchAdjustmentBandwidthFractionOfRange), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
@@ -79,7 +79,7 @@ public sealed class ParameterSettingFreeHarmonySearchParameters :
             (long)HarmonyMemorySize * // Use this value as a factor in the product.
             RehearsalMemoryCycles; // Use the rehearsal memory cycles as a factor in the product.
 
-        return (int)Math.Min(
+        return (int)Math.Min( // Supply the final input to Min before using its outcome.
             requested, // Use this as the first value in the min comparison.
             MaximumImprovisations); // Compare against this second value before choosing the min.
     } // End the lookup after resolving the requested value or its failure path.

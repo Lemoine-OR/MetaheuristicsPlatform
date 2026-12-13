@@ -12,7 +12,7 @@ namespace MetaheuristicsPlatform.Algorithms.Acceptance; // Keep the following ty
 /// High-performance classical Record-to-Record Travel optimizer.
 /// Scientific basis: Dueck (1993), DOI 10.1006/jcph.1993.1010.
 /// </summary>
-public sealed class RecordToRecordTravelOptimizer<TSolution,TMove,TUndo> :
+public sealed class RecordToRecordTravelOptimizer<TSolution,TMove,TUndo> : // Keep the state and operations for RecordToRecordTravelOptimizer together.
     IMetaheuristic<TSolution,RecordToRecordTravelParameters> // Provide the IMetaheuristic<TSolution,RecordToRecordTravelParameters> contract through this implementation.
 { // Keep the implementation and owned state for RecordToRecordTravelOptimizer within this type.
     private readonly IAcceptanceTrajectoryInitialSolutionGenerator<TSolution> _initial; // Keep the initial as state owned by this type.
@@ -107,7 +107,7 @@ public sealed class RecordToRecordTravelOptimizer<TSolution,TMove,TUndo> :
             current,context.State.BestFitness,parameters.Deviation,in statistics,failures); // Capture the incumbent solution in the state snapshot.
 
         StoppingDecision stop = context.EvaluateStopping(state); // Check whether the current evaluation counters or state require termination.
-        if (stop.ShouldStop) return context.Complete(stop,state);
+        if (stop.ShouldStop) return context.Complete(stop,state); // Use the configured stopping decision before performing more search work.
 
         long transition = 0; // Keep the transition local to the operation that uses it below.
 
@@ -128,7 +128,7 @@ public sealed class RecordToRecordTravelOptimizer<TSolution,TMove,TUndo> :
                         state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
                 stop = context.EvaluateStopping(state); // Update the checkpoint decision for the current search step.
-                if (stop.ShouldStop) return context.Complete(stop,state);
+                if (stop.ShouldStop) return context.Complete(stop,state); // Use the configured stopping decision before performing more search work.
                 continue; // Leave this entry out of the remaining work for the current pass.
             } // Rejoin the enclosing operation after handling this condition.
 
@@ -156,7 +156,7 @@ public sealed class RecordToRecordTravelOptimizer<TSolution,TMove,TUndo> :
 
             context.CompleteIteration(current,state); // Perform the complete iteration operation before continuing with this path.
             stop = context.EvaluateStopping(state); // Update the checkpoint decision for the current search step.
-            if (stop.ShouldStop) return context.Complete(stop,state);
+            if (stop.ShouldStop) return context.Complete(stop,state); // Use the configured stopping decision before performing more search work.
         } // Return to the condition before attempting another pass.
     } // End the run after its result or stopping path has been resolved.
 

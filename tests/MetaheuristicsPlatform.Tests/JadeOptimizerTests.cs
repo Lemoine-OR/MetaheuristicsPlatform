@@ -113,7 +113,7 @@ public sealed class JadeOptimizerTests // Group the scenarios that exercise this
                         TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         Assert.True( // Require the predicate below to hold for the resulting state.
-            result.BestFitness < initialBest,
+            result.BestFitness < initialBest, // Supply the final input to True before using its outcome.
             $"Expected JADE to improve its exact initial population. " + // Include this value in the accumulated sum.
             $"Initial={initialBest:R}; Final={result.BestFitness:R}."); // Include this value in the accumulated sum.
     } // End the scenario after all assertions have been evaluated.
@@ -144,7 +144,7 @@ public sealed class JadeOptimizerTests // Group the scenarios that exercise this
                 "10.1109/TEVC.2009.2014613"); // Compare the preceding value against this reference.
     } // End the scenario after all assertions have been evaluated.
 
-    private static OptimizationResult<double[]> Run(
+    private static OptimizationResult<double[]> Run( // Run the scenario with the fixture inputs and report its observed result.
         ulong seed, // Use the seed controlling the stochastic sequence supplied by the caller.
         DeExecutionMode variationMode, // Receive the variation mode through the DeExecutionMode contract.
         EvaluationExecutionMode evaluationMode, // Receive the evaluation mode through the EvaluationExecutionMode contract.
@@ -220,7 +220,7 @@ public sealed class JadeOptimizerTests // Group the scenarios that exercise this
     } // Complete the calculation before returning to the surrounding algorithm.
 
     private static ContinuousOptimizationProblem // Construct the sphere problem consumed by the caller.
-        CreateSphereProblem() =>
+        CreateSphereProblem() => // Expose the result of create sphere problem through the ContinuousOptimizationProblem contract.
         new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 16, // Size this bounded fixture to the required number of coordinates.

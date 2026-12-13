@@ -7,7 +7,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies; // Keep the followin
 /// Random connected graph: a random spanning tree guarantees connectivity,
 /// then additional undirected edges are sampled independently.
 /// </summary>
-public sealed class RandomConnectedTopology : IPsoTopology
+public sealed class RandomConnectedTopology : IPsoTopology // Provide the IPsoTopology contract through RandomConnectedTopology.
 { // Keep the implementation and owned state for RandomConnectedTopology within this type.
     /// <summary>Creates the communication topology with the supplied structure.</summary>
     /// <param name="extraEdgeProbability">Probability of adding an edge beyond the required connected structure.</param>
@@ -77,12 +77,12 @@ public sealed class RandomConnectedTopology : IPsoTopology
         return builder.Build(); // Return the result produced by Build directly to the caller.
     } // Finish construction before returning the requested component or value.
 
-    private static void Shuffle(int[] values, IRandomSource random)
+    private static void Shuffle(int[] values, IRandomSource random) // Perform shuffle using the supplied inputs.
     { // Limit intermediate state for Shuffle to the current operation.
         for (int i = values.Length - 1; i > 0; i--) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
             int j = random.NextInt32(i + 1); // Keep the j local to the operation that uses it below.
-            (values[i], values[j]) = (values[j], values[i]);
+            (values[i], values[j]) = (values[j], values[i]); // Store the updated value for later work in this operation.
         } // Finish the current indexed update before advancing i.
     } // Return control to the caller after Shuffle completes.
 } // End the scope of the members that make up RandomConnectedTopology.

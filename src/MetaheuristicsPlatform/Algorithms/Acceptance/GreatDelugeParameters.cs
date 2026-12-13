@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.Acceptance; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Acceptance namespace.
 
 /// <summary>Defines the settings passed to the Great Deluge implementation.</summary>
-public sealed class GreatDelugeParameters : IMetaheuristicParameters
+public sealed class GreatDelugeParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through GreatDelugeParameters.
 { // Keep the implementation and owned state for GreatDelugeParameters within this type.
     /// <summary>Positive absolute level change after each attempted transition.</summary>
     public double RainSpeed { get; init; } = 0.01; // Positive absolute level change after each attempted transition.

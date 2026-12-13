@@ -181,12 +181,12 @@ public sealed class AdvancedVariableNeighborhoodSearchTests // Group the scenari
     public void AdvancedVnsRequiresItsCompositionComponents() // Verify the scenario for advanced vns requires its composition components.
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentException>(() => // Check how the operation rejects this invalid input or state.
-            new ReducedVariableNeighborhoodSearchOptimizer<int>(
+            new ReducedVariableNeighborhoodSearchOptimizer<int>( // Construct the ReducedVariableNeighborhoodSearchOptimizer<int> value consumed at this point.
                 Initial(0), // Use the value computed by Initial as an input to ReducedVariableNeighborhoodSearchOptimizer<int>.
                 Array.Empty<ISolutionPerturbation<int>>())); // Use the value computed by Empty as an input to ReducedVariableNeighborhoodSearchOptimizer<int>.
 
         Assert.Throws<ArgumentException>(() => // Check how the operation rejects this invalid input or state.
-            new GeneralVariableNeighborhoodSearchOptimizer<int>(
+            new GeneralVariableNeighborhoodSearchOptimizer<int>( // Construct the GeneralVariableNeighborhoodSearchOptimizer<int> value consumed at this point.
                 Initial(0), // Use the value computed by Initial as an input to GeneralVariableNeighborhoodSearchOptimizer<int>.
                 new ISolutionPerturbation<int>[] // Provide the integer perturbations that the fixture makes available to the search.
                 { // List the values in the order expected by the receiving operation.
@@ -195,7 +195,7 @@ public sealed class AdvancedVariableNeighborhoodSearchTests // Group the scenari
                 Array.Empty<ILocalSearchProcedure<int>>())); // Use the value computed by Empty as an input to GeneralVariableNeighborhoodSearchOptimizer<int>.
 
         Assert.Throws<ArgumentNullException>(() => // Check how the operation rejects this invalid input or state.
-            new SkewedVariableNeighborhoodSearchOptimizer<int>(
+            new SkewedVariableNeighborhoodSearchOptimizer<int>( // Construct the SkewedVariableNeighborhoodSearchOptimizer<int> value consumed at this point.
                 Initial(0), // Use the value computed by Initial as an input to SkewedVariableNeighborhoodSearchOptimizer<int>.
                 new ISolutionPerturbation<int>[] // Provide the integer perturbations that the fixture makes available to the search.
                 { // List the values in the order expected by the receiving operation.
@@ -265,27 +265,27 @@ public sealed class AdvancedVariableNeighborhoodSearchTests // Group the scenari
             reference => reference.Doi == "10.1016/S0377-2217(00)00100-4"); // Provide the callback that supplies this argument's behavior when invoked.
     } // End the scenario after all assertions have been evaluated.
 
-    private static INeighborhoodSearchInitialSolutionGenerator<int> Initial(int value) =>
+    private static INeighborhoodSearchInitialSolutionGenerator<int> Initial(int value) => // Expose the result of initial through the INeighborhoodSearchInitialSolutionGenerator<int> contract.
         new DelegateNeighborhoodSearchInitialSolutionGenerator<int>((_, _) => value); // Produce the result of Initial from this expression.
 
-    private delegate void RefIntAction(ref int value);
+    private delegate void RefIntAction(ref int value); // Define the caller-supplied operation represented by RefIntAction.
 
-    private static ISolutionPerturbation<int> Perturb(RefIntAction action) =>
+    private static ISolutionPerturbation<int> Perturb(RefIntAction action) => // Expose the result of perturb through the ISolutionPerturbation<int> contract.
         new DelegateSolutionPerturbation<int>( // Produce the result of Perturb from this expression.
             (ref int solution, // Provide the callback that supplies this argument's behavior when invoked.
-             IOptimizationProblem<int> _,
-             MetaheuristicsPlatform.Random.IRandomSource __) =>
-                action(ref solution));
+             IOptimizationProblem<int> _, // Receive the inputs provided by the operation that invokes this callback.
+             MetaheuristicsPlatform.Random.IRandomSource __) => // Provide the callback evaluated by the enclosing operation.
+                action(ref solution)); // Expose the result of perturb through the ISolutionPerturbation<int> contract.
 
-    private sealed class CountingPerturbation : ISolutionPerturbation<int>
+    private sealed class CountingPerturbation : ISolutionPerturbation<int> // Provide the ISolutionPerturbation<int> contract through CountingPerturbation.
     { // Keep scenario setup and checks for CountingPerturbation together.
         private readonly RefIntAction _action; // Retain the fixture's action for use across its operations.
 
-        public CountingPerturbation(RefIntAction action) => _action = action;
+        public CountingPerturbation(RefIntAction action) => _action = action; // Initialize the state owned by this CountingPerturbation instance.
 
         public int Calls { get; private set; } // Expose the calls through this member.
 
-        public void Perturb(
+        public void Perturb( // Perform perturb using the supplied inputs.
             ref int solution, // Permit the fixture operation to update the integer solution in place.
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             MetaheuristicsPlatform.Random.IRandomSource random) // Use the caller's random stream supplied by the caller.
@@ -295,12 +295,12 @@ public sealed class AdvancedVariableNeighborhoodSearchTests // Group the scenari
         } // Return control to the caller after Perturb completes.
     } // End the fixture scope for CountingPerturbation.
 
-    private sealed class ConditionalLocalSearch : ILocalSearchProcedure<int>
+    private sealed class ConditionalLocalSearch : ILocalSearchProcedure<int> // Provide the ILocalSearchProcedure<int> contract through ConditionalLocalSearch.
     { // Keep scenario setup and checks for ConditionalLocalSearch together.
         private readonly int _from; // Retain the fixture's from for use across its operations.
         private readonly int _to; // Keep the to as state owned by this type.
 
-        public ConditionalLocalSearch(int from, int to)
+        public ConditionalLocalSearch(int from, int to) // Initialize a ConditionalLocalSearch with the state supplied by its caller.
         { // Establish the initial state of ConditionalLocalSearch.
             _from = from; // Set the from for later work on this path.
             _to = to; // Set the to for later work on this path.
@@ -343,7 +343,7 @@ public sealed class AdvancedVariableNeighborhoodSearchTests // Group the scenari
         } // End Improve after resolving its result or failure path.
     } // End the fixture scope for ConditionalLocalSearch.
 
-    private sealed class IdentityLocalSearch : ILocalSearchProcedure<int>
+    private sealed class IdentityLocalSearch : ILocalSearchProcedure<int> // Provide the ILocalSearchProcedure<int> contract through IdentityLocalSearch.
     { // Keep scenario setup and checks for IdentityLocalSearch together.
         public LocalSearchProcedureResult Improve( // Run the local improvement and report its result through the shared procedure contract.
             ref int solution, // Permit the fixture operation to update the integer solution in place.
@@ -358,22 +358,22 @@ public sealed class AdvancedVariableNeighborhoodSearchTests // Group the scenari
                 StoppingDecision.Continue("LocalOptimum")); // Use the value computed by Continue as argument 4.
     } // End the fixture scope for IdentityLocalSearch.
 
-    private sealed class AbsoluteDistance : ISolutionDistance<int>
+    private sealed class AbsoluteDistance : ISolutionDistance<int> // Provide the ISolutionDistance<int> contract through AbsoluteDistance.
     { // Keep scenario setup and checks for AbsoluteDistance together.
-        public double Distance(in int first, in int second) =>
+        public double Distance(in int first, in int second) => // Expose the result of distance through the double contract.
             Math.Abs(first - second); // Use the magnitude so the sign does not affect this quantity.
     } // End the fixture scope for AbsoluteDistance.
 
-    private sealed class InvalidDistance : ISolutionDistance<int>
+    private sealed class InvalidDistance : ISolutionDistance<int> // Provide the ISolutionDistance<int> contract through InvalidDistance.
     { // Keep scenario setup and checks for InvalidDistance together.
-        public double Distance(in int first, in int second) => -1.0;
+        public double Distance(in int first, in int second) => -1.0; // Expose the result of distance through the double contract.
     } // End the fixture scope for InvalidDistance.
 
-    private sealed class QuadraticProblem : IOptimizationProblem<int>
+    private sealed class QuadraticProblem : IOptimizationProblem<int> // Provide the IOptimizationProblem<int> contract through QuadraticProblem.
     { // Keep scenario setup and checks for QuadraticProblem together.
         private readonly int _target; // Retain the fixture's target for use across its operations.
 
-        public QuadraticProblem(int target) => _target = target;
+        public QuadraticProblem(int target) => _target = target; // Initialize the state owned by this QuadraticProblem instance.
 
         public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
 
@@ -381,7 +381,7 @@ public sealed class AdvancedVariableNeighborhoodSearchTests // Group the scenari
             (solution - _target) * (double)(solution - _target); // Produce the result of Evaluate from this expression.
     } // End the fixture scope for QuadraticProblem.
 
-    private sealed class ThreePointValleyProblem : IOptimizationProblem<int>
+    private sealed class ThreePointValleyProblem : IOptimizationProblem<int> // Provide the IOptimizationProblem<int> contract through ThreePointValleyProblem.
     { // Keep scenario setup and checks for ThreePointValleyProblem together.
         public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
 
@@ -392,6 +392,6 @@ public sealed class AdvancedVariableNeighborhoodSearchTests // Group the scenari
                 1 => 1.0, // Supply the result associated with this explicit selector value.
                 2 => -10.0, // Supply the result associated with this explicit selector value.
                 _ => 1000.0 // Use this fallback for modes that have no more specific branch.
-            };
+            }; // Expose the result of evaluate through the double contract.
     } // End the fixture scope for ThreePointValleyProblem.
 } // End the fixture scope for AdvancedVariableNeighborhoodSearchTests.

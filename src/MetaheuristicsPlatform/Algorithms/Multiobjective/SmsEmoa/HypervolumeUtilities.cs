@@ -1,9 +1,9 @@
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Multiobjective; // Share the Pareto result and comparison contracts.
 namespace MetaheuristicsPlatform.Algorithms.Multiobjective.SmsEmoa; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multiobjective.SmsEmoa namespace.
-internal static class HypervolumeUtilities
+internal static class HypervolumeUtilities // Keep the state and operations for HypervolumeUtilities together.
 { // Keep the implementation and owned state for HypervolumeUtilities within this type.
-    public static double Contribution(
+    public static double Contribution( // Expose the result of contribution through the double contract.
         IReadOnlyList<MoCandidate> front, // Receive the front through the IReadOnlyList<MoCandidate> contract.
         int index, // Receive the index through the int contract.
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
@@ -14,7 +14,7 @@ internal static class HypervolumeUtilities
             if (i != index) reduced.Add(front[i]); // Handle the case where the compared values differ.
         return Math.Max(0.0, total - Hypervolume(reduced, senses)); // Return the result produced by Max directly to the caller.
     } // End Contribution after resolving its result or failure path.
-    private static double Hypervolume(
+    private static double Hypervolume( // Expose the result of hypervolume through the double contract.
         IReadOnlyList<MoCandidate> points, // Receive the points through the IReadOnlyList<MoCandidate> contract.
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
     { // Prepare the local state needed to produce the result of Hypervolume.
@@ -42,7 +42,7 @@ internal static class HypervolumeUtilities
         } // Finish the current indexed update before advancing objective.
         return Recursive(normalized, reference, dimensions); // Return the result produced by Recursive directly to the caller.
     } // End Hypervolume after resolving its result or failure path.
-    private static double Recursive(double[][] points, double[] reference, int dimensions)
+    private static double Recursive(double[][] points, double[] reference, int dimensions) // Expose the result of recursive through the double contract.
     { // Prepare the local state needed to produce the result of Recursive.
         if (points.Length == 0) return 0.0; // Apply the case that requires these values to match.
         if (dimensions == 1) // Apply the case that requires these values to match.

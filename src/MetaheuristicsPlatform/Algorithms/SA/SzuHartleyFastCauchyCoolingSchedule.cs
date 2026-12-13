@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Algorithms.SA; // Keep the following types in t
 /// law and does not claim to reproduce the full FSA algorithm.
 /// DOI: 10.1016/0375-9601(87)90796-1.
 /// </remarks>
-public sealed class SzuHartleyFastCauchyCoolingSchedule :
+public sealed class SzuHartleyFastCauchyCoolingSchedule : // Keep the state and operations for SzuHartleyFastCauchyCoolingSchedule together.
     ISimulatedAnnealingCoolingSchedule // Provide the ISimulatedAnnealingCoolingSchedule contract through this implementation.
 { // Keep the implementation and owned state for SzuHartleyFastCauchyCoolingSchedule within this type.
     /// <summary>Gets the stable identifier of the cooling schedule.</summary>

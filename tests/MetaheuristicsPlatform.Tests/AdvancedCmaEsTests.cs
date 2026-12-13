@@ -65,7 +65,7 @@ public sealed class AdvancedCmaEsTests // Group the scenarios that exercise this
                     new MaxEvaluationsStoppingCriterion(7), // Construct the value consumed as input 4 to Optimize.
                     new OptimizationOptions { Seed = 17UL }, // Control the input random stream so repeated runs can be compared.
                     cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
-                        TestContext.Current.CancellationToken)
+                        TestContext.Current.CancellationToken) // Finish passing the inputs required by this operation.
                 : new SeparableCmaEsOptimizer().Optimize( // Use this alternative when the preceding condition fails.
                     CreateSphere(4), // Use the sphere objective over four decision coordinates.
                     parameters, // Apply the method-specific configuration selected by the caller.
@@ -165,10 +165,10 @@ public sealed class AdvancedCmaEsTests // Group the scenarios that exercise this
                 new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
                 new OptimizationOptions { Seed = 1UL }, // Control the input random stream so repeated runs can be compared.
                 cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
-                    TestContext.Current.CancellationToken));
+                    TestContext.Current.CancellationToken)); // Apply Throws at this point before continuing.
     } // End the scenario after all assertions have been evaluated.
 
-    private static OptimizationResult<double[]> RunActive() =>
+    private static OptimizationResult<double[]> RunActive() => // Expose the result of run active through the OptimizationResult<double[]> contract.
         new ActiveCmaEsOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
             CreateRotatedLikeQuadratic(5), // Use the value computed by CreateRotatedLikeQuadratic as an input to Optimize.
             new CmaEsParameters // Construct the value consumed as input 2 to Optimize.
@@ -184,7 +184,7 @@ public sealed class AdvancedCmaEsTests // Group the scenarios that exercise this
             cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
-    private static OptimizationResult<double[]> RunSeparable() =>
+    private static OptimizationResult<double[]> RunSeparable() => // Expose the result of run separable through the OptimizationResult<double[]> contract.
         new SeparableCmaEsOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
             CreateSphere(5), // Use the sphere objective over five decision coordinates.
             new CmaEsParameters // Construct the value consumed as input 2 to Optimize.
@@ -201,7 +201,7 @@ public sealed class AdvancedCmaEsTests // Group the scenarios that exercise this
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
     private static ContinuousOptimizationProblem // Construct the sphere consumed by the caller.
-        CreateSphere(int dimension) =>
+        CreateSphere(int dimension) => // Expose the result of create sphere through the ContinuousOptimizationProblem contract.
         new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 dimension, // Pass the number of decision coordinates to Uniform.
@@ -211,7 +211,7 @@ public sealed class AdvancedCmaEsTests // Group the scenarios that exercise this
             Sphere); // Use the sum-of-squares objective with its known minimum at the origin.
 
     private static ContinuousOptimizationProblem // Construct the rotated like quadratic consumed by the caller.
-        CreateRotatedLikeQuadratic(int dimension) =>
+        CreateRotatedLikeQuadratic(int dimension) => // Expose the result of create rotated like quadratic through the ContinuousOptimizationProblem contract.
         new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 dimension, // Pass the number of decision coordinates to Uniform.
@@ -233,8 +233,8 @@ public sealed class AdvancedCmaEsTests // Group the scenarios that exercise this
         return sum; // Return the contributions accumulated over the input coordinates.
     } // End Sphere after resolving its result or failure path.
 
-    private static double RotatedLikeQuadratic(
-        ReadOnlySpan<double> x)
+    private static double RotatedLikeQuadratic( // Expose the result of rotated like quadratic through the double contract.
+        ReadOnlySpan<double> x) // Expose the result of rotated like quadratic through the double contract.
     { // Prepare the local state needed to produce the result of RotatedLikeQuadratic.
         double sum = 0.0; // Initialize the running sum before accumulating contributions.
 

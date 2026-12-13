@@ -6,7 +6,7 @@ namespace MetaheuristicsPlatform.Algorithms.HarmonySearch; // Group the methods 
 /// Parameters of the Improved Harmony Search algorithm of
 /// Mahdavi, Fesanghary and Damangir (2007).
 /// </summary>
-public sealed class ImprovedHarmonySearchParameters : IMetaheuristicParameters
+public sealed class ImprovedHarmonySearchParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through ImprovedHarmonySearchParameters.
 { // Keep the implementation and owned state for ImprovedHarmonySearchParameters within this type.
     /// <summary>Gets the number of harmonies stored in Harmony Memory (HMS).</summary>
     public int HarmonyMemorySize { get; init; } = 5; // Gets the number of harmonies stored in Harmony Memory (HMS).
@@ -68,7 +68,7 @@ public sealed class ImprovedHarmonySearchParameters : IMetaheuristicParameters
         } // Continue into the operation only when the guard permits it.
 
         if (!double.IsFinite(MinimumPitchAdjustmentBandwidth) || // Reject the invalid input or state before the remaining operation can use it.
-            MinimumPitchAdjustmentBandwidth <= 0.0)
+            MinimumPitchAdjustmentBandwidth <= 0.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(MinimumPitchAdjustmentBandwidth), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
@@ -77,7 +77,7 @@ public sealed class ImprovedHarmonySearchParameters : IMetaheuristicParameters
         } // Keep the validation failure inside the guard condition.
 
         if (!double.IsFinite(MaximumPitchAdjustmentBandwidth) || // Reject the invalid input or state before the remaining operation can use it.
-            MaximumPitchAdjustmentBandwidth <= 0.0)
+            MaximumPitchAdjustmentBandwidth <= 0.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(MaximumPitchAdjustmentBandwidth), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
@@ -97,7 +97,7 @@ public sealed class ImprovedHarmonySearchParameters : IMetaheuristicParameters
     /// Returns PAR(t) = PAR_min + (PAR_max - PAR_min) * t / NI.
     /// The platform maps completed improvisations to t = 1,...,NI.
     /// </summary>
-    public double GetPitchAdjustmentRate(int generation)
+    public double GetPitchAdjustmentRate(int generation) // Expose the result of get pitch adjustment rate through the double contract.
     { // Resolve the requested value from the available inputs and state.
         Validate(); // Check the preconditions enforced by Validate before continuing.
         ValidateGeneration(generation); // Check the preconditions enforced by ValidateGeneration before continuing.
@@ -137,12 +137,12 @@ public sealed class ImprovedHarmonySearchParameters : IMetaheuristicParameters
     private void ValidateGeneration(int generation) // Check the supplied state or options before letting downstream operations use them.
     { // Check the preconditions handled by ValidateGeneration.
         if (generation < 1 || // Reject the invalid input or state before the remaining operation can use it.
-            generation > MaximumImprovisations)
+            generation > MaximumImprovisations) // Allow this final alternative to satisfy the branch condition.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(generation), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
                 generation, // Pass the current generation index to ArgumentOutOfRangeException.
-                $"Generation must be in [1,{MaximumImprovisations}].");
+                $"Generation must be in [1,{MaximumImprovisations}]."); // Report the diagnostic that identifies why this path cannot proceed.
         } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.
 
@@ -151,8 +151,8 @@ public sealed class ImprovedHarmonySearchParameters : IMetaheuristicParameters
         string parameterName) // Receive the parameter name through the string contract.
     { // Check the preconditions handled by ValidateProbability.
         if (!double.IsFinite(value) || // Reject the invalid input or state before the remaining operation can use it.
-            value < 0.0 ||
-            value > 1.0)
+            value < 0.0 || // Allow this condition as an alternative to the preceding predicate.
+            value > 1.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 parameterName, // Supply parameterName as input 1 to ArgumentOutOfRangeException.

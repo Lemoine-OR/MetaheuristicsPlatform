@@ -123,7 +123,7 @@ public sealed class RestartCmaEsTests // Group the scenarios that exercise this 
                     new MaxEvaluationsStoppingCriterion(7), // Construct the value consumed as input 4 to Optimize.
                     new OptimizationOptions { Seed = 3UL }, // Control the input random stream so repeated runs can be compared.
                     cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
-                        TestContext.Current.CancellationToken)
+                        TestContext.Current.CancellationToken) // Finish passing the inputs required by this operation.
                 : new IpopCmaEsOptimizer().Optimize( // Use this alternative when the preceding condition fails.
                     CreateSphere(3), // Use the value computed by CreateSphere as an input to Optimize.
                     parameters, // Apply the method-specific configuration selected by the caller.
@@ -168,7 +168,7 @@ public sealed class RestartCmaEsTests // Group the scenarios that exercise this 
         Assert.NotNull(bipop); // Require a result to be available for the test.
     } // End the scenario after all assertions have been evaluated.
 
-    private static OptimizationResult<double[]> RunBipop() =>
+    private static OptimizationResult<double[]> RunBipop() => // Expose the result of run bipop through the OptimizationResult<double[]> contract.
         new BipopCmaEsOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
             CreateSphere(5), // Use the sphere objective over five decision coordinates.
             new RestartCmaEsParameters // Construct the value consumed as input 2 to Optimize.
@@ -185,7 +185,7 @@ public sealed class RestartCmaEsTests // Group the scenarios that exercise this 
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
     private static ContinuousOptimizationProblem // Construct the sphere consumed by the caller.
-        CreateSphere(int dimension) =>
+        CreateSphere(int dimension) => // Expose the result of create sphere through the ContinuousOptimizationProblem contract.
         new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 dimension, // Pass the number of decision coordinates to Uniform.

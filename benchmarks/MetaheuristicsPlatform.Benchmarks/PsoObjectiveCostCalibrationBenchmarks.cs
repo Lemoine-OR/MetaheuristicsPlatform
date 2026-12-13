@@ -27,7 +27,7 @@ public class PsoObjectiveCostCalibrationBenchmarks // Keep the benchmark operati
     private IStoppingCriterion _stopping = null!; // Retain the fixture's stopping for use across its operations.
 
     [Params(64, 256)] // Measure separate cases for the supplied parameter values.
-    public int SwarmSize { get; set; }
+    public int SwarmSize { get; set; } // Expose the swarm size through the declared property accessors.
 
     [Params(32, 128)] // Measure separate cases for the supplied parameter values.
     public int Dimension { get; set; } // Allow the benchmark runner to set the representation dimension for each case.
@@ -59,7 +59,7 @@ public class PsoObjectiveCostCalibrationBenchmarks // Keep the benchmark operati
             }, // Finish the fixture input before running or checking the operation.
             supportsParallelEvaluation: true, // Set the supports parallel evaluation input explicitly for ContinuousOptimizationProblem.
             evaluationCostHint: // Set the evaluation cost hint input explicitly for ContinuousOptimizationProblem.
-                EvaluationCostHint.Trivial,
+                EvaluationCostHint.Trivial, // Supply the ContinuousOptimizationProblem instance constructed for this argument.
             evaluationVariabilityHint: // Set the evaluation variability hint input explicitly for ContinuousOptimizationProblem.
                 EvaluationVariabilityHint.Uniform); // Treat the fixture's evaluation times as sufficiently similar for its scheduling policy.
 
@@ -85,7 +85,7 @@ public class PsoObjectiveCostCalibrationBenchmarks // Keep the benchmark operati
             }, // Finish the fixture input before running or checking the operation.
             supportsParallelEvaluation: true, // Set the supports parallel evaluation input explicitly for ContinuousOptimizationProblem.
             evaluationCostHint: // Set the evaluation cost hint input explicitly for ContinuousOptimizationProblem.
-                EvaluationCostHint.Medium,
+                EvaluationCostHint.Medium, // Supply the ContinuousOptimizationProblem instance constructed for this argument.
             evaluationVariabilityHint: // Set the evaluation variability hint input explicitly for ContinuousOptimizationProblem.
                 EvaluationVariabilityHint.Uniform); // Treat the fixture's evaluation times as sufficiently similar for its scheduling policy.
 
@@ -105,19 +105,19 @@ public class PsoObjectiveCostCalibrationBenchmarks // Keep the benchmark operati
     } // Leave the timed benchmark with its prepared inputs.
 
     [Benchmark(Baseline = true)] // Use this workload as the benchmark ratio reference.
-    public OptimizationResult<double[]> CheapSequential() =>
+    public OptimizationResult<double[]> CheapSequential() => // Expose the result of cheap sequential through the OptimizationResult<double[]> contract.
         Run(_cheapProblem, _sequential); // Execute the configured operation with the inputs provided here.
 
     [Benchmark] // Include this operation in the benchmark workload.
-    public OptimizationResult<double[]> CheapParallel() =>
+    public OptimizationResult<double[]> CheapParallel() => // Expose the result of cheap parallel through the OptimizationResult<double[]> contract.
         Run(_cheapProblem, _parallel); // Execute the configured operation with the inputs provided here.
 
     [Benchmark] // Include this operation in the benchmark workload.
-    public OptimizationResult<double[]> MediumSequential() =>
+    public OptimizationResult<double[]> MediumSequential() => // Expose the result of medium sequential through the OptimizationResult<double[]> contract.
         Run(_mediumProblem, _sequential); // Execute the configured operation with the inputs provided here.
 
     [Benchmark] // Include this operation in the benchmark workload.
-    public OptimizationResult<double[]> MediumParallel() =>
+    public OptimizationResult<double[]> MediumParallel() => // Expose the result of medium parallel through the OptimizationResult<double[]> contract.
         Run(_mediumProblem, _parallel); // Execute the configured operation with the inputs provided here.
 
     private PsoParameters CreateParameters( // Construct the parameters consumed by the caller.
@@ -140,7 +140,7 @@ public class PsoObjectiveCostCalibrationBenchmarks // Keep the benchmark operati
             EnableParallelObjectiveEvaluation = true // Set the constructed object's enable parallel objective evaluation before using it.
         }; // Keep the completed fixture settings together as one input.
 
-    private OptimizationResult<double[]> Run(
+    private OptimizationResult<double[]> Run( // Run the scenario with the fixture inputs and report its observed result.
         ContinuousOptimizationProblem problem, // Use the problem definition supplied by the caller.
         PsoParameters parameters) => // Use the method-specific settings supplied by the caller.
         _optimizer.Optimize( // Run the configured optimizer against the supplied problem.

@@ -1,7 +1,7 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 namespace MetaheuristicsPlatform.Algorithms.MothFlame; // Keep the following types in the MetaheuristicsPlatform.Algorithms.MothFlame namespace.
 /// <summary>Defines the settings passed to the Moth Flame Optimizer implementation.</summary>
-public sealed class MothFlameOptimizerParameters : IMetaheuristicParameters
+public sealed class MothFlameOptimizerParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through MothFlameOptimizerParameters.
 { // Keep the implementation and owned state for MothFlameOptimizerParameters within this type.
     /// <summary>Gets the configured population size for the search.</summary>
     public int PopulationSize { get; init; } = 30; // Pass the configured population budget to the algorithm.

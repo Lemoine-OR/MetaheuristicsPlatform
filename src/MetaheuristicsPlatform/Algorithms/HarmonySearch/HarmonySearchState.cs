@@ -22,7 +22,7 @@ public enum HarmonySearchPhase // Identifies the algorithm phase reported by a s
 /// <param name="PitchAdjustmentBandwidth">Pitch-adjustment bandwidth reported for the current search state.</param>
 /// <param name="MemoryBestFitness">Best fitness in harmony memory, when available.</param>
 /// <param name="MemoryWorstFitness">Worst fitness in harmony memory, when available.</param>
-public readonly record struct HarmonySearchState(
+public readonly record struct HarmonySearchState( // Keep the supplied values together in the HarmonySearchState record.
     int Iteration, // Iteration index recorded at the checkpoint.
     HarmonySearchPhase Phase, // Algorithm phase represented by the checkpoint.
     int HarmonyMemorySize, // Number of harmonies represented by the memory.

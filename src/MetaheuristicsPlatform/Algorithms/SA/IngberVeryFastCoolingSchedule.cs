@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Algorithms.SA; // Keep the following types in t
 /// the published temperature law.
 /// DOI: 10.1016/0895-7177(89)90202-1.
 /// </remarks>
-public sealed class IngberVeryFastCoolingSchedule :
+public sealed class IngberVeryFastCoolingSchedule : // Keep the state and operations for IngberVeryFastCoolingSchedule together.
     ISimulatedAnnealingCoolingSchedule // Provide the ISimulatedAnnealingCoolingSchedule contract through this implementation.
 { // Keep the implementation and owned state for IngberVeryFastCoolingSchedule within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
@@ -28,7 +28,7 @@ public sealed class IngberVeryFastCoolingSchedule :
         } // Continue into the operation only when the guard permits it.
 
         if (!double.IsFinite(c) || // Reject the invalid input or state before the remaining operation can use it.
-            c <= 0.0)
+            c <= 0.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(c)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.

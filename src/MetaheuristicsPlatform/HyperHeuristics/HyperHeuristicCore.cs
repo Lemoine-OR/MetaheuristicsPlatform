@@ -100,7 +100,7 @@ public sealed class HyperHeuristicOptimizationResult // Stores the selected solu
 
 /// <summary>Defines the execution contract for a hyper-heuristic.</summary>
 /// <typeparam name="TParameters">Algorithm-specific settings used by the optimizer.</typeparam>
-public interface IHyperHeuristicOptimizer<in TParameters>
+public interface IHyperHeuristicOptimizer<in TParameters> // Define the contract that implementations of IHyperHeuristicOptimizer must supply.
     where TParameters : IMetaheuristicParameters // Require TParameters to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for IHyperHeuristicOptimizer within this type.
     /// <summary>Runs the optimizer for the supplied problem or domain.</summary>
@@ -116,9 +116,9 @@ public interface IHyperHeuristicOptimizer<in TParameters>
         CancellationToken cancellationToken = default); // Token used to observe cancellation during the run.
 } // End the scope of the members that make up IHyperHeuristicOptimizer.
 
-internal sealed class HyperHeuristicCandidate
+internal sealed class HyperHeuristicCandidate // Keep the state and operations for HyperHeuristicCandidate together.
 { // Keep the implementation and owned state for HyperHeuristicCandidate within this type.
-    public HyperHeuristicCandidate(
+    public HyperHeuristicCandidate( // Initialize a HyperHeuristicCandidate with the state supplied by its caller.
         IHyperHeuristicSolution solution, // Use the solution representation supplied by the caller.
         double objective) // Use the objective value supplied by the caller.
     { // Establish the initial state of HyperHeuristicCandidate.
@@ -130,13 +130,13 @@ internal sealed class HyperHeuristicCandidate
     public double Objective { get; } // Expose the objective through this member.
 } // End the scope of the members that make up HyperHeuristicCandidate.
 
-internal static class HyperHeuristicToolkit
+internal static class HyperHeuristicToolkit // Keep the state and operations for HyperHeuristicToolkit together.
 { // Keep the implementation and owned state for HyperHeuristicToolkit within this type.
     public static IRandomSource CreateRandom( // Construct the random consumed by the caller.
         OptimizationOptions? options, // Use the configured execution controls supplied by the caller.
         out ulong seed) // Use the seed controlling the stochastic sequence supplied by the caller.
     { // Prepare the inputs and configuration assembled by CreateRandom.
-        options ??= new OptimizationOptions();
+        options ??= new OptimizationOptions(); // Store the updated value for later work in this operation.
         options.Validate(); // Check the preconditions enforced by Validate before continuing.
         seed = options.Seed; // Update the seed controlling the stochastic sequence for the current search step.
         return options.RandomSourceFactory.Create(seed); // Return the result produced by Create directly to the caller.
@@ -172,7 +172,7 @@ internal static class HyperHeuristicToolkit
         } // Finish the current heuristic before advancing the sequence.
     } // Return normally once the applicable validation checks have passed.
 
-    public static HyperHeuristicCandidate Initialize(
+    public static HyperHeuristicCandidate Initialize( // Expose the result of initialize through the HyperHeuristicCandidate contract.
         IHyperHeuristicDomain domain, // Receive the domain through the IHyperHeuristicDomain contract.
         IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         ref int evaluations) // Allow this operation to update the objective-evaluation count in the caller.
@@ -186,7 +186,7 @@ internal static class HyperHeuristicToolkit
             ref evaluations); // Supply the objective-evaluation count to the evaluation operation.
     } // End initialization after setting up the initial search state.
 
-    public static HyperHeuristicCandidate CloneAndApply(
+    public static HyperHeuristicCandidate CloneAndApply( // Expose the result of clone and apply through the HyperHeuristicCandidate contract.
         IHyperHeuristicDomain domain, // Receive the domain through the IHyperHeuristicDomain contract.
         HyperHeuristicCandidate current, // Use the incumbent solution supplied by the caller.
         int heuristicIndex, // Use the caller's heuristic index to scope this operation.
@@ -225,7 +225,7 @@ internal static class HyperHeuristicToolkit
             objective); // Pass the objective value to HyperHeuristicCandidate.
     } // Finish this evaluation path before returning control to the caller.
 
-    public static double Key(
+    public static double Key( // Expose the result of key through the double contract.
         double objective, // Use the objective value supplied by the caller.
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     { // Prepare the local state needed to produce the result of Key.
@@ -234,7 +234,7 @@ internal static class HyperHeuristicToolkit
             : -objective; // Use this alternative when the preceding condition fails.
     } // End Key after resolving its result or failure path.
 
-    public static bool Better(
+    public static bool Better( // Expose the result of better through the bool contract.
         double left, // Receive the left through the double contract.
         double right, // Receive the right through the double contract.
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
@@ -243,7 +243,7 @@ internal static class HyperHeuristicToolkit
                Key(right, sense); // Use this value on the right side of the range comparison.
     } // End Better after resolving its result or failure path.
 
-    public static double SignedImprovement(
+    public static double SignedImprovement( // Expose the result of signed improvement through the double contract.
         double before, // Receive the before through the double contract.
         double after, // Receive the after through the double contract.
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
@@ -253,7 +253,7 @@ internal static class HyperHeuristicToolkit
             Key(after, sense); // Subtract this value from the first term.
     } // End SignedImprovement after resolving its result or failure path.
 
-    public static double Improvement(
+    public static double Improvement( // Expose the result of improvement through the double contract.
         double before, // Receive the before through the double contract.
         double after, // Receive the after through the double contract.
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
@@ -266,7 +266,7 @@ internal static class HyperHeuristicToolkit
                 sense)); // Pass the objective direction to SignedImprovement.
     } // End Improvement after resolving its result or failure path.
 
-    public static int RandomHeuristic(
+    public static int RandomHeuristic( // Expose the result of random heuristic through the int contract.
         IHyperHeuristicDomain domain, // Receive the domain through the IHyperHeuristicDomain contract.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Prepare the local state needed to produce the result of RandomHeuristic.
@@ -274,7 +274,7 @@ internal static class HyperHeuristicToolkit
             domain.Heuristics.Count); // Set the exclusive upper endpoint of the integer draw.
     } // End RandomHeuristic after resolving its result or failure path.
 
-    public static int BestScoreIndex(
+    public static int BestScoreIndex( // Expose the result of best score index through the int contract.
         IReadOnlyList<double> scores, // Receive the scores through the IReadOnlyList<double> contract.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Prepare the local state needed to produce the result of BestScoreIndex.
@@ -286,12 +286,12 @@ internal static class HyperHeuristicToolkit
                 .Where(index => scores[index] == best) // Keep only entries that satisfy the specified predicate.
                 .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
-        return ties[
+        return ties[ // Select the indexed entry using the supplied position.
             random.NextInt32( // Select an integer index using the supplied random stream and bounds.
                 ties.Length)]; // Set the exclusive upper endpoint of the integer draw.
     } // End BestScoreIndex after resolving its result or failure path.
 
-    public static double FeatureDistance(
+    public static double FeatureDistance( // Expose the result of feature distance through the double contract.
         IReadOnlyList<double> first, // Receive the first through the IReadOnlyList<double> contract.
         IReadOnlyList<double> second) // Receive the second through the IReadOnlyList<double> contract.
     { // Prepare the local state needed to produce the result of FeatureDistance.
@@ -312,7 +312,7 @@ internal static class HyperHeuristicToolkit
         return Math.Sqrt(total); // Return the result produced by Sqrt directly to the caller.
     } // End FeatureDistance after resolving its result or failure path.
 
-    public static HyperHeuristicOptimizationResult Result(
+    public static HyperHeuristicOptimizationResult Result( // Expose the result of result through the HyperHeuristicOptimizationResult contract.
         HyperHeuristicCandidate best, // Use the best solution retained so far supplied by the caller.
         IReadOnlyList<string> trace, // Receive the trace through the IReadOnlyList<string> contract.
         int evaluations, // Use the objective-evaluation count supplied by the caller.

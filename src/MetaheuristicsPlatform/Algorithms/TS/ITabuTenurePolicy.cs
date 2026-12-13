@@ -5,7 +5,7 @@ namespace MetaheuristicsPlatform.Algorithms.TS; // Keep tabu search policies and
 /// <summary>
 /// Chooses how many future iterations a registered attribute remains tabu.
 /// </summary>
-public interface ITabuTenurePolicy
+public interface ITabuTenurePolicy // Define the contract that implementations of ITabuTenurePolicy must supply.
 { // Keep the implementation and owned state for ITabuTenurePolicy within this type.
     /// <summary>Selects the tenure for a tabu registration.</summary>
     /// <param name="context">Move and trajectory information available to the policy.</param>

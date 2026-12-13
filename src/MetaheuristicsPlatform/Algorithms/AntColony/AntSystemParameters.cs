@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.AntColony; // Keep the following types in the MetaheuristicsPlatform.Algorithms.AntColony namespace.
 
 /// <summary>Parameters of the canonical Ant System foundation.</summary>
-public sealed class AntSystemParameters : IMetaheuristicParameters
+public sealed class AntSystemParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through AntSystemParameters.
 { // Keep the implementation and owned state for AntSystemParameters within this type.
     /// <summary>Number of ants constructing complete solutions per full iteration.</summary>
     public int AntCount { get; init; } = 20; // Number of ants constructing complete solutions per full iteration.
@@ -50,8 +50,8 @@ public sealed class AntSystemParameters : IMetaheuristicParameters
         } // Keep the validation failure inside the guard condition.
 
         if (!double.IsFinite(EvaporationRate) || // Reject the invalid input or state before the remaining operation can use it.
-            EvaporationRate <= 0.0 ||
-            EvaporationRate >= 1.0)
+            EvaporationRate <= 0.0 || // Allow this condition as an alternative to the preceding predicate.
+            EvaporationRate >= 1.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(EvaporationRate), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
@@ -59,7 +59,7 @@ public sealed class AntSystemParameters : IMetaheuristicParameters
         } // Keep the validation failure inside the guard condition.
 
         if (!double.IsFinite(InitialPheromone) || // Reject the invalid input or state before the remaining operation can use it.
-            InitialPheromone <= 0.0)
+            InitialPheromone <= 0.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException(nameof(InitialPheromone)); // Stop this path and report the exception instead of returning a partial result.
         } // Keep the validation failure inside the guard condition.

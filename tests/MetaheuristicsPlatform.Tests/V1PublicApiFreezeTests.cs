@@ -29,12 +29,12 @@ public sealed class V1PublicApiFreezeTests // Group the scenarios that exercise 
                 StringComparison.Ordinal)) // Use StringComparison's ordinal as an input to Equals.
         { // Keep the work that depends on this condition within the guarded path.
             var payload = new // Keep the payload local to the operation that uses it below.
-            {
-                schemaVersion = 1,
-                baselineRelease = "1.0.0",
-                sourceCommit = "7ac478247fc88052296565f22a2eb2d2809f0b5f",
+            { // Collect the related values in one object for the operation that consumes them.
+                schemaVersion = 1, // Collect the related values in one object for the operation that consumes them.
+                baselineRelease = "1.0.0", // Collect the related values in one object for the operation that consumes them.
+                sourceCommit = "7ac478247fc88052296565f22a2eb2d2809f0b5f", // Collect the related values in one object for the operation that consumes them.
                 signatures
-            };
+            }; // Finish preparing the payload for subsequent use.
 
             var json = // Keep the json local to the operation that uses it below.
                 JsonSerializer.Serialize( // Compute json from the inputs supplied in the following call.
@@ -78,7 +78,7 @@ public sealed class V1PublicApiFreezeTests // Group the scenarios that exercise 
                 .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
         Assert.True( // Require the predicate below to hold for the resulting state.
-            baseline.Length > 100,
+            baseline.Length > 100, // Supply the final input to True before using its outcome.
             "The v1 public API baseline is unexpectedly small."); // Supply the fixture text expected by True.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
@@ -95,13 +95,13 @@ public sealed class V1PublicApiFreezeTests // Group the scenarios that exercise 
                 .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
         Assert.True( // Require the predicate below to hold for the resulting state.
-            missing.Length == 0,
+            missing.Length == 0, // Supply the final input to True before using its outcome.
             "Breaking v1 public API change detected. Missing baseline signature(s):" + // Include this value in the accumulated sum.
             Environment.NewLine + // Include this value in the accumulated sum.
             string.Join(Environment.NewLine, missing)); // Include this value in the accumulated sum.
     } // End the scenario after all assertions have been evaluated.
 
-    private static string FindRepositoryRoot()
+    private static string FindRepositoryRoot() // Expose the result of find repository root through the string contract.
     { // Prepare the local state needed to produce the result of FindRepositoryRoot.
         DirectoryInfo? directory = // Keep the directory local to the operation that uses it below.
             new DirectoryInfo(AppContext.BaseDirectory); // Construct the value used for directory before invoking its consumers.

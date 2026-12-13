@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.Matheuristics.LocalBranching; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Matheuristics.LocalBranching namespace.
 
 /// <summary>Defines the settings passed to the Local Branching Matheuristic implementation.</summary>
-public sealed class LocalBranchingMatheuristicParameters : IMetaheuristicParameters
+public sealed class LocalBranchingMatheuristicParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through LocalBranchingMatheuristicParameters.
 { // Keep the implementation and owned state for LocalBranchingMatheuristicParameters within this type.
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 8; // Expose the iteration budget used by the search loop.

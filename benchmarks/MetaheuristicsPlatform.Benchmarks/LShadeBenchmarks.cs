@@ -43,7 +43,7 @@ public class LShadeBenchmarks // Keep the benchmark operation with the reusable 
     } // Leave the timed benchmark with its prepared inputs.
 
     [Benchmark(Baseline = true)] // Use this workload as the benchmark ratio reference.
-    public double ShadeFixedPopulation()
+    public double ShadeFixedPopulation() // Expose the result of shade fixed population through the double contract.
     { // Enter the measured operation after fixture setup.
         OptimizationResult<double[]> result = // Keep the result local to the operation that uses it below.
             new ShadeOptimizer() // Use the result of Optimize as the result for subsequent work.
@@ -67,7 +67,7 @@ public class LShadeBenchmarks // Keep the benchmark operation with the reusable 
     } // Finish the measurement workload after returning its observable result.
 
     [Benchmark] // Include this operation in the benchmark workload.
-    public double LShadeLinearPopulation()
+    public double LShadeLinearPopulation() // Expose the result of lshade linear population through the double contract.
     { // Enter the measured operation after fixture setup.
         OptimizationResult<double[]> result = // Keep the result local to the operation that uses it below.
             new LShadeOptimizer() // Use the result of Optimize as the result for subsequent work.

@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.Multimodal.VectorNichePso; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multimodal.VectorNichePso namespace.
 
 /// <summary>Defines the settings passed to the Vector Niche Pso implementation.</summary>
-public sealed class VectorNichePsoParameters : IMetaheuristicParameters
+public sealed class VectorNichePsoParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through VectorNichePsoParameters.
 { // Keep the implementation and owned state for VectorNichePsoParameters within this type.
     /// <summary>Gets the configured number of particles in the swarm.</summary>
     public int SwarmSize { get; init; } = 80; // Expose the particle count used when the swarm is initialized.

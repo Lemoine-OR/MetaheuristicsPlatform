@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.IlsBanditHyperHeuris
 
 /// <summary>Implements ILS Hyper-Heuristic with Effective Heuristic Subset for the platform.</summary>
 /// <remarks>Catalog applicability: Reusable cross-domain heuristic selection and adaptive operator control</remarks>
-public sealed class IlsBanditHyperHeuristicOptimizer :
+public sealed class IlsBanditHyperHeuristicOptimizer : // Keep the state and operations for IlsBanditHyperHeuristicOptimizer together.
     IHyperHeuristicOptimizer<IlsBanditHyperHeuristicParameters> // Provide the IHyperHeuristicOptimizer<IlsBanditHyperHeuristicParameters> contract through this implementation.
 { // Keep the implementation and owned state for IlsBanditHyperHeuristicOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -83,7 +83,7 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
                     domain, current, selected, random, ref evaluations); // Supply domain as input 1 to CloneAndApply.
 
             double reward = HyperHeuristicToolkit.Improvement(current.Objective, candidate.Objective, domain.Sense); // Keep the reward local to the operation that uses it below.
-            pulls[selected]++;
+            pulls[selected]++; // Advance the count or index after processing the current entry.
             rewards[selected] += (reward - rewards[selected]) / pulls[selected]; // Accumulate the contribution in the selected entry of rewards.
             if (reward > 0.0) current = candidate; // Enter this case when the value reaches the upper side of the comparison boundary.
 
@@ -103,7 +103,7 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
             best, trace, evaluations, parameters.MaximumIterations, seed); // Pass the best solution retained so far to Result.
     } // End the run after its result or stopping path has been resolved.
 
-    private static int SelectEffectiveSubset(IReadOnlyList<int> pulls, IReadOnlyList<double> rewards, int subsetSize, int iteration, double exploration, IRandomSource random)
+    private static int SelectEffectiveSubset(IReadOnlyList<int> pulls, IReadOnlyList<double> rewards, int subsetSize, int iteration, double exploration, IRandomSource random) // Expose the result of select effective subset through the int contract.
     { // Keep the selection criteria and candidate bookkeeping local to this decision.
         int[] subset = Enumerable.Range(0,rewards.Count).OrderByDescending(i => pulls[i]==0 ? double.PositiveInfinity : rewards[i]).Take(Math.Min(subsetSize,rewards.Count)).ToArray(); // Keep the subset local to the operation that uses it below.
         foreach (int i in subset) if (pulls[i]==0) return i; // Process each i from the supplied sequence.

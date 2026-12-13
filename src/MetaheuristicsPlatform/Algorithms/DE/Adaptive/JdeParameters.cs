@@ -7,45 +7,45 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Keep adaptive differ
 /// <summary>
 /// Parameters of the Brest et al. self-adaptive Differential Evolution algorithm.
 /// </summary>
-public sealed class JdeParameters :
+public sealed class JdeParameters : // Keep the state and operations for JdeParameters together.
     IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through this implementation.
 { // Keep the implementation and owned state for JdeParameters within this type.
     /// <summary>Gets the configured population size for the search.</summary>
     public int PopulationSize { get; init; } = // Pass the configured population budget to the algorithm.
-        100;
+        100; // Expose the population size through the property's declared accessors.
 
     /// <summary>Gets the configured initial differential weight for the search.</summary>
     /// <remarks>The property initializer supplies <c>0.5</c>.</remarks>
     public double InitialDifferentialWeight { get; init; } = // Expose the initial differential weight through this member.
-        0.5;
+        0.5; // Expose the initial differential weight through the property's declared accessors.
 
     /// <summary>Gets the configured initial crossover probability for the search.</summary>
     /// <remarks>The property initializer supplies <c>0.9</c>.</remarks>
     public double InitialCrossoverProbability { get; init; } = // Expose the initial crossover probability through this member.
-        0.9;
+        0.9; // Expose the initial crossover probability through the property's declared accessors.
 
     /// <summary>F_l in the canonical update.</summary>
     public double DifferentialWeightLowerBound { get; init; } = // Expose the differential weight lower bound through this member.
-        0.1;
+        0.1; // Expose the differential weight lower bound through the property's declared accessors.
 
     /// <summary>
     /// Width multiplied by U(0,1) in the canonical update.
     /// The Brest et al. defaults 0.1 + U * 0.9 generate F in [0.1, 1.0).
     /// </summary>
     public double DifferentialWeightRange { get; init; } = // Expose the differential weight range through this member.
-        0.9;
+        0.9; // Expose the differential weight range through the property's declared accessors.
 
     /// <summary>tau1.</summary>
     public double DifferentialWeightAdaptationProbability { get; init; } = // Expose the differential weight adaptation probability through this member.
-        0.1;
+        0.1; // Expose the differential weight adaptation probability through the property's declared accessors.
 
     /// <summary>tau2.</summary>
     public double CrossoverAdaptationProbability { get; init; } = // Expose the crossover adaptation probability through this member.
-        0.1;
+        0.1; // Expose the crossover adaptation probability through the property's declared accessors.
 
     /// <summary>Policy used to handle candidate coordinates outside the search bounds.</summary>
     public DeBoundaryHandling BoundaryHandling { get; init; } = // Expose the boundary handling through this member.
-        DeBoundaryHandling.Clamp;
+        DeBoundaryHandling.Clamp; // Expose the boundary handling through the property's declared accessors.
 
     /// <summary>Execution options for candidate generation.</summary>
     public DeExecutionOptions VariationExecution { get; init; } = // Expose the variation execution through this member.

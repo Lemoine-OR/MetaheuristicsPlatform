@@ -3,7 +3,7 @@ namespace MetaheuristicsPlatform.Evaluation.Instrumentation; // Keep the followi
 /// <summary>
 /// Optional sink for evaluation-pipeline performance measurements.
 /// </summary>
-public interface IEvaluationPipelineMetricsSink
+public interface IEvaluationPipelineMetricsSink // Define the contract that implementations of IEvaluationPipelineMetricsSink must supply.
 { // Keep the implementation and owned state for IEvaluationPipelineMetricsSink within this type.
     /// <summary>Records measurements associated with a completed evaluation.</summary>
     /// <param name="measurement">Measurements captured for one evaluation.</param>

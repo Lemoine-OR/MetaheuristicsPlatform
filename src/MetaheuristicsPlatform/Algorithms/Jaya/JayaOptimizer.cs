@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.Jaya; // Keep the following types in
 
 /// <summary>Implements Jaya Algorithm for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous derivative-free population optimization that moves every variable toward the current best and away from the current worst without algorithm-specific control parameters</remarks>
-public sealed class JayaOptimizer :
+public sealed class JayaOptimizer : // Keep the state and operations for JayaOptimizer together.
     IMetaheuristic<double[], JayaParameters> // Provide the IMetaheuristic<double[], JayaParameters> contract through this implementation.
 { // Keep the implementation and owned state for JayaOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>

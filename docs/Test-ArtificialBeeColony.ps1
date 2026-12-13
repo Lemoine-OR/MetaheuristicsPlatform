@@ -27,7 +27,7 @@ if ([version]([string]$version.version) -lt [version]"0.49.0") { # Check the rep
     throw "Artificial Bee Colony validation: expected repository version 0.49.0 or later." # Report that the repository version does not meet the validation requirement.
 } # Continue only for a repository version supported by this check.
 
-foreach ($relative in @(
+foreach ($relative in @( # Gather the selected values as an array, even when there are zero or one results.
     "src\MetaheuristicsPlatform\Algorithms\ArtificialBeeColony\ArtificialBeeColonyOptimizer.cs", # Identify the source or generated artifact consumed by this operation.
     "src\MetaheuristicsPlatform\Algorithms\ArtificialBeeColony\ArtificialBeeColonyParameters.cs", # Identify the source or generated artifact consumed by this operation.
     "src\MetaheuristicsPlatform\Algorithms\ArtificialBeeColony\ArtificialBeeColonyState.cs", # Identify the source or generated artifact consumed by this operation.
@@ -55,7 +55,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "context.Evaluate(", # Keep this text entry in the order expected by its consumer.
     "context.EvaluateStopping(", # Keep this text entry in the order expected by its consumer.
     "context.CompleteIteration(" # Keep this text entry in the order expected by its consumer.
-)) {
+)) { # Finish establishing the input list before visiting its entries.
     if (-not $source.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Artificial Bee Colony validation: implementation marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
@@ -64,7 +64,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
 $references = # Set the references for the operations that follow.
     Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\ArtificialBeeColony\ArtificialBeeColonyReferences.cs" # Compute the value assigned to the references.
 
-foreach ($doi in @(
+foreach ($doi in @( # Gather the selected values as an array, even when there are zero or one results.
     "10.1007/s10898-007-9149-x", # Provide the recorded publication DOI for the current documentation entry.
     "10.1016/j.asoc.2007.05.007" # Provide the recorded publication DOI for the current documentation entry.
 )) { # Finish collecting the input list before processing its entries.
@@ -82,7 +82,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "ConstantObjectiveTriggersOneScoutAtLimit", # Keep this text entry in the order expected by its consumer.
     "SameSeedProducesSameResult", # Keep this text entry in the order expected by its consumer.
     "FactoryCreatesArtificialBeeColony" # Keep this text entry in the order expected by its consumer.
-)) {
+)) { # Finish establishing the input list before visiting its entries.
     if (-not $tests.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Artificial Bee Colony validation: focused test '$marker' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.

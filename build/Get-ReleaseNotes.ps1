@@ -16,17 +16,17 @@ if ([string]::IsNullOrWhiteSpace($Version)) { # Choose this path based on whethe
 $changelog = [System.IO.File]::ReadAllText((Join-Path $Root "CHANGELOG.md"), [System.Text.Encoding]::UTF8) # Set the changelog for the operations that follow.
 $startMarker = "## [$Version]" # Set the start marker for the operations that follow.
 $start = $changelog.IndexOf($startMarker, [System.StringComparison]::Ordinal) # Set the start for the operations that follow.
-if ($start -lt 0) { throw "CHANGELOG section not found for version $Version." }
+if ($start -lt 0) { throw "CHANGELOG section not found for version $Version." } # Apply the following work only when this condition is satisfied.
 
 $bodyStart = $start + $startMarker.Length # Set the body start for the operations that follow.
 $next = $changelog.IndexOf("## [", $bodyStart, [System.StringComparison]::Ordinal) # Set the next for the operations that follow.
 if ($next -lt 0) { $next = $changelog.Length } # Set the next for the operations that follow.
 
 $body = $changelog.Substring($bodyStart, $next - $bodyStart).Trim() # Set the body for the operations that follow.
-if ([string]::IsNullOrWhiteSpace($body)) { throw "CHANGELOG section for $Version is empty." }
+if ([string]::IsNullOrWhiteSpace($body)) { throw "CHANGELOG section for $Version is empty." } # Apply the following work only when this condition is satisfied.
 
 $notes = "# MetaheuristicsPlatform $Version`r`n`r`n$body`r`n" # Set the notes for the operations that follow.
 $parent = Split-Path -Parent $OutputPath # Set the parent for the operations that follow.
-if ($parent -and -not (Test-Path -LiteralPath $parent)) { New-Item -ItemType Directory -Force -Path $parent | Out-Null }
+if ($parent -and -not (Test-Path -LiteralPath $parent)) { New-Item -ItemType Directory -Force -Path $parent | Out-Null } # Check whether the selected path is available before using it.
 [System.IO.File]::WriteAllText($OutputPath, $notes, [System.Text.UTF8Encoding]::new($false)) # Write the entire prepared artifact using the supplied encoding.
 Write-Output $OutputPath # Pass the selected value to the pipeline consumer.

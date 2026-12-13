@@ -11,7 +11,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Cooperative; // Keep the followi
 /// Cooperative PSO using the CPSO-SK component decomposition of
 /// van den Bergh and Engelbrecht (2004).
 /// </summary>
-public sealed class CooperativeParticleSwarmOptimizer :
+public sealed class CooperativeParticleSwarmOptimizer : // Keep the state and operations for CooperativeParticleSwarmOptimizer together.
     IMetaheuristic<double[], CooperativePsoParameters> // Provide the IMetaheuristic<double[], CooperativePsoParameters> contract through this implementation.
 { // Keep the implementation and owned state for CooperativeParticleSwarmOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -186,7 +186,7 @@ public sealed class CooperativeParticleSwarmOptimizer :
                 contextFitness = EvaluateContext(contextVector, context, state); // Refresh the context fitness before downstream comparisons or updates.
 
                 StoppingDecision contextStop = context.EvaluateStopping(state); // Keep the context stop local to the operation that uses it below.
-                if (contextStop.ShouldStop) return context.Complete(contextStop, state);
+                if (contextStop.ShouldStop) return context.Complete(contextStop, state); // Use the configured stopping decision before performing more search work.
             } // Finish the current indexed update before advancing s.
 
             state = new CooperativePsoState( // Update the current algorithm state for the current search step.
@@ -194,7 +194,7 @@ public sealed class CooperativeParticleSwarmOptimizer :
             context.CompleteIteration(contextFitness, state); // Perform the complete iteration operation before continuing with this path.
 
             StoppingDecision iterationStop = context.EvaluateStopping(state); // Check the stopping policy against the state reached at this iteration boundary.
-            if (iterationStop.ShouldStop) return context.Complete(iterationStop, state);
+            if (iterationStop.ShouldStop) return context.Complete(iterationStop, state); // Finalize immediately with the current state when the iteration checkpoint requires it.
         } // Finish the current indexed update before advancing iteration.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
@@ -204,7 +204,7 @@ public sealed class CooperativeParticleSwarmOptimizer :
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
     } // End the run after its result or stopping path has been resolved.
 
-    private static double EvaluateContext(
+    private static double EvaluateContext( // Expose the result of evaluate context through the double contract.
         double[] vector, // Receive the vector through the double[] contract.
         OptimizationContext<double[]> context, // Use the context carrying run state and services supplied by the caller.
         CooperativePsoState state) // Use the current algorithm state supplied by the caller.
@@ -214,7 +214,7 @@ public sealed class CooperativeParticleSwarmOptimizer :
         return value; // Pass the resulting value back to the caller.
     } // Finish this evaluation path before returning control to the caller.
 
-    private static void BuildBalancedPartition(
+    private static void BuildBalancedPartition( // Perform build balanced partition using the supplied inputs.
         int dimension, // Use the coordinate count of the representation processed by this operation.
         int groups, // Receive the groups through the int contract.
         int[] starts, // Receive the starts through the int[] contract.
@@ -233,7 +233,7 @@ public sealed class CooperativeParticleSwarmOptimizer :
         } // Finish the current indexed update before advancing group.
     } // Return control to the caller after BuildBalancedPartition completes.
 
-    private static void Compose(
+    private static void Compose( // Perform compose using the supplied inputs.
         double[] destination, // Receive the destination through the double[] contract.
         double[] context, // Use the context carrying run state and services supplied by the caller.
         double[] component, // Receive the component through the double[] contract.
@@ -244,7 +244,7 @@ public sealed class CooperativeParticleSwarmOptimizer :
         Array.Copy(component, 0, destination, start, length); // Perform the copy operation before continuing with this path.
     } // Return control to the caller after Compose completes.
 
-    private static void CopyComponent(
+    private static void CopyComponent( // Perform copy component using the supplied inputs.
         double[] component, // Receive the component through the double[] contract.
         double[] context, // Use the context carrying run state and services supplied by the caller.
         int start, // Receive the start through the int contract.

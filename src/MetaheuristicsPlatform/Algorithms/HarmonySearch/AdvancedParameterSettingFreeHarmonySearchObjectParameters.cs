@@ -6,7 +6,7 @@ namespace MetaheuristicsPlatform.Algorithms.HarmonySearch; // Group the methods 
 /// Parameters of the object-dependent Advanced Parameter-Setting-Free
 /// Harmony Search scheme of Jeong, Park, Geem and Sim (2020).
 /// </summary>
-public sealed class AdvancedParameterSettingFreeHarmonySearchObjectParameters :
+public sealed class AdvancedParameterSettingFreeHarmonySearchObjectParameters : // Keep the state and operations for AdvancedParameterSettingFreeHarmonySearchObjectParameters together.
     IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through this implementation.
 { // Keep the implementation and owned state for AdvancedParameterSettingFreeHarmonySearchObjectParameters within this type.
     /// <summary>Gets the configured number of solutions retained in harmony memory.</summary>
@@ -69,8 +69,8 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectParameters :
             nameof(RehearsalPitchAdjustmentRate)); // Use the value computed by nameof as an input to ValidateProbability.
 
         if (!double.IsFinite(InitialPitchAdjustmentBandwidthFractionOfRange) || // Reject the invalid input or state before the remaining operation can use it.
-            InitialPitchAdjustmentBandwidthFractionOfRange < 0.0 ||
-            InitialPitchAdjustmentBandwidthFractionOfRange > 1.0)
+            InitialPitchAdjustmentBandwidthFractionOfRange < 0.0 || // Allow this condition as an alternative to the preceding predicate.
+            InitialPitchAdjustmentBandwidthFractionOfRange > 1.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(InitialPitchAdjustmentBandwidthFractionOfRange)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
@@ -136,8 +136,8 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectParameters :
         int dimension) // The number of coordinates in each candidate.
     { // Resolve the requested value from the available inputs and state.
         if (!double.IsFinite(harmonyMemoryConsiderationRate) || // Reject the invalid input or state before the remaining operation can use it.
-            harmonyMemoryConsiderationRate < 0.0 ||
-            harmonyMemoryConsiderationRate > 1.0)
+            harmonyMemoryConsiderationRate < 0.0 || // Allow this condition as an alternative to the preceding predicate.
+            harmonyMemoryConsiderationRate > 1.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(harmonyMemoryConsiderationRate)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
@@ -160,7 +160,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectParameters :
     /// Equation (9) expressed as a fraction of U-L. This permits the exact
     /// scalar equation to be lifted coordinate-wise to heterogeneous boxes.
     /// </summary>
-    public double GetAdaptiveBandwidthFraction(
+    public double GetAdaptiveBandwidthFraction( // Expose the result of get adaptive bandwidth fraction through the double contract.
         double previousBlockMean, // Receive the previous block mean through the double contract.
         double currentBlockMean, // Receive the current block mean through the double contract.
         double lossStart) // Receive the loss start through the double contract.
@@ -206,15 +206,15 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectParameters :
         string parameterName) // Receive the parameter name through the string contract.
     { // Check the preconditions handled by ValidateProbability.
         if (!double.IsFinite(value) || // Reject the invalid input or state before the remaining operation can use it.
-            value < 0.0 ||
-            value > 1.0)
+            value < 0.0 || // Allow this condition as an alternative to the preceding predicate.
+            value > 1.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 parameterName); // Supply parameterName as input 1 to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
     } // Return normally once the applicable validation checks have passed.
 
-    private static double Sigmoid(
+    private static double Sigmoid( // Expose the result of sigmoid through the double contract.
         double value) => // Receive the value through the double contract.
         1.0 / // Use this value as the numerator.
         (1.0 + // Use this denominator to scale the numerator.

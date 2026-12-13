@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Hype; // Keep the fol
 
 /// <summary>Implements HypE for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous native multiobjective Pareto optimization</remarks>
-public sealed class HypeOptimizer :
+public sealed class HypeOptimizer : // Keep the state and operations for HypeOptimizer together.
     IMultiobjectiveOptimizer<HypeParameters> // Provide the IMultiobjectiveOptimizer<HypeParameters> contract through this implementation.
 { // Keep the implementation and owned state for HypeOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -143,7 +143,7 @@ public sealed class HypeOptimizer :
             seed); // Pass the seed controlling the stochastic sequence to MultiobjectiveOptimizationResult.
     } // End the run after its result or stopping path has been resolved.
 
-    private static List<MoCandidate> EnvironmentalSelection(
+    private static List<MoCandidate> EnvironmentalSelection( // Expose the result of environmental selection through the List<MoCandidate> contract.
         IReadOnlyList<MoCandidate> union, // Receive the union through the IReadOnlyList<MoCandidate> contract.
         int size, // Receive the size through the int contract.
         int samples, // Receive the samples through the int contract.
@@ -180,7 +180,7 @@ public sealed class HypeOptimizer :
             MoCandidate remove = // Keep the remove local to the operation that uses it below.
                 last.OrderBy( // Compute remove from the inputs supplied in the following call.
                         candidate => // Use the candidate solution supplied by the caller.
-                            candidate.Fitness)
+                            candidate.Fitness) // Finish passing the inputs required by this operation.
                     .First(); // Read or invoke the first member on the value produced above.
 
             working.Remove(remove); // Exclude the selected entry from the collection before later consumers inspect it.
@@ -189,7 +189,7 @@ public sealed class HypeOptimizer :
         return working; // Pass the resulting working back to the caller.
     } // End EnvironmentalSelection after resolving its result or failure path.
 
-    private static void AssignEstimatedHypervolumeFitness(
+    private static void AssignEstimatedHypervolumeFitness( // Perform assign estimated hypervolume fitness using the supplied inputs.
         IReadOnlyList<MoCandidate> candidates, // Receive the candidates through the IReadOnlyList<MoCandidate> contract.
         int samples, // Receive the samples through the int contract.
         IReadOnlyList<OptimizationSense> senses, // Carry one optimization direction per objective coordinate.
@@ -217,7 +217,7 @@ public sealed class HypeOptimizer :
         for (int i = 0; i < candidates.Count; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
             points[i] = // Store this step's value in the selected entry of points.
-                new double[objectives];
+                new double[objectives]; // Store the updated value for later work in this operation.
 
             for (int objective = 0; // Index this pass using the objective coordinates as its boundary.
                  objective < objectives; // Keep this pass within the range ending at objectives.

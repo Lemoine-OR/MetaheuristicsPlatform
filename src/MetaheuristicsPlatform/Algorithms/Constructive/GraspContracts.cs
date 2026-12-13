@@ -14,7 +14,7 @@ public enum GraspGreedyScoreSense // Direction in which the domain-defined GRASP
 } // Close the set of named values used by this enumeration.
 
 /// <summary>Allocation-free cursor over constructive GRASP candidates.</summary>
-public interface IGraspCandidateEnumerator<TCandidate>
+public interface IGraspCandidateEnumerator<TCandidate> // Define the contract that implementations of IGraspCandidateEnumerator must supply.
 { // Keep the implementation and owned state for IGraspCandidateEnumerator within this type.
     /// <summary>Moves to the next candidate.</summary>
     bool MoveNext(out TCandidate candidate); // Moves to the next candidate.
@@ -25,7 +25,7 @@ public interface IGraspCandidateEnumerator<TCandidate>
 /// Scores are recomputed after every accepted component, which preserves the adaptive
 /// part of Greedy Randomized Adaptive Search Procedures.
 /// </summary>
-public interface IGraspConstructionModel<
+public interface IGraspConstructionModel< // Define the contract that implementations of IGraspConstructionModel must supply.
     TSolution, // Keep the implementation generic over TSolution.
     TCandidate, // Keep the implementation generic over TCandidate.
     TEnumerator> // Keep the implementation generic over TEnumerator.
@@ -53,7 +53,7 @@ public interface IGraspConstructionModel<
     /// Computes the domain-owned greedy score of one candidate against the current partial solution.
     /// The score must be finite and side-effect free.
     /// </summary>
-    double EvaluateGreedyScore(
+    double EvaluateGreedyScore( // Expose the result of evaluate greedy score through the double contract.
         in TSolution solution, // Inspect the current solution without replacing the caller's value.
         in TCandidate candidate, // Use the candidate solution supplied by the caller.
         IOptimizationProblem<TSolution> problem); // Use the problem definition supplied by the caller.
@@ -66,13 +66,13 @@ public interface IGraspConstructionModel<
 } // End the scope of the members that make up IGraspConstructionModel.
 
 /// <summary>Result of one canonical GRASP construction phase.</summary>
-public readonly record struct GraspConstructionResult<TSolution>(
+public readonly record struct GraspConstructionResult<TSolution>( // Keep the supplied values together in the GraspConstructionResult record.
     TSolution Solution, // Receive the solution through the TSolution contract.
     int ConstructionSteps, // Receive the construction steps through the int contract.
     long GreedyScoreEvaluations); // Receive the greedy score evaluations through the long contract.
 
 /// <summary>Reusable GRASP construction procedure.</summary>
-public interface IGraspConstructionProcedure<TSolution>
+public interface IGraspConstructionProcedure<TSolution> // Define the contract that implementations of IGraspConstructionProcedure must supply.
 { // Keep the implementation and owned state for IGraspConstructionProcedure within this type.
     /// <summary>Builds one complete randomized greedy solution.</summary>
     GraspConstructionResult<TSolution> Construct( // Builds one complete randomized greedy solution.

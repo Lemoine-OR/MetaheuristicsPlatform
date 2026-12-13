@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.Constraints.HomomorphousMappingEa; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Constraints.HomomorphousMappingEa namespace.
 
 /// <summary>Defines the settings passed to the Homomorphous Mapping Ea implementation.</summary>
-public sealed class HomomorphousMappingEaParameters : IMetaheuristicParameters
+public sealed class HomomorphousMappingEaParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through HomomorphousMappingEaParameters.
 { // Keep the implementation and owned state for HomomorphousMappingEaParameters within this type.
     /// <summary>Gets the configured population size for the search.</summary>
     public int PopulationSize { get; init; } = 60; // Pass the configured population budget to the algorithm.

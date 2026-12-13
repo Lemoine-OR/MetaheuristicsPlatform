@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.TeachingLearningBasedOptimization; // Keep the following types in the MetaheuristicsPlatform.Algorithms.TeachingLearningBasedOptimization namespace.
 
 /// <summary>Defines the settings passed to the Teaching Learning Based Optimization implementation.</summary>
-public sealed class TeachingLearningBasedOptimizationParameters : IMetaheuristicParameters
+public sealed class TeachingLearningBasedOptimizationParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through TeachingLearningBasedOptimizationParameters.
 { // Keep the implementation and owned state for TeachingLearningBasedOptimizationParameters within this type.
     /// <summary>Gets the configured population size for the search.</summary>
     public int PopulationSize { get; init; } = 30; // Pass the configured population budget to the algorithm.

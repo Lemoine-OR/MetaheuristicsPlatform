@@ -7,7 +7,7 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Keep adaptive differ
 /// Parent parameters represent inherited state; trial parameters represent the
 /// values proposed for the current generation.
 /// </summary>
-public sealed class DeParameterBuffers
+public sealed class DeParameterBuffers // Keep the state and operations for DeParameterBuffers together.
 { // Keep the implementation and owned state for DeParameterBuffers within this type.
     private readonly double[] _parentF; // Keep the parent f as state owned by this type.
     private readonly double[] _parentCr; // Keep the parent cr as state owned by this type.
@@ -67,7 +67,7 @@ public sealed class DeParameterBuffers
     /// <param name="target">The zero-based target index in the population.</param>
     /// <returns>The parent&apos;s differential weight and crossover probability.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)] // Reads the control parameters currently associated with a parent.
-    public DeControlParameters GetParent(int target)
+    public DeControlParameters GetParent(int target) // Expose the result of get parent through the DeControlParameters contract.
     { // Resolve the requested value from the available inputs and state.
         ValidateTarget(target); // Check the target index before accessing its parent or trial storage.
 
@@ -80,7 +80,7 @@ public sealed class DeParameterBuffers
     /// <param name="target">The zero-based target index in the population.</param>
     /// <returns>The trial&apos;s differential weight and crossover probability.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)] // Reads the control parameters currently associated with a trial.
-    public DeControlParameters GetTrial(int target)
+    public DeControlParameters GetTrial(int target) // Expose the result of get trial through the DeControlParameters contract.
     { // Resolve the requested value from the available inputs and state.
         ValidateTarget(target); // Check the target index before accessing its parent or trial storage.
 
@@ -93,40 +93,40 @@ public sealed class DeParameterBuffers
     /// <param name="target">The zero-based target index in the population.</param>
     /// <param name="parameters">Settings supplied to the session.</param>
     [MethodImpl(MethodImplOptions.AggressiveInlining)] // Writes the control parameters associated with a parent.
-    public void SetParent(
+    public void SetParent( // Perform set parent using the supplied inputs.
         int target, // The zero-based target index in the population.
         in DeControlParameters parameters) // Settings supplied to the session.
     { // Limit intermediate state for SetParent to the current operation.
         ValidateTarget(target); // Check the target index before accessing its parent or trial storage.
 
         _parentF[target] = // Store this step's value in the selected entry of _parentF.
-            parameters.DifferentialWeight;
+            parameters.DifferentialWeight; // Store the updated value for later work in this operation.
 
         _parentCr[target] = // Store this step's value in the selected entry of _parentCr.
-            parameters.CrossoverProbability;
+            parameters.CrossoverProbability; // Store the updated value for later work in this operation.
     } // Return control to the caller after SetParent completes.
 
     /// <summary>Stores the control parameters used to generate a trial.</summary>
     /// <param name="target">The zero-based target index in the population.</param>
     /// <param name="parameters">Settings supplied to the session.</param>
     [MethodImpl(MethodImplOptions.AggressiveInlining)] // Stores the control parameters used to generate a trial.
-    public void SetTrial(
+    public void SetTrial( // Perform set trial using the supplied inputs.
         int target, // The zero-based target index in the population.
         in DeControlParameters parameters) // Settings supplied to the session.
     { // Limit intermediate state for SetTrial to the current operation.
         ValidateTarget(target); // Check the target index before accessing its parent or trial storage.
 
         _trialF[target] = // Store this step's value in the selected entry of _trialF.
-            parameters.DifferentialWeight;
+            parameters.DifferentialWeight; // Store the updated value for later work in this operation.
 
         _trialCr[target] = // Store this step's value in the selected entry of _trialCr.
-            parameters.CrossoverProbability;
+            parameters.CrossoverProbability; // Store the updated value for later work in this operation.
     } // Return control to the caller after SetTrial completes.
 
     /// <summary>Promotes a trial&apos;s control parameters to the parent slot.</summary>
     /// <param name="target">The zero-based target index in the population.</param>
     [MethodImpl(MethodImplOptions.AggressiveInlining)] // Promotes a trial's control parameters to the parent slot.
-    public void AcceptTrial(int target)
+    public void AcceptTrial(int target) // Perform accept trial using the supplied inputs.
     { // Limit intermediate state for AcceptTrial to the current operation.
         ValidateTarget(target); // Check the target index before accessing its parent or trial storage.
 

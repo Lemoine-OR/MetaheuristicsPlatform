@@ -4,7 +4,7 @@ using MetaheuristicsPlatform.Random; // Use the platform abstraction for control
 namespace MetaheuristicsPlatform.Algorithms.GeneticAlgorithm; // Keep the following types in the MetaheuristicsPlatform.Algorithms.GeneticAlgorithm namespace.
 
 /// <summary>Independent per-bit mutation for boolean arrays.</summary>
-public sealed class BitFlipGeneticMutationMethod :
+public sealed class BitFlipGeneticMutationMethod : // Keep the state and operations for BitFlipGeneticMutationMethod together.
     IGeneticMutationMethod<bool[]> // Provide the IGeneticMutationMethod<bool[]> contract through this implementation.
 { // Keep the implementation and owned state for BitFlipGeneticMutationMethod within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
@@ -51,8 +51,8 @@ public sealed class BitFlipGeneticMutationMethod :
         string parameterName) // Receive the parameter name through the string contract.
     { // Check the preconditions handled by ValidateProbability.
         if (!double.IsFinite(probability) || // Reject the invalid input or state before the remaining operation can use it.
-            probability < 0.0 ||
-            probability > 1.0)
+            probability < 0.0 || // Allow this condition as an alternative to the preceding predicate.
+            probability > 1.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException(parameterName); // Stop this path and report the exception instead of returning a partial result.
         } // Keep the validation failure inside the guard condition.
@@ -63,7 +63,7 @@ public sealed class BitFlipGeneticMutationMethod :
 /// Per-gene uniform random resetting for bounded integer vectors.
 /// Bounds use an inclusive lower endpoint and an exclusive upper endpoint.
 /// </summary>
-public sealed class IntegerRandomResetGeneticMutationMethod :
+public sealed class IntegerRandomResetGeneticMutationMethod : // Keep the state and operations for IntegerRandomResetGeneticMutationMethod together.
     IGeneticMutationMethod<int[]> // Provide the IGeneticMutationMethod<int[]> contract through this implementation.
 { // Keep the implementation and owned state for IntegerRandomResetGeneticMutationMethod within this type.
     private readonly int[] _inclusiveLowerBounds; // Keep the inclusive lower bounds as state owned by this type.
@@ -181,7 +181,7 @@ public sealed class IntegerRandomResetGeneticMutationMethod :
 } // End the scope of the members that make up IntegerRandomResetGeneticMutationMethod.
 
 /// <summary>Swaps two distinct positions in an array once per mutation invocation.</summary>
-public sealed class SwapGeneticMutationMethod<T> :
+public sealed class SwapGeneticMutationMethod<T> : // Keep the state and operations for SwapGeneticMutationMethod together.
     IGeneticMutationMethod<T[]> // Provide the IGeneticMutationMethod<T[]> contract through this implementation.
 { // Keep the implementation and owned state for SwapGeneticMutationMethod within this type.
     /// <summary>Applies the candidate mutation used by the genetic search.</summary>
@@ -206,15 +206,15 @@ public sealed class SwapGeneticMutationMethod<T> :
         if (second >= first) // Enter this case when the value reaches the upper side of the comparison boundary.
             second++; // Advance the second after processing the current value.
 
-        (solution[first], solution[second]) =
-            (solution[second], solution[first]);
+        (solution[first], solution[second]) = // Assign the returned values to their respective local slots.
+            (solution[second], solution[first]); // Store the updated value for later work in this operation.
 
         return solution; // Return the solution representation to the caller.
     } // End Mutate after resolving its result or failure path.
 } // End the scope of the members that make up SwapGeneticMutationMethod.
 
 /// <summary>Reverses one non-empty contiguous segment once per mutation invocation.</summary>
-public sealed class InversionGeneticMutationMethod<T> :
+public sealed class InversionGeneticMutationMethod<T> : // Keep the state and operations for InversionGeneticMutationMethod together.
     IGeneticMutationMethod<T[]> // Provide the IGeneticMutationMethod<T[]> contract through this implementation.
 { // Keep the implementation and owned state for InversionGeneticMutationMethod within this type.
     /// <summary>Applies the candidate mutation used by the genetic search.</summary>
@@ -244,8 +244,8 @@ public sealed class InversionGeneticMutationMethod<T> :
 
         while (low < high) // Recheck the continuation condition before performing another pass.
         { // Perform one pass while the loop condition still permits progress.
-            (solution[low], solution[high]) =
-                (solution[high], solution[low]);
+            (solution[low], solution[high]) = // Assign the returned values to their respective local slots.
+                (solution[high], solution[low]); // Store the updated value for later work in this operation.
             low++; // Advance the low after processing the current value.
             high--; // Reduce the high after the current step.
         } // Return to the condition before attempting another pass.
@@ -257,7 +257,7 @@ public sealed class InversionGeneticMutationMethod<T> :
 /// <summary>
 /// Independent bounded Gaussian mutation for real vectors, using projection to configured bounds.
 /// </summary>
-public sealed class BoundedGaussianGeneticMutationMethod :
+public sealed class BoundedGaussianGeneticMutationMethod : // Keep the state and operations for BoundedGaussianGeneticMutationMethod together.
     IGeneticMutationMethod<double[]> // Provide the IGeneticMutationMethod<double[]> contract through this implementation.
 { // Keep the implementation and owned state for BoundedGaussianGeneticMutationMethod within this type.
     private readonly double[] _lowerBounds; // Keep the lower bounds as state owned by this type.
@@ -275,8 +275,8 @@ public sealed class BoundedGaussianGeneticMutationMethod :
         double standardDeviation, // Spread of the Gaussian perturbation.
         double perGeneProbability) // Probability of attempting mutation at each gene.
     { // Establish the initial state of BoundedGaussianGeneticMutationMethod.
-        (_lowerBounds, _upperBounds) =
-            RealMutationUtilities.CopyAndValidateBounds(
+        (_lowerBounds, _upperBounds) = // Assign the returned values to their respective local slots.
+            RealMutationUtilities.CopyAndValidateBounds( // Supply the final input to CopyAndValidateBounds before using its outcome.
                 lowerBounds, // Supply lowerBounds as input 1 to CopyAndValidateBounds.
                 upperBounds); // Supply upperBounds as input 2 to CopyAndValidateBounds.
 
@@ -340,7 +340,7 @@ public sealed class BoundedGaussianGeneticMutationMethod :
 } // End the scope of the members that make up BoundedGaussianGeneticMutationMethod.
 
 /// <summary>Bounded polynomial mutation for real vectors.</summary>
-public sealed class BoundedPolynomialGeneticMutationMethod :
+public sealed class BoundedPolynomialGeneticMutationMethod : // Keep the state and operations for BoundedPolynomialGeneticMutationMethod together.
     IGeneticMutationMethod<double[]> // Provide the IGeneticMutationMethod<double[]> contract through this implementation.
 { // Keep the implementation and owned state for BoundedPolynomialGeneticMutationMethod within this type.
     private readonly double[] _lowerBounds; // Keep the lower bounds as state owned by this type.
@@ -358,8 +358,8 @@ public sealed class BoundedPolynomialGeneticMutationMethod :
         double distributionIndex = 20.0, // Distribution index controlling the spread of the variation operator.
         double perGeneProbability = 0.01) // Probability of attempting mutation at each gene.
     { // Establish the initial state of BoundedPolynomialGeneticMutationMethod.
-        (_lowerBounds, _upperBounds) =
-            RealMutationUtilities.CopyAndValidateBounds(
+        (_lowerBounds, _upperBounds) = // Assign the returned values to their respective local slots.
+            RealMutationUtilities.CopyAndValidateBounds( // Supply the final input to CopyAndValidateBounds before using its outcome.
                 lowerBounds, // Supply lowerBounds as input 1 to CopyAndValidateBounds.
                 upperBounds); // Supply upperBounds as input 2 to CopyAndValidateBounds.
 
@@ -419,7 +419,7 @@ public sealed class BoundedPolynomialGeneticMutationMethod :
             double delta1 = (value - lower) / range; // Keep the delta1 local to the operation that uses it below.
             double delta2 = (upper - value) / range; // Keep the delta2 local to the operation that uses it below.
             double randomValue = random.NextDouble(); // Keep the random value local to the operation that uses it below.
-            double deltaQ;
+            double deltaQ; // Reserve the local delta q for the value established below.
 
             if (randomValue <= 0.5) // Enter this case when the value reaches the lower side of the comparison boundary.
             { // Keep the work that requires this condition separate from its alternative.
@@ -455,9 +455,9 @@ public sealed class BoundedPolynomialGeneticMutationMethod :
     } // End Mutate after resolving its result or failure path.
 } // End the scope of the members that make up BoundedPolynomialGeneticMutationMethod.
 
-internal static class RealMutationUtilities
+internal static class RealMutationUtilities // Keep the state and operations for RealMutationUtilities together.
 { // Keep the implementation and owned state for RealMutationUtilities within this type.
-    public static (double[] Lower,double[] Upper) CopyAndValidateBounds(
+    public static (double[] Lower,double[] Upper) CopyAndValidateBounds( // Expose the result of copy and validate bounds through the (double[] Lower,double[] Upper) contract.
         IReadOnlyList<double> lowerBounds, // Receive the lower bounds through the IReadOnlyList<double> contract.
         IReadOnlyList<double> upperBounds) // Receive the upper bounds through the IReadOnlyList<double> contract.
     { // Perform this transfer without exposing intermediate buffer state.
@@ -479,14 +479,14 @@ internal static class RealMutationUtilities
         { // Process the current item selected by the index index.
             if (!double.IsFinite(lower[index]) || // Reject the invalid input or state before the remaining operation can use it.
                 !double.IsFinite(upper[index]) || // Allow this alternative condition to satisfy the check.
-                lower[index] > upper[index])
+                lower[index] > upper[index]) // Allow this final alternative to satisfy the branch condition.
             { // Reject values that fail the numeric validity check before further arithmetic.
                 throw new ArgumentException( // Fail before using arguments that violate the input contract.
                     "Real mutation bounds must be finite and lower <= upper."); // Supply this fixed value at argument 1 of ArgumentException.
             } // Keep the validation failure inside the guard condition.
         } // Finish the current indexed update before advancing index.
 
-        return (lower, upper);
+        return (lower, upper); // Return the result of this expression to the caller.
     } // Finish the transfer before its destination is used by subsequent operations.
 
     public static void ValidateSolution( // Check the supplied state or options before letting downstream operations use them.
@@ -510,8 +510,8 @@ internal static class RealMutationUtilities
              index++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the index index.
             if (!double.IsFinite(solution[index]) || // Reject the invalid input or state before the remaining operation can use it.
-                solution[index] < lowerBounds[index] ||
-                solution[index] > upperBounds[index])
+                solution[index] < lowerBounds[index] || // Allow this condition as an alternative to the preceding predicate.
+                solution[index] > upperBounds[index]) // Allow this final alternative to satisfy the branch condition.
             { // Reject values that fail the numeric validity check before further arithmetic.
                 throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                     nameof(solution), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
@@ -520,7 +520,7 @@ internal static class RealMutationUtilities
         } // Finish the current indexed update before advancing index.
     } // Return normally once the applicable validation checks have passed.
 
-    public static double NextStandardNormal(
+    public static double NextStandardNormal( // Expose the result of next standard normal through the double contract.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Prepare the local state needed to produce the result of NextStandardNormal.
         double u1 = 1.0 - random.NextDouble(); // Keep the u1 local to the operation that uses it below.

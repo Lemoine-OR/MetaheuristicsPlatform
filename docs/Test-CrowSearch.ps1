@@ -19,10 +19,10 @@ foreach ($requiredPath in @($catalogPath, $pagePath, $sourcePath)) { # Check tha
 $catalog = [System.IO.File]::ReadAllText($catalogPath, [System.Text.Encoding]::UTF8) | ConvertFrom-Json # Set the catalog for the operations that follow.
 $entry = @($catalog.algorithms | Where-Object { [string]$_.id -eq "crow-search-algorithm-askarzadeh-2016" }) # Set the entry for the operations that follow.
 
-if ($entry.Count -ne 1) { throw "Scientific contract expected exactly one structured catalog entry for crow-search-algorithm-askarzadeh-2016." }
-if ([string]$entry[0].doi -ne "10.1016/j.compstruc.2016.03.001") { throw "Scientific contract DOI mismatch for crow-search-algorithm-askarzadeh-2016." }
-if ([string]$entry[0].class -ne "CrowSearchOptimizer") { throw "Scientific contract runtime class mismatch for crow-search-algorithm-askarzadeh-2016." }
-if ([string]$entry[0].factoryMode -ne "direct") { throw "Scientific contract requires direct factory mode for crow-search-algorithm-askarzadeh-2016." }
+if ($entry.Count -ne 1) { throw "Scientific contract expected exactly one structured catalog entry for crow-search-algorithm-askarzadeh-2016." } # Choose this case from the comparison with the expected value.
+if ([string]$entry[0].doi -ne "10.1016/j.compstruc.2016.03.001") { throw "Scientific contract DOI mismatch for crow-search-algorithm-askarzadeh-2016." } # Choose this case from the comparison with the expected value.
+if ([string]$entry[0].class -ne "CrowSearchOptimizer") { throw "Scientific contract runtime class mismatch for crow-search-algorithm-askarzadeh-2016." } # Choose this case from the comparison with the expected value.
+if ([string]$entry[0].factoryMode -ne "direct") { throw "Scientific contract requires direct factory mode for crow-search-algorithm-askarzadeh-2016." } # Choose this case from the comparison with the expected value.
 
 $page = [System.IO.File]::ReadAllText($pagePath, [System.Text.Encoding]::UTF8) # Retain the page for rendering or validation.
 if (-not $page.Contains("10.1016/j.compstruc.2016.03.001") -or -not $page.Contains("crow-search-algorithm-askarzadeh-2016") -or -not $page.Contains("### Update equations / iterations")) { # Check that this source or generated artifact contains the required marker.

@@ -6,9 +6,9 @@ using System.Reflection; // Bring the System.Reflection contracts into scope for
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-internal static class V1PublicApiSurface
+internal static class V1PublicApiSurface // Keep the fixture inputs and operations supplied by V1PublicApiSurface together.
 { // Keep scenario setup and checks for V1PublicApiSurface together.
-    internal static string[] Capture(Assembly assembly)
+    internal static string[] Capture(Assembly assembly) // Expose the result of capture through the string[] contract.
     { // Prepare the local state needed to produce the result of Capture.
         var signatures = new List<string>(); // Keep the signatures local to the operation that uses it below.
 
@@ -17,10 +17,10 @@ internal static class V1PublicApiSurface
             var typeName = FormatType(type); // Keep the type name local to the operation that uses it below.
             var kind = // Keep the kind local to the operation that uses it below.
                 type.IsInterface ? "interface" : // Resolve kind using the condition that selects the appropriate value.
-                type.IsEnum ? "enum" :
-                typeof(MulticastDelegate).IsAssignableFrom(type.BaseType) ? "delegate" :
-                type.IsValueType ? "struct" :
-                "class";
+                type.IsEnum ? "enum" : // Use the branch selected by the condition to produce the result.
+                typeof(MulticastDelegate).IsAssignableFrom(type.BaseType) ? "delegate" : // Use the branch selected by the condition to produce the result.
+                type.IsValueType ? "struct" : // Use the branch selected by the condition to produce the result.
+                "class"; // Finish establishing the local kind before using it below.
 
             signatures.Add( // Retain the supplied entry in the destination collection.
                 "TYPE|" + typeName + // Pass the sum of these contributions to Add.
@@ -62,7 +62,7 @@ internal static class V1PublicApiSurface
                 var methodKey = FormatMethod(method); // Keep the method key local to the operation that uses it below.
                 signatures.Add("METHOD|" + typeName + "|" + methodKey); // Retain the supplied entry in the destination collection.
 
-                if (method.IsStatic)
+                if (method.IsStatic) // Use the completed condition to select whether this branch may proceed.
                 { // Keep the work that requires this condition separate from its alternative.
                     signatures.Add("METHODSTATIC|" + typeName + "|" + methodKey); // Retain the supplied entry in the destination collection.
                 } // Finish the selected case before the common continuation.
@@ -71,12 +71,12 @@ internal static class V1PublicApiSurface
                     signatures.Add("METHODINSTANCE|" + typeName + "|" + methodKey); // Retain the supplied entry in the destination collection.
                 } // Finish the alternative path before continuing.
 
-                if (method.IsVirtual)
+                if (method.IsVirtual) // Use the completed condition to select whether this branch may proceed.
                 { // Keep the work that depends on this condition within the guarded path.
                     signatures.Add("METHODVIRTUAL|" + typeName + "|" + methodKey); // Retain the supplied entry in the destination collection.
                 } // Rejoin the enclosing operation after handling this condition.
 
-                if (method.IsAbstract)
+                if (method.IsAbstract) // Use the completed condition to select whether this branch may proceed.
                 { // Keep the work that depends on this condition within the guarded path.
                     signatures.Add("METHODABSTRACT|" + typeName + "|" + methodKey); // Retain the supplied entry in the destination collection.
                 } // Rejoin the enclosing operation after handling this condition.
@@ -136,13 +136,13 @@ internal static class V1PublicApiSurface
                     (field.IsStatic ? "FIELDSTATIC|" : "FIELDINSTANCE|") + // Include this value in the accumulated sum.
                     typeName + "|" + fieldKey); // Include the type name in the accumulated sum.
 
-                if (field.IsLiteral)
+                if (field.IsLiteral) // Use the completed condition to select whether this branch may proceed.
                 { // Keep the work that requires this condition separate from its alternative.
                     signatures.Add( // Retain the supplied entry in the destination collection.
                         "FIELDCONST|" + typeName + "|" + fieldKey + "|" + // Pass the sum of these contributions to Add.
                         EscapeValue(field.GetRawConstantValue())); // Include this value in the accumulated sum.
                 } // Finish the selected case before the common continuation.
-                else if (field.IsInitOnly)
+                else if (field.IsInitOnly) // Use the completed condition to select whether this branch may proceed.
                 { // Keep the work that requires this condition separate from its alternative.
                     signatures.Add("FIELDREADONLY|" + typeName + "|" + fieldKey); // Retain the supplied entry in the destination collection.
                 } // Finish the selected case before the common continuation.
@@ -159,14 +159,14 @@ internal static class V1PublicApiSurface
             .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
     } // End Capture after resolving its result or failure path.
 
-    private static string FormatConstructor(ConstructorInfo constructor)
+    private static string FormatConstructor(ConstructorInfo constructor) // Expose the result of format constructor through the string contract.
     { // Prepare the local state needed to produce the result of FormatConstructor.
         return ".ctor(" + // Return the computed value without retaining local intermediate state.
             string.Join(",", constructor.GetParameters().Select(FormatParameter)) + // Include this value in the accumulated sum.
             ")"; // Include this value in the accumulated sum.
     } // End FormatConstructor after resolving its result or failure path.
 
-    private static string FormatMethod(MethodInfo method)
+    private static string FormatMethod(MethodInfo method) // Expose the result of format method through the string contract.
     { // Prepare the local state needed to produce the result of FormatMethod.
         var generic = // Keep the generic local to the operation that uses it below.
             method.IsGenericMethodDefinition // Resolve generic using the condition that selects the appropriate value.
@@ -181,7 +181,7 @@ internal static class V1PublicApiSurface
             FormatType(method.ReturnType); // Include this value in the accumulated sum.
     } // End FormatMethod after resolving its result or failure path.
 
-    private static string FormatProperty(PropertyInfo property)
+    private static string FormatProperty(PropertyInfo property) // Expose the result of format property through the string contract.
     { // Prepare the local state needed to produce the result of FormatProperty.
         var indexParameters = property.GetIndexParameters(); // Keep the index parameters local to the operation that uses it below.
         var index = // Keep the index local to the operation that uses it below.
@@ -192,18 +192,18 @@ internal static class V1PublicApiSurface
         return property.Name + index + ":" + FormatType(property.PropertyType); // Return the computed value without retaining local intermediate state.
     } // End FormatProperty after resolving its result or failure path.
 
-    private static string FormatParameter(ParameterInfo parameter)
+    private static string FormatParameter(ParameterInfo parameter) // Expose the result of format parameter through the string contract.
     { // Prepare the local state needed to produce the result of FormatParameter.
         var parameterType = parameter.ParameterType; // Keep the parameter type local to the operation that uses it below.
         var modifier = ""; // Keep the modifier local to the operation that uses it below.
 
-        if (parameterType.IsByRef)
+        if (parameterType.IsByRef) // Use the completed condition to select whether this branch may proceed.
         { // Keep the work that depends on this condition within the guarded path.
-            if (parameter.IsOut)
+            if (parameter.IsOut) // Use the completed condition to select whether this branch may proceed.
             { // Keep the work that requires this condition separate from its alternative.
                 modifier = "out "; // Set the modifier for later work on this path.
             } // Finish the selected case before the common continuation.
-            else if (parameter.IsIn)
+            else if (parameter.IsIn) // Use the completed condition to select whether this branch may proceed.
             { // Keep the work that requires this condition separate from its alternative.
                 modifier = "in "; // Set the modifier for later work on this path.
             } // Finish the selected case before the common continuation.
@@ -227,7 +227,7 @@ internal static class V1PublicApiSurface
             optional; // Include the optional in the accumulated sum.
     } // End FormatParameter after resolving its result or failure path.
 
-    private static IEnumerable<string> FormatGenericConstraints(IEnumerable<Type> parameters)
+    private static IEnumerable<string> FormatGenericConstraints(IEnumerable<Type> parameters) // Expose the result of format generic constraints through the IEnumerable<string> contract.
     { // Prepare the local state needed to produce the result of FormatGenericConstraints.
         foreach (var parameter in parameters.Where(value => value.IsGenericParameter)) // Process each parameter from the supplied sequence.
         { // Handle the current parameter from the input sequence.
@@ -256,34 +256,34 @@ internal static class V1PublicApiSurface
                 parts.Add("new()"); // Retain the supplied entry in the destination collection.
             } // Rejoin the enclosing operation after handling this condition.
 
-            yield return parameter.Name + ":" + string.Join(",", parts);
+            yield return parameter.Name + ":" + string.Join(",", parts); // Emit this entry before continuing the deferred enumeration.
         } // Finish the current parameter before advancing the sequence.
     } // End FormatGenericConstraints after resolving its result or failure path.
 
-    private static string FormatType(Type type)
+    private static string FormatType(Type type) // Expose the result of format type through the string contract.
     { // Prepare the local state needed to produce the result of FormatType.
-        if (type.IsByRef)
+        if (type.IsByRef) // Use the completed condition to select whether this branch may proceed.
         { // Resolve this case immediately instead of running the rest of the operation.
             return FormatType(type.GetElementType()!) + "&"; // Return the computed value without retaining local intermediate state.
         } // Continue into the remaining work only when this early-return condition does not hold.
 
-        if (type.IsPointer)
+        if (type.IsPointer) // Use the completed condition to select whether this branch may proceed.
         { // Resolve this case immediately instead of running the rest of the operation.
             return FormatType(type.GetElementType()!) + "*"; // Return the computed value without retaining local intermediate state.
         } // Continue into the remaining work only when this early-return condition does not hold.
 
-        if (type.IsArray)
+        if (type.IsArray) // Use the completed condition to select whether this branch may proceed.
         { // Resolve this case immediately instead of running the rest of the operation.
             return FormatType(type.GetElementType()!) + // Return the computed value without retaining local intermediate state.
                 "[" + new string(',', type.GetArrayRank() - 1) + "]"; // Include this value in the accumulated sum.
         } // Continue into the remaining work only when this early-return condition does not hold.
 
-        if (type.IsGenericParameter)
+        if (type.IsGenericParameter) // Use the completed condition to select whether this branch may proceed.
         { // Resolve this case immediately instead of running the rest of the operation.
             return "!" + type.Name; // Return the computed value without retaining local intermediate state.
         } // Continue into the remaining work only when this early-return condition does not hold.
 
-        if (type.IsGenericType)
+        if (type.IsGenericType) // Use the completed condition to select whether this branch may proceed.
         { // Keep the work that depends on this condition within the guarded path.
             var definition = // Keep the definition local to the operation that uses it below.
                 type.IsGenericTypeDefinition // Resolve definition using the condition that selects the appropriate value.
@@ -302,9 +302,9 @@ internal static class V1PublicApiSurface
         return (type.FullName ?? type.Name).Replace('+', '.'); // Return the result produced by Replace directly to the caller.
     } // End FormatType after resolving its result or failure path.
 
-    private static string EscapeValue(object? value)
+    private static string EscapeValue(object? value) // Expose the result of escape value through the string contract.
     { // Prepare the local state needed to produce the result of EscapeValue.
-        if (value is null)
+        if (value is null) // Use the completed condition to select whether this branch may proceed.
         { // Handle the path where no optional value is available.
             return "null"; // Use this fixed outcome to exercise the caller's handling of the fixture.
         } // Keep the missing-value handling separate from the common path.

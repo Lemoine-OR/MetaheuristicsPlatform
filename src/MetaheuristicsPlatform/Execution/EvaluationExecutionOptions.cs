@@ -4,11 +4,11 @@ namespace MetaheuristicsPlatform.Execution; // Keep the following types in the M
 /// Generic execution controls for independent candidate evaluations.
 /// Reusable by PSO, GA, DE, ACO, local-search populations and future hybrids.
 /// </summary>
-public sealed class EvaluationExecutionOptions
+public sealed class EvaluationExecutionOptions // Keep the state and operations for EvaluationExecutionOptions together.
 { // Keep the implementation and owned state for EvaluationExecutionOptions within this type.
     /// <summary>Gets the requested scheduling mode, with automatic selection by default.</summary>
     public EvaluationExecutionMode Mode { get; init; } = // Expose the mode through this member.
-        EvaluationExecutionMode.Auto;
+        EvaluationExecutionMode.Auto; // Expose the mode through the property's declared accessors.
 
     /// <summary>
     /// -1 delegates worker count to .NET; positive values cap concurrency.
@@ -26,7 +26,7 @@ public sealed class EvaluationExecutionOptions
     { // Check the preconditions handled by Validate.
         // ParallelOptions accepts minus one as its runtime-defined limit and positive explicit caps.
         if (MaxDegreeOfParallelism == 0 || // Reject the invalid input or state before the remaining operation can use it.
-            MaxDegreeOfParallelism < -1)
+            MaxDegreeOfParallelism < -1) // Allow this final alternative to satisfy the branch condition.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(MaxDegreeOfParallelism)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.

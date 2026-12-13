@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Core; // Share the library's common optimization co
 namespace MetaheuristicsPlatform.Stopping; // Keep the following types in the MetaheuristicsPlatform.Stopping namespace.
 
 /// <summary>Stops only when every child criterion currently requests a stop.</summary>
-public sealed class AllStoppingCriterion : IStoppingCriterion
+public sealed class AllStoppingCriterion : IStoppingCriterion // Provide the IStoppingCriterion contract through AllStoppingCriterion.
 { // Keep the implementation and owned state for AllStoppingCriterion within this type.
     private readonly IReadOnlyList<IStoppingCriterion> _criteria; // Keep the criteria as state owned by this type.
 

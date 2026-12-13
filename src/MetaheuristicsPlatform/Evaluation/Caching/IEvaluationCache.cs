@@ -5,7 +5,7 @@ namespace MetaheuristicsPlatform.Evaluation.Caching; // Keep the following types
 /// </summary>
 /// <typeparam name="TKey">Non-null key used to identify an evaluation.</typeparam>
 /// <typeparam name="TValue">Outcome retained for the key.</typeparam>
-public interface IEvaluationCache<TKey, TValue>
+public interface IEvaluationCache<TKey, TValue> // Define the contract that implementations of IEvaluationCache must supply.
     where TKey : notnull // Require TKey to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for IEvaluationCache within this type.
     /// <summary>Gets the number of entries currently retained by the cache.</summary>

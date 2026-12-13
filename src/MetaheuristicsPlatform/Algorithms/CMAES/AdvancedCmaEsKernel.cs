@@ -6,15 +6,15 @@ using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping
 
 namespace MetaheuristicsPlatform.Algorithms.CMAES; // Keep the following types in the MetaheuristicsPlatform.Algorithms.CMAES namespace.
 
-internal enum AdvancedCmaEsMode
+internal enum AdvancedCmaEsMode // Define the supported values carried by AdvancedCmaEsMode.
 { // Group the supported values of AdvancedCmaEsMode.
-    ActiveFullCovariance = 0,
-    SeparableCovariance = 1
+    ActiveFullCovariance = 0, // Represent the active full covariance case with this enum value.
+    SeparableCovariance = 1 // Represent the separable covariance case with this enum value.
 } // Close the set of named values used by this enumeration.
 
-internal static class AdvancedCmaEsKernel
+internal static class AdvancedCmaEsKernel // Keep the state and operations for AdvancedCmaEsKernel together.
 { // Keep the implementation and owned state for AdvancedCmaEsKernel within this type.
-    public static OptimizationResult<double[]> Optimize(
+    public static OptimizationResult<double[]> Optimize( // Run the configured search using the objective, representation, and controls provided by the caller.
         MetaheuristicDescriptor descriptor, // Use the implementation descriptor supplied by the caller.
         AdvancedCmaEsMode mode, // Receive the mode through the AdvancedCmaEsMode contract.
         IOptimizationProblem<double[]> problem, // Use the problem definition supplied by the caller.
@@ -67,7 +67,7 @@ internal static class AdvancedCmaEsKernel
         } // Continue into the operation only when the guard permits it.
 
         if (mode == AdvancedCmaEsMode.ActiveFullCovariance && // Reject the invalid input or state before the remaining operation can use it.
-            mu >= lambda)
+            mu >= lambda) // Require this additional predicate before entering the guarded branch.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(parameters.ParentCount), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
@@ -341,7 +341,7 @@ internal static class AdvancedCmaEsKernel
                 StoppingDecision partialStop = // Keep the partial stop local to the operation that uses it below.
                     context.EvaluateStopping(state); // Check the configured stopping policy against the current run snapshot.
 
-                if (partialStop.ShouldStop)
+                if (partialStop.ShouldStop) // Use the configured stopping decision before performing more search work.
                 { // Honor the current stop decision before attempting more search work.
                     // Never update the distribution from a partial generation.
                     return context.Complete( // Finalize the run using the stop decision and state supplied below.
@@ -353,7 +353,7 @@ internal static class AdvancedCmaEsKernel
             Array.Sort( // Order the supplied entries before the next selection or lookup.
                 order, // Supply order as input 1 to Sort.
                 (left, right) => // Supply a callback that the enclosing operation invokes with its current input.
-                    CompareFitness(
+                    CompareFitness( // Supply the final input to CompareFitness before using its outcome.
                         problem.Sense, // Carry the problem's minimize or maximize direction into this operation.
                         fitness[left], // Use the indexed entry from the fitness data as an input to the comparison.
                         fitness[right])); // Use the indexed entry from the fitness data as an input to the comparison.
@@ -511,14 +511,14 @@ internal static class AdvancedCmaEsKernel
                      1.0)); // Subtract this value from the first term.
 
             if (!double.IsFinite(sigma) || // Reject the invalid input or state before the remaining operation can use it.
-                sigma <= 0.0)
+                sigma <= 0.0) // Allow this final alternative to satisfy the branch condition.
             { // Reject values that fail the numeric validity check before further arithmetic.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "Advanced CMA-ES step-size adaptation produced an invalid sigma."); // Supply this fixed value at argument 1 of InvalidOperationException.
             } // Keep the validation failure inside the guard condition.
 
             if (!double.IsFinite(conditionNumber) || // Reject the invalid input or state before the remaining operation can use it.
-                conditionNumber <= 0.0)
+                conditionNumber <= 0.0) // Allow this final alternative to satisfy the branch condition.
             { // Reject values that fail the numeric validity check before further arithmetic.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "Advanced CMA-ES covariance condition estimate is invalid."); // Supply this fixed value at argument 1 of InvalidOperationException.
@@ -540,7 +540,7 @@ internal static class AdvancedCmaEsKernel
             StoppingDecision generationStop = // Keep the generation stop local to the operation that uses it below.
                 context.EvaluateStopping(state); // Check the configured stopping policy against the current run snapshot.
 
-            if (generationStop.ShouldStop)
+            if (generationStop.ShouldStop) // Use the configured stopping decision before performing more search work.
             { // Honor the current stop decision before attempting more search work.
                 return context.Complete( // Finalize the run using the stop decision and state supplied below.
                     generationStop, // Supply generationStop as input 1 to Complete.
@@ -576,11 +576,11 @@ internal static class AdvancedCmaEsKernel
         double[] negativeWhitened, // Receive the negative whitened through the double[] contract.
         int dimension, // Use the coordinate count of the representation processed by this operation.
         int parentCount, // Use the caller's parent count to scope this operation.
-        double c1,
+        double c1, // Perform update active full covariance using the supplied inputs.
         double cMu, // Receive the c mu through the double contract.
-        double cC,
+        double cC, // Perform update active full covariance using the supplied inputs.
         bool hSigma, // Receive the h sigma through the bool contract.
-        double[] pC)
+        double[] pC) // Perform update active full covariance using the supplied inputs.
     { // Keep the intermediate state for UpdateActiveFullCovariance local to this update.
         double weightSum = 0.0; // Keep the weight sum local to the operation that uses it below.
 
@@ -672,12 +672,12 @@ internal static class AdvancedCmaEsKernel
                 } // Keep the validation failure inside the guard condition.
 
                 covariance[rc] = // Store this step's value in the selected entry of covariance.
-                    updated;
+                    updated; // Store the updated value for later work in this operation.
 
                 covariance[ // Store this step's value in the selected entry of covariance.
                     (column * dimension) + // Include this value in the accumulated sum.
                     row] = // Include the row in the accumulated sum.
-                    updated;
+                    updated; // Store the updated value for later work in this operation.
             } // Finish the current indexed update before advancing column.
         } // Finish the current indexed update before advancing row.
 
@@ -692,9 +692,9 @@ internal static class AdvancedCmaEsKernel
         int dimension, // Use the coordinate count of the representation processed by this operation.
         double muEffective, // Receive the mu effective through the double contract.
         double cCov, // Receive the c cov through the double contract.
-        double cC,
+        double cC, // Expose the result of update separable covariance through the double contract.
         bool hSigma, // Receive the h sigma through the bool contract.
-        double[] pC,
+        double[] pC, // Expose the result of update separable covariance through the double contract.
         double minimumEigenvalue) // Receive the minimum eigenvalue through the double contract.
     { // Keep the intermediate state for UpdateSeparableCovariance local to this update.
         double minVariance = // Keep the min variance local to the operation that uses it below.
@@ -715,7 +715,7 @@ internal static class AdvancedCmaEsKernel
             { // Process the current item selected by the rank index.
                 double step = // Read the size of the proposed update from the relevant indexed position.
                     normalizedSteps[ // Provide the initial value for the step.
-                        order[rank]][coordinate];
+                        order[rank]][coordinate]; // Finish establishing the local step before using it below.
 
                 rankMu += // Accumulate this contribution in the rank mu.
                     positiveWeights[rank] * // Use this value as a factor in the product.
@@ -754,7 +754,7 @@ internal static class AdvancedCmaEsKernel
                     updated); // Compare against this second value before choosing the max.
 
             variances[coordinate] = // Store this step's value in the selected entry of variances.
-                updated;
+                updated; // Store the updated value for later work in this operation.
 
             axisScales[coordinate] = // Store this step's value in the selected entry of axisScales.
                 Math.Sqrt(updated); // Take the square root after computing the supplied expression.
@@ -775,7 +775,7 @@ internal static class AdvancedCmaEsKernel
             minVariance; // Use this denominator to scale the numerator.
     } // Finish the update before the next search step observes the resulting state.
 
-    private static double[] BuildPositiveWeights(
+    private static double[] BuildPositiveWeights( // Expose the result of build positive weights through the double[] contract.
         int parentCount) // Use the caller's parent count to scope this operation.
     { // Prepare the local state needed to produce the result of BuildPositiveWeights.
         double[] weights = // Allocate storage for the configured weight data before filling its entries.
@@ -806,13 +806,13 @@ internal static class AdvancedCmaEsKernel
         return weights; // Return the configured weight data to the caller.
     } // End BuildPositiveWeights after resolving its result or failure path.
 
-    private static double[] BuildActiveWeights(
+    private static double[] BuildActiveWeights( // Expose the result of build active weights through the double[] contract.
         int populationSize, // Use the number of active candidates rather than the allocated population capacity.
         int parentCount, // Use the caller's parent count to scope this operation.
         double[] positiveWeights, // Receive the positive weights through the double[] contract.
         double dimension, // Use the number of decision coordinates supplied by the caller.
         double muEffectivePositive, // Receive the mu effective positive through the double contract.
-        double c1,
+        double c1, // Expose the result of build active weights through the double[] contract.
         double cMu) // Receive the c mu through the double contract.
     { // Prepare the local state needed to produce the result of BuildActiveWeights.
         if (cMu <= 0.0) // Reject the invalid input or state before the remaining operation can use it.
@@ -859,7 +859,7 @@ internal static class AdvancedCmaEsKernel
                 -rawWeight; // Compute the initial magnitude with the indicated sign or logical test.
 
             weights[rank] = // Write the indexed entry from the configured weight data into its indexed slot.
-                rawWeight;
+                rawWeight; // Store the updated value for later work in this operation.
 
             negativeAbsoluteSum += magnitude; // Accumulate this contribution in the negative absolute sum.
             negativeSquaredSum += // Accumulate this contribution in the negative squared sum.
@@ -868,7 +868,7 @@ internal static class AdvancedCmaEsKernel
         } // Finish the current indexed update before advancing rank.
 
         if (negativeAbsoluteSum <= 0.0 || // Reject the invalid input or state before the remaining operation can use it.
-            negativeSquaredSum <= 0.0)
+            negativeSquaredSum <= 0.0) // Allow this final alternative to satisfy the branch condition.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(parentCount), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
@@ -915,7 +915,7 @@ internal static class AdvancedCmaEsKernel
         return weights; // Return the configured weight data to the caller.
     } // End BuildActiveWeights after resolving its result or failure path.
 
-    private static double ResolveSeparableCovarianceLearningRate(
+    private static double ResolveSeparableCovarianceLearningRate( // Expose the result of resolve separable covariance learning rate through the double contract.
         double dimension, // Use the number of decision coordinates supplied by the caller.
         double muEffective) // Receive the mu effective through the double contract.
     { // Resolve the requested value from the available inputs and state.
@@ -941,13 +941,13 @@ internal static class AdvancedCmaEsKernel
                 defaultRate); // Use the default rate as a factor in the product.
     } // End the lookup after resolving the requested value or its failure path.
 
-    private static double[] ResolveInitialMean(
+    private static double[] ResolveInitialMean( // Expose the result of resolve initial mean through the double[] contract.
         IBoundedContinuousSearchSpace searchSpace, // Use the bounds and dimension from the supplied continuous representation.
         CmaEsParameters parameters) // Use the method-specific settings supplied by the caller.
     { // Resolve the requested value from the available inputs and state.
         int dimension = searchSpace.Dimension; // Use the representation's dimension to keep candidate storage aligned with the bounds.
 
-        if (parameters.InitialMean is not null)
+        if (parameters.InitialMean is not null) // Use the completed condition to select whether this branch may proceed.
         { // Use the optional input only after verifying that it was supplied.
             if (parameters.InitialMean.Length != dimension) // Reject the invalid input or state before the remaining operation can use it.
             { // Stop at the input or state boundary when the preceding guard fails.
@@ -988,11 +988,11 @@ internal static class AdvancedCmaEsKernel
         return center; // Pass the resulting center back to the caller.
     } // End the lookup after resolving the requested value or its failure path.
 
-    private static double ResolveInitialStepSize(
+    private static double ResolveInitialStepSize( // Expose the result of resolve initial step size through the double contract.
         IBoundedContinuousSearchSpace searchSpace, // Use the bounds and dimension from the supplied continuous representation.
         CmaEsParameters parameters) // Use the method-specific settings supplied by the caller.
     { // Resolve the requested value from the available inputs and state.
-        if (parameters.InitialStepSize.HasValue)
+        if (parameters.InitialStepSize.HasValue) // Use the completed condition to select whether this branch may proceed.
         { // Resolve this case immediately instead of running the rest of the operation.
             return parameters.InitialStepSize.Value; // Expose the resulting value to the caller.
         } // Continue into the remaining work only when this early-return condition does not hold.
@@ -1026,7 +1026,7 @@ internal static class AdvancedCmaEsKernel
             rmsWidth; // Use the rms width as a factor in the product.
 
         if (!double.IsFinite(sigma) || // Reject the invalid input or state before the remaining operation can use it.
-            sigma <= 0.0)
+            sigma <= 0.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Unable to derive a valid default Advanced CMA-ES initial step size."); // Supply this fixed value at argument 1 of InvalidOperationException.
@@ -1035,7 +1035,7 @@ internal static class AdvancedCmaEsKernel
         return sigma; // Pass the resulting sigma back to the caller.
     } // End the lookup after resolving the requested value or its failure path.
 
-    private static double EuclideanNorm(
+    private static double EuclideanNorm( // Expose the result of euclidean norm through the double contract.
         ReadOnlySpan<double> vector) // Receive the vector through the ReadOnlySpan<double> contract.
     { // Prepare the local state needed to produce the result of EuclideanNorm.
         double squared = 0.0; // Keep the squared local to the operation that uses it below.
@@ -1050,7 +1050,7 @@ internal static class AdvancedCmaEsKernel
         return Math.Sqrt(squared); // Return the result produced by Sqrt directly to the caller.
     } // End EuclideanNorm after resolving its result or failure path.
 
-    private static int CompareFitness(
+    private static int CompareFitness( // Expose the result of compare fitness through the int contract.
         OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         double left, // Receive the left through the double contract.
         double right) // Receive the right through the double contract.

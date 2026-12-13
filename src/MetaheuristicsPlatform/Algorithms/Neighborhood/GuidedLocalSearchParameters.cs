@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.Neighborhood; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Neighborhood namespace.
 
 /// <summary>Parameters for canonical Guided Local Search.</summary>
-public sealed class GuidedLocalSearchParameters : IMetaheuristicParameters
+public sealed class GuidedLocalSearchParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through GuidedLocalSearchParameters.
 { // Keep the implementation and owned state for GuidedLocalSearchParameters within this type.
     /// <summary>
     /// Penalty weight lambda in the augmented objective.
@@ -22,7 +22,7 @@ public sealed class GuidedLocalSearchParameters : IMetaheuristicParameters
 
     /// <summary>First- or best-improvement selection under the augmented objective.</summary>
     public LocalSearchSelectionPolicy SelectionPolicy { get; init; } = // Expose the selection policy through this member.
-        LocalSearchSelectionPolicy.BestImprovement;
+        LocalSearchSelectionPolicy.BestImprovement; // Expose the selection policy through the property's declared accessors.
 
     /// <inheritdoc />
     public void Validate() // Check the supplied state or options before letting downstream operations use them.

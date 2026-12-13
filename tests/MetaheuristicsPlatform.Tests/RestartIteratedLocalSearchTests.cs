@@ -138,15 +138,15 @@ public sealed class RestartIteratedLocalSearchTests // Group the scenarios that 
             reference => reference.Doi == "10.1007/0-306-48056-5_11"); // Provide the callback that supplies this argument's behavior when invoked.
     } // End the scenario after all assertions have been evaluated.
 
-    private static INeighborhoodSearchInitialSolutionGenerator<int> Initial(int value) =>
+    private static INeighborhoodSearchInitialSolutionGenerator<int> Initial(int value) => // Expose the result of initial through the INeighborhoodSearchInitialSolutionGenerator<int> contract.
         new DelegateNeighborhoodSearchInitialSolutionGenerator<int>((_, _) => value); // Produce the result of Initial from this expression.
 
-    private sealed class SequenceGenerator : INeighborhoodSearchInitialSolutionGenerator<int>
+    private sealed class SequenceGenerator : INeighborhoodSearchInitialSolutionGenerator<int> // Provide the INeighborhoodSearchInitialSolutionGenerator<int> contract through SequenceGenerator.
     { // Keep scenario setup and checks for SequenceGenerator together.
         private readonly int[] _values; // Retain the fixture's values for use across its operations.
         private int _index; // Retain the fixture's index for use across its operations.
 
-        public SequenceGenerator(params int[] values) => _values = values;
+        public SequenceGenerator(params int[] values) => _values = values; // Initialize the state owned by this SequenceGenerator instance.
 
         public int Create( // Construct the  consumed by the caller.
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
@@ -158,7 +158,7 @@ public sealed class RestartIteratedLocalSearchTests // Group the scenarios that 
         } // Keep fixture construction outside the assertions so the test can focus on the outcome.
     } // End the fixture scope for SequenceGenerator.
 
-    private sealed class IdentityLocalSearch : ILocalSearchProcedure<int>
+    private sealed class IdentityLocalSearch : ILocalSearchProcedure<int> // Provide the ILocalSearchProcedure<int> contract through IdentityLocalSearch.
     { // Keep scenario setup and checks for IdentityLocalSearch together.
         public LocalSearchProcedureResult Improve( // Run the local improvement and report its result through the shared procedure contract.
             ref int solution, // Permit the fixture operation to update the integer solution in place.
@@ -173,7 +173,7 @@ public sealed class RestartIteratedLocalSearchTests // Group the scenarios that 
                 StoppingDecision.Continue("LocalOptimum")); // Use the value computed by Continue as argument 4.
     } // End the fixture scope for IdentityLocalSearch.
 
-    private sealed class TwoBasinLocalSearch : ILocalSearchProcedure<int>
+    private sealed class TwoBasinLocalSearch : ILocalSearchProcedure<int> // Provide the ILocalSearchProcedure<int> contract through TwoBasinLocalSearch.
     { // Keep scenario setup and checks for TwoBasinLocalSearch together.
         public LocalSearchProcedureResult Improve( // Run the local improvement and report its result through the shared procedure contract.
             ref int solution, // Permit the fixture operation to update the integer solution in place.
@@ -202,11 +202,11 @@ public sealed class RestartIteratedLocalSearchTests // Group the scenarios that 
         } // End Improve after resolving its result or failure path.
     } // End the fixture scope for TwoBasinLocalSearch.
 
-    private sealed class QuadraticProblem : IOptimizationProblem<int>
+    private sealed class QuadraticProblem : IOptimizationProblem<int> // Provide the IOptimizationProblem<int> contract through QuadraticProblem.
     { // Keep scenario setup and checks for QuadraticProblem together.
         private readonly int _target; // Retain the fixture's target for use across its operations.
 
-        public QuadraticProblem(int target) => _target = target;
+        public QuadraticProblem(int target) => _target = target; // Initialize the state owned by this QuadraticProblem instance.
 
         public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
 

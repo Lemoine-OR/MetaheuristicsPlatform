@@ -105,7 +105,7 @@ foreach ($entry in $entries) { # Process the current catalog entry before advanc
 
     $ids[$id] = $true
 
-    foreach ($field in @(
+    foreach ($field in @( # Gather the selected values as an array, even when there are zero or one results.
         "name", # Keep this text entry in the order expected by its consumer.
         "availability", # Keep this text entry in the order expected by its consumer.
         "category", # Keep this text entry in the order expected by its consumer.
@@ -117,7 +117,7 @@ foreach ($entry in $entries) { # Process the current catalog entry before advanc
         "source" # Keep this text entry in the order expected by its consumer.
     )) { # Finish collecting the input list before processing its entries.
         $property = $entry.PSObject.Properties[$field] # Set the property for the operations that follow.
-        if ($null -eq $property -or
+        if ($null -eq $property -or # Choose this case from the comparison with the expected value.
             [string]::IsNullOrWhiteSpace([string]$property.Value)) { # Run the IsNullOrWhiteSpace operation using the supplied arguments.
             throw "Tabu Search advanced memory: '$id' is missing '$field'." # Stop before proceeding with invalid or incomplete inputs.
         } # Continue only if this validation guard passes.
@@ -136,7 +136,7 @@ foreach ($entry in $entries) { # Process the current catalog entry before advanc
             [string]$doiProperty.Value
         } # Finish the condition-dependent work before resuming the surrounding operation.
 
-    if (-not [string]::IsNullOrWhiteSpace($doi) -and
+    if (-not [string]::IsNullOrWhiteSpace($doi) -and # Check the presence of the expected marker in the selected input.
         -not $page.Contains($doi)) { # Require this condition in addition to the preceding check.
         throw "Tabu Search advanced memory: component page is missing DOI '$doi'." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
@@ -147,7 +147,7 @@ foreach ($entry in $entries) { # Process the current catalog entry before advanc
 
             foreach ($field in @("implementationClass", "sourcePath")) { # Handle each entry in the supplied collection before moving to the next one.
                 $property = $entry.PSObject.Properties[$field] # Set the property for the operations that follow.
-                if ($null -eq $property -or
+                if ($null -eq $property -or # Choose this case from the comparison with the expected value.
                     [string]::IsNullOrWhiteSpace([string]$property.Value)) { # Run the IsNullOrWhiteSpace operation using the supplied arguments.
                     throw "Tabu Search advanced memory: implemented '$id' is missing '$field'." # Stop before proceeding with invalid or incomplete inputs.
                 } # Continue only if this validation guard passes.
@@ -181,7 +181,7 @@ foreach ($entry in $entries) { # Process the current catalog entry before advanc
             $sourcePathProperty = # Set the source path property for the operations that follow.
                 $entry.PSObject.Properties["sourcePath"] # Compute the value assigned to the source path property.
 
-            if ($null -ne $sourcePathProperty -and
+            if ($null -ne $sourcePathProperty -and # Choose this case from the comparison with the expected value.
                 -not [string]::IsNullOrWhiteSpace([string]$sourcePathProperty.Value)) { # Require this condition in addition to the preceding check.
                 throw "Tabu Search advanced memory: reviewed component '$id' must not pretend to have a source path." # Stop before proceeding with invalid or incomplete inputs.
             } # Continue only if this validation guard passes.
@@ -190,7 +190,7 @@ foreach ($entry in $entries) { # Process the current catalog entry before advanc
         default {
             throw "Tabu Search advanced memory: unsupported availability '$($entry.availability)' for '$id'."
         } # Finish producing the outcome of this selected case.
-    }
+    } # Complete the work in this scope before continuing the enclosing operation.
 } # Complete the work for the current catalog entry before moving to the next item.
 
 if ($implemented -lt 10) { # Check the stated validation precondition.
@@ -204,12 +204,12 @@ if ($reviewed -lt 3) { # Check the stated validation precondition.
 $implementedCountProperty = $catalog.PSObject.Properties["implementedCount"] # Set the implemented count property for the operations that follow.
 $reviewedCountProperty = $catalog.PSObject.Properties["reviewedCompositeCount"] # Set the reviewed count property for the operations that follow.
 
-if ($null -eq $implementedCountProperty -or
+if ($null -eq $implementedCountProperty -or # Choose this case from the comparison with the expected value.
     [int]$implementedCountProperty.Value -ne $implemented) { # Allow this alternative to satisfy the check.
     throw "Tabu Search advanced memory: implementedCount metadata does not match the catalog entries." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
-if ($null -eq $reviewedCountProperty -or
+if ($null -eq $reviewedCountProperty -or # Choose this case from the comparison with the expected value.
     [int]$reviewedCountProperty.Value -ne $reviewed) { # Allow this alternative to satisfy the check.
     throw "Tabu Search advanced memory: reviewedCompositeCount metadata does not match the catalog entries." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
@@ -266,13 +266,13 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "FrequencyPenaltyWeight", # Keep this text entry in the order expected by its consumer.
     "IntensificationAfterIterationsWithoutImprovement", # Keep this text entry in the order expected by its consumer.
     "reactive-tabu-search-battiti-tecchiolli-1994" # Keep this text entry in the order expected by its consumer.
-)) {
+)) { # Finish establishing the input list before visiting its entries.
     if (-not $rtsOptimizer.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Tabu Search advanced memory: RTS optimizer missing '$marker'." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
-if ([System.Text.RegularExpressions.Regex]::IsMatch(
+if ([System.Text.RegularExpressions.Regex]::IsMatch( # Apply the following work only when this condition is satisfied.
         $rtsOptimizer, # Pass this argument to IsMatch as part of the current transformation.
         '(?s)\?\?\s*static\s+')) { # Pass this argument to IsMatch as part of the current transformation.
     throw "Tabu Search advanced memory: a static lambda used as the right operand of ?? must be parenthesized." # Stop before proceeding with invalid or incomplete inputs.
@@ -287,7 +287,7 @@ if ($cancellationChecks -lt 2) { # Check the stated validation precondition.
     throw "Tabu Search advanced memory: normal and diversification neighborhood scans must both remain cancellation-responsive." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
-foreach ($fastPathMarker in @(
+foreach ($fastPathMarker in @( # Gather the selected values as an array, even when there are zero or one results.
     "FrequencyPenaltyWeight > 0.0", # Keep this text entry in the order expected by its consumer.
     "frequencyMemory is not null", # Keep this text entry in the order expected by its consumer.
     "intensificationEnabled" # Keep this text entry in the order expected by its consumer.
@@ -307,7 +307,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "AcknowledgeDiversification", # Keep this text entry in the order expected by its consumer.
     "_increaseFactor", # Keep this text entry in the order expected by its consumer.
     "_decreaseFactor" # Keep this text entry in the order expected by its consumer.
-)) {
+)) { # Finish establishing the input list before visiting its entries.
     if (-not $reactivePolicy.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Tabu Search advanced memory: reactive policy missing '$marker'." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
@@ -323,7 +323,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "TenureChanged", # Keep this text entry in the order expected by its consumer.
     "DiversificationRequested", # Keep this text entry in the order expected by its consumer.
     "DiversificationMoves" # Keep this text entry in the order expected by its consumer.
-)) {
+)) { # Finish establishing the input list before visiting its entries.
     if (-not $reactiveReaction.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Tabu Search advanced memory: reactive reaction contract missing '$marker'." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
@@ -359,8 +359,8 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "### Convergence conditions", # Require a section covering convergence conditions and their limits.
     "### Scientific references", # Require a section that identifies the supporting scientific sources.
     "10.1287/ijoc.6.2.126", # Provide the recorded publication DOI for the current documentation entry.
-    $rtsId
-)) {
+    $rtsId # Supply the rtsId value to the operation started above.
+)) { # Finish establishing the input list before visiting its entries.
     if (-not $rtsPage.Contains([string]$marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Tabu Search advanced memory: RTS page missing '$marker'." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
@@ -375,7 +375,7 @@ $builder = # Set the builder for the operations that follow.
         Join-Path $Root "docs\Build-TabuSearchAdvancedDocumentation.ps1" # Resolve the child location relative to the selected base path.
     ) -Raw -Encoding UTF8
 
-if ([System.Text.RegularExpressions.Regex]::IsMatch(
+if ([System.Text.RegularExpressions.Regex]::IsMatch( # Apply the following work only when this condition is satisfied.
         $builder, # Pass this argument to IsMatch as part of the current transformation.
         '(?im)\$home\b')) { # Pass this argument to IsMatch as part of the current transformation.
     throw "Tabu Search advanced memory: documentation builder must not use PowerShell automatic variable HOME." # Stop before proceeding with invalid or incomplete inputs.
@@ -429,7 +429,7 @@ if (-not $advancedTests.Contains("TabuSearchComponentCatalog.All.Count >= 10")) 
 } # Continue only after the expected content has been found.
 
 Write-Host ( # Emit the operation status to the runner log.
-    "Tabu Search advanced memory validation passed: {0} executable, {1} reviewed, {2} total entries." -f
+    "Tabu Search advanced memory validation passed: {0} executable, {1} reviewed, {2} total entries." -f # Fill the placeholders using the values supplied on the following lines.
     $implemented,
     $reviewed,
     $entries.Count

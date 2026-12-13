@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.Matheuristics.RENS; // Keep the foll
 
 /// <summary>Implements Relaxation Enforced Neighborhood Search for the platform.</summary>
 /// <remarks>Catalog applicability: MIP/MINLP-style domains exposing a relaxation and exact restricted solve.</remarks>
-public sealed class RensMatheuristicOptimizer :
+public sealed class RensMatheuristicOptimizer : // Keep the state and operations for RensMatheuristicOptimizer together.
     IExactRepairMatheuristicOptimizer<RensMatheuristicParameters> // Provide the IExactRepairMatheuristicOptimizer<RensMatheuristicParameters> contract through this implementation.
 { // Keep the implementation and owned state for RensMatheuristicOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -74,7 +74,7 @@ public sealed class RensMatheuristicOptimizer :
                 cancellationToken, // Pass the caller's cancellation signal to SolveRelaxation.
                 ref relaxationSolves); // Allow SolveRelaxation to update relaxationSolves in the caller's storage.
 
-        if (relaxationResult.HasSolution)
+        if (relaxationResult.HasSolution) // Use the completed condition to select whether this branch may proceed.
         { // Keep the work that depends on this condition within the guarded path.
             MatheuristicPoint relaxation = // Keep the relaxation local to the operation that uses it below.
                 relaxationResult.Point ?? // Provide the initial value for the relaxation.
@@ -97,7 +97,7 @@ public sealed class RensMatheuristicOptimizer :
 
             trace.Add("rens-optimal-rounding"); // Retain the supplied entry in the destination collection.
 
-            if (exactResult.HasSolution)
+            if (exactResult.HasSolution) // Use the completed condition to select whether this branch may proceed.
             { // Keep the work that depends on this condition within the guarded path.
                 MatheuristicPoint candidate = // Keep the candidate local to the operation that uses it below.
                     exactResult.Point ?? // Provide the initial value for the candidate.
@@ -118,7 +118,7 @@ public sealed class RensMatheuristicOptimizer :
             seed); // Pass the seed controlling the stochastic sequence to Result.
     } // End the run after its result or stopping path has been resolved.
 
-    private static ExactRepairRequest BuildRensBounds(
+    private static ExactRepairRequest BuildRensBounds( // Expose the result of build rens bounds through the ExactRepairRequest contract.
         IExactRepairMatheuristicDomain domain, // Receive the domain through the IExactRepairMatheuristicDomain contract.
         MatheuristicPoint relaxation, // Receive the relaxation through the MatheuristicPoint contract.
         double tolerance, // Receive the tolerance through the double contract.
@@ -145,7 +145,7 @@ public sealed class RensMatheuristicOptimizer :
                 fixings[index] = rounded; // Store this step's value in the selected entry of fixings.
             else // Select the alternative path when the preceding guard does not hold.
                 bounds[index] = // Write the indexed entry from the applicable variable bounds into its indexed slot.
-                    new MatheuristicVariableBound(
+                    new MatheuristicVariableBound( // Construct the MatheuristicVariableBound value consumed at this point.
                         Math.Floor(value), // Use the value computed by Floor as an input to MatheuristicVariableBound.
                         Math.Ceiling(value)); // Use the value computed by Ceiling as an input to MatheuristicVariableBound.
         } // Finish the current indexed update before advancing index.

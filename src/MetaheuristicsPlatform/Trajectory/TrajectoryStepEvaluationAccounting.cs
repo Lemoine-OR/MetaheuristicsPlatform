@@ -12,7 +12,7 @@ namespace MetaheuristicsPlatform.Trajectory; // Keep the following types in the 
 /// classical Great Deluge because its absolute water level can reject a candidate
 /// even when that candidate improves the current state.
 /// </remarks>
-public static class TrajectoryStepEvaluationAccounting
+public static class TrajectoryStepEvaluationAccounting // Keep the state and operations for TrajectoryStepEvaluationAccounting together.
 { // Keep the implementation and owned state for TrajectoryStepEvaluationAccounting within this type.
     /// <summary>Registers an evaluated step and its objective with the run accounting.</summary>
     /// <typeparam name="TSolution">Solution representation used by the search.</typeparam>

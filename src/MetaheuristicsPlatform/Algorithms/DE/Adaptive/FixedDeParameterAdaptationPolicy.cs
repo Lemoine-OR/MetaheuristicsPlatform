@@ -5,7 +5,7 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Keep adaptive differ
 /// <summary>
 /// Fixed F/CR policy representing classical Differential Evolution.
 /// </summary>
-public sealed class FixedDeParameterAdaptationPolicy :
+public sealed class FixedDeParameterAdaptationPolicy : // Keep the state and operations for FixedDeParameterAdaptationPolicy together.
     IDeParameterAdaptationPolicy // Provide the IDeParameterAdaptationPolicy contract through this implementation.
 { // Keep the implementation and owned state for FixedDeParameterAdaptationPolicy within this type.
     private readonly DeControlParameters _parameters; // Keep the parameters as state owned by this type.
@@ -117,7 +117,7 @@ public sealed class FixedDeParameterAdaptationPolicy :
         int activePopulationSize) // Use the caller's active population size to scope this operation.
     { // Check the preconditions handled by ValidateActivePopulation.
         if (activePopulationSize <= 0 || // Reject the invalid input or state before the remaining operation can use it.
-            activePopulationSize > buffers.Capacity)
+            activePopulationSize > buffers.Capacity) // Allow this final alternative to satisfy the branch condition.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(activePopulationSize)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.

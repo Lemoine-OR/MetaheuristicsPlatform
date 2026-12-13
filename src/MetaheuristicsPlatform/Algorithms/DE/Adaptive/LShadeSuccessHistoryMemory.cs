@@ -12,7 +12,7 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Keep adaptive differ
 /// IEEE CEC 2014, 1658-1665.
 /// DOI: 10.1109/CEC.2014.6900380.
 /// </remarks>
-public sealed class LShadeSuccessHistoryMemory
+public sealed class LShadeSuccessHistoryMemory // Keep the state and operations for LShadeSuccessHistoryMemory together.
 { // Keep the implementation and owned state for LShadeSuccessHistoryMemory within this type.
     private readonly double[] _differentialWeights; // Keep the differential weights as state owned by this type.
     private readonly double[] _crossoverProbabilities; // Keep the crossover probabilities as state owned by this type.
@@ -33,8 +33,8 @@ public sealed class LShadeSuccessHistoryMemory
         } // Continue into the operation only when the guard permits it.
 
         if (!double.IsFinite(initialValue) || // Reject the invalid input or state before the remaining operation can use it.
-            initialValue <= 0.0 ||
-            initialValue > 1.0)
+            initialValue <= 0.0 || // Allow this condition as an alternative to the preceding predicate.
+            initialValue > 1.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(initialValue)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
@@ -80,7 +80,7 @@ public sealed class LShadeSuccessHistoryMemory
     { // Resolve the requested value from the available inputs and state.
         ValidateIndex(index); // Check the preconditions enforced by ValidateIndex before continuing.
 
-        return _differentialWeights[index];
+        return _differentialWeights[index]; // Return the result of this expression to the caller.
     } // End the lookup after resolving the requested value or its failure path.
 
     /// <summary>Checks whether a memory slot uses terminal crossover handling.</summary>
@@ -91,7 +91,7 @@ public sealed class LShadeSuccessHistoryMemory
     { // Prepare the local state needed to produce the result of IsCrossoverTerminal.
         ValidateIndex(index); // Check the preconditions enforced by ValidateIndex before continuing.
 
-        return _terminalCrossover[index];
+        return _terminalCrossover[index]; // Return the result of this expression to the caller.
     } // End IsCrossoverTerminal after resolving its result or failure path.
 
     /// <summary>Reads the crossover probability associated with a stored index.</summary>
@@ -111,7 +111,7 @@ public sealed class LShadeSuccessHistoryMemory
     public void UpdateTerminalCrossover() // Marks the current crossover memory slot as terminal and advances the write position.
     { // Keep the intermediate state for UpdateTerminalCrossover local to this update.
         _terminalCrossover[Position] = // Store this step's value in the selected entry of _terminalCrossover.
-            true;
+            true; // Store the updated value for later work in this operation.
 
         Advance(); // Perform the advance operation before continuing with this path.
     } // Finish the update before the next search step observes the resulting state.
@@ -123,38 +123,38 @@ public sealed class LShadeSuccessHistoryMemory
         double weightedLehmerMeanCr, // The weighted Lehmer mean of successful crossover probabilities.
         double weightedLehmerMeanF) // The weighted Lehmer mean of successful differential weights.
     { // Keep the intermediate state for Update local to this update.
-        if (_terminalCrossover[Position])
+        if (_terminalCrossover[Position]) // Use the completed condition to select whether this branch may proceed.
         { // Keep the work that depends on this condition within the guarded path.
             Advance(); // Perform the advance operation before continuing with this path.
             return; // Exit this path before performing the remaining work of the operation.
         } // Rejoin the enclosing operation after handling this condition.
 
         if (!double.IsFinite(weightedLehmerMeanCr) || // Reject the invalid input or state before the remaining operation can use it.
-            weightedLehmerMeanCr <= 0.0 ||
-            weightedLehmerMeanCr > 1.0)
+            weightedLehmerMeanCr <= 0.0 || // Allow this condition as an alternative to the preceding predicate.
+            weightedLehmerMeanCr > 1.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(weightedLehmerMeanCr)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
         if (!double.IsFinite(weightedLehmerMeanF) || // Reject the invalid input or state before the remaining operation can use it.
-            weightedLehmerMeanF <= 0.0 ||
-            weightedLehmerMeanF > 1.0)
+            weightedLehmerMeanF <= 0.0 || // Allow this condition as an alternative to the preceding predicate.
+            weightedLehmerMeanF > 1.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(weightedLehmerMeanF)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
         _crossoverProbabilities[Position] = // Store this step's value in the selected entry of _crossoverProbabilities.
-            weightedLehmerMeanCr;
+            weightedLehmerMeanCr; // Store the updated value for later work in this operation.
 
         _differentialWeights[Position] = // Store this step's value in the selected entry of _differentialWeights.
-            weightedLehmerMeanF;
+            weightedLehmerMeanF; // Store the updated value for later work in this operation.
 
         Advance(); // Perform the advance operation before continuing with this path.
     } // Finish the update before the next search step observes the resulting state.
 
-    private void Advance()
+    private void Advance() // Perform advance using the supplied inputs.
     { // Limit intermediate state for Advance to the current operation.
         Position++; // Advance the position after processing the current value.
 

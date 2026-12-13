@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.PSO.ComprehensiveLearning; // Keep the following types in the MetaheuristicsPlatform.Algorithms.PSO.ComprehensiveLearning namespace.
 
 /// <summary>Defines the settings passed to the Comprehensive Learning Pso implementation.</summary>
-public sealed class ComprehensiveLearningPsoParameters : IMetaheuristicParameters
+public sealed class ComprehensiveLearningPsoParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through ComprehensiveLearningPsoParameters.
 { // Keep the implementation and owned state for ComprehensiveLearningPsoParameters within this type.
     /// <summary>Gets the configured number of particles in the swarm.</summary>
     public int SwarmSize { get; init; } = 40; // Expose the particle count used when the swarm is initialized.
@@ -36,7 +36,7 @@ public sealed class ComprehensiveLearningPsoParameters : IMetaheuristicParameter
         RequirePositive(InitialVelocityRangeFraction, nameof(InitialVelocityRangeFraction)); // Enforce the constraint checked by RequirePositive before using the value below.
     } // Return normally once the applicable validation checks have passed.
 
-    private static void RequirePositive(double value, string name)
+    private static void RequirePositive(double value, string name) // Perform require positive using the supplied inputs.
     { // Limit intermediate state for RequirePositive to the current operation.
         if (!double.IsFinite(value) || value <= 0.0) // Reject the invalid input or state before the remaining operation can use it.
             throw new ArgumentOutOfRangeException(name); // Stop this path and report the exception instead of returning a partial result.

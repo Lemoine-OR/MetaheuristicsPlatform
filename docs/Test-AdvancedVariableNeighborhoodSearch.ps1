@@ -18,7 +18,7 @@ function Read-Utf8([string]$Relative) { # Resolve an input relative to the confi
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 } # Return to the caller after decoding the requested file.
 
-function Require-Contains(
+function Require-Contains( # Declare the inputs for the Require-Contains helper.
     [string]$Relative,
     [string[]]$Markers) {
 
@@ -80,7 +80,7 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "AdvancedVnsDescriptorsCarryCanonicalReferences" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-foreach ($page in @(
+foreach ($page in @( # Gather the selected values as an array, even when there are zero or one results.
     "docs\pages\algorithms\reduced-variable-neighborhood-search.md", # Identify the source or generated artifact consumed by this operation.
     "docs\pages\algorithms\general-variable-neighborhood-search.md", # Identify the source or generated artifact consumed by this operation.
     "docs\pages\algorithms\skewed-variable-neighborhood-search-hansen-mladenovic-2001.md" # Identify the source or generated artifact consumed by this operation.
@@ -113,8 +113,8 @@ if (@($variantCatalog.reviewedDeferred).Count -ne 1) { # Check the number of mat
     throw "v0.27 advanced VNS validation: expected exactly one reviewed/deferred variant." # Fail when the result count does not meet the contract.
 } # Continue only with the expected number of matches.
 
-if ([string]$variantCatalog.reviewedDeferred[0].id -ne
-    "variable-neighborhood-decomposition-search") {
+if ([string]$variantCatalog.reviewedDeferred[0].id -ne # Choose this case from the comparison with the expected value.
+    "variable-neighborhood-decomposition-search") { # Finish the condition before entering the selected case.
     throw "v0.27 advanced VNS validation: VNDS reviewed entry is missing." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
@@ -126,7 +126,7 @@ $ids = # Set the ids for the operations that follow.
     @($catalog.algorithms | # Compute the value assigned to the ids.
       ForEach-Object { [string]$_.id }) # Apply the following mapping to each pipeline input.
 
-foreach ($id in @(
+foreach ($id in @( # Gather the selected values as an array, even when there are zero or one results.
     "reduced-variable-neighborhood-search", # Keep this text entry in the order expected by its consumer.
     "general-variable-neighborhood-search", # Keep this text entry in the order expected by its consumer.
     "skewed-variable-neighborhood-search-hansen-mladenovic-2001" # Keep this text entry in the order expected by its consumer.
@@ -146,7 +146,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "reduced-variable-neighborhood-search", # Keep this text entry in the order expected by its consumer.
     "general-variable-neighborhood-search", # Keep this text entry in the order expected by its consumer.
     "skewed-variable-neighborhood-search-hansen-mladenovic-2001" # Keep this text entry in the order expected by its consumer.
-)) {
+)) { # Finish establishing the input list before visiting its entries.
     if (-not $readme.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "v0.27 advanced VNS validation: README is missing '$marker'." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.

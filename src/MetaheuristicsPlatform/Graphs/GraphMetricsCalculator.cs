@@ -39,7 +39,7 @@ public static class GraphMetricsCalculator // Computes diagnostic structural met
 
         int connectedComponents = CountConnectedComponents(graph); // Keep the connected components local to the operation that uses it below.
 
-        (int diameter, double averagePathLength) = ComputePathMetrics(graph);
+        (int diameter, double averagePathLength) = ComputePathMetrics(graph); // Store the updated value for later work in this operation.
 
         double clustering = ComputeAverageClustering(graph); // Keep the clustering local to the operation that uses it below.
 
@@ -58,7 +58,7 @@ public static class GraphMetricsCalculator // Computes diagnostic structural met
             clustering); // Supply clustering as input 12 to GraphMetrics.
     } // Complete the calculation before returning to the surrounding algorithm.
 
-    private static int StructuralDegree(NeighborhoodGraph graph, int node)
+    private static int StructuralDegree(NeighborhoodGraph graph, int node) // Expose the result of structural degree through the int contract.
     { // Prepare the local state needed to produce the result of StructuralDegree.
         int degree = 0; // Keep the degree local to the operation that uses it below.
         foreach (int neighbor in graph.GetNeighbors(node)) // Process each neighbor from the supplied sequence.
@@ -72,7 +72,7 @@ public static class GraphMetricsCalculator // Computes diagnostic structural met
         return degree; // Pass the resulting degree back to the caller.
     } // End StructuralDegree after resolving its result or failure path.
 
-    private static int CountConnectedComponents(NeighborhoodGraph graph)
+    private static int CountConnectedComponents(NeighborhoodGraph graph) // Expose the result of count connected components through the int contract.
     { // Prepare the local state needed to produce the result of CountConnectedComponents.
         int n = graph.NodeCount; // Keep the n local to the operation that uses it below.
         bool[] visited = new bool[n]; // Keep the visited local to the operation that uses it below.
@@ -81,7 +81,7 @@ public static class GraphMetricsCalculator // Computes diagnostic structural met
 
         for (int start = 0; start < n; start++) // Process the indexed range using start to select the current entry.
         { // Process the current item selected by the start index.
-            if (visited[start])
+            if (visited[start]) // Use the completed condition to select whether this branch may proceed.
             { // Exclude the current entry from the rest of this iteration.
                 continue; // Leave this entry out of the remaining work for the current pass.
             } // Process only entries that survive this filter.
@@ -163,7 +163,7 @@ public static class GraphMetricsCalculator // Computes diagnostic structural met
             ? distanceSum / (double)reachablePairCount // Use this value when the preceding condition holds.
             : 0.0; // Use this alternative when the preceding condition fails.
 
-        return (diameter, average);
+        return (diameter, average); // Return the result of this expression to the caller.
     } // Complete the calculation before returning to the surrounding algorithm.
 
     private static double ComputeAverageClustering(NeighborhoodGraph graph) // Calculate the average clustering from the supplied inputs.

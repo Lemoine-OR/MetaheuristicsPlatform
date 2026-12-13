@@ -5,7 +5,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Social; // Keep the following ty
 /// <summary>
 /// Classical stochastic cognitive + best-neighborhood attraction.
 /// </summary>
-public sealed class CanonicalBestInfluencePolicy : IPsoInfluencePolicy
+public sealed class CanonicalBestInfluencePolicy : IPsoInfluencePolicy // Provide the IPsoInfluencePolicy contract through CanonicalBestInfluencePolicy.
 { // Keep the implementation and owned state for CanonicalBestInfluencePolicy within this type.
     /// <summary>Creates the policy with the supplied configuration.</summary>
     /// <param name="cognitiveCoefficient">Acceleration coefficient toward the particle&apos;s personal best.</param>
@@ -16,14 +16,14 @@ public sealed class CanonicalBestInfluencePolicy : IPsoInfluencePolicy
         double socialCoefficient) // Acceleration coefficient toward the social guide.
     { // Establish the initial state of CanonicalBestInfluencePolicy.
         if (!double.IsFinite(cognitiveCoefficient) || // Reject the invalid input or state before the remaining operation can use it.
-            cognitiveCoefficient < 0.0)
+            cognitiveCoefficient < 0.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(cognitiveCoefficient)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
         if (!double.IsFinite(socialCoefficient) || // Reject the invalid input or state before the remaining operation can use it.
-            socialCoefficient < 0.0)
+            socialCoefficient < 0.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(socialCoefficient)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.

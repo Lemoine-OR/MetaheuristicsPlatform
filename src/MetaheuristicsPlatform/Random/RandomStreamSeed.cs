@@ -5,13 +5,13 @@ namespace MetaheuristicsPlatform.Random; // Keep the following types in the Meta
 /// <summary>
 /// Stable deterministic derivation of independent stream seeds from one run seed.
 /// </summary>
-public static class RandomStreamSeed
+public static class RandomStreamSeed // Keep the state and operations for RandomStreamSeed together.
 { // Keep the implementation and owned state for RandomStreamSeed within this type.
     /// <summary>
     /// Derives a deterministic 64-bit stream seed from a root seed and stream identifier.
     /// </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)] // Derives a deterministic 64-bit stream seed from a root seed and stream identifier.
-    public static ulong Derive(ulong rootSeed, ulong streamId)
+    public static ulong Derive(ulong rootSeed, ulong streamId) // Expose the result of derive through the ulong contract.
     { // Prepare the local state needed to produce the result of Derive.
         ulong value = // Keep the value local to the operation that uses it below.
             rootSeed + // Include the root seed in the accumulated sum.
@@ -26,6 +26,6 @@ public static class RandomStreamSeed
             (value ^ (value >> 27)) * // Use this value as a factor in the product.
             0x94D049BB133111EBUL; // Use this value as a factor in the product.
 
-        return value ^ (value >> 31);
+        return value ^ (value >> 31); // Return the result of this expression to the caller.
     } // End Derive after resolving its result or failure path.
 } // End the scope of the members that make up RandomStreamSeed.

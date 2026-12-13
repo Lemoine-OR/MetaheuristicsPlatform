@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.BareBones; // Keep the following
 
 /// <summary>Implements Bare Bones Particle Swarm for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous optimization using velocity-free Gaussian sampling around personal/global best positions</remarks>
-public sealed class BareBonesParticleSwarmOptimizer :
+public sealed class BareBonesParticleSwarmOptimizer : // Keep the state and operations for BareBonesParticleSwarmOptimizer together.
     IMetaheuristic<double[], BareBonesPsoParameters> // Provide the IMetaheuristic<double[], BareBonesPsoParameters> contract through this implementation.
 { // Keep the implementation and owned state for BareBonesParticleSwarmOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -134,7 +134,7 @@ public sealed class BareBonesParticleSwarmOptimizer :
             context.CompleteIteration(personalBestFitness[globalBestIndex], state); // Perform the complete iteration operation before continuing with this path.
 
             StoppingDecision iterationStop = context.EvaluateStopping(state); // Check the stopping policy against the state reached at this iteration boundary.
-            if (iterationStop.ShouldStop) return context.Complete(iterationStop, state);
+            if (iterationStop.ShouldStop) return context.Complete(iterationStop, state); // Finalize immediately with the current state when the iteration checkpoint requires it.
         } // Finish the current indexed update before advancing iteration.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
@@ -142,7 +142,7 @@ public sealed class BareBonesParticleSwarmOptimizer :
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
     } // End the run after its result or stopping path has been resolved.
 
-    private static double NextStandardNormal(double u1, double u2)
+    private static double NextStandardNormal(double u1, double u2) // Expose the result of next standard normal through the double contract.
     { // Prepare the local state needed to produce the result of NextStandardNormal.
         double safeU1 = Math.Max(u1, double.Epsilon); // Keep the safe u1 local to the operation that uses it below.
         return Math.Sqrt(-2.0 * Math.Log(safeU1)) * Math.Cos(2.0 * Math.PI * u2); // Return the computed value without retaining local intermediate state.

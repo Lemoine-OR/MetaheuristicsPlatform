@@ -17,7 +17,7 @@ public class DeVariationCrossoverBenchmarks // Keep the benchmark operation with
     private ContinuousOptimizationProblem _problem = null!; // Leave the problem for benchmark setup to initialize before measurements begin.
 
     [Params(16, 24, 32, 40, 48, 56, 64, 80)] // Measure separate cases for the supplied parameter values.
-    public int PopulationSize { get; set; }
+    public int PopulationSize { get; set; } // Allow benchmark or fixture setup to choose the starting population size.
 
     [GlobalSetup] // Prepare fixture state outside the timed benchmark iterations.
     public void Setup() // Prepare reusable input outside the measured workload.
@@ -28,16 +28,16 @@ public class DeVariationCrossoverBenchmarks // Keep the benchmark operation with
     } // Leave the timed benchmark with its prepared inputs.
 
     [Benchmark(Baseline = true)] // Use this workload as the benchmark ratio reference.
-    public double SequentialVariation() =>
+    public double SequentialVariation() => // Expose the result of sequential variation through the double contract.
         Run( // Execute the configured operation with the inputs provided here.
             DeExecutionMode.Sequential); // Use DeExecutionMode's sequential as an input to Run.
 
     [Benchmark] // Include this operation in the benchmark workload.
-    public double ParallelVariation() =>
+    public double ParallelVariation() => // Expose the result of parallel variation through the double contract.
         Run( // Execute the configured operation with the inputs provided here.
             DeExecutionMode.Parallel); // Use DeExecutionMode's parallel as an input to Run.
 
-    private double Run(
+    private double Run( // Run the scenario with the fixture inputs and report its observed result.
         DeExecutionMode variationMode) // Receive the variation mode through the DeExecutionMode contract.
     { // Prepare the local state needed to produce the result of Run.
         OptimizationResult<double[]> result = // Keep the result local to the operation that uses it below.

@@ -7,7 +7,7 @@ namespace MetaheuristicsPlatform.ReferenceGrade; // Keep the following types in 
 /// <param name="WarmupRuns">Number of warm-up runs before measurement.</param>
 /// <param name="MeasuredRuns">Number of runs designated for measurement.</param>
 /// <param name="PerRunTimeout">Time budget specified for each run.</param>
-public sealed record BenchmarkProtocol(
+public sealed record BenchmarkProtocol( // Keep the supplied values together in the BenchmarkProtocol record.
     string ProtocolId, // Identifier of the benchmarking protocol.
     string DatasetId, // Identifier of the dataset used by the protocol.
     IReadOnlyList<ulong> Seeds, // Sequence of random seeds specified by the protocol.
@@ -24,14 +24,14 @@ public sealed record BenchmarkProtocol(
                 "Benchmark protocol identifiers must not be empty."); // Supply this fixed value at argument 1 of ArgumentException.
 
         if (Seeds is null || Seeds.Count == 0 || // Reject the invalid input or state before the remaining operation can use it.
-            Seeds.Distinct().Count() != Seeds.Count)
+            Seeds.Distinct().Count() != Seeds.Count) // Allow this final alternative to satisfy the branch condition.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Benchmark seeds must be non-empty and unique.", // Supply this fixed value at argument 1 of ArgumentException.
                 nameof(Seeds)); // Use the value computed by nameof as an input to ArgumentException.
 
         if (WarmupRuns < 0 || // Reject the invalid input or state before the remaining operation can use it.
-            MeasuredRuns <= 0 ||
-            PerRunTimeout <= TimeSpan.Zero)
+            MeasuredRuns <= 0 || // Allow this condition as an alternative to the preceding predicate.
+            PerRunTimeout <= TimeSpan.Zero) // Allow this final alternative to satisfy the branch condition.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(MeasuredRuns)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
     } // Return normally once the applicable validation checks have passed.
@@ -41,7 +41,7 @@ public sealed record BenchmarkProtocol(
 /// <param name="Name">Name used to identify the entry.</param>
 /// <param name="Value">Numeric value recorded for the metric.</param>
 /// <param name="Unit">Unit in which the recorded metric is expressed.</param>
-public sealed record BenchmarkMetric(
+public sealed record BenchmarkMetric( // Keep the supplied values together in the BenchmarkMetric record.
     string Name, // Name used to identify the entry.
     double Value, // Numeric value recorded for the metric.
     string Unit) // Unit in which the recorded metric is expressed.
@@ -64,7 +64,7 @@ public sealed record BenchmarkMetric(
 /// <param name="Seed">Seed recorded for the optimization run.</param>
 /// <param name="Metrics">Metrics recorded for the benchmark outcome.</param>
 /// <param name="ReproducibilityFingerprint">Canonical fingerprint of the reproducibility manifest.</param>
-public sealed record BenchmarkResultEnvelope(
+public sealed record BenchmarkResultEnvelope( // Keep the supplied values together in the BenchmarkResultEnvelope record.
     string ProtocolId, // Identifier of the benchmarking protocol.
     string AlgorithmId, // Stable identifier of the algorithm associated with the record.
     string LibraryVersion, // Library version associated with the record.

@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Social; // Keep the following ty
 /// This is a platform utility and is not claimed to reproduce SFIPSO or another
 /// named published PSO variant.
 /// </remarks>
-public sealed class FitnessRankInformerWeightProvider : IInformerWeightProvider
+public sealed class FitnessRankInformerWeightProvider : IInformerWeightProvider // Provide the IInformerWeightProvider contract through FitnessRankInformerWeightProvider.
 { // Keep the implementation and owned state for FitnessRankInformerWeightProvider within this type.
     /// <summary>Writes weights for the selected informers into caller-supplied storage.</summary>
     /// <param name="particle">Index of the particle being processed.</param>
@@ -32,7 +32,7 @@ public sealed class FitnessRankInformerWeightProvider : IInformerWeightProvider
                 nameof(weights)); // Use the value computed by nameof as an input to ArgumentException.
         } // Continue into the operation only when the guard permits it.
 
-        if (informers.IsEmpty)
+        if (informers.IsEmpty) // Use the completed condition to select whether this branch may proceed.
         { // Resolve this case immediately instead of running the rest of the operation.
             return; // Exit this path before performing the remaining work of the operation.
         } // Continue into the remaining work only when this early-return condition does not hold.
@@ -77,7 +77,7 @@ public sealed class FitnessRankInformerWeightProvider : IInformerWeightProvider
         } // Finish the current indexed update before advancing rank.
     } // End the lookup after resolving the requested value or its failure path.
 
-    private static bool ComesBefore(
+    private static bool ComesBefore( // Expose the result of comes before through the bool contract.
         int leftOrderIndex, // Use the caller's left order index to scope this operation.
         int rightOrderIndex, // Use the caller's right order index to scope this operation.
         ReadOnlySpan<int> informers, // Receive the informers through the ReadOnlySpan<int> contract.

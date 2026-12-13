@@ -1,7 +1,7 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Knea; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multiobjective.Knea namespace.
 /// <summary>Defines the settings passed to the Knea implementation.</summary>
-public sealed class KneaParameters : IMetaheuristicParameters
+public sealed class KneaParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through KneaParameters.
 { // Keep the implementation and owned state for KneaParameters within this type.
     /// <summary>Gets the configured population size for the search.</summary>
     public int PopulationSize { get; init; } = 100; // Pass the configured population budget to the algorithm.

@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.Matheuristics.ProximitySearch; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Matheuristics.ProximitySearch namespace.
 
 /// <summary>Defines the settings passed to the Proximity Search Matheuristic implementation.</summary>
-public sealed class ProximitySearchMatheuristicParameters : IMetaheuristicParameters
+public sealed class ProximitySearchMatheuristicParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through ProximitySearchMatheuristicParameters.
 { // Keep the implementation and owned state for ProximitySearchMatheuristicParameters within this type.
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 8; // Expose the iteration budget used by the search loop.

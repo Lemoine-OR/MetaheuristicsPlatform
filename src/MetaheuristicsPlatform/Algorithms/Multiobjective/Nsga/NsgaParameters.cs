@@ -1,7 +1,7 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Nsga; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multiobjective.Nsga namespace.
 /// <summary>Defines the settings passed to the Nsga implementation.</summary>
-public sealed class NsgaParameters : IMetaheuristicParameters
+public sealed class NsgaParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through NsgaParameters.
 { // Keep the implementation and owned state for NsgaParameters within this type.
     /// <summary>Gets the configured population size for the search.</summary>
     public int PopulationSize { get; init; } = 80; // Pass the configured population budget to the algorithm.

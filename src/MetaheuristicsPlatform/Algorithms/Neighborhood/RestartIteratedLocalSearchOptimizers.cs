@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Algorithms.Neighborhood; // Keep the following 
 /// same reusable local-search procedure while one common optimization context preserves exact
 /// evaluation accounting, callbacks, stopping and best-so-far ownership.
 /// </summary>
-public sealed class MultiStartLocalSearchOptimizer<TSolution> :
+public sealed class MultiStartLocalSearchOptimizer<TSolution> : // Keep the state and operations for MultiStartLocalSearchOptimizer together.
     IMetaheuristic<TSolution, MultiStartLocalSearchParameters> // Provide the IMetaheuristic<TSolution, MultiStartLocalSearchParameters> contract through this implementation.
 { // Keep the implementation and owned state for MultiStartLocalSearchOptimizer within this type.
     private readonly INeighborhoodSearchInitialSolutionGenerator<TSolution> _initialGenerator; // Keep the initial generator as state owned by this type.
@@ -48,7 +48,7 @@ public sealed class MultiStartLocalSearchOptimizer<TSolution> :
     public MultiStartLocalSearchParameters CreateDefaultParameters() => new(); // Construct the default parameters consumed by the caller.
 
     /// <inheritdoc />
-    public OptimizationResult<TSolution> Optimize(
+    public OptimizationResult<TSolution> Optimize( // Run the configured search using the objective, representation, and controls provided by the caller.
         IOptimizationProblem<TSolution> problem, // Use the problem definition supplied by the caller.
         MultiStartLocalSearchParameters parameters, // Use the method-specific settings supplied by the caller.
         ISolutionCloner<TSolution> solutionCloner, // Use the solution snapshot policy supplied by the caller.
@@ -126,7 +126,7 @@ public sealed class MultiStartLocalSearchOptimizer<TSolution> :
 /// Iterated Local Search following the decomposition of Lourenço, Martin and Stützle:
 /// initial solution, local search, perturbation, local search and acceptance criterion.
 /// </summary>
-public sealed class IteratedLocalSearchOptimizer<TSolution> :
+public sealed class IteratedLocalSearchOptimizer<TSolution> : // Keep the state and operations for IteratedLocalSearchOptimizer together.
     IMetaheuristic<TSolution, IteratedLocalSearchParameters> // Provide the IMetaheuristic<TSolution, IteratedLocalSearchParameters> contract through this implementation.
 { // Keep the implementation and owned state for IteratedLocalSearchOptimizer within this type.
     private readonly INeighborhoodSearchInitialSolutionGenerator<TSolution> _initialGenerator; // Keep the initial generator as state owned by this type.
@@ -167,7 +167,7 @@ public sealed class IteratedLocalSearchOptimizer<TSolution> :
     public IteratedLocalSearchParameters CreateDefaultParameters() => new(); // Construct the default parameters consumed by the caller.
 
     /// <inheritdoc />
-    public OptimizationResult<TSolution> Optimize(
+    public OptimizationResult<TSolution> Optimize( // Run the configured search using the objective, representation, and controls provided by the caller.
         IOptimizationProblem<TSolution> problem, // Use the problem definition supplied by the caller.
         IteratedLocalSearchParameters parameters, // Use the method-specific settings supplied by the caller.
         ISolutionCloner<TSolution> solutionCloner, // Use the solution snapshot policy supplied by the caller.
@@ -210,7 +210,7 @@ public sealed class IteratedLocalSearchOptimizer<TSolution> :
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
         currentFitness = initialLocalResult.Fitness; // Update the current fitness for the current search step.
 
-        if (initialLocalResult.StoppingDecision.ShouldStop)
+        if (initialLocalResult.StoppingDecision.ShouldStop) // Use the configured stopping decision before performing more search work.
         { // Honor the current stop decision before attempting more search work.
             return context.Complete(initialLocalResult.StoppingDecision); // Finalize optimization through the shared context so its accounting is retained.
         } // Keep the termination handling within the positive stop branch.
@@ -288,7 +288,7 @@ public sealed class IteratedLocalSearchOptimizer<TSolution> :
                 parameters.Acceptance)); // Use the configured acceptance for this operation.
     } // End the run after its result or stopping path has been resolved.
 
-    private static bool ShouldAccept(
+    private static bool ShouldAccept( // Expose the result of should accept through the bool contract.
         OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         double candidateFitness, // Use the proposed fitness supplied by the caller.
         double currentFitness, // Receive the recorded score of the current candidate before proposing an update.
@@ -299,26 +299,26 @@ public sealed class IteratedLocalSearchOptimizer<TSolution> :
             return false; // Report the negative outcome for this path.
         } // Continue into the remaining work only when this early-return condition does not hold.
 
-        return acceptance switch
+        return acceptance switch // Select the case or result associated with the current selector value.
         { // Choose an outcome according to the incoming mode or category.
             NeighborhoodAcceptanceKind.ImprovingOnly => // Resolve the result for this explicit selection case.
-                sense.IsBetter(candidateFitness, currentFitness),
+                sense.IsBetter(candidateFitness, currentFitness), // Select the case or result associated with the current selector value.
             NeighborhoodAcceptanceKind.ImprovingOrEqual => // Resolve the result for this explicit selection case.
-                sense.IsBetter(candidateFitness, currentFitness) ||
+                sense.IsBetter(candidateFitness, currentFitness) || // Allow this condition as an alternative to the preceding predicate.
                 candidateFitness.Equals(currentFitness), // Allow this alternative condition to satisfy the check.
             NeighborhoodAcceptanceKind.Always => true, // Supply the result associated with this explicit selector value.
             _ => throw new ArgumentOutOfRangeException(nameof(acceptance)) // Use this fallback for modes that have no more specific branch.
-        };
+        }; // Return the result of this expression to the caller.
     } // End ShouldAccept after resolving its result or failure path.
 } // End the scope of the members that make up IteratedLocalSearchOptimizer.
 
 /// <summary>Observable algorithm state supplied to custom stopping criteria during multi-start search.</summary>
-public readonly record struct MultiStartLocalSearchState(
+public readonly record struct MultiStartLocalSearchState( // Keep the supplied values together in the MultiStartLocalSearchState record.
     int StartsCompleted, // Receive the starts completed through the int contract.
     long AcceptedLocalMoves); // Receive the accepted local moves through the long contract.
 
 /// <summary>Observable algorithm state supplied to custom stopping criteria during ILS.</summary>
-public readonly record struct IteratedLocalSearchState(
+public readonly record struct IteratedLocalSearchState( // Keep the supplied values together in the IteratedLocalSearchState record.
     int IterationsCompleted, // Receive the iterations completed through the int contract.
     int AcceptedCandidates, // Receive the accepted candidates through the int contract.
     long AcceptedLocalMoves, // Receive the accepted local moves through the long contract.

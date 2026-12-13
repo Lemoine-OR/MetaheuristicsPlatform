@@ -35,7 +35,7 @@ public sealed class PsoAdaptiveExecutionIntegrationTests // Group the scenarios 
             auto.BestSolution); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
-    private static OptimizationResult<double[]> Run(
+    private static OptimizationResult<double[]> Run( // Run the scenario with the fixture inputs and report its observed result.
         PsoExecutionMode movementMode, // Receive the movement mode through the PsoExecutionMode contract.
         EvaluationParallelMode evaluationMode) // Receive the evaluation mode through the EvaluationParallelMode contract.
     { // Prepare the local state needed to produce the result of Run.
@@ -70,7 +70,7 @@ public sealed class PsoAdaptiveExecutionIntegrationTests // Group the scenarios 
                 }, // Finish the fixture input before running or checking the operation.
                 supportsParallelEvaluation: true, // Set the supports parallel evaluation input explicitly for ContinuousOptimizationProblem.
                 evaluationCostHint: // Set the evaluation cost hint input explicitly for ContinuousOptimizationProblem.
-                    EvaluationCostHint.Medium,
+                    EvaluationCostHint.Medium, // Supply the ContinuousOptimizationProblem instance constructed for this argument.
                 evaluationVariabilityHint: // Set the evaluation variability hint input explicitly for ContinuousOptimizationProblem.
                     EvaluationVariabilityHint.Uniform); // Treat the fixture's evaluation times as sufficiently similar for its scheduling policy.
 

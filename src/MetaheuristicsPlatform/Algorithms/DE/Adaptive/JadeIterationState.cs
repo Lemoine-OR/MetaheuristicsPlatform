@@ -7,7 +7,7 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Keep adaptive differ
 /// <param name="ArchiveCount">Number of entries retained in the archive.</param>
 /// <param name="MeanDifferentialWeight">Mean differential weight recorded by the adaptation policy.</param>
 /// <param name="MeanCrossoverProbability">Mean crossover probability recorded by the adaptation policy.</param>
-public readonly record struct JadeIterationState(
+public readonly record struct JadeIterationState( // Keep the supplied values together in the JadeIterationState record.
     int PopulationSize, // Number of candidates recorded in the population at this checkpoint.
     int Dimension, // Number of coordinates in the candidate representation.
     int SuccessfulTrials, // Number of successful trial candidates.

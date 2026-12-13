@@ -291,7 +291,7 @@ public sealed class AdvancedScatterSearchTests // Group the scenarios that exerc
             referenceSet.Take(2), // Use the value computed by Take as an input to All.
             point => Assert.False(point.IsNew)); // Provide the callback that supplies this argument's behavior when invoked.
     } // End the scenario after all assertions have been evaluated.
-    private static List<ScatterSearchReferencePoint<int>> BuildReferenceSet(
+    private static List<ScatterSearchReferencePoint<int>> BuildReferenceSet( // Expose the result of build reference set through the List<ScatterSearchReferencePoint<int>> contract.
         IScatterSearchReferenceSetUpdateMethod<int> updater, // Receive the updater through the IScatterSearchReferenceSetUpdateMethod<int> contract.
         params int[] values) // Use the coordinate values supplied by the caller.
     { // Prepare the local state needed to produce the result of BuildReferenceSet.
@@ -310,23 +310,23 @@ public sealed class AdvancedScatterSearchTests // Group the scenarios that exerc
         return referenceSet; // Pass the resulting reference set back to the caller.
     } // End BuildReferenceSet after resolving its result or failure path.
 
-    private static ScatterSearchReferencePoint<int> Point(
+    private static ScatterSearchReferencePoint<int> Point( // Expose the result of point through the ScatterSearchReferencePoint<int> contract.
         int value) => // Receive the value through the int contract.
         new( // Assemble the target-typed result using the ordered inputs below.
             value, // Supply value as input 1 to the enclosing constructor.
             value, // Supply value as input 2 to the enclosing constructor.
             isNew: true); // Set the is new input explicitly for the target-typed constructor.
 
-    private sealed class AbsoluteDistance :
+    private sealed class AbsoluteDistance : // Keep the fixture inputs and operations supplied by AbsoluteDistance together.
         IScatterSearchDistance<int> // Provide the IScatterSearchDistance<int> contract through this implementation.
     { // Keep scenario setup and checks for AbsoluteDistance together.
-        public double Distance(
+        public double Distance( // Expose the result of distance through the double contract.
             in int left, // Receive the left through the int contract.
             in int right) => // Receive the right through the int contract.
             Math.Abs(left - right); // Use the magnitude so the sign does not affect this quantity.
     } // End the fixture scope for AbsoluteDistance.
 
-    private sealed class MinProblem :
+    private sealed class MinProblem : // Keep the fixture inputs and operations supplied by MinProblem together.
         IOptimizationProblem<int> // Provide the IOptimizationProblem<int> contract through this implementation.
     { // Keep scenario setup and checks for MinProblem together.
         public OptimizationSense Sense => // Expose the sense through this member.
@@ -337,17 +337,17 @@ public sealed class AdvancedScatterSearchTests // Group the scenarios that exerc
             solution; // Use the supplied integer value directly as the fixture objective.
     } // End the fixture scope for MinProblem.
 
-    private sealed class QueueDiversification :
+    private sealed class QueueDiversification : // Keep the fixture inputs and operations supplied by QueueDiversification together.
         IScatterSearchDiversificationGenerationMethod<int> // Provide the IScatterSearchDiversificationGenerationMethod<int> contract through this implementation.
     { // Keep scenario setup and checks for QueueDiversification together.
         private readonly Queue<int> _values; // Retain the fixture's values for use across its operations.
 
-        public QueueDiversification(
+        public QueueDiversification( // Initialize a QueueDiversification with the state supplied by its caller.
             params int[] values) => // Use the coordinate values supplied by the caller.
             _values = // Update the coordinate values for the current search step.
                 new Queue<int>(values); // Use this value for the values update.
 
-        public int Generate(
+        public int Generate( // Expose the result of generate through the int contract.
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) => // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
             _values.Dequeue(); // Produce the result of Generate from this expression.

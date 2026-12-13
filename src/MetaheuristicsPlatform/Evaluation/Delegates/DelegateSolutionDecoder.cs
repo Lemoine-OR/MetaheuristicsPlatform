@@ -3,7 +3,7 @@ namespace MetaheuristicsPlatform.Evaluation.Delegates; // Keep the following typ
 /// <summary>Adapts a caller&apos;s decoding function to the evaluation pipeline.</summary>
 /// <typeparam name="TCandidate">Candidate or encoding supplied to the operation.</typeparam>
 /// <typeparam name="TSolution">Solution representation used by the search.</typeparam>
-public sealed class DelegateSolutionDecoder<TCandidate, TSolution> :
+public sealed class DelegateSolutionDecoder<TCandidate, TSolution> : // Keep the state and operations for DelegateSolutionDecoder together.
     ISolutionDecoder<TCandidate, TSolution> // Provide the ISolutionDecoder<TCandidate, TSolution> contract through this implementation.
 { // Keep the implementation and owned state for DelegateSolutionDecoder within this type.
     private readonly SolutionDecoderDelegate<TCandidate, TSolution> _decode; // Keep the decode as state owned by this type.

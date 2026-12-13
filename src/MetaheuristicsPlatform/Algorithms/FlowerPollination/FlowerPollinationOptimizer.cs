@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Algorithms.FlowerPollination; // Keep the follo
 
 /// <summary>Implements Flower Pollination Algorithm for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous derivative-free optimization mixing global Levy pollination and local flower constancy</remarks>
-public sealed class FlowerPollinationOptimizer :
+public sealed class FlowerPollinationOptimizer : // Keep the state and operations for FlowerPollinationOptimizer together.
     IMetaheuristic<double[], FlowerPollinationParameters> // Provide the IMetaheuristic<double[], FlowerPollinationParameters> contract through this implementation.
 { // Keep the implementation and owned state for FlowerPollinationOptimizer within this type.
     // Fixed numerical realization of the published Levy-flight operator.
@@ -173,7 +173,7 @@ public sealed class FlowerPollinationOptimizer :
                             ( // Use this value as a factor in the product.
                                 best[d] - // Use the indexed entry from the best solution retained so far as the starting value of the difference.
                                 flowers[i][d] // Subtract this value from the first term.
-                            );
+                            ); // Store the updated value for later work in this operation.
                     } // Finish the current indexed update before advancing d.
 
                     globalCount++; // Advance the global count before processing the next candidate.
@@ -183,7 +183,7 @@ public sealed class FlowerPollinationOptimizer :
                     int first = // Keep the first local to the operation that uses it below.
                         context.Random.NextInt32(n); // Draw an integer from the current random source.
 
-                    int second;
+                    int second; // Reserve the local second for the value established below.
 
                     do // Run the search or sampling step once before checking whether it must repeat.
                     { // Attempt the work before checking whether another pass is needed.
@@ -203,7 +203,7 @@ public sealed class FlowerPollinationOptimizer :
                             ( // Use this value as a factor in the product.
                                 flowers[first][d] - // Use this value as the starting value of the difference.
                                 flowers[second][d] // Subtract this value from the first term.
-                            );
+                            ); // Store the updated value for later work in this operation.
                     } // Finish the current indexed update before advancing d.
 
                     localCount++; // Advance the local count before processing the next candidate.
@@ -229,12 +229,12 @@ public sealed class FlowerPollinationOptimizer :
                         dimension); // Pass the number of decision coordinates to Copy.
 
                     objectives[i] = // Write the indexed entry from the objective coordinates into its indexed slot.
-                        candidateObjective;
+                        candidateObjective; // Store the updated value for later work in this operation.
                 } // Keep the improvement update within the successful comparison branch.
 
                 state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                     state with // Produce the next snapshot by overriding selected fields of the current state.
-                    {
+                    { // Select the fields overridden in the next snapshot.
                         GlobalPollinations = globalCount, // Set the constructed object's global pollinations before using it.
                         LocalPollinations = localCount // Set the constructed object's local pollinations before using it.
                     }; // Complete the initialized value before exposing it to subsequent work.
@@ -278,7 +278,7 @@ public sealed class FlowerPollinationOptimizer :
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
     } // End the run after its result or stopping path has been resolved.
 
-    private static double LevyStep(
+    private static double LevyStep( // Expose the result of levy step through the double contract.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Prepare the local state needed to produce the result of LevyStep.
         double u = // Keep the u local to the operation that uses it below.
@@ -299,7 +299,7 @@ public sealed class FlowerPollinationOptimizer :
         return u / denominator; // Return the computed value without retaining local intermediate state.
     } // End LevyStep after resolving its result or failure path.
 
-    private static double StandardNormal(
+    private static double StandardNormal( // Expose the result of standard normal through the double contract.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Prepare the local state needed to produce the result of StandardNormal.
         double u1 = // Keep the u1 local to the operation that uses it below.

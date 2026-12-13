@@ -19,5 +19,5 @@ public enum GreyWolfOptimizerPhase // Identifies the algorithm phase reported by
 /// <param name="AlphaFitness">Fitness of the alpha guide, when available.</param>
 /// <param name="BetaFitness">Fitness of the beta guide, when available.</param>
 /// <param name="DeltaFitness">Fitness of the delta guide, when available.</param>
-public readonly record struct GreyWolfOptimizerState(
+public readonly record struct GreyWolfOptimizerState( // Keep the supplied values together in the GreyWolfOptimizerState record.
     int Iteration, GreyWolfOptimizerPhase Phase, int PopulationSize, double A, double? AlphaFitness, double? BetaFitness, double? DeltaFitness); // Iteration index recorded at the checkpoint.

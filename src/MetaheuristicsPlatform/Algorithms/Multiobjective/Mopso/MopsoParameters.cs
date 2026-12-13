@@ -1,7 +1,7 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Mopso; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multiobjective.Mopso namespace.
 /// <summary>Defines the settings passed to the Mopso implementation.</summary>
-public sealed class MopsoParameters : IMetaheuristicParameters
+public sealed class MopsoParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through MopsoParameters.
 { // Keep the implementation and owned state for MopsoParameters within this type.
     /// <summary>Gets the configured number of particles in the swarm.</summary>
     public int SwarmSize { get; init; } = 100; // Expose the particle count used when the swarm is initialized.

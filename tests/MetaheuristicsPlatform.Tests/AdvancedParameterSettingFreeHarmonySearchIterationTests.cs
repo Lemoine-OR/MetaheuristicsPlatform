@@ -103,7 +103,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationTests // G
                 32); // Use this fixed numeric input at argument 2 of GetHarmonyMemoryConsiderationRate.
 
         Assert.True( // Require the predicate below to hold for the resulting state.
-            late > early);
+            late > early); // Apply True at this point before continuing.
 
         Assert.InRange( // Check that the measured value satisfies the fixture's permitted interval.
             early, // Supply early as input 1 to InRange.
@@ -142,14 +142,14 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationTests // G
         Assert.DoesNotContain( // Check that the excluded evidence is absent from the returned sequence or text.
             names, // Supply names as input 1 to DoesNotContain.
             name => // Supply a callback that the enclosing operation invokes with its current input.
-                name.Equals(
+                name.Equals( // Supply the final input to Equals before using its outcome.
                     "HarmonyMemoryConsiderationRate", // Supply the fixture text expected by Equals.
                     StringComparison.Ordinal)); // Use StringComparison's ordinal as an input to Equals.
 
         Assert.DoesNotContain( // Check that the excluded evidence is absent from the returned sequence or text.
             names, // Supply names as input 1 to DoesNotContain.
             name => // Supply a callback that the enclosing operation invokes with its current input.
-                name.Equals(
+                name.Equals( // Supply the final input to Equals before using its outcome.
                     "PitchAdjustmentRate", // Supply the fixture text expected by Equals.
                     StringComparison.Ordinal)); // Use StringComparison's ordinal as an input to Equals.
     } // End the scenario after all assertions have been evaluated.

@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.GreyWolf; // Keep the following types in the MetaheuristicsPlatform.Algorithms.GreyWolf namespace.
 
 /// <summary>Defines the settings passed to the Grey Wolf Optimizer implementation.</summary>
-public sealed class GreyWolfOptimizerParameters : IMetaheuristicParameters
+public sealed class GreyWolfOptimizerParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through GreyWolfOptimizerParameters.
 { // Keep the implementation and owned state for GreyWolfOptimizerParameters within this type.
     /// <summary>Gets the configured population size for the search.</summary>
     public int PopulationSize { get; init; } = 30; // Pass the configured population budget to the algorithm.

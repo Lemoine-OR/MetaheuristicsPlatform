@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Scientific; // Keep the followin
 
 /// <summary>Implements Fully Informed Particle Swarm for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous optimization where every particle is influenced by all informers rather than a single neighborhood best</remarks>
-public sealed class FullyInformedParticleSwarmOptimizer :
+public sealed class FullyInformedParticleSwarmOptimizer : // Keep the state and operations for FullyInformedParticleSwarmOptimizer together.
     IMetaheuristic<double[], FullyInformedPsoParameters> // Provide the IMetaheuristic<double[], FullyInformedPsoParameters> contract through this implementation.
 { // Keep the implementation and owned state for FullyInformedParticleSwarmOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -160,7 +160,7 @@ public sealed class FullyInformedParticleSwarmOptimizer :
             context.CompleteIteration(personalBestFitness[bestIndex], state); // Perform the complete iteration operation before continuing with this path.
 
             StoppingDecision iterationStop = context.EvaluateStopping(state); // Check the stopping policy against the state reached at this iteration boundary.
-            if (iterationStop.ShouldStop) return context.Complete(iterationStop, state);
+            if (iterationStop.ShouldStop) return context.Complete(iterationStop, state); // Finalize immediately with the current state when the iteration checkpoint requires it.
         } // Finish the current indexed update before advancing iteration.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.

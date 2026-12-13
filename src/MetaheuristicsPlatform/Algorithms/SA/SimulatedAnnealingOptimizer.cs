@@ -34,16 +34,16 @@ namespace MetaheuristicsPlatform.Algorithms.SA; // Keep the following types in t
 /// Metropolis et al. (1953), DOI 10.1063/1.1699114.
 /// Kirkpatrick, Gelatt and Vecchi (1983), DOI 10.1126/science.220.4598.671.
 /// </remarks>
-public sealed class SimulatedAnnealingOptimizer<
+public sealed class SimulatedAnnealingOptimizer< // Keep the state and operations for SimulatedAnnealingOptimizer together.
     TSolution, // Keep the implementation generic over TSolution.
     TMove, // Keep the implementation generic over TMove.
     TUndo> : // Keep the implementation generic over TUndo.
-    IMetaheuristic<
+    IMetaheuristic< // Supply the type arguments used by IMetaheuristic.
         TSolution, // Bind IMetaheuristic's generic slot 1 to TSolution.
         SimulatedAnnealingParameters> // Bind IMetaheuristic's generic slot 2 to SimulatedAnnealingParameters.
 { // Keep the implementation and owned state for SimulatedAnnealingOptimizer within this type.
     private readonly ISimulatedAnnealingInitialSolutionGenerator<TSolution> // Keep the initial solution generator as state owned by this type.
-        _initialSolutionGenerator;
+        _initialSolutionGenerator; // Retain the initial solution generator within the owning type.
 
     private readonly IStochasticNeighborhood< // Keep the neighborhood as state owned by this type.
         TSolution, // Bind IStochasticNeighborhood's generic slot 1 to TSolution.
@@ -67,9 +67,9 @@ public sealed class SimulatedAnnealingOptimizer<
     /// <remarks>A successful delta evaluation must agree with the corresponding full objective evaluation.</remarks>
     public SimulatedAnnealingOptimizer( // Composes simulated annealing with a problem-specific initializer and reversible neighborhood.
         ISimulatedAnnealingInitialSolutionGenerator<TSolution> // Creates the initial point using the run's random stream.
-            initialSolutionGenerator,
+            initialSolutionGenerator, // Initialize a SimulatedAnnealingOptimizer with the state supplied by its caller.
         IStochasticNeighborhood<TSolution, TMove> // Samples moves against the current solution.
-            neighborhood,
+            neighborhood, // Initialize a SimulatedAnnealingOptimizer with the state supplied by its caller.
         IReversibleMoveOperator< // Applies a sampled move and supplies the information required to undo it.
             TSolution, // Applies a sampled move and supplies the information required to undo it.
             TMove, // Applies a sampled move and supplies the information required to undo it.
@@ -131,7 +131,7 @@ public sealed class SimulatedAnnealingOptimizer<
     /// <summary>Creates a fresh set of simulated-annealing parameters.</summary>
     /// <returns>Default parameters ready for per-run customization.</returns>
     public SimulatedAnnealingParameters // Creates a fresh set of simulated-annealing parameters.
-        CreateDefaultParameters() =>
+        CreateDefaultParameters() => // Expose the result of create default parameters through the SimulatedAnnealingParameters contract.
         new(); // Start with a freshly constructed value using its default configuration.
 
     /// <summary>Runs a stochastic single-solution trajectory with Metropolis acceptance and scheduled cooling.</summary>
@@ -217,7 +217,7 @@ public sealed class SimulatedAnnealingOptimizer<
                     problem.Evaluate( // Evaluate this input using the supplied objective contract.
                         candidate), // Supply the candidate solution to the evaluation operation.
                 acceptancePolicy,
-                _deltaEvaluator);
+                _deltaEvaluator); // Finish establishing the local executor before using it below.
 
         var statistics = // Keep the statistics local to the operation that uses it below.
             new TrajectoryStatisticsAccumulator(); // Construct the value used for statistics before invoking its consumers.
@@ -230,31 +230,31 @@ public sealed class SimulatedAnnealingOptimizer<
         var initialState = // Keep the initial state local to the operation that uses it below.
             new SimulatedAnnealingState( // Construct the value used for initial state before invoking its consumers.
                 CurrentObjective: // Set the current objective input explicitly for SimulatedAnnealingState.
-                    double.NaN,
+                    double.NaN, // Supply the SimulatedAnnealingState instance constructed for this argument.
                 BestObjective: // Set the best objective input explicitly for SimulatedAnnealingState.
-                    problem.Sense.WorstValue(),
+                    problem.Sense.WorstValue(), // Supply the SimulatedAnnealingState instance constructed for this argument.
                 Temperature: // Capture the current temperature in the state snapshot.
-                    temperature,
+                    temperature, // Supply the SimulatedAnnealingState instance constructed for this argument.
                 TemperatureLevel: // Set the temperature level input explicitly for SimulatedAnnealingState.
-                    temperatureLevel,
+                    temperatureLevel, // Supply the SimulatedAnnealingState instance constructed for this argument.
                 TransitionsInCurrentLevel: // Set the transitions in current level input explicitly for SimulatedAnnealingState.
-                    transitionsInLevel,
+                    transitionsInLevel, // Supply the SimulatedAnnealingState instance constructed for this argument.
                 AttemptedTransitions: // Set the attempted transitions input explicitly for SimulatedAnnealingState.
-                    0,
+                    0, // Supply the SimulatedAnnealingState instance constructed for this argument.
                 AcceptedTransitions: // Set the accepted transitions input explicitly for SimulatedAnnealingState.
-                    0,
+                    0, // Supply the SimulatedAnnealingState instance constructed for this argument.
                 ImprovingTransitions: // Set the improving transitions input explicitly for SimulatedAnnealingState.
-                    0,
+                    0, // Supply the SimulatedAnnealingState instance constructed for this argument.
                 EqualTransitions: // Set the equal transitions input explicitly for SimulatedAnnealingState.
-                    0,
+                    0, // Supply the SimulatedAnnealingState instance constructed for this argument.
                 WorseningTransitions: // Set the worsening transitions input explicitly for SimulatedAnnealingState.
-                    0,
+                    0, // Supply the SimulatedAnnealingState instance constructed for this argument.
                 DeltaEvaluations: // Supply the objective-call accounting for this operation or result.
-                    0,
+                    0, // Supply the SimulatedAnnealingState instance constructed for this argument.
                 FullEvaluations: // Supply the objective-call accounting for this operation or result.
-                    0,
+                    0, // Supply the SimulatedAnnealingState instance constructed for this argument.
                 ConsecutiveSamplingFailures: // Set the consecutive sampling failures input explicitly for SimulatedAnnealingState.
-                    0);
+                    0); // Finish establishing the local initial state before using it below.
 
         context.Start( // Publish the initial state before recording iteration progress.
             initialState); // Supply initialState as input 1 to Start.
@@ -386,15 +386,15 @@ public sealed class SimulatedAnnealingOptimizer<
                 var coolingContext = // Keep the cooling context local to the operation that uses it below.
                     new SimulatedAnnealingCoolingContext( // Construct the value used for cooling context before invoking its consumers.
                         CompletedTemperatureLevels: // Set the completed temperature levels input explicitly for SimulatedAnnealingCoolingContext.
-                            temperatureLevel,
+                            temperatureLevel, // Supply the SimulatedAnnealingCoolingContext instance constructed for this argument.
                         AttemptedTransitions: // Set the attempted transitions input explicitly for SimulatedAnnealingCoolingContext.
-                            statistics.Attempts,
+                            statistics.Attempts, // Supply the SimulatedAnnealingCoolingContext instance constructed for this argument.
                         AcceptedTransitions: // Set the accepted transitions input explicitly for SimulatedAnnealingCoolingContext.
-                            statistics.Accepted,
+                            statistics.Accepted, // Supply the SimulatedAnnealingCoolingContext instance constructed for this argument.
                         InitialTemperature: // Use the configured initial temperature for this operation.
-                            parameters.InitialTemperature,
+                            parameters.InitialTemperature, // Supply the SimulatedAnnealingCoolingContext instance constructed for this argument.
                         CurrentTemperature: // Pass the current temperature to SimulatedAnnealingCoolingContext.
-                            temperature)
+                            temperature) // Finish passing the inputs required by this operation.
                     { // Supply the configuration values before the constructed object is used.
                         LevelAttemptedTransitions = // Set the constructed object's level attempted transitions before using it.
                             statistics.Attempts - // Use this value as the starting value of the difference.
@@ -421,7 +421,7 @@ public sealed class SimulatedAnnealingOptimizer<
                         in coolingContext); // Pass coolingContext by read-only reference to GetNextTemperature.
 
                 if (!double.IsFinite(nextTemperature) || // Reject the invalid input or state before the remaining operation can use it.
-                    nextTemperature < 0.0)
+                    nextTemperature < 0.0) // Allow this final alternative to satisfy the branch condition.
                 { // Reject values that fail the numeric validity check before further arithmetic.
                     throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                         "The simulated-annealing cooling schedule returned a non-finite or negative temperature."); // Supply this fixed value at argument 1 of InvalidOperationException.

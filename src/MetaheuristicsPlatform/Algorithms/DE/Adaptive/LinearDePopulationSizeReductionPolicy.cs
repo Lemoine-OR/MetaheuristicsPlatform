@@ -6,7 +6,7 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Keep adaptive differ
 /// The target size is linearly interpolated from the initial population toward
 /// the minimum population according to consumed function evaluations.
 /// </summary>
-public sealed class LinearDePopulationSizeReductionPolicy :
+public sealed class LinearDePopulationSizeReductionPolicy : // Keep the state and operations for LinearDePopulationSizeReductionPolicy together.
     IDePopulationSizePolicy // Provide the IDePopulationSizePolicy contract through this implementation.
 { // Keep the implementation and owned state for LinearDePopulationSizeReductionPolicy within this type.
     /// <summary>Gets the stable identifier of the population-size policy.</summary>

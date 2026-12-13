@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.AntColony; // Keep the following typ
 /// <summary>
 /// Generic MAX-MIN Ant System of Stutzle and Hoos (2000).
 /// </summary>
-public sealed class MaxMinAntSystemOptimizer<
+public sealed class MaxMinAntSystemOptimizer< // Keep the state and operations for MaxMinAntSystemOptimizer together.
     TSolution, // Keep the implementation generic over TSolution.
     TComponent, // Keep the implementation generic over TComponent.
     TPheromoneKey, // Keep the implementation generic over TPheromoneKey.
@@ -37,7 +37,7 @@ public sealed class MaxMinAntSystemOptimizer<
         _construction = // Set the construction for later work on this path.
             new AntSystemConstructionEngine< // Use this value for the construction update.
                 TSolution,TComponent,TPheromoneKey,TEnumerator>( // Bind AntSystemConstructionEngine's generic slot 1 to TSolution.
-                constructionModel ??
+                constructionModel ?? // Use the fallback when the preferred value is absent.
                 throw new ArgumentNullException(nameof(constructionModel))); // Supply the fallback when the preferred value is unavailable.
 
         _depositPolicy = // Set the deposit policy for later work on this path.
@@ -218,9 +218,9 @@ public sealed class MaxMinAntSystemOptimizer<
 
             pheromones.Evaporate(); // Perform the evaporate operation before continuing with this path.
 
-            TSolution reinforcementSolution;
-            IReadOnlyList<TPheromoneKey> reinforcementPath;
-            double reinforcementObjective;
+            TSolution reinforcementSolution; // Reserve the local reinforcement solution for the value established below.
+            IReadOnlyList<TPheromoneKey> reinforcementPath; // Reserve the local reinforcement path for the value established below.
+            double reinforcementObjective; // Reserve the local reinforcement objective for the value established below.
 
             if (parameters.BestSource == // Apply the case that requires these values to match.
                 MaxMinAntSystemBestSource.IterationBest) // Compare the preceding value against this reference.
@@ -262,7 +262,7 @@ public sealed class MaxMinAntSystemOptimizer<
                     : nonImproving + 1; // Use this alternative when the preceding condition fails.
 
             if (parameters.RestartAfterNonImprovingIterations > 0 && // Require all the stated predicates before taking this branch.
-                nonImproving >= parameters.RestartAfterNonImprovingIterations)
+                nonImproving >= parameters.RestartAfterNonImprovingIterations) // Require this additional predicate before entering the guarded branch.
             { // Keep the work that depends on this condition within the guarded path.
                 pheromones.Reset(); // Prepare state through Reset before consuming it.
                 restarts++; // Advance the restarts after processing the current value.

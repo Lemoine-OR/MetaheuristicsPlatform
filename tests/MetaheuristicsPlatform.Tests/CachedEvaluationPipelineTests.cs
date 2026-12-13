@@ -31,14 +31,14 @@ public sealed class CachedEvaluationPipelineTests // Group the scenarios that ex
                     EvaluationCostHint.Heavy, // Read the heavy value for EvaluationCharacteristics.
                     EvaluationVariabilityHint.Uniform), // Read the uniform value for EvaluationCharacteristics.
                 improver: // Set the improver input explicitly for EvaluationPipeline<int, MutableSolution>.
-                    new DelegateSolutionImprover<MutableSolution>(
+                    new DelegateSolutionImprover<MutableSolution>( // Construct the DelegateSolutionImprover<MutableSolution> value consumed at this point.
                         static (solution, _) => // Supply a callback that the enclosing operation invokes with its current input.
                         { // Keep the callback's work scoped to the current invocation.
                             solution.Value /= 2; // Normalize the value by this divisor.
                             return true; // Report the affirmative outcome for this path.
                         }), // Finish the fixture input before running or checking the operation.
                 feedbackMode: // Set the feedback mode input explicitly for EvaluationPipeline<int, MutableSolution>.
-                    ImprovementFeedbackMode.Baldwinian);
+                    ImprovementFeedbackMode.Baldwinian); // Finish establishing the local inner before using it below.
 
         var cache = // Keep the cache local to the operation that uses it below.
             new ConcurrentEvaluationCache< // Construct the value used for cache before invoking its consumers.
@@ -56,7 +56,7 @@ public sealed class CachedEvaluationPipelineTests // Group the scenarios that ex
                 cache,
                 new DelegateEvaluationSnapshotCloner<MutableSolution>( // Construct the value consumed as argument 4.
                     static solution => // Supply a callback that the enclosing operation invokes with its current input.
-                        new MutableSolution(
+                        new MutableSolution( // Construct the MutableSolution value consumed at this point.
                             solution.Value))); // Read the value value for MutableSolution.
 
         int firstCandidate = 10; // Keep the first candidate local to the operation that uses it below.
@@ -107,16 +107,16 @@ public sealed class CachedEvaluationPipelineTests // Group the scenarios that ex
                     EvaluationCostHint.Heavy, // Read the heavy value for EvaluationCharacteristics.
                     EvaluationVariabilityHint.Uniform), // Read the uniform value for EvaluationCharacteristics.
                 improver: // Set the improver input explicitly for EvaluationPipeline<int, MutableSolution>.
-                    new DelegateSolutionImprover<MutableSolution>(
+                    new DelegateSolutionImprover<MutableSolution>( // Construct the DelegateSolutionImprover<MutableSolution> value consumed at this point.
                         static (solution, _) => // Supply a callback that the enclosing operation invokes with its current input.
                         { // Keep the callback's work scoped to the current invocation.
-                            solution.Value -= 3;
+                            solution.Value -= 3; // Store the updated value for later work in this operation.
                             return true; // Report the affirmative outcome for this path.
                         }), // Finish the fixture input before running or checking the operation.
                 feedbackMode: // Set the feedback mode input explicitly for EvaluationPipeline<int, MutableSolution>.
-                    ImprovementFeedbackMode.Lamarckian,
+                    ImprovementFeedbackMode.Lamarckian, // Supply the EvaluationPipeline<int, MutableSolution> instance constructed for this argument.
                 feedback: // Set the feedback input explicitly for EvaluationPipeline<int, MutableSolution>.
-                    new DelegateLamarckianFeedback<int, MutableSolution>(
+                    new DelegateLamarckianFeedback<int, MutableSolution>( // Construct the DelegateLamarckianFeedback<int, MutableSolution> value consumed at this point.
                         static ( // Provide the callback that supplies this argument's behavior when invoked.
                             MutableSolution solution, // Use the solution representation supplied by the caller.
                             ref int candidate, // Allow this operation to update the candidate solution in the caller.
@@ -124,7 +124,7 @@ public sealed class CachedEvaluationPipelineTests // Group the scenarios that ex
                         { // Keep the callback's work scoped to the current invocation.
                             candidate = // Update the candidate solution for the current search step.
                                 solution.Value; // Use this value for the candidate update.
-                        }));
+                        })); // Finish establishing the local inner before using it below.
 
         var cached = // Keep the cached local to the operation that uses it below.
             new CachedEvaluationPipeline< // Construct the value used for cached before invoking its consumers.
@@ -139,7 +139,7 @@ public sealed class CachedEvaluationPipelineTests // Group the scenarios that ex
                     EvaluationCacheEntry<int, MutableSolution>>(), // Bind ConcurrentEvaluationCache's generic slot 2 to EvaluationCacheEntry<int, MutableSolution>.
                 new DelegateEvaluationSnapshotCloner<MutableSolution>( // Construct the value consumed as argument 4.
                     static solution => // Supply a callback that the enclosing operation invokes with its current input.
-                        new MutableSolution(
+                        new MutableSolution( // Construct the MutableSolution value consumed at this point.
                             solution.Value)), // Read the value value for MutableSolution.
                 new ImmutableEvaluationSnapshotCloner<int>()); // Construct the value consumed as argument 5.
 
@@ -176,7 +176,7 @@ public sealed class CachedEvaluationPipelineTests // Group the scenarios that ex
                         new MutableSolution(candidate)), // Wrap the candidate in the mutable fixture representation before passing it on.
                 new DelegateSolutionEvaluator<MutableSolution>( // Construct the value consumed as input 2 to EvaluationPipeline<int, MutableSolution>.
                     static (solution, _) => // Supply a callback that the enclosing operation invokes with its current input.
-                        solution.Value),
+                        solution.Value), // Supply the EvaluationPipeline<int, MutableSolution> instance constructed for this argument.
                 new EvaluationCharacteristics(false)); // Construct the value consumed as input 3 to EvaluationPipeline<int, MutableSolution>.
 
         var cached = // Keep the cached local to the operation that uses it below.
@@ -192,10 +192,10 @@ public sealed class CachedEvaluationPipelineTests // Group the scenarios that ex
                     EvaluationCacheEntry<int, MutableSolution>>(), // Bind ConcurrentEvaluationCache's generic slot 2 to EvaluationCacheEntry<int, MutableSolution>.
                 new DelegateEvaluationSnapshotCloner<MutableSolution>( // Construct the value consumed as argument 4.
                     static solution => // Supply a callback that the enclosing operation invokes with its current input.
-                        new MutableSolution(
+                        new MutableSolution( // Construct the MutableSolution value consumed at this point.
                             solution.Value)), // Read the value value for MutableSolution.
                 metricsSink:
-                    metrics);
+                    metrics); // Finish establishing the local cached before using it below.
 
         int candidate = 42; // Keep the candidate local to the operation that uses it below.
 
@@ -227,15 +227,15 @@ public sealed class CachedEvaluationPipelineTests // Group the scenarios that ex
                         new MutableSolution(candidate)), // Wrap the candidate in the mutable fixture representation before passing it on.
                 new DelegateSolutionEvaluator<MutableSolution>( // Construct the value consumed as input 2 to EvaluationPipeline<int, MutableSolution>.
                     static (solution, _) => // Supply a callback that the enclosing operation invokes with its current input.
-                        solution.Value),
+                        solution.Value), // Supply the EvaluationPipeline<int, MutableSolution> instance constructed for this argument.
                 new EvaluationCharacteristics(false), // Construct the value consumed as input 3 to EvaluationPipeline<int, MutableSolution>.
                 improver: // Set the improver input explicitly for EvaluationPipeline<int, MutableSolution>.
-                    new DelegateSolutionImprover<MutableSolution>(
+                    new DelegateSolutionImprover<MutableSolution>( // Construct the DelegateSolutionImprover<MutableSolution> value consumed at this point.
                         static (_, _) => false), // Provide the callback that supplies this argument's behavior when invoked.
                 feedbackMode: // Set the feedback mode input explicitly for EvaluationPipeline<int, MutableSolution>.
-                    ImprovementFeedbackMode.Lamarckian,
+                    ImprovementFeedbackMode.Lamarckian, // Supply the EvaluationPipeline<int, MutableSolution> instance constructed for this argument.
                 feedback: // Set the feedback input explicitly for EvaluationPipeline<int, MutableSolution>.
-                    new DelegateLamarckianFeedback<int, MutableSolution>(
+                    new DelegateLamarckianFeedback<int, MutableSolution>( // Construct the DelegateLamarckianFeedback<int, MutableSolution> value consumed at this point.
                         static ( // Provide the callback that supplies this argument's behavior when invoked.
                             MutableSolution solution, // Use the solution representation supplied by the caller.
                             ref int candidate, // Allow this operation to update the candidate solution in the caller.
@@ -243,11 +243,11 @@ public sealed class CachedEvaluationPipelineTests // Group the scenarios that ex
                         { // Keep the callback's work scoped to the current invocation.
                             candidate = // Update the candidate solution for the current search step.
                                 solution.Value; // Use this value for the candidate update.
-                        }));
+                        })); // Finish establishing the local inner before using it below.
 
         Assert.Throws<ArgumentException>( // Check how the operation rejects this invalid input or state.
             () => // Defer the invalid call until the assertion can observe its exception.
-                new CachedEvaluationPipeline<
+                new CachedEvaluationPipeline< // Supply the type arguments used by CachedEvaluationPipeline.
                     int, // Bind CachedEvaluationPipeline's generic slot 1 to int.
                     MutableSolution, // Bind CachedEvaluationPipeline's generic slot 2 to MutableSolution.
                     int>( // Bind CachedEvaluationPipeline's generic slot 3 to int.
@@ -259,13 +259,13 @@ public sealed class CachedEvaluationPipelineTests // Group the scenarios that ex
                         EvaluationCacheEntry<int, MutableSolution>>(), // Bind ConcurrentEvaluationCache's generic slot 2 to EvaluationCacheEntry<int, MutableSolution>.
                     new DelegateEvaluationSnapshotCloner<MutableSolution>( // Construct the value consumed as argument 4.
                         static solution => // Supply a callback that the enclosing operation invokes with its current input.
-                            new MutableSolution(
+                            new MutableSolution( // Construct the MutableSolution value consumed at this point.
                                 solution.Value)))); // Read the value value for MutableSolution.
     } // End the scenario after all assertions have been evaluated.
 
-    private sealed class MutableSolution
+    private sealed class MutableSolution // Keep the fixture inputs and operations supplied by MutableSolution together.
     { // Keep scenario setup and checks for MutableSolution together.
-        internal MutableSolution(int value)
+        internal MutableSolution(int value) // Initialize a MutableSolution with the state supplied by its caller.
         { // Establish the initial state of MutableSolution.
             Value = value; // Set the value for later work on this path.
         } // Complete MutableSolution construction after its initialization steps.

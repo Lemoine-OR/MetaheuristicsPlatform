@@ -1,7 +1,7 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 namespace MetaheuristicsPlatform.Algorithms.Multiobjective.PesaII; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multiobjective.PesaII namespace.
 /// <summary>Defines the settings passed to the Pesa II implementation.</summary>
-public sealed class PesaIIParameters : IMetaheuristicParameters
+public sealed class PesaIIParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through PesaIIParameters.
 { // Keep the implementation and owned state for PesaIIParameters within this type.
     /// <summary>Gets the configured population size for the search.</summary>
     public int PopulationSize { get; init; } = 60; // Pass the configured population budget to the algorithm.

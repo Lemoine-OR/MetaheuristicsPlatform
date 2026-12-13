@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Moeadd; // Keep the f
 
 /// <summary>Implements MOEA/DD for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous native multiobjective Pareto optimization</remarks>
-public sealed class MoeaddOptimizer :
+public sealed class MoeaddOptimizer : // Keep the state and operations for MoeaddOptimizer together.
     IMultiobjectiveOptimizer<MoeaddParameters> // Provide the IMultiobjectiveOptimizer<MoeaddParameters> contract through this implementation.
 { // Keep the implementation and owned state for MoeaddOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -143,7 +143,7 @@ public sealed class MoeaddOptimizer :
             seed); // Pass the seed controlling the stochastic sequence to MultiobjectiveOptimizationResult.
     } // End the run after its result or stopping path has been resolved.
 
-    private static List<MoCandidate> Select(
+    private static List<MoCandidate> Select( // Expose the result of select through the List<MoCandidate> contract.
         IReadOnlyList<MoCandidate> candidates, // Receive the candidates through the IReadOnlyList<MoCandidate> contract.
         int size, // Receive the size through the int contract.
         double[][] references, // Receive the references through the double[][] contract.
@@ -179,7 +179,7 @@ public sealed class MoeaddOptimizer :
                     senses, // Pass the directions for the objective coordinates to DecompositionPick.
                     needed)); // Supply needed as input 6 to DecompositionPick.
 
-            break;
+            break; // Leave the current loop or selector after resolving this case.
         } // Finish the current front before advancing the sequence.
 
         return selected // Return the result produced by ToList directly to the caller.
@@ -187,7 +187,7 @@ public sealed class MoeaddOptimizer :
             .ToList(); // Materialize the sequence for stable indexed access or local changes.
     } // Return the selected item or outcome before the caller applies the next update.
 
-    private static IEnumerable<MoCandidate> DecompositionPick(
+    private static IEnumerable<MoCandidate> DecompositionPick( // Expose the result of decomposition pick through the IEnumerable<MoCandidate> contract.
         IReadOnlyList<MoCandidate> front, // Receive the front through the IReadOnlyList<MoCandidate> contract.
         IReadOnlyList<MoCandidate> population, // Use the parent population supplied by the caller.
         double[][] references, // Receive the references through the double[][] contract.
@@ -231,7 +231,7 @@ public sealed class MoeaddOptimizer :
         List<MoCandidate> chosen = new(); // Keep the chosen local to the operation that uses it below.
 
         while (chosen.Count < needed && // Recheck the continuation condition before performing another pass.
-               regions.Count > 0)
+               regions.Count > 0) // Finish the continuation test before attempting the next pass.
         { // Perform one pass while the loop condition still permits progress.
             foreach (int region in regions.Keys.ToArray()) // Process each region from the supplied sequence.
             { // Handle the current region from the input sequence.

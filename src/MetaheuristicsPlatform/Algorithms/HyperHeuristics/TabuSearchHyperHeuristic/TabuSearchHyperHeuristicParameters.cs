@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.TabuSearchHyperHeuristic; // Keep the following types in the MetaheuristicsPlatform.Algorithms.HyperHeuristics.TabuSearchHyperHeuristic namespace.
 
 /// <summary>Defines the settings passed to the Tabu Search Hyper Heuristic implementation.</summary>
-public sealed class TabuSearchHyperHeuristicParameters : IMetaheuristicParameters
+public sealed class TabuSearchHyperHeuristicParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through TabuSearchHyperHeuristicParameters.
 { // Keep the implementation and owned state for TabuSearchHyperHeuristicParameters within this type.
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 400; // Expose the iteration budget used by the search loop.

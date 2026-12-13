@@ -3,7 +3,7 @@ namespace MetaheuristicsPlatform.Algorithms.TS; // Keep tabu search policies and
 /// <summary>
 /// Canonical runtime catalog for executable Tabu Search memory and control components.
 /// </summary>
-public static class TabuSearchComponentCatalog
+public static class TabuSearchComponentCatalog // Keep the state and operations for TabuSearchComponentCatalog together.
 { // Keep the implementation and owned state for TabuSearchComponentCatalog within this type.
     private static readonly TabuSearchComponentDescriptor[] Entries = // Keep the entries as state owned by this type.
     [ // Provide the following sequence in the order expected by its consumer.
@@ -110,7 +110,7 @@ public static class TabuSearchComponentCatalog
     ]; // Complete the sequence of values supplied as this input.
 
     private static readonly IReadOnlyDictionary<string, TabuSearchComponentDescriptor> // Keep the by id as state owned by this type.
-        ById =
+        ById = // Supply the initializer used before this value is subsequently accessed.
         Entries.ToDictionary( // Compute by id from the inputs supplied in the following call.
             static entry => entry.Id, // Provide the callback that supplies this argument's behavior when invoked.
             StringComparer.Ordinal); // Use StringComparer's ordinal as an input to ToDictionary.
@@ -145,9 +145,9 @@ public static class TabuSearchComponentCatalog
                 out TabuSearchComponentDescriptor? descriptor)) // Receive the descriptor produced by TryGet in this scope.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new KeyNotFoundException( // Stop this path and report the exception instead of returning a partial result.
-                $"Unknown Tabu Search component id '{id}'.");
+                $"Unknown Tabu Search component id '{id}'."); // Report the diagnostic that identifies why this path cannot proceed.
         } // Continue into the operation only when the guard permits it.
 
-        return descriptor!;
+        return descriptor!; // Return the result of this expression to the caller.
     } // End the lookup after resolving the requested value or its failure path.
 } // End the scope of the members that make up TabuSearchComponentCatalog.

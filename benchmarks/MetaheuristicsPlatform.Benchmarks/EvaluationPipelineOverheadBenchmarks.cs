@@ -12,7 +12,7 @@ public class EvaluationPipelineOverheadBenchmarks // Keep the benchmark operatio
     private readonly EvaluationPipeline<int, Box> _plain; // Retain the fixture's plain for use across its operations.
     private readonly EvaluationPipeline<int, Box> _instrumented; // Retain the fixture's instrumented for use across its operations.
 
-    public EvaluationPipelineOverheadBenchmarks()
+    public EvaluationPipelineOverheadBenchmarks() // Initialize a EvaluationPipelineOverheadBenchmarks with the state supplied by its caller.
     { // Establish the initial state of EvaluationPipelineOverheadBenchmarks.
         var characteristics = // Keep the characteristics local to the operation that uses it below.
             new EvaluationCharacteristics( // Construct the value used for characteristics before invoking its consumers.
@@ -24,27 +24,27 @@ public class EvaluationPipelineOverheadBenchmarks // Keep the benchmark operatio
             new EvaluationPipeline<int, Box>( // Use this value for the plain update.
                 new DelegateSolutionDecoder<int, Box>( // Construct the value consumed as input 1 to EvaluationPipeline<int, Box>.
                     static (candidate, _) => // Supply a callback that the enclosing operation invokes with its current input.
-                        new Box(candidate)),
+                        new Box(candidate)), // Supply the EvaluationPipeline<int, Box> instance constructed for this argument.
                 new DelegateSolutionEvaluator<Box>( // Construct the value consumed as input 2 to EvaluationPipeline<int, Box>.
                     static (solution, _) => // Supply a callback that the enclosing operation invokes with its current input.
-                        solution.Value * solution.Value),
+                        solution.Value * solution.Value), // Supply the EvaluationPipeline<int, Box> instance constructed for this argument.
                 characteristics); // Supply characteristics as input 3 to EvaluationPipeline<int, Box>.
 
         _instrumented = // Set the instrumented for later work on this path.
             new EvaluationPipeline<int, Box>( // Use this value for the instrumented update.
                 new DelegateSolutionDecoder<int, Box>( // Construct the value consumed as input 1 to EvaluationPipeline<int, Box>.
                     static (candidate, _) => // Supply a callback that the enclosing operation invokes with its current input.
-                        new Box(candidate)),
+                        new Box(candidate)), // Supply the EvaluationPipeline<int, Box> instance constructed for this argument.
                 new DelegateSolutionEvaluator<Box>( // Construct the value consumed as input 2 to EvaluationPipeline<int, Box>.
                     static (solution, _) => // Supply a callback that the enclosing operation invokes with its current input.
-                        solution.Value * solution.Value),
+                        solution.Value * solution.Value), // Supply the EvaluationPipeline<int, Box> instance constructed for this argument.
                 characteristics, // Supply characteristics as input 3 to EvaluationPipeline<int, Box>.
                 metricsSink: // Set the metrics sink input explicitly for EvaluationPipeline<int, Box>.
-                    new EvaluationPipelineMetrics());
+                    new EvaluationPipelineMetrics()); // Store the updated value for later work in this operation.
     } // Complete EvaluationPipelineOverheadBenchmarks construction after its initialization steps.
 
     [Benchmark(Baseline = true)] // Use this workload as the benchmark ratio reference.
-    public double PlainPipeline()
+    public double PlainPipeline() // Expose the result of plain pipeline through the double contract.
     { // Enter the measured operation after fixture setup.
         int candidate = 17; // Keep the candidate local to the operation that uses it below.
 
@@ -55,7 +55,7 @@ public class EvaluationPipelineOverheadBenchmarks // Keep the benchmark operatio
     } // Finish the measurement workload after returning its observable result.
 
     [Benchmark] // Include this operation in the benchmark workload.
-    public double InstrumentedPipeline()
+    public double InstrumentedPipeline() // Expose the result of instrumented pipeline through the double contract.
     { // Enter the measured operation after fixture setup.
         int candidate = 17; // Keep the candidate local to the operation that uses it below.
 
@@ -65,9 +65,9 @@ public class EvaluationPipelineOverheadBenchmarks // Keep the benchmark operatio
             .Fitness; // Read or invoke the fitness member on the value produced above.
     } // Finish the measurement workload after returning its observable result.
 
-    private sealed class Box
+    private sealed class Box // Keep the fixture inputs and operations supplied by Box together.
     { // Keep scenario setup and checks for Box together.
-        internal Box(int value)
+        internal Box(int value) // Initialize a Box with the state supplied by its caller.
         { // Establish the initial state of Box.
             Value = value; // Set the value for later work on this path.
         } // Complete Box construction after its initialization steps.

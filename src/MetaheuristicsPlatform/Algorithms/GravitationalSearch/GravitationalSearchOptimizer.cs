@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.GravitationalSearch; // Keep the fol
 
 /// <summary>Implements Gravitational Search Algorithm for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous derivative-free optimization using fitness-dependent masses, decaying gravitational attraction and velocity updates</remarks>
-public sealed class GravitationalSearchOptimizer :
+public sealed class GravitationalSearchOptimizer : // Keep the state and operations for GravitationalSearchOptimizer together.
     IMetaheuristic<double[], GravitationalSearchParameters> // Provide the IMetaheuristic<double[], GravitationalSearchParameters> contract through this implementation.
 { // Keep the implementation and owned state for GravitationalSearchOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -166,9 +166,9 @@ public sealed class GravitationalSearchOptimizer :
                     return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
             } // Finish the current indexed update before advancing i.
 
-            (positions, nextPositions) = (nextPositions, positions);
-            (velocities, nextVelocities) = (nextVelocities, velocities);
-            (objectives, nextObjectives) = (nextObjectives, objectives);
+            (positions, nextPositions) = (nextPositions, positions); // Store the updated value for later work in this operation.
+            (velocities, nextVelocities) = (nextVelocities, velocities); // Store the updated value for later work in this operation.
+            (objectives, nextObjectives) = (nextObjectives, objectives); // Store the updated value for later work in this operation.
 
             state = new GravitationalSearchState( // Update the current algorithm state for the current search step.
                 iteration, // Capture the current iteration index in the state snapshot.
@@ -233,7 +233,7 @@ public sealed class GravitationalSearchOptimizer :
         for (int i = 0; i < masses.Length; i++) masses[i] /= sum; // Process the indexed range using i to select the current entry.
     } // Complete the calculation before returning to the surrounding algorithm.
 
-    private static int[] RankMassesDescending(ReadOnlySpan<double> masses)
+    private static int[] RankMassesDescending(ReadOnlySpan<double> masses) // Expose the result of rank masses descending through the int[] contract.
     { // Prepare the local state needed to produce the result of RankMassesDescending.
         int[] order = Enumerable.Range(0, masses.Length).ToArray(); // Keep the order local to the operation that uses it below.
         double[] snapshot = masses.ToArray(); // Keep the snapshot local to the operation that uses it below.
@@ -245,7 +245,7 @@ public sealed class GravitationalSearchOptimizer :
         return order; // Pass the resulting order back to the caller.
     } // End RankMassesDescending after resolving its result or failure path.
 
-    private static double BestObjective(ReadOnlySpan<double> values, OptimizationSense sense)
+    private static double BestObjective(ReadOnlySpan<double> values, OptimizationSense sense) // Expose the result of best objective through the double contract.
     { // Prepare the local state needed to produce the result of BestObjective.
         double best = values[0]; // Read the best solution retained so far from the relevant indexed position.
         for (int i = 1; i < values.Length; i++) // Process the indexed range using i to select the current entry.

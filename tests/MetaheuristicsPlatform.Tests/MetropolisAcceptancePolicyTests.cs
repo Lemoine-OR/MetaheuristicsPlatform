@@ -24,24 +24,24 @@ public sealed class MetropolisAcceptancePolicyTests // Group the scenarios that 
     [Theory] // Run the scenario for each supplied input case.
     [InlineData( // Supply one fixed input case to the parameterized test.
         OptimizationSense.Minimize, // Treat lower objective values as preferable.
-        10.0,
-        13.0,
-        3.0)]
+        10.0, // Supply metadata arguments for the attribute applied to this declaration.
+        13.0, // Supply metadata arguments for the attribute applied to this declaration.
+        3.0)] // Provide a fixed case for the parameterized test.
     [InlineData( // Supply one fixed input case to the parameterized test.
         OptimizationSense.Maximize, // Treat higher objective values as preferable.
-        10.0,
-        7.0,
-        3.0)]
+        10.0, // Supply metadata arguments for the attribute applied to this declaration.
+        7.0, // Supply metadata arguments for the attribute applied to this declaration.
+        3.0)] // Provide a fixed case for the parameterized test.
     [InlineData( // Supply one fixed input case to the parameterized test.
         OptimizationSense.Minimize, // Treat lower objective values as preferable.
-        10.0,
-        7.0,
-        0.0)]
+        10.0, // Supply metadata arguments for the attribute applied to this declaration.
+        7.0, // Supply metadata arguments for the attribute applied to this declaration.
+        0.0)] // Provide a fixed case for the parameterized test.
     [InlineData( // Supply one fixed input case to the parameterized test.
         OptimizationSense.Maximize, // Treat higher objective values as preferable.
-        10.0,
-        13.0,
-        0.0)]
+        10.0, // Supply metadata arguments for the attribute applied to this declaration.
+        13.0, // Supply metadata arguments for the attribute applied to this declaration.
+        0.0)] // Provide a fixed case for the parameterized test.
     public void DegradationIsSenseAware( // Verify the scenario for degradation is sense aware.
         OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         double current, // Use the incumbent solution supplied by the caller.

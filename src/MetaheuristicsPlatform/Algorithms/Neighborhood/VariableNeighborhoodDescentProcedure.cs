@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.Neighborhood; // Keep the following 
 /// The ordered local-search neighborhoods are explored sequentially. A strict improvement
 /// restarts the sequence at the first neighborhood; otherwise the next neighborhood is tried.
 /// </summary>
-public sealed class VariableNeighborhoodDescentProcedure<TSolution> :
+public sealed class VariableNeighborhoodDescentProcedure<TSolution> : // Keep the state and operations for VariableNeighborhoodDescentProcedure together.
     ILocalSearchProcedure<TSolution> // Provide the ILocalSearchProcedure<TSolution> contract through this implementation.
 { // Keep the implementation and owned state for VariableNeighborhoodDescentProcedure within this type.
     private readonly ILocalSearchProcedure<TSolution>[] _neighborhoods; // Keep the neighborhoods as state owned by this type.
@@ -80,7 +80,7 @@ public sealed class VariableNeighborhoodDescentProcedure<TSolution> :
             currentFitness = result.Fitness; // Update the current fitness for the current search step.
             acceptedMoves += result.AcceptedMoves; // Accumulate this contribution in the accepted-move count.
 
-            if (result.StoppingDecision.ShouldStop)
+            if (result.StoppingDecision.ShouldStop) // Use the configured stopping decision before performing more search work.
             { // Honor the current stop decision before attempting more search work.
                 return new LocalSearchProcedureResult( // Return the local-search outcome and its accounting through the common result contract.
                     currentFitness, // Pass the current fitness to LocalSearchProcedureResult.
@@ -136,7 +136,7 @@ public sealed class VariableNeighborhoodDescentProcedure<TSolution> :
 } // End the scope of the members that make up VariableNeighborhoodDescentProcedure.
 
 /// <summary>Observable state exposed while Variable Neighborhood Descent is running.</summary>
-public readonly record struct VariableNeighborhoodDescentState(
+public readonly record struct VariableNeighborhoodDescentState( // Keep the supplied values together in the VariableNeighborhoodDescentState record.
     int NeighborhoodIndex, // Use the caller's neighborhood index to scope this operation.
     int NeighborhoodCount, // Use the caller's neighborhood count to scope this operation.
     int NeighborhoodRestarts, // Receive the neighborhood restarts through the int contract.

@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.TeachingLearningBasedOptimization; /
 
 /// <summary>Implements Teaching-Learning-Based Optimization for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous derivative-free optimization using teacher-phase mean displacement and learner-to-learner interaction without algorithm-specific tuning parameters</remarks>
-public sealed class TeachingLearningBasedOptimizationOptimizer :
+public sealed class TeachingLearningBasedOptimizationOptimizer : // Keep the state and operations for TeachingLearningBasedOptimizationOptimizer together.
     IMetaheuristic<double[], TeachingLearningBasedOptimizationParameters> // Provide the IMetaheuristic<double[], TeachingLearningBasedOptimizationParameters> contract through this implementation.
 { // Keep the implementation and owned state for TeachingLearningBasedOptimizationOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -128,8 +128,8 @@ public sealed class TeachingLearningBasedOptimizationOptimizer :
 
             for (int i = 0; i < n; i++) // Process all n indexed items in order.
             { // Process the current item selected by the i index.
-                int partner;
-                do { partner = context.Random.NextInt32(n); } while (partner == i);
+                int partner; // Reserve the local partner for the value established below.
+                do { partner = context.Random.NextInt32(n); } while (partner == i); // Finish the current pass before deciding whether it must repeat.
 
                 double r = context.Random.NextDouble(); // Keep the r local to the operation that uses it below.
                 bool iIsBetter = problem.Sense.IsBetter(objectives[i], objectives[partner]); // Keep the i is better local to the operation that uses it below.
@@ -200,7 +200,7 @@ public sealed class TeachingLearningBasedOptimizationOptimizer :
         return best; // Return the best solution retained so far to the caller.
     } // End BestIndex after resolving its result or failure path.
 
-    private static double BestObjective(ReadOnlySpan<double> values, OptimizationSense sense)
+    private static double BestObjective(ReadOnlySpan<double> values, OptimizationSense sense) // Expose the result of best objective through the double contract.
     { // Prepare the local state needed to produce the result of BestObjective.
         return values[BestIndex(values, sense)]; // Return the indexed entry from the coordinate values to the caller.
     } // End BestObjective after resolving its result or failure path.

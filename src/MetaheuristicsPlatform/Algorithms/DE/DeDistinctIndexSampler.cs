@@ -6,7 +6,7 @@ namespace MetaheuristicsPlatform.Algorithms.DE; // Keep the following types in t
 /// <summary>
 /// Allocation-free distinct DE donor-index sampling.
 /// </summary>
-public static class DeDistinctIndexSampler
+public static class DeDistinctIndexSampler // Keep the state and operations for DeDistinctIndexSampler together.
 { // Keep the implementation and owned state for DeDistinctIndexSampler within this type.
     /// <summary>Draws three distinct donor indices other than the excluded target.</summary>
     /// <param name="random">Run-owned random source available to the operation.</param>
@@ -16,7 +16,7 @@ public static class DeDistinctIndexSampler
     /// <param name="r2">Receives the second donor index.</param>
     /// <param name="r3">Receives the third donor index.</param>
     [MethodImpl(MethodImplOptions.AggressiveInlining)] // Draws three distinct donor indices other than the excluded target.
-    public static void Sample3(
+    public static void Sample3( // Perform sample3 using the supplied inputs.
         IRandomSource random, // Run-owned random source available to the operation.
         int populationSize, // The number of candidates in the population.
         int excluded, // The target index that must be excluded from donor selection.
@@ -49,7 +49,7 @@ public static class DeDistinctIndexSampler
                     excluded); // Supply excluded as input 3 to NextDifferent.
         } // Evaluate the continuation rule after completing this attempt.
         while (r3 == r1 || // Use the condition to decide whether to repeat after the completed pass.
-               r3 == r2);
+               r3 == r2); // Finish the current pass before deciding whether it must repeat.
     } // End the sampling operation with the resulting value or output slots.
 
     /// <summary>Draws five distinct donor indices other than the excluded target.</summary>
@@ -62,7 +62,7 @@ public static class DeDistinctIndexSampler
     /// <param name="r4">Receives the fourth donor index.</param>
     /// <param name="r5">Receives the fifth donor index.</param>
     [MethodImpl(MethodImplOptions.AggressiveInlining)] // Draws five distinct donor indices other than the excluded target.
-    public static void Sample5(
+    public static void Sample5( // Perform sample5 using the supplied inputs.
         IRandomSource random, // Run-owned random source available to the operation.
         int populationSize, // The number of candidates in the population.
         int excluded, // The target index that must be excluded from donor selection.
@@ -89,8 +89,8 @@ public static class DeDistinctIndexSampler
                     excluded); // Supply excluded as input 3 to NextDifferent.
         } // Evaluate the continuation rule after completing this attempt.
         while (r4 == r1 || // Use the condition to decide whether to repeat after the completed pass.
-               r4 == r2 ||
-               r4 == r3);
+               r4 == r2 || // Allow this condition as an alternative to the preceding predicate.
+               r4 == r3); // Finish the current pass before deciding whether it must repeat.
 
         do // Run the search or sampling step once before checking whether it must repeat.
         { // Attempt the work before checking whether another pass is needed.
@@ -101,18 +101,18 @@ public static class DeDistinctIndexSampler
                     excluded); // Supply excluded as input 3 to NextDifferent.
         } // Evaluate the continuation rule after completing this attempt.
         while (r5 == r1 || // Use the condition to decide whether to repeat after the completed pass.
-               r5 == r2 ||
-               r5 == r3 ||
-               r5 == r4);
+               r5 == r2 || // Allow this condition as an alternative to the preceding predicate.
+               r5 == r3 || // Allow this condition as an alternative to the preceding predicate.
+               r5 == r4); // Finish the current pass before deciding whether it must repeat.
     } // End the sampling operation with the resulting value or output slots.
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)] // Specify the runtime implementation policy for this operation.
-    private static int NextDifferent(
+    private static int NextDifferent( // Expose the result of next different through the int contract.
         IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         int populationSize, // Use the number of active candidates rather than the allocated population capacity.
         int excluded) // Receive the excluded through the int contract.
     { // Prepare the local state needed to produce the result of NextDifferent.
-        int candidate;
+        int candidate; // Reserve the local candidate for the value established below.
 
         do // Run the search or sampling step once before checking whether it must repeat.
         { // Attempt the work before checking whether another pass is needed.

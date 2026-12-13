@@ -6,7 +6,7 @@ namespace MetaheuristicsPlatform.Algorithms.HarmonySearch; // Group the methods 
 /// Parameters of the iteration-dependent Advanced Parameter-Setting-Free
 /// Harmony Search scheme of Jeong, Park, Geem and Sim (2020).
 /// </summary>
-public sealed class AdvancedParameterSettingFreeHarmonySearchIterationParameters :
+public sealed class AdvancedParameterSettingFreeHarmonySearchIterationParameters : // Keep the state and operations for AdvancedParameterSettingFreeHarmonySearchIterationParameters together.
     IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through this implementation.
 { // Keep the implementation and owned state for AdvancedParameterSettingFreeHarmonySearchIterationParameters within this type.
     /// <summary>Gets Harmony Memory Size (HMS).</summary>
@@ -42,7 +42,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationParameters
         } // Continue into the operation only when the guard permits it.
 
         if (!double.IsFinite(PitchAdjustmentBandwidthFractionOfRange) || // Reject the invalid input or state before the remaining operation can use it.
-            PitchAdjustmentBandwidthFractionOfRange < 0.0)
+            PitchAdjustmentBandwidthFractionOfRange < 0.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(PitchAdjustmentBandwidthFractionOfRange), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
@@ -85,8 +85,8 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationParameters
         int dimension) // Use the coordinate count of the representation processed by this operation.
     { // Resolve the requested value from the available inputs and state.
         if (!double.IsFinite(harmonyMemoryConsiderationRate) || // Reject the invalid input or state before the remaining operation can use it.
-            harmonyMemoryConsiderationRate < 0.0 ||
-            harmonyMemoryConsiderationRate > 1.0)
+            harmonyMemoryConsiderationRate < 0.0 || // Allow this condition as an alternative to the preceding predicate.
+            harmonyMemoryConsiderationRate > 1.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(harmonyMemoryConsiderationRate)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
@@ -110,7 +110,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationParameters
         int dimension) // Use the coordinate count of the representation processed by this operation.
     { // Check the preconditions handled by ValidateScheduleArguments.
         if (improvisation <= 0 || // Reject the invalid input or state before the remaining operation can use it.
-            improvisation > MaximumImprovisations)
+            improvisation > MaximumImprovisations) // Allow this final alternative to satisfy the branch condition.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(improvisation)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
@@ -123,7 +123,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationParameters
         } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.
 
-    private static double Sigmoid(
+    private static double Sigmoid( // Expose the result of sigmoid through the double contract.
         double value) => // Receive the value through the double contract.
         1.0 / // Use this value as the numerator.
         (1.0 + // Use this denominator to scale the numerator.

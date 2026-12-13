@@ -8,13 +8,13 @@ namespace MetaheuristicsPlatform.Algorithms.TS; // Keep tabu search policies and
 /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
 /// <param name="random">Run-owned random source available to the operation.</param>
 /// <returns>The initial solution of the trajectory.</returns>
-public delegate TSolution TabuSearchInitialSolutionFactory<TSolution>(
+public delegate TSolution TabuSearchInitialSolutionFactory<TSolution>( // Declare the input and result contract for TabuSearchInitialSolutionFactory callbacks.
     IOptimizationProblem<TSolution> problem, // Problem supplying the objective and any domain-specific constraints.
     IRandomSource random); // Run-owned random source available to the operation.
 
 /// <summary>Adapts a caller&apos;s initialization function to the tabu trajectory.</summary>
 /// <typeparam name="TSolution">Solution representation used by the search.</typeparam>
-public sealed class DelegateTabuSearchInitialSolutionGenerator<TSolution> :
+public sealed class DelegateTabuSearchInitialSolutionGenerator<TSolution> : // Keep the state and operations for DelegateTabuSearchInitialSolutionGenerator together.
     ITabuSearchInitialSolutionGenerator<TSolution> // Provide the ITabuSearchInitialSolutionGenerator<TSolution> contract through this implementation.
 { // Keep the implementation and owned state for DelegateTabuSearchInitialSolutionGenerator within this type.
     private readonly TabuSearchInitialSolutionFactory<TSolution> _factory; // Keep the factory as state owned by this type.

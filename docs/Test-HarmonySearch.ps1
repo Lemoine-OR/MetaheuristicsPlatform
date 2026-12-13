@@ -70,15 +70,15 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "FindWorstIndex", # Keep this text entry in the order expected by its consumer.
     "ReplacedWorstHarmony", # Keep this text entry in the order expected by its consumer.
     "MaximumHarmonySearchImprovisations" # Keep this text entry in the order expected by its consumer.
-)) {
-    if (-not $optimizer.Contains($marker) -and
+)) { # Finish establishing the input list before visiting its entries.
+    if (-not $optimizer.Contains($marker) -and # Check the presence of the expected marker in the selected input.
         -not $parameters.Contains($marker)) { # Require this condition in addition to the preceding check.
 
         throw "Harmony Search validation: implementation marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
-foreach ($doi in @(
+foreach ($doi in @( # Gather the selected values as an array, even when there are zero or one results.
     "10.1177/003754970107600201", # Provide the recorded publication DOI for the current documentation entry.
     "10.1016/j.amc.2006.11.033", # Provide the recorded publication DOI for the current documentation entry.
     "10.1016/j.amc.2007.09.004" # Provide the recorded publication DOI for the current documentation entry.
@@ -88,7 +88,7 @@ foreach ($doi in @(
     } # Continue only after the expected content has been found.
 } # Finish the per-entry work before advancing the enumeration.
 
-if (-not $tests.Contains("SameSeedProducesSameResult") -or
+if (-not $tests.Contains("SameSeedProducesSameResult") -or # Check the presence of the expected marker in the selected input.
     -not $tests.Contains("MaximizationUsesObjectiveSenseSymmetrically") -or # Allow this alternative to satisfy the check.
     -not $tests.Contains("EvaluationBudgetMayStopDuringHarmonyMemoryInitialization") -or # Allow this alternative to satisfy the check.
     -not $tests.Contains("FactoryCreatesHarmonySearch")) { # Allow this alternative to satisfy the check.
@@ -116,14 +116,14 @@ if ($matchItems.Count -ne 1) { # Check the number of matching entries before usi
 $entry = # Select the catalog entry associated with this documentation target.
     $matchItems[0] # Compute the value assigned to the entry.
 
-if ([string]$entry.doi -ne
+if ([string]$entry.doi -ne # Choose this case from the comparison with the expected value.
     "10.1177/003754970107600201") { # Provide the recorded publication DOI for the current documentation entry.
 
     throw "Harmony Search validation: primary DOI mismatch." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
-if ([string]$entry.category -ne
-    "other-metaheuristics") {
+if ([string]$entry.category -ne # Choose this case from the comparison with the expected value.
+    "other-metaheuristics") { # Finish the condition before entering the selected case.
 
     throw "Harmony Search validation: documentary family classification mismatch." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
@@ -132,7 +132,7 @@ if (-not ([string]$entry.update).Contains("\begin{aligned}")) { # Check that thi
     throw "Harmony Search validation: aligned mathematical update block is missing." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.
 
-if ($page.Contains('\\f') -or
+if ($page.Contains('\\f') -or # Check the presence of the expected marker in the selected input.
     $page.Contains('\\begin') -or # Look for the expected text or key in the selected input.
     $page.Contains('\\end')) { # Look for the expected text or key in the selected input.
 
@@ -162,7 +162,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "absolute bandwidth", # Keep this text entry in the order expected by its consumer.
     "separate public identity since v0.56.0", # Keep this text entry in the order expected by its consumer.
     "separate public identity since v0.57.0" # Keep this text entry in the order expected by its consumer.
-)) {
+)) { # Finish establishing the input list before visiting its entries.
     if (-not $page.Contains($marker)) { # Treat a missing required marker as a validation failure.
         throw "Harmony Search validation: algorithm page is missing '$marker'." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.

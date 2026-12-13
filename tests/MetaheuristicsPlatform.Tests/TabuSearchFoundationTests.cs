@@ -283,7 +283,7 @@ public sealed class TabuSearchFoundationTests // Group the scenarios that exerci
     } // End the scenario after all assertions have been evaluated.
 
     private static TabuSearchOptimizer<int, StepMove, int, int, LineEnumerator> // Construct the optimizer consumed by the caller.
-        CreateOptimizer(
+        CreateOptimizer( // Expose the result of create optimizer through the TabuSearchOptimizer<int, StepMove, int, int, LineEnumerator> contract.
             CountingMoveOperator moveOperator, // Receive the move operator through the CountingMoveOperator contract.
             IMoveObjectiveDeltaEvaluator<int, StepMove>? deltaEvaluator, // Receive the delta evaluator through the IMoveObjectiveDeltaEvaluator<int, StepMove>? contract.
             Func<int, ITabuMemory<int>>? memoryFactory, // Receive the memory factory through the Func<int, ITabuMemory<int>>? contract.
@@ -296,17 +296,17 @@ public sealed class TabuSearchFoundationTests // Group the scenarios that exerci
             deltaEvaluator, // Supply deltaEvaluator as input 5 to the enclosing constructor.
             memoryFactory: memoryFactory); // Set the memory factory input explicitly for the target-typed constructor.
 
-    private readonly struct StepMove
+    private readonly struct StepMove // Keep the fixture inputs and operations supplied by StepMove together.
     { // Keep scenario setup and checks for StepMove together.
-        public StepMove(int delta) => Delta = delta;
+        public StepMove(int delta) => Delta = delta; // Initialize the state owned by this StepMove instance.
         public int Delta { get; } // Expose the delta through this member.
     } // End the fixture scope for StepMove.
 
-    private struct LineEnumerator : INeighborhoodEnumerator<StepMove>
+    private struct LineEnumerator : INeighborhoodEnumerator<StepMove> // Provide the INeighborhoodEnumerator<StepMove> contract through LineEnumerator.
     { // Keep scenario setup and checks for LineEnumerator together.
         private int _index; // Retain the fixture's index for use across its operations.
 
-        public bool MoveNext(out StepMove move)
+        public bool MoveNext(out StepMove move) // Expose the result of move next through the bool contract.
         { // Prepare the local state needed to produce the result of MoveNext.
             _index++; // Advance the index after processing the current value.
             if (_index == 1) // Apply the case that requires these values to match.
@@ -326,58 +326,58 @@ public sealed class TabuSearchFoundationTests // Group the scenarios that exerci
         } // End MoveNext after resolving its result or failure path.
     } // End the fixture scope for LineEnumerator.
 
-    private sealed class LineNeighborhood :
+    private sealed class LineNeighborhood : // Keep the fixture inputs and operations supplied by LineNeighborhood together.
         IEnumeratedNeighborhood<int, StepMove, LineEnumerator> // Provide the IEnumeratedNeighborhood<int, StepMove, LineEnumerator> contract through this implementation.
     { // Keep scenario setup and checks for LineNeighborhood together.
-        public LineEnumerator GetEnumerator(in int solution) => new();
+        public LineEnumerator GetEnumerator(in int solution) => new(); // Expose the result of get enumerator through the LineEnumerator contract.
     } // End the fixture scope for LineNeighborhood.
 
-    private sealed class CountingMoveOperator :
+    private sealed class CountingMoveOperator : // Keep the fixture inputs and operations supplied by CountingMoveOperator together.
         IReversibleMoveOperator<int, StepMove, int> // Provide the IReversibleMoveOperator<int, StepMove, int> contract through this implementation.
     { // Keep scenario setup and checks for CountingMoveOperator together.
         public int ApplyCount { get; private set; } // Expose the apply count through this member.
         public int UndoCount { get; private set; } // Expose the undo count through this member.
 
-        public int CaptureUndo(in int solution, in StepMove move) => solution;
+        public int CaptureUndo(in int solution, in StepMove move) => solution; // Expose the result of capture undo through the int contract.
 
-        public void Apply(ref int solution, in StepMove move)
+        public void Apply(ref int solution, in StepMove move) // Apply the selected operation to the supplied candidate or search state.
         { // Apply the proposed operation to the supplied candidate or state.
             ApplyCount++; // Advance the apply count before processing the next candidate.
             solution += move.Delta; // Accumulate this contribution in the solution representation.
         } // End the update before the surrounding search consumes the resulting state.
 
-        public void Undo(ref int solution, in StepMove move, in int undo)
+        public void Undo(ref int solution, in StepMove move, in int undo) // Restore the state associated with the earlier change using the supplied undo information.
         { // Limit intermediate state for Undo to the current operation.
             UndoCount++; // Advance the undo count before processing the next candidate.
             solution = undo; // Update the solution representation for the current search step.
         } // Return control to the caller after Undo completes.
     } // End the fixture scope for CountingMoveOperator.
 
-    private sealed class LineAttributeProvider :
+    private sealed class LineAttributeProvider : // Keep the fixture inputs and operations supplied by LineAttributeProvider together.
         ITabuAttributeProvider<int, StepMove, int> // Provide the ITabuAttributeProvider<int, StepMove, int> contract through this implementation.
     { // Keep scenario setup and checks for LineAttributeProvider together.
-        public int GetCandidateAttribute(in int solution, in StepMove move) =>
+        public int GetCandidateAttribute(in int solution, in StepMove move) => // Expose the result of get candidate attribute through the int contract.
             solution + move.Delta; // Include the solution representation as an additive contribution.
 
-        public int GetAttributeToForbid(in int solution, in StepMove move) =>
+        public int GetAttributeToForbid(in int solution, in StepMove move) => // Expose the result of get attribute to forbid through the int contract.
             solution; // Produce the result of GetAttributeToForbid from this expression.
     } // End the fixture scope for LineAttributeProvider.
 
-    private sealed class QuadraticProblem : IOptimizationProblem<int>
+    private sealed class QuadraticProblem : IOptimizationProblem<int> // Provide the IOptimizationProblem<int> contract through QuadraticProblem.
     { // Keep scenario setup and checks for QuadraticProblem together.
         private readonly int _target; // Retain the fixture's target for use across its operations.
-        public QuadraticProblem(int target) => _target = target;
+        public QuadraticProblem(int target) => _target = target; // Initialize the state owned by this QuadraticProblem instance.
         public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
         public double Evaluate(int solution) => // Score the fixture's integer representation through its objective contract.
             (solution - _target) * (double)(solution - _target); // Produce the result of Evaluate from this expression.
     } // End the fixture scope for QuadraticProblem.
 
-    private sealed class QuadraticDeltaEvaluator :
+    private sealed class QuadraticDeltaEvaluator : // Keep the fixture inputs and operations supplied by QuadraticDeltaEvaluator together.
         IMoveObjectiveDeltaEvaluator<int, StepMove> // Provide the IMoveObjectiveDeltaEvaluator<int, StepMove> contract through this implementation.
     { // Keep scenario setup and checks for QuadraticDeltaEvaluator together.
         private readonly int _target; // Retain the fixture's target for use across its operations.
 
-        public QuadraticDeltaEvaluator(int target = 2) => _target = target;
+        public QuadraticDeltaEvaluator(int target = 2) => _target = target; // Initialize the state owned by this QuadraticDeltaEvaluator instance.
 
         public bool TryEvaluateCandidateObjective( // Attempt a candidate evaluation and use the success flag to indicate whether an objective is available.
             in int solution, // Read the integer fixture state without replacing it.
@@ -391,11 +391,11 @@ public sealed class TabuSearchFoundationTests // Group the scenarios that exerci
         } // Return the outcome after resolving the method's success and failure paths.
     } // End the fixture scope for QuadraticDeltaEvaluator.
 
-    private sealed class LandscapeProblem : IOptimizationProblem<int>
+    private sealed class LandscapeProblem : IOptimizationProblem<int> // Provide the IOptimizationProblem<int> contract through LandscapeProblem.
     { // Keep scenario setup and checks for LandscapeProblem together.
         public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
         public double Evaluate(int solution) => Landscape(solution); // Compute the objective or decision for the state supplied by the caller.
-        public static double Landscape(int x) => x switch
+        public static double Landscape(int x) => x switch // Select the case or result associated with the current selector value.
         { // Choose an outcome according to the incoming mode or category.
             -1 => 4.0, // Supply the result associated with this explicit selector value.
             0 => 3.0, // Supply the result associated with this explicit selector value.
@@ -403,10 +403,10 @@ public sealed class TabuSearchFoundationTests // Group the scenarios that exerci
             2 => 2.0, // Supply the result associated with this explicit selector value.
             3 => -1.0, // Supply the result associated with this explicit selector value.
             _ => 10.0 + Math.Abs(x) // Use this fallback for modes that have no more specific branch.
-        };
+        }; // Expose the result of landscape through the double contract.
     } // End the fixture scope for LandscapeProblem.
 
-    private sealed class LandscapeDeltaEvaluator :
+    private sealed class LandscapeDeltaEvaluator : // Keep the fixture inputs and operations supplied by LandscapeDeltaEvaluator together.
         IMoveObjectiveDeltaEvaluator<int, StepMove> // Provide the IMoveObjectiveDeltaEvaluator<int, StepMove> contract through this implementation.
     { // Keep scenario setup and checks for LandscapeDeltaEvaluator together.
         public bool TryEvaluateCandidateObjective( // Attempt a candidate evaluation and use the success flag to indicate whether an objective is available.
@@ -420,12 +420,12 @@ public sealed class TabuSearchFoundationTests // Group the scenarios that exerci
         } // Return the outcome after resolving the method's success and failure paths.
     } // End the fixture scope for LandscapeDeltaEvaluator.
 
-    private sealed class AlwaysTabuMemory<T> : ITabuMemory<T>
+    private sealed class AlwaysTabuMemory<T> : ITabuMemory<T> // Provide the ITabuMemory<T> contract through AlwaysTabuMemory.
         where T : notnull // Require T to satisfy the operations used by this generic implementation.
     { // Keep scenario setup and checks for AlwaysTabuMemory together.
         public int Count => 1; // Expose the count through this member.
-        public void Advance(long iteration) { }
-        public bool IsTabu(in T attribute, long iteration) => true;
-        public void Register(in T attribute, long tabuUntilIteration) { }
+        public void Advance(long iteration) { } // Keep this compact implementation of Advance within its method scope.
+        public bool IsTabu(in T attribute, long iteration) => true; // Expose the result of is tabu through the bool contract.
+        public void Register(in T attribute, long tabuUntilIteration) { } // Keep this compact implementation of Register within its method scope.
     } // End the fixture scope for AlwaysTabuMemory.
 } // End the fixture scope for TabuSearchFoundationTests.

@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.AntColony; // Keep the following typ
 /// Canonical Ant System uses q0=0 and therefore keeps pure proportional
 /// selection. ACS uses the pseudo-random proportional rule with q0>0.
 /// </summary>
-internal sealed class AntSystemConstructionEngine<
+internal sealed class AntSystemConstructionEngine< // Keep the state and operations for AntSystemConstructionEngine together.
     TSolution, // Keep the implementation generic over TSolution.
     TComponent, // Keep the implementation generic over TComponent.
     TPheromoneKey, // Keep the implementation generic over TPheromoneKey.
@@ -22,8 +22,8 @@ internal sealed class AntSystemConstructionEngine<
         TPheromoneKey, // Bind IAntColonyConstructionModel's generic slot 3 to TPheromoneKey.
         TEnumerator> _model; // Bind IAntColonyConstructionModel's generic slot 4 to TEnumerator.
 
-    public AntSystemConstructionEngine(
-        IAntColonyConstructionModel<
+    public AntSystemConstructionEngine( // Initialize a AntSystemConstructionEngine with the state supplied by its caller.
+        IAntColonyConstructionModel< // Supply the type arguments used by IAntColonyConstructionModel.
             TSolution, // Bind IAntColonyConstructionModel's generic slot 1 to TSolution.
             TComponent, // Bind IAntColonyConstructionModel's generic slot 2 to TComponent.
             TPheromoneKey, // Bind IAntColonyConstructionModel's generic slot 3 to TPheromoneKey.
@@ -32,7 +32,7 @@ internal sealed class AntSystemConstructionEngine<
         _model = model ?? throw new ArgumentNullException(nameof(model)); // Set the model for later work on this path.
     } // Complete AntSystemConstructionEngine construction after its initialization steps.
 
-    public AntColonyConstructionResult<TSolution, TPheromoneKey> Construct(
+    public AntColonyConstructionResult<TSolution, TPheromoneKey> Construct( // Expose the result of construct through the AntColonyConstructionResult<TSolution, TPheromoneKey> contract.
         IOptimizationProblem<TSolution> problem, // Use the problem definition supplied by the caller.
         IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         AntSystemPheromoneMemory<TPheromoneKey> pheromones, // Receive the pheromones through the AntSystemPheromoneMemory<TPheromoneKey> contract.
@@ -44,8 +44,8 @@ internal sealed class AntSystemConstructionEngine<
         Action<TPheromoneKey>? selectedKeyUpdate = null) // Receive the selected key update through the Action<TPheromoneKey>? contract.
     { // Prepare the local state needed to produce the result of Construct.
         if (!double.IsFinite(exploitationProbability) || // Reject the invalid input or state before the remaining operation can use it.
-            exploitationProbability < 0.0 ||
-            exploitationProbability > 1.0)
+            exploitationProbability < 0.0 || // Allow this condition as an alternative to the preceding predicate.
+            exploitationProbability > 1.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException(nameof(exploitationProbability)); // Stop this path and report the exception instead of returning a partial result.
         } // Keep the validation failure inside the guard condition.
@@ -130,7 +130,7 @@ internal sealed class AntSystemConstructionEngine<
                     "Ant construction reached an incomplete solution with no feasible candidate."); // Supply this fixed value at argument 1 of InvalidOperationException.
             } // Continue into the operation only when the guard permits it.
 
-            int selectedIndex;
+            int selectedIndex; // Reserve the local selected index for the value established below.
 
             if (exploitationProbability > 0.0 && // Require all the stated predicates before taking this branch.
                 random.NextDouble() < exploitationProbability) // Draw the stochastic input from the current random source.

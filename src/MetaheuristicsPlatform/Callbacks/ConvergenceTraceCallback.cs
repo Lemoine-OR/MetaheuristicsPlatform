@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Callbacks; // Keep the following types in the M
 /// Optional reusable convergence recorder.
 /// No convergence history is allocated by the Core unless this callback is attached.
 /// </summary>
-public sealed class ConvergenceTraceCallback<TSolution> : IOptimizationCallback<TSolution>
+public sealed class ConvergenceTraceCallback<TSolution> : IOptimizationCallback<TSolution> // Provide the IOptimizationCallback<TSolution> contract through ConvergenceTraceCallback.
 { // Keep the implementation and owned state for ConvergenceTraceCallback within this type.
     private readonly List<ConvergencePoint> _points = []; // Keep the points as state owned by this type.
     private readonly object _gate = new(); // Keep the gate as state owned by this type.
@@ -44,7 +44,7 @@ public sealed class ConvergenceTraceCallback<TSolution> : IOptimizationCallback<
     } // End the lookup after resolving the requested value or its failure path.
 
     /// <inheritdoc />
-    public void OnEvent(in OptimizationEvent<TSolution> optimizationEvent)
+    public void OnEvent(in OptimizationEvent<TSolution> optimizationEvent) // Perform on event using the supplied inputs.
     { // Limit intermediate state for OnEvent to the current operation.
         if (!optimizationEvent.State.HasBestSolution) // Handle the case rejected by the predicate.
         { // Resolve this case immediately instead of running the rest of the operation.

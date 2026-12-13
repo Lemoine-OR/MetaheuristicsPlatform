@@ -188,13 +188,13 @@ public sealed class ThresholdAcceptingTests // Group the scenarios that exercise
     public void ExplicitScheduleRequiresMonotoneThresholdSequence() // Verify the scenario for explicit schedule requires monotone threshold sequence.
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentException>(() => // Check how the operation rejects this invalid input or state.
-            new ExplicitThresholdSchedule(
+            new ExplicitThresholdSchedule( // Construct the ExplicitThresholdSchedule value consumed at this point.
                 new[] // Build the sequence from the typed elements supplied below.
                 { // List the values in the order expected by the receiving operation.
                     1.0, // Set the deterministic fixture value at position 0.
                     1.1, // Set the deterministic fixture value at position 1.
                     0.0 // Set the deterministic fixture value at position 2.
-                }));
+                })); // Apply Throws at this point before continuing.
 
         var schedule = // Keep the schedule local to the operation that uses it below.
             new ExplicitThresholdSchedule( // Construct the value used for schedule before invoking its consumers.
@@ -385,7 +385,7 @@ public sealed class ThresholdAcceptingTests // Group the scenarios that exercise
             }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
     } // End the scenario after all assertions have been evaluated.
 
-    private sealed class IdentityMinimizationProblem :
+    private sealed class IdentityMinimizationProblem : // Keep the fixture inputs and operations supplied by IdentityMinimizationProblem together.
         IOptimizationProblem<int> // Provide the IOptimizationProblem<int> contract through this implementation.
     { // Keep scenario setup and checks for IdentityMinimizationProblem together.
         public OptimizationSense Sense => // Expose the sense through this member.
@@ -396,12 +396,12 @@ public sealed class ThresholdAcceptingTests // Group the scenarios that exercise
             solution; // Use the supplied integer value directly as the fixture objective.
     } // End the fixture scope for IdentityMinimizationProblem.
 
-    private sealed class ConstantInitialSolutionGenerator :
+    private sealed class ConstantInitialSolutionGenerator : // Keep the fixture inputs and operations supplied by ConstantInitialSolutionGenerator together.
         IThresholdAcceptingInitialSolutionGenerator<int> // Provide the IThresholdAcceptingInitialSolutionGenerator<int> contract through this implementation.
     { // Keep scenario setup and checks for ConstantInitialSolutionGenerator together.
         private readonly int _value; // Retain the fixture's value for use across its operations.
 
-        public ConstantInitialSolutionGenerator(
+        public ConstantInitialSolutionGenerator( // Initialize a ConstantInitialSolutionGenerator with the state supplied by its caller.
             int value) // Receive the value through the int contract.
         { // Establish the initial state of ConstantInitialSolutionGenerator.
             _value = value; // Set the value for later work on this path.
@@ -413,12 +413,12 @@ public sealed class ThresholdAcceptingTests // Group the scenarios that exercise
             _value; // Produce the result of Create from this expression.
     } // End the fixture scope for ConstantInitialSolutionGenerator.
 
-    private sealed class ConstantMoveNeighborhood :
+    private sealed class ConstantMoveNeighborhood : // Keep the fixture inputs and operations supplied by ConstantMoveNeighborhood together.
         IStochasticNeighborhood<int, int> // Provide the IStochasticNeighborhood<int, int> contract through this implementation.
     { // Keep scenario setup and checks for ConstantMoveNeighborhood together.
         private readonly int _move; // Retain the fixture's move for use across its operations.
 
-        public ConstantMoveNeighborhood(
+        public ConstantMoveNeighborhood( // Initialize a ConstantMoveNeighborhood with the state supplied by its caller.
             int move) // Receive the move through the int contract.
         { // Establish the initial state of ConstantMoveNeighborhood.
             _move = move; // Set the move for later work on this path.
@@ -436,19 +436,19 @@ public sealed class ThresholdAcceptingTests // Group the scenarios that exercise
         } // Return the outcome after resolving the method's success and failure paths.
     } // End the fixture scope for ConstantMoveNeighborhood.
 
-    private sealed class CountingIntMoveOperator :
+    private sealed class CountingIntMoveOperator : // Keep the fixture inputs and operations supplied by CountingIntMoveOperator together.
         IReversibleMoveOperator<int, int, int> // Provide the IReversibleMoveOperator<int, int, int> contract through this implementation.
     { // Keep scenario setup and checks for CountingIntMoveOperator together.
         public int ApplyCalls { get; private set; } // Expose the apply calls through this member.
 
         public int UndoCalls { get; private set; } // Expose the undo calls through this member.
 
-        public int CaptureUndo(
+        public int CaptureUndo( // Capture the fixture's undo information before the proposed mutation can change the solution.
             in int solution, // Read the integer fixture state without replacing it.
             in int move) => // Receive the move through the int contract.
             solution; // Produce the result of CaptureUndo from this expression.
 
-        public void Apply(
+        public void Apply( // Apply the selected operation to the supplied candidate or search state.
             ref int solution, // Permit the fixture operation to update the integer solution in place.
             in int move) // Receive the move through the int contract.
         { // Apply the proposed operation to the supplied candidate or state.
@@ -457,7 +457,7 @@ public sealed class ThresholdAcceptingTests // Group the scenarios that exercise
                 move; // Use this value for the solution update.
         } // End the update before the surrounding search consumes the resulting state.
 
-        public void Undo(
+        public void Undo( // Restore fixture state using the information captured before the update.
             ref int solution, // Permit the fixture operation to update the integer solution in place.
             in int move, // Receive the move through the int contract.
             in int undo) // Receive the undo through the int contract.
@@ -468,7 +468,7 @@ public sealed class ThresholdAcceptingTests // Group the scenarios that exercise
         } // Return control to the caller after Undo completes.
     } // End the fixture scope for CountingIntMoveOperator.
 
-    private sealed class IntDeltaEvaluator :
+    private sealed class IntDeltaEvaluator : // Keep the fixture inputs and operations supplied by IntDeltaEvaluator together.
         IMoveObjectiveDeltaEvaluator<int, int> // Provide the IMoveObjectiveDeltaEvaluator<int, int> contract through this implementation.
     { // Keep scenario setup and checks for IntDeltaEvaluator together.
         public bool TryEvaluateCandidateObjective( // Attempt a candidate evaluation and use the success flag to indicate whether an objective is available.
@@ -485,17 +485,17 @@ public sealed class ThresholdAcceptingTests // Group the scenarios that exercise
         } // Return the outcome after resolving the method's success and failure paths.
     } // End the fixture scope for IntDeltaEvaluator.
 
-    private sealed class FixedRandomSource :
+    private sealed class FixedRandomSource : // Keep the fixture inputs and operations supplied by FixedRandomSource together.
         IRandomSource // Provide the IRandomSource contract through this implementation.
     { // Keep scenario setup and checks for FixedRandomSource together.
         public ulong Seed => 1UL; // Expose the seed through this member.
 
         public int NextDoubleCalls { get; private set; } // Expose the next double calls through this member.
 
-        public ulong NextUInt64() =>
+        public ulong NextUInt64() => // Expose the result of next uint64 through the ulong contract.
             0UL; // Produce the result of NextUInt64 from this expression.
 
-        public double NextDouble()
+        public double NextDouble() // Supply controlled floating-point draws for the scenario.
         { // Prepare the local state needed to produce the result of NextDouble.
             NextDoubleCalls++; // Advance the next double calls after processing the current value.
             return 0.0; // Use this fixed outcome to exercise the caller's handling of the fixture.
@@ -510,7 +510,7 @@ public sealed class ThresholdAcceptingTests // Group the scenarios that exercise
             int exclusiveMax) => // Receive the exclusive max through the int contract.
             inclusiveMin; // Produce the result of NextInt32 from this expression.
 
-        public void Fill(
+        public void Fill( // Perform fill using the supplied inputs.
             Span<byte> buffer) => // Use the search workspace supplied by the caller.
             buffer.Clear(); // Discard the previous contents before this storage is reused.
     } // End the fixture scope for FixedRandomSource.

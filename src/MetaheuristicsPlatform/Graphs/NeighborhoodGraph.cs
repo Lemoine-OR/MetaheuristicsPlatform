@@ -4,12 +4,12 @@ namespace MetaheuristicsPlatform.Graphs; // Keep the following types in the Meta
 /// Immutable compact sparse row (CSR) neighborhood graph.
 /// Neighbor lists are sorted and contain no duplicate indices.
 /// </summary>
-public sealed class NeighborhoodGraph
+public sealed class NeighborhoodGraph // Keep the state and operations for NeighborhoodGraph together.
 { // Keep the implementation and owned state for NeighborhoodGraph within this type.
     private readonly int[] _offsets; // Keep the offsets as state owned by this type.
     private readonly int[] _neighbors; // Keep the neighbors as state owned by this type.
 
-    internal NeighborhoodGraph(
+    internal NeighborhoodGraph( // Initialize a NeighborhoodGraph with the state supplied by its caller.
         int nodeCount, // Use the caller's node count to scope this operation.
         int[] offsets, // Receive the offsets through the int[] contract.
         int[] neighbors, // Receive the neighbors through the int[] contract.

@@ -77,13 +77,13 @@ public sealed class OptimizationContextTests // Group the scenarios that exercis
         Assert.Equal(2, context.State.Evaluations); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
-    private sealed class ScalarProblem : IOptimizationProblem<double>
+    private sealed class ScalarProblem : IOptimizationProblem<double> // Provide the IOptimizationProblem<double> contract through ScalarProblem.
     { // Keep scenario setup and checks for ScalarProblem together.
         public Action? OnSenseRead { get; init; } // Expose the on sense read through this member.
 
         public OptimizationSense Sense // Expose the sense through this member.
         { // Keep the property's read and write policies with its declaration.
-            get
+            get // Read the value exposed by this property.
             { // Resolve the value exposed by this property.
                 OnSenseRead?.Invoke();
                 return OptimizationSense.Minimize; // Expose the resulting minimize to the caller.

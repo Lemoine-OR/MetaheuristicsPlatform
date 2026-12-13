@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Social; // Keep the following ty
 /// Uses caller-supplied per-particle informer weights.
 /// Intended for experiments and custom algorithms.
 /// </summary>
-public sealed class FixedInformerWeightProvider : IInformerWeightProvider
+public sealed class FixedInformerWeightProvider : IInformerWeightProvider // Provide the IInformerWeightProvider contract through FixedInformerWeightProvider.
 { // Keep the implementation and owned state for FixedInformerWeightProvider within this type.
     private readonly Func<int, int, double> _weight; // Keep the weight as state owned by this type.
 
@@ -45,7 +45,7 @@ public sealed class FixedInformerWeightProvider : IInformerWeightProvider
                 informers[i]); // Pass the selected entry from informers to _weight.
 
             if (!double.IsFinite(value) || // Reject the invalid input or state before the remaining operation can use it.
-                value < 0.0)
+                value < 0.0) // Allow this final alternative to satisfy the branch condition.
             { // Reject values that fail the numeric validity check before further arithmetic.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "Informer weights must be finite and non-negative."); // Supply this fixed value at argument 1 of InvalidOperationException.

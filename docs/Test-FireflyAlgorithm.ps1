@@ -27,7 +27,7 @@ if ([version]([string]$version.version) -lt [version]"0.51.0") { # Check the rep
     throw "Firefly validation: expected repository version 0.51.0 or later." # Report that the repository version does not meet the validation requirement.
 } # Continue only for a repository version supported by this check.
 
-foreach ($relative in @(
+foreach ($relative in @( # Gather the selected values as an array, even when there are zero or one results.
     "src\MetaheuristicsPlatform\Algorithms\Firefly\FireflyOptimizer.cs", # Identify the source or generated artifact consumed by this operation.
     "src\MetaheuristicsPlatform\Algorithms\Firefly\FireflyParameters.cs", # Identify the source or generated artifact consumed by this operation.
     "src\MetaheuristicsPlatform\Algorithms\Firefly\FireflyState.cs", # Identify the source or generated artifact consumed by this operation.
@@ -53,7 +53,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "context.CompleteIteration(", # Keep this text entry in the order expected by its consumer.
     "partial pairwise sweep", # Keep this text entry in the order expected by its consumer.
     "MaximumFireflyIterations" # Keep this text entry in the order expected by its consumer.
-)) {
+)) { # Finish establishing the input list before visiting its entries.
     if (-not $source.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Firefly validation: implementation marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
@@ -62,7 +62,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
 $references = # Set the references for the operations that follow.
     Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\Firefly\FireflyReferences.cs" # Compute the value assigned to the references.
 
-foreach ($doi in @(
+foreach ($doi in @( # Gather the selected values as an array, even when there are zero or one results.
     "10.1007/978-3-642-04944-6_14", # Provide the recorded publication DOI for the current documentation entry.
     "10.1504/IJBIC.2010.032124" # Provide the recorded publication DOI for the current documentation entry.
 )) { # Finish collecting the input list before processing its entries.
@@ -81,7 +81,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "MaximizationUsesObjectiveSenseSymmetrically", # Keep this text entry in the order expected by its consumer.
     "SameSeedProducesSameResult", # Keep this text entry in the order expected by its consumer.
     "FactoryCreatesFireflyAlgorithm" # Keep this text entry in the order expected by its consumer.
-)) {
+)) { # Finish establishing the input list before visiting its entries.
     if (-not $tests.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Firefly validation: focused test '$marker' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.

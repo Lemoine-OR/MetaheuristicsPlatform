@@ -12,7 +12,7 @@ namespace MetaheuristicsPlatform.Algorithms.HarmonySearch; // Group the methods 
 /// Self-Adaptive Global-best Harmony Search following
 /// Pan, Suganthan, Tasgetiren and Liang (2010).
 /// </summary>
-public sealed class SelfAdaptiveGlobalBestHarmonySearchOptimizer :
+public sealed class SelfAdaptiveGlobalBestHarmonySearchOptimizer : // Keep the state and operations for SelfAdaptiveGlobalBestHarmonySearchOptimizer together.
     IMetaheuristic<double[], SelfAdaptiveGlobalBestHarmonySearchParameters> // Provide the IMetaheuristic<double[], SelfAdaptiveGlobalBestHarmonySearchParameters> contract through this implementation.
 { // Keep the implementation and owned state for SelfAdaptiveGlobalBestHarmonySearchOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -101,14 +101,14 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchOptimizer :
                 searchSpace.LowerBounds[coordinate]; // Subtract this value from the first term.
 
             if (!double.IsFinite(span) || // Reject the invalid input or state before the remaining operation can use it.
-                span <= 0.0)
+                span <= 0.0) // Allow this final alternative to satisfy the branch condition.
             { // Reject values that fail the numeric validity check before further arithmetic.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "SGHS requires every continuous coordinate to have a finite positive span."); // Supply this fixed value at argument 1 of InvalidOperationException.
             } // Keep the validation failure inside the guard condition.
 
             coordinateSpans[coordinate] = // Store this step's value in the selected entry of coordinateSpans.
-                span;
+                span; // Store the updated value for later work in this operation.
 
             double maximumBandwidth = // Keep the maximum bandwidth local to the operation that uses it below.
                 parameters.MaximumPitchAdjustmentBandwidthFractionOfRange * // Use this value as a factor in the product.
@@ -192,9 +192,9 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchOptimizer :
                 LearningUpdates: 0, // Set the learning updates input explicitly for the target-typed constructor.
                 LastCompletedLearningPeriodSuccessfulSamples: 0, // Set the last completed learning period successful samples input explicitly for the target-typed constructor.
                 MinimumCurrentBandwidth: // Use the configured minimum pitch adjustment bandwidth for this operation.
-                    parameters.MinimumPitchAdjustmentBandwidth,
+                    parameters.MinimumPitchAdjustmentBandwidth, // Complete the nested call or constructor before passing its value to the enclosing operation.
                 MaximumCurrentBandwidth: // Set the maximum current bandwidth input explicitly for the target-typed constructor.
-                    maximumMaximumBandwidth,
+                    maximumMaximumBandwidth, // Complete the nested call or constructor before passing its value to the enclosing operation.
                 MemoryBestFitness: null, // Set the memory best fitness input explicitly for the target-typed constructor.
                 MemoryWorstFitness: null); // Set the memory worst fitness input explicitly for the target-typed constructor.
 
@@ -306,18 +306,18 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchOptimizer :
                     MeanPitchAdjustmentRate: meanPar, // Set the mean pitch adjustment rate input explicitly for SelfAdaptiveGlobalBestHarmonySearchState.
                     LearningPeriodPosition: learningPeriodPosition, // Set the learning period position input explicitly for SelfAdaptiveGlobalBestHarmonySearchState.
                     SuccessfulSamplesInCurrentLearningPeriod: // Set the successful samples in current learning period input explicitly for SelfAdaptiveGlobalBestHarmonySearchState.
-                        successfulHmcr.Count,
+                        successfulHmcr.Count, // Supply the SelfAdaptiveGlobalBestHarmonySearchState instance constructed for this argument.
                     LearningUpdates: learningUpdates, // Set the learning updates input explicitly for SelfAdaptiveGlobalBestHarmonySearchState.
                     LastCompletedLearningPeriodSuccessfulSamples: // Set the last completed learning period successful samples input explicitly for SelfAdaptiveGlobalBestHarmonySearchState.
-                        lastCompletedLearningPeriodSuccessfulSamples,
+                        lastCompletedLearningPeriodSuccessfulSamples, // Supply the SelfAdaptiveGlobalBestHarmonySearchState instance constructed for this argument.
                     MinimumCurrentBandwidth: // Set the minimum current bandwidth input explicitly for SelfAdaptiveGlobalBestHarmonySearchState.
-                        currentMinimumBandwidth,
+                        currentMinimumBandwidth, // Supply the SelfAdaptiveGlobalBestHarmonySearchState instance constructed for this argument.
                     MaximumCurrentBandwidth: // Set the maximum current bandwidth input explicitly for SelfAdaptiveGlobalBestHarmonySearchState.
-                        currentMaximumBandwidth,
+                        currentMaximumBandwidth, // Supply the SelfAdaptiveGlobalBestHarmonySearchState instance constructed for this argument.
                     MemoryBestFitness: // Capture the indexed entry from the objective coordinates in the state snapshot.
-                        objectiveValues[bestIndex],
+                        objectiveValues[bestIndex], // Use the objective associated with the selected best candidate.
                     MemoryWorstFitness: // Capture the indexed entry from the objective coordinates in the state snapshot.
-                        objectiveValues[currentWorst]);
+                        objectiveValues[currentWorst]); // Store the updated value for later work in this operation.
 
             ImproviseHarmony( // Construct a new harmony from the configured memory and variation rules.
                 harmonyMemory, // Supply harmonyMemory as input 1 to ImproviseHarmony.
@@ -351,11 +351,11 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchOptimizer :
 
             if (replacedWorst) // Use the replaced worst flag to select this path.
             { // Keep the work that depends on this condition within the guarded path.
-                improvisedHarmony.AsSpan().CopyTo(
+                improvisedHarmony.AsSpan().CopyTo( // Supply the final input to CopyTo before using its outcome.
                     harmonyMemory[currentWorst]); // Write the copied values into this destination while preserving source order.
 
                 objectiveValues[currentWorst] = // Write the indexed entry from the objective coordinates into its indexed slot.
-                    candidateObjective;
+                    candidateObjective; // Store the updated value for later work in this operation.
 
                 successfulHmcr.Add( // Retain the supplied entry in the destination collection.
                     hmcr); // Supply hmcr as input 1 to Add.
@@ -412,18 +412,18 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchOptimizer :
                     MeanPitchAdjustmentRate: meanPar, // Set the mean pitch adjustment rate input explicitly for SelfAdaptiveGlobalBestHarmonySearchState.
                     LearningPeriodPosition: learningPeriodPosition, // Set the learning period position input explicitly for SelfAdaptiveGlobalBestHarmonySearchState.
                     SuccessfulSamplesInCurrentLearningPeriod: // Set the successful samples in current learning period input explicitly for SelfAdaptiveGlobalBestHarmonySearchState.
-                        successfulHmcr.Count,
+                        successfulHmcr.Count, // Supply the SelfAdaptiveGlobalBestHarmonySearchState instance constructed for this argument.
                     LearningUpdates: learningUpdates, // Set the learning updates input explicitly for SelfAdaptiveGlobalBestHarmonySearchState.
                     LastCompletedLearningPeriodSuccessfulSamples: // Set the last completed learning period successful samples input explicitly for SelfAdaptiveGlobalBestHarmonySearchState.
-                        lastCompletedLearningPeriodSuccessfulSamples,
+                        lastCompletedLearningPeriodSuccessfulSamples, // Supply the SelfAdaptiveGlobalBestHarmonySearchState instance constructed for this argument.
                     MinimumCurrentBandwidth: // Set the minimum current bandwidth input explicitly for SelfAdaptiveGlobalBestHarmonySearchState.
-                        currentMinimumBandwidth,
+                        currentMinimumBandwidth, // Supply the SelfAdaptiveGlobalBestHarmonySearchState instance constructed for this argument.
                     MaximumCurrentBandwidth: // Set the maximum current bandwidth input explicitly for SelfAdaptiveGlobalBestHarmonySearchState.
-                        currentMaximumBandwidth,
+                        currentMaximumBandwidth, // Supply the SelfAdaptiveGlobalBestHarmonySearchState instance constructed for this argument.
                     MemoryBestFitness: // Capture the indexed entry from the objective coordinates in the state snapshot.
-                        objectiveValues[bestIndex],
+                        objectiveValues[bestIndex], // Use the objective associated with the selected best candidate.
                     MemoryWorstFitness: // Capture the indexed entry from the objective coordinates in the state snapshot.
-                        objectiveValues[worstIndex]);
+                        objectiveValues[worstIndex]); // Use the objective associated with the selected worst candidate.
 
             context.CompleteIteration( // Publish the algorithm state at the completed-iteration boundary.
                 objectiveValues[bestIndex], // Carry the indexed entry from the objective coordinates across the search step boundary.
@@ -474,7 +474,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchOptimizer :
                 random.NextDouble() < // Draw the stochastic input from the current random source.
                 harmonyMemoryConsiderationRate; // Use the harmony memory consideration rate on the right side of the range comparison.
 
-            double value;
+            double value; // Reserve the local value for the value established below.
 
             if (memoryConsideration) // Use the memory consideration flag to select this path.
             { // Keep the work that requires this condition separate from its alternative.
@@ -528,7 +528,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchOptimizer :
             } // Keep the validation failure inside the guard condition.
 
             destination[coordinate] = // Store this step's value in the selected entry of destination.
-                value;
+                value; // Store the updated value for later work in this operation.
         } // Finish the current indexed update before advancing coordinate.
 
         // The literature defines SGHS for bounded continuous test problems.
@@ -537,7 +537,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchOptimizer :
             destination); // Project this proposed value into the permitted interval.
     } // Return control to the caller after ImproviseHarmony completes.
 
-    private static double SampleTruncatedNormal(
+    private static double SampleTruncatedNormal( // Expose the result of sample truncated normal through the double contract.
         IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         double mean, // Use the current mean supplied by the caller.
         double standardDeviation, // Receive the standard deviation through the double contract.
@@ -546,7 +546,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchOptimizer :
     { // Draw the values required by the sampling operation.
         while (true) // Use the exit checks inside the loop to determine when the work is finished.
         { // Perform one pass while the loop condition still permits progress.
-            double firstUniform;
+            double firstUniform; // Reserve the local first uniform for the value established below.
 
             do // Run the search or sampling step once before checking whether it must repeat.
             { // Attempt the work before checking whether another pass is needed.
@@ -574,14 +574,14 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchOptimizer :
                  standardNormal); // Use the standard normal as a factor in the product.
 
             if (sample >= minimum && // Require all the stated predicates before taking this branch.
-                sample <= maximum)
+                sample <= maximum) // Require this additional predicate before entering the guarded branch.
             { // Resolve this case immediately instead of running the rest of the operation.
                 return sample; // Pass the resulting sample back to the caller.
             } // Continue into the remaining work only when this early-return condition does not hold.
         } // Return to the condition before attempting another pass.
     } // End the sampling operation with the resulting value or output slots.
 
-    private static double Average(
+    private static double Average( // Expose the result of average through the double contract.
         List<double> values) // Use the coordinate values supplied by the caller.
     { // Prepare the local state needed to produce the result of Average.
         double sum = 0.0; // Initialize the running sum before accumulating contributions.
@@ -637,7 +637,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchOptimizer :
         return worstIndex; // Pass the resulting worst index back to the caller.
     } // End FindWorstIndex after resolving its result or failure path.
 
-    private static void RequireFiniteObjective(
+    private static void RequireFiniteObjective( // Guard objective processing against NaN and infinite scores.
         double objective) // Use the objective value supplied by the caller.
     { // Limit intermediate state for RequireFiniteObjective to the current operation.
         if (!double.IsFinite(objective)) // Reject the invalid input or state before the remaining operation can use it.

@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Callbacks; // Keep the following types in the M
 /// Fans one standardized event out to several callbacks.
 /// </summary>
 /// <typeparam name="TSolution">Solution representation.</typeparam>
-public sealed class CompositeOptimizationCallback<TSolution> : IOptimizationCallback<TSolution>
+public sealed class CompositeOptimizationCallback<TSolution> : IOptimizationCallback<TSolution> // Provide the IOptimizationCallback<TSolution> contract through CompositeOptimizationCallback.
 { // Keep the implementation and owned state for CompositeOptimizationCallback within this type.
     private readonly IReadOnlyList<IOptimizationCallback<TSolution>> _callbacks; // Keep the callbacks as state owned by this type.
 
@@ -22,7 +22,7 @@ public sealed class CompositeOptimizationCallback<TSolution> : IOptimizationCall
         OptimizationCallbackEvents events = OptimizationCallbackEvents.None; // Keep the events local to the operation that uses it below.
         foreach (IOptimizationCallback<TSolution> callback in callbacks) // Process each callback from the supplied sequence.
         { // Handle the current callback from the input sequence.
-            events |= callback.Events;
+            events |= callback.Events; // Store the updated value for later work in this operation.
         } // Finish the current callback before advancing the sequence.
 
         Events = events; // Set the events for later work on this path.
@@ -32,7 +32,7 @@ public sealed class CompositeOptimizationCallback<TSolution> : IOptimizationCall
     public OptimizationCallbackEvents Events { get; } // Expose the events through this member.
 
     /// <inheritdoc />
-    public void OnEvent(in OptimizationEvent<TSolution> optimizationEvent)
+    public void OnEvent(in OptimizationEvent<TSolution> optimizationEvent) // Perform on event using the supplied inputs.
     { // Limit intermediate state for OnEvent to the current operation.
         OptimizationCallbackEvents eventFlag = optimizationEvent.Kind.ToCallbackFlag(); // Keep the event flag local to the operation that uses it below.
 

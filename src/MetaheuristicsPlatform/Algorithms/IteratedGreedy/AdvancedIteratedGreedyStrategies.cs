@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.IteratedGreedy; // Keep the followin
 /// ConsecutiveNonImprovingIterations counts complete IG cycles that did not improve
 /// the run-wide best-so-far solution.
 /// </summary>
-public readonly record struct IteratedGreedyDestructionSizeContext(
+public readonly record struct IteratedGreedyDestructionSizeContext( // Keep the supplied values together in the IteratedGreedyDestructionSizeContext record.
     OptimizationSense Sense, // Interpret objective comparisons using the caller's direction.
     long Iteration, // Receive the iteration through the long contract.
     int BaseDestructionSize, // Use the caller's base destruction size to scope this operation.
@@ -19,7 +19,7 @@ public readonly record struct IteratedGreedyDestructionSizeContext(
 /// <summary>
 /// Selects the destruction size used by one Iterated Greedy cycle.
 /// </summary>
-public interface IIteratedGreedyDestructionSizePolicy
+public interface IIteratedGreedyDestructionSizePolicy // Define the contract that implementations of IIteratedGreedyDestructionSizePolicy must supply.
 { // Keep the implementation and owned state for IIteratedGreedyDestructionSizePolicy within this type.
     /// <summary>Selects the number of components to remove at the current search step.</summary>
     /// <param name="context">Search state used by this operation.</param>
@@ -31,13 +31,13 @@ public interface IIteratedGreedyDestructionSizePolicy
 /// <summary>
 /// Preserves the canonical fixed destruction size supplied by IteratedGreedyParameters.
 /// </summary>
-public sealed class FixedIteratedGreedyDestructionSizePolicy :
+public sealed class FixedIteratedGreedyDestructionSizePolicy : // Keep the state and operations for FixedIteratedGreedyDestructionSizePolicy together.
     IIteratedGreedyDestructionSizePolicy // Provide the IIteratedGreedyDestructionSizePolicy contract through this implementation.
 { // Keep the implementation and owned state for FixedIteratedGreedyDestructionSizePolicy within this type.
     /// <summary>Shared instance exposed by the component.</summary>
     public static FixedIteratedGreedyDestructionSizePolicy Instance { get; } = new(); // Shared instance exposed by the component.
 
-    private FixedIteratedGreedyDestructionSizePolicy()
+    private FixedIteratedGreedyDestructionSizePolicy() // Initialize a FixedIteratedGreedyDestructionSizePolicy with the state supplied by its caller.
     { // Establish the initial state of FixedIteratedGreedyDestructionSizePolicy.
     } // Complete FixedIteratedGreedyDestructionSizePolicy construction after its initialization steps.
 
@@ -59,7 +59,7 @@ public sealed class FixedIteratedGreedyDestructionSizePolicy :
 /// This is reusable platform infrastructure inspired by adaptive-destruction IG research;
 /// it is not claimed to reproduce any one problem-specific published AIG formula.
 /// </summary>
-public sealed class StagnationEscalatingIteratedGreedyDestructionSizePolicy :
+public sealed class StagnationEscalatingIteratedGreedyDestructionSizePolicy : // Keep the state and operations for StagnationEscalatingIteratedGreedyDestructionSizePolicy together.
     IIteratedGreedyDestructionSizePolicy // Provide the IIteratedGreedyDestructionSizePolicy contract through this implementation.
 { // Keep the implementation and owned state for StagnationEscalatingIteratedGreedyDestructionSizePolicy within this type.
     /// <summary>Creates the policy with the supplied configuration.</summary>
@@ -120,7 +120,7 @@ public sealed class StagnationEscalatingIteratedGreedyDestructionSizePolicy :
             MinimumDestructionSize + // Include the minimum destruction size in the accumulated sum.
             levels * Increment; // Add this contribution to the preceding terms.
 
-        return (int)Math.Min(
+        return (int)Math.Min( // Supply the final input to Min before using its outcome.
             MaximumDestructionSize, // Use this as the first value in the min comparison.
             requested); // Compare against this second value before choosing the min.
     } // Return the selected item or outcome before the caller applies the next update.
@@ -134,7 +134,7 @@ public sealed class StagnationEscalatingIteratedGreedyDestructionSizePolicy :
 /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
 /// <param name="random">Run-owned random source available to the operation.</param>
 /// <param name="cancellationToken">Token the operation may observe for cancellation.</param>
-public delegate void IteratedGreedyPartialSolutionImprovementDelegate<TSolution,TRemoved>(
+public delegate void IteratedGreedyPartialSolutionImprovementDelegate<TSolution,TRemoved>( // Declare the input and result contract for IteratedGreedyPartialSolutionImprovementDelegate callbacks.
     ref TSolution partialSolution, // The candidate modified during destruction, improvement, or reconstruction.
     in TRemoved removedComponents, // The removed information available to the reconstruction phase.
     IOptimizationProblem<TSolution> problem, // Problem supplying the objective and any domain-specific constraints.
@@ -148,7 +148,7 @@ public delegate void IteratedGreedyPartialSolutionImprovementDelegate<TSolution,
 /// Domain implementations may evaluate/optimize the partial representation using their own
 /// scientifically valid partial-solution model.
 /// </summary>
-public interface IIteratedGreedyPartialSolutionImprovement<TSolution,TRemoved>
+public interface IIteratedGreedyPartialSolutionImprovement<TSolution,TRemoved> // Define the contract that implementations of IIteratedGreedyPartialSolutionImprovement must supply.
 { // Keep the implementation and owned state for IIteratedGreedyPartialSolutionImprovement within this type.
     /// <summary>Improves a partial solution before reconstruction.</summary>
     /// <param name="partialSolution">Partial solution passed to the operation.</param>
@@ -165,7 +165,7 @@ public interface IIteratedGreedyPartialSolutionImprovement<TSolution,TRemoved>
 } // End the scope of the members that make up IIteratedGreedyPartialSolutionImprovement.
 
 /// <summary>Delegate-backed partial-solution improvement hook.</summary>
-public sealed class DelegateIteratedGreedyPartialSolutionImprovement<TSolution,TRemoved> :
+public sealed class DelegateIteratedGreedyPartialSolutionImprovement<TSolution,TRemoved> : // Keep the state and operations for DelegateIteratedGreedyPartialSolutionImprovement together.
     IIteratedGreedyPartialSolutionImprovement<TSolution,TRemoved> // Provide the IIteratedGreedyPartialSolutionImprovement<TSolution,TRemoved> contract through this implementation.
 { // Keep the implementation and owned state for DelegateIteratedGreedyPartialSolutionImprovement within this type.
     private readonly IteratedGreedyPartialSolutionImprovementDelegate<TSolution,TRemoved> _improvement; // Keep the improvement as state owned by this type.

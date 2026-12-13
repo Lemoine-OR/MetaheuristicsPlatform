@@ -22,7 +22,7 @@ public class AdvancedParameterSettingFreeHarmonySearchIterationBenchmarks // Kee
         new(); // Construct the value that holds the solution snapshot policy.
 
     private readonly AdvancedParameterSettingFreeHarmonySearchIterationParameters // Retain the fixture's parameters for use across its operations.
-        _parameters =
+        _parameters = // Supply the initializer used before this value is subsequently accessed.
         new() // Construct the value that holds the method-specific settings.
         { // Supply the configuration values before the constructed object is used.
             HarmonyMemorySize = 50, // Fix the number of retained harmonies in the fixture.
@@ -31,7 +31,7 @@ public class AdvancedParameterSettingFreeHarmonySearchIterationBenchmarks // Kee
         }; // Keep the completed fixture settings together as one input.
 
     [Benchmark] // Include this operation in the benchmark workload.
-    public double AdvancedParameterSettingFreeHarmonySearchIteration() =>
+    public double AdvancedParameterSettingFreeHarmonySearchIteration() => // Expose the result of advanced parameter setting free harmony search iteration through the double contract.
         new AdvancedParameterSettingFreeHarmonySearchIterationOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
             _problem, // Supply the objective, search space, and optimization sense for this run.
             _parameters, // Pass the method-specific settings to Optimize.

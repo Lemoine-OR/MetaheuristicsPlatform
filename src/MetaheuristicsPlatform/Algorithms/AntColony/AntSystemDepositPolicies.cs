@@ -6,7 +6,7 @@ namespace MetaheuristicsPlatform.Algorithms.AntColony; // Keep the following typ
 /// Representation-independent constant deposit policy.
 /// Useful when the domain supplies quality information outside the raw objective scale.
 /// </summary>
-public sealed class ConstantAntSystemDepositPolicy<TSolution> :
+public sealed class ConstantAntSystemDepositPolicy<TSolution> : // Keep the state and operations for ConstantAntSystemDepositPolicy together.
     IAntSystemDepositPolicy<TSolution> // Provide the IAntSystemDepositPolicy<TSolution> contract through this implementation.
 { // Keep the implementation and owned state for ConstantAntSystemDepositPolicy within this type.
     private readonly double _deposit; // Keep the deposit as state owned by this type.
@@ -41,7 +41,7 @@ public sealed class ConstantAntSystemDepositPolicy<TSolution> :
 /// Classical Ant-System-style Q/L deposit for positive minimization objectives.
 /// The explicit domain restriction prevents a misleading generic inversion of arbitrary objectives.
 /// </summary>
-public sealed class PositiveInverseObjectiveAntSystemDepositPolicy<TSolution> :
+public sealed class PositiveInverseObjectiveAntSystemDepositPolicy<TSolution> : // Keep the state and operations for PositiveInverseObjectiveAntSystemDepositPolicy together.
     IAntSystemDepositPolicy<TSolution> // Provide the IAntSystemDepositPolicy<TSolution> contract through this implementation.
 { // Keep the implementation and owned state for PositiveInverseObjectiveAntSystemDepositPolicy within this type.
     private readonly double _q; // Keep the q as state owned by this type.

@@ -3,9 +3,9 @@ namespace MetaheuristicsPlatform.Random; // Keep the following types in the Meta
 /// <summary>
 /// Creates Xoshiro256** random sources.
 /// </summary>
-public sealed class Xoshiro256StarStarRandomSourceFactory : IRandomSourceFactory
+public sealed class Xoshiro256StarStarRandomSourceFactory : IRandomSourceFactory // Provide the IRandomSourceFactory contract through Xoshiro256StarStarRandomSourceFactory.
 { // Keep the implementation and owned state for Xoshiro256StarStarRandomSourceFactory within this type.
-    private Xoshiro256StarStarRandomSourceFactory()
+    private Xoshiro256StarStarRandomSourceFactory() // Initialize a Xoshiro256StarStarRandomSourceFactory with the state supplied by its caller.
     { // Establish the initial state of Xoshiro256StarStarRandomSourceFactory.
     } // Complete Xoshiro256StarStarRandomSourceFactory construction after its initialization steps.
 

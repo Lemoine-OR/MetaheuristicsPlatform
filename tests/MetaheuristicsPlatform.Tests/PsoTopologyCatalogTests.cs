@@ -21,9 +21,9 @@ public sealed class PsoTopologyCatalogTests // Group the scenarios that exercise
     public void EveryLiteratureBackedDefault_HasReference() // Verify the scenario for every literature backed default has reference.
     { // Set up the input and exercise the contract under test.
         foreach (IPsoTopology topology in // Process each topology from the supplied sequence.
-                 PsoTopologyCatalog.CreateDefaults())
+                 PsoTopologyCatalog.CreateDefaults()) // Finish specifying the input sequence before processing its entries.
         { // Handle the current topology from the input sequence.
-            if (topology is CustomGraphTopology)
+            if (topology is CustomGraphTopology) // Finish evaluating the condition before choosing the permitted path.
             { // Exclude the current entry from the rest of this iteration.
                 continue; // Leave this entry out of the remaining work for the current pass.
             } // Process only entries that survive this filter.

@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Core; // Share the library's common optimization co
 namespace MetaheuristicsPlatform.Stopping; // Keep the following types in the MetaheuristicsPlatform.Stopping namespace.
 
 /// <summary>Stops after a maximum elapsed wall-clock duration.</summary>
-public sealed class MaxElapsedTimeStoppingCriterion : IStoppingCriterion
+public sealed class MaxElapsedTimeStoppingCriterion : IStoppingCriterion // Provide the IStoppingCriterion contract through MaxElapsedTimeStoppingCriterion.
 { // Keep the implementation and owned state for MaxElapsedTimeStoppingCriterion within this type.
     /// <summary>Creates a criterion with a fixed limit for the run.</summary>
     /// <param name="maxElapsed">Positive wall-clock duration to allow.</param>

@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Algorithms.CMAES; // Keep the following types i
 /// Separable CMA-ES of Ros and Hansen (2008), constraining covariance
 /// adaptation to coordinate-wise variances and linear internal complexity.
 /// </summary>
-public sealed class SeparableCmaEsOptimizer :
+public sealed class SeparableCmaEsOptimizer : // Keep the state and operations for SeparableCmaEsOptimizer together.
     IMetaheuristic<double[], CmaEsParameters> // Provide the IMetaheuristic<double[], CmaEsParameters> contract through this implementation.
 { // Keep the implementation and owned state for SeparableCmaEsOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>

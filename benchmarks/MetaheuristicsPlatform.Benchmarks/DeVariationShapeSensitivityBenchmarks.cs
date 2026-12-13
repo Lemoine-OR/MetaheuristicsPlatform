@@ -17,7 +17,7 @@ public class DeVariationShapeSensitivityBenchmarks // Keep the benchmark operati
     private ContinuousOptimizationProblem _problem = null!; // Leave the problem for benchmark setup to initialize before measurements begin.
 
     [Params("16x128", "32x64", "64x32", "128x16")] // Measure separate cases for the supplied parameter values.
-    public string Shape { get; set; } = null!;
+    public string Shape { get; set; } = null!; // Expose the shape through the property's declared accessors.
 
     private int PopulationSize { get; set; } // Expose the population size through this member.
 
@@ -69,16 +69,16 @@ public class DeVariationShapeSensitivityBenchmarks // Keep the benchmark operati
     } // Leave the timed benchmark with its prepared inputs.
 
     [Benchmark(Baseline = true)] // Use this workload as the benchmark ratio reference.
-    public double SequentialVariation() =>
+    public double SequentialVariation() => // Expose the result of sequential variation through the double contract.
         Run( // Execute the configured operation with the inputs provided here.
             DeExecutionMode.Sequential); // Use DeExecutionMode's sequential as an input to Run.
 
     [Benchmark] // Include this operation in the benchmark workload.
-    public double ParallelVariation() =>
+    public double ParallelVariation() => // Expose the result of parallel variation through the double contract.
         Run( // Execute the configured operation with the inputs provided here.
             DeExecutionMode.Parallel); // Use DeExecutionMode's parallel as an input to Run.
 
-    private double Run(
+    private double Run( // Run the scenario with the fixture inputs and report its observed result.
         DeExecutionMode variationMode) // Receive the variation mode through the DeExecutionMode contract.
     { // Prepare the local state needed to produce the result of Run.
         OptimizationResult<double[]> result = // Keep the result local to the operation that uses it below.

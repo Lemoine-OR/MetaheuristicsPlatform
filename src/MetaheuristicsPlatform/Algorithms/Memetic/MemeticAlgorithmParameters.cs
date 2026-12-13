@@ -5,7 +5,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.Memetic; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Memetic namespace.
 
 /// <summary>Parameters of the canonical GA-backed memetic algorithm.</summary>
-public sealed class MemeticAlgorithmParameters : IMetaheuristicParameters
+public sealed class MemeticAlgorithmParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through MemeticAlgorithmParameters.
 { // Keep the implementation and owned state for MemeticAlgorithmParameters within this type.
     /// <summary>
     /// Canonical generational GA parameters. The evolutionary engine is shared with

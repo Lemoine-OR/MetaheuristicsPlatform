@@ -32,7 +32,7 @@ public class HarmonySearchBenchmarks // Keep the benchmark operation with the re
         }; // Keep the completed fixture settings together as one input.
 
     [Benchmark] // Include this operation in the benchmark workload.
-    public double HarmonySearch() =>
+    public double HarmonySearch() => // Expose the result of harmony search through the double contract.
         new HarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
             _problem, // Supply the objective, search space, and optimization sense for this run.
             _parameters, // Pass the method-specific settings to Optimize.

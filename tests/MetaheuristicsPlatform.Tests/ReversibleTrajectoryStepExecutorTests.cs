@@ -200,7 +200,7 @@ public sealed class ReversibleTrajectoryStepExecutorTests // Group the scenarios
                 int>( // Bind ReversibleTrajectoryStepExecutor's generic slot 3 to int.
                 moveOperator,
                 static ( // Provide the callback that supplies this argument's behavior when invoked.
-                    in IntSolution _) =>
+                    in IntSolution _) => // Provide the callback evaluated by the enclosing operation.
                     throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                         "test"), // Supply this fixed value at argument 1 of InvalidOperationException.
                 new GreedyAcceptancePolicy()); // Construct the value consumed as argument 3.
@@ -216,7 +216,7 @@ public sealed class ReversibleTrajectoryStepExecutorTests // Group the scenarios
 
         Assert.Throws<InvalidOperationException>( // Check how the operation rejects this invalid input or state.
             () => // Defer the invalid call until the assertion can observe its exception.
-                executor.Execute(
+                executor.Execute( // Supply the final input to Execute before using its outcome.
                     ref solution, // Pass the solution representation to Execute.
                     currentObjective: 10.0, // Set the current objective input explicitly for Execute.
                     bestObjective: 10.0, // Set the best objective input explicitly for Execute.
@@ -240,14 +240,14 @@ public sealed class ReversibleTrajectoryStepExecutorTests // Group the scenarios
             .Instance // Read or invoke the instance member on the value produced above.
             .Create(123UL); // Read or invoke the create member on the value produced above.
 
-    private readonly record struct IntSolution(
+    private readonly record struct IntSolution( // Keep the supplied values together in the IntSolution record.
         int Value); // Receive the value through the int contract.
 
-    private readonly record struct AddMove(
+    private readonly record struct AddMove( // Keep the supplied values together in the AddMove record.
         int Delta); // Receive the delta through the int contract.
 
-    private sealed class CountingAddMoveOperator :
-        IReversibleMoveOperator<
+    private sealed class CountingAddMoveOperator : // Keep the fixture inputs and operations supplied by CountingAddMoveOperator together.
+        IReversibleMoveOperator< // Supply the type arguments used by IReversibleMoveOperator.
             IntSolution, // Bind IReversibleMoveOperator's generic slot 1 to IntSolution.
             AddMove, // Bind IReversibleMoveOperator's generic slot 2 to AddMove.
             int> // Bind IReversibleMoveOperator's generic slot 3 to int.
@@ -256,12 +256,12 @@ public sealed class ReversibleTrajectoryStepExecutorTests // Group the scenarios
 
         public int UndoCount { get; private set; } // Expose the undo count through this member.
 
-        public int CaptureUndo(
+        public int CaptureUndo( // Capture the fixture's undo information before the proposed mutation can change the solution.
             in IntSolution solution, // Use the solution representation supplied by the caller.
             in AddMove move) => // Receive the move through the AddMove contract.
             solution.Value; // Produce the result of CaptureUndo from this expression.
 
-        public void Apply(
+        public void Apply( // Apply the selected operation to the supplied candidate or search state.
             ref IntSolution solution, // Allow this operation to update the solution representation in the caller.
             in AddMove move) // Receive the move through the AddMove contract.
         { // Apply the proposed operation to the supplied candidate or state.
@@ -273,7 +273,7 @@ public sealed class ReversibleTrajectoryStepExecutorTests // Group the scenarios
                     move.Delta); // Include this value in the accumulated sum.
         } // End the update before the surrounding search consumes the resulting state.
 
-        public void Undo(
+        public void Undo( // Restore fixture state using the information captured before the update.
             ref IntSolution solution, // Allow this operation to update the solution representation in the caller.
             in AddMove move, // Receive the move through the AddMove contract.
             in int undo) // Receive the undo through the int contract.
@@ -286,8 +286,8 @@ public sealed class ReversibleTrajectoryStepExecutorTests // Group the scenarios
         } // Return control to the caller after Undo completes.
     } // End the fixture scope for CountingAddMoveOperator.
 
-    private sealed class AddMoveDeltaEvaluator :
-        IMoveObjectiveDeltaEvaluator<
+    private sealed class AddMoveDeltaEvaluator : // Keep the fixture inputs and operations supplied by AddMoveDeltaEvaluator together.
+        IMoveObjectiveDeltaEvaluator< // Supply the type arguments used by IMoveObjectiveDeltaEvaluator.
             IntSolution, // Bind IMoveObjectiveDeltaEvaluator's generic slot 1 to IntSolution.
             AddMove> // Bind IMoveObjectiveDeltaEvaluator's generic slot 2 to AddMove.
     { // Keep scenario setup and checks for AddMoveDeltaEvaluator together.

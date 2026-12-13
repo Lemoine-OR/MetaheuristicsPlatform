@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.Matheuristics.MipAdaptiveLns; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Matheuristics.MipAdaptiveLns namespace.
 
 /// <summary>Defines the settings passed to the Mip Adaptive Large Neighborhood Search implementation.</summary>
-public sealed class MipAdaptiveLargeNeighborhoodSearchParameters : IMetaheuristicParameters
+public sealed class MipAdaptiveLargeNeighborhoodSearchParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through MipAdaptiveLargeNeighborhoodSearchParameters.
 { // Keep the implementation and owned state for MipAdaptiveLargeNeighborhoodSearchParameters within this type.
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 16; // Expose the iteration budget used by the search loop.

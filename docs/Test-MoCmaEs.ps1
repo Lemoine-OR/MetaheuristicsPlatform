@@ -29,7 +29,7 @@ if ([string]$entry[0].doi -ne "10.1162/evco.2007.15.1.1") { # Check the stated v
     throw "Scientific contract: DOI mismatch for multiobjective-cma-es-igel-hansen-roth-2007." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
-if (-not ([string]$entry[0].problem).Contains("ParetoMin") -or
+if (-not ([string]$entry[0].problem).Contains("ParetoMin") -or # Check the presence of the expected marker in the selected input.
     -not ([string]$entry[0].update).Contains('\begin{aligned}')) { # Allow this alternative to satisfy the check.
     throw "Scientific contract: native Pareto/aligned mathematics missing for multiobjective-cma-es-igel-hansen-roth-2007." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.
@@ -62,7 +62,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "### Convergence conditions", # Require a section covering convergence conditions and their limits.
     "### Scientific references", # Require a section that identifies the supporting scientific sources.
     "10.1162/evco.2007.15.1.1" # Provide the recorded publication DOI for the current documentation entry.
-)) {
+)) { # Finish establishing the input list before visiting its entries.
     if (-not $pageText.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Scientific contract: page marker missing for multiobjective-cma-es-igel-hansen-roth-2007: $marker" # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.

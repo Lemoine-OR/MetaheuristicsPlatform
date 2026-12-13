@@ -69,7 +69,7 @@ public sealed class GlobalBestHarmonySearchTests // Group the scenarios that exe
         Assert.DoesNotContain( // Check that the excluded evidence is absent from the returned sequence or text.
             names, // Supply names as input 1 to DoesNotContain.
             name => // Supply a callback that the enclosing operation invokes with its current input.
-                name.Contains(
+                name.Contains( // Supply the final input to Contains before using its outcome.
                     "Bandwidth", // Supply the fixture text expected by Contains.
                     StringComparison.OrdinalIgnoreCase)); // Use StringComparison's ordinal ignore case as an input to Contains.
     } // End the scenario after all assertions have been evaluated.
@@ -252,7 +252,7 @@ public sealed class GlobalBestHarmonySearchTests // Group the scenarios that exe
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
     private static ContinuousOptimizationProblem // Construct the linear problem consumed by the caller.
-        CreateLinearProblem(OptimizationSense sense) =>
+        CreateLinearProblem(OptimizationSense sense) => // Expose the result of create linear problem through the ContinuousOptimizationProblem contract.
         new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 1, // Size this bounded fixture to the required number of coordinates.
@@ -262,7 +262,7 @@ public sealed class GlobalBestHarmonySearchTests // Group the scenarios that exe
             static x => x[0]); // Provide the callback that supplies this argument's behavior when invoked.
 
     private static ContinuousOptimizationProblem // Construct the sphere consumed by the caller.
-        CreateSphere(int dimension) =>
+        CreateSphere(int dimension) => // Expose the result of create sphere through the ContinuousOptimizationProblem contract.
         new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 dimension, // Pass the number of decision coordinates to Uniform.

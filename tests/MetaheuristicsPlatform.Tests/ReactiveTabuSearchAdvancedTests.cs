@@ -316,7 +316,7 @@ public sealed class ReactiveTabuSearchAdvancedTests // Group the scenarios that 
     public void TabuComponentCatalogHasAtLeastTenUniqueExecutableIds() // Verify the scenario for tabu component catalog has at least ten unique executable ids.
     { // Set up the input and exercise the contract under test.
         Assert.True( // Require the predicate below to hold for the resulting state.
-            TabuSearchComponentCatalog.All.Count >= 10);
+            TabuSearchComponentCatalog.All.Count >= 10); // Apply True at this point before continuing.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             TabuSearchComponentCatalog.All.Count, // Supply the expected value from the fixture's contract.
@@ -367,11 +367,11 @@ public sealed class ReactiveTabuSearchAdvancedTests // Group the scenarios that 
             optimizer.Descriptor.Id); // Read the stable identifier advertised by the implementation.
 
         Assert.True( // Require the predicate below to hold for the resulting state.
-            (optimizer.Descriptor.Mechanisms &
+            (optimizer.Descriptor.Mechanisms & // Combine the specified bits with the mask used by this operation.
              MetaheuristicsPlatform.Classification.MetaheuristicMechanism.Adaptive) != 0); // Keep only the bits enabled by both operands.
 
         Assert.True( // Require the predicate below to hold for the resulting state.
-            (optimizer.Descriptor.Mechanisms &
+            (optimizer.Descriptor.Mechanisms & // Combine the specified bits with the mask used by this operation.
              MetaheuristicsPlatform.Classification.MetaheuristicMechanism.MemoryBased) != 0); // Keep only the bits enabled by both operands.
     } // End the scenario after all assertions have been evaluated.
 
@@ -547,9 +547,9 @@ public sealed class ReactiveTabuSearchAdvancedTests // Group the scenarios that 
 
         Assert.True(finalState.HasValue); // Require the predicate for this scenario to hold.
         Assert.True( // Require the predicate below to hold for the resulting state.
-            finalState.Value.RepeatedConfigurations >= 1);
+            finalState.Value.RepeatedConfigurations >= 1); // Apply True at this point before continuing.
         Assert.True( // Require the predicate below to hold for the resulting state.
-            finalState.Value.CurrentTabuTenure > 1);
+            finalState.Value.CurrentTabuTenure > 1); // Apply True at this point before continuing.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -591,9 +591,9 @@ public sealed class ReactiveTabuSearchAdvancedTests // Group the scenarios that 
 
         Assert.True(finalState.HasValue); // Require the predicate for this scenario to hold.
         Assert.True( // Require the predicate below to hold for the resulting state.
-            finalState.Value.DiversificationPhases >= 1);
+            finalState.Value.DiversificationPhases >= 1); // Apply True at this point before continuing.
         Assert.True( // Require the predicate below to hold for the resulting state.
-            finalState.Value.DiversificationMoves >= 1);
+            finalState.Value.DiversificationMoves >= 1); // Apply True at this point before continuing.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -689,13 +689,13 @@ public sealed class ReactiveTabuSearchAdvancedTests // Group the scenarios that 
             new LineAttributeProvider(), // Construct the value consumed as input 4 to the enclosing constructor.
             new DelegateTabuSearchSolutionSignatureProvider<int>( // Construct the value consumed as input 5 to the enclosing constructor.
                 (in int value) => // Supply a callback that the enclosing operation invokes with its current input.
-                    unchecked((ulong)(long)value)),
-            deltaEvaluator ?? new QuadraticDeltaEvaluator(target: 2),
+                    unchecked((ulong)(long)value)), // Complete the nested call or constructor before passing its value to the enclosing operation.
+            deltaEvaluator ?? new QuadraticDeltaEvaluator(target: 2), // Complete the nested call or constructor before passing its value to the enclosing operation.
             memoryFactory: _ => memory); // Set the memory factory input explicitly for the target-typed constructor.
 
-    private readonly struct StepMove
+    private readonly struct StepMove // Keep the fixture inputs and operations supplied by StepMove together.
     { // Keep scenario setup and checks for StepMove together.
-        public StepMove(int delta)
+        public StepMove(int delta) // Initialize a StepMove with the state supplied by its caller.
         { // Establish the initial state of StepMove.
             Delta = delta; // Set the delta for later work on this path.
         } // Complete StepMove construction after its initialization steps.
@@ -703,12 +703,12 @@ public sealed class ReactiveTabuSearchAdvancedTests // Group the scenarios that 
         public int Delta { get; } // Expose the delta through this member.
     } // End the fixture scope for StepMove.
 
-    private struct LineEnumerator :
+    private struct LineEnumerator : // Keep the fixture inputs and operations supplied by LineEnumerator together.
         INeighborhoodEnumerator<StepMove> // Provide the INeighborhoodEnumerator<StepMove> contract through this implementation.
     { // Keep scenario setup and checks for LineEnumerator together.
         private int _index; // Retain the fixture's index for use across its operations.
 
-        public bool MoveNext(out StepMove move)
+        public bool MoveNext(out StepMove move) // Expose the result of move next through the bool contract.
         { // Prepare the local state needed to produce the result of MoveNext.
             _index++; // Advance the index after processing the current value.
 
@@ -729,19 +729,19 @@ public sealed class ReactiveTabuSearchAdvancedTests // Group the scenarios that 
         } // End MoveNext after resolving its result or failure path.
     } // End the fixture scope for LineEnumerator.
 
-    private sealed class LineNeighborhood :
-        IEnumeratedNeighborhood<
+    private sealed class LineNeighborhood : // Keep the fixture inputs and operations supplied by LineNeighborhood together.
+        IEnumeratedNeighborhood< // Supply the type arguments used by IEnumeratedNeighborhood.
             int, // Bind IEnumeratedNeighborhood's generic slot 1 to int.
             StepMove, // Bind IEnumeratedNeighborhood's generic slot 2 to StepMove.
             LineEnumerator> // Bind IEnumeratedNeighborhood's generic slot 3 to LineEnumerator.
     { // Keep scenario setup and checks for LineNeighborhood together.
-        public LineEnumerator GetEnumerator(
+        public LineEnumerator GetEnumerator( // Expose the result of get enumerator through the LineEnumerator contract.
             in int solution) => // Use the solution representation supplied by the caller.
             new(); // Start with a freshly constructed value using its default configuration.
     } // End the fixture scope for LineNeighborhood.
 
-    private sealed class CountingMoveOperator :
-        IReversibleMoveOperator<
+    private sealed class CountingMoveOperator : // Keep the fixture inputs and operations supplied by CountingMoveOperator together.
+        IReversibleMoveOperator< // Supply the type arguments used by IReversibleMoveOperator.
             int, // Bind IReversibleMoveOperator's generic slot 1 to int.
             StepMove, // Bind IReversibleMoveOperator's generic slot 2 to StepMove.
             int> // Bind IReversibleMoveOperator's generic slot 3 to int.
@@ -750,12 +750,12 @@ public sealed class ReactiveTabuSearchAdvancedTests // Group the scenarios that 
         public int UndoCount { get; private set; } // Expose the undo count through this member.
         public int LastAppliedDelta { get; private set; } // Expose the last applied delta through this member.
 
-        public int CaptureUndo(
+        public int CaptureUndo( // Capture the fixture's undo information before the proposed mutation can change the solution.
             in int solution, // Read the integer fixture state without replacing it.
             in StepMove move) => // Receive the move through the StepMove contract.
             solution; // Produce the result of CaptureUndo from this expression.
 
-        public void Apply(
+        public void Apply( // Apply the selected operation to the supplied candidate or search state.
             ref int solution, // Permit the fixture operation to update the integer solution in place.
             in StepMove move) // Receive the move through the StepMove contract.
         { // Apply the proposed operation to the supplied candidate or state.
@@ -764,7 +764,7 @@ public sealed class ReactiveTabuSearchAdvancedTests // Group the scenarios that 
             solution += move.Delta; // Accumulate this contribution in the solution representation.
         } // End the update before the surrounding search consumes the resulting state.
 
-        public void Undo(
+        public void Undo( // Restore fixture state using the information captured before the update.
             ref int solution, // Permit the fixture operation to update the integer solution in place.
             in StepMove move, // Receive the move through the StepMove contract.
             in int undo) // Receive the undo through the int contract.
@@ -774,29 +774,29 @@ public sealed class ReactiveTabuSearchAdvancedTests // Group the scenarios that 
         } // Return control to the caller after Undo completes.
     } // End the fixture scope for CountingMoveOperator.
 
-    private sealed class LineAttributeProvider :
-        ITabuAttributeProvider<
+    private sealed class LineAttributeProvider : // Keep the fixture inputs and operations supplied by LineAttributeProvider together.
+        ITabuAttributeProvider< // Supply the type arguments used by ITabuAttributeProvider.
             int, // Bind ITabuAttributeProvider's generic slot 1 to int.
             StepMove, // Bind ITabuAttributeProvider's generic slot 2 to StepMove.
             int> // Bind ITabuAttributeProvider's generic slot 3 to int.
     { // Keep scenario setup and checks for LineAttributeProvider together.
-        public int GetCandidateAttribute(
+        public int GetCandidateAttribute( // Expose the result of get candidate attribute through the int contract.
             in int solution, // Read the integer fixture state without replacing it.
             in StepMove move) => // Receive the move through the StepMove contract.
             solution + move.Delta; // Include the solution representation as an additive contribution.
 
-        public int GetAttributeToForbid(
+        public int GetAttributeToForbid( // Expose the result of get attribute to forbid through the int contract.
             in int solution, // Read the integer fixture state without replacing it.
             in StepMove move) => // Receive the move through the StepMove contract.
             solution; // Produce the result of GetAttributeToForbid from this expression.
     } // End the fixture scope for LineAttributeProvider.
 
-    private sealed class QuadraticProblem :
+    private sealed class QuadraticProblem : // Keep the fixture inputs and operations supplied by QuadraticProblem together.
         IOptimizationProblem<int> // Provide the IOptimizationProblem<int> contract through this implementation.
     { // Keep scenario setup and checks for QuadraticProblem together.
         private readonly int _target; // Retain the fixture's target for use across its operations.
 
-        public QuadraticProblem(int target)
+        public QuadraticProblem(int target) // Initialize a QuadraticProblem with the state supplied by its caller.
         { // Establish the initial state of QuadraticProblem.
             _target = target; // Update the target candidate index for the current search step.
         } // Complete QuadraticProblem construction after its initialization steps.
@@ -809,7 +809,7 @@ public sealed class ReactiveTabuSearchAdvancedTests // Group the scenarios that 
             (double)(solution - _target); // Use this value as a factor in the product.
     } // End the fixture scope for QuadraticProblem.
 
-    private sealed class AbsoluteValueProblem :
+    private sealed class AbsoluteValueProblem : // Keep the fixture inputs and operations supplied by AbsoluteValueProblem together.
         IOptimizationProblem<int> // Provide the IOptimizationProblem<int> contract through this implementation.
     { // Keep scenario setup and checks for AbsoluteValueProblem together.
         public OptimizationSense Sense => // Expose the sense through this member.
@@ -819,14 +819,14 @@ public sealed class ReactiveTabuSearchAdvancedTests // Group the scenarios that 
             Math.Abs(solution); // Use the magnitude so the sign does not affect this quantity.
     } // End the fixture scope for AbsoluteValueProblem.
 
-    private sealed class QuadraticDeltaEvaluator :
-        IMoveObjectiveDeltaEvaluator<
+    private sealed class QuadraticDeltaEvaluator : // Keep the fixture inputs and operations supplied by QuadraticDeltaEvaluator together.
+        IMoveObjectiveDeltaEvaluator< // Supply the type arguments used by IMoveObjectiveDeltaEvaluator.
             int, // Bind IMoveObjectiveDeltaEvaluator's generic slot 1 to int.
             StepMove> // Bind IMoveObjectiveDeltaEvaluator's generic slot 2 to StepMove.
     { // Keep scenario setup and checks for QuadraticDeltaEvaluator together.
         private readonly int _target; // Retain the fixture's target for use across its operations.
 
-        public QuadraticDeltaEvaluator(int target)
+        public QuadraticDeltaEvaluator(int target) // Initialize a QuadraticDeltaEvaluator with the state supplied by its caller.
         { // Establish the initial state of QuadraticDeltaEvaluator.
             _target = target; // Update the target candidate index for the current search step.
         } // Complete QuadraticDeltaEvaluator construction after its initialization steps.
@@ -848,8 +848,8 @@ public sealed class ReactiveTabuSearchAdvancedTests // Group the scenarios that 
         } // Return the outcome after resolving the method's success and failure paths.
     } // End the fixture scope for QuadraticDeltaEvaluator.
 
-    private sealed class AbsoluteValueDeltaEvaluator :
-        IMoveObjectiveDeltaEvaluator<
+    private sealed class AbsoluteValueDeltaEvaluator : // Keep the fixture inputs and operations supplied by AbsoluteValueDeltaEvaluator together.
+        IMoveObjectiveDeltaEvaluator< // Supply the type arguments used by IMoveObjectiveDeltaEvaluator.
             int, // Bind IMoveObjectiveDeltaEvaluator's generic slot 1 to int.
             StepMove> // Bind IMoveObjectiveDeltaEvaluator's generic slot 2 to StepMove.
     { // Keep scenario setup and checks for AbsoluteValueDeltaEvaluator together.
@@ -866,22 +866,22 @@ public sealed class ReactiveTabuSearchAdvancedTests // Group the scenarios that 
         } // Return the outcome after resolving the method's success and failure paths.
     } // End the fixture scope for AbsoluteValueDeltaEvaluator.
 
-    private sealed class NeverTabuMemory<T> :
+    private sealed class NeverTabuMemory<T> : // Keep the fixture inputs and operations supplied by NeverTabuMemory together.
         ITabuMemory<T> // Provide the ITabuMemory<T> contract through this implementation.
         where T : notnull // Require T to satisfy the operations used by this generic implementation.
     { // Keep scenario setup and checks for NeverTabuMemory together.
         public int Count => 0; // Expose the count through this member.
 
-        public void Advance(long iteration)
+        public void Advance(long iteration) // Perform advance using the supplied inputs.
         { // Limit intermediate state for Advance to the current operation.
         } // Return control to the caller after Advance completes.
 
-        public bool IsTabu(
+        public bool IsTabu( // Expose the result of is tabu through the bool contract.
             in T attribute, // Receive the attribute through the T contract.
             long iteration) => // Use the current iteration index supplied by the caller.
             false; // Produce the result of IsTabu from this expression.
 
-        public void Register(
+        public void Register( // Perform register using the supplied inputs.
             in T attribute, // Receive the attribute through the T contract.
             long tabuUntilIteration) // Receive the tabu until iteration through the long contract.
         { // Limit intermediate state for Register to the current operation.

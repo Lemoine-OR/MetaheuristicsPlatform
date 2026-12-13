@@ -17,7 +17,7 @@ namespace MetaheuristicsPlatform.Trajectory; // Keep the following types in the 
 /// capture undo, apply, fully evaluate, and undo when rejected.
 /// The executor also attempts to undo if evaluation or acceptance throws.
 /// </remarks>
-public sealed class ReversibleTrajectoryStepExecutor<
+public sealed class ReversibleTrajectoryStepExecutor< // Keep the state and operations for ReversibleTrajectoryStepExecutor together.
     TSolution, // Keep the implementation generic over TSolution.
     TMove, // Keep the implementation generic over TMove.
     TUndo> // Keep the implementation generic over TUndo.
@@ -28,10 +28,10 @@ public sealed class ReversibleTrajectoryStepExecutor<
         TUndo> _moveOperator; // Bind IReversibleMoveOperator's generic slot 3 to TUndo.
 
     private readonly TrajectoryObjectiveEvaluator<TSolution> // Keep the objective evaluator as state owned by this type.
-        _objectiveEvaluator;
+        _objectiveEvaluator; // Retain the objective evaluator within the owning type.
 
     private readonly ITrajectoryAcceptancePolicy // Keep the acceptance policy as state owned by this type.
-        _acceptancePolicy;
+        _acceptancePolicy; // Retain the acceptance policy within the owning type.
 
     private readonly IMoveObjectiveDeltaEvaluator< // Keep the delta evaluator as state owned by this type.
         TSolution, // Bind IMoveObjectiveDeltaEvaluator's generic slot 1 to TSolution.
@@ -49,9 +49,9 @@ public sealed class ReversibleTrajectoryStepExecutor<
             TMove, // Operator responsible for applying a proposed move.
             TUndo> moveOperator, // Bind IReversibleMoveOperator's generic slot 3 to TUndo.
         TrajectoryObjectiveEvaluator<TSolution> // Component used to evaluate a candidate objective.
-            objectiveEvaluator,
+            objectiveEvaluator, // Initialize a ReversibleTrajectoryStepExecutor with the state supplied by its caller.
         ITrajectoryAcceptancePolicy // Policy that decides whether to retain a proposed transition.
-            acceptancePolicy,
+            acceptancePolicy, // Initialize a ReversibleTrajectoryStepExecutor with the state supplied by its caller.
         IMoveObjectiveDeltaEvaluator< // Optional evaluator for objective changes attributable to a move.
             TSolution, // Optional evaluator for objective changes attributable to a move.
             TMove>? deltaEvaluator = null) // Bind IMoveObjectiveDeltaEvaluator's generic slot 2 to TMove.
@@ -133,15 +133,15 @@ public sealed class ReversibleTrajectoryStepExecutor<
                     MoveApplied: accepted, // Set the move applied input explicitly for TrajectoryStepResult.
                     MoveUndone: false, // Set the move undone input explicitly for TrajectoryStepResult.
                     PreviousObjective: // Pass the incumbent objective to TrajectoryStepResult.
-                        currentObjective,
+                        currentObjective, // Supply the TrajectoryStepResult instance constructed for this argument.
                     CandidateObjective: // Set the candidate objective input explicitly for TrajectoryStepResult.
-                        deltaCandidateObjective,
+                        deltaCandidateObjective, // Supply the TrajectoryStepResult instance constructed for this argument.
                     ResultingObjective: // Set the resulting objective input explicitly for TrajectoryStepResult.
                         accepted
                             ? deltaCandidateObjective // Use this value when the preceding condition holds.
                             : currentObjective, // Use this alternative when the preceding condition fails.
                     Quality: // Set the quality input explicitly for TrajectoryStepResult.
-                        deltaContext.Quality);
+                        deltaContext.Quality); // Return the result of this expression to the caller.
         } // Rejoin the enclosing operation after handling this condition.
 
         TUndo undo = // Keep the undo local to the operation that uses it below.
@@ -199,15 +199,15 @@ public sealed class ReversibleTrajectoryStepExecutor<
                     MoveApplied: true, // Set the move applied input explicitly for TrajectoryStepResult.
                     MoveUndone: !accepted, // Set the move undone input explicitly for TrajectoryStepResult.
                     PreviousObjective: // Pass the incumbent objective to TrajectoryStepResult.
-                        currentObjective,
+                        currentObjective, // Supply the TrajectoryStepResult instance constructed for this argument.
                     CandidateObjective: // Pass the proposed candidate objective to TrajectoryStepResult.
-                        candidateObjective,
+                        candidateObjective, // Supply the TrajectoryStepResult instance constructed for this argument.
                     ResultingObjective: // Set the resulting objective input explicitly for TrajectoryStepResult.
                         accepted
                             ? candidateObjective // Use this value when the preceding condition holds.
                             : currentObjective, // Use this alternative when the preceding condition fails.
                     Quality: // Set the quality input explicitly for TrajectoryStepResult.
-                        fullContext.Quality);
+                        fullContext.Quality); // Return the result of this expression to the caller.
         } // Leave the protected operation through its cleanup path.
         finally // Run this cleanup on both normal exit and exceptional exit.
         { // Enter the cleanup path on both normal and exceptional exit.

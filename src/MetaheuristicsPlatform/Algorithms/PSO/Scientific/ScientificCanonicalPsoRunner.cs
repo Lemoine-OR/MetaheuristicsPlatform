@@ -7,9 +7,9 @@ using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping
 
 namespace MetaheuristicsPlatform.Algorithms.PSO.Scientific; // Keep the following types in the MetaheuristicsPlatform.Algorithms.PSO.Scientific namespace.
 
-internal static class ScientificCanonicalPsoRunner
+internal static class ScientificCanonicalPsoRunner // Keep the state and operations for ScientificCanonicalPsoRunner together.
 { // Keep the implementation and owned state for ScientificCanonicalPsoRunner within this type.
-    internal static OptimizationResult<double[]> Optimize(
+    internal static OptimizationResult<double[]> Optimize( // Run the configured search using the objective, representation, and controls provided by the caller.
         MetaheuristicDescriptor descriptor, // Use the implementation descriptor supplied by the caller.
         string variant, // Receive the variant through the string contract.
         IOptimizationProblem<double[]> problem, // Use the problem definition supplied by the caller.

@@ -86,7 +86,7 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
             context.Evaluate(initiating); // Use the result of Evaluate as the initiating fitness for subsequent work.
 
         Assert.Throws<InvalidOperationException>(() => // Check how the operation rejects this invalid input or state.
-            procedure.Relink(
+            procedure.Relink( // Supply the final input to Relink before using its outcome.
                 in initiating, // Pass initiating by read-only reference to Relink.
                 initiatingFitness, // Supply initiatingFitness as input 2 to Relink.
                 in guide, // Pass guide by read-only reference to Relink.
@@ -237,7 +237,7 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
         Assert.Contains( // Require the collection or text to contain the expected evidence.
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference => // Match scientific reference evidence using the predicate that follows.
-                reference.Doi == "10.1287/ijoc.1030.0059");
+                reference.Doi == "10.1287/ijoc.1030.0059"); // Apply Contains at this point before continuing.
 
         Assert.True( // Require the predicate below to hold for the resulting state.
             optimizer.Descriptor.Families.HasFlag( // Use the value computed by HasFlag as an input to True.
@@ -724,7 +724,7 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
             new IntMoveOperator(), // Construct the value consumed as input 3 to the enclosing constructor.
             new IntDeltaEvaluator()); // Construct the value consumed as input 4 to the enclosing constructor.
 
-    private static MetaheuristicDescriptor TestDescriptor() =>
+    private static MetaheuristicDescriptor TestDescriptor() => // Expose the result of test descriptor through the MetaheuristicDescriptor contract.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = "test-path-relinking", // Set the id for later work on this path.
@@ -732,7 +732,7 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
             SolutionModel = MetaheuristicSolutionModel.SingleSolution // Set the constructed object's solution model before using it.
         }; // Keep the completed fixture settings together as one input.
 
-    private sealed class PositiveIntMinimizationProblem :
+    private sealed class PositiveIntMinimizationProblem : // Keep the fixture inputs and operations supplied by PositiveIntMinimizationProblem together.
         IOptimizationProblem<int> // Provide the IOptimizationProblem<int> contract through this implementation.
     { // Keep scenario setup and checks for PositiveIntMinimizationProblem together.
         public OptimizationSense Sense => // Expose the sense through this member.
@@ -742,12 +742,12 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
             solution; // Use the supplied integer value directly as the fixture objective.
     } // End the fixture scope for PositiveIntMinimizationProblem.
 
-    private sealed class CenteredIntMinimizationProblem :
+    private sealed class CenteredIntMinimizationProblem : // Keep the fixture inputs and operations supplied by CenteredIntMinimizationProblem together.
         IOptimizationProblem<int> // Provide the IOptimizationProblem<int> contract through this implementation.
     { // Keep scenario setup and checks for CenteredIntMinimizationProblem together.
         private readonly int _center; // Retain the fixture's center for use across its operations.
 
-        public CenteredIntMinimizationProblem(int center)
+        public CenteredIntMinimizationProblem(int center) // Initialize a CenteredIntMinimizationProblem with the state supplied by its caller.
         { // Establish the initial state of CenteredIntMinimizationProblem.
             _center = center; // Set the center for later work on this path.
         } // Complete CenteredIntMinimizationProblem construction after its initialization steps.
@@ -758,37 +758,37 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
         public double Evaluate(int solution) => // Score the fixture's integer representation through its objective contract.
             Math.Abs(solution - _center); // Use the magnitude so the sign does not affect this quantity.
     } // End the fixture scope for CenteredIntMinimizationProblem.
-    private sealed class IntDistance :
+    private sealed class IntDistance : // Keep the fixture inputs and operations supplied by IntDistance together.
         IPathRelinkingDistance<int> // Provide the IPathRelinkingDistance<int> contract through this implementation.
     { // Keep scenario setup and checks for IntDistance together.
-        public int GetDistance(
+        public int GetDistance( // Expose the result of get distance through the int contract.
             in int first, // Receive the first through the int contract.
             in int second, // Receive the second through the int contract.
             IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
             Math.Abs(first - second); // Use the magnitude so the sign does not affect this quantity.
     } // End the fixture scope for IntDistance.
 
-    private sealed class IntTowardGuideNeighborhood :
-        IPathRelinkingNeighborhood<
+    private sealed class IntTowardGuideNeighborhood : // Keep the fixture inputs and operations supplied by IntTowardGuideNeighborhood together.
+        IPathRelinkingNeighborhood< // Supply the type arguments used by IPathRelinkingNeighborhood.
             int, // Bind IPathRelinkingNeighborhood's generic slot 1 to int.
             int, // Bind IPathRelinkingNeighborhood's generic slot 2 to int.
             TowardGuideMoveEnumerator> // Bind IPathRelinkingNeighborhood's generic slot 3 to TowardGuideMoveEnumerator.
     { // Keep scenario setup and checks for IntTowardGuideNeighborhood together.
-        public TowardGuideMoveEnumerator GetEnumerator(
+        public TowardGuideMoveEnumerator GetEnumerator( // Expose the result of get enumerator through the TowardGuideMoveEnumerator contract.
             in int current, // Use the incumbent solution supplied by the caller.
             in int guiding, // Receive the guiding through the int contract.
             IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
             new(current, guiding); // Produce the result of GetEnumerator from this expression.
     } // End the fixture scope for IntTowardGuideNeighborhood.
 
-    private struct TowardGuideMoveEnumerator :
+    private struct TowardGuideMoveEnumerator : // Keep the fixture inputs and operations supplied by TowardGuideMoveEnumerator together.
         INeighborhoodEnumerator<int> // Provide the INeighborhoodEnumerator<int> contract through this implementation.
     { // Keep scenario setup and checks for TowardGuideMoveEnumerator together.
         private readonly int _direction; // Retain the fixture's direction for use across its operations.
         private readonly int _distance; // Retain the fixture's distance for use across its operations.
         private int _index; // Retain the fixture's index for use across its operations.
 
-        public TowardGuideMoveEnumerator(
+        public TowardGuideMoveEnumerator( // Initialize a TowardGuideMoveEnumerator with the state supplied by its caller.
             int current, // Use the incumbent solution supplied by the caller.
             int guiding) // Receive the guiding through the int contract.
         { // Establish the initial state of TowardGuideMoveEnumerator.
@@ -799,10 +799,10 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
             _index = 0; // Set the index for later work on this path.
         } // Complete TowardGuideMoveEnumerator construction after its initialization steps.
 
-        public bool MoveNext(out int move)
+        public bool MoveNext(out int move) // Expose the result of move next through the bool contract.
         { // Prepare the local state needed to produce the result of MoveNext.
             if (_direction == 0 || // Take this branch when any of the stated alternatives holds.
-                _index >= Math.Min(2, _distance))
+                _index >= Math.Min(2, _distance)) // Allow this final alternative to satisfy the branch condition.
             { // Keep the work that depends on this condition within the guarded path.
                 move = default; // Set the move for later work on this path.
                 return false; // Report the negative outcome for this path.
@@ -815,32 +815,32 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
         } // End MoveNext after resolving its result or failure path.
     } // End the fixture scope for TowardGuideMoveEnumerator.
 
-    private sealed class InvalidAwayNeighborhood :
-        IPathRelinkingNeighborhood<
+    private sealed class InvalidAwayNeighborhood : // Keep the fixture inputs and operations supplied by InvalidAwayNeighborhood together.
+        IPathRelinkingNeighborhood< // Supply the type arguments used by IPathRelinkingNeighborhood.
             int, // Bind IPathRelinkingNeighborhood's generic slot 1 to int.
             int, // Bind IPathRelinkingNeighborhood's generic slot 2 to int.
             OneMoveEnumerator> // Bind IPathRelinkingNeighborhood's generic slot 3 to OneMoveEnumerator.
     { // Keep scenario setup and checks for InvalidAwayNeighborhood together.
-        public OneMoveEnumerator GetEnumerator(
+        public OneMoveEnumerator GetEnumerator( // Expose the result of get enumerator through the OneMoveEnumerator contract.
             in int current, // Use the incumbent solution supplied by the caller.
             in int guiding, // Receive the guiding through the int contract.
             IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
             new(+1); // Produce the result of GetEnumerator from this expression.
     } // End the fixture scope for InvalidAwayNeighborhood.
 
-    private struct OneMoveEnumerator :
+    private struct OneMoveEnumerator : // Keep the fixture inputs and operations supplied by OneMoveEnumerator together.
         INeighborhoodEnumerator<int> // Provide the INeighborhoodEnumerator<int> contract through this implementation.
     { // Keep scenario setup and checks for OneMoveEnumerator together.
         private readonly int _move; // Retain the fixture's move for use across its operations.
         private bool _used; // Retain the fixture's used for use across its operations.
 
-        public OneMoveEnumerator(int move)
+        public OneMoveEnumerator(int move) // Initialize a OneMoveEnumerator with the state supplied by its caller.
         { // Establish the initial state of OneMoveEnumerator.
             _move = move; // Set the move for later work on this path.
             _used = false; // Set the used for later work on this path.
         } // Complete OneMoveEnumerator construction after its initialization steps.
 
-        public bool MoveNext(out int move)
+        public bool MoveNext(out int move) // Expose the result of move next through the bool contract.
         { // Prepare the local state needed to produce the result of MoveNext.
             if (_used) // Use the used flag to select this path.
             { // Keep the work that depends on this condition within the guarded path.
@@ -854,27 +854,27 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
         } // End MoveNext after resolving its result or failure path.
     } // End the fixture scope for OneMoveEnumerator.
 
-    private sealed class IntMoveOperator :
+    private sealed class IntMoveOperator : // Keep the fixture inputs and operations supplied by IntMoveOperator together.
         IReversibleMoveOperator<int, int, int> // Provide the IReversibleMoveOperator<int, int, int> contract through this implementation.
     { // Keep scenario setup and checks for IntMoveOperator together.
-        public int CaptureUndo(
+        public int CaptureUndo( // Capture the fixture's undo information before the proposed mutation can change the solution.
             in int solution, // Read the integer fixture state without replacing it.
             in int move) => // Receive the move through the int contract.
             solution; // Produce the result of CaptureUndo from this expression.
 
-        public void Apply(
+        public void Apply( // Apply the selected operation to the supplied candidate or search state.
             ref int solution, // Permit the fixture operation to update the integer solution in place.
             in int move) => // Receive the move through the int contract.
             solution += move; // Accumulate this contribution in the solution representation.
 
-        public void Undo(
+        public void Undo( // Restore fixture state using the information captured before the update.
             ref int solution, // Permit the fixture operation to update the integer solution in place.
             in int move, // Receive the move through the int contract.
             in int undo) => // Receive the undo through the int contract.
             solution = undo; // Update the solution representation for the current search step.
     } // End the fixture scope for IntMoveOperator.
 
-    private sealed class IntDeltaEvaluator :
+    private sealed class IntDeltaEvaluator : // Keep the fixture inputs and operations supplied by IntDeltaEvaluator together.
         IMoveObjectiveDeltaEvaluator<int, int> // Provide the IMoveObjectiveDeltaEvaluator<int, int> contract through this implementation.
     { // Keep scenario setup and checks for IntDeltaEvaluator together.
         public bool TryEvaluateCandidateObjective( // Attempt a candidate evaluation and use the success flag to indicate whether an objective is available.
@@ -889,19 +889,19 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
         } // Return the outcome after resolving the method's success and failure paths.
     } // End the fixture scope for IntDeltaEvaluator.
 
-    private sealed class SequenceConstructionProcedure :
+    private sealed class SequenceConstructionProcedure : // Keep the fixture inputs and operations supplied by SequenceConstructionProcedure together.
         IGraspConstructionProcedure<int> // Provide the IGraspConstructionProcedure<int> contract through this implementation.
     { // Keep scenario setup and checks for SequenceConstructionProcedure together.
         private readonly int[] _values; // Retain the fixture's values for use across its operations.
         private int _index; // Retain the fixture's index for use across its operations.
 
-        public SequenceConstructionProcedure(
+        public SequenceConstructionProcedure( // Initialize a SequenceConstructionProcedure with the state supplied by its caller.
             params int[] values) // Use the coordinate values supplied by the caller.
         { // Establish the initial state of SequenceConstructionProcedure.
             _values = values; // Update the coordinate values for the current search step.
         } // Complete SequenceConstructionProcedure construction after its initialization steps.
 
-        public GraspConstructionResult<int> Construct(
+        public GraspConstructionResult<int> Construct( // Expose the result of construct through the GraspConstructionResult<int> contract.
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
             double alpha, // Receive the alpha through the double contract.
@@ -924,7 +924,7 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
         } // End Construct after resolving its result or failure path.
     } // End the fixture scope for SequenceConstructionProcedure.
 
-    private sealed class NoOpLocalSearchProcedure :
+    private sealed class NoOpLocalSearchProcedure : // Keep the fixture inputs and operations supplied by NoOpLocalSearchProcedure together.
         ILocalSearchProcedure<int> // Provide the ILocalSearchProcedure<int> contract through this implementation.
     { // Keep scenario setup and checks for NoOpLocalSearchProcedure together.
         public LocalSearchProcedureResult Improve( // Run the local improvement and report its result through the shared procedure contract.
@@ -944,23 +944,23 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
         } // End Improve after resolving its result or failure path.
     } // End the fixture scope for NoOpLocalSearchProcedure.
 
-    private sealed class FixedRandomSource :
+    private sealed class FixedRandomSource : // Keep the fixture inputs and operations supplied by FixedRandomSource together.
         IRandomSource // Provide the IRandomSource contract through this implementation.
     { // Keep scenario setup and checks for FixedRandomSource together.
         public ulong Seed => 1UL; // Expose the seed through this member.
 
-        public ulong NextUInt64() => 0UL;
+        public ulong NextUInt64() => 0UL; // Return a fixed unsigned draw to make this fixture deterministic.
 
-        public double NextDouble() => 0.0;
+        public double NextDouble() => 0.0; // Expose the result of next double through the double contract.
 
-        public int NextInt32(int exclusiveMax) => 0;
+        public int NextInt32(int exclusiveMax) => 0; // Return the first eligible index for this deterministic fixture.
 
         public int NextInt32( // Implement the integer draw contract used by the controlled random fixture.
             int inclusiveMin, // Receive the inclusive min through the int contract.
             int exclusiveMax) => // Receive the exclusive max through the int contract.
             inclusiveMin; // Produce the result of NextInt32 from this expression.
 
-        public void Fill(Span<byte> buffer) =>
+        public void Fill(Span<byte> buffer) => // Perform fill using the supplied inputs.
             buffer.Clear(); // Discard the previous contents before this storage is reused.
     } // End the fixture scope for FixedRandomSource.
 } // End the fixture scope for GraspPathRelinkingTests.

@@ -5,7 +5,7 @@ namespace MetaheuristicsPlatform.Algorithms.CrossEntropy; // Keep the following 
 /// <summary>
 /// Parameters of the diagonal-normal continuous Cross-Entropy Method.
 /// </summary>
-public sealed class ContinuousCrossEntropyParameters : IMetaheuristicParameters
+public sealed class ContinuousCrossEntropyParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through ContinuousCrossEntropyParameters.
 { // Keep the implementation and owned state for ContinuousCrossEntropyParameters within this type.
     /// <summary>Number of sampled candidates per complete CE iteration.</summary>
     public int SampleCount { get; init; } = 100; // Number of sampled candidates per complete CE iteration.
@@ -56,8 +56,8 @@ public sealed class ContinuousCrossEntropyParameters : IMetaheuristicParameters
         } // Continue into the operation only when the guard permits it.
 
         if (!double.IsFinite(EliteFraction) || // Reject the invalid input or state before the remaining operation can use it.
-            EliteFraction <= 0.0 ||
-            EliteFraction >= 1.0)
+            EliteFraction <= 0.0 || // Allow this condition as an alternative to the preceding predicate.
+            EliteFraction >= 1.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException(nameof(EliteFraction)); // Stop this path and report the exception instead of returning a partial result.
         } // Keep the validation failure inside the guard condition.
@@ -68,42 +68,42 @@ public sealed class ContinuousCrossEntropyParameters : IMetaheuristicParameters
         } // Continue into the operation only when the guard permits it.
 
         if (!double.IsFinite(MeanSmoothing) || // Reject the invalid input or state before the remaining operation can use it.
-            MeanSmoothing <= 0.0 ||
-            MeanSmoothing > 1.0)
+            MeanSmoothing <= 0.0 || // Allow this condition as an alternative to the preceding predicate.
+            MeanSmoothing > 1.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException(nameof(MeanSmoothing)); // Stop this path and report the exception instead of returning a partial result.
         } // Keep the validation failure inside the guard condition.
 
         if (!double.IsFinite(StandardDeviationSmoothingBase) || // Reject the invalid input or state before the remaining operation can use it.
-            StandardDeviationSmoothingBase <= 0.0 ||
-            StandardDeviationSmoothingBase >= 1.0)
+            StandardDeviationSmoothingBase <= 0.0 || // Allow this condition as an alternative to the preceding predicate.
+            StandardDeviationSmoothingBase >= 1.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(StandardDeviationSmoothingBase)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
         if (!double.IsFinite(DynamicSmoothingExponent) || // Reject the invalid input or state before the remaining operation can use it.
-            DynamicSmoothingExponent <= 0.0)
+            DynamicSmoothingExponent <= 0.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(DynamicSmoothingExponent)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
         if (!double.IsFinite(InitialStandardDeviationScale) || // Reject the invalid input or state before the remaining operation can use it.
-            InitialStandardDeviationScale <= 0.0)
+            InitialStandardDeviationScale <= 0.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(InitialStandardDeviationScale)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
         if (!double.IsFinite(MinimumStandardDeviation) || // Reject the invalid input or state before the remaining operation can use it.
-            MinimumStandardDeviation <= 0.0)
+            MinimumStandardDeviation <= 0.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(MinimumStandardDeviation)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
-        if (InitialMean is not null)
+        if (InitialMean is not null) // Use the completed condition to select whether this branch may proceed.
         { // Use the optional input only after verifying that it was supplied.
             for (int i = 0; i < InitialMean.Length; i++) // Visit each element of InitialMean in index order.
             { // Process the current item selected by the i index.
@@ -111,7 +111,7 @@ public sealed class ContinuousCrossEntropyParameters : IMetaheuristicParameters
                 { // Reject values that fail the numeric validity check before further arithmetic.
                     throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                         nameof(InitialMean), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
-                        $"InitialMean[{i}] must be finite.");
+                        $"InitialMean[{i}] must be finite."); // Report the diagnostic that identifies why this path cannot proceed.
                 } // Keep the validation failure inside the guard condition.
             } // Finish the current indexed update before advancing i.
         } // Rejoin the common path after processing the available optional input.

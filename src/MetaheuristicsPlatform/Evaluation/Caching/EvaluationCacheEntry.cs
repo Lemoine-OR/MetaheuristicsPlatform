@@ -3,7 +3,7 @@ namespace MetaheuristicsPlatform.Evaluation.Caching; // Keep the following types
 /// <summary>
 /// Complete cache-owned outcome of one problem evaluation.
 /// </summary>
-public readonly record struct EvaluationCacheEntry<TCandidate, TSolution>(
+public readonly record struct EvaluationCacheEntry<TCandidate, TSolution>( // Keep the supplied values together in the EvaluationCacheEntry record.
     double Fitness, // Receive the fitness through the double contract.
     TSolution SolutionSnapshot, // Receive the solution snapshot through the TSolution contract.
     TCandidate CandidateSnapshot, // Receive the candidate snapshot through the TCandidate contract.

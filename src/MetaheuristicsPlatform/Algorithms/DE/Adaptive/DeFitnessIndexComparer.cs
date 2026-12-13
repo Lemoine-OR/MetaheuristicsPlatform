@@ -7,13 +7,13 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Keep adaptive differ
 /// Deterministic current-fitness index comparer for p-best ranking.
 /// Ties are broken by population index.
 /// </summary>
-internal sealed class DeFitnessIndexComparer :
+internal sealed class DeFitnessIndexComparer : // Keep the state and operations for DeFitnessIndexComparer together.
     IComparer<int> // Provide the IComparer<int> contract through this implementation.
 { // Keep the implementation and owned state for DeFitnessIndexComparer within this type.
     private readonly DePopulationBuffers _population; // Keep the population as state owned by this type.
     private readonly OptimizationSense _sense; // Keep the sense as state owned by this type.
 
-    internal DeFitnessIndexComparer(
+    internal DeFitnessIndexComparer( // Initialize a DeFitnessIndexComparer with the state supplied by its caller.
         DePopulationBuffers population, // Use the parent population supplied by the caller.
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     { // Establish the initial state of DeFitnessIndexComparer.
@@ -25,7 +25,7 @@ internal sealed class DeFitnessIndexComparer :
         _sense = sense; // Update the objective direction for the current search step.
     } // Complete DeFitnessIndexComparer construction after its initialization steps.
 
-    public int Compare(
+    public int Compare( // Expose the result of compare through the int contract.
         int left, // Receive the left through the int contract.
         int right) // Receive the right through the int contract.
     { // Prepare the local state needed to produce the result of Compare.

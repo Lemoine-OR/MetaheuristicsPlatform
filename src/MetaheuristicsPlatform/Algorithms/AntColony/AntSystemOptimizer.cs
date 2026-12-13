@@ -12,7 +12,7 @@ namespace MetaheuristicsPlatform.Algorithms.AntColony; // Keep the following typ
 /// transitions. After every complete colony iteration, pheromone evaporates and every
 /// ant contributes through the configured deposit policy.
 /// </summary>
-public sealed class AntSystemOptimizer<
+public sealed class AntSystemOptimizer< // Keep the state and operations for AntSystemOptimizer together.
     TSolution, // Keep the implementation generic over TSolution.
     TComponent, // Keep the implementation generic over TComponent.
     TPheromoneKey, // Keep the implementation generic over TPheromoneKey.
@@ -50,7 +50,7 @@ public sealed class AntSystemOptimizer<
                 TComponent, // Bind AntSystemConstructionEngine's generic slot 2 to TComponent.
                 TPheromoneKey, // Bind AntSystemConstructionEngine's generic slot 3 to TPheromoneKey.
                 TEnumerator>( // Bind AntSystemConstructionEngine's generic slot 4 to TEnumerator.
-                constructionModel ??
+                constructionModel ?? // Use the fallback when the preferred value is absent.
                 throw new ArgumentNullException(nameof(constructionModel))); // Supply the fallback when the preferred value is unavailable.
 
         _depositPolicy = // Set the deposit policy for later work on this path.
@@ -250,10 +250,10 @@ public sealed class AntSystemOptimizer<
                         problem); // Pass the problem definition to GetDeposit.
 
                 if (!double.IsFinite(deposit) || // Reject the invalid input or state before the remaining operation can use it.
-                    deposit < 0.0)
+                    deposit < 0.0) // Allow this final alternative to satisfy the branch condition.
                 { // Reject values that fail the numeric validity check before further arithmetic.
                     throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                        $"Ant System deposit policy '{_depositPolicy.Id}' returned an invalid deposit.");
+                        $"Ant System deposit policy '{_depositPolicy.Id}' returned an invalid deposit."); // Report the diagnostic that identifies why this path cannot proceed.
                 } // Keep the validation failure inside the guard condition.
 
                 foreach (TPheromoneKey key in completed.PheromoneKeys) // Process each key from the supplied sequence.
@@ -294,7 +294,7 @@ public sealed class AntSystemOptimizer<
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
     } // End the run after its result or stopping path has been resolved.
 
-    private sealed record CompletedAnt(
+    private sealed record CompletedAnt( // Keep the supplied values together in the CompletedAnt record.
         TSolution Solution, // Receive the solution through the TSolution contract.
         IReadOnlyList<TPheromoneKey> PheromoneKeys, // Receive the pheromone keys through the IReadOnlyList<TPheromoneKey> contract.
         double Objective); // Receive the objective through the double contract.

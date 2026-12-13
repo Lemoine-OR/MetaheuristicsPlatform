@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Keep adaptive differ
 /// the newly added vector, the archive remains unchanged; otherwise the selected
 /// existing slot is replaced.
 /// </summary>
-public sealed class DeExternalArchive :
+public sealed class DeExternalArchive : // Keep the state and operations for DeExternalArchive together.
     IDeExternalArchive // Provide the IDeExternalArchive contract through this implementation.
 { // Keep the implementation and owned state for DeExternalArchive within this type.
     private readonly double[] _storage; // Keep the storage as state owned by this type.
@@ -41,7 +41,7 @@ public sealed class DeExternalArchive :
 
         _storage = // Replace the storage with the value returned by AllocateUninitializedArray.
             GC.AllocateUninitializedArray<double>( // Use the result of AllocateUninitializedArray to refresh the storage.
-                checked(
+                checked( // Require overflow to be detected during the following calculation.
                     capacity * // Use the capacity as a factor in the product.
                     dimension)); // Use the number of decision coordinates in the multiplicative term.
     } // Complete DeExternalArchive construction after its initialization steps.
@@ -118,14 +118,14 @@ public sealed class DeExternalArchive :
     /// Randomly removes owned archive vectors until Count is at most maxCount.
     /// Storage capacity is unchanged.
     /// </summary>
-    public void TrimToCount(
+    public void TrimToCount( // Perform trim to count using the supplied inputs.
         int maxCount, // Use the caller's max count to scope this operation.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Limit intermediate state for TrimToCount to the current operation.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         if (maxCount < 0 || // Reject the invalid input or state before the remaining operation can use it.
-            maxCount > Capacity)
+            maxCount > Capacity) // Allow this final alternative to satisfy the branch condition.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(maxCount)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
@@ -142,7 +142,7 @@ public sealed class DeExternalArchive :
 
             if (removedIndex != lastIndex) // Handle the case where the compared values differ.
             { // Keep the work that depends on this condition within the guarded path.
-                GetSlotReadOnly(lastIndex)
+                GetSlotReadOnly(lastIndex) // Supply the final input to GetSlotReadOnly before using its outcome.
                     .CopyTo( // Read or invoke the copy to member on the value produced above.
                         GetSlot(removedIndex)); // Write the copied values into this destination while preserving source order.
             } // Rejoin the enclosing operation after handling this condition.
@@ -177,16 +177,16 @@ public sealed class DeExternalArchive :
             random.NextInt32( // Select an integer index using the supplied random stream and bounds.
                 _count); // Set the exclusive upper endpoint of the integer draw.
 
-        GetSlotReadOnly(index)
+        GetSlotReadOnly(index) // Supply the final input to GetSlotReadOnly before using its outcome.
             .CopyTo(destination); // Read or invoke the copy to member on the value produced above.
     } // Finish the transfer before its destination is used by subsequent operations.
 
-    private Span<double> GetSlot(int index) =>
+    private Span<double> GetSlot(int index) => // Expose the result of get slot through the Span<double> contract.
         _storage.AsSpan( // Produce the result of GetSlot from this expression.
             index * Dimension, // Use the scaled result as input 1 to AsSpan.
             Dimension); // Supply Dimension as input 2 to AsSpan.
 
-    private ReadOnlySpan<double> GetSlotReadOnly(int index) =>
+    private ReadOnlySpan<double> GetSlotReadOnly(int index) => // Expose the result of get slot read only through the ReadOnlySpan<double> contract.
         _storage.AsSpan( // Produce the result of GetSlotReadOnly from this expression.
             index * Dimension, // Use the scaled result as input 1 to AsSpan.
             Dimension); // Supply Dimension as input 2 to AsSpan.

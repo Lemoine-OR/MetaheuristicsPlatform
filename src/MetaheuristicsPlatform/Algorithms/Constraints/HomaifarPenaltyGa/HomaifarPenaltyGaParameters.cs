@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.Constraints.HomaifarPenaltyGa; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Constraints.HomaifarPenaltyGa namespace.
 
 /// <summary>Defines the settings passed to the Homaifar Penalty Ga implementation.</summary>
-public sealed class HomaifarPenaltyGaParameters : IMetaheuristicParameters
+public sealed class HomaifarPenaltyGaParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through HomaifarPenaltyGaParameters.
 { // Keep the implementation and owned state for HomaifarPenaltyGaParameters within this type.
     /// <summary>Gets the configured population size for the search.</summary>
     public int PopulationSize { get; init; } = 60; // Pass the configured population budget to the algorithm.

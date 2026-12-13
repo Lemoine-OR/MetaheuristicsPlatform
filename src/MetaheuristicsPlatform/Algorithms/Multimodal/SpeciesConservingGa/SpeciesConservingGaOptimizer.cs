@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.Multimodal.SpeciesConservingGa; // K
 
 /// <summary>Implements Species Conserving Genetic Algorithm for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous multimodal optimization</remarks>
-public sealed class SpeciesConservingGaOptimizer :
+public sealed class SpeciesConservingGaOptimizer : // Keep the state and operations for SpeciesConservingGaOptimizer together.
     IMultimodalOptimizer<SpeciesConservingGaParameters> // Provide the IMultimodalOptimizer<SpeciesConservingGaParameters> contract through this implementation.
 { // Keep the implementation and owned state for SpeciesConservingGaOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -130,7 +130,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         seed); // Pass the seed controlling the stochastic sequence to MultimodalOptimizationResult.
 } // End the run after its result or stopping path has been resolved.
 
-    private static List<MultimodalCandidate> ConserveSpeciesSeeds(
+    private static List<MultimodalCandidate> ConserveSpeciesSeeds( // Expose the result of conserve species seeds through the List<MultimodalCandidate> contract.
         IEnumerable<MultimodalCandidate> candidates, // Receive the candidates through the IEnumerable<MultimodalCandidate> contract.
         int populationSize, // Use the number of active candidates rather than the allocated population capacity.
         double speciesRadius, // Receive the species radius through the double contract.
@@ -152,8 +152,8 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
             seeds.Take(populationSize)); // Use the value computed by Take as an input to AddRange.
 
         foreach (MultimodalCandidate candidate in // Process each candidate from the supplied sequence.
-            pool.OrderBy(item =>
-                MultimodalToolkit.Key(
+            pool.OrderBy(item => // Provide the callback evaluated by the enclosing operation.
+                MultimodalToolkit.Key( // Supply the final input to Key before using its outcome.
                     item.Objective, // Use item's objective as an input to Key.
                     sense))) // Pass the objective direction to Key.
         { // Handle the current candidate from the input sequence.
@@ -167,7 +167,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         return selected; // Pass the resulting selected back to the caller.
     } // End ConserveSpeciesSeeds after resolving its result or failure path.
 
-    private static List<MultimodalCandidate> FindSpeciesSeeds(
+    private static List<MultimodalCandidate> FindSpeciesSeeds( // Expose the result of find species seeds through the List<MultimodalCandidate> contract.
         IReadOnlyList<MultimodalCandidate> population, // Use the parent population supplied by the caller.
         double speciesRadius, // Receive the species radius through the double contract.
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
@@ -175,8 +175,8 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         List<MultimodalCandidate> seeds = new(); // Keep the seeds local to the operation that uses it below.
 
         foreach (MultimodalCandidate candidate in // Process each candidate from the supplied sequence.
-            population.OrderBy(item =>
-                MultimodalToolkit.Key(
+            population.OrderBy(item => // Provide the callback evaluated by the enclosing operation.
+                MultimodalToolkit.Key( // Supply the final input to Key before using its outcome.
                     item.Objective, // Use item's objective as an input to Key.
                     sense))) // Pass the objective direction to Key.
         { // Handle the current candidate from the input sequence.

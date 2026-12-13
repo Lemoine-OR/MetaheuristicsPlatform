@@ -12,7 +12,7 @@ namespace MetaheuristicsPlatform.Algorithms.Acceptance; // Keep the following ty
 /// <param name="DeltaEvaluations">Number of evaluations attributed to the delta path.</param>
 /// <param name="FullEvaluations">Number of evaluations attributed to the full evaluation path.</param>
 /// <param name="ConsecutiveSamplingFailures">Number of successive neighborhood samples that supplied no move.</param>
-public readonly record struct RecordToRecordTravelState(
+public readonly record struct RecordToRecordTravelState( // Keep the supplied values together in the RecordToRecordTravelState record.
     double CurrentObjective, // Objective of the current search state.
     double RecordObjective, // Objective record used by record-to-record acceptance.
     double Deviation, // Allowed deviation from the record objective.

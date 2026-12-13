@@ -7,7 +7,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies; // Keep the followin
 /// Toroidal two-dimensional Von Neumann neighborhood:
 /// north, south, east and west.
 /// </summary>
-public sealed class ToroidalVonNeumannTopology : IPsoTopology
+public sealed class ToroidalVonNeumannTopology : IPsoTopology // Provide the IPsoTopology contract through ToroidalVonNeumannTopology.
 { // Keep the implementation and owned state for ToroidalVonNeumannTopology within this type.
     /// <summary>Creates the communication topology with the supplied structure.</summary>
     /// <param name="rows">Number of rows in the toroidal grid.</param>
@@ -64,7 +64,7 @@ public sealed class ToroidalVonNeumannTopology : IPsoTopology
         ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
-        (int rows, int columns) = ResolveDimensions(context.SwarmSize);
+        (int rows, int columns) = ResolveDimensions(context.SwarmSize); // Store the updated value for later work in this operation.
 
         var builder = new UndirectedGraphBuilder(context.SwarmSize); // Keep the builder local to the operation that uses it below.
 
@@ -96,7 +96,7 @@ public sealed class ToroidalVonNeumannTopology : IPsoTopology
         return builder.Build(); // Return the result produced by Build directly to the caller.
     } // Finish construction before returning the requested component or value.
 
-    private (int Rows, int Columns) ResolveDimensions(int swarmSize)
+    private (int Rows, int Columns) ResolveDimensions(int swarmSize) // Expose the result of resolve dimensions through the (int Rows, int Columns) contract.
     { // Resolve the requested value from the available inputs and state.
         if (Rows.HasValue && Columns.HasValue) // Require all the stated predicates before taking this branch.
         { // Keep the work that depends on this condition within the guarded path.
@@ -106,10 +106,10 @@ public sealed class ToroidalVonNeumannTopology : IPsoTopology
                     "rows * columns must equal swarm size."); // Supply this fixed value at argument 1 of ArgumentException.
             } // Continue into the operation only when the guard permits it.
 
-            return (Rows.Value, Columns.Value);
+            return (Rows.Value, Columns.Value); // Return the result of this expression to the caller.
         } // Rejoin the enclosing operation after handling this condition.
 
-        if (Rows.HasValue)
+        if (Rows.HasValue) // Use the completed condition to select whether this branch may proceed.
         { // Keep the work that depends on this condition within the guarded path.
             if (swarmSize % Rows.Value != 0) // Reject the invalid input or state before the remaining operation can use it.
             { // Stop at the input or state boundary when the preceding guard fails.
@@ -117,10 +117,10 @@ public sealed class ToroidalVonNeumannTopology : IPsoTopology
                     "Swarm size must be divisible by rows."); // Supply this fixed value at argument 1 of ArgumentException.
             } // Continue into the operation only when the guard permits it.
 
-            return (Rows.Value, swarmSize / Rows.Value);
+            return (Rows.Value, swarmSize / Rows.Value); // Return the result of this expression to the caller.
         } // Rejoin the enclosing operation after handling this condition.
 
-        if (Columns.HasValue)
+        if (Columns.HasValue) // Use the completed condition to select whether this branch may proceed.
         { // Keep the work that depends on this condition within the guarded path.
             if (swarmSize % Columns.Value != 0) // Reject the invalid input or state before the remaining operation can use it.
             { // Stop at the input or state boundary when the preceding guard fails.
@@ -128,7 +128,7 @@ public sealed class ToroidalVonNeumannTopology : IPsoTopology
                     "Swarm size must be divisible by columns."); // Supply this fixed value at argument 1 of ArgumentException.
             } // Continue into the operation only when the guard permits it.
 
-            return (swarmSize / Columns.Value, Columns.Value);
+            return (swarmSize / Columns.Value, Columns.Value); // Return the result of this expression to the caller.
         } // Rejoin the enclosing operation after handling this condition.
 
         int rows = (int)Math.Floor(Math.Sqrt(swarmSize)); // Keep the rows local to the operation that uses it below.
@@ -138,13 +138,13 @@ public sealed class ToroidalVonNeumannTopology : IPsoTopology
             rows--; // Reduce the rows after the current step.
         } // Return to the condition before attempting another pass.
 
-        return (rows, swarmSize / rows);
+        return (rows, swarmSize / rows); // Return the result of this expression to the caller.
     } // End the lookup after resolving the requested value or its failure path.
 
-    private static int Index(int row, int column, int columns) =>
+    private static int Index(int row, int column, int columns) => // Expose the result of index through the int contract.
         (row * columns) + column; // Produce the result of Index from this expression.
 
-    private static int Mod(int value, int modulus)
+    private static int Mod(int value, int modulus) // Expose the result of mod through the int contract.
     { // Prepare the local state needed to produce the result of Mod.
         int result = value % modulus; // Keep the result local to the operation that uses it below.
         return result < 0 ? result + modulus : result; // Choose the caller-visible result according to the condition below.

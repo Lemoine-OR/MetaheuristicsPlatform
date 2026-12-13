@@ -12,7 +12,7 @@ namespace MetaheuristicsPlatform.Algorithms.SA; // Keep the following types in t
 /// under the theorem's communication assumptions.
 /// DOI: 10.1287/moor.13.2.311.
 /// </remarks>
-public sealed class HajekLogarithmicCoolingSchedule :
+public sealed class HajekLogarithmicCoolingSchedule : // Keep the state and operations for HajekLogarithmicCoolingSchedule together.
     ISimulatedAnnealingCoolingSchedule // Provide the ISimulatedAnnealingCoolingSchedule contract through this implementation.
 { // Keep the implementation and owned state for HajekLogarithmicCoolingSchedule within this type.
     /// <summary>Gets the stable identifier of the cooling schedule.</summary>

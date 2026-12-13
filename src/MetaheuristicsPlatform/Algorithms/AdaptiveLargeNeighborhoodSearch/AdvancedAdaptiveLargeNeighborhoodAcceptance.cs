@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.AdaptiveLargeNeighborhoodSearch; // 
 /// <summary>
 /// Adapts a trajectory acceptance policy to the LNS/ALNS acceptance contract.
 /// </summary>
-public sealed class TrajectoryAcceptanceLargeNeighborhoodAdapter :
+public sealed class TrajectoryAcceptanceLargeNeighborhoodAdapter : // Keep the state and operations for TrajectoryAcceptanceLargeNeighborhoodAdapter together.
     ILargeNeighborhoodAcceptancePolicy // Provide the ILargeNeighborhoodAcceptancePolicy contract through this implementation.
 { // Keep the implementation and owned state for TrajectoryAcceptanceLargeNeighborhoodAdapter within this type.
     private readonly ITrajectoryAcceptancePolicy _policy; // Keep the policy as state owned by this type.

@@ -3,7 +3,7 @@ namespace MetaheuristicsPlatform.Callbacks; // Keep the following types in the M
 /// <summary>
 /// One lightweight point in an optional convergence trace.
 /// </summary>
-public readonly record struct ConvergencePoint(
+public readonly record struct ConvergencePoint( // Keep the supplied values together in the ConvergencePoint record.
     OptimizationEventKind EventKind, // Receive the event kind through the OptimizationEventKind contract.
     long Iteration, // Receive the iteration through the long contract.
     long Evaluations, // Receive the evaluations through the long contract.

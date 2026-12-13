@@ -1,7 +1,7 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 namespace MetaheuristicsPlatform.Algorithms.Constraints.EpsilonConstrainedDe; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Constraints.EpsilonConstrainedDe namespace.
 /// <summary>Defines the settings passed to the Epsilon Constrained De implementation.</summary>
-public sealed class EpsilonConstrainedDeParameters : IMetaheuristicParameters
+public sealed class EpsilonConstrainedDeParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through EpsilonConstrainedDeParameters.
 { // Keep the implementation and owned state for EpsilonConstrainedDeParameters within this type.
     /// <summary>Configured population size for the search.</summary>
     public int PopulationSize { get; init; }=80; // Configured population size for the search.

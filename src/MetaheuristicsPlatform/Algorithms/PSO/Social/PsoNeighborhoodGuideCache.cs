@@ -7,9 +7,9 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Social; // Keep the following ty
 /// <summary>
 /// Precomputes the best informer used by canonical PSO.
 /// </summary>
-internal static class PsoNeighborhoodGuideCache
+internal static class PsoNeighborhoodGuideCache // Keep the state and operations for PsoNeighborhoodGuideCache together.
 { // Keep the implementation and owned state for PsoNeighborhoodGuideCache within this type.
-    internal static void Fill(
+    internal static void Fill( // Perform fill using the supplied inputs.
         int[] guides, // Receive the guides through the int[] contract.
         PsoSocialContext context, // Use the context carrying run state and services supplied by the caller.
         IPsoTopology topology, // Receive the topology through the IPsoTopology contract.
@@ -23,7 +23,7 @@ internal static class PsoNeighborhoodGuideCache
                 nameof(guides)); // Use the value computed by nameof as an input to ArgumentException.
         } // Continue into the operation only when the guard permits it.
 
-        if (topology is FullyConnectedTopology)
+        if (topology is FullyConnectedTopology) // Finish evaluating the condition before choosing the permitted path.
         { // Keep the work that depends on this condition within the guarded path.
             int globalBest = 0; // Initialize the global best solution before accumulating contributions.
             double globalBestFitness = // Keep the global best fitness local to the operation that uses it below.

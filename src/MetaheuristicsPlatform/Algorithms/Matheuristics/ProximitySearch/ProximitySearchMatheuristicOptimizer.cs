@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.Matheuristics.ProximitySearch; // Ke
 
 /// <summary>Implements Proximity Search for the platform.</summary>
 /// <remarks>Catalog applicability: 0-1 mixed-integer optimization with an incumbent and exact solver supporting objective cutoffs.</remarks>
-public sealed class ProximitySearchMatheuristicOptimizer :
+public sealed class ProximitySearchMatheuristicOptimizer : // Keep the state and operations for ProximitySearchMatheuristicOptimizer together.
     IExactRepairMatheuristicOptimizer<ProximitySearchMatheuristicParameters> // Provide the IExactRepairMatheuristicOptimizer<ProximitySearchMatheuristicParameters> contract through this implementation.
 { // Keep the implementation and owned state for ProximitySearchMatheuristicOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -67,7 +67,7 @@ public sealed class ProximitySearchMatheuristicOptimizer :
         int relaxationSolves = 0; // Keep the relaxation solves local to the operation that uses it below.
         List<string> trace = new(parameters.MaximumIterations); // Reserve room for the recorded action trace using the configured iteration limit.
 
-        int iteration;
+        int iteration; // Reserve the local iteration for the value established below.
         for (iteration = 0; iteration < parameters.MaximumIterations; iteration++) // Index this pass using the configured iteration limit as its boundary.
         { // Enter the local work for Optimize.
             ExactRepairRequest request = // Keep the request local to the operation that uses it below.
@@ -109,7 +109,7 @@ public sealed class ProximitySearchMatheuristicOptimizer :
             seed); // Pass the seed controlling the stochastic sequence to Result.
     } // End the run after its result or stopping path has been resolved.
 
-    private static ExactRepairRequest BuildProximityRequest(
+    private static ExactRepairRequest BuildProximityRequest( // Expose the result of build proximity request through the ExactRepairRequest contract.
         MatheuristicPoint incumbent, // Use the incumbent solution supplied by the caller.
         OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         double minimumImprovement, // Receive the minimum improvement through the double contract.

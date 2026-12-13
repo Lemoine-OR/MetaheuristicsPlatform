@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.ScatterSearch; // Keep the following
 /// Canonical simple subset generation: all unordered pairs containing at least
 /// one reference point that is new since the preceding subset-generation round.
 /// </summary>
-public sealed class PairwiseNewScatterSearchSubsetGenerationMethod<TSolution> :
+public sealed class PairwiseNewScatterSearchSubsetGenerationMethod<TSolution> : // Keep the state and operations for PairwiseNewScatterSearchSubsetGenerationMethod together.
     IScatterSearchSubsetGenerationMethod<TSolution> // Provide the IScatterSearchSubsetGenerationMethod<TSolution> contract through this implementation.
 { // Keep the implementation and owned state for PairwiseNewScatterSearchSubsetGenerationMethod within this type.
     /// <summary>Generates subsets from the current reference set.</summary>
@@ -34,7 +34,7 @@ public sealed class PairwiseNewScatterSearchSubsetGenerationMethod<TSolution> :
                         { // List the values in the order expected by the receiving operation.
                             referenceSet[i], // Set entry 0 in the ordered data supplied by this initializer.
                             referenceSet[j] // Set entry 1 in the ordered data supplied by this initializer.
-                        }));
+                        })); // Apply Add at this point before continuing.
             } // Finish the current indexed update before advancing j.
         } // Finish the current indexed update before advancing i.
 

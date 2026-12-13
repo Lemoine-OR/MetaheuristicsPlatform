@@ -18,7 +18,7 @@ function Read-Utf8([string]$Relative) { # Resolve an input relative to the confi
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 } # Return to the caller after decoding the requested file.
 
-function Require-Contains(
+function Require-Contains( # Declare the inputs for the Require-Contains helper.
     [string]$Relative,
     [string[]]$Markers) {
 
@@ -123,13 +123,13 @@ if ($implemented.Count -ne 3) { # Check the number of matching entries before us
     throw "Threshold Accepting validation: expected 3 executable monotone threshold schedules." # Fail when the result count does not meet the contract.
 } # Continue only with the expected number of matches.
 
-if ($deferred.Count -ne 1 -or
+if ($deferred.Count -ne 1 -or # Choose this case from the comparison with the expected value.
     [string]$deferred[0].id -ne "ta.acceptance.old-bachelor") { # Allow this alternative to satisfy the check.
     throw "Threshold Accepting validation: Old Bachelor Acceptance must remain the single reviewed/deferred non-monotone controller." # Fail when the result count does not meet the contract.
 } # Continue only with the expected number of matches.
 
 foreach ($entry in $implemented) { # Process the current catalog entry before advancing the input collection.
-    if ([string]$entry.formulaMode -ne "math" -or
+    if ([string]$entry.formulaMode -ne "math" -or # Choose this case from the comparison with the expected value.
         [string]::IsNullOrWhiteSpace([string]$entry.formula)) { # Run the IsNullOrWhiteSpace operation using the supplied arguments.
         throw "Threshold Accepting validation: implemented schedule '$($entry.id)' lacks mathematics." # Stop before proceeding with invalid or incomplete inputs.
     } # Continue only if this validation guard passes.

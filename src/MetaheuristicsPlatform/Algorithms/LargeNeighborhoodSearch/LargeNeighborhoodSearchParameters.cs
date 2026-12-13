@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.LargeNeighborhoodSearch; // Keep the following types in the MetaheuristicsPlatform.Algorithms.LargeNeighborhoodSearch namespace.
 
 /// <summary>Parameters of the generic Large Neighborhood Search foundation.</summary>
-public sealed class LargeNeighborhoodSearchParameters : IMetaheuristicParameters
+public sealed class LargeNeighborhoodSearchParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through LargeNeighborhoodSearchParameters.
 { // Keep the implementation and owned state for LargeNeighborhoodSearchParameters within this type.
     /// <summary>
     /// Domain-defined destruction size passed unchanged to the destroy operator.

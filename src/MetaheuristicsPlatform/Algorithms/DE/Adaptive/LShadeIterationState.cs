@@ -11,7 +11,7 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Keep adaptive differ
 /// <param name="MemoryPosition">Current index in the adaptation memory.</param>
 /// <param name="FunctionEvaluations">Number of objective evaluations recorded so far.</param>
 /// <param name="MaximumFunctionEvaluations">Objective-evaluation budget supplied to the schedule.</param>
-public readonly record struct LShadeIterationState(
+public readonly record struct LShadeIterationState( // Keep the supplied values together in the LShadeIterationState record.
     int InitialPopulationSize, // Population size at initialization.
     int ActivePopulationSize, // Number of active candidates at the checkpoint.
     int MinimumPopulationSize, // Lower population-size bound used by the schedule.

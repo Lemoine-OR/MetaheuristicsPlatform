@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.Matheuristics.KernelPump; // Keep th
 
 /// <summary>Implements Kernel Pump for the platform.</summary>
 /// <remarks>Catalog applicability: Generic MILP feasibility search with binary variables, relaxation values/reduced costs and restricted pump subproblems.</remarks>
-public sealed class KernelPumpMatheuristicOptimizer :
+public sealed class KernelPumpMatheuristicOptimizer : // Keep the state and operations for KernelPumpMatheuristicOptimizer together.
     IExactRepairMatheuristicOptimizer<KernelPumpMatheuristicParameters> // Provide the IExactRepairMatheuristicOptimizer<KernelPumpMatheuristicParameters> contract through this implementation.
 { // Keep the implementation and owned state for KernelPumpMatheuristicOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -108,7 +108,7 @@ public sealed class KernelPumpMatheuristicOptimizer :
                         domain, // Supply domain as input 1 to RoundRelaxation.
                         currentRelaxation); // Supply currentRelaxation as input 2 to RoundRelaxation.
 
-                if (target.IsIntegerFeasible)
+                if (target.IsIntegerFeasible) // Use the completed condition to select whether this branch may proceed.
                 { // Keep the work that depends on this condition within the guarded path.
                     if (ExactRepairToolkit.Better( // Use the predicate's outcome to decide whether to enter the guarded work.
                             target, // Pass the target candidate index to Better.
@@ -167,7 +167,7 @@ public sealed class KernelPumpMatheuristicOptimizer :
 
         trace.Add("kernel-pump-exact-finish"); // Retain the supplied entry in the destination collection.
 
-        if (exactFinish.HasSolution)
+        if (exactFinish.HasSolution) // Use the completed condition to select whether this branch may proceed.
         { // Keep the work that depends on this condition within the guarded path.
             MatheuristicPoint candidate = // Keep the candidate local to the operation that uses it below.
                 exactFinish.Point ?? // Provide the initial value for the candidate.
@@ -187,7 +187,7 @@ public sealed class KernelPumpMatheuristicOptimizer :
             seed); // Pass the seed controlling the stochastic sequence to Result.
     } // End the run after its result or stopping path has been resolved.
 
-    private static List<int[]> BuildKernelPumpBuckets(
+    private static List<int[]> BuildKernelPumpBuckets( // Expose the result of build kernel pump buckets through the List<int[]> contract.
         IExactRepairMatheuristicDomain domain, // Receive the domain through the IExactRepairMatheuristicDomain contract.
         MatheuristicPoint relaxation, // Receive the relaxation through the MatheuristicPoint contract.
         int bucketCount, // Use the caller's bucket count to scope this operation.
@@ -206,7 +206,7 @@ public sealed class KernelPumpMatheuristicOptimizer :
                                 MidpointRounding.AwayFromZero))) // Use MidpointRounding's away from zero as an input to Round.
                 .ThenBy( // Apply the stated ordering key to the sequence.
                     index => // Supply a callback that the enclosing operation invokes with its current input.
-                        relaxation.ReducedCosts.Count ==
+                        relaxation.ReducedCosts.Count == // Evaluate the comparison used by this decision.
                             domain.VariableKinds.Count // Compare the preceding value against this reference.
                             ? relaxation.ReducedCosts[index] // Use this value when the preceding condition holds.
                             : 0.0) // Use this alternative when the preceding condition fails.

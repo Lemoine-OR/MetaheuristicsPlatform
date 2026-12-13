@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.Multimodal.BiobjectiveMultimodalEa; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multimodal.BiobjectiveMultimodalEa namespace.
 
 /// <summary>Defines the settings passed to the Biobjective Multimodal Ea implementation.</summary>
-public sealed class BiobjectiveMultimodalEaParameters : IMetaheuristicParameters
+public sealed class BiobjectiveMultimodalEaParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through BiobjectiveMultimodalEaParameters.
 { // Keep the implementation and owned state for BiobjectiveMultimodalEaParameters within this type.
     /// <summary>Gets the configured population size for the search.</summary>
     public int PopulationSize { get; init; } = 80; // Pass the configured population budget to the algorithm.
@@ -38,7 +38,7 @@ public sealed class BiobjectiveMultimodalEaParameters : IMetaheuristicParameters
             MutationProbability > 1.0) // Reject mutation probabilities above the upper endpoint of the unit interval.
             throw new ArgumentOutOfRangeException(nameof(MutationProbability)); // Stop this path and report the exception instead of returning a partial result.
         if (!double.IsFinite(DistributionIndex) || // Reject the invalid input or state before the remaining operation can use it.
-            DistributionIndex <= 0.0)
+            DistributionIndex <= 0.0) // Reject a nonpositive distribution index before using it in variation.
             throw new ArgumentOutOfRangeException(nameof(DistributionIndex)); // Stop this path and report the exception instead of returning a partial result.
         if (!double.IsFinite(NicheRadius) || NicheRadius <= 0.0) // Reject the invalid input or state before the remaining operation can use it.
             throw new ArgumentOutOfRangeException(nameof(NicheRadius)); // Stop this path and report the exception instead of returning a partial result.

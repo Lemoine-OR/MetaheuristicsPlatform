@@ -32,7 +32,7 @@ public class GlobalBestHarmonySearchBenchmarks // Keep the benchmark operation w
         }; // Keep the completed fixture settings together as one input.
 
     [Benchmark] // Include this operation in the benchmark workload.
-    public double GlobalBestHarmonySearch() =>
+    public double GlobalBestHarmonySearch() => // Expose the result of global best harmony search through the double contract.
         new GlobalBestHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
             _problem, // Supply the objective, search space, and optimization sense for this run.
             _parameters, // Pass the method-specific settings to Optimize.

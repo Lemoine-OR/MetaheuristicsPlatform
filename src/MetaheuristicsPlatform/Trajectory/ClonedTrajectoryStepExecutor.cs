@@ -15,7 +15,7 @@ namespace MetaheuristicsPlatform.Trajectory; // Keep the following types in the 
 /// Without a delta evaluator, one candidate clone is created, transformed, evaluated,
 /// and retained only if accepted.
 /// </remarks>
-public sealed class ClonedTrajectoryStepExecutor<
+public sealed class ClonedTrajectoryStepExecutor< // Keep the state and operations for ClonedTrajectoryStepExecutor together.
     TSolution, // Keep the implementation generic over TSolution.
     TMove> // Keep the implementation generic over TMove.
 { // Keep the implementation and owned state for ClonedTrajectoryStepExecutor within this type.
@@ -24,13 +24,13 @@ public sealed class ClonedTrajectoryStepExecutor<
         TMove> _moveOperator; // Bind IMoveOperator's generic slot 2 to TMove.
 
     private readonly TrajectorySolutionCloner<TSolution> // Keep the solution cloner as state owned by this type.
-        _solutionCloner;
+        _solutionCloner; // Retain the solution cloner within the owning type.
 
     private readonly TrajectoryObjectiveEvaluator<TSolution> // Keep the objective evaluator as state owned by this type.
-        _objectiveEvaluator;
+        _objectiveEvaluator; // Retain the objective evaluator within the owning type.
 
     private readonly ITrajectoryAcceptancePolicy // Keep the acceptance policy as state owned by this type.
-        _acceptancePolicy;
+        _acceptancePolicy; // Retain the acceptance policy within the owning type.
 
     private readonly IMoveObjectiveDeltaEvaluator< // Keep the delta evaluator as state owned by this type.
         TSolution, // Bind IMoveObjectiveDeltaEvaluator's generic slot 1 to TSolution.
@@ -45,13 +45,13 @@ public sealed class ClonedTrajectoryStepExecutor<
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public ClonedTrajectoryStepExecutor( // Initializes the component with the supplied settings.
         IMoveOperator<TSolution, TMove> // Operator responsible for applying a proposed move.
-            moveOperator,
+            moveOperator, // Initialize a ClonedTrajectoryStepExecutor with the state supplied by its caller.
         TrajectorySolutionCloner<TSolution> // Component used to retain independent solution snapshots.
-            solutionCloner,
+            solutionCloner, // Initialize a ClonedTrajectoryStepExecutor with the state supplied by its caller.
         TrajectoryObjectiveEvaluator<TSolution> // Component used to evaluate a candidate objective.
-            objectiveEvaluator,
+            objectiveEvaluator, // Initialize a ClonedTrajectoryStepExecutor with the state supplied by its caller.
         ITrajectoryAcceptancePolicy // Policy that decides whether to retain a proposed transition.
-            acceptancePolicy,
+            acceptancePolicy, // Initialize a ClonedTrajectoryStepExecutor with the state supplied by its caller.
         IMoveObjectiveDeltaEvaluator< // Optional evaluator for objective changes attributable to a move.
             TSolution, // Optional evaluator for objective changes attributable to a move.
             TMove>? deltaEvaluator = null) // Bind IMoveObjectiveDeltaEvaluator's generic slot 2 to TMove.
@@ -145,15 +145,15 @@ public sealed class ClonedTrajectoryStepExecutor<
                     MoveApplied: accepted, // Set the move applied input explicitly for TrajectoryStepResult.
                     MoveUndone: false, // Set the move undone input explicitly for TrajectoryStepResult.
                     PreviousObjective: // Pass the incumbent objective to TrajectoryStepResult.
-                        currentObjective,
+                        currentObjective, // Supply the TrajectoryStepResult instance constructed for this argument.
                     CandidateObjective: // Set the candidate objective input explicitly for TrajectoryStepResult.
-                        deltaCandidateObjective,
+                        deltaCandidateObjective, // Supply the TrajectoryStepResult instance constructed for this argument.
                     ResultingObjective: // Set the resulting objective input explicitly for TrajectoryStepResult.
                         accepted
                             ? deltaCandidateObjective // Use this value when the preceding condition holds.
                             : currentObjective, // Use this alternative when the preceding condition fails.
                     Quality: // Set the quality input explicitly for TrajectoryStepResult.
-                        deltaContext.Quality);
+                        deltaContext.Quality); // Return the result of this expression to the caller.
         } // Rejoin the enclosing operation after handling this condition.
 
         TSolution candidate = // Compute the candidate solution once for the operations that follow.
@@ -196,14 +196,14 @@ public sealed class ClonedTrajectoryStepExecutor<
                 MoveApplied: true, // Set the move applied input explicitly for TrajectoryStepResult.
                 MoveUndone: false, // Set the move undone input explicitly for TrajectoryStepResult.
                 PreviousObjective: // Pass the incumbent objective to TrajectoryStepResult.
-                    currentObjective,
+                    currentObjective, // Supply the TrajectoryStepResult instance constructed for this argument.
                 CandidateObjective: // Pass the proposed candidate objective to TrajectoryStepResult.
-                    candidateObjective,
+                    candidateObjective, // Supply the TrajectoryStepResult instance constructed for this argument.
                 ResultingObjective: // Set the resulting objective input explicitly for TrajectoryStepResult.
                     fullAccepted
                         ? candidateObjective // Use this value when the preceding condition holds.
                         : currentObjective, // Use this alternative when the preceding condition fails.
                 Quality: // Set the quality input explicitly for TrajectoryStepResult.
-                    fullContext.Quality);
+                    fullContext.Quality); // Return the result of this expression to the caller.
     } // End Execute after resolving its result or failure path.
 } // End the scope of the members that make up ClonedTrajectoryStepExecutor.

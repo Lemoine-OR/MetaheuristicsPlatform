@@ -5,7 +5,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Execution; // Keep the following
 /// <summary>
 /// Executes independent particle work sequentially or in coarse contiguous ranges.
 /// </summary>
-public static class PsoRangeExecutor
+public static class PsoRangeExecutor // Keep the state and operations for PsoRangeExecutor together.
 { // Keep the implementation and owned state for PsoRangeExecutor within this type.
     /// <summary>Runs the iteration operation for each particle using the selected execution policy.</summary>
     /// <param name="particleCount">The number of particles in the swarm.</param>
@@ -48,7 +48,7 @@ public static class PsoRangeExecutor
     } // Return control to the caller after ForParticles completes.
 
     // Create the range closure only after the caller has selected parallel execution.
-    private static void ForParticlesParallel(
+    private static void ForParticlesParallel( // Perform for particles parallel using the supplied inputs.
         int particleCount, // Use the number of particles in the swarm supplied by the caller.
         PsoExecutionOptions options, // Use the configured execution controls supplied by the caller.
         PsoParticleRangeAction action, // Receive the action through the PsoParticleRangeAction contract.
@@ -115,7 +115,7 @@ public static class PsoRangeExecutor
     /// Tight sequential range helper used by kernels and benchmarks.
     /// </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)] // Tight sequential range helper used by kernels and benchmarks.
-    public static void Sequential(
+    public static void Sequential( // Perform sequential using the supplied inputs.
         int startInclusive, // Receive the start inclusive through the int contract.
         int endExclusive, // Receive the end exclusive through the int contract.
         Action<int> particleAction) // Receive the particle action through the Action<int> contract.

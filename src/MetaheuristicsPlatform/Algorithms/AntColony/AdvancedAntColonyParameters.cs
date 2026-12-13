@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.AntColony; // Keep the following types in the MetaheuristicsPlatform.Algorithms.AntColony namespace.
 
 /// <summary>Canonical Ant Colony System parameters.</summary>
-public sealed class AntColonySystemParameters : IMetaheuristicParameters
+public sealed class AntColonySystemParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through AntColonySystemParameters.
 { // Keep the implementation and owned state for AntColonySystemParameters within this type.
     /// <summary>Number of ants used by the colony.</summary>
     public int AntCount { get; init; } = 10; // Number of ants used by the colony.
@@ -33,16 +33,16 @@ public sealed class AntColonySystemParameters : IMetaheuristicParameters
         if (MaximumIterations <= 0) throw new ArgumentOutOfRangeException(nameof(MaximumIterations)); // Reject the invalid input or state before the remaining operation can use it.
         if (!double.IsFinite(Beta) || Beta < 0.0) throw new ArgumentOutOfRangeException(nameof(Beta)); // Reject the invalid input or state before the remaining operation can use it.
         if (!double.IsFinite(ExploitationProbability) || // Reject the invalid input or state before the remaining operation can use it.
-            ExploitationProbability < 0.0 ||
-            ExploitationProbability > 1.0)
+            ExploitationProbability < 0.0 || // Allow this condition as an alternative to the preceding predicate.
+            ExploitationProbability > 1.0) // Allow this final alternative to satisfy the branch condition.
             throw new ArgumentOutOfRangeException(nameof(ExploitationProbability)); // Stop this path and report the exception instead of returning a partial result.
         if (!double.IsFinite(GlobalEvaporationRate) || // Reject the invalid input or state before the remaining operation can use it.
-            GlobalEvaporationRate <= 0.0 ||
-            GlobalEvaporationRate >= 1.0)
+            GlobalEvaporationRate <= 0.0 || // Allow this condition as an alternative to the preceding predicate.
+            GlobalEvaporationRate >= 1.0) // Allow this final alternative to satisfy the branch condition.
             throw new ArgumentOutOfRangeException(nameof(GlobalEvaporationRate)); // Stop this path and report the exception instead of returning a partial result.
         if (!double.IsFinite(LocalUpdateRate) || // Reject the invalid input or state before the remaining operation can use it.
-            LocalUpdateRate <= 0.0 ||
-            LocalUpdateRate > 1.0)
+            LocalUpdateRate <= 0.0 || // Allow this condition as an alternative to the preceding predicate.
+            LocalUpdateRate > 1.0) // Allow this final alternative to satisfy the branch condition.
             throw new ArgumentOutOfRangeException(nameof(LocalUpdateRate)); // Stop this path and report the exception instead of returning a partial result.
         if (!double.IsFinite(InitialPheromone) || InitialPheromone <= 0.0) // Reject the invalid input or state before the remaining operation can use it.
             throw new ArgumentOutOfRangeException(nameof(InitialPheromone)); // Stop this path and report the exception instead of returning a partial result.
@@ -61,7 +61,7 @@ public enum MaxMinAntSystemBestSource // Best source used by the MMAS selective 
 } // Close the set of named values used by this enumeration.
 
 /// <summary>Canonical MAX-MIN Ant System parameters.</summary>
-public sealed class MaxMinAntSystemParameters : IMetaheuristicParameters
+public sealed class MaxMinAntSystemParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through MaxMinAntSystemParameters.
 { // Keep the implementation and owned state for MaxMinAntSystemParameters within this type.
     /// <summary>Number of ants used by the colony.</summary>
     public int AntCount { get; init; } = 20; // Number of ants used by the colony.
@@ -87,7 +87,7 @@ public sealed class MaxMinAntSystemParameters : IMetaheuristicParameters
     /// <summary>Gets the configured best source for the search.</summary>
     /// <remarks>The property initializer supplies <c>MaxMinAntSystemBestSource.BestSoFar</c>.</remarks>
     public MaxMinAntSystemBestSource BestSource { get; init; } = // Expose the best source through this member.
-        MaxMinAntSystemBestSource.BestSoFar;
+        MaxMinAntSystemBestSource.BestSoFar; // Expose the best source through the property's declared accessors.
     /// <summary>Gets the configured restart after non improving iterations for the search.</summary>
     /// <remarks>The property initializer supplies <c>0</c>.</remarks>
     public int RestartAfterNonImprovingIterations { get; init; } = 0; // Gets the configured restart after non improving iterations for the search.
@@ -102,17 +102,17 @@ public sealed class MaxMinAntSystemParameters : IMetaheuristicParameters
         if (!double.IsFinite(Alpha) || Alpha < 0.0) throw new ArgumentOutOfRangeException(nameof(Alpha)); // Reject the invalid input or state before the remaining operation can use it.
         if (!double.IsFinite(Beta) || Beta < 0.0) throw new ArgumentOutOfRangeException(nameof(Beta)); // Reject the invalid input or state before the remaining operation can use it.
         if (!double.IsFinite(EvaporationRate) || // Reject the invalid input or state before the remaining operation can use it.
-            EvaporationRate <= 0.0 ||
-            EvaporationRate >= 1.0)
+            EvaporationRate <= 0.0 || // Allow this condition as an alternative to the preceding predicate.
+            EvaporationRate >= 1.0) // Allow this final alternative to satisfy the branch condition.
             throw new ArgumentOutOfRangeException(nameof(EvaporationRate)); // Stop this path and report the exception instead of returning a partial result.
         if (!double.IsFinite(MinimumPheromone) || MinimumPheromone <= 0.0) // Reject the invalid input or state before the remaining operation can use it.
             throw new ArgumentOutOfRangeException(nameof(MinimumPheromone)); // Stop this path and report the exception instead of returning a partial result.
         if (!double.IsFinite(MaximumPheromone) || // Reject the invalid input or state before the remaining operation can use it.
-            MaximumPheromone < MinimumPheromone)
+            MaximumPheromone < MinimumPheromone) // Allow this final alternative to satisfy the branch condition.
             throw new ArgumentOutOfRangeException(nameof(MaximumPheromone)); // Stop this path and report the exception instead of returning a partial result.
         if (!double.IsFinite(InitialPheromone) || // Reject the invalid input or state before the remaining operation can use it.
-            InitialPheromone < MinimumPheromone ||
-            InitialPheromone > MaximumPheromone)
+            InitialPheromone < MinimumPheromone || // Allow this condition as an alternative to the preceding predicate.
+            InitialPheromone > MaximumPheromone) // Allow this final alternative to satisfy the branch condition.
             throw new ArgumentOutOfRangeException(nameof(InitialPheromone)); // Stop this path and report the exception instead of returning a partial result.
         if (!Enum.IsDefined(BestSource)) // Reject the invalid input or state before the remaining operation can use it.
             throw new ArgumentOutOfRangeException(nameof(BestSource)); // Stop this path and report the exception instead of returning a partial result.

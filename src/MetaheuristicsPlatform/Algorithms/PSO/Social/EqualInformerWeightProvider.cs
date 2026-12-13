@@ -1,9 +1,9 @@
 namespace MetaheuristicsPlatform.Algorithms.PSO.Social; // Keep the following types in the MetaheuristicsPlatform.Algorithms.PSO.Social namespace.
 
 /// <summary>Assigns the same relative weight to every informer.</summary>
-public sealed class EqualInformerWeightProvider : IInformerWeightProvider
+public sealed class EqualInformerWeightProvider : IInformerWeightProvider // Provide the IInformerWeightProvider contract through EqualInformerWeightProvider.
 { // Keep the implementation and owned state for EqualInformerWeightProvider within this type.
-    private EqualInformerWeightProvider()
+    private EqualInformerWeightProvider() // Initialize a EqualInformerWeightProvider with the state supplied by its caller.
     { // Establish the initial state of EqualInformerWeightProvider.
     } // Complete EqualInformerWeightProvider construction after its initialization steps.
 

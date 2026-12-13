@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.Multimodal.VectorNichePso; // Keep t
 
 /// <summary>Implements Vector-Niche Particle Swarm Optimization for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous multimodal optimization</remarks>
-public sealed class VectorNichePsoOptimizer :
+public sealed class VectorNichePsoOptimizer : // Keep the state and operations for VectorNichePsoOptimizer together.
     IMultimodalOptimizer<VectorNichePsoParameters> // Provide the IMultimodalOptimizer<VectorNichePsoParameters> contract through this implementation.
 { // Keep the implementation and owned state for VectorNichePsoOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -127,7 +127,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
     List<MultimodalCandidate> archive = // Compute the donor or solution archive once for the operations that follow.
         swarm // Compute the donor or solution archive using the operation and inputs below.
             .Select(candidate => // Project each input entry to the form consumed by the next stage.
-                new MultimodalCandidate(
+                new MultimodalCandidate( // Construct the MultimodalCandidate value consumed at this point.
                     (double[])candidate.PersonalBest.Clone(), // Pass the value using the double[] representation expected at this point.
                     candidate.PersonalBestObjective)) // Read the personal best objective value for MultimodalCandidate.
             .ToList(); // Materialize the sequence for stable indexed access or local changes.
@@ -146,7 +146,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         seed); // Pass the seed controlling the stochastic sequence to MultimodalOptimizationResult.
 } // End the run after its result or stopping path has been resolved.
 
-    private static int VectorNicheBest(
+    private static int VectorNicheBest( // Expose the result of vector niche best through the int contract.
         IReadOnlyList<MultimodalCandidate> swarm, // Receive the swarm through the IReadOnlyList<MultimodalCandidate> contract.
         int index, // Receive the index through the int contract.
         double radius, // Receive the radius through the double contract.
@@ -194,7 +194,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
 
             double cosine = // Keep the cosine local to the operation that uses it below.
                 normA <= 1e-30 || // Resolve cosine using the condition that selects the appropriate value.
-                normB <= 1e-30
+                normB <= 1e-30 // Supply this fixed value in the condition or expression above.
                     ? 1.0 // Use this value when the preceding condition holds.
                     : dot / // Use this alternative when the preceding condition fails.
                       Math.Sqrt( // Take the square root of the expression assembled below.

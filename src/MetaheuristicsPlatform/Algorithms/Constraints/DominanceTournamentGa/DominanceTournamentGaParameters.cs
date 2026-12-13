@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.Constraints.DominanceTournamentGa; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Constraints.DominanceTournamentGa namespace.
 
 /// <summary>Defines the settings passed to the Dominance Tournament Ga implementation.</summary>
-public sealed class DominanceTournamentGaParameters : IMetaheuristicParameters
+public sealed class DominanceTournamentGaParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through DominanceTournamentGaParameters.
 { // Keep the implementation and owned state for DominanceTournamentGaParameters within this type.
     /// <summary>Gets the configured population size for the search.</summary>
     public int PopulationSize { get; init; } = 60; // Pass the configured population budget to the algorithm.

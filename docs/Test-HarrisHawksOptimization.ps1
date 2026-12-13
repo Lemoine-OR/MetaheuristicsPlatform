@@ -19,10 +19,10 @@ foreach ($requiredPath in @($catalogPath, $pagePath, $sourcePath)) { # Check tha
 $catalog = [System.IO.File]::ReadAllText($catalogPath, [System.Text.Encoding]::UTF8) | ConvertFrom-Json # Set the catalog for the operations that follow.
 $entry = @($catalog.algorithms | Where-Object { [string]$_.id -eq "harris-hawks-optimization-heidari-mirjalili-faris-aljarah-mafarja-chen-2019" }) # Set the entry for the operations that follow.
 
-if ($entry.Count -ne 1) { throw "Scientific contract expected exactly one structured catalog entry for harris-hawks-optimization-heidari-mirjalili-faris-aljarah-mafarja-chen-2019." }
-if ([string]$entry[0].doi -ne "10.1016/j.future.2019.02.028") { throw "Scientific contract DOI mismatch for harris-hawks-optimization-heidari-mirjalili-faris-aljarah-mafarja-chen-2019." }
-if ([string]$entry[0].class -ne "HarrisHawksOptimizer") { throw "Scientific contract runtime class mismatch for harris-hawks-optimization-heidari-mirjalili-faris-aljarah-mafarja-chen-2019." }
-if ([string]$entry[0].factoryMode -ne "direct") { throw "Scientific contract requires direct factory mode for harris-hawks-optimization-heidari-mirjalili-faris-aljarah-mafarja-chen-2019." }
+if ($entry.Count -ne 1) { throw "Scientific contract expected exactly one structured catalog entry for harris-hawks-optimization-heidari-mirjalili-faris-aljarah-mafarja-chen-2019." } # Choose this case from the comparison with the expected value.
+if ([string]$entry[0].doi -ne "10.1016/j.future.2019.02.028") { throw "Scientific contract DOI mismatch for harris-hawks-optimization-heidari-mirjalili-faris-aljarah-mafarja-chen-2019." } # Choose this case from the comparison with the expected value.
+if ([string]$entry[0].class -ne "HarrisHawksOptimizer") { throw "Scientific contract runtime class mismatch for harris-hawks-optimization-heidari-mirjalili-faris-aljarah-mafarja-chen-2019." } # Choose this case from the comparison with the expected value.
+if ([string]$entry[0].factoryMode -ne "direct") { throw "Scientific contract requires direct factory mode for harris-hawks-optimization-heidari-mirjalili-faris-aljarah-mafarja-chen-2019." } # Choose this case from the comparison with the expected value.
 
 $page = [System.IO.File]::ReadAllText($pagePath, [System.Text.Encoding]::UTF8) # Retain the page for rendering or validation.
 if (-not $page.Contains("10.1016/j.future.2019.02.028") -or -not $page.Contains("harris-hawks-optimization-heidari-mirjalili-faris-aljarah-mafarja-chen-2019") -or -not $page.Contains("### Update equations / iterations")) { # Check that this source or generated artifact contains the required marker.

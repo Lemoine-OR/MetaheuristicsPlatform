@@ -39,10 +39,10 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
         "IExactRepairMatheuristicDomain", # Keep this text entry in the order expected by its consumer.
         "ExactRepairRequest", # Keep this text entry in the order expected by its consumer.
         "MatheuristicOptimizationResult" # Keep this text entry in the order expected by its consumer.
-)) {
+)) { # Finish establishing the input list before visiting its entries.
     if (-not $page.Contains($marker)) { # Treat a missing required marker as a validation failure.
         throw ( # Report the missing marker so the affected input can be identified.
-            "Matheuristic page marker missing for kernel-search-angelelli-mansini-speranza-2010: {0}" -f
+            "Matheuristic page marker missing for kernel-search-angelelli-mansini-speranza-2010: {0}" -f # Fill the placeholders using the values supplied on the following lines.
             $marker)
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.

@@ -18,5 +18,5 @@ public enum FlowerPollinationPhase // Identifies the algorithm phase reported by
 /// <param name="GlobalPollinations">Number of global-pollination proposals in the iteration.</param>
 /// <param name="LocalPollinations">Number of local-pollination proposals in the iteration.</param>
 /// <param name="IterationBestFitness">Best fitness recorded for this iteration, when available.</param>
-public readonly record struct FlowerPollinationState(
+public readonly record struct FlowerPollinationState( // Keep the supplied values together in the FlowerPollinationState record.
     int Iteration, FlowerPollinationPhase Phase, int PopulationSize, int GlobalPollinations, int LocalPollinations, double? IterationBestFitness); // Iteration index recorded at the checkpoint.

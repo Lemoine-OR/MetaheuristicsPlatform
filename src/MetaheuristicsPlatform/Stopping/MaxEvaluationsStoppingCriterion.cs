@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Core; // Share the library's common optimization co
 namespace MetaheuristicsPlatform.Stopping; // Keep the following types in the MetaheuristicsPlatform.Stopping namespace.
 
 /// <summary>Stops after a maximum number of objective evaluations.</summary>
-public sealed class MaxEvaluationsStoppingCriterion : IStoppingCriterion
+public sealed class MaxEvaluationsStoppingCriterion : IStoppingCriterion // Provide the IStoppingCriterion contract through MaxEvaluationsStoppingCriterion.
 { // Keep the implementation and owned state for MaxEvaluationsStoppingCriterion within this type.
     /// <summary>Creates a criterion with a fixed limit for the run.</summary>
     /// <param name="maxEvaluations">Positive number of objective evaluations to allow.</param>
@@ -31,7 +31,7 @@ public sealed class MaxEvaluationsStoppingCriterion : IStoppingCriterion
     public StoppingDecision Evaluate(in OptimizationState state, OptimizationSense sense) => // Stops when the recorded evaluation count reaches the limit.
         EvaluateEvaluations(state.Evaluations); // Produce the result of Evaluate from this expression.
 
-    internal StoppingDecision EvaluateEvaluations(long evaluations) =>
+    internal StoppingDecision EvaluateEvaluations(long evaluations) => // Expose the result of evaluate evaluations through the StoppingDecision contract.
         evaluations >= MaxEvaluations // Produce the result of EvaluateEvaluations from this expression.
             ? StoppingDecision.Stop(Name, $"Maximum number of evaluations ({MaxEvaluations}) reached.") // Use this value when the preceding condition holds.
             : StoppingDecision.Continue(Name); // Use this alternative when the preceding condition fails.

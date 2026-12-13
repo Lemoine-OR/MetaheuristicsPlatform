@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.Multimodal.LocallyInformedPso; // Ke
 
 /// <summary>Implements Distance-Based Locally Informed Particle Swarm for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous multimodal optimization</remarks>
-public sealed class LocallyInformedPsoOptimizer :
+public sealed class LocallyInformedPsoOptimizer : // Keep the state and operations for LocallyInformedPsoOptimizer together.
     IMultimodalOptimizer<LocallyInformedPsoParameters> // Provide the IMultimodalOptimizer<LocallyInformedPsoParameters> contract through this implementation.
 { // Keep the implementation and owned state for LocallyInformedPsoOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -127,7 +127,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
     List<MultimodalCandidate> archive = // Compute the donor or solution archive once for the operations that follow.
         swarm // Compute the donor or solution archive using the operation and inputs below.
             .Select(candidate => // Project each input entry to the form consumed by the next stage.
-                new MultimodalCandidate(
+                new MultimodalCandidate( // Construct the MultimodalCandidate value consumed at this point.
                     (double[])candidate.PersonalBest.Clone(), // Pass the value using the double[] representation expected at this point.
                     candidate.PersonalBestObjective)) // Read the personal best objective value for MultimodalCandidate.
             .ToList(); // Materialize the sequence for stable indexed access or local changes.
@@ -146,7 +146,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         seed); // Pass the seed controlling the stochastic sequence to MultimodalOptimizationResult.
 } // End the run after its result or stopping path has been resolved.
 
-    private static double[] LocallyInformedBest(
+    private static double[] LocallyInformedBest( // Expose the result of locally informed best through the double[] contract.
         IReadOnlyList<MultimodalCandidate> swarm, // Receive the swarm through the IReadOnlyList<MultimodalCandidate> contract.
         int index, // Receive the index through the int contract.
         int neighborhoodSize, // Use the caller's neighborhood size to scope this operation.
@@ -188,7 +188,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         } // Finish the current neighbor before advancing the sequence.
 
         if (weightSum <= 0.0) // Enter this case when the value reaches the lower side of the comparison boundary.
-            return
+            return // Return the result of this expression to the caller.
                 (double[])swarm[index].PersonalBest.Clone(); // Compute the value returned to the caller at this exit point.
 
         for (int d = 0; d < informed.Length; d++) // Visit each element of informed in index order.

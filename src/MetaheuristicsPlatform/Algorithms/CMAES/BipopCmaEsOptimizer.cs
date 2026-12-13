@@ -11,7 +11,7 @@ namespace MetaheuristicsPlatform.Algorithms.CMAES; // Keep the following types i
 /// regime with randomized small-population restarts and balances the two
 /// regimes by their cumulative objective-evaluation budgets.
 /// </summary>
-public sealed class BipopCmaEsOptimizer :
+public sealed class BipopCmaEsOptimizer : // Keep the state and operations for BipopCmaEsOptimizer together.
     IMetaheuristic<double[], RestartCmaEsParameters> // Provide the IMetaheuristic<double[], RestartCmaEsParameters> contract through this implementation.
 { // Keep the implementation and owned state for BipopCmaEsOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>

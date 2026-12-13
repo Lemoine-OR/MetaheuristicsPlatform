@@ -49,7 +49,7 @@ function Get-CanonicalTextSha256FromText([string]$Text) { # Keep the work and te
             $sha256.ComputeHash( # Compute the value assigned to the hash bytes.
                 $bytes) # Pass this argument to ComputeHash as part of the current transformation.
     } # Finish this protected step before applying the associated handlers.
-    finally {
+    finally { # Run cleanup after either success or failure.
         $sha256.Dispose() # Run the Dispose operation using the supplied arguments.
     } # Finish cleanup before control returns to the caller.
 
@@ -93,7 +93,7 @@ $canonicalCrHash = # Retain the canonical cr hash for the later comparison.
     Get-CanonicalTextSha256FromText <# Compute the value assigned to the canonical cr hash. #> `
         -Text $canonicalCrProbe # Supply the text option for this command.
 
-if ($canonicalLfHash -ne $canonicalCrlfHash -or
+if ($canonicalLfHash -ne $canonicalCrlfHash -or # Choose this case from the comparison with the expected value.
     $canonicalLfHash -ne $canonicalCrHash) { # Allow this alternative to satisfy the check.
 
     throw "Canonical text SHA-256 contract failed across LF/CRLF/CR." # Stop before proceeding with invalid or incomplete inputs.
@@ -109,7 +109,7 @@ function Read-Json([string]$Path) { # Keep the work and temporary values for Rea
             $Path, # Pass this argument to ReadAllText as part of the current transformation.
             [System.Text.Encoding]::UTF8) | # Pass this argument to ReadAllText as part of the current transformation.
         ConvertFrom-Json # Decode the serialized input into objects for field-based access.
-    )
+    ) # Finish collecting the values for the enclosing expression.
 } # Return control to the caller after Read-Json completes.
 
 $manifestPath = # Resolve the input path used for the subsequent read or validation.
@@ -152,29 +152,29 @@ if ([string]$manifest.baselineRelease -ne "1.0.0") { # Check the stated validati
     throw "Unexpected v1 freeze baseline release." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
-if ([string]$manifest.sourceCommit -ne
-    "7ac478247fc88052296565f22a2eb2d2809f0b5f") {
+if ([string]$manifest.sourceCommit -ne # Choose this case from the comparison with the expected value.
+    "7ac478247fc88052296565f22a2eb2d2809f0b5f") { # Finish the condition before entering the selected case.
 
     throw "Unexpected v1 freeze source commit." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 $hashSemanticsProperty = # Set the hash semantics property for the operations that follow.
     $manifest.PSObject.Properties["hashSemantics"] # Compute the value assigned to the hash semantics property.
 
-if ($null -eq $hashSemanticsProperty -or
+if ($null -eq $hashSemanticsProperty -or # Choose this case from the comparison with the expected value.
     [string]$hashSemanticsProperty.Value -ne # Allow this alternative to satisfy the check.
-    "canonical-utf8-lf-no-bom") {
+    "canonical-utf8-lf-no-bom") { # Finish the condition before entering the selected case.
 
     throw "Unexpected v1 freeze hash semantics." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
-if ([string]$manifest.catalogBaselineSha256 -ne
-    (Get-CanonicalTextSha256 -Path $catalogBaselinePath)) {
+if ([string]$manifest.catalogBaselineSha256 -ne # Choose this case from the comparison with the expected value.
+    (Get-CanonicalTextSha256 -Path $catalogBaselinePath)) { # Finish the condition before entering the selected case.
 
     throw "Scientific catalog baseline SHA-256 mismatch." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
-if ([string]$manifest.publicApiBaselineSha256 -ne
-    (Get-CanonicalTextSha256 -Path $apiBaselinePath)) {
+if ([string]$manifest.publicApiBaselineSha256 -ne # Choose this case from the comparison with the expected value.
+    (Get-CanonicalTextSha256 -Path $apiBaselinePath)) { # Finish the condition before entering the selected case.
 
     throw "Public API baseline SHA-256 mismatch." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
@@ -201,24 +201,24 @@ $currentFamilies = # Set the current families for the operations that follow.
 
 if (@($baselineAlgorithms).Length -ne 155) { # Check the stated validation precondition.
     throw ( # Stop before proceeding with invalid or incomplete inputs.
-        "The v1 scientific catalog baseline must contain exactly 155 algorithm identities; found {0}." -f
+        "The v1 scientific catalog baseline must contain exactly 155 algorithm identities; found {0}." -f # Fill the placeholders using the values supplied on the following lines.
         @($baselineAlgorithms).Length)
 } # Continue only if this validation guard passes.
 
 if (@($baselineFamilies).Length -ne 8) { # Check the stated validation precondition.
     throw ( # Stop before proceeding with invalid or incomplete inputs.
-        "The v1 family baseline must contain exactly 8 families; found {0}." -f
+        "The v1 family baseline must contain exactly 8 families; found {0}." -f # Fill the placeholders using the values supplied on the following lines.
         @($baselineFamilies).Length)
 } # Continue only if this validation guard passes.
 
-if ([int]$manifest.algorithmCount -ne
-    @($baselineAlgorithms).Length) {
+if ([int]$manifest.algorithmCount -ne # Choose this case from the comparison with the expected value.
+    @($baselineAlgorithms).Length) { # Finish the condition before entering the selected case.
 
     throw "Freeze manifest algorithm count mismatch." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
-if ([int]$manifest.familyCount -ne
-    @($baselineFamilies).Length) {
+if ([int]$manifest.familyCount -ne # Choose this case from the comparison with the expected value.
+    @($baselineFamilies).Length) { # Finish the condition before entering the selected case.
 
     throw "Freeze manifest family count mismatch." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
@@ -229,7 +229,7 @@ $duplicateCurrentIds = # Set the duplicate current ids for the operations that f
         Group-Object id | # Collect records by the selected key before reporting or rendering them.
         Where-Object { # Keep only the entries matching the following predicate.
             @($_.Group).Length -ne 1
-        }
+        } # Complete the work in this scope before continuing the enclosing operation.
     ) # Finish collecting the inputs for the next operation.
 
 if (@($duplicateCurrentIds).Length -ne 0) { # Check the stated validation precondition.
@@ -248,14 +248,14 @@ foreach ($baseline in $baselineAlgorithms) { # Handle each entry in the supplied
 
     if (@($matches).Length -ne 1) { # Check the stated validation precondition.
         throw ( # Stop before proceeding with invalid or incomplete inputs.
-            "Frozen v1 algorithm ID missing or ambiguous: '{0}'." -f
+            "Frozen v1 algorithm ID missing or ambiguous: '{0}'." -f # Fill the placeholders using the values supplied on the following lines.
             [string]$baseline.id)
     } # Continue only if this validation guard passes.
 
     $current = # Set the current for the operations that follow.
         $matches[0] # Compute the value assigned to the current.
 
-    foreach ($propertyName in @(
+    foreach ($propertyName in @( # Gather the selected values as an array, even when there are zero or one results.
         "class", # Keep this text entry in the order expected by its consumer.
         "doi", # Keep this text entry in the order expected by its consumer.
         "category", # Keep this text entry in the order expected by its consumer.
@@ -268,11 +268,11 @@ foreach ($baseline in $baselineAlgorithms) { # Handle each entry in the supplied
         $currentValue = # Set the current value for the operations that follow.
             [string]$current.$propertyName # Compute the value assigned to the current value.
 
-        if ($baselineValue -ne
-            $currentValue) {
+        if ($baselineValue -ne # Choose this case from the comparison with the expected value.
+            $currentValue) { # Finish the condition before entering the selected case.
 
             throw ( # Stop before proceeding with invalid or incomplete inputs.
-                "Frozen v1 scientific mapping changed for '{0}': property '{1}' expected '{2}', found '{3}'." -f
+                "Frozen v1 scientific mapping changed for '{0}': property '{1}' expected '{2}', found '{3}'." -f # Fill the placeholders using the values supplied on the following lines.
                 [string]$baseline.id,
                 $propertyName,
                 $baselineValue,
@@ -293,15 +293,15 @@ foreach ($baselineFamily in $baselineFamilies) { # Handle each entry in the supp
 
     if (@($matches).Length -ne 1) { # Check the stated validation precondition.
         throw ( # Stop before proceeding with invalid or incomplete inputs.
-            "Frozen v1 family ID missing or ambiguous: '{0}'." -f
+            "Frozen v1 family ID missing or ambiguous: '{0}'." -f # Fill the placeholders using the values supplied on the following lines.
             [string]$baselineFamily.id)
     } # Continue only if this validation guard passes.
 
-    if ([string]$matches[0].name -ne
-        [string]$baselineFamily.name) {
+    if ([string]$matches[0].name -ne # Choose this case from the comparison with the expected value.
+        [string]$baselineFamily.name) { # Finish the condition before entering the selected case.
 
         throw ( # Stop before proceeding with invalid or incomplete inputs.
-            "Frozen v1 family name changed for '{0}'." -f
+            "Frozen v1 family name changed for '{0}'." -f # Fill the placeholders using the values supplied on the following lines.
             [string]$baselineFamily.id)
     } # Continue only if this validation guard passes.
 } # Finish the per-entry work before advancing the enumeration.
@@ -315,8 +315,8 @@ if (@($apiSignatures).Length -le 100) { # Check the stated validation preconditi
     throw "The public API baseline is unexpectedly small." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
-if ([int]$manifest.publicApiSignatureCount -ne
-    @($apiSignatures).Length) {
+if ([int]$manifest.publicApiSignatureCount -ne # Choose this case from the comparison with the expected value.
+    @($apiSignatures).Length) { # Finish the condition before entering the selected case.
 
     throw "Freeze manifest public API signature count mismatch." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
@@ -331,22 +331,22 @@ $readme = # Set the readme for the operations that follow.
         (Join-Path $Root "README.md"), # Pass this argument to ReadAllText as part of the current transformation.
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 
-foreach ($markerText in @(
+foreach ($markerText in @( # Gather the selected values as an array, even when there are zero or one results.
     "## v1.0.0 - stable compatibility baseline", # Use this heading to identify and organize the associated documentation section.
     "155 scientific catalog identities", # Keep this text entry in the order expected by its consumer.
     "Semantic Versioning" # Keep this text entry in the order expected by its consumer.
 )) { # Finish collecting the input list before processing its entries.
-    if ($apiStability.IndexOf(
+    if ($apiStability.IndexOf( # Apply the following work only when this condition is satisfied.
             $markerText, # Pass this argument to IndexOf as part of the current transformation.
             [System.StringComparison]::Ordinal) -lt 0) { # Pass this argument to IndexOf as part of the current transformation.
 
         throw ( # Stop before proceeding with invalid or incomplete inputs.
-            "API-STABILITY v1 marker missing: '{0}'." -f
+            "API-STABILITY v1 marker missing: '{0}'." -f # Fill the placeholders using the values supplied on the following lines.
             $markerText)
     } # Continue only if this validation guard passes.
 } # Finish the per-entry work before advancing the enumeration.
 
-if ($readme.IndexOf(
+if ($readme.IndexOf( # Apply the following work only when this condition is satisfied.
         "## v1.0 stability contract", # Use this heading to identify and organize the associated documentation section.
         [System.StringComparison]::Ordinal) -lt 0) { # Pass this argument to IndexOf as part of the current transformation.
 
@@ -358,7 +358,7 @@ $documentationParity = # Set the documentation parity for the operations that fo
         (Join-Path $Root "docs\Test-DocumentationParity.ps1"), # Pass this argument to ReadAllText as part of the current transformation.
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 
-if ($documentationParity.IndexOf(
+if ($documentationParity.IndexOf( # Apply the following work only when this condition is satisfied.
         "# CURRENT-RELEASE-VERSION-CONTRACT", # Use this heading to identify and organize the associated documentation section.
         [System.StringComparison]::Ordinal) -lt 0) { # Pass this argument to IndexOf as part of the current transformation.
 
@@ -371,7 +371,7 @@ $legacyParityLock = # Set the legacy parity lock for the operations that follow.
 $legacyParityMessage = # Set the legacy parity message for the operations that follow.
     "version.json must be 0.173.0 for this release" # Compute the value assigned to the legacy parity message.
 
-if ($documentationParity.IndexOf(
+if ($documentationParity.IndexOf( # Apply the following work only when this condition is satisfied.
         $legacyParityLock, # Pass this argument to IndexOf as part of the current transformation.
         [System.StringComparison]::OrdinalIgnoreCase) -ge 0 -or # Pass this argument to IndexOf as part of the current transformation.
     $documentationParity.IndexOf( # Locate the marker used to anchor the next operation.
@@ -382,7 +382,7 @@ if ($documentationParity.IndexOf(
 } # Continue only if this validation guard passes.
 
 Write-Host ( # Emit the operation status to the runner log.
-    "V1 COMPATIBILITY FREEZE GREEN: {0} baseline public signatures preserved; {1} frozen scientific IDs and {2} family IDs remain stable; additive 1.x extensions remain allowed." -f
+    "V1 COMPATIBILITY FREEZE GREEN: {0} baseline public signatures preserved; {1} frozen scientific IDs and {2} family IDs remain stable; additive 1.x extensions remain allowed." -f # Fill the placeholders using the values supplied on the following lines.
     @($apiSignatures).Length,
     @($baselineAlgorithms).Length,
     @($baselineFamilies).Length) -ForegroundColor Green

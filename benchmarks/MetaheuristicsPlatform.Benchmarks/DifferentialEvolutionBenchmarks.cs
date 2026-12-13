@@ -17,7 +17,7 @@ public class DifferentialEvolutionBenchmarks // Keep the benchmark operation wit
     private ContinuousOptimizationProblem _problem = null!; // Leave the problem for benchmark setup to initialize before measurements begin.
 
     [Params(64, 256)] // Measure separate cases for the supplied parameter values.
-    public int PopulationSize { get; set; }
+    public int PopulationSize { get; set; } // Allow benchmark or fixture setup to choose the starting population size.
 
     [Params(32, 128)] // Measure separate cases for the supplied parameter values.
     public int Dimension { get; set; } // Allow the benchmark runner to set the representation dimension for each case.
@@ -55,7 +55,7 @@ public class DifferentialEvolutionBenchmarks // Keep the benchmark operation wit
     } // Leave the timed benchmark with its prepared inputs.
 
     [Benchmark(Baseline = true)] // Use this workload as the benchmark ratio reference.
-    public double Sequential()
+    public double Sequential() // Expose the result of sequential through the double contract.
     { // Enter the measured operation after fixture setup.
         OptimizationResult<double[]> result = // Keep the result local to the operation that uses it below.
             Run( // Compute result from the inputs supplied in the following call.
@@ -66,7 +66,7 @@ public class DifferentialEvolutionBenchmarks // Keep the benchmark operation wit
     } // Finish the measurement workload after returning its observable result.
 
     [Benchmark] // Include this operation in the benchmark workload.
-    public double Parallel()
+    public double Parallel() // Expose the result of parallel through the double contract.
     { // Enter the measured operation after fixture setup.
         OptimizationResult<double[]> result = // Keep the result local to the operation that uses it below.
             Run( // Compute result from the inputs supplied in the following call.
@@ -76,7 +76,7 @@ public class DifferentialEvolutionBenchmarks // Keep the benchmark operation wit
         return result.BestFitness; // Return the best recorded fitness to the caller.
     } // Finish the measurement workload after returning its observable result.
 
-    private OptimizationResult<double[]> Run(
+    private OptimizationResult<double[]> Run( // Run the scenario with the fixture inputs and report its observed result.
         DeExecutionMode variationMode, // Receive the variation mode through the DeExecutionMode contract.
         EvaluationExecutionMode evaluationMode) => // Receive the evaluation mode through the EvaluationExecutionMode contract.
         _optimizer.Optimize( // Run the configured optimizer against the supplied problem.

@@ -31,7 +31,7 @@ public class AdvancedCmaEsBenchmarks // Keep the benchmark operation with the re
         }; // Keep the completed fixture settings together as one input.
 
     [Benchmark] // Include this operation in the benchmark workload.
-    public double ActiveCmaEs() =>
+    public double ActiveCmaEs() => // Expose the result of active cma es through the double contract.
         new ActiveCmaEsOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
             _problem, // Supply the objective, search space, and optimization sense for this run.
             _parameters, // Pass the method-specific settings to Optimize.
@@ -40,7 +40,7 @@ public class AdvancedCmaEsBenchmarks // Keep the benchmark operation with the re
             new OptimizationOptions { Seed = 123456UL }).BestFitness; // Use a fixed input stream and return the final best objective as the benchmark result.
 
     [Benchmark] // Include this operation in the benchmark workload.
-    public double SeparableCmaEs() =>
+    public double SeparableCmaEs() => // Expose the result of separable cma es through the double contract.
         new SeparableCmaEsOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
             _problem, // Supply the objective, search space, and optimization sense for this run.
             _parameters, // Pass the method-specific settings to Optimize.

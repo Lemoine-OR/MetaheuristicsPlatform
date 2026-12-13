@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.Neighborhood; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Neighborhood namespace.
 
 /// <summary>Parameters for standalone Variable Neighborhood Descent.</summary>
-public sealed class VariableNeighborhoodDescentParameters : IMetaheuristicParameters
+public sealed class VariableNeighborhoodDescentParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through VariableNeighborhoodDescentParameters.
 { // Keep the implementation and owned state for VariableNeighborhoodDescentParameters within this type.
     /// <summary>
     /// Safety cap on the number of times VND may restart from the first neighborhood
@@ -22,7 +22,7 @@ public sealed class VariableNeighborhoodDescentParameters : IMetaheuristicParame
 } // End the scope of the members that make up VariableNeighborhoodDescentParameters.
 
 /// <summary>Parameters for canonical basic Variable Neighborhood Search.</summary>
-public sealed class VariableNeighborhoodSearchParameters : IMetaheuristicParameters
+public sealed class VariableNeighborhoodSearchParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through VariableNeighborhoodSearchParameters.
 { // Keep the implementation and owned state for VariableNeighborhoodSearchParameters within this type.
     /// <summary>
     /// Maximum number of complete VNS cycles. Each cycle scans the ordered shaking

@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Random; // Use the platform abstraction for control
 namespace MetaheuristicsPlatform.Algorithms.Memetic; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Memetic namespace.
 
 /// <summary>Inputs available to a memetic local-search application policy.</summary>
-public readonly record struct MemeticLocalSearchCandidateContext(
+public readonly record struct MemeticLocalSearchCandidateContext( // Keep the supplied values together in the MemeticLocalSearchCandidateContext record.
     int Generation, // Receive the generation through the int contract.
     int OffspringIndex, // Use the caller's offspring index to scope this operation.
     int OffspringRank, // Receive the offspring rank through the int contract.
@@ -15,7 +15,7 @@ public readonly record struct MemeticLocalSearchCandidateContext(
     long SuccessfulLocalSearches); // Receive the successful local searches through the long contract.
 
 /// <summary>Decision returned by a memetic local-search application policy.</summary>
-public readonly record struct MemeticLocalSearchDecision(
+public readonly record struct MemeticLocalSearchDecision( // Keep the supplied values together in the MemeticLocalSearchDecision record.
     bool Apply, // Receive the apply through the bool contract.
     double Probability); // Receive the probability through the double contract.
 
@@ -24,7 +24,7 @@ public readonly record struct MemeticLocalSearchDecision(
 /// Policies are representation independent and can therefore be reused by later
 /// population engines.
 /// </summary>
-public interface IMemeticLocalSearchPolicy
+public interface IMemeticLocalSearchPolicy // Define the contract that implementations of IMemeticLocalSearchPolicy must supply.
 { // Keep the implementation and owned state for IMemeticLocalSearchPolicy within this type.
     /// <summary>Identifier exposed by the component for lookup and reporting.</summary>
     string Id { get; } // Identifier exposed by the component for lookup and reporting.
@@ -42,7 +42,7 @@ public interface IMemeticLocalSearchPolicy
 } // End the scope of the members that make up IMemeticLocalSearchPolicy.
 
 /// <summary>Applies local search to every newly generated offspring.</summary>
-public sealed class EveryOffspringMemeticLocalSearchPolicy :
+public sealed class EveryOffspringMemeticLocalSearchPolicy : // Keep the state and operations for EveryOffspringMemeticLocalSearchPolicy together.
     IMemeticLocalSearchPolicy // Provide the IMemeticLocalSearchPolicy contract through this implementation.
 { // Keep the implementation and owned state for EveryOffspringMemeticLocalSearchPolicy within this type.
     /// <summary>Identifier exposed by the component for lookup and reporting.</summary>
@@ -66,7 +66,7 @@ public sealed class EveryOffspringMemeticLocalSearchPolicy :
 /// Applies local search to all offspring every <c>Period</c> generations.
 /// Generation numbering starts at one.
 /// </summary>
-public sealed class PeriodicMemeticLocalSearchPolicy :
+public sealed class PeriodicMemeticLocalSearchPolicy : // Keep the state and operations for PeriodicMemeticLocalSearchPolicy together.
     IMemeticLocalSearchPolicy // Provide the IMemeticLocalSearchPolicy contract through this implementation.
 { // Keep the implementation and owned state for PeriodicMemeticLocalSearchPolicy within this type.
     /// <summary>Creates the policy with the supplied configuration.</summary>
@@ -109,7 +109,7 @@ public sealed class PeriodicMemeticLocalSearchPolicy :
 } // End the scope of the members that make up PeriodicMemeticLocalSearchPolicy.
 
 /// <summary>Applies local search independently with a fixed probability.</summary>
-public sealed class ProbabilisticMemeticLocalSearchPolicy :
+public sealed class ProbabilisticMemeticLocalSearchPolicy : // Keep the state and operations for ProbabilisticMemeticLocalSearchPolicy together.
     IMemeticLocalSearchPolicy // Provide the IMemeticLocalSearchPolicy contract through this implementation.
 { // Keep the implementation and owned state for ProbabilisticMemeticLocalSearchPolicy within this type.
     /// <summary>Creates the policy with the supplied configuration.</summary>
@@ -119,8 +119,8 @@ public sealed class ProbabilisticMemeticLocalSearchPolicy :
         double probability) // Probability with which the policy attempts the operation.
     { // Establish the initial state of ProbabilisticMemeticLocalSearchPolicy.
         if (!double.IsFinite(probability) || // Reject the invalid input or state before the remaining operation can use it.
-            probability < 0.0 ||
-            probability > 1.0)
+            probability < 0.0 || // Allow this condition as an alternative to the preceding predicate.
+            probability > 1.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(probability)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
@@ -163,7 +163,7 @@ public sealed class ProbabilisticMemeticLocalSearchPolicy :
 /// Applies local search to the best objective-ranked fraction of newly generated
 /// offspring. Elites copied from the preceding generation are excluded by the engine.
 /// </summary>
-public sealed class TopFractionMemeticLocalSearchPolicy :
+public sealed class TopFractionMemeticLocalSearchPolicy : // Keep the state and operations for TopFractionMemeticLocalSearchPolicy together.
     IMemeticLocalSearchPolicy // Provide the IMemeticLocalSearchPolicy contract through this implementation.
 { // Keep the implementation and owned state for TopFractionMemeticLocalSearchPolicy within this type.
     /// <summary>Creates the policy with the supplied configuration.</summary>
@@ -173,8 +173,8 @@ public sealed class TopFractionMemeticLocalSearchPolicy :
         double fraction) // Fraction of eligible candidates selected by the policy.
     { // Establish the initial state of TopFractionMemeticLocalSearchPolicy.
         if (!double.IsFinite(fraction) || // Reject the invalid input or state before the remaining operation can use it.
-            fraction <= 0.0 ||
-            fraction > 1.0)
+            fraction <= 0.0 || // Allow this condition as an alternative to the preceding predicate.
+            fraction > 1.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(fraction)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
@@ -221,7 +221,7 @@ public sealed class TopFractionMemeticLocalSearchPolicy :
 /// Linearly increases local-search pressure as the number of consecutive generations
 /// without a global improvement approaches <c>StagnationWindow</c>.
 /// </summary>
-public sealed class StagnationAdaptiveMemeticLocalSearchPolicy :
+public sealed class StagnationAdaptiveMemeticLocalSearchPolicy : // Keep the state and operations for StagnationAdaptiveMemeticLocalSearchPolicy together.
     IMemeticLocalSearchPolicy // Provide the IMemeticLocalSearchPolicy contract through this implementation.
 { // Keep the implementation and owned state for StagnationAdaptiveMemeticLocalSearchPolicy within this type.
     /// <summary>Creates the policy with the supplied configuration.</summary>
@@ -235,16 +235,16 @@ public sealed class StagnationAdaptiveMemeticLocalSearchPolicy :
         int stagnationWindow = 10) // Number of non-improving steps considered by the stagnation policy.
     { // Establish the initial state of StagnationAdaptiveMemeticLocalSearchPolicy.
         if (!double.IsFinite(minimumProbability) || // Reject the invalid input or state before the remaining operation can use it.
-            minimumProbability < 0.0 ||
-            minimumProbability > 1.0)
+            minimumProbability < 0.0 || // Allow this condition as an alternative to the preceding predicate.
+            minimumProbability > 1.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(minimumProbability)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
         if (!double.IsFinite(maximumProbability) || // Reject the invalid input or state before the remaining operation can use it.
-            maximumProbability < minimumProbability ||
-            maximumProbability > 1.0)
+            maximumProbability < minimumProbability || // Allow this condition as an alternative to the preceding predicate.
+            maximumProbability > 1.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(maximumProbability)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.

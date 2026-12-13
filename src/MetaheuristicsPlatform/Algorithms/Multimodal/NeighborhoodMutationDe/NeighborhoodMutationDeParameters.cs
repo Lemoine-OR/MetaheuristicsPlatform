@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.Multimodal.NeighborhoodMutationDe; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multimodal.NeighborhoodMutationDe namespace.
 
 /// <summary>Defines the settings passed to the Neighborhood Mutation De implementation.</summary>
-public sealed class NeighborhoodMutationDeParameters : IMetaheuristicParameters
+public sealed class NeighborhoodMutationDeParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through NeighborhoodMutationDeParameters.
 { // Keep the implementation and owned state for NeighborhoodMutationDeParameters within this type.
     /// <summary>Gets the configured population size for the search.</summary>
     public int PopulationSize { get; init; } = 80; // Pass the configured population budget to the algorithm.

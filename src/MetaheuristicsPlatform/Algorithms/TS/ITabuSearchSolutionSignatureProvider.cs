@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.TS; // Keep tabu search policies and
 /// and applications that require exact collision freedom should encode or verify that property
 /// in the provider rather than assuming that an arbitrary hash is injective.
 /// </remarks>
-public interface ITabuSearchSolutionSignatureProvider<TSolution>
+public interface ITabuSearchSolutionSignatureProvider<TSolution> // Define the contract that implementations of ITabuSearchSolutionSignatureProvider must supply.
 { // Keep the implementation and owned state for ITabuSearchSolutionSignatureProvider within this type.
     /// <summary>Computes the domain-owned repetition key for a solution.</summary>
     /// <param name="solution">Visited solution whose configuration is represented.</param>

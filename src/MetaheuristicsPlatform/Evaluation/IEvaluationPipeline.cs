@@ -7,7 +7,7 @@ namespace MetaheuristicsPlatform.Evaluation; // Keep the following types in the 
 /// </summary>
 /// <typeparam name="TCandidate">Search representation passed through the pipeline.</typeparam>
 /// <typeparam name="TSolution">Decoded solution consumed by the objective.</typeparam>
-public interface IEvaluationPipeline<TCandidate, TSolution> :
+public interface IEvaluationPipeline<TCandidate, TSolution> : // Define the contract that implementations of IEvaluationPipeline must supply.
     IEvaluationCharacteristicsProvider // Provide the IEvaluationCharacteristicsProvider contract through this implementation.
 { // Keep the implementation and owned state for IEvaluationPipeline within this type.
     /// <summary>Gets whether and how the pipeline propagates improvements back to the search representation.</summary>

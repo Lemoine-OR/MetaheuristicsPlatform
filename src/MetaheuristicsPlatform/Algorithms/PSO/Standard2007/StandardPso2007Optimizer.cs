@@ -11,7 +11,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Standard2007; // Keep the follow
 /// Standard PSO 2007 with the Bratton-Kennedy parameterization and
 /// adaptive random informer graph.
 /// </summary>
-public sealed class StandardPso2007Optimizer :
+public sealed class StandardPso2007Optimizer : // Keep the state and operations for StandardPso2007Optimizer together.
     IMetaheuristic<double[], StandardPso2007Parameters> // Provide the IMetaheuristic<double[], StandardPso2007Parameters> contract through this implementation.
 { // Keep the implementation and owned state for StandardPso2007Optimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -167,7 +167,7 @@ public sealed class StandardPso2007Optimizer :
             context.CompleteIteration(globalBestFitness, state); // Perform the complete iteration operation before continuing with this path.
 
             StoppingDecision iterationStop = context.EvaluateStopping(state); // Check the stopping policy against the state reached at this iteration boundary.
-            if (iterationStop.ShouldStop) return context.Complete(iterationStop, state);
+            if (iterationStop.ShouldStop) return context.Complete(iterationStop, state); // Finalize immediately with the current state when the iteration checkpoint requires it.
         } // Finish the current indexed update before advancing iteration.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
@@ -177,7 +177,7 @@ public sealed class StandardPso2007Optimizer :
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
     } // End the run after its result or stopping path has been resolved.
 
-    private static void RandomizeInformerGraph(
+    private static void RandomizeInformerGraph( // Perform randomize informer graph using the supplied inputs.
         bool[][] informs, // Receive the informs through the bool[][] contract.
         int informingAttempts, // Receive the informing attempts through the int contract.
         OptimizationContext<double[]> context) // Use the context carrying run state and services supplied by the caller.
@@ -199,7 +199,7 @@ public sealed class StandardPso2007Optimizer :
         } // Finish the current indexed update before advancing source.
     } // Return control to the caller after RandomizeInformerGraph completes.
 
-    private static int NextIndex(
+    private static int NextIndex( // Expose the result of next index through the int contract.
         OptimizationContext<double[]> context, // Use the context carrying run state and services supplied by the caller.
         int count) // Receive the count through the int contract.
     { // Prepare the local state needed to produce the result of NextIndex.
@@ -211,7 +211,7 @@ public sealed class StandardPso2007Optimizer :
             : index; // Use this alternative when the preceding condition fails.
     } // End NextIndex after resolving its result or failure path.
 
-    private static int BestInformerForTarget(
+    private static int BestInformerForTarget( // Expose the result of best informer for target through the int contract.
         int target, // Use the target candidate index supplied by the caller.
         bool[][] informs, // Receive the informs through the bool[][] contract.
         ReadOnlySpan<double> personalBestFitness, // Receive the personal best fitness through the ReadOnlySpan<double> contract.

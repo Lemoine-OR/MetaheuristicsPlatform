@@ -35,7 +35,7 @@ public sealed class PsoSocialContextTests // Group the scenarios that exercise t
                 new Xoshiro256StarStarRandomSource(1UL)); // Construct the value consumed as input 2 to CreateGraph.
 
         Assert.Throws<ArgumentException>(() => // Check how the operation rejects this invalid input or state.
-            new PsoSocialContext(
+            new PsoSocialContext( // Construct the PsoSocialContext value consumed at this point.
                 positions, // Pass the particle coordinates to PsoSocialContext.
                 personalBest, // Pass the particle's historical best state to PsoSocialContext.
                 new[] { 1.0, 2.0 }, // Supply the ordered entries as one input to the enclosing operation.

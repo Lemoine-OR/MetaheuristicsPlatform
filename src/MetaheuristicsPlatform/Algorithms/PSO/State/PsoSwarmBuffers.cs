@@ -6,7 +6,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.State; // Keep the following typ
 /// Flat, particle-major PSO state buffers.
 /// Allocation occurs once when the swarm is created; particle views are zero-allocation spans.
 /// </summary>
-public sealed class PsoSwarmBuffers
+public sealed class PsoSwarmBuffers // Keep the state and operations for PsoSwarmBuffers together.
 { // Keep the implementation and owned state for PsoSwarmBuffers within this type.
     private readonly double[] _positions; // Keep the positions as state owned by this type.
     private readonly double[] _velocities; // Keep the velocities as state owned by this type.
@@ -96,7 +96,7 @@ public sealed class PsoSwarmBuffers
     /// <param name="particle">Index of the particle being processed.</param>
     /// <returns>The coordinates of the particle&apos;s current position.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)] // Obtains the current position of a particle.
-    public Span<double> GetPosition(int particle) =>
+    public Span<double> GetPosition(int particle) => // Expose the result of get position through the Span<double> contract.
         _positions.AsSpan( // Produce the result of GetPosition from this expression.
             Offset(particle), // Use the value computed by Offset as an input to AsSpan.
             Dimension); // Supply Dimension as input 2 to AsSpan.
@@ -105,7 +105,7 @@ public sealed class PsoSwarmBuffers
     /// <param name="particle">The zero-based index of the particle.</param>
     /// <returns>A writable view into the velocity buffer.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)] // Exposes the velocity coordinates of a particle.
-    public Span<double> GetVelocity(int particle) =>
+    public Span<double> GetVelocity(int particle) => // Expose the result of get velocity through the Span<double> contract.
         _velocities.AsSpan( // Produce the result of GetVelocity from this expression.
             Offset(particle), // Use the value computed by Offset as an input to AsSpan.
             Dimension); // Supply Dimension as input 2 to AsSpan.
@@ -114,7 +114,7 @@ public sealed class PsoSwarmBuffers
     /// <param name="particle">Index of the particle being processed.</param>
     /// <returns>Coordinates of the particle&apos;s best-known position.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)] // Obtains the personal-best position recorded for a particle.
-    public Span<double> GetPersonalBestPosition(
+    public Span<double> GetPersonalBestPosition( // Expose the result of get personal best position through the Span<double> contract.
         int particle) => // Index of the particle being processed.
         _personalBestPositions.AsSpan( // Produce the result of GetPersonalBestPosition from this expression.
             Offset(particle), // Use the value computed by Offset as an input to AsSpan.
@@ -124,7 +124,7 @@ public sealed class PsoSwarmBuffers
     /// <param name="particle">The zero-based index of the particle.</param>
     /// <returns>A read-only view into the position buffer.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)] // Exposes the current coordinates of a particle.
-    public ReadOnlySpan<double> GetPositionReadOnly(
+    public ReadOnlySpan<double> GetPositionReadOnly( // Expose the result of get position read only through the ReadOnlySpan<double> contract.
         int particle) => // The zero-based index of the particle.
         _positions.AsSpan( // Produce the result of GetPositionReadOnly from this expression.
             Offset(particle), // Use the value computed by Offset as an input to AsSpan.
@@ -134,7 +134,7 @@ public sealed class PsoSwarmBuffers
     /// <param name="particle">The zero-based index of the particle.</param>
     /// <returns>A read-only view into the velocity buffer.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)] // Exposes the velocity coordinates of a particle without granting writes.
-    public ReadOnlySpan<double> GetVelocityReadOnly(
+    public ReadOnlySpan<double> GetVelocityReadOnly( // Expose the result of get velocity read only through the ReadOnlySpan<double> contract.
         int particle) => // The zero-based index of the particle.
         _velocities.AsSpan( // Produce the result of GetVelocityReadOnly from this expression.
             Offset(particle), // Use the value computed by Offset as an input to AsSpan.
@@ -144,15 +144,15 @@ public sealed class PsoSwarmBuffers
     /// <param name="particle">The zero-based index of the particle.</param>
     /// <returns>A read-only view into the personal-best buffer.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)] // Exposes the best historical coordinates of a particle.
-    public ReadOnlySpan<double>
-        GetPersonalBestPositionReadOnly(
+    public ReadOnlySpan<double> // Complete the type arguments selected for ReadOnlySpan.
+        GetPersonalBestPositionReadOnly( // Expose the result of get personal best position read only through the ReadOnlySpan<double> contract.
             int particle) => // The zero-based index of the particle.
         _personalBestPositions.AsSpan( // Produce the result of GetPersonalBestPositionReadOnly from this expression.
             Offset(particle), // Use the value computed by Offset as an input to AsSpan.
             Dimension); // Supply Dimension as input 2 to AsSpan.
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)] // Specify the runtime implementation policy for this operation.
-    private int Offset(int particle)
+    private int Offset(int particle) // Expose the result of offset through the int contract.
     { // Prepare the local state needed to produce the result of Offset.
         if ((uint)particle >= (uint)SwarmSize) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.

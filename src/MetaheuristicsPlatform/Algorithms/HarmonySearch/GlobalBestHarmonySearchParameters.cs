@@ -5,7 +5,7 @@ namespace MetaheuristicsPlatform.Algorithms.HarmonySearch; // Group the methods 
 /// <summary>
 /// Parameters of Global-best Harmony Search (GHS) following Omran and Mahdavi (2008).
 /// </summary>
-public sealed class GlobalBestHarmonySearchParameters : IMetaheuristicParameters
+public sealed class GlobalBestHarmonySearchParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through GlobalBestHarmonySearchParameters.
 { // Keep the implementation and owned state for GlobalBestHarmonySearchParameters within this type.
     /// <summary>Gets the Harmony Memory Size (HMS).</summary>
     public int HarmonyMemorySize { get; init; } = 5; // Gets the Harmony Memory Size (HMS).
@@ -66,17 +66,17 @@ public sealed class GlobalBestHarmonySearchParameters : IMetaheuristicParameters
     /// PAR(t) = PAR_min + (PAR_max - PAR_min) * t / NI.
     /// The platform maps configured improvisations to t = 1,...,NI.
     /// </summary>
-    public double GetPitchAdjustmentRate(int generation)
+    public double GetPitchAdjustmentRate(int generation) // Expose the result of get pitch adjustment rate through the double contract.
     { // Resolve the requested value from the available inputs and state.
         Validate(); // Check the preconditions enforced by Validate before continuing.
 
         if (generation < 1 || // Reject the invalid input or state before the remaining operation can use it.
-            generation > MaximumImprovisations)
+            generation > MaximumImprovisations) // Allow this final alternative to satisfy the branch condition.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(generation), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
                 generation, // Pass the current generation index to ArgumentOutOfRangeException.
-                $"Generation must be in [1,{MaximumImprovisations}].");
+                $"Generation must be in [1,{MaximumImprovisations}]."); // Report the diagnostic that identifies why this path cannot proceed.
         } // Continue into the operation only when the guard permits it.
 
         double fraction = // Keep the fraction local to the operation that uses it below.
@@ -95,8 +95,8 @@ public sealed class GlobalBestHarmonySearchParameters : IMetaheuristicParameters
         string parameterName) // Receive the parameter name through the string contract.
     { // Check the preconditions handled by ValidateProbability.
         if (!double.IsFinite(value) || // Reject the invalid input or state before the remaining operation can use it.
-            value < 0.0 ||
-            value > 1.0)
+            value < 0.0 || // Allow this condition as an alternative to the preceding predicate.
+            value > 1.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 parameterName, // Supply parameterName as input 1 to ArgumentOutOfRangeException.

@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Algorithms.CuckooSearch; // Keep the following 
 
 /// <summary>Implements Cuckoo Search via Levy Flights for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous derivative-free optimization with Levy-flight exploration and nest abandonment</remarks>
-public sealed class CuckooSearchOptimizer :
+public sealed class CuckooSearchOptimizer : // Keep the state and operations for CuckooSearchOptimizer together.
     IMetaheuristic<double[], CuckooSearchParameters> // Provide the IMetaheuristic<double[], CuckooSearchParameters> contract through this implementation.
 { // Keep the implementation and owned state for CuckooSearchOptimizer within this type.
     // Fixed numerical realization of the published Levy-flight operator.
@@ -184,19 +184,19 @@ public sealed class CuckooSearchOptimizer :
                     dimension); // Pass the number of decision coordinates to Copy.
 
                 objectives[target] = // Write the indexed entry from the objective coordinates into its indexed slot.
-                    candidateObjective;
+                    candidateObjective; // Store the updated value for later work in this operation.
             } // Keep the improvement update within the successful comparison branch.
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                 state with // Produce the next snapshot by overriding selected fields of the current state.
-                {
+                { // Select the fields overridden in the next snapshot.
                     LevyFlights = levyFlights // Set the constructed object's levy flights before using it.
                 }; // Complete the initialized value before exposing it to subsequent work.
 
             StoppingDecision cuckooStop = // Keep the cuckoo stop local to the operation that uses it below.
                 context.EvaluateStopping(state); // Check the configured stopping policy against the current run snapshot.
 
-            if (cuckooStop.ShouldStop)
+            if (cuckooStop.ShouldStop) // Use the configured stopping decision before performing more search work.
                 return context.Complete(cuckooStop, state); // Finalize optimization through the shared context so its accounting is retained.
 
             int abandonCount = // Track the abandon count separately from the candidate data.
@@ -230,7 +230,7 @@ public sealed class CuckooSearchOptimizer :
 
                 state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                     state with // Produce the next snapshot by overriding selected fields of the current state.
-                    {
+                    { // Select the fields overridden in the next snapshot.
                         AbandonedNests = abandonedNests // Set the constructed object's abandoned nests before using it.
                     }; // Complete the initialized value before exposing it to subsequent work.
 
@@ -268,7 +268,7 @@ public sealed class CuckooSearchOptimizer :
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
     } // End the run after its result or stopping path has been resolved.
 
-    private static double LevyStep(
+    private static double LevyStep( // Expose the result of levy step through the double contract.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Prepare the local state needed to produce the result of LevyStep.
         double u = // Keep the u local to the operation that uses it below.
@@ -289,7 +289,7 @@ public sealed class CuckooSearchOptimizer :
         return u / denominator; // Return the computed value without retaining local intermediate state.
     } // End LevyStep after resolving its result or failure path.
 
-    private static double StandardNormal(
+    private static double StandardNormal( // Expose the result of standard normal through the double contract.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Prepare the local state needed to produce the result of StandardNormal.
         double u1 = // Keep the u1 local to the operation that uses it below.
@@ -307,7 +307,7 @@ public sealed class CuckooSearchOptimizer :
                 2.0 * Math.PI * u2); // Use the scaled result as input 1 to Cos.
     } // End StandardNormal after resolving its result or failure path.
 
-    private static int[] RankWorstFirst(
+    private static int[] RankWorstFirst( // Expose the result of rank worst first through the int[] contract.
         ReadOnlySpan<double> values, // Use the coordinate values supplied by the caller.
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     { // Prepare the local state needed to produce the result of RankWorstFirst.
@@ -336,7 +336,7 @@ public sealed class CuckooSearchOptimizer :
         return order; // Pass the resulting order back to the caller.
     } // End RankWorstFirst after resolving its result or failure path.
 
-    private static double BestObjective(
+    private static double BestObjective( // Expose the result of best objective through the double contract.
         ReadOnlySpan<double> values, // Use the coordinate values supplied by the caller.
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     { // Prepare the local state needed to produce the result of BestObjective.

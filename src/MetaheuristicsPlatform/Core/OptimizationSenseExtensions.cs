@@ -3,7 +3,7 @@ namespace MetaheuristicsPlatform.Core; // Keep the following types in the Metahe
 /// <summary>
 /// Provides comparison helpers consistent across all metaheuristics.
 /// </summary>
-public static class OptimizationSenseExtensions
+public static class OptimizationSenseExtensions // Keep the state and operations for OptimizationSenseExtensions together.
 { // Keep the implementation and owned state for OptimizationSenseExtensions within this type.
     /// <summary>
     /// Returns whether <paramref name="candidate"/> improves on <paramref name="incumbent"/>.
@@ -14,7 +14,7 @@ public static class OptimizationSenseExtensions
     /// <param name="incumbent">Objective value currently held as best.</param>
     /// <returns>True when the candidate strictly improves on the incumbent, or replaces an incumbent that is NaN.</returns>
     /// <exception cref="ArgumentOutOfRangeException">Both objectives are comparable and the sense is unsupported.</exception>
-    public static bool IsBetter(this OptimizationSense sense, double candidate, double incumbent)
+    public static bool IsBetter(this OptimizationSense sense, double candidate, double incumbent) // Expose the result of is better through the bool contract.
     { // Prepare the local state needed to produce the result of IsBetter.
         if (double.IsNaN(candidate)) // Use the predicate's outcome to decide whether to enter the guarded work.
         { // Resolve this case immediately instead of running the rest of the operation.
@@ -26,12 +26,12 @@ public static class OptimizationSenseExtensions
             return true; // Report that the tested condition holds on this path.
         } // Continue into the remaining work only when this early-return condition does not hold.
 
-        return sense switch
+        return sense switch // Select the case or result associated with the current selector value.
         { // Choose an outcome according to the incoming mode or category.
             OptimizationSense.Minimize => candidate < incumbent, // Supply the result associated with this explicit selector value.
             OptimizationSense.Maximize => candidate > incumbent, // Supply the result associated with this explicit selector value.
             _ => throw new ArgumentOutOfRangeException(nameof(sense), sense, "Unsupported optimization sense.") // Use this fallback for modes that have no more specific branch.
-        };
+        }; // Return the result of this expression to the caller.
     } // End IsBetter after resolving its result or failure path.
 
     /// <summary>
@@ -49,12 +49,12 @@ public static class OptimizationSenseExtensions
             return false; // Report that the tested condition fails on this path.
         } // Continue into the remaining work only when this early-return condition does not hold.
 
-        return sense switch
+        return sense switch // Select the case or result associated with the current selector value.
         { // Choose an outcome according to the incoming mode or category.
             OptimizationSense.Minimize => bestFitness <= targetFitness, // Supply the result associated with this explicit selector value.
             OptimizationSense.Maximize => bestFitness >= targetFitness, // Supply the result associated with this explicit selector value.
             _ => throw new ArgumentOutOfRangeException(nameof(sense), sense, "Unsupported optimization sense.") // Use this fallback for modes that have no more specific branch.
-        };
+        }; // Return the result of this expression to the caller.
     } // End IsTargetReached after resolving its result or failure path.
 
     /// <summary>
@@ -69,5 +69,5 @@ public static class OptimizationSenseExtensions
             OptimizationSense.Minimize => double.PositiveInfinity, // Supply the result associated with this explicit selector value.
             OptimizationSense.Maximize => double.NegativeInfinity, // Supply the result associated with this explicit selector value.
             _ => throw new ArgumentOutOfRangeException(nameof(sense), sense, "Unsupported optimization sense.") // Use this fallback for modes that have no more specific branch.
-        };
+        }; // Expose the result of worst value through the double contract.
 } // End the scope of the members that make up OptimizationSenseExtensions.

@@ -6,7 +6,7 @@ using MetaheuristicsPlatform.Random; // Use the platform abstraction for control
 namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Moead; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multiobjective.Moead namespace.
 /// <summary>Implements MOEA/D for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous native multiobjective Pareto optimization</remarks>
-public sealed class MoeadOptimizer : IMultiobjectiveOptimizer<MoeadParameters>
+public sealed class MoeadOptimizer : IMultiobjectiveOptimizer<MoeadParameters> // Provide the IMultiobjectiveOptimizer<MoeadParameters> contract through MoeadOptimizer.
 { // Keep the implementation and owned state for MoeadOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
@@ -116,7 +116,7 @@ public sealed class MoeadOptimizer : IMultiobjectiveOptimizer<MoeadParameters>
         } // Finish the current indexed update before advancing i.
         return result; // Pass the resulting result back to the caller.
     } // Finish construction before returning the requested component or value.
-    private static double SquaredDistance(double[] first, double[] second)
+    private static double SquaredDistance(double[] first, double[] second) // Expose the result of squared distance through the double contract.
     { // Prepare the local state needed to produce the result of SquaredDistance.
         double sum = 0.0; // Initialize the running sum before accumulating contributions.
         for (int i = 0; i < first.Length; i++) // Visit each element of first in index order.

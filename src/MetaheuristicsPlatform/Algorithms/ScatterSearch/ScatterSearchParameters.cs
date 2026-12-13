@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.ScatterSearch; // Keep the following types in the MetaheuristicsPlatform.Algorithms.ScatterSearch namespace.
 
 /// <summary>Parameters for the canonical Scatter Search foundation.</summary>
-public sealed class ScatterSearchParameters : IMetaheuristicParameters
+public sealed class ScatterSearchParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through ScatterSearchParameters.
 { // Keep the implementation and owned state for ScatterSearchParameters within this type.
     /// <summary>
     /// Number of diversified complete solutions generated before the initial RefSet is built.
@@ -32,7 +32,7 @@ public sealed class ScatterSearchParameters : IMetaheuristicParameters
     /// RoundSnapshot preserves the v0.39.0 behavior.
     /// </summary>
     public ScatterSearchReferenceSetRefreshMode ReferenceSetRefreshMode { get; init; } = // Expose the reference set refresh mode through this member.
-        ScatterSearchReferenceSetRefreshMode.RoundSnapshot;
+        ScatterSearchReferenceSetRefreshMode.RoundSnapshot; // Expose the reference set refresh mode through the property's declared accessors.
 
     /// <summary>
     /// Maximum number of partial RefSet rebuilds after stable rounds.
@@ -61,7 +61,7 @@ public sealed class ScatterSearchParameters : IMetaheuristicParameters
                 "The diversified population must be at least as large as the reference set."); // Supply this fixed value at argument 2 of ArgumentOutOfRangeException.
 
         if (QualityReferenceSetSize <= 0 || // Reject the invalid input or state before the remaining operation can use it.
-            QualityReferenceSetSize >= ReferenceSetSize)
+            QualityReferenceSetSize >= ReferenceSetSize) // Allow this final alternative to satisfy the branch condition.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(QualityReferenceSetSize), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.

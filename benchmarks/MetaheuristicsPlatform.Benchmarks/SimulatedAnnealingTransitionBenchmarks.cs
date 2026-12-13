@@ -80,7 +80,7 @@ public class SimulatedAnnealingTransitionBenchmarks // Keep the benchmark operat
     } // Leave the timed benchmark with its prepared inputs.
 
     [Benchmark(Baseline = true)] // Use this workload as the benchmark ratio reference.
-    public TrajectoryStepResult FullEvaluationReject()
+    public TrajectoryStepResult FullEvaluationReject() // Expose the result of full evaluation reject through the TrajectoryStepResult contract.
     { // Prepare the local state needed to produce the result of FullEvaluationReject.
         SetComponentMove move = // Keep the move local to the operation that uses it below.
             _move; // Keep _move as the initial move for this operation.
@@ -97,7 +97,7 @@ public class SimulatedAnnealingTransitionBenchmarks // Keep the benchmark operat
     } // End FullEvaluationReject after resolving its result or failure path.
 
     [Benchmark] // Include this operation in the benchmark workload.
-    public TrajectoryStepResult DeltaEvaluationReject()
+    public TrajectoryStepResult DeltaEvaluationReject() // Expose the result of delta evaluation reject through the TrajectoryStepResult contract.
     { // Prepare the local state needed to produce the result of DeltaEvaluationReject.
         SetComponentMove move = // Keep the move local to the operation that uses it below.
             _move; // Keep _move as the initial move for this operation.
@@ -113,7 +113,7 @@ public class SimulatedAnnealingTransitionBenchmarks // Keep the benchmark operat
                 _deltaRandom); // Supply _deltaRandom as input 7 to Execute.
     } // End DeltaEvaluationReject after resolving its result or failure path.
 
-    private static double EvaluateSphere(
+    private static double EvaluateSphere( // Expose the result of evaluate sphere through the double contract.
         in double[] solution) // Use the solution representation supplied by the caller.
     { // Prepare the local state needed to produce the result of EvaluateSphere.
         double sum = 0.0; // Initialize the running sum before accumulating contributions.
@@ -130,41 +130,41 @@ public class SimulatedAnnealingTransitionBenchmarks // Keep the benchmark operat
         return sum; // Pass the resulting sum back to the caller.
     } // End EvaluateSphere after resolving its result or failure path.
 
-    private readonly record struct SetComponentMove(
+    private readonly record struct SetComponentMove( // Keep the supplied values together in the SetComponentMove record.
         int Index, // Use the caller's index to scope this operation.
         double NewValue); // Receive the new value through the double contract.
 
-    private sealed class SetComponentMoveOperator :
-        IReversibleMoveOperator<
+    private sealed class SetComponentMoveOperator : // Keep the fixture inputs and operations supplied by SetComponentMoveOperator together.
+        IReversibleMoveOperator< // Supply the type arguments used by IReversibleMoveOperator.
             double[], // Bind IReversibleMoveOperator's generic slot 1 to double[].
             SetComponentMove, // Bind IReversibleMoveOperator's generic slot 2 to SetComponentMove.
             double> // Bind IReversibleMoveOperator's generic slot 3 to double.
     { // Keep scenario setup and checks for SetComponentMoveOperator together.
-        public double CaptureUndo(
+        public double CaptureUndo( // Expose the result of capture undo through the double contract.
             in double[] solution, // Use the solution representation supplied by the caller.
             in SetComponentMove move) => // Receive the move through the SetComponentMove contract.
             solution[move.Index]; // Produce the result of CaptureUndo from this expression.
 
-        public void Apply(
+        public void Apply( // Apply the selected operation to the supplied candidate or search state.
             ref double[] solution, // Allow this operation to update the solution representation in the caller.
             in SetComponentMove move) // Receive the move through the SetComponentMove contract.
         { // Limit intermediate state for Apply to the current operation.
             solution[move.Index] =
-                move.NewValue;
+                move.NewValue; // Store the updated value for later work in this operation.
         } // Return control to the caller after Apply completes.
 
-        public void Undo(
+        public void Undo( // Restore fixture state using the information captured before the update.
             ref double[] solution, // Allow this operation to update the solution representation in the caller.
             in SetComponentMove move, // Receive the move through the SetComponentMove contract.
             in double undo) // Receive the undo through the double contract.
         { // Limit intermediate state for Undo to the current operation.
             solution[move.Index] =
-                undo;
+                undo; // Store the updated value for later work in this operation.
         } // Return control to the caller after Undo completes.
     } // End the fixture scope for SetComponentMoveOperator.
 
-    private sealed class SphereSetDeltaEvaluator :
-        IMoveObjectiveDeltaEvaluator<
+    private sealed class SphereSetDeltaEvaluator : // Keep the fixture inputs and operations supplied by SphereSetDeltaEvaluator together.
+        IMoveObjectiveDeltaEvaluator< // Supply the type arguments used by IMoveObjectiveDeltaEvaluator.
             double[], // Bind IMoveObjectiveDeltaEvaluator's generic slot 1 to double[].
             SetComponentMove> // Bind IMoveObjectiveDeltaEvaluator's generic slot 2 to SetComponentMove.
     { // Keep scenario setup and checks for SphereSetDeltaEvaluator together.

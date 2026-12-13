@@ -11,7 +11,7 @@ namespace MetaheuristicsPlatform.Algorithms.LargeNeighborhoodSearch; // Keep the
 /// Generic Large Neighborhood Search foundation following Shaw's destroy-and-repair
 /// large-neighborhood principle.
 /// </summary>
-public sealed class LargeNeighborhoodSearchOptimizer<TSolution,TRemoved> :
+public sealed class LargeNeighborhoodSearchOptimizer<TSolution,TRemoved> : // Keep the state and operations for LargeNeighborhoodSearchOptimizer together.
     IMetaheuristic<TSolution,LargeNeighborhoodSearchParameters> // Provide the IMetaheuristic<TSolution,LargeNeighborhoodSearchParameters> contract through this implementation.
 { // Keep the implementation and owned state for LargeNeighborhoodSearchOptimizer within this type.
     private readonly INeighborhoodSearchInitialSolutionGenerator<TSolution> _initial; // Keep the initial as state owned by this type.
@@ -27,11 +27,11 @@ public sealed class LargeNeighborhoodSearchOptimizer<TSolution,TRemoved> :
         INeighborhoodSearchInitialSolutionGenerator<TSolution> initialSolutionGenerator, // Generator that supplies the initial solution for a run.
         ILargeNeighborhoodDestroyOperator<TSolution,TRemoved> destroy, // Operator used to remove parts of a candidate solution.
         ILargeNeighborhoodRepairOperator<TSolution,TRemoved> repair) // Operator that repairs or reconstructs a candidate.
-        : this(
-            initialSolutionGenerator,
-            destroy,
-            repair,
-            ImprovingOnlyLargeNeighborhoodAcceptancePolicy.Instance)
+        : this( // Delegate initialization to the overload that takes the arguments below.
+            initialSolutionGenerator, // Provide initialSolutionGenerator at input 1 to the delegated constructor.
+            destroy, // Provide destroy at input 2 to the delegated constructor.
+            repair, // Provide repair at input 3 to the delegated constructor.
+            ImprovingOnlyLargeNeighborhoodAcceptancePolicy.Instance) // Use the instance value for input 4 to the delegated constructor.
     { // Establish the initial state of LargeNeighborhoodSearchOptimizer.
     } // Complete LargeNeighborhoodSearchOptimizer construction after its initialization steps.
 
@@ -339,7 +339,7 @@ public sealed class LargeNeighborhoodSearchOptimizer<TSolution,TRemoved> :
             acceptedCandidates, // Supply acceptedCandidates as input 8 to the enclosing constructor.
             rejectedCandidates); // Supply rejectedCandidates as input 9 to the enclosing constructor.
 
-    private static void RequireFiniteObjective(
+    private static void RequireFiniteObjective( // Guard objective processing against NaN and infinite scores.
         double objective) // Use the objective value supplied by the caller.
     { // Limit intermediate state for RequireFiniteObjective to the current operation.
         if (!double.IsFinite(objective)) // Reject the invalid input or state before the remaining operation can use it.

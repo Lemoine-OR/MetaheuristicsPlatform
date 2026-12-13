@@ -11,7 +11,7 @@ namespace MetaheuristicsPlatform.Algorithms.Constructive; // Keep the following 
 /// Each outer iteration constructs one randomized greedy solution, then improves it by
 /// a reusable local-search procedure. Best-so-far ownership remains in OptimizationContext.
 /// </summary>
-public sealed class GraspOptimizer<TSolution> :
+public sealed class GraspOptimizer<TSolution> : // Keep the state and operations for GraspOptimizer together.
     IMetaheuristic<TSolution, GraspParameters> // Provide the IMetaheuristic<TSolution, GraspParameters> contract through this implementation.
 { // Keep the implementation and owned state for GraspOptimizer within this type.
     private readonly IGraspConstructionProcedure<TSolution> _construction; // Keep the construction as state owned by this type.
@@ -60,7 +60,7 @@ public sealed class GraspOptimizer<TSolution> :
     public GraspParameters CreateDefaultParameters() => new(); // Construct the default parameters consumed by the caller.
 
     /// <inheritdoc />
-    public OptimizationResult<TSolution> Optimize(
+    public OptimizationResult<TSolution> Optimize( // Run the configured search using the objective, representation, and controls provided by the caller.
         IOptimizationProblem<TSolution> problem, // Use the problem definition supplied by the caller.
         GraspParameters parameters, // Use the method-specific settings supplied by the caller.
         ISolutionCloner<TSolution> solutionCloner, // Use the solution snapshot policy supplied by the caller.
@@ -192,7 +192,7 @@ public sealed class GraspOptimizer<TSolution> :
 } // End the scope of the members that make up GraspOptimizer.
 
 /// <summary>Observable GRASP state for callbacks and custom stopping criteria.</summary>
-public readonly record struct GraspState(
+public readonly record struct GraspState( // Keep the supplied values together in the GraspState record.
     int OuterIterationsCompleted, // Receive the outer iterations completed through the int contract.
     long ConstructionSteps, // Receive the construction steps through the long contract.
     long GreedyScoreEvaluations, // Receive the greedy score evaluations through the long contract.

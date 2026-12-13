@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Algorithms.CMAES; // Keep the following types i
 /// Weighted Active CMA-ES using negative covariance information from
 /// unsuccessful ranked offspring while preserving the common CMA lifecycle.
 /// </summary>
-public sealed class ActiveCmaEsOptimizer :
+public sealed class ActiveCmaEsOptimizer : // Keep the state and operations for ActiveCmaEsOptimizer together.
     IMetaheuristic<double[], CmaEsParameters> // Provide the IMetaheuristic<double[], CmaEsParameters> contract through this implementation.
 { // Keep the implementation and owned state for ActiveCmaEsOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>

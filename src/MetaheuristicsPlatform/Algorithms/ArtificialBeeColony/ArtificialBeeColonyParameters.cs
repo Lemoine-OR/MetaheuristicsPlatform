@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.ArtificialBeeColony; // Keep the following types in the MetaheuristicsPlatform.Algorithms.ArtificialBeeColony namespace.
 
 /// <summary>Parameters of the canonical continuous Artificial Bee Colony algorithm.</summary>
-public sealed class ArtificialBeeColonyParameters : IMetaheuristicParameters
+public sealed class ArtificialBeeColonyParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through ArtificialBeeColonyParameters.
 { // Keep the implementation and owned state for ArtificialBeeColonyParameters within this type.
     /// <summary>
     /// Number of food sources. The employed-bee count and the onlooker-bee count

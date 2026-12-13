@@ -48,7 +48,7 @@ public sealed class ContinuousSearchSpaceTests // Group the scenarios that exerc
     public void Constructor_RejectsInvalidBounds() // Verify the scenario for constructor rejects invalid bounds.
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentException>(() => // Check how the operation rejects this invalid input or state.
-            new BoundedContinuousSearchSpace(
+            new BoundedContinuousSearchSpace( // Construct the BoundedContinuousSearchSpace value consumed at this point.
                 new[] { 0.0 }, // Supply the ordered entries as one input to the enclosing operation.
                 new[] { 0.0 })); // Supply the ordered entries as one input to the enclosing operation.
     } // End the scenario after all assertions have been evaluated.

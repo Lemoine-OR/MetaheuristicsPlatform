@@ -27,7 +27,7 @@ if ([version]([string]$version.version) -lt [version]"0.52.0") { # Check the rep
     throw "Large Neighborhood Search validation: expected repository version 0.52.0 or later." # Report that the repository version does not meet the validation requirement.
 } # Continue only for a repository version supported by this check.
 
-foreach ($relative in @(
+foreach ($relative in @( # Gather the selected values as an array, even when there are zero or one results.
     "src\MetaheuristicsPlatform\Algorithms\LargeNeighborhoodSearch\LargeNeighborhoodSearchOptimizer.cs", # Identify the source or generated artifact consumed by this operation.
     "src\MetaheuristicsPlatform\Algorithms\LargeNeighborhoodSearch\LargeNeighborhoodSearchParameters.cs", # Identify the source or generated artifact consumed by this operation.
     "src\MetaheuristicsPlatform\Algorithms\LargeNeighborhoodSearch\LargeNeighborhoodSearchState.cs", # Identify the source or generated artifact consumed by this operation.
@@ -58,7 +58,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "context.CompleteIteration(", # Keep this text entry in the order expected by its consumer.
     "incomplete and is not counted", # Keep this text entry in the order expected by its consumer.
     "MaximumLargeNeighborhoodSearchIterations" # Keep this text entry in the order expected by its consumer.
-)) {
+)) { # Finish establishing the input list before visiting its entries.
     if (-not $source.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Large Neighborhood Search validation: implementation marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
@@ -73,7 +73,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "ILargeNeighborhoodAcceptancePolicy", # Keep this text entry in the order expected by its consumer.
     "ImprovingOnlyLargeNeighborhoodAcceptancePolicy", # Keep this text entry in the order expected by its consumer.
     "context.Sense.IsBetter(" # Keep this text entry in the order expected by its consumer.
-)) {
+)) { # Finish establishing the input list before visiting its entries.
     if (-not $contracts.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Large Neighborhood Search validation: contract marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
@@ -82,7 +82,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
 $references = # Set the references for the operations that follow.
     Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\LargeNeighborhoodSearch\LargeNeighborhoodSearchReferences.cs" # Compute the value assigned to the references.
 
-foreach ($doi in @(
+foreach ($doi in @( # Gather the selected values as an array, even when there are zero or one results.
     "10.1007/3-540-49481-2_30", # Provide the recorded publication DOI for the current documentation entry.
     "10.1007/978-1-4419-1665-5_13" # Provide the recorded publication DOI for the current documentation entry.
 )) { # Finish collecting the input list before processing its entries.
@@ -107,7 +107,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "public double NextDouble()", # Keep this text entry in the order expected by its consumer.
     "public int NextInt32(", # Keep this text entry in the order expected by its consumer.
     "public void Fill(" # Keep this text entry in the order expected by its consumer.
-)) {
+)) { # Finish establishing the input list before visiting its entries.
     if (-not $tests.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Large Neighborhood Search validation: focused test '$marker' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
@@ -146,7 +146,7 @@ $components = # Set the components for the operations that follow.
     (Read-Utf8 "docs\large-neighborhood-search-component-catalog.json") | # Compute the value assigned to the components.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
-if ([int]$components.implementedCount -ne 3 -or
+if ([int]$components.implementedCount -ne 3 -or # Choose this case from the comparison with the expected value.
     [int]$components.reviewedDeferredCount -ne 3) { # Allow this alternative to satisfy the check.
     throw "Large Neighborhood Search validation: component counts are incorrect." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
@@ -156,10 +156,10 @@ $ids = # Set the ids for the operations that follow.
         $components.entries | # Pass the selected output into the pipeline ending in ForEach-Object.
         ForEach-Object { # Apply the following mapping to each pipeline input.
             [string]$_.id
-        }
+        } # Complete the work in this scope before continuing the enclosing operation.
     ) # Finish collecting the inputs for the next operation.
 
-foreach ($id in @(
+foreach ($id in @( # Gather the selected values as an array, even when there are zero or one results.
     "lns.destroy.operator", # Keep this text entry in the order expected by its consumer.
     "lns.repair.operator", # Keep this text entry in the order expected by its consumer.
     "lns.acceptance.improving-only", # Keep this text entry in the order expected by its consumer.
@@ -181,7 +181,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "10.1007/3-540-49481-2_30", # Provide the recorded publication DOI for the current documentation entry.
     "10.1287/trsc.1050.0135", # Provide the recorded publication DOI for the current documentation entry.
     "\begin{aligned}" # Keep this text entry in the order expected by its consumer.
-)) {
+)) { # Finish establishing the input list before visiting its entries.
     if (-not $page.Contains($marker)) { # Treat a missing required marker as a validation failure.
         throw "Large Neighborhood Search validation: scientific-page marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.

@@ -12,7 +12,7 @@ namespace MetaheuristicsPlatform.Algorithms.GeneticAlgorithm; // Keep the follow
 /// Representation-specific initialization, crossover and mutation are injected;
 /// tournament selection is provided as the canonical foundation selector.
 /// </summary>
-public sealed class GenerationalGeneticAlgorithmOptimizer<TSolution> :
+public sealed class GenerationalGeneticAlgorithmOptimizer<TSolution> : // Keep the state and operations for GenerationalGeneticAlgorithmOptimizer together.
     IMetaheuristic<TSolution,GeneticAlgorithmParameters> // Provide the IMetaheuristic<TSolution,GeneticAlgorithmParameters> contract through this implementation.
 { // Keep the implementation and owned state for GenerationalGeneticAlgorithmOptimizer within this type.
     private readonly IGeneticPopulationInitializer<TSolution> _initializer; // Keep the initializer as state owned by this type.
@@ -32,12 +32,12 @@ public sealed class GenerationalGeneticAlgorithmOptimizer<TSolution> :
         IGeneticCrossoverMethod<TSolution> crossover, // Component or callback that combines parent solutions.
         IGeneticMutationMethod<TSolution> mutation, // Component or callback that generates a variation of a solution.
         int tournamentSize = 2) // Number of candidates compared in a selection tournament.
-        : this(
-            initializer,
+        : this( // Delegate initialization to the overload that takes the arguments below.
+            initializer, // Provide initializer at input 1 to the delegated constructor.
             new TournamentGeneticParentSelectionMethod<TSolution>( // Construct the value consumed as argument 2.
                 tournamentSize), // Use the current tournament size for TournamentGeneticParentSelectionMethod<TSolution>.
-            crossover,
-            mutation)
+            crossover, // Provide crossover at input 3 to the delegated constructor.
+            mutation) // Provide mutation at input 4 to the delegated constructor.
     { // Establish the initial state of GenerationalGeneticAlgorithmOptimizer.
     } // Complete GenerationalGeneticAlgorithmOptimizer construction after its initialization steps.
 
@@ -51,17 +51,17 @@ public sealed class GenerationalGeneticAlgorithmOptimizer<TSolution> :
         IGeneticParentSelectionMethod<TSolution> parentSelection, // Strategy that selects parents from the current population.
         IGeneticCrossoverMethod<TSolution> crossover, // Component or callback that combines parent solutions.
         IGeneticMutationMethod<TSolution> mutation) // Component or callback that generates a variation of a solution.
-        : this(
-            initializer,
-            parentSelection,
-            crossover,
-            mutation,
+        : this( // Delegate initialization to the overload that takes the arguments below.
+            initializer, // Provide initializer at input 1 to the delegated constructor.
+            parentSelection, // Provide parentSelection at input 2 to the delegated constructor.
+            crossover, // Provide crossover at input 3 to the delegated constructor.
+            mutation, // Provide mutation at input 4 to the delegated constructor.
             CreateCanonicalDescriptor(), // Use the value computed by CreateCanonicalDescriptor as argument 5.
             executionExtension: null) // Supply no value for argument 6 on this path.
     { // Establish the initial state of GenerationalGeneticAlgorithmOptimizer.
     } // Complete GenerationalGeneticAlgorithmOptimizer construction after its initialization steps.
 
-    internal GenerationalGeneticAlgorithmOptimizer(
+    internal GenerationalGeneticAlgorithmOptimizer( // Initialize a GenerationalGeneticAlgorithmOptimizer with the state supplied by its caller.
         IGeneticPopulationInitializer<TSolution> initializer, // Receive the initializer through the IGeneticPopulationInitializer<TSolution> contract.
         IGeneticParentSelectionMethod<TSolution> parentSelection, // Receive the parent selection through the IGeneticParentSelectionMethod<TSolution> contract.
         IGeneticCrossoverMethod<TSolution> crossover, // Receive the crossover through the IGeneticCrossoverMethod<TSolution> contract.
@@ -262,7 +262,7 @@ public sealed class GenerationalGeneticAlgorithmOptimizer<TSolution> :
                     solutionCloner.Clone( // Compute second parent from the inputs supplied in the following call.
                         population[secondParentIndex].Solution); // Read the solution value for Clone.
 
-                GeneticOffspringPair<TSolution> rawOffspring;
+                GeneticOffspringPair<TSolution> rawOffspring; // Reserve the local raw offspring for the value established below.
 
                 if (ShouldApply( // Use the predicate's outcome to decide whether to enter the guarded work.
                         parameters.CrossoverProbability, // Use the configured crossover probability for this operation.
@@ -357,7 +357,7 @@ public sealed class GenerationalGeneticAlgorithmOptimizer<TSolution> :
                     mutationEvents, // Carry the computed mutation events into GeneticAlgorithmState.
                     parameters.EliteCount); // Use the configured elite count for this operation.
 
-            if (_executionExtension is not null)
+            if (_executionExtension is not null) // Use the completed condition to select whether this branch may proceed.
             { // Use the optional input only after verifying that it was supplied.
                 stop = // Update the checkpoint decision for the current search step.
                     _executionExtension.ProcessCompletedGeneration( // Use the result of ProcessCompletedGeneration to refresh the stop.
@@ -385,7 +385,7 @@ public sealed class GenerationalGeneticAlgorithmOptimizer<TSolution> :
                 context.State.ImprovementCount > // Use this value on the left side of the range comparison.
                 improvementsBeforeGeneration; // Use the improvements before generation on the right side of the range comparison.
 
-            _executionExtension?.CompleteGeneration(
+            _executionExtension?.CompleteGeneration( // Complete the nested call or constructor before passing its value to the enclosing operation.
                 improvedGlobalBest);
 
             object generationState = // Keep the generation state local to the operation that uses it below.
@@ -414,7 +414,7 @@ public sealed class GenerationalGeneticAlgorithmOptimizer<TSolution> :
                 return context.Complete( // Finalize the run using the stop decision and state supplied below.
                     StoppingDecision.Stop( // Use the value computed by Stop as an input to Complete.
                         "MaximumGenerations", // Supply the literal text used by Stop on this path.
-                        $"The configured maximum of {parameters.MaximumGenerations} generations was reached."),
+                        $"The configured maximum of {parameters.MaximumGenerations} generations was reached."), // Supply the final input to Complete before using its outcome.
                     generationState); // Supply generationState as input 2 to Complete.
             } // Continue into the remaining work only when this early-return condition does not hold.
         } // Finish the current indexed update before advancing generation.
@@ -429,7 +429,7 @@ public sealed class GenerationalGeneticAlgorithmOptimizer<TSolution> :
             ? state // Use this value when the preceding condition holds.
             : _executionExtension.CreateAlgorithmState(state); // Use this alternative when the preceding condition fails.
 
-    private int SelectParentIndex(
+    private int SelectParentIndex( // Expose the result of select parent index through the int contract.
         IReadOnlyList<GeneticPopulationMember<TSolution>> population, // Use the parent population supplied by the caller.
         OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
@@ -449,7 +449,7 @@ public sealed class GenerationalGeneticAlgorithmOptimizer<TSolution> :
         return selected; // Pass the resulting selected back to the caller.
     } // Return the selected item or outcome before the caller applies the next update.
 
-    private GeneticPopulationMember<TSolution> EvaluateOffspring(
+    private GeneticPopulationMember<TSolution> EvaluateOffspring( // Expose the result of evaluate offspring through the GeneticPopulationMember<TSolution> contract.
         TSolution rawOffspring, // Receive the raw offspring through the TSolution contract.
         IOptimizationProblem<TSolution> problem, // Use the problem definition supplied by the caller.
         GeneticAlgorithmParameters parameters, // Use the method-specific settings supplied by the caller.
@@ -519,7 +519,7 @@ public sealed class GenerationalGeneticAlgorithmOptimizer<TSolution> :
             objective); // Pass the objective value to GeneticPopulationMember<TSolution>.
     } // Finish this evaluation path before returning control to the caller.
 
-    private static bool ShouldApply(
+    private static bool ShouldApply( // Expose the result of should apply through the bool contract.
         double probability, // Receive the probability through the double contract.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Prepare the local state needed to produce the result of ShouldApply.
@@ -532,7 +532,7 @@ public sealed class GenerationalGeneticAlgorithmOptimizer<TSolution> :
         return random.NextDouble() < probability; // Use the comparison outcome as the method's result.
     } // End ShouldApply after resolving its result or failure path.
 
-    private static void CopyElites(
+    private static void CopyElites( // Perform copy elites using the supplied inputs.
         IReadOnlyList<GeneticPopulationMember<TSolution>> population, // Use the parent population supplied by the caller.
         ICollection<GeneticPopulationMember<TSolution>> destination, // Receive the destination through the ICollection<GeneticPopulationMember<TSolution>> contract.
         int eliteCount, // Use the caller's elite count to scope this operation.
@@ -550,7 +550,7 @@ public sealed class GenerationalGeneticAlgorithmOptimizer<TSolution> :
         Array.Sort( // Order the supplied entries before the next selection or lookup.
             indices, // Pass the selected indices to Sort.
             (left, right) => // Supply a callback that the enclosing operation invokes with its current input.
-                CompareObjectives(
+                CompareObjectives( // Supply the final input to CompareObjectives before using its outcome.
                     population[left].Objective, // Read the objective value for CompareObjectives.
                     population[right].Objective, // Read the objective value for CompareObjectives.
                     sense)); // Use the objective direction as an input to the comparison.
@@ -569,7 +569,7 @@ public sealed class GenerationalGeneticAlgorithmOptimizer<TSolution> :
         } // Finish the current indexed update before advancing eliteIndex.
     } // Finish the transfer before its destination is used by subsequent operations.
 
-    private static double BestObjective(
+    private static double BestObjective( // Expose the result of best objective through the double contract.
         IReadOnlyList<GeneticPopulationMember<TSolution>> population, // Use the parent population supplied by the caller.
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     { // Prepare the local state needed to produce the result of BestObjective.
@@ -592,7 +592,7 @@ public sealed class GenerationalGeneticAlgorithmOptimizer<TSolution> :
         return best; // Return the best solution retained so far to the caller.
     } // End BestObjective after resolving its result or failure path.
 
-    private static int CompareObjectives(
+    private static int CompareObjectives( // Expose the result of compare objectives through the int contract.
         double left, // Receive the left through the double contract.
         double right, // Receive the right through the double contract.
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.

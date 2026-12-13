@@ -18,5 +18,5 @@ public enum BiogeographyBasedOptimizationPhase // Identifies the algorithm phase
 /// <param name="MigrationEvents">Number of migration events counted in the iteration.</param>
 /// <param name="MutationEvents">Number of mutation events counted in the iteration.</param>
 /// <param name="IterationBestFitness">Best fitness recorded for this iteration, when available.</param>
-public readonly record struct BiogeographyBasedOptimizationState(
+public readonly record struct BiogeographyBasedOptimizationState( // Keep the supplied values together in the BiogeographyBasedOptimizationState record.
     int Iteration, BiogeographyBasedOptimizationPhase Phase, int PopulationSize, int MigrationEvents, int MutationEvents, double? IterationBestFitness); // Iteration index recorded at the checkpoint.

@@ -11,7 +11,7 @@ namespace MetaheuristicsPlatform.Algorithms.Constructive; // Keep the following 
 /// The RCL parameter alpha is sampled from a discrete probability distribution whose
 /// weights are periodically updated from the average locally improved solution quality.
 /// </summary>
-public sealed class ReactiveGraspOptimizer<TSolution> :
+public sealed class ReactiveGraspOptimizer<TSolution> : // Keep the state and operations for ReactiveGraspOptimizer together.
     IMetaheuristic<TSolution, ReactiveGraspParameters> // Provide the IMetaheuristic<TSolution, ReactiveGraspParameters> contract through this implementation.
 { // Keep the implementation and owned state for ReactiveGraspOptimizer within this type.
     private readonly IGraspConstructionProcedure<TSolution> _construction; // Keep the construction as state owned by this type.
@@ -61,7 +61,7 @@ public sealed class ReactiveGraspOptimizer<TSolution> :
     public ReactiveGraspParameters CreateDefaultParameters() => new(); // Construct the default parameters consumed by the caller.
 
     /// <inheritdoc />
-    public OptimizationResult<TSolution> Optimize(
+    public OptimizationResult<TSolution> Optimize( // Run the configured search using the objective, representation, and controls provided by the caller.
         IOptimizationProblem<TSolution> problem, // Use the problem definition supplied by the caller.
         ReactiveGraspParameters parameters, // Use the method-specific settings supplied by the caller.
         ISolutionCloner<TSolution> solutionCloner, // Use the solution snapshot policy supplied by the caller.
@@ -227,7 +227,7 @@ public sealed class ReactiveGraspOptimizer<TSolution> :
 } // End the scope of the members that make up ReactiveGraspOptimizer.
 
 /// <summary>Observable Reactive GRASP state for callbacks and custom stopping criteria.</summary>
-public readonly record struct ReactiveGraspState(
+public readonly record struct ReactiveGraspState( // Keep the supplied values together in the ReactiveGraspState record.
     int OuterIterationsCompleted, // Receive the outer iterations completed through the int contract.
     long ConstructionSteps, // Receive the construction steps through the long contract.
     long GreedyScoreEvaluations, // Receive the greedy score evaluations through the long contract.

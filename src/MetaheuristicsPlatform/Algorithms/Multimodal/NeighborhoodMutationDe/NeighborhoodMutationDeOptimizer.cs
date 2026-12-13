@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.Multimodal.NeighborhoodMutationDe; /
 
 /// <summary>Implements Neighborhood-Mutation Differential Evolution for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous multimodal optimization</remarks>
-public sealed class NeighborhoodMutationDeOptimizer :
+public sealed class NeighborhoodMutationDeOptimizer : // Keep the state and operations for NeighborhoodMutationDeOptimizer together.
     IMultimodalOptimizer<NeighborhoodMutationDeParameters> // Provide the IMultimodalOptimizer<NeighborhoodMutationDeParameters> contract through this implementation.
 { // Keep the implementation and owned state for NeighborhoodMutationDeOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -112,7 +112,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
             seed); // Pass the seed controlling the stochastic sequence to MultimodalOptimizationResult.
     } // End the run after its result or stopping path has been resolved.
 
-    private static double[] NeighborhoodMutation(
+    private static double[] NeighborhoodMutation( // Expose the result of neighborhood mutation through the double[] contract.
         IReadOnlyList<MultimodalCandidate> population, // Use the parent population supplied by the caller.
         int targetIndex, // Use the target candidate index supplied by the caller.
         IReadOnlyList<int> neighborhood, // Receive the neighborhood through the IReadOnlyList<int> contract.

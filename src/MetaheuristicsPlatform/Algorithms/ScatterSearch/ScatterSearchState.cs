@@ -1,7 +1,7 @@
 namespace MetaheuristicsPlatform.Algorithms.ScatterSearch; // Keep the following types in the MetaheuristicsPlatform.Algorithms.ScatterSearch namespace.
 
 /// <summary>Algorithm-specific state exposed through the common OptimizationContext.</summary>
-public sealed record ScatterSearchState(
+public sealed record ScatterSearchState( // Keep the supplied values together in the ScatterSearchState record.
     int IterationsCompleted, // Receive the iterations completed through the int contract.
     int DiversificationSolutionsEvaluated, // Receive the diversification solutions evaluated through the int contract.
     int ReferenceSetSize, // Use the caller's reference set size to scope this operation.

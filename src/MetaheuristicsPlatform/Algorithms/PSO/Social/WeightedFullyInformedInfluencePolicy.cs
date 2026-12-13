@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Social; // Keep the following ty
 /// Exact SFIPSO requires additional population-state and topology-construction
 /// mechanisms from Zhang &amp; Yi (2011).
 /// </remarks>
-public sealed class WeightedFullyInformedInfluencePolicy : IPsoInfluencePolicy
+public sealed class WeightedFullyInformedInfluencePolicy : IPsoInfluencePolicy // Provide the IPsoInfluencePolicy contract through WeightedFullyInformedInfluencePolicy.
 { // Keep the implementation and owned state for WeightedFullyInformedInfluencePolicy within this type.
     private readonly IInformerWeightProvider _weightProvider; // Keep the weight provider as state owned by this type.
 
@@ -24,7 +24,7 @@ public sealed class WeightedFullyInformedInfluencePolicy : IPsoInfluencePolicy
         IInformerWeightProvider weightProvider) // Component that supplies individual informer weights.
     { // Establish the initial state of WeightedFullyInformedInfluencePolicy.
         if (!double.IsFinite(totalAccelerationCoefficient) || // Reject the invalid input or state before the remaining operation can use it.
-            totalAccelerationCoefficient < 0.0)
+            totalAccelerationCoefficient < 0.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(totalAccelerationCoefficient)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
@@ -86,7 +86,7 @@ public sealed class WeightedFullyInformedInfluencePolicy : IPsoInfluencePolicy
         if (informers.IsEmpty) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                $"Particle {particle} has no informers.");
+                $"Particle {particle} has no informers."); // Report the diagnostic that identifies why this path cannot proceed.
         } // Continue into the operation only when the guard permits it.
 
         Span<double> weights = // Keep the weights local to the operation that uses it below.
@@ -107,7 +107,7 @@ public sealed class WeightedFullyInformedInfluencePolicy : IPsoInfluencePolicy
             double weight = weights[i]; // Read the configured weight data from the relevant indexed position.
 
             if (!double.IsFinite(weight) || // Reject the invalid input or state before the remaining operation can use it.
-                weight < 0.0)
+                weight < 0.0) // Allow this final alternative to satisfy the branch condition.
             { // Reject values that fail the numeric validity check before further arithmetic.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "Informer weights must be finite and non-negative."); // Supply this fixed value at argument 1 of InvalidOperationException.

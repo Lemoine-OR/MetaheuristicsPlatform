@@ -79,7 +79,7 @@ if([string]$demon[0].formulaMode -ne "math") { # Check the stated validation pre
     throw "Demon-Based Acceptance validation: conserved credit-budget component must expose mathematics." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
-foreach($deferredId in @(
+foreach($deferredId in @( # Gather the selected values as an array, even when there are zero or one results.
     "acceptance.demon.credit-reset-ils", # Keep this text entry in the order expected by its consumer.
     "acceptance.demon.zimmermann-salamon-1992" # Keep this text entry in the order expected by its consumer.
 )) { # Finish collecting the input list before processing its entries.

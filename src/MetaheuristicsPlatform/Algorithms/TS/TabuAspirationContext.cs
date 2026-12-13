@@ -3,7 +3,7 @@ namespace MetaheuristicsPlatform.Algorithms.TS; // Keep tabu search policies and
 /// <summary>
 /// Candidate information supplied to a tabu aspiration criterion.
 /// </summary>
-public readonly struct TabuAspirationContext
+public readonly struct TabuAspirationContext // Carry the values associated with TabuAspirationContext in a value type.
 { // Keep the implementation and owned state for TabuAspirationContext within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="iteration">Search iteration associated with the observation.</param>

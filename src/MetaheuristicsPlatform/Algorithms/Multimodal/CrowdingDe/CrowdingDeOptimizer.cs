@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.Multimodal.CrowdingDe; // Keep the f
 
 /// <summary>Implements Crowding Differential Evolution for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous multimodal optimization</remarks>
-public sealed class CrowdingDeOptimizer :
+public sealed class CrowdingDeOptimizer : // Keep the state and operations for CrowdingDeOptimizer together.
     IMultimodalOptimizer<CrowdingDeParameters> // Provide the IMultimodalOptimizer<CrowdingDeParameters> contract through this implementation.
 { // Keep the implementation and owned state for CrowdingDeOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -109,7 +109,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
             seed); // Pass the seed controlling the stochastic sequence to MultimodalOptimizationResult.
     } // End the run after its result or stopping path has been resolved.
 
-    private static int ClosestCompetitorIndex(
+    private static int ClosestCompetitorIndex( // Expose the result of closest competitor index through the int contract.
         IReadOnlyList<MultimodalCandidate> population, // Use the parent population supplied by the caller.
         ReadOnlySpan<double> position) // Receive the position through the ReadOnlySpan<double> contract.
     { // Prepare the local state needed to produce the result of ClosestCompetitorIndex.

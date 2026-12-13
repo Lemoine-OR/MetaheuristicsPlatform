@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Vaea; // Keep the fol
 
 /// <summary>Implements Vector Angle-Based Evolutionary Algorithm for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous native multiobjective Pareto optimization</remarks>
-public sealed class VaeaOptimizer :
+public sealed class VaeaOptimizer : // Keep the state and operations for VaeaOptimizer together.
     IMultiobjectiveOptimizer<VaeaParameters> // Provide the IMultiobjectiveOptimizer<VaeaParameters> contract through this implementation.
 { // Keep the implementation and owned state for VaeaOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -135,7 +135,7 @@ public sealed class VaeaOptimizer :
             seed); // Pass the seed controlling the stochastic sequence to MultiobjectiveOptimizationResult.
     } // End the run after its result or stopping path has been resolved.
 
-    private static List<MoCandidate> Select(
+    private static List<MoCandidate> Select( // Expose the result of select through the List<MoCandidate> contract.
         IReadOnlyList<MoCandidate> candidates, // Receive the candidates through the IReadOnlyList<MoCandidate> contract.
         int size, // Receive the size through the int contract.
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
@@ -166,7 +166,7 @@ public sealed class VaeaOptimizer :
                     senses, // Use the directions for the objective coordinates when determining the next selection.
                     needed)); // Supply needed as input 4 to AngleSelection.
 
-            break;
+            break; // Leave the current loop or selector after resolving this case.
         } // Finish the current front before advancing the sequence.
 
         return selected // Return the result produced by ToList directly to the caller.
@@ -174,7 +174,7 @@ public sealed class VaeaOptimizer :
             .ToList(); // Materialize the sequence for stable indexed access or local changes.
     } // Return the selected item or outcome before the caller applies the next update.
 
-    private static IEnumerable<MoCandidate> AngleSelection(
+    private static IEnumerable<MoCandidate> AngleSelection( // Expose the result of angle selection through the IEnumerable<MoCandidate> contract.
         IReadOnlyList<MoCandidate> front, // Receive the front through the IReadOnlyList<MoCandidate> contract.
         IReadOnlyList<MoCandidate> population, // Use the parent population supplied by the caller.
         IReadOnlyList<OptimizationSense> senses, // Carry one optimization direction per objective coordinate.
@@ -186,7 +186,7 @@ public sealed class VaeaOptimizer :
         List<MoCandidate> chosen = new(); // Keep the chosen local to the operation that uses it below.
 
         if (pool.Count == 0 || // Take this branch when any of the stated alternatives holds.
-            needed <= 0)
+            needed <= 0) // Allow this final alternative to satisfy the branch condition.
             return chosen; // Pass the resulting chosen back to the caller.
 
         int objectives = senses.Count; // Keep the objectives local to the operation that uses it below.
@@ -202,7 +202,7 @@ public sealed class VaeaOptimizer :
                 pool // Use the result of First as the extreme for subsequent work.
                     .OrderBy( // Apply the stated ordering key to the sequence.
                         candidate => // Use the candidate solution supplied by the caller.
-                            MultiobjectiveAdvancedToolkit.NormalizeObjectives(
+                            MultiobjectiveAdvancedToolkit.NormalizeObjectives( // Supply the final input to NormalizeObjectives before using its outcome.
                                 candidate, // Pass the candidate solution to NormalizeObjectives.
                                 population, // Pass the parent population to NormalizeObjectives.
                                 senses)[index]) // Pass the directions for the objective coordinates to NormalizeObjectives.
@@ -216,7 +216,7 @@ public sealed class VaeaOptimizer :
             pool.Remove(item); // Exclude the selected entry from the collection before later consumers inspect it.
 
         while (chosen.Count < needed && // Recheck the continuation condition before performing another pass.
-               pool.Count > 0)
+               pool.Count > 0) // Finish the continuation test before attempting the next pass.
         { // Perform one pass while the loop condition still permits progress.
             int bestIndex = 0; // Keep the best index available while comparing subsequent candidates.
             double bestAngle = // Keep the best angle available while comparing subsequent candidates.

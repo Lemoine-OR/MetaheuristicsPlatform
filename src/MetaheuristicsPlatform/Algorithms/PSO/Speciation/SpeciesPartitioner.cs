@@ -21,7 +21,7 @@ public static class SpeciesPartitioner // Groups particles into species using a 
         ArgumentNullException.ThrowIfNull(personalBestPositions); // Apply the ThrowIfNull guard before using the current inputs.
 
         if (personalBestPositions.Count != personalBestFitness.Length || // Reject the invalid input or state before the remaining operation can use it.
-            personalBestPositions.Count == 0)
+            personalBestPositions.Count == 0) // Allow this final alternative to satisfy the branch condition.
             throw new ArgumentException("Species state lengths must agree and be non-empty."); // Stop this path and report the exception instead of returning a partial result.
 
         if (!double.IsFinite(speciesRadius) || speciesRadius <= 0.0) // Reject the invalid input or state before the remaining operation can use it.
@@ -67,7 +67,7 @@ public static class SpeciesPartitioner // Groups particles into species using a 
         return seedForParticle; // Pass the resulting seed for particle back to the caller.
     } // End AssignSpeciesSeeds after resolving its result or failure path.
 
-    private static double SquaredDistance(double[] left, double[] right)
+    private static double SquaredDistance(double[] left, double[] right) // Expose the result of squared distance through the double contract.
     { // Prepare the local state needed to produce the result of SquaredDistance.
         if (left.Length != right.Length) // Reject the invalid input or state before the remaining operation can use it.
             throw new ArgumentException("Species positions must have the same dimension."); // Stop this path and report the exception instead of returning a partial result.

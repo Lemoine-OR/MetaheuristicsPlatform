@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.Matheuristics.DINS; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Matheuristics.DINS namespace.
 
 /// <summary>Defines the settings passed to the Dins Matheuristic implementation.</summary>
-public sealed class DinsMatheuristicParameters : IMetaheuristicParameters
+public sealed class DinsMatheuristicParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through DinsMatheuristicParameters.
 { // Keep the implementation and owned state for DinsMatheuristicParameters within this type.
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 4; // Expose the iteration budget used by the search loop.

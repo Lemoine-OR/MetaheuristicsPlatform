@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Algorithms.TS; // Keep tabu search policies and
 /// constants are problem/configuration choices, so this implementation exposes them rather
 /// than pretending that one universal set of constants was prescribed by the paper.
 /// </remarks>
-public sealed class ReactiveTabuTenurePolicy : IReactiveTabuTenurePolicy
+public sealed class ReactiveTabuTenurePolicy : IReactiveTabuTenurePolicy // Provide the IReactiveTabuTenurePolicy contract through ReactiveTabuTenurePolicy.
 { // Keep the implementation and owned state for ReactiveTabuTenurePolicy within this type.
     private readonly int _minimumTenure; // Keep the minimum tenure as state owned by this type.
     private readonly int _maximumTenure; // Keep the maximum tenure as state owned by this type.
@@ -71,8 +71,8 @@ public sealed class ReactiveTabuTenurePolicy : IReactiveTabuTenurePolicy
         } // Keep the validation failure inside the guard condition.
 
         if (!double.IsFinite(decreaseFactor) || // Reject the invalid input or state before the remaining operation can use it.
-            decreaseFactor <= 0.0 ||
-            decreaseFactor >= 1.0)
+            decreaseFactor <= 0.0 || // Allow this condition as an alternative to the preceding predicate.
+            decreaseFactor >= 1.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException(nameof(decreaseFactor)); // Stop this path and report the exception instead of returning a partial result.
         } // Keep the validation failure inside the guard condition.
@@ -84,8 +84,8 @@ public sealed class ReactiveTabuTenurePolicy : IReactiveTabuTenurePolicy
         } // Continue into the operation only when the guard permits it.
 
         if (!double.IsFinite(cycleMovingAverageAlpha) || // Reject the invalid input or state before the remaining operation can use it.
-            cycleMovingAverageAlpha <= 0.0 ||
-            cycleMovingAverageAlpha > 1.0)
+            cycleMovingAverageAlpha <= 0.0 || // Allow this condition as an alternative to the preceding predicate.
+            cycleMovingAverageAlpha > 1.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException(nameof(cycleMovingAverageAlpha)); // Stop this path and report the exception instead of returning a partial result.
         } // Keep the validation failure inside the guard condition.
@@ -97,7 +97,7 @@ public sealed class ReactiveTabuTenurePolicy : IReactiveTabuTenurePolicy
         } // Continue into the operation only when the guard permits it.
 
         if (!double.IsFinite(diversificationCycleMultiplier) || // Reject the invalid input or state before the remaining operation can use it.
-            diversificationCycleMultiplier <= 0.0)
+            diversificationCycleMultiplier <= 0.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(diversificationCycleMultiplier)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
@@ -142,7 +142,7 @@ public sealed class ReactiveTabuTenurePolicy : IReactiveTabuTenurePolicy
     { // Prepare the local state needed to produce the result of Observe.
         bool tenureChanged = false; // Keep the tenure changed local to the operation that uses it below.
 
-        if (context.Repetition.IsRepetition)
+        if (context.Repetition.IsRepetition) // Use the completed condition to select whether this branch may proceed.
         { // Keep the work that requires this condition separate from its alternative.
             RepetitionsObserved++; // Advance the repetitions observed after processing the current value.
             _repetitionsSinceDiversification++; // Advance the repetitions since diversification after processing the current value.
@@ -165,7 +165,7 @@ public sealed class ReactiveTabuTenurePolicy : IReactiveTabuTenurePolicy
                     : (int)Math.Ceiling(proposedIncrease); // Use this alternative when the preceding condition fails.
 
             if (increased <= CurrentTenure && // Require all the stated predicates before taking this branch.
-                CurrentTenure < _maximumTenure)
+                CurrentTenure < _maximumTenure) // Require this additional predicate before entering the guarded branch.
             { // Keep the work that depends on this condition within the guarded path.
                 increased = CurrentTenure + 1; // Set the increased for later work on this path.
             } // Rejoin the enclosing operation after handling this condition.
@@ -176,17 +176,17 @@ public sealed class ReactiveTabuTenurePolicy : IReactiveTabuTenurePolicy
                 tenureChanged = true; // Set the tenure changed for later work on this path.
             } // Rejoin the enclosing operation after handling this condition.
         } // Finish the selected case before the common continuation.
-        else if (_lastRepetitionIteration >= 0 &&
-                 context.Iteration - _lastRepetitionIteration >=
+        else if (_lastRepetitionIteration >= 0 && // Require this check together with the preceding predicate.
+                 context.Iteration - _lastRepetitionIteration >= // Evaluate the comparison used by this decision.
                      _decreaseAfterIterationsWithoutRepetition && // Use the decrease after iterations without repetition on the right side of the range comparison.
-                 context.Iteration - _lastDecreaseIteration >=
+                 context.Iteration - _lastDecreaseIteration >= // Evaluate the comparison used by this decision.
                      _decreaseAfterIterationsWithoutRepetition) // Use the decrease after iterations without repetition on the right side of the range comparison.
         { // Keep the work that depends on this condition within the guarded path.
             int decreased = (int)Math.Floor( // Keep the decreased local to the operation that uses it below.
                 CurrentTenure * _decreaseFactor); // Use the scaled result as input 1 to Floor.
 
             if (decreased >= CurrentTenure && // Require all the stated predicates before taking this branch.
-                CurrentTenure > _minimumTenure)
+                CurrentTenure > _minimumTenure) // Require this additional predicate before entering the guarded branch.
             { // Keep the work that depends on this condition within the guarded path.
                 decreased = CurrentTenure - 1; // Set the decreased for later work on this path.
             } // Rejoin the enclosing operation after handling this condition.

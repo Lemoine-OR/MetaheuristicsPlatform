@@ -170,12 +170,12 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
         Assert.Contains( // Require the collection or text to contain the expected evidence.
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference => // Match scientific reference evidence using the predicate that follows.
-                reference.Doi == "10.1016/S0167-6377(96)00042-9");
+                reference.Doi == "10.1016/S0167-6377(96)00042-9"); // Apply Contains at this point before continuing.
 
         Assert.Contains( // Require the collection or text to contain the expected evidence.
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference => // Match scientific reference evidence using the predicate that follows.
-                reference.Doi == "10.1016/S0377-2217(98)00099-X");
+                reference.Doi == "10.1016/S0377-2217(98)00099-X"); // Apply Contains at this point before continuing.
     } // End the scenario after all assertions have been evaluated.
 
     private static GuidedLocalSearchOptimizer< // Construct the optimizer consumed by the caller.
@@ -185,11 +185,11 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
         StepEnumerator, // Bind GuidedLocalSearchOptimizer's generic slot 4 to StepEnumerator.
         int, // Bind GuidedLocalSearchOptimizer's generic slot 5 to int.
         SingleFeatureEnumerator> CreateOptimizer( // Bind GuidedLocalSearchOptimizer's generic slot 6 to SingleFeatureEnumerator.
-            IGuidedLocalSearchFeatureModel<
+            IGuidedLocalSearchFeatureModel< // Supply the type arguments used by IGuidedLocalSearchFeatureModel.
                 int, // Bind IGuidedLocalSearchFeatureModel's generic slot 1 to int.
                 int, // Bind IGuidedLocalSearchFeatureModel's generic slot 2 to int.
                 SingleFeatureEnumerator> featureModel, // Bind IGuidedLocalSearchFeatureModel's generic slot 3 to SingleFeatureEnumerator.
-            IGuidedLocalSearchPenaltyDeltaEvaluator<
+            IGuidedLocalSearchPenaltyDeltaEvaluator< // Supply the type arguments used by IGuidedLocalSearchPenaltyDeltaEvaluator.
                 int, // Bind IGuidedLocalSearchPenaltyDeltaEvaluator's generic slot 1 to int.
                 int, // Bind IGuidedLocalSearchPenaltyDeltaEvaluator's generic slot 2 to int.
                 int>? penaltyDeltaEvaluator, // Bind IGuidedLocalSearchPenaltyDeltaEvaluator's generic slot 3 to int.
@@ -204,17 +204,17 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
             penaltyDeltaEvaluator, // Supply penaltyDeltaEvaluator as input 6 to the enclosing constructor.
             new BoundsApplicability()); // Construct the value consumed as input 7 to the enclosing constructor.
 
-    private sealed class StepNeighborhood :
+    private sealed class StepNeighborhood : // Keep the fixture inputs and operations supplied by StepNeighborhood together.
         IEnumeratedNeighborhood<int, int, StepEnumerator> // Provide the IEnumeratedNeighborhood<int, int, StepEnumerator> contract through this implementation.
     { // Keep scenario setup and checks for StepNeighborhood together.
-        public StepEnumerator GetEnumerator(in int solution) => new();
+        public StepEnumerator GetEnumerator(in int solution) => new(); // Expose the result of get enumerator through the StepEnumerator contract.
     } // End the fixture scope for StepNeighborhood.
 
-    private struct StepEnumerator : INeighborhoodEnumerator<int>
+    private struct StepEnumerator : INeighborhoodEnumerator<int> // Provide the INeighborhoodEnumerator<int> contract through StepEnumerator.
     { // Keep scenario setup and checks for StepEnumerator together.
         private int _index; // Retain the fixture's index for use across its operations.
 
-        public bool MoveNext(out int move)
+        public bool MoveNext(out int move) // Expose the result of move next through the bool contract.
         { // Prepare the local state needed to produce the result of MoveNext.
             if (_index == 0) // Apply the case that requires these values to match.
             { // Keep the work that depends on this condition within the guarded path.
@@ -235,73 +235,73 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
         } // End MoveNext after resolving its result or failure path.
     } // End the fixture scope for StepEnumerator.
 
-    private sealed class BoundsApplicability :
+    private sealed class BoundsApplicability : // Keep the fixture inputs and operations supplied by BoundsApplicability together.
         IMoveApplicability<int, int> // Provide the IMoveApplicability<int, int> contract through this implementation.
     { // Keep scenario setup and checks for BoundsApplicability together.
-        public bool IsApplicable(
+        public bool IsApplicable( // Expose the result of is applicable through the bool contract.
             in int solution, // Read the integer fixture state without replacing it.
             in int move) // Receive the move through the int contract.
         { // Prepare the local state needed to produce the result of IsApplicable.
             int candidate = solution + move; // Keep the candidate local to the operation that uses it below.
-            return candidate >= 0 && candidate <= 2;
+            return candidate >= 0 && candidate <= 2; // Return the result of this expression to the caller.
         } // End IsApplicable after resolving its result or failure path.
     } // End the fixture scope for BoundsApplicability.
 
-    private sealed class IntMoveOperator :
+    private sealed class IntMoveOperator : // Keep the fixture inputs and operations supplied by IntMoveOperator together.
         IReversibleMoveOperator<int, int, int> // Provide the IReversibleMoveOperator<int, int, int> contract through this implementation.
     { // Keep scenario setup and checks for IntMoveOperator together.
-        public int CaptureUndo(
+        public int CaptureUndo( // Capture the fixture's undo information before the proposed mutation can change the solution.
             in int solution, // Read the integer fixture state without replacing it.
             in int move) => // Receive the move through the int contract.
             solution; // Produce the result of CaptureUndo from this expression.
 
-        public void Apply(
+        public void Apply( // Apply the selected operation to the supplied candidate or search state.
             ref int solution, // Permit the fixture operation to update the integer solution in place.
             in int move) => // Receive the move through the int contract.
             solution += move; // Accumulate this contribution in the solution representation.
 
-        public void Undo(
+        public void Undo( // Restore fixture state using the information captured before the update.
             ref int solution, // Permit the fixture operation to update the integer solution in place.
             in int move, // Receive the move through the int contract.
             in int undo) => // Receive the undo through the int contract.
             solution = undo; // Update the solution representation for the current search step.
     } // End the fixture scope for IntMoveOperator.
 
-    private sealed class SingleFeatureModel :
-        IGuidedLocalSearchFeatureModel<
+    private sealed class SingleFeatureModel : // Keep the fixture inputs and operations supplied by SingleFeatureModel together.
+        IGuidedLocalSearchFeatureModel< // Supply the type arguments used by IGuidedLocalSearchFeatureModel.
             int, // Bind IGuidedLocalSearchFeatureModel's generic slot 1 to int.
             int, // Bind IGuidedLocalSearchFeatureModel's generic slot 2 to int.
             SingleFeatureEnumerator> // Bind IGuidedLocalSearchFeatureModel's generic slot 3 to SingleFeatureEnumerator.
     { // Keep scenario setup and checks for SingleFeatureModel together.
-        public SingleFeatureEnumerator GetEnumerator(
+        public SingleFeatureEnumerator GetEnumerator( // Expose the result of get enumerator through the SingleFeatureEnumerator contract.
             in int solution) => // Use the solution representation supplied by the caller.
             new(FeatureFor(solution)); // Produce the result of GetEnumerator from this expression.
 
-        public double GetFeatureCost(
+        public double GetFeatureCost( // Expose the result of get feature cost through the double contract.
             in int solution, // Read the integer fixture state without replacing it.
             in int feature) => // Receive the feature through the int contract.
             feature == 0 ? 10.0 : 1.0; // Produce the result of GetFeatureCost from this expression.
     } // End the fixture scope for SingleFeatureModel.
 
-    private sealed class TiedFeatureModel :
-        IGuidedLocalSearchFeatureModel<
+    private sealed class TiedFeatureModel : // Keep the fixture inputs and operations supplied by TiedFeatureModel together.
+        IGuidedLocalSearchFeatureModel< // Supply the type arguments used by IGuidedLocalSearchFeatureModel.
             int, // Bind IGuidedLocalSearchFeatureModel's generic slot 1 to int.
             int, // Bind IGuidedLocalSearchFeatureModel's generic slot 2 to int.
             SingleFeatureEnumerator> // Bind IGuidedLocalSearchFeatureModel's generic slot 3 to SingleFeatureEnumerator.
     { // Keep scenario setup and checks for TiedFeatureModel together.
-        public SingleFeatureEnumerator GetEnumerator(
+        public SingleFeatureEnumerator GetEnumerator( // Expose the result of get enumerator through the SingleFeatureEnumerator contract.
             in int solution) => // Use the solution representation supplied by the caller.
             solution == 0 // Produce the result of GetEnumerator from this expression.
                 ? new SingleFeatureEnumerator(0, 1) // Use this value when the preceding condition holds.
                 : new SingleFeatureEnumerator(2); // Use this alternative when the preceding condition fails.
 
-        public double GetFeatureCost(
+        public double GetFeatureCost( // Expose the result of get feature cost through the double contract.
             in int solution, // Read the integer fixture state without replacing it.
             in int feature) => // Receive the feature through the int contract.
             feature is 0 or 1 ? 10.0 : 1.0; // Produce the result of GetFeatureCost from this expression.
     } // End the fixture scope for TiedFeatureModel.
 
-    private struct SingleFeatureEnumerator :
+    private struct SingleFeatureEnumerator : // Keep the fixture inputs and operations supplied by SingleFeatureEnumerator together.
         IGuidedLocalSearchFeatureEnumerator<int> // Provide the IGuidedLocalSearchFeatureEnumerator<int> contract through this implementation.
     { // Keep scenario setup and checks for SingleFeatureEnumerator together.
         private readonly int _first; // Retain the fixture's first for use across its operations.
@@ -309,7 +309,7 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
         private readonly int _count; // Retain the fixture's count for use across its operations.
         private int _index; // Retain the fixture's index for use across its operations.
 
-        public SingleFeatureEnumerator(int first)
+        public SingleFeatureEnumerator(int first) // Initialize a SingleFeatureEnumerator with the state supplied by its caller.
         { // Establish the initial state of SingleFeatureEnumerator.
             _first = first; // Set the first for later work on this path.
             _second = default; // Set the second for later work on this path.
@@ -317,7 +317,7 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
             _index = 0; // Set the index for later work on this path.
         } // Complete SingleFeatureEnumerator construction after its initialization steps.
 
-        public SingleFeatureEnumerator(
+        public SingleFeatureEnumerator( // Initialize a SingleFeatureEnumerator with the state supplied by its caller.
             int first, // Receive the first through the int contract.
             int second) // Receive the second through the int contract.
         { // Establish the initial state of SingleFeatureEnumerator.
@@ -327,7 +327,7 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
             _index = 0; // Set the index for later work on this path.
         } // Complete SingleFeatureEnumerator construction after its initialization steps.
 
-        public bool MoveNext(out int feature)
+        public bool MoveNext(out int feature) // Expose the result of move next through the bool contract.
         { // Prepare the local state needed to produce the result of MoveNext.
             if (_index >= _count) // Enter this case when the value reaches the upper side of the comparison boundary.
             { // Keep the work that depends on this condition within the guarded path.
@@ -341,7 +341,7 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
         } // End MoveNext after resolving its result or failure path.
     } // End the fixture scope for SingleFeatureEnumerator.
 
-    private sealed class PiecewiseObjectiveDeltaEvaluator :
+    private sealed class PiecewiseObjectiveDeltaEvaluator : // Keep the fixture inputs and operations supplied by PiecewiseObjectiveDeltaEvaluator together.
         IMoveObjectiveDeltaEvaluator<int, int> // Provide the IMoveObjectiveDeltaEvaluator<int, int> contract through this implementation.
     { // Keep scenario setup and checks for PiecewiseObjectiveDeltaEvaluator together.
         public bool TryEvaluateCandidateObjective( // Attempt a candidate evaluation and use the success flag to indicate whether an objective is available.
@@ -356,8 +356,8 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
         } // Return the outcome after resolving the method's success and failure paths.
     } // End the fixture scope for PiecewiseObjectiveDeltaEvaluator.
 
-    private sealed class SingleFeaturePenaltyDeltaEvaluator :
-        IGuidedLocalSearchPenaltyDeltaEvaluator<
+    private sealed class SingleFeaturePenaltyDeltaEvaluator : // Keep the fixture inputs and operations supplied by SingleFeaturePenaltyDeltaEvaluator together.
+        IGuidedLocalSearchPenaltyDeltaEvaluator< // Supply the type arguments used by IGuidedLocalSearchPenaltyDeltaEvaluator.
             int, // Bind IGuidedLocalSearchPenaltyDeltaEvaluator's generic slot 1 to int.
             int, // Bind IGuidedLocalSearchPenaltyDeltaEvaluator's generic slot 2 to int.
             int> // Bind IGuidedLocalSearchPenaltyDeltaEvaluator's generic slot 3 to int.
@@ -377,7 +377,7 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
         } // Return the outcome after resolving the method's success and failure paths.
     } // End the fixture scope for SingleFeaturePenaltyDeltaEvaluator.
 
-    private sealed class PiecewiseMinProblem :
+    private sealed class PiecewiseMinProblem : // Keep the fixture inputs and operations supplied by PiecewiseMinProblem together.
         IOptimizationProblem<int> // Provide the IOptimizationProblem<int> contract through this implementation.
     { // Keep scenario setup and checks for PiecewiseMinProblem together.
         public OptimizationSense Sense => // Expose the sense through this member.
@@ -386,17 +386,17 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
         public double Evaluate(int solution) => // Score the fixture's integer representation through its objective contract.
             Value(solution); // Produce the result of Evaluate from this expression.
 
-        public static double Value(int solution) =>
+        public static double Value(int solution) => // Expose the result of value through the double contract.
             solution switch // Produce the result of Value from this expression.
             { // Choose an outcome according to the incoming mode or category.
                 0 => 5.0, // Supply the result associated with this explicit selector value.
                 1 => 6.0, // Supply the result associated with this explicit selector value.
                 2 => 0.0, // Supply the result associated with this explicit selector value.
                 _ => 1000.0 // Use this fallback for modes that have no more specific branch.
-            };
+            }; // Expose the result of value through the double contract.
     } // End the fixture scope for PiecewiseMinProblem.
 
-    private sealed class CountingPiecewiseMinProblem :
+    private sealed class CountingPiecewiseMinProblem : // Keep the fixture inputs and operations supplied by CountingPiecewiseMinProblem together.
         IOptimizationProblem<int> // Provide the IOptimizationProblem<int> contract through this implementation.
     { // Keep scenario setup and checks for CountingPiecewiseMinProblem together.
         public int FullEvaluations { get; private set; } // Expose the full evaluations through this member.
@@ -411,7 +411,7 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
         } // End Evaluate after resolving its result or failure path.
     } // End the fixture scope for CountingPiecewiseMinProblem.
 
-    private sealed class PiecewiseMaxProblem :
+    private sealed class PiecewiseMaxProblem : // Keep the fixture inputs and operations supplied by PiecewiseMaxProblem together.
         IOptimizationProblem<int> // Provide the IOptimizationProblem<int> contract through this implementation.
     { // Keep scenario setup and checks for PiecewiseMaxProblem together.
         public OptimizationSense Sense => // Expose the sense through this member.
@@ -424,9 +424,9 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
                 1 => 4.0, // Supply the result associated with this explicit selector value.
                 2 => 10.0, // Supply the result associated with this explicit selector value.
                 _ => -1000.0 // Use this fallback for modes that have no more specific branch.
-            };
+            }; // Expose the result of evaluate through the double contract.
     } // End the fixture scope for PiecewiseMaxProblem.
 
-    private static int FeatureFor(int solution) =>
+    private static int FeatureFor(int solution) => // Expose the result of feature for through the int contract.
         solution == 0 ? 0 : 1; // Produce the result of FeatureFor from this expression.
 } // End the fixture scope for GuidedLocalSearchTests.

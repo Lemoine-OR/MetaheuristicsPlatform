@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.Matheuristics.LocalBranching; // Kee
 
 /// <summary>Implements Local Branching for the platform.</summary>
 /// <remarks>Catalog applicability: Generic binary or mixed-integer improvement when an incumbent and exact restricted solve are available.</remarks>
-public sealed class LocalBranchingMatheuristicOptimizer :
+public sealed class LocalBranchingMatheuristicOptimizer : // Keep the state and operations for LocalBranchingMatheuristicOptimizer together.
     IExactRepairMatheuristicOptimizer<LocalBranchingMatheuristicParameters> // Provide the IExactRepairMatheuristicOptimizer<LocalBranchingMatheuristicParameters> contract through this implementation.
 { // Keep the implementation and owned state for LocalBranchingMatheuristicOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -67,7 +67,7 @@ public sealed class LocalBranchingMatheuristicOptimizer :
         int relaxationSolves = 0; // Keep the relaxation solves local to the operation that uses it below.
         List<string> trace = new(parameters.MaximumIterations); // Reserve room for the recorded action trace using the configured iteration limit.
 
-        int iteration;
+        int iteration; // Reserve the local iteration for the value established below.
         for (iteration = 0; iteration < parameters.MaximumIterations; iteration++) // Index this pass using the configured iteration limit as its boundary.
         { // Enter the local work for Optimize.
             ExactRepairRequest request = // Keep the request local to the operation that uses it below.
@@ -111,7 +111,7 @@ public sealed class LocalBranchingMatheuristicOptimizer :
             seed); // Pass the seed controlling the stochastic sequence to Result.
     } // End the run after its result or stopping path has been resolved.
 
-    private static ExactRepairRequest BuildLocalBranchingRequest(
+    private static ExactRepairRequest BuildLocalBranchingRequest( // Expose the result of build local branching request through the ExactRepairRequest contract.
         MatheuristicPoint incumbent, // Use the incumbent solution supplied by the caller.
         int hammingRadius, // Receive the hamming radius through the int contract.
         int nodeLimit) => // Use the caller's node limit to scope this operation.

@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.Constraints.DebConstraintGa; // Keep
 
 /// <summary>Implements Deb Feasibility Rules Genetic Algorithm for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous constrained optimization</remarks>
-public sealed class DebConstraintGaOptimizer : IConstrainedOptimizer<DebConstraintGaParameters>
+public sealed class DebConstraintGaOptimizer : IConstrainedOptimizer<DebConstraintGaParameters> // Provide the IConstrainedOptimizer<DebConstraintGaParameters> contract through DebConstraintGaOptimizer.
 { // Keep the implementation and owned state for DebConstraintGaOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.

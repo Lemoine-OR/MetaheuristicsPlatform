@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Algorithms.Constructive; // Keep the following 
 /// GRASP with quality/diversity elite memory, configurable pairwise path relinking,
 /// and optional generational evolutionary path-relinking post-optimization.
 /// </summary>
-public sealed class GraspPathRelinkingOptimizer<TSolution> :
+public sealed class GraspPathRelinkingOptimizer<TSolution> : // Keep the state and operations for GraspPathRelinkingOptimizer together.
     IMetaheuristic<TSolution, GraspPathRelinkingParameters> // Provide the IMetaheuristic<TSolution, GraspPathRelinkingParameters> contract through this implementation.
 { // Keep the implementation and owned state for GraspPathRelinkingOptimizer within this type.
     private readonly IGraspConstructionProcedure<TSolution> _construction; // Keep the construction as state owned by this type.
@@ -249,10 +249,10 @@ public sealed class GraspPathRelinkingOptimizer<TSolution> :
             { // Keep the work that depends on this condition within the guarded path.
                 pathRelinkingInvocations++; // Advance the path relinking invocations after processing the current value.
 
-                PathRelinkingProcedureResult<TSolution> relinkingResult;
+                PathRelinkingProcedureResult<TSolution> relinkingResult; // Reserve the local relinking result for the value established below.
 
                 if (_pathRelinking is // Use the specialized IAdvancedPathRelinkingProcedure<TSolution> path when the value supports that contract.
-                    IAdvancedPathRelinkingProcedure<TSolution> advancedPathRelinking)
+                    IAdvancedPathRelinkingProcedure<TSolution> advancedPathRelinking) // Use the completed condition to select whether this branch may proceed.
                 { // Keep the work that requires this condition separate from its alternative.
                     relinkingResult = // Replace the relinking result with the value returned by RelinkAdvanced.
                         advancedPathRelinking.RelinkAdvanced( // Use the result of RelinkAdvanced to refresh the relinking result.
@@ -284,7 +284,7 @@ public sealed class GraspPathRelinkingOptimizer<TSolution> :
                 totalPathCandidateEvaluations += // Accumulate this contribution in the total path candidate evaluations.
                     relinkingResult.CandidateEvaluations; // Use this value for the total path candidate evaluations update.
 
-                if (relinkingResult.StoppingDecision.ShouldStop)
+                if (relinkingResult.StoppingDecision.ShouldStop) // Use the configured stopping decision before performing more search work.
                 { // Honor the current stop decision before attempting more search work.
                     state = CreateState( // Update the current algorithm state for the current search step.
                         outerIteration - 1, // Pass the difference of these values to CreateState.
@@ -341,7 +341,7 @@ public sealed class GraspPathRelinkingOptimizer<TSolution> :
         } // Finish the current indexed update before advancing outerIteration.
 
         if (parameters.EvolutionaryPathRelinkingEnabled && // Require all the stated predicates before taking this branch.
-            elitePool.Count >= 2)
+            elitePool.Count >= 2) // Require this additional predicate before entering the guarded branch.
         { // Apply the case selected by the size of the inputs or current state.
             var evolutionaryProcedure = // Keep the evolutionary procedure local to the operation that uses it below.
                 new EvolutionaryPathRelinkingProcedure<TSolution>( // Construct the value used for evolutionary procedure before invoking its consumers.
@@ -400,7 +400,7 @@ public sealed class GraspPathRelinkingOptimizer<TSolution> :
                 evolutionaryAcceptedLocalMoves, // Carry the computed evolutionary accepted local moves into CreateState.
                 evolutionaryElitePoolUpdates); // Carry the computed evolutionary elite pool updates into CreateState.
 
-            if (evolutionaryResult.StoppingDecision.ShouldStop)
+            if (evolutionaryResult.StoppingDecision.ShouldStop) // Use the configured stopping decision before performing more search work.
             { // Honor the current stop decision before attempting more search work.
                 return context.Complete( // Finalize the run using the stop decision and state supplied below.
                     evolutionaryResult.StoppingDecision, // Use evolutionaryResult's stopping decision as an input to Complete.
@@ -478,7 +478,7 @@ public sealed class GraspPathRelinkingOptimizer<TSolution> :
 } // End the scope of the members that make up GraspPathRelinkingOptimizer.
 
 /// <summary>Observable state for GRASP with Path Relinking.</summary>
-public readonly record struct GraspPathRelinkingState(
+public readonly record struct GraspPathRelinkingState( // Keep the supplied values together in the GraspPathRelinkingState record.
     int OuterIterationsCompleted, // Receive the outer iterations completed through the int contract.
     long ConstructionSteps, // Receive the construction steps through the long contract.
     long GreedyScoreEvaluations, // Receive the greedy score evaluations through the long contract.

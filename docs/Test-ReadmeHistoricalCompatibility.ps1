@@ -71,7 +71,7 @@ $aggregateCountPattern = # Set the aggregate count pattern for the operations th
 $readmeAssertionPattern = # Set the readme assertion pattern for the operations that follow.
     '(?ms)(?:C|Require-Contains)\s+(?:`\s*)?"README\.md"\s+@\((?<markers>.*?)\)' # Compute the value assigned to the readme assertion pattern.
 
-function Get-FrozenReadmeAggregateCounts(
+function Get-FrozenReadmeAggregateCounts( # Declare the inputs for the Get-FrozenReadmeAggregateCounts helper.
     [string]$ValidatorText) {
 
     $found = # Set the found for the operations that follow.
@@ -123,7 +123,7 @@ foreach ($invalidGuardFixture in $invalidGuardFixtures) { # Handle each entry in
     $fixtureMatches = # Set the fixture matches for the operations that follow.
         @(Get-FrozenReadmeAggregateCounts $invalidGuardFixture) # Compute the value assigned to the fixture matches.
 
-    if ($fixtureMatches.Count -ne 1 -or
+    if ($fixtureMatches.Count -ne 1 -or # Choose this case from the comparison with the expected value.
         [string]$fixtureMatches[0] -ne "19 trajectory methods") { # Allow this alternative to satisfy the check.
         throw "README historical compatibility self-test: frozen README aggregate count was not detected." # Fail when the result count does not meet the contract.
     } # Continue only with the expected number of matches.
@@ -138,9 +138,9 @@ $algorithmValidators = # Set the algorithm validators for the operations that fo
     ) # Finish collecting the inputs for the next operation.
 
 foreach ($validator in $algorithmValidators) { # Handle each entry in the supplied collection before moving to the next one.
-    if ($validator.Name -eq "Test-ReadmeQuality.ps1" -or
+    if ($validator.Name -eq "Test-ReadmeQuality.ps1" -or # Choose this case from the comparison with the expected value.
         $validator.Name -eq "Test-ReadmeHistoricalCompatibility.ps1") { # Allow this alternative to satisfy the check.
-        continue
+        continue # Skip the remainder of this iteration and advance to the next entry.
     } # Return to the common path after the condition-dependent work.
 
     $validatorText = # Retain the validator text for rendering or validation.
@@ -163,7 +163,7 @@ foreach ($validator in $algorithmValidators) { # Handle each entry in the suppli
 # releases. A component-only historical validator may assert a lower bound, uniqueness of
 # its own public IDs and its own component counts, but it must not freeze the repository-wide
 # public algorithm catalog at an exact historical size.
-function Get-FrozenPublicCatalogExactCounts(
+function Get-FrozenPublicCatalogExactCounts( # Declare the inputs for the Get-FrozenPublicCatalogExactCounts helper.
     [string]$ValidatorText) {
 
     $pattern = # Set the pattern for the operations that follow.
@@ -175,7 +175,7 @@ function Get-FrozenPublicCatalogExactCounts(
             $pattern) | # Pass this argument to Matches as part of the current transformation.
         ForEach-Object { # Apply the following mapping to each pipeline input.
             [string]$_.Value
-        }
+        } # Complete the work in this scope before continuing the enclosing operation.
     ) # Finish collecting the inputs for the next operation.
 } # Return control to the caller after Get-FrozenPublicCatalogExactCounts completes.
 
@@ -194,11 +194,11 @@ if (@(Get-FrozenPublicCatalogExactCounts $invalidPublicCatalogGuardFixture).Coun
 } # Continue only with the expected number of matches.
 
 foreach ($validator in $algorithmValidators) { # Handle each entry in the supplied collection before moving to the next one.
-    if ($validator.Name -eq "Test-DocumentationParity.ps1" -or
+    if ($validator.Name -eq "Test-DocumentationParity.ps1" -or # Choose this case from the comparison with the expected value.
         $validator.Name -eq "Test-ReadmeQuality.ps1" -or # Allow this alternative to satisfy the check.
         $validator.Name -eq "Test-ReadmeHistoricalCompatibility.ps1") { # Allow this alternative to satisfy the check.
 
-        continue
+        continue # Skip the remainder of this iteration and advance to the next entry.
     } # Return to the common path after the condition-dependent work.
 
     $validatorText = # Retain the validator text for rendering or validation.

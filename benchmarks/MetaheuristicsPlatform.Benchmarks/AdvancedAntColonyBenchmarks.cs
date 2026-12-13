@@ -15,7 +15,7 @@ public class AdvancedAntColonyBenchmarks // Keep the benchmark operation with th
     private readonly ConstantAntSystemDepositPolicy<int> _deposit = new(0.1); // Retain the fixture's deposit for use across its operations.
 
     [Benchmark] // Include this operation in the benchmark workload.
-    public double AntColonySystem()
+    public double AntColonySystem() // Expose the result of ant colony system through the double contract.
     { // Enter the measured operation after fixture setup.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
             new AntColonySystemOptimizer<int,int,int,Enumerator>( // Construct the value used for optimizer before invoking its consumers.
@@ -35,7 +35,7 @@ public class AdvancedAntColonyBenchmarks // Keep the benchmark operation with th
     } // Finish the measurement workload after returning its observable result.
 
     [Benchmark] // Include this operation in the benchmark workload.
-    public double MaxMinAntSystem()
+    public double MaxMinAntSystem() // Expose the result of max min ant system through the double contract.
     { // Enter the measured operation after fixture setup.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
             new MaxMinAntSystemOptimizer<int,int,int,Enumerator>( // Construct the value used for optimizer before invoking its consumers.
@@ -54,16 +54,16 @@ public class AdvancedAntColonyBenchmarks // Keep the benchmark operation with th
             new OptimizationOptions { Seed = 123456UL }).BestFitness; // Use a fixed input stream and return the final best objective as the benchmark result.
     } // Finish the measurement workload after returning its observable result.
 
-    private sealed class Problem : IOptimizationProblem<int>
+    private sealed class Problem : IOptimizationProblem<int> // Provide the IOptimizationProblem<int> contract through Problem.
     { // Keep scenario setup and checks for Problem together.
         public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
         public double Evaluate(int solution) => Math.Abs(100 - solution) + 1.0; // Compute the objective or decision for the state supplied by the caller.
     } // End the fixture scope for Problem.
 
-    private struct Enumerator : IAntColonyCandidateEnumerator<int>
+    private struct Enumerator : IAntColonyCandidateEnumerator<int> // Provide the IAntColonyCandidateEnumerator<int> contract through Enumerator.
     { // Keep scenario setup and checks for Enumerator together.
         private int _i; // Keep the i as state owned by this type.
-        public bool MoveNext(out int component)
+        public bool MoveNext(out int component) // Expose the result of move next through the bool contract.
         { // Prepare the local state needed to produce the result of MoveNext.
             _i++; // Advance the i after processing the current value.
             if (_i <= 4) // Enter this case when the value reaches the lower side of the comparison boundary.
@@ -76,14 +76,14 @@ public class AdvancedAntColonyBenchmarks // Keep the benchmark operation with th
         } // End MoveNext after resolving its result or failure path.
     } // End the fixture scope for Enumerator.
 
-    private sealed class Model :
+    private sealed class Model : // Keep the fixture inputs and operations supplied by Model together.
         IAntColonyConstructionModel<int,int,int,Enumerator> // Provide the IAntColonyConstructionModel<int,int,int,Enumerator> contract through this implementation.
     { // Keep scenario setup and checks for Model together.
         public int CreateInitialSolution(IOptimizationProblem<int> problem, IRandomSource random) => 0; // Construct the initial solution consumed by the caller.
-        public bool IsComplete(in int solution, IOptimizationProblem<int> problem) => solution >= 100;
-        public Enumerator GetCandidateEnumerator(in int solution, IOptimizationProblem<int> problem) => new();
-        public int GetPheromoneKey(in int solution, in int component, IOptimizationProblem<int> problem) => (solution * 10) + component;
-        public double EvaluateHeuristic(in int solution, in int component, IOptimizationProblem<int> problem) => 1.0 / (1.0 + Math.Abs(100 - (solution + component)));
-        public void ApplyComponent(ref int solution, in int component, IOptimizationProblem<int> problem) => solution += component;
+        public bool IsComplete(in int solution, IOptimizationProblem<int> problem) => solution >= 100; // Expose the result of is complete through the bool contract.
+        public Enumerator GetCandidateEnumerator(in int solution, IOptimizationProblem<int> problem) => new(); // Expose the result of get candidate enumerator through the Enumerator contract.
+        public int GetPheromoneKey(in int solution, in int component, IOptimizationProblem<int> problem) => (solution * 10) + component; // Expose the result of get pheromone key through the int contract.
+        public double EvaluateHeuristic(in int solution, in int component, IOptimizationProblem<int> problem) => 1.0 / (1.0 + Math.Abs(100 - (solution + component))); // Expose the result of evaluate heuristic through the double contract.
+        public void ApplyComponent(ref int solution, in int component, IOptimizationProblem<int> problem) => solution += component; // Perform apply component using the supplied inputs.
     } // End the fixture scope for Model.
 } // End the fixture scope for AdvancedAntColonyBenchmarks.

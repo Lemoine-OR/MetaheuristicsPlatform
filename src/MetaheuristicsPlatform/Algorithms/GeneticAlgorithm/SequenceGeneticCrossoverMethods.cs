@@ -4,7 +4,7 @@ using MetaheuristicsPlatform.Random; // Use the platform abstraction for control
 namespace MetaheuristicsPlatform.Algorithms.GeneticAlgorithm; // Keep the following types in the MetaheuristicsPlatform.Algorithms.GeneticAlgorithm namespace.
 
 /// <summary>Classical one-point crossover for equal-length array representations.</summary>
-public sealed class OnePointGeneticCrossoverMethod<T> :
+public sealed class OnePointGeneticCrossoverMethod<T> : // Keep the state and operations for OnePointGeneticCrossoverMethod together.
     IGeneticCrossoverMethod<T[]> // Provide the IGeneticCrossoverMethod<T[]> contract through this implementation.
 { // Keep the implementation and owned state for OnePointGeneticCrossoverMethod within this type.
     /// <summary>Combines two parent representations using the configured crossover.</summary>
@@ -59,7 +59,7 @@ public sealed class OnePointGeneticCrossoverMethod<T> :
 } // End the scope of the members that make up OnePointGeneticCrossoverMethod.
 
 /// <summary>Classical two-point crossover for equal-length array representations.</summary>
-public sealed class TwoPointGeneticCrossoverMethod<T> :
+public sealed class TwoPointGeneticCrossoverMethod<T> : // Keep the state and operations for TwoPointGeneticCrossoverMethod together.
     IGeneticCrossoverMethod<T[]> // Provide the IGeneticCrossoverMethod<T[]> contract through this implementation.
 { // Keep the implementation and owned state for TwoPointGeneticCrossoverMethod within this type.
     /// <summary>Combines two parent representations using the configured crossover.</summary>
@@ -106,7 +106,7 @@ public sealed class TwoPointGeneticCrossoverMethod<T> :
 } // End the scope of the members that make up TwoPointGeneticCrossoverMethod.
 
 /// <summary>Uniform crossover with an explicit per-locus exchange probability.</summary>
-public sealed class UniformGeneticCrossoverMethod<T> :
+public sealed class UniformGeneticCrossoverMethod<T> : // Keep the state and operations for UniformGeneticCrossoverMethod together.
     IGeneticCrossoverMethod<T[]> // Provide the IGeneticCrossoverMethod<T[]> contract through this implementation.
 { // Keep the implementation and owned state for UniformGeneticCrossoverMethod within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
@@ -116,8 +116,8 @@ public sealed class UniformGeneticCrossoverMethod<T> :
         double exchangeProbability = 0.5) // Probability of exchanging a coordinate between parents.
     { // Establish the initial state of UniformGeneticCrossoverMethod.
         if (!double.IsFinite(exchangeProbability) || // Reject the invalid input or state before the remaining operation can use it.
-            exchangeProbability < 0.0 ||
-            exchangeProbability > 1.0)
+            exchangeProbability < 0.0 || // Allow this condition as an alternative to the preceding predicate.
+            exchangeProbability > 1.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException(nameof(exchangeProbability)); // Stop this path and report the exception instead of returning a partial result.
         } // Keep the validation failure inside the guard condition.

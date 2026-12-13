@@ -36,10 +36,10 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "### Scientific references", # Require a section that identifies the supporting scientific sources.
     "fuzzy-clustering-niching-ga-imrani-bouroumi-zine-limouri-2000", # Keep this text entry in the order expected by its consumer.
     "10.1016/S1389-0417(99)00013-3" # Provide the recorded publication DOI for the current documentation entry.
-)) {
+)) { # Finish establishing the input list before visiting its entries.
     if (-not $page.Contains($marker)) { # Treat a missing required marker as a validation failure.
         throw ( # Report the missing marker so the affected input can be identified.
-            "Scientific page marker missing for fuzzy-clustering-niching-ga-imrani-bouroumi-zine-limouri-2000: {0}" -f
+            "Scientific page marker missing for fuzzy-clustering-niching-ga-imrani-bouroumi-zine-limouri-2000: {0}" -f # Fill the placeholders using the values supplied on the following lines.
             $marker)
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.

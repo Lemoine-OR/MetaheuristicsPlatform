@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.WhaleOptimization; // Keep the follo
 
 /// <summary>Implements Whale Optimization Algorithm for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous derivative-free optimization with encircling, random-prey exploration and logarithmic bubble-net spirals</remarks>
-public sealed class WhaleOptimizationAlgorithmOptimizer :
+public sealed class WhaleOptimizationAlgorithmOptimizer : // Keep the state and operations for WhaleOptimizationAlgorithmOptimizer together.
     IMetaheuristic<double[], WhaleOptimizationAlgorithmParameters> // Provide the IMetaheuristic<double[], WhaleOptimizationAlgorithmParameters> contract through this implementation.
 { // Keep the implementation and owned state for WhaleOptimizationAlgorithmOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -183,7 +183,7 @@ public sealed class WhaleOptimizationAlgorithmOptimizer :
                     return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
             } // Finish the current indexed update before advancing i.
 
-            (whales, next) = (next, whales);
+            (whales, next) = (next, whales); // Store the updated value for later work in this operation.
             bestIndex = BestIndex(objectives, problem.Sense); // Refresh the best index before downstream comparisons or updates.
 
             state = new WhaleOptimizationAlgorithmState( // Update the current algorithm state for the current search step.

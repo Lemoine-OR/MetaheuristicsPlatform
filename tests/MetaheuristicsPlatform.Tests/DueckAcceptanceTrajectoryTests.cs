@@ -187,23 +187,23 @@ public sealed class DueckAcceptanceTrajectoryTests // Group the scenarios that e
             new RecordToRecordTravelParameters { Deviation = -1.0 }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
     } // End the scenario after all assertions have been evaluated.
 
-    private sealed class MinProblem : IOptimizationProblem<int>
+    private sealed class MinProblem : IOptimizationProblem<int> // Provide the IOptimizationProblem<int> contract through MinProblem.
     { // Keep scenario setup and checks for MinProblem together.
         public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
         public double Evaluate(int solution) => solution; // Compute the objective or decision for the state supplied by the caller.
     } // End the fixture scope for MinProblem.
 
-    private sealed class ConstantInitial : IAcceptanceTrajectoryInitialSolutionGenerator<int>
+    private sealed class ConstantInitial : IAcceptanceTrajectoryInitialSolutionGenerator<int> // Provide the IAcceptanceTrajectoryInitialSolutionGenerator<int> contract through ConstantInitial.
     { // Keep scenario setup and checks for ConstantInitial together.
         private readonly int _value; // Retain the fixture's value for use across its operations.
-        public ConstantInitial(int value) => _value = value;
+        public ConstantInitial(int value) => _value = value; // Initialize the state owned by this ConstantInitial instance.
         public int Create(IOptimizationProblem<int> problem,IRandomSource random) => _value; // Construct the  consumed by the caller.
     } // End the fixture scope for ConstantInitial.
 
-    private sealed class ConstantMove : IStochasticNeighborhood<int,int>
+    private sealed class ConstantMove : IStochasticNeighborhood<int,int> // Provide the IStochasticNeighborhood<int,int> contract through ConstantMove.
     { // Keep scenario setup and checks for ConstantMove together.
         private readonly int _move; // Retain the fixture's move for use across its operations.
-        public ConstantMove(int move) => _move = move;
+        public ConstantMove(int move) => _move = move; // Initialize the state owned by this ConstantMove instance.
         public bool TrySampleMove(in int solution,IRandomSource random,out int move) // Attempt sample move and expose the outcome to the caller.
         { // Attempt the operation while keeping an explicit outcome for the caller.
             move = _move; // Set the move for later work on this path.
@@ -211,11 +211,11 @@ public sealed class DueckAcceptanceTrajectoryTests // Group the scenarios that e
         } // Return the outcome after resolving the method's success and failure paths.
     } // End the fixture scope for ConstantMove.
 
-    private sealed class SequenceMoves : IStochasticNeighborhood<int,int>
+    private sealed class SequenceMoves : IStochasticNeighborhood<int,int> // Provide the IStochasticNeighborhood<int,int> contract through SequenceMoves.
     { // Keep scenario setup and checks for SequenceMoves together.
         private readonly int[] _moves; // Retain the fixture's moves for use across its operations.
         private int _index; // Retain the fixture's index for use across its operations.
-        public SequenceMoves(params int[] moves) => _moves = moves;
+        public SequenceMoves(params int[] moves) => _moves = moves; // Initialize the state owned by this SequenceMoves instance.
         public bool TrySampleMove(in int solution,IRandomSource random,out int move) // Attempt sample move and expose the outcome to the caller.
         { // Attempt the operation while keeping an explicit outcome for the caller.
             if (_index >= _moves.Length) { move = default; return false; } // Enter this case when the value reaches the upper side of the comparison boundary.
@@ -224,16 +224,16 @@ public sealed class DueckAcceptanceTrajectoryTests // Group the scenarios that e
         } // Return the outcome after resolving the method's success and failure paths.
     } // End the fixture scope for SequenceMoves.
 
-    private sealed class CountingIntMoveOperator : IReversibleMoveOperator<int,int,int>
+    private sealed class CountingIntMoveOperator : IReversibleMoveOperator<int,int,int> // Provide the IReversibleMoveOperator<int,int,int> contract through CountingIntMoveOperator.
     { // Keep scenario setup and checks for CountingIntMoveOperator together.
         public int ApplyCalls { get; private set; } // Expose the apply calls through this member.
         public int UndoCalls { get; private set; } // Expose the undo calls through this member.
-        public int CaptureUndo(in int solution,in int move) => solution;
-        public void Apply(ref int solution,in int move) { ApplyCalls++; solution += move; }
-        public void Undo(ref int solution,in int move,in int undo) { UndoCalls++; solution = undo; }
+        public int CaptureUndo(in int solution,in int move) => solution; // Expose the result of capture undo through the int contract.
+        public void Apply(ref int solution,in int move) { ApplyCalls++; solution += move; } // Apply the selected operation to the supplied candidate or search state.
+        public void Undo(ref int solution,in int move,in int undo) { UndoCalls++; solution = undo; } // Restore the state associated with the earlier change using the supplied undo information.
     } // End the fixture scope for CountingIntMoveOperator.
 
-    private sealed class IntDelta : IMoveObjectiveDeltaEvaluator<int,int>
+    private sealed class IntDelta : IMoveObjectiveDeltaEvaluator<int,int> // Provide the IMoveObjectiveDeltaEvaluator<int,int> contract through IntDelta.
     { // Keep scenario setup and checks for IntDelta together.
         public bool TryEvaluateCandidateObjective( // Attempt a candidate evaluation and use the success flag to indicate whether an objective is available.
             in int solution,double currentObjective,in int move,out double candidateObjective) // Use the solution representation supplied by the caller.
@@ -243,14 +243,14 @@ public sealed class DueckAcceptanceTrajectoryTests // Group the scenarios that e
         } // Return the outcome after resolving the method's success and failure paths.
     } // End the fixture scope for IntDelta.
 
-    private sealed class FixedRandomSource : IRandomSource
+    private sealed class FixedRandomSource : IRandomSource // Provide the IRandomSource contract through FixedRandomSource.
     { // Keep scenario setup and checks for FixedRandomSource together.
         public ulong Seed => 1UL; // Expose the seed through this member.
         public int NextDoubleCalls { get; private set; } // Expose the next double calls through this member.
-        public ulong NextUInt64() => 0UL;
-        public double NextDouble() { NextDoubleCalls++; return 0.0; }
-        public int NextInt32(int exclusiveMax) => 0;
-        public int NextInt32(int inclusiveMin,int exclusiveMax) => inclusiveMin;
-        public void Fill(Span<byte> buffer) => buffer.Clear();
+        public ulong NextUInt64() => 0UL; // Return a fixed unsigned draw to make this fixture deterministic.
+        public double NextDouble() { NextDoubleCalls++; return 0.0; } // Keep this compact implementation of NextDouble within its method scope.
+        public int NextInt32(int exclusiveMax) => 0; // Return the first eligible index for this deterministic fixture.
+        public int NextInt32(int inclusiveMin,int exclusiveMax) => inclusiveMin; // Expose the result of next int32 through the int contract.
+        public void Fill(Span<byte> buffer) => buffer.Clear(); // Perform fill using the supplied inputs.
     } // End the fixture scope for FixedRandomSource.
 } // End the fixture scope for DueckAcceptanceTrajectoryTests.

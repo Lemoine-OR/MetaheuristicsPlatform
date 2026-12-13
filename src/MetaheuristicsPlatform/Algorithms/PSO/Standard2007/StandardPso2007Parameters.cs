@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.PSO.Standard2007; // Keep the following types in the MetaheuristicsPlatform.Algorithms.PSO.Standard2007 namespace.
 
 /// <summary>Defines the settings passed to the Standard Pso2007 implementation.</summary>
-public sealed class StandardPso2007Parameters : IMetaheuristicParameters
+public sealed class StandardPso2007Parameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through StandardPso2007Parameters.
 { // Keep the implementation and owned state for StandardPso2007Parameters within this type.
     /// <summary>Configured number of particles in the swarm.</summary>
     public int? SwarmSize { get; init; } // Configured number of particles in the swarm.
@@ -36,7 +36,7 @@ public sealed class StandardPso2007Parameters : IMetaheuristicParameters
         RequirePositive(AccelerationCoefficient, nameof(AccelerationCoefficient)); // Enforce the constraint checked by RequirePositive before using the value below.
     } // Return normally once the applicable validation checks have passed.
 
-    private static void RequirePositive(double value, string name)
+    private static void RequirePositive(double value, string name) // Perform require positive using the supplied inputs.
     { // Limit intermediate state for RequirePositive to the current operation.
         if (!double.IsFinite(value) || value <= 0.0) // Reject the invalid input or state before the remaining operation can use it.
             throw new ArgumentOutOfRangeException(name); // Stop this path and report the exception instead of returning a partial result.

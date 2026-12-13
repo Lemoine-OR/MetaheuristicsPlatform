@@ -5,7 +5,7 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Keep adaptive differ
 /// <summary>
 /// External vector archive contract for JADE/SHADE-family mutation.
 /// </summary>
-public interface IDeExternalArchive
+public interface IDeExternalArchive // Define the contract that implementations of IDeExternalArchive must supply.
 { // Keep the implementation and owned state for IDeExternalArchive within this type.
     /// <summary>Gets the current number of vectors in the archive.</summary>
     int Count { get; } // Gets the current number of vectors in the archive.

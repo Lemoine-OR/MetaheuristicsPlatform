@@ -7,7 +7,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies; // Keep the followin
 /// Constructs the communication graph used by a PSO swarm.
 /// This contract describes who can inform whom, not how neighbor information is aggregated.
 /// </summary>
-public interface IPsoTopology
+public interface IPsoTopology // Define the contract that implementations of IPsoTopology must supply.
 { // Keep the implementation and owned state for IPsoTopology within this type.
     /// <summary>Gets scientific and structural topology metadata.</summary>
     PsoTopologyDescriptor Descriptor { get; } // Gets scientific and structural topology metadata.

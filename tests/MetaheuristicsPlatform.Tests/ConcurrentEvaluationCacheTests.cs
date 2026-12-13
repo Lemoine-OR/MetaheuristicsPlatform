@@ -18,7 +18,7 @@ public sealed class ConcurrentEvaluationCacheTests // Group the scenarios that e
                     _ => // Supply a callback that the enclosing operation invokes with its current input.
                         Task.Run( // Execute the configured operation with the inputs provided here.
                             () => // Supply a callback that the enclosing operation invokes with its current input.
-                                cache.GetOrAdd(
+                                cache.GetOrAdd( // Supply the final input to GetOrAdd before using its outcome.
                                     7, // Use this fixed numeric input at argument 1 of GetOrAdd.
                                     _ => // Supply a callback that the enclosing operation invokes with its current input.
                                     { // Keep the callback's work scoped to the current invocation.
@@ -28,7 +28,7 @@ public sealed class ConcurrentEvaluationCacheTests // Group the scenarios that e
                                         Thread.Sleep(10); // Perform the sleep operation before continuing with this path.
 
                                         return 49; // Use this fixed outcome to exercise the caller's handling of the fixture.
-                                    }).Value))
+                                    }).Value)) // Finish passing the inputs required by this operation.
                 .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
         int[] values = // Keep the values local to the operation that uses it below.
@@ -56,7 +56,7 @@ public sealed class ConcurrentEvaluationCacheTests // Group the scenarios that e
 
         Assert.Throws<InvalidOperationException>( // Check how the operation rejects this invalid input or state.
             () => // Defer the invalid call until the assertion can observe its exception.
-                cache.GetOrAdd(
+                cache.GetOrAdd( // Supply the final input to GetOrAdd before using its outcome.
                     1, // Use this fixed numeric input at argument 1 of GetOrAdd.
                     static _ => // Supply a callback that the enclosing operation invokes with its current input.
                         throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
@@ -92,7 +92,7 @@ public sealed class ConcurrentEvaluationCacheTests // Group the scenarios that e
                 { // Keep the callback's work scoped to the current invocation.
                     cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
                     return 0; // Use this fixed outcome to exercise the caller's handling of the fixture.
-                }));
+                })); // Apply Throws at this point before continuing.
         Assert.Equal(0, cache.Count); // Compare the observed result with the fixture's expectation.
 
         EvaluationCacheLookup<int> retry = cache.GetOrAdd(1, static _ => 10); // Keep the retry local to the operation that uses it below.

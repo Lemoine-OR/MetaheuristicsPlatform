@@ -1,7 +1,7 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Paes; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multiobjective.Paes namespace.
 /// <summary>Defines the settings passed to the Paes implementation.</summary>
-public sealed class PaesParameters : IMetaheuristicParameters
+public sealed class PaesParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through PaesParameters.
 { // Keep the implementation and owned state for PaesParameters within this type.
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 1000; // Expose the iteration budget used by the search loop.

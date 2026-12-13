@@ -6,7 +6,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies; // Keep the followin
 /// Read-only state exposed to topology construction and rebuild logic.
 /// Arrays are borrowed for the duration of the topology operation and are not copied.
 /// </summary>
-public sealed class PsoTopologyContext
+public sealed class PsoTopologyContext // Keep the state and operations for PsoTopologyContext together.
 { // Keep the implementation and owned state for PsoTopologyContext within this type.
     private readonly double[] _currentFitness; // Keep the current fitness as state owned by this type.
     private readonly double[] _personalBestFitness; // Keep the personal best fitness as state owned by this type.
@@ -34,7 +34,7 @@ public sealed class PsoTopologyContext
         _positions = positions; // Update the particle coordinates for the current search step.
 
         if (_currentFitness.Length != 0 && // Reject the invalid input or state before the remaining operation can use it.
-            _currentFitness.Length != swarmSize)
+            _currentFitness.Length != swarmSize) // Require this additional predicate before entering the guarded branch.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Current-fitness length must equal swarm size.", // Supply this fixed value at argument 1 of ArgumentException.
@@ -42,7 +42,7 @@ public sealed class PsoTopologyContext
         } // Continue into the operation only when the guard permits it.
 
         if (_personalBestFitness.Length != 0 && // Reject the invalid input or state before the remaining operation can use it.
-            _personalBestFitness.Length != swarmSize)
+            _personalBestFitness.Length != swarmSize) // Require this additional predicate before entering the guarded branch.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Personal-best-fitness length must equal swarm size.", // Supply this fixed value at argument 1 of ArgumentException.
@@ -98,7 +98,7 @@ public sealed class PsoTopologyContext
                 "Personal-best fitness is required but was not supplied."); // Supply this fixed value at argument 1 of InvalidOperationException.
         } // Continue into the operation only when the guard permits it.
 
-        return _personalBestFitness[particle];
+        return _personalBestFitness[particle]; // Return the result of this expression to the caller.
     } // End the lookup after resolving the requested value or its failure path.
 
     /// <summary>Obtains the current position of a particle.</summary>

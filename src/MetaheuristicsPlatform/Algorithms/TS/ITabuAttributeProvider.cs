@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.TS; // Keep tabu search policies and
 /// the candidate attribute can represent the value being entered while the registered
 /// attribute can represent the value just left, thereby forbidding an immediate reversal.
 /// </remarks>
-public interface ITabuAttributeProvider<TSolution, TMove, TAttribute>
+public interface ITabuAttributeProvider<TSolution, TMove, TAttribute> // Define the contract that implementations of ITabuAttributeProvider must supply.
     where TAttribute : notnull // Require TAttribute to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for ITabuAttributeProvider within this type.
     /// <summary>Obtains the attribute to test against tabu memory.</summary>

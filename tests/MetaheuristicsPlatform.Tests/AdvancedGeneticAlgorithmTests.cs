@@ -137,7 +137,7 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
                 (member, sense) => -1.0); // Provide the callback that supplies this argument's behavior when invoked.
 
         Assert.Throws<InvalidOperationException>(() => // Check how the operation rejects this invalid input or state.
-            selector.SelectParent(
+            selector.SelectParent( // Supply the final input to SelectParent before using its outcome.
                 Population(1.0, 2.0), // Use the value computed by Population as an input to SelectParent.
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
                 new ScriptedRandomSource())); // Construct the value consumed as input 3 to SelectParent.
@@ -215,7 +215,7 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
         var method = new OnePointGeneticCrossoverMethod<int>(); // Keep the method local to the operation that uses it below.
 
         Assert.Throws<ArgumentException>(() => // Check how the operation rejects this invalid input or state.
-            method.Crossover(
+            method.Crossover( // Supply the final input to Crossover before using its outcome.
                 [1, 2], // Supply the ordered entries as one input to the enclosing operation.
                 [1], // Supply the ordered entries as one input to the enclosing operation.
                 new ArrayProblem<int>(), // Construct the value consumed as input 3 to Crossover.
@@ -250,7 +250,7 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
             new PartiallyMappedGeneticCrossoverMethod<int>(); // Construct the value used for method before invoking its consumers.
 
         Assert.Throws<ArgumentException>(() => // Check how the operation rejects this invalid input or state.
-            method.Crossover(
+            method.Crossover( // Supply the final input to Crossover before using its outcome.
                 [1, 1, 2], // Supply the ordered entries as one input to the enclosing operation.
                 [1, 2, 3], // Supply the ordered entries as one input to the enclosing operation.
                 new ArrayProblem<int>(), // Construct the value consumed as input 3 to Crossover.
@@ -264,7 +264,7 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
             new PartiallyMappedGeneticCrossoverMethod<int>(); // Construct the value used for method before invoking its consumers.
 
         Assert.Throws<ArgumentException>(() => // Check how the operation rejects this invalid input or state.
-            method.Crossover(
+            method.Crossover( // Supply the final input to Crossover before using its outcome.
                 [1, 2, 3], // Supply the ordered entries as one input to the enclosing operation.
                 [1, 2, 4], // Supply the ordered entries as one input to the enclosing operation.
                 new ArrayProblem<int>(), // Construct the value consumed as input 3 to Crossover.
@@ -343,7 +343,7 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
                 [1.0]); // Supply the ordered entries as one input to the enclosing operation.
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
-            method.Crossover(
+            method.Crossover( // Supply the final input to Crossover before using its outcome.
                 [-0.1], // Supply the ordered entries as one input to the enclosing operation.
                 [0.5], // Supply the ordered entries as one input to the enclosing operation.
                 new DoubleArrayProblem(), // Construct the value consumed as input 3 to Crossover.
@@ -395,7 +395,7 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
     public void IntegerRandomResetRejectsIntervalWiderThanRandomContract() // Verify the scenario for integer random reset rejects interval wider than random contract.
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentException>(() => // Check how the operation rejects this invalid input or state.
-            new IntegerRandomResetGeneticMutationMethod(
+            new IntegerRandomResetGeneticMutationMethod( // Construct the IntegerRandomResetGeneticMutationMethod value consumed at this point.
                 [int.MinValue], // Supply the ordered entries as one input to the enclosing operation.
                 [int.MaxValue], // Supply the ordered entries as one input to the enclosing operation.
                 perGeneProbability: 1.0)); // Set the per gene probability input explicitly for IntegerRandomResetGeneticMutationMethod.
@@ -507,7 +507,7 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
                 perGeneProbability: 1.0); // Set the per gene probability input explicitly for BoundedGaussianGeneticMutationMethod.
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
-            gaussian.Mutate(
+            gaussian.Mutate( // Supply the final input to Mutate before using its outcome.
                 [2.0], // Supply the ordered entries as one input to the enclosing operation.
                 new DoubleArrayProblem(), // Construct the value consumed as input 2 to Mutate.
                 new ScriptedRandomSource())); // Construct the value consumed as input 3 to Mutate.
@@ -548,17 +548,17 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
             AdvancedGeneticAlgorithmReferences.DebDeb2014.Doi); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
-    private static GeneticPopulationMember<int>[] Population(
+    private static GeneticPopulationMember<int>[] Population( // Expose the result of population through the GeneticPopulationMember<int>[] contract.
         params double[] objectives) => // Use the objective coordinates supplied by the caller.
         objectives // Produce the result of Population from this expression.
             .Select( // Project each input entry to the form consumed by the next stage.
                 (objective, index) => // Supply a callback that the enclosing operation invokes with its current input.
-                    new GeneticPopulationMember<int>(
+                    new GeneticPopulationMember<int>( // Construct the GeneticPopulationMember<int> value consumed at this point.
                         index, // Supply index as input 1 to GeneticPopulationMember<int>.
                         objective)) // Pass the objective value to GeneticPopulationMember<int>.
             .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
-    private sealed class ArrayProblem<T> :
+    private sealed class ArrayProblem<T> : // Keep the fixture inputs and operations supplied by ArrayProblem together.
         IOptimizationProblem<T[]> // Provide the IOptimizationProblem<T[]> contract through this implementation.
     { // Keep scenario setup and checks for ArrayProblem together.
         public OptimizationSense Sense => // Expose the sense through this member.
@@ -567,28 +567,28 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
         public double Evaluate(T[] solution) => 0.0; // Compute the objective or decision for the state supplied by the caller.
     } // End the fixture scope for ArrayProblem.
 
-    private sealed class IntArrayProblem :
+    private sealed class IntArrayProblem : // Keep the fixture inputs and operations supplied by IntArrayProblem together.
         IOptimizationProblem<int[]> // Provide the IOptimizationProblem<int[]> contract through this implementation.
     { // Keep scenario setup and checks for IntArrayProblem together.
         public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
         public double Evaluate(int[] solution) => solution.Sum(); // Compute the objective or decision for the state supplied by the caller.
     } // End the fixture scope for IntArrayProblem.
 
-    private sealed class BoolArrayProblem :
+    private sealed class BoolArrayProblem : // Keep the fixture inputs and operations supplied by BoolArrayProblem together.
         IOptimizationProblem<bool[]> // Provide the IOptimizationProblem<bool[]> contract through this implementation.
     { // Keep scenario setup and checks for BoolArrayProblem together.
         public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
         public double Evaluate(bool[] solution) => solution.Count(value => value); // Compute the objective or decision for the state supplied by the caller.
     } // End the fixture scope for BoolArrayProblem.
 
-    private sealed class DoubleArrayProblem :
+    private sealed class DoubleArrayProblem : // Keep the fixture inputs and operations supplied by DoubleArrayProblem together.
         IOptimizationProblem<double[]> // Provide the IOptimizationProblem<double[]> contract through this implementation.
     { // Keep scenario setup and checks for DoubleArrayProblem together.
         public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
         public double Evaluate(double[] solution) => solution.Sum(); // Compute the objective or decision for the state supplied by the caller.
     } // End the fixture scope for DoubleArrayProblem.
 
-    private sealed class ScriptedRandomSource :
+    private sealed class ScriptedRandomSource : // Keep the fixture inputs and operations supplied by ScriptedRandomSource together.
         IRandomSource // Provide the IRandomSource contract through this implementation.
     { // Keep scenario setup and checks for ScriptedRandomSource together.
         private readonly int[] _ints; // Retain the fixture's ints for use across its operations.
@@ -596,7 +596,7 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
         private int _intIndex; // Retain the fixture's int index for use across its operations.
         private int _doubleIndex; // Retain the fixture's double index for use across its operations.
 
-        public ScriptedRandomSource(
+        public ScriptedRandomSource( // Initialize a ScriptedRandomSource with the state supplied by its caller.
             int[]? ints = null, // Receive the ints through the int[]? contract.
             double[]? doubles = null) // Receive the doubles through the double[]? contract.
         { // Establish the initial state of ScriptedRandomSource.
@@ -606,10 +606,10 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
 
         public ulong Seed => 0UL; // Expose the seed through this member.
 
-        public ulong NextUInt64() =>
+        public ulong NextUInt64() => // Expose the result of next uint64 through the ulong contract.
             (ulong)NextInt32(int.MaxValue); // Produce the result of NextUInt64 from this expression.
 
-        public double NextDouble()
+        public double NextDouble() // Supply controlled floating-point draws for the scenario.
         { // Prepare the local state needed to produce the result of NextDouble.
             double value = // Keep the value local to the operation that uses it below.
                 _doubles[_doubleIndex % _doubles.Length]; // Provide the initial value for the value.
@@ -651,7 +651,7 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
                 NextInt32(exclusiveMax - inclusiveMin); // Draw an integer from the current random source.
         } // End NextInt32 after resolving its result or failure path.
 
-        public void Fill(Span<byte> buffer) =>
+        public void Fill(Span<byte> buffer) => // Perform fill using the supplied inputs.
             buffer.Clear(); // Discard the previous contents before this storage is reused.
     } // End the fixture scope for ScriptedRandomSource.
 } // End the fixture scope for AdvancedGeneticAlgorithmTests.

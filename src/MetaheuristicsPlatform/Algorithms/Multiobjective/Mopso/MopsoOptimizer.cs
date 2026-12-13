@@ -7,7 +7,7 @@ using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vect
 namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Mopso; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multiobjective.Mopso namespace.
 /// <summary>Implements Multiobjective Particle Swarm Optimizer for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous native multiobjective Pareto optimization</remarks>
-public sealed class MopsoOptimizer : IMultiobjectiveOptimizer<MopsoParameters>
+public sealed class MopsoOptimizer : IMultiobjectiveOptimizer<MopsoParameters> // Provide the IMultiobjectiveOptimizer<MopsoParameters> contract through MopsoOptimizer.
 { // Keep the implementation and owned state for MopsoOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
@@ -80,7 +80,7 @@ public sealed class MopsoOptimizer : IMultiobjectiveOptimizer<MopsoParameters>
             MultiobjectiveToolkit.ResultFront(archive, problem.ObjectiveSenses), // Use the value computed by ResultFront as an input to MultiobjectiveOptimizationResult.
             evaluations, parameters.MaximumIterations, seed); // Pass the objective-evaluation count to MultiobjectiveOptimizationResult.
     } // End the run after its result or stopping path has been resolved.
-    private static void Mutate(
+    private static void Mutate( // Perform mutate using the supplied inputs.
         double[] position, // Receive the position through the double[] contract.
         IBoundedContinuousSearchSpace space, // Receive the space through the IBoundedContinuousSearchSpace contract.
         IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
@@ -99,7 +99,7 @@ public sealed class MopsoOptimizer : IMultiobjectiveOptimizer<MopsoParameters>
         double right = Math.Min(upper[coordinate], position[coordinate] + radius); // Keep the right local to the operation that uses it below.
         position[coordinate] = left + (right - left) * random.NextDouble(); // Store this step's value in the selected entry of position.
     } // Return control to the caller after Mutate completes.
-    private static void ReflectBounds(
+    private static void ReflectBounds( // Perform reflect bounds using the supplied inputs.
         double[] position, // Receive the position through the double[] contract.
         double[] velocity, // Use the particle velocity data supplied by the caller.
         IBoundedContinuousSearchSpace space) // Receive the space through the IBoundedContinuousSearchSpace contract.
@@ -113,7 +113,7 @@ public sealed class MopsoOptimizer : IMultiobjectiveOptimizer<MopsoParameters>
                 position[coordinate] = lower[coordinate]; // Store this step's value in the selected entry of position.
                 velocity[coordinate] = -velocity[coordinate]; // Write the indexed entry from the particle velocity data into its indexed slot.
             } // Finish the selected case before the common continuation.
-            else if (position[coordinate] > upper[coordinate])
+            else if (position[coordinate] > upper[coordinate]) // Complete the comparison against the applicable boundary before choosing the branch.
             { // Keep the work that depends on this condition within the guarded path.
                 position[coordinate] = upper[coordinate]; // Store this step's value in the selected entry of position.
                 velocity[coordinate] = -velocity[coordinate]; // Write the indexed entry from the particle velocity data into its indexed slot.

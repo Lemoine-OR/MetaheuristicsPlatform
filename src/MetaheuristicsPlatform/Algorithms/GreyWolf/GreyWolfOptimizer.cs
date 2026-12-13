@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.GreyWolf; // Keep the following type
 
 /// <summary>Implements Grey Wolf Optimizer for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous derivative-free optimization using alpha/beta/delta leadership and encircling dynamics</remarks>
-public sealed class GreyWolfOptimizer :
+public sealed class GreyWolfOptimizer : // Keep the state and operations for GreyWolfOptimizer together.
     IMetaheuristic<double[], GreyWolfOptimizerParameters> // Provide the IMetaheuristic<double[], GreyWolfOptimizerParameters> contract through this implementation.
 { // Keep the implementation and owned state for GreyWolfOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -160,7 +160,7 @@ public sealed class GreyWolfOptimizer :
                           2.0 * // Use this value as a factor in the product.
                           (iteration - 1.0) / // Use this value as a factor in the product.
                           (parameters.MaximumIterations - 1.0) // Use this denominator to scale the numerator.
-                      );
+                      ); // Finish establishing the local a before using it below.
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                 new GreyWolfOptimizerState( // Use this value for the state update.
@@ -216,7 +216,7 @@ public sealed class GreyWolfOptimizer :
                 RequireFinite(nextObjective); // Enforce the constraint checked by RequireFinite before using the value below.
 
                 objectives[i] = // Write the indexed entry from the objective coordinates into its indexed slot.
-                    nextObjective;
+                    nextObjective; // Store the updated value for later work in this operation.
 
                 StoppingDecision stop = // Retain the stopping outcome for the current checkpoint.
                     context.EvaluateStopping(state); // Check the configured stopping policy against the current run snapshot.
@@ -225,8 +225,8 @@ public sealed class GreyWolfOptimizer :
                     return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
             } // Finish the current indexed update before advancing i.
 
-            (wolves, next) =
-                (next, wolves);
+            (wolves, next) = // Assign the returned values to their respective local slots.
+                (next, wolves); // Store the updated value for later work in this operation.
 
             leaders = // Replace the leaders with the value returned by BestThree.
                 BestThree( // Use the result of BestThree to refresh the leaders.
@@ -261,12 +261,12 @@ public sealed class GreyWolfOptimizer :
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
     } // End the run after its result or stopping path has been resolved.
 
-    private static double Encircle(
+    private static double Encircle( // Expose the result of encircle through the double contract.
         double leader, // Receive the leader through the double contract.
         double current, // Use the incumbent solution supplied by the caller.
-        double a,
-        double r1,
-        double r2)
+        double a, // Expose the result of encircle through the double contract.
+        double r1, // Expose the result of encircle through the double contract.
+        double r2) // Expose the result of encircle through the double contract.
     { // Prepare the local state needed to produce the result of Encircle.
         double coefficientA = // Keep the coefficient a local to the operation that uses it below.
             (2.0 * a * r1) - // Use this value as the starting value of the difference.
@@ -285,7 +285,7 @@ public sealed class GreyWolfOptimizer :
             (coefficientA * distance); // Subtract this value from the first term.
     } // End Encircle after resolving its result or failure path.
 
-    private static int[] BestThree(
+    private static int[] BestThree( // Expose the result of best three through the int[] contract.
         ReadOnlySpan<double> values, // Use the coordinate values supplied by the caller.
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     { // Prepare the local state needed to produce the result of BestThree.
@@ -311,7 +311,7 @@ public sealed class GreyWolfOptimizer :
                     : 1; // Use this alternative when the preceding condition fails.
             }); // Finish supplying the callback before returning from the enclosing call.
 
-        return
+        return // Return the result of this expression to the caller.
         [ // Provide the following sequence in the order expected by its consumer.
             order[0], // Include this entry in the order expected by the collection's consumer.
             order[1], // Include this entry in the order expected by the collection's consumer.

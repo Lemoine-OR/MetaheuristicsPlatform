@@ -24,7 +24,7 @@ function Write-Utf8([string]$path, [string]$content) { # Define the text writer 
         (New-Object System.Text.UTF8Encoding($false))) # Pass this argument to WriteAllText as part of the current transformation.
 } # Finish writing the generated text before continuing with downstream checks.
 
-function Get-OptionalPropertyString(
+function Get-OptionalPropertyString( # Declare the inputs for the Get-OptionalPropertyString helper.
     [object]$Object,
     [string]$Name) {
 
@@ -111,7 +111,11 @@ foreach ($entry in $entries) { # Process the current catalog entry before advanc
             default {
                 throw "Unsupported formulaMode '$formulaMode' for '$($entry.id)'."
             } # Finish producing the outcome of this selected case.
-        }
+        } # Complete the work in this scope before continuing the enclosing operation.
+    # The following notes describe lines inside the literal template.
+    # Markup line 1. Wrap the content associated with one catalog entry.
+    # Markup line 2. Label the following section in the document outline.
+    # Markup line 10. Display the stable catalog key alongside its description.
     $cards.Add(@"
 <div class="card">
 <h3>$(Html ([string]$entry.name)) <span class="badge">$(Html $status)</span></h3>
@@ -127,6 +131,40 @@ $(Html ([string]$entry.reference))$doi
 "@)
 } # Complete the work for the current catalog entry before moving to the next item.
 
+# The following notes describe lines inside the literal template.
+# Markup line 1. Select standards-mode HTML rendering.
+# Markup line 2. Declare the root element and the generated document language.
+# Markup line 3. Begin the metadata and dependency declarations.
+# Markup line 4. Declare the character encoding used for citations and formulas.
+# Markup line 5. Scale the page for the reader's device width.
+# Markup line 7. Load the documentation site's shared presentation rules.
+# Markup line 8. Begin the page-level renderer setup.
+# Markup line 9. Configure the delimiters the renderer recognizes as inline mathematics.
+# Markup line 10. Finish the renderer setup before rendering the content.
+# Markup line 11. Load the formula renderer without blocking parsing of the page.
+# Markup line 12. Finish the document metadata before the visible page.
+# Markup line 13. Begin the visible page.
+# Markup line 14. Group site identity and navigation at the top of the page.
+# Markup line 15. Provide the branded link back to the documentation home page.
+# Markup line 16. Group the links used to navigate the documentation site.
+# Markup line 17. Provide this destination as a navigation link.
+# Markup line 18. Provide this destination as a navigation link.
+# Markup line 19. Provide this destination as a navigation link.
+# Markup line 20. Provide this destination as a navigation link.
+# Markup line 21. Provide this destination as a navigation link.
+# Markup line 22. Close the navigation link group.
+# Markup line 23. Close the header wrapper before the primary content.
+# Markup line 24. Begin the primary documentation content.
+# Markup line 25. Label the following section in the document outline.
+# Markup line 27. Begin a visually grouped documentation section.
+# Markup line 28. Label the following section in the document outline.
+# Markup line 31. Lay out the generated cards in the site grid.
+# Markup line 32. Place the prepared component cards into the page in their existing order.
+# Markup line 34. Begin a visually grouped documentation section.
+# Markup line 35. Label the following section in the document outline.
+# Markup line 38. Finish the main documentation sections.
+# Markup line 39. Add the shared site attribution after the documentation content.
+# Markup line 40. Close the visible page after its content has been emitted.
 $page = @"
 <!doctype html>
 <html lang="en">
@@ -185,6 +223,10 @@ if (-not (Test-Path -LiteralPath $homePath)) { # Check that the required path ex
 $homeContent = # Hold the home page text while updating its navigation.
     [System.IO.File]::ReadAllText($homePath) # Compute the value assigned to the home content.
 
+# The following notes describe lines inside the literal template.
+# Markup line 1. Wrap the content associated with one catalog entry.
+# Markup line 2. Label the following section in the document outline.
+# Markup line 4. Display the stable catalog key alongside its description.
 $homeSection = @"
 <div class="card">
 <h3><a href="components/tabu-search-memory-control-strategies.html">Tabu Search Memory &amp; Reactive Control Catalog</a></h3>
@@ -219,6 +261,9 @@ else { # Use the fallback path when none of the preceding conditions holds.
         throw "Tabu Search advanced documentation: unable to inject component panel." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
 
+    # The following notes describe lines inside the literal template.
+    # Markup line 1. Label the following section in the document outline.
+    # Markup line 2. Lay out the generated cards in the site grid.
     $newComponents = @"
 <h2 id="components">Scientific components</h2>
 <div class="grid">
@@ -234,7 +279,7 @@ $homeSection
 
 Write-Utf8 $homePath $homeContent # Write the prepared text using the agreed UTF-8 encoding.
 
-foreach ($algorithmPageName in @(
+foreach ($algorithmPageName in @( # Gather the selected values as an array, even when there are zero or one results.
     "tabu-search-glover.html", # Identify the source or generated artifact consumed by this operation.
     "reactive-tabu-search-battiti-tecchiolli-1994.html" # Identify the source or generated artifact consumed by this operation.
 )) { # Finish collecting the input list before processing its entries.
@@ -248,6 +293,9 @@ foreach ($algorithmPageName in @(
     $algorithmContent = # Retain the algorithm content for rendering or validation.
         [System.IO.File]::ReadAllText($algorithmPath) # Compute the value assigned to the algorithm content.
 
+    # The following notes describe lines inside the literal template.
+    # Markup line 1. Begin a visually grouped documentation section.
+    # Markup line 2. Label the following section in the document outline.
     $section = @"
 <div class="section">
 <h2>Memory and reactive-control catalog</h2>
@@ -269,7 +317,7 @@ foreach ($algorithmPageName in @(
 } # Finish the per-entry work before advancing the enumeration.
 
 Write-Host ( # Emit the operation status to the runner log.
-    "Tabu Search advanced documentation generated: {0} executable components, {1} reviewed strategies." -f
+    "Tabu Search advanced documentation generated: {0} executable components, {1} reviewed strategies." -f # Fill the placeholders using the values supplied on the following lines.
     $implementedCount,
-    $reviewedCount
+    $reviewedCount # Supply the reviewedCount value to the operation started above.
 ) -ForegroundColor Green

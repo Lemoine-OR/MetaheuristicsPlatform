@@ -32,7 +32,7 @@ public class FireflyAlgorithmBenchmarks // Keep the benchmark operation with the
         }; // Keep the completed fixture settings together as one input.
 
     [Benchmark] // Include this operation in the benchmark workload.
-    public double FireflyAlgorithm() =>
+    public double FireflyAlgorithm() => // Expose the result of firefly algorithm through the double contract.
         new FireflyOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
             _problem, // Supply the objective, search space, and optimization sense for this run.
             _parameters, // Pass the method-specific settings to Optimize.

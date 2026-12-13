@@ -5,4 +5,4 @@ namespace MetaheuristicsPlatform.SearchSpaces.Continuous; // Keep the following 
 /// </summary>
 /// <param name="position">Read-only decision vector.</param>
 /// <returns>Objective value.</returns>
-public delegate double ContinuousObjective(ReadOnlySpan<double> position);
+public delegate double ContinuousObjective(ReadOnlySpan<double> position); // Define the caller-supplied operation represented by ContinuousObjective.

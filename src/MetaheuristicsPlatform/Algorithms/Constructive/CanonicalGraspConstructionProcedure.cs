@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.Constructive; // Keep the following 
 /// The first pass computes the score range; the second performs uniform reservoir sampling
 /// over the restricted candidate list without materializing that list.
 /// </summary>
-public sealed class CanonicalGraspConstructionProcedure<
+public sealed class CanonicalGraspConstructionProcedure< // Keep the state and operations for CanonicalGraspConstructionProcedure together.
     TSolution, // Keep the implementation generic over TSolution.
     TCandidate, // Keep the implementation generic over TCandidate.
     TEnumerator> : IGraspConstructionProcedure<TSolution> // Keep the implementation generic over TEnumerator.
@@ -31,7 +31,7 @@ public sealed class CanonicalGraspConstructionProcedure<
     } // Complete CanonicalGraspConstructionProcedure construction after its initialization steps.
 
     /// <inheritdoc />
-    public GraspConstructionResult<TSolution> Construct(
+    public GraspConstructionResult<TSolution> Construct( // Expose the result of construct through the GraspConstructionResult<TSolution> contract.
         IOptimizationProblem<TSolution> problem, // Use the problem definition supplied by the caller.
         IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         double alpha, // Receive the alpha through the double contract.
@@ -186,7 +186,7 @@ public sealed class CanonicalGraspConstructionProcedure<
             scoreEvaluations); // Supply scoreEvaluations as input 3 to GraspConstructionResult<TSolution>.
     } // End Construct after resolving its result or failure path.
 
-    private static bool IsBetter(
+    private static bool IsBetter( // Expose the result of is better through the bool contract.
         double left, // Receive the left through the double contract.
         double right, // Receive the right through the double contract.
         GraspGreedyScoreSense sense) => // Use the objective direction supplied by the caller.
@@ -195,7 +195,7 @@ public sealed class CanonicalGraspConstructionProcedure<
             GraspGreedyScoreSense.Minimize => left < right, // Supply the result associated with this explicit selector value.
             GraspGreedyScoreSense.Maximize => left > right, // Supply the result associated with this explicit selector value.
             _ => throw new ArgumentOutOfRangeException(nameof(sense)) // Use this fallback for modes that have no more specific branch.
-        };
+        }; // Expose the result of is better through the bool contract.
 
     private static double ComputeThreshold( // Calculate the threshold from the supplied inputs.
         double best, // Use the best solution retained so far supplied by the caller.
@@ -207,11 +207,11 @@ public sealed class CanonicalGraspConstructionProcedure<
             GraspGreedyScoreSense.Minimize => // Resolve the result for this explicit selection case.
                 best + alpha * (worst - best), // Include the best solution retained so far as an additive contribution.
             GraspGreedyScoreSense.Maximize => // Resolve the result for this explicit selection case.
-                best - alpha * (best - worst),
+                best - alpha * (best - worst), // Select the case or result associated with the current selector value.
             _ => throw new ArgumentOutOfRangeException(nameof(sense)) // Use this fallback for modes that have no more specific branch.
-        };
+        }; // Expose the result of compute threshold through the double contract.
 
-    private static bool Qualifies(
+    private static bool Qualifies( // Expose the result of qualifies through the bool contract.
         double score, // Receive the score through the double contract.
         double threshold, // Use the decision threshold supplied by the caller.
         GraspGreedyScoreSense sense) => // Use the objective direction supplied by the caller.
@@ -220,5 +220,5 @@ public sealed class CanonicalGraspConstructionProcedure<
             GraspGreedyScoreSense.Minimize => score <= threshold, // Supply the result associated with this explicit selector value.
             GraspGreedyScoreSense.Maximize => score >= threshold, // Supply the result associated with this explicit selector value.
             _ => throw new ArgumentOutOfRangeException(nameof(sense)) // Use this fallback for modes that have no more specific branch.
-        };
+        }; // Expose the result of qualifies through the bool contract.
 } // End the scope of the members that make up CanonicalGraspConstructionProcedure.

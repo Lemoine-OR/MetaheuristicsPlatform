@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.CaseBasedHyperHeuristic; // Keep the following types in the MetaheuristicsPlatform.Algorithms.HyperHeuristics.CaseBasedHyperHeuristic namespace.
 
 /// <summary>Defines the settings passed to the Case Based Hyper Heuristic implementation.</summary>
-public sealed class CaseBasedHyperHeuristicParameters : IMetaheuristicParameters
+public sealed class CaseBasedHyperHeuristicParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through CaseBasedHyperHeuristicParameters.
 { // Keep the implementation and owned state for CaseBasedHyperHeuristicParameters within this type.
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 400; // Expose the iteration budget used by the search loop.

@@ -11,7 +11,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies; // Keep the followin
 /// optimization. That exact adaptive method will be implemented separately once the
 /// PSO runtime exposes stagnation and convergence state.
 /// </remarks>
-public sealed class WattsStrogatzSmallWorldTopology : IPsoTopology
+public sealed class WattsStrogatzSmallWorldTopology : IPsoTopology // Provide the IPsoTopology contract through WattsStrogatzSmallWorldTopology.
 { // Keep the implementation and owned state for WattsStrogatzSmallWorldTopology within this type.
     /// <summary>Creates the communication topology with the supplied structure.</summary>
     /// <param name="neighborhoodSize">Configured number of neighbors associated with the base topology.</param>

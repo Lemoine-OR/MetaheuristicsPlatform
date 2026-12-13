@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.AntColony; // Keep the following typ
 /// <summary>
 /// Generic Ant Colony System of Dorigo and Gambardella (1997).
 /// </summary>
-public sealed class AntColonySystemOptimizer<
+public sealed class AntColonySystemOptimizer< // Keep the state and operations for AntColonySystemOptimizer together.
     TSolution, // Keep the implementation generic over TSolution.
     TComponent, // Keep the implementation generic over TComponent.
     TPheromoneKey, // Keep the implementation generic over TPheromoneKey.
@@ -37,7 +37,7 @@ public sealed class AntColonySystemOptimizer<
         _construction = // Set the construction for later work on this path.
             new AntSystemConstructionEngine< // Use this value for the construction update.
                 TSolution,TComponent,TPheromoneKey,TEnumerator>( // Bind AntSystemConstructionEngine's generic slot 1 to TSolution.
-                constructionModel ??
+                constructionModel ?? // Use the fallback when the preferred value is absent.
                 throw new ArgumentNullException(nameof(constructionModel))); // Supply the fallback when the preferred value is unavailable.
 
         _depositPolicy = // Set the deposit policy for later work on this path.

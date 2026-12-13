@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.EquilibriumOptimizer; // Keep the fo
 
 /// <summary>Implements Equilibrium Optimizer for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous derivative-free optimization using an equilibrium pool, exponential turnover and generation-rate control</remarks>
-public sealed class EquilibriumOptimizer : IMetaheuristic<double[], EquilibriumOptimizerParameters>
+public sealed class EquilibriumOptimizer : IMetaheuristic<double[], EquilibriumOptimizerParameters> // Provide the IMetaheuristic<double[], EquilibriumOptimizerParameters> contract through EquilibriumOptimizer.
 { // Keep the implementation and owned state for EquilibriumOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; }=new(){Id=MetaheuristicAlgorithmIds.EquilibriumOptimizer,Name="Equilibrium Optimizer",Acronym="EO",SolutionModel=MetaheuristicSolutionModel.Population,Families=MetaheuristicFamily.Other,Mechanisms=MetaheuristicMechanism.Adaptive,SearchSpaces=SearchSpaceKind.Continuous,IsStochastic=true,References=[EquilibriumOptimizerReferences.FaramarziHeidarinejadStephensMirjalili2020]}; // Expose the metadata used to identify the optimizer in catalog and run results.
@@ -48,16 +48,16 @@ public sealed class EquilibriumOptimizer : IMetaheuristic<double[], EquilibriumO
         { // Process the current item selected by the i index.
             int slot=-1; // Keep the slot local to the operation that uses it below.
             if(sense.IsBetter(f[i],eqF[0])) slot=0; // Use the predicate's outcome to decide whether to enter the guarded work.
-            else if(IsWorse(f[i],eqF[0],sense)&&sense.IsBetter(f[i],eqF[1])) slot=1;
-            else if(IsWorse(f[i],eqF[0],sense)&&IsWorse(f[i],eqF[1],sense)&&sense.IsBetter(f[i],eqF[2])) slot=2;
-            else if(IsWorse(f[i],eqF[0],sense)&&IsWorse(f[i],eqF[1],sense)&&IsWorse(f[i],eqF[2],sense)&&sense.IsBetter(f[i],eqF[3])) slot=3;
+            else if(IsWorse(f[i],eqF[0],sense)&&sense.IsBetter(f[i],eqF[1])) slot=1; // Store the updated value for later work in this operation.
+            else if(IsWorse(f[i],eqF[0],sense)&&IsWorse(f[i],eqF[1],sense)&&sense.IsBetter(f[i],eqF[2])) slot=2; // Store the updated value for later work in this operation.
+            else if(IsWorse(f[i],eqF[0],sense)&&IsWorse(f[i],eqF[1],sense)&&IsWorse(f[i],eqF[2],sense)&&sense.IsBetter(f[i],eqF[3])) slot=3; // Store the updated value for later work in this operation.
             if(slot<0) continue; // Enter this case when the value reaches the lower side of the comparison boundary.
             for(int q=3;q>slot;q--){eqF[q]=eqF[q-1];Array.Copy(eq[q-1],eq[q],eq[q].Length);} // Process the indexed range using q to select the current entry.
             eqF[slot]=f[i];Array.Copy(x[i],eq[slot],eq[slot].Length); // Store this step's value in the selected entry of eqF.
         } // Finish the current indexed update before advancing i.
     } // Finish the update before the next search step observes the resulting state.
-    private static bool IsWorse(double value,double reference,OptimizationSense sense)=>sense.IsBetter(reference,value);
-    private static double Best(ReadOnlySpan<double> f,OptimizationSense sense){double b=f[0];for(int i=1;i<f.Length;i++)if(sense.IsBetter(f[i],b))b=f[i];return b;}
+    private static bool IsWorse(double value,double reference,OptimizationSense sense)=>sense.IsBetter(reference,value); // Expose the result of is worse through the bool contract.
+    private static double Best(ReadOnlySpan<double> f,OptimizationSense sense){double b=f[0];for(int i=1;i<f.Length;i++)if(sense.IsBetter(f[i],b))b=f[i];return b;} // Keep this compact implementation of Best within its method scope.
     private static double[][] CreatePopulation(int n,int d){var x=new double[n][];for(int i=0;i<n;i++)x[i]=new double[d];return x;} // Construct the population consumed by the caller.
-    private static void RequireFinite(double v){if(!double.IsFinite(v))throw new InvalidOperationException("EO requires finite objective values.");}
+    private static void RequireFinite(double v){if(!double.IsFinite(v))throw new InvalidOperationException("EO requires finite objective values.");} // Keep this compact implementation of RequireFinite within its method scope.
 } // End the scope of the members that make up EquilibriumOptimizer.

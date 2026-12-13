@@ -13,7 +13,7 @@ namespace MetaheuristicsPlatform.Core; // Keep the following types in the Metahe
 /// <param name="ImprovementCount">Number of strict best-so-far improvements.</param>
 /// <param name="AlgorithmState">Optional algorithm-specific read-only state.</param>
 /// <param name="LastImprovementElapsed">Elapsed time at the last strict improvement.</param>
-public readonly record struct OptimizationState(
+public readonly record struct OptimizationState( // Keep the supplied values together in the OptimizationState record.
     long Iteration, // Number of completed iterations.
     long Evaluations, // Number of objective evaluations.
     TimeSpan Elapsed, // Elapsed wall-clock time.

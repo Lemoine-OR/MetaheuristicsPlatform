@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.Multiobjective.TwoArch2; // Keep the
 
 /// <summary>Implements Two_Arch2 for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous native multiobjective Pareto optimization</remarks>
-public sealed class TwoArch2Optimizer :
+public sealed class TwoArch2Optimizer : // Keep the state and operations for TwoArch2Optimizer together.
     IMultiobjectiveOptimizer<TwoArch2Parameters> // Provide the IMultiobjectiveOptimizer<TwoArch2Parameters> contract through this implementation.
 { // Keep the implementation and owned state for TwoArch2Optimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -210,7 +210,7 @@ public sealed class TwoArch2Optimizer :
                 Enumerable.Range(0, working.Count) // Use the result of First as the remove for subsequent work.
                     .OrderByDescending( // Read or invoke the order by descending member on the value produced above.
                         index => // Supply a callback that the enclosing operation invokes with its current input.
-                            MultiobjectiveAdvancedToolkit.RelativeObjectives(
+                            MultiobjectiveAdvancedToolkit.RelativeObjectives( // Supply the final input to RelativeObjectives before using its outcome.
                                 working[index], // Pass the selected entry from working to RelativeObjectives.
                                 ideal, // Supply ideal as input 2 to RelativeObjectives.
                                 senses) // Pass the directions for the objective coordinates to RelativeObjectives.
@@ -243,7 +243,7 @@ public sealed class TwoArch2Optimizer :
             return selected; // Pass the resulting selected back to the caller.
 
         while (selected.Count < size && // Recheck the continuation condition before performing another pass.
-               pool.Count > 0)
+               pool.Count > 0) // Finish the continuation test before attempting the next pass.
         { // Perform one pass while the loop condition still permits progress.
             int bestIndex = 0; // Keep the best index available while comparing subsequent candidates.
             double bestDistance = // Keep the best distance available while comparing subsequent candidates.
@@ -276,7 +276,7 @@ public sealed class TwoArch2Optimizer :
                     for (int objective = 0; // Process the indexed range using objective to select the current entry.
                          objective < direction.Length; // Keep this pass within the range ending at direction.Length.
                          objective++) // Advance the objective value after accounting for the current item.
-                        lp +=
+                        lp += // Accumulate this contribution in the lp.
                             Math.Pow( // Apply the specified exponent to the supplied base.
                                 Math.Abs( // Use the magnitude so the sign does not affect this quantity.
                                     direction[objective] - // Use this value as the starting value of the difference.

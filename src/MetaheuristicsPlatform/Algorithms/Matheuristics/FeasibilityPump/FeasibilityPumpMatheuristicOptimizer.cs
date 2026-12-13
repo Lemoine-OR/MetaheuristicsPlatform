@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.Matheuristics.FeasibilityPump; // Ke
 
 /// <summary>Implements Feasibility Pump for the platform.</summary>
 /// <remarks>Catalog applicability: Generic MIP feasibility search when the domain can solve relaxation projections and test integer feasibility.</remarks>
-public sealed class FeasibilityPumpMatheuristicOptimizer :
+public sealed class FeasibilityPumpMatheuristicOptimizer : // Keep the state and operations for FeasibilityPumpMatheuristicOptimizer together.
     IExactRepairMatheuristicOptimizer<FeasibilityPumpMatheuristicParameters> // Provide the IExactRepairMatheuristicOptimizer<FeasibilityPumpMatheuristicParameters> contract through this implementation.
 { // Keep the implementation and owned state for FeasibilityPumpMatheuristicOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -85,7 +85,7 @@ public sealed class FeasibilityPumpMatheuristicOptimizer :
 
         double[]? previousTarget = null; // Keep the previous target local to the operation that uses it below.
 
-        int iteration;
+        int iteration; // Reserve the local iteration for the value established below.
         for (iteration = 0; iteration < parameters.MaximumIterations; iteration++) // Index this pass using the configured iteration limit as its boundary.
         { // Enter the local work for Optimize.
             MatheuristicPoint rounded = // Keep the rounded local to the operation that uses it below.
@@ -93,7 +93,7 @@ public sealed class FeasibilityPumpMatheuristicOptimizer :
                     domain, // Supply domain as input 1 to RoundRelaxation.
                     relaxation); // Supply relaxation as input 2 to RoundRelaxation.
 
-            if (rounded.IsIntegerFeasible)
+            if (rounded.IsIntegerFeasible) // Use the completed condition to select whether this branch may proceed.
             { // Keep the work that depends on this condition within the guarded path.
                 if (ExactRepairToolkit.Better( // Use the predicate's outcome to decide whether to enter the guarded work.
                         rounded, // Supply rounded as input 1 to Better.
@@ -150,7 +150,7 @@ public sealed class FeasibilityPumpMatheuristicOptimizer :
             seed); // Pass the seed controlling the stochastic sequence to Result.
     } // End the run after its result or stopping path has been resolved.
 
-    private static ExactRepairRequest PumpStep(
+    private static ExactRepairRequest PumpStep( // Expose the result of pump step through the ExactRepairRequest contract.
         IReadOnlyList<double> target, // Use the target candidate index supplied by the caller.
         int nodeLimit) => // Use the caller's node limit to scope this operation.
         new() // Construct the target-typed value before applying the settings below.
@@ -160,7 +160,7 @@ public sealed class FeasibilityPumpMatheuristicOptimizer :
             NodeLimit = nodeLimit // Set the constructed object's node limit before using it.
         }; // Complete the initialized value before exposing it to subsequent work.
 
-    private static bool SameVector(
+    private static bool SameVector( // Expose the result of same vector through the bool contract.
         IReadOnlyList<double> left, // Receive the left through the IReadOnlyList<double> contract.
         IReadOnlyList<double> right) // Receive the right through the IReadOnlyList<double> contract.
     { // Prepare the local state needed to produce the result of SameVector.
@@ -174,7 +174,7 @@ public sealed class FeasibilityPumpMatheuristicOptimizer :
         return true; // Report the affirmative outcome for this path.
     } // End SameVector after resolving its result or failure path.
 
-    private static void PerturbBinaryTarget(
+    private static void PerturbBinaryTarget( // Perform perturb binary target using the supplied inputs.
         IExactRepairMatheuristicDomain domain, // Receive the domain through the IExactRepairMatheuristicDomain contract.
         double[] target, // Use the target candidate index supplied by the caller.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.

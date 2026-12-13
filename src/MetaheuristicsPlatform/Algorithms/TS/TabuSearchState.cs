@@ -3,7 +3,7 @@ namespace MetaheuristicsPlatform.Algorithms.TS; // Keep tabu search policies and
 /// <summary>
 /// Algorithm-specific counters exposed through the common OptimizationContext state.
 /// </summary>
-public readonly struct TabuSearchState
+public readonly struct TabuSearchState // Carry the values associated with TabuSearchState in a value type.
 { // Keep the implementation and owned state for TabuSearchState within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="currentObjective">Objective of the solution occupied at the checkpoint.</param>

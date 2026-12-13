@@ -4,9 +4,9 @@ using MetaheuristicsPlatform.Random; // Use the platform abstraction for control
 
 namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Advanced; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Multiobjective.Advanced namespace.
 
-internal static class MultiobjectiveAdvancedToolkit
+internal static class MultiobjectiveAdvancedToolkit // Keep the state and operations for MultiobjectiveAdvancedToolkit together.
 { // Keep the implementation and owned state for MultiobjectiveAdvancedToolkit within this type.
-    public static double[] NormalizeObjectives(
+    public static double[] NormalizeObjectives( // Expose the result of normalize objectives through the double[] contract.
         MoCandidate candidate, // Use the candidate solution supplied by the caller.
         IReadOnlyList<MoCandidate> population, // Use the parent population supplied by the caller.
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
@@ -43,7 +43,7 @@ internal static class MultiobjectiveAdvancedToolkit
         return result; // Pass the resulting result back to the caller.
     } // End NormalizeObjectives after resolving its result or failure path.
 
-    public static double ObjectiveDistance(
+    public static double ObjectiveDistance( // Expose the result of objective distance through the double contract.
         MoCandidate first, // Receive the first through the MoCandidate contract.
         MoCandidate second, // Receive the second through the MoCandidate contract.
         IReadOnlyList<MoCandidate> population, // Use the parent population supplied by the caller.
@@ -72,7 +72,7 @@ internal static class MultiobjectiveAdvancedToolkit
         return Math.Sqrt(sum); // Return the result produced by Sqrt directly to the caller.
     } // End ObjectiveDistance after resolving its result or failure path.
 
-    public static double DecisionDistance(
+    public static double DecisionDistance( // Expose the result of decision distance through the double contract.
         ReadOnlySpan<double> first, // Receive the first through the ReadOnlySpan<double> contract.
         ReadOnlySpan<double> second) // Receive the second through the ReadOnlySpan<double> contract.
     { // Prepare the local state needed to produce the result of DecisionDistance.
@@ -87,7 +87,7 @@ internal static class MultiobjectiveAdvancedToolkit
         return Math.Sqrt(sum); // Return the result produced by Sqrt directly to the caller.
     } // End DecisionDistance after resolving its result or failure path.
 
-    public static List<MoCandidate> Nondominated(
+    public static List<MoCandidate> Nondominated( // Expose the result of nondominated through the List<MoCandidate> contract.
         IReadOnlyList<MoCandidate> candidates, // Receive the candidates through the IReadOnlyList<MoCandidate> contract.
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
     { // Prepare the local state needed to produce the result of Nondominated.
@@ -119,7 +119,7 @@ internal static class MultiobjectiveAdvancedToolkit
         return result; // Pass the resulting result back to the caller.
     } // End Nondominated after resolving its result or failure path.
 
-    public static List<MoCandidate> TruncateByClustering(
+    public static List<MoCandidate> TruncateByClustering( // Expose the result of truncate by clustering through the List<MoCandidate> contract.
         IReadOnlyList<MoCandidate> candidates, // Receive the candidates through the IReadOnlyList<MoCandidate> contract.
         int size, // Receive the size through the int contract.
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
@@ -128,7 +128,7 @@ internal static class MultiobjectiveAdvancedToolkit
             candidates // Use the result of ToList as the clusters for subsequent work.
                 .Select( // Project each input entry to the form consumed by the next stage.
                     candidate => // Use the candidate solution supplied by the caller.
-                        new List<MoCandidate>
+                        new List<MoCandidate> // Complete the type arguments selected for List.
                         { // Supply the configuration values before the constructed object is used.
                             MultiobjectiveToolkit.Clone(candidate) // Capture a copy for use independently of subsequent updates.
                         }) // Finish supplying this expression's values before proceeding to its consumer.
@@ -178,9 +178,9 @@ internal static class MultiobjectiveAdvancedToolkit
                 cluster // Use the result of First as the representative for subsequent work.
                     .OrderBy( // Apply the stated ordering key to the sequence.
                         candidate => // Use the candidate solution supplied by the caller.
-                            cluster.Sum(
+                            cluster.Sum( // Supply the final input to Sum before using its outcome.
                                 other => // Supply a callback that the enclosing operation invokes with its current input.
-                                    MultiobjectiveAdvancedToolkit.ObjectiveDistance(
+                                    MultiobjectiveAdvancedToolkit.ObjectiveDistance( // Supply the final input to ObjectiveDistance before using its outcome.
                                         candidate, // Use the candidate solution as an input to the comparison.
                                         other, // Supply other as input 2 to ObjectiveDistance.
                                         candidates, // Supply candidates as input 3 to ObjectiveDistance.
@@ -195,7 +195,7 @@ internal static class MultiobjectiveAdvancedToolkit
         return representatives; // Pass the resulting representatives back to the caller.
     } // End TruncateByClustering after resolving its result or failure path.
 
-    public static List<MoCandidate> TruncateByNearestNeighbor(
+    public static List<MoCandidate> TruncateByNearestNeighbor( // Expose the result of truncate by nearest neighbor through the List<MoCandidate> contract.
         IReadOnlyList<MoCandidate> candidates, // Receive the candidates through the IReadOnlyList<MoCandidate> contract.
         int size, // Receive the size through the int contract.
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
@@ -246,7 +246,7 @@ internal static class MultiobjectiveAdvancedToolkit
         return working; // Pass the resulting working back to the caller.
     } // End TruncateByNearestNeighbor after resolving its result or failure path.
 
-    public static double VectorAngle(
+    public static double VectorAngle( // Expose the result of vector angle through the double contract.
         ReadOnlySpan<double> first, // Receive the first through the ReadOnlySpan<double> contract.
         ReadOnlySpan<double> second) // Receive the second through the ReadOnlySpan<double> contract.
     { // Prepare the local state needed to produce the result of VectorAngle.
@@ -277,7 +277,7 @@ internal static class MultiobjectiveAdvancedToolkit
         return Math.Acos(cosine); // Return the result produced by Acos directly to the caller.
     } // End VectorAngle after resolving its result or failure path.
 
-    public static double[] UnitDirection(
+    public static double[] UnitDirection( // Expose the result of unit direction through the double[] contract.
         MoCandidate candidate, // Use the candidate solution supplied by the caller.
         IReadOnlyList<MoCandidate> population, // Use the parent population supplied by the caller.
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
@@ -292,7 +292,7 @@ internal static class MultiobjectiveAdvancedToolkit
             Math.Sqrt( // Take the square root of the expression assembled below.
                 vector.Sum( // Use the value computed by Sum as an input to Sqrt.
                     value => // Supply a callback that the enclosing operation invokes with its current input.
-                        value * value));
+                        value * value)); // Finish establishing the local norm before using it below.
 
         if (norm <= 1e-15) // Enter this case when the value reaches the lower side of the comparison boundary.
             return vector; // Pass the resulting vector back to the caller.
@@ -303,7 +303,7 @@ internal static class MultiobjectiveAdvancedToolkit
         return vector; // Pass the resulting vector back to the caller.
     } // End UnitDirection after resolving its result or failure path.
 
-    public static int TournamentByFitness(
+    public static int TournamentByFitness( // Expose the result of tournament by fitness through the int contract.
         IReadOnlyList<MoCandidate> population, // Use the parent population supplied by the caller.
         IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         bool smallerIsBetter = true) // Receive the smaller is better through the bool contract.
@@ -330,7 +330,7 @@ internal static class MultiobjectiveAdvancedToolkit
         return a > b ? first : second; // Choose the caller-visible result according to the condition below.
     } // End TournamentByFitness after resolving its result or failure path.
 
-    public static double[] RandomWeights(
+    public static double[] RandomWeights( // Expose the result of random weights through the double[] contract.
         int objectives, // Use the objective coordinates supplied by the caller.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Prepare the local state needed to produce the result of RandomWeights.
@@ -361,7 +361,7 @@ internal static class MultiobjectiveAdvancedToolkit
         return weights; // Return the configured weight data to the caller.
     } // End RandomWeights after resolving its result or failure path.
 
-    public static double Pbi(
+    public static double Pbi( // Expose the result of pbi through the double contract.
         ReadOnlySpan<double> normalizedObjectives, // Receive the normalized objectives through the ReadOnlySpan<double> contract.
         ReadOnlySpan<double> direction, // Receive the direction through the ReadOnlySpan<double> contract.
         double theta) // Receive the theta through the double contract.
@@ -380,7 +380,7 @@ internal static class MultiobjectiveAdvancedToolkit
         double d1 = 0.0; // Keep the d1 local to the operation that uses it below.
 
         for (int i = 0; i < direction.Length; i++) // Visit each element of direction in index order.
-            d1 +=
+            d1 += // Accumulate this contribution in the d1.
                 normalizedObjectives[i] * // Use this value as a factor in the product.
                 direction[i] / // Use this value as a factor in the product.
                 norm; // Use this denominator to scale the numerator.
@@ -406,7 +406,7 @@ internal static class MultiobjectiveAdvancedToolkit
             Math.Sqrt(d2Squared); // Take the square root after computing the supplied expression.
     } // End Pbi after resolving its result or failure path.
 
-    public static double[] IdealPoint(
+    public static double[] IdealPoint( // Expose the result of ideal point through the double[] contract.
         IReadOnlyList<MoCandidate> population, // Use the parent population supplied by the caller.
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
     { // Prepare the local state needed to produce the result of IdealPoint.
@@ -430,7 +430,7 @@ internal static class MultiobjectiveAdvancedToolkit
         return ideal; // Pass the resulting ideal back to the caller.
     } // End IdealPoint after resolving its result or failure path.
 
-    public static double[] RelativeObjectives(
+    public static double[] RelativeObjectives( // Expose the result of relative objectives through the double[] contract.
         MoCandidate candidate, // Use the candidate solution supplied by the caller.
         ReadOnlySpan<double> ideal, // Receive the ideal through the ReadOnlySpan<double> contract.
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
@@ -452,7 +452,7 @@ internal static class MultiobjectiveAdvancedToolkit
         return result; // Pass the resulting result back to the caller.
     } // End RelativeObjectives after resolving its result or failure path.
 
-    public static double Determinant(double[,] matrix)
+    public static double Determinant(double[,] matrix) // Expose the result of determinant through the double contract.
     { // Prepare the local state needed to produce the result of Determinant.
         int n = matrix.GetLength(0); // Keep the n local to the operation that uses it below.
         double[,] work = // Keep the work local to the operation that uses it below.
@@ -483,7 +483,7 @@ internal static class MultiobjectiveAdvancedToolkit
                         work[pivot, j]; // Read the selected indexed value into the selected buffer entry.
 
                     work[pivot, j] = // Store this step's value in the selected entry of work.
-                        temporary;
+                        temporary; // Store the updated value for later work in this operation.
                 } // Finish the current indexed update before advancing j.
 
                 determinant = // Set the determinant for later work on this path.
@@ -511,7 +511,7 @@ internal static class MultiobjectiveAdvancedToolkit
         return determinant; // Pass the resulting determinant back to the caller.
     } // End Determinant after resolving its result or failure path.
 
-    public static double[,] Cholesky(double[,] matrix)
+    public static double[,] Cholesky(double[,] matrix) // Expose the result of cholesky through the double[,] contract.
     { // Prepare the local state needed to produce the result of Cholesky.
         int n = matrix.GetLength(0); // Keep the n local to the operation that uses it below.
         double[,] lower = new double[n, n]; // Allocate storage for the lower bound before filling its entries.
@@ -546,7 +546,7 @@ internal static class MultiobjectiveAdvancedToolkit
         return lower; // Return the lower bound to the caller.
     } // End Cholesky after resolving its result or failure path.
 
-    public static double NextGaussian(IRandomSource random)
+    public static double NextGaussian(IRandomSource random) // Expose the result of next gaussian through the double contract.
     { // Prepare the local state needed to produce the result of NextGaussian.
         double u1 = // Keep the u1 local to the operation that uses it below.
             Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
@@ -566,7 +566,7 @@ internal static class MultiobjectiveAdvancedToolkit
                 u2); // Use this value as a factor in the product.
     } // End NextGaussian after resolving its result or failure path.
 
-    private static double AverageClusterDistance(
+    private static double AverageClusterDistance( // Expose the result of average cluster distance through the double contract.
         IReadOnlyList<MoCandidate> first, // Receive the first through the IReadOnlyList<MoCandidate> contract.
         IReadOnlyList<MoCandidate> second, // Receive the second through the IReadOnlyList<MoCandidate> contract.
         IReadOnlyList<MoCandidate> population, // Use the parent population supplied by the caller.
@@ -594,7 +594,7 @@ internal static class MultiobjectiveAdvancedToolkit
                 1); // Compare against this second value before choosing the max.
     } // End AverageClusterDistance after resolving its result or failure path.
 
-    private static bool LexicographicallySmaller(
+    private static bool LexicographicallySmaller( // Expose the result of lexicographically smaller through the bool contract.
         IReadOnlyList<double> first, // Receive the first through the IReadOnlyList<double> contract.
         IReadOnlyList<double> second) // Receive the second through the IReadOnlyList<double> contract.
     { // Prepare the local state needed to produce the result of LexicographicallySmaller.

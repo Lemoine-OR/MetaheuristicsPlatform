@@ -6,7 +6,7 @@ namespace MetaheuristicsPlatform.Algorithms.HarmonySearch; // Group the methods 
 /// Parameters of Self-Adaptive Global-best Harmony Search (SGHS)
 /// following Pan, Suganthan, Tasgetiren and Liang (2010).
 /// </summary>
-public sealed class SelfAdaptiveGlobalBestHarmonySearchParameters :
+public sealed class SelfAdaptiveGlobalBestHarmonySearchParameters : // Keep the state and operations for SelfAdaptiveGlobalBestHarmonySearchParameters together.
     IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through this implementation.
 { // Keep the implementation and owned state for SelfAdaptiveGlobalBestHarmonySearchParameters within this type.
     /// <summary>The lower bound for the sampled memory consideration rate.</summary>
@@ -89,7 +89,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchParameters :
             nameof(InitialMeanPitchAdjustmentRate)); // Use the value computed by nameof as an input to ValidateInRange.
 
         if (!double.IsFinite(MinimumPitchAdjustmentBandwidth) || // Reject the invalid input or state before the remaining operation can use it.
-            MinimumPitchAdjustmentBandwidth <= 0.0)
+            MinimumPitchAdjustmentBandwidth <= 0.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(MinimumPitchAdjustmentBandwidth), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
@@ -98,7 +98,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchParameters :
         } // Keep the validation failure inside the guard condition.
 
         if (!double.IsFinite(MaximumPitchAdjustmentBandwidthFractionOfRange) || // Reject the invalid input or state before the remaining operation can use it.
-            MaximumPitchAdjustmentBandwidthFractionOfRange <= 0.0)
+            MaximumPitchAdjustmentBandwidthFractionOfRange <= 0.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(MaximumPitchAdjustmentBandwidthFractionOfRange), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
@@ -121,16 +121,16 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchParameters :
         Validate(); // Check the preconditions enforced by Validate before continuing.
 
         if (generation < 1 || // Reject the invalid input or state before the remaining operation can use it.
-            generation > MaximumImprovisations)
+            generation > MaximumImprovisations) // Allow this final alternative to satisfy the branch condition.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(generation), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
                 generation, // Pass the current generation index to ArgumentOutOfRangeException.
-                $"Generation must be in [1,{MaximumImprovisations}].");
+                $"Generation must be in [1,{MaximumImprovisations}]."); // Report the diagnostic that identifies why this path cannot proceed.
         } // Continue into the operation only when the guard permits it.
 
         if (!double.IsFinite(coordinateSpan) || // Reject the invalid input or state before the remaining operation can use it.
-            coordinateSpan <= 0.0)
+            coordinateSpan <= 0.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(coordinateSpan), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
@@ -170,13 +170,13 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchParameters :
         string parameterName) // Receive the parameter name through the string contract.
     { // Check the preconditions handled by ValidateInRange.
         if (!double.IsFinite(value) || // Reject the invalid input or state before the remaining operation can use it.
-            value < minimum ||
-            value > maximum)
+            value < minimum || // Allow this condition as an alternative to the preceding predicate.
+            value > maximum) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 parameterName, // Supply parameterName as input 1 to ArgumentOutOfRangeException.
                 value, // Supply value as input 2 to ArgumentOutOfRangeException.
-                $"Value must be finite and in [{minimum},{maximum}].");
+                $"Value must be finite and in [{minimum},{maximum}]."); // Report the diagnostic that identifies why this path cannot proceed.
         } // Keep the validation failure inside the guard condition.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up SelfAdaptiveGlobalBestHarmonySearchParameters.

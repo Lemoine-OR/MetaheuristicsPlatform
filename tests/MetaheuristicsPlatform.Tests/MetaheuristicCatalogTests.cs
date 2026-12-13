@@ -31,19 +31,19 @@ public sealed class MetaheuristicCatalogTests // Group the scenarios that exerci
         Assert.Contains( // Require the collection or text to contain the expected evidence.
             MetaheuristicCatalog.All, // Supply the value or collection used by this containment assertion.
             static entry => // Supply a callback that the enclosing operation invokes with its current input.
-                entry.Id ==
+                entry.Id == // Evaluate the comparison used by this decision.
                 MetaheuristicAlgorithmIds.ParticleSwarm); // Compare the preceding value against this reference.
 
         Assert.Contains( // Require the collection or text to contain the expected evidence.
             MetaheuristicCatalog.All, // Supply the value or collection used by this containment assertion.
             static entry => // Supply a callback that the enclosing operation invokes with its current input.
-                entry.Id ==
+                entry.Id == // Evaluate the comparison used by this decision.
                 MetaheuristicAlgorithmIds.DifferentialEvolution); // Compare the preceding value against this reference.
 
         Assert.Contains( // Require the collection or text to contain the expected evidence.
             MetaheuristicCatalog.All, // Supply the value or collection used by this containment assertion.
             static entry => // Supply a callback that the enclosing operation invokes with its current input.
-                entry.Id ==
+                entry.Id == // Evaluate the comparison used by this decision.
                 MetaheuristicAlgorithmIds.SimulatedAnnealing); // Compare the preceding value against this reference.
     } // End the scenario after all assertions have been evaluated.
 
@@ -53,7 +53,7 @@ public sealed class MetaheuristicCatalogTests // Group the scenarios that exerci
         MetaheuristicFactory.Register( // Perform the register operation before continuing with this path.
             MetaheuristicAlgorithmIds.SimulatedAnnealing, // Use MetaheuristicAlgorithmIds's simulated annealing as an input to Register.
             static () => // Supply a callback that the enclosing operation invokes with its current input.
-                new DummyAlgorithm(),
+                new DummyAlgorithm(), // Supply the final input to Register before using its outcome.
             replace: true); // Set the replace input explicitly for Register.
 
         DummyAlgorithm algorithm = // Keep the algorithm local to the operation that uses it below.
@@ -64,7 +64,7 @@ public sealed class MetaheuristicCatalogTests // Group the scenarios that exerci
             algorithm); // Supply algorithm as input 1 to NotNull.
     } // End the scenario after all assertions have been evaluated.
 
-    private sealed class DummyAlgorithm
+    private sealed class DummyAlgorithm // Keep the fixture inputs and operations supplied by DummyAlgorithm together.
     { // Keep scenario setup and checks for DummyAlgorithm together.
     } // End the fixture scope for DummyAlgorithm.
 } // End the fixture scope for MetaheuristicCatalogTests.

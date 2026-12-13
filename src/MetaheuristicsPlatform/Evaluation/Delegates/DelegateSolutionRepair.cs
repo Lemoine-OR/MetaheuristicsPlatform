@@ -2,7 +2,7 @@ namespace MetaheuristicsPlatform.Evaluation.Delegates; // Keep the following typ
 
 /// <summary>Adapts a caller&apos;s repair operation to the evaluation pipeline.</summary>
 /// <typeparam name="TSolution">Solution representation used by the search.</typeparam>
-public sealed class DelegateSolutionRepair<TSolution> :
+public sealed class DelegateSolutionRepair<TSolution> : // Keep the state and operations for DelegateSolutionRepair together.
     ISolutionRepair<TSolution> // Provide the ISolutionRepair<TSolution> contract through this implementation.
 { // Keep the implementation and owned state for DelegateSolutionRepair within this type.
     private readonly SolutionMutationDelegate<TSolution>? _byValueRepair; // Keep the by value repair as state owned by this type.
@@ -47,7 +47,7 @@ public sealed class DelegateSolutionRepair<TSolution> :
         ref TSolution solution, // Solution passed to the operation.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     { // Apply the proposed operation to the supplied candidate or state.
-        if (_byRefRepair is not null)
+        if (_byRefRepair is not null) // Use the completed condition to select whether this branch may proceed.
         { // Use the optional input only after verifying that it was supplied.
             return _byRefRepair( // Return the result of the operation configured by the following arguments.
                 ref solution, // Pass the solution representation to the update or repair operation.
@@ -55,7 +55,7 @@ public sealed class DelegateSolutionRepair<TSolution> :
         } // Rejoin the common path after processing the available optional input.
 
         return _byValueRepair!( // Return the result of the operation configured by the following arguments.
-            solution,
+            solution, // Complete the nested call or constructor before passing its value to the enclosing operation.
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
     } // End the update before the surrounding search consumes the resulting state.
 } // End the scope of the members that make up DelegateSolutionRepair.

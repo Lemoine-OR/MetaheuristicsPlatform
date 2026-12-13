@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.ReferenceGrade; // Keep the following types in 
 /// <param name="StableId">Stable catalog identifier associated with the entry.</param>
 /// <param name="PrimaryIdentifier">Primary scientific identifier recorded for the entry.</param>
 /// <param name="Citation">Bibliographic citation stored in the locked entry.</param>
-public sealed record LockedScientificReference(
+public sealed record LockedScientificReference( // Keep the supplied values together in the LockedScientificReference record.
     string StableId, // Stable catalog identifier associated with the entry.
     string PrimaryIdentifier, // Primary scientific identifier recorded for the entry.
     string Citation); // Bibliographic citation stored in the locked entry.
@@ -19,7 +19,7 @@ public static class ScientificReferenceIntegrity // Normalizes and checks the id
     private static readonly Regex DoiPattern = // Keep the doi pattern as state owned by this type.
         new( // Construct the value used for doi pattern before invoking its consumers.
             @"^10\.\d{4,9}/\S+$", // Use this fixed value in constructor argument 1.
-            RegexOptions.CultureInvariant | RegexOptions.Compiled);
+            RegexOptions.CultureInvariant | RegexOptions.Compiled); // Retain the doi pattern within the owning type.
 
     /// <summary>Normalizes a DOI for comparison and reference validation.</summary>
     /// <param name="value">Value supplied to the operation.</param>
@@ -36,7 +36,7 @@ public static class ScientificReferenceIntegrity // Normalizes and checks the id
             normalized, // Supply normalized as input 1 to Replace.
             @"^(https?://(dx\.)?doi\.org/|doi:\s*)", // Supply the literal text used by Replace on this path.
             string.Empty, // Read the empty value for Replace.
-            RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+            RegexOptions.IgnoreCase | RegexOptions.CultureInvariant); // Store the updated value for later work in this operation.
 
         normalized = normalized.ToLowerInvariant(); // Replace the normalized with the value returned by ToLowerInvariant.
         if (!DoiPattern.IsMatch(normalized)) // Reject the invalid input or state before the remaining operation can use it.
@@ -60,16 +60,16 @@ public static class ScientificReferenceIntegrity // Normalizes and checks the id
                 nameof(references)); // Use the value computed by nameof as an input to ArgumentException.
 
         if (items.Any(x => // Reject the invalid input or state before the remaining operation can use it.
-                string.IsNullOrWhiteSpace(x.StableId) ||
+                string.IsNullOrWhiteSpace(x.StableId) || // Allow this condition as an alternative to the preceding predicate.
                 string.IsNullOrWhiteSpace(x.Citation))) // Allow this alternative condition to satisfy the check.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Scientific reference identity fields must not be empty."); // Supply this fixed value at argument 1 of ArgumentException.
 
         string[] canonical = items // Keep the canonical local to the operation that uses it below.
             .Select(x => new // Project each input entry to the form consumed by the next stage.
-            {
-                x.StableId,
-                Doi = NormalizeDoi(x.PrimaryIdentifier),
+            { // Collect the related values in one object for the operation that consumes them.
+                x.StableId, // Collect the related values in one object for the operation that consumes them.
+                Doi = NormalizeDoi(x.PrimaryIdentifier), // Collect the related values in one object for the operation that consumes them.
                 x.Citation
             }) // Finish supplying this expression's values before proceeding to its consumer.
             .OrderBy(x => x.StableId, StringComparer.Ordinal) // Apply the stated ordering key to the sequence.

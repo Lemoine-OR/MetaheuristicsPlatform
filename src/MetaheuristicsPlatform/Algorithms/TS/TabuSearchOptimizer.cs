@@ -23,7 +23,7 @@ namespace MetaheuristicsPlatform.Algorithms.TS; // Keep tabu search policies and
 ///
 /// Scientific basis: Glover (1986), Glover (1989), Glover (1990), and Glover &amp; Laguna (1997).
 /// </remarks>
-public sealed class TabuSearchOptimizer<
+public sealed class TabuSearchOptimizer< // Keep the state and operations for TabuSearchOptimizer together.
     TSolution, // Keep the implementation generic over TSolution.
     TMove, // Keep the implementation generic over TMove.
     TUndo, // Keep the implementation generic over TUndo.
@@ -384,7 +384,7 @@ public sealed class TabuSearchOptimizer<
             { // Enter the replacement path only for a better objective under the configured sense.
                 improvingMoves++; // Advance the improving moves after processing the current value.
             } // Keep the improvement update within the successful comparison branch.
-            else if (problem.Sense.IsBetter(previousObjective, currentObjective))
+            else if (problem.Sense.IsBetter(previousObjective, currentObjective)) // Use the completed condition to select whether this branch may proceed.
             { // Enter the replacement path only for a better objective under the configured sense.
                 worseningMoves++; // Advance the worsening moves after processing the current value.
             } // Keep the improvement update within the successful comparison branch.
@@ -449,7 +449,7 @@ public sealed class TabuSearchOptimizer<
         } // Return to the condition before attempting another pass.
     } // End the run after its result or stopping path has been resolved.
 
-    private double EvaluateCandidateObjective(
+    private double EvaluateCandidateObjective( // Expose the result of evaluate candidate objective through the double contract.
         IOptimizationProblem<TSolution> problem, // Use the problem definition supplied by the caller.
         ref TSolution solution, // Allow this operation to update the caller's incumbent solution reference or value.
         double currentObjective, // Receive the objective already associated with the incumbent solution.

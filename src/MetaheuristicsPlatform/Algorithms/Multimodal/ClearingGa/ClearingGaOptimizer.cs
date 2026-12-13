@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.Multimodal.ClearingGa; // Keep the f
 
 /// <summary>Implements Clearing Genetic Algorithm for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous multimodal optimization</remarks>
-public sealed class ClearingGaOptimizer :
+public sealed class ClearingGaOptimizer : // Keep the state and operations for ClearingGaOptimizer together.
     IMultimodalOptimizer<ClearingGaParameters> // Provide the IMultimodalOptimizer<ClearingGaParameters> contract through this implementation.
 { // Keep the implementation and owned state for ClearingGaOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -130,7 +130,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         seed); // Pass the seed controlling the stochastic sequence to MultimodalOptimizationResult.
 } // End the run after its result or stopping path has been resolved.
 
-    private static List<MultimodalCandidate> ApplyClearing(
+    private static List<MultimodalCandidate> ApplyClearing( // Expose the result of apply clearing through the List<MultimodalCandidate> contract.
         IEnumerable<MultimodalCandidate> candidates, // Receive the candidates through the IEnumerable<MultimodalCandidate> contract.
         int populationSize, // Use the number of active candidates rather than the allocated population capacity.
         double nicheRadius, // Receive the niche radius through the double contract.
@@ -140,7 +140,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         List<MultimodalCandidate> ordered = // Keep the ordered local to the operation that uses it below.
             candidates // Use the result of ToList as the ordered for subsequent work.
                 .OrderBy(candidate => // Apply the stated ordering key to the sequence.
-                    MultimodalToolkit.Key(
+                    MultimodalToolkit.Key( // Supply the final input to Key before using its outcome.
                         candidate.Objective, // Use candidate's objective as an input to Key.
                         sense)) // Pass the objective direction to Key.
                 .ToList(); // Materialize the sequence for stable indexed access or local changes.
@@ -150,14 +150,14 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
 
         for (int i = 0; i < ordered.Count; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
-            if (ordered[i].Cleared)
+            if (ordered[i].Cleared) // Use the completed condition to select whether this branch may proceed.
                 continue; // Leave this entry out of the remaining work for the current pass.
 
             int winners = 1; // Keep the winners local to the operation that uses it below.
 
             for (int j = i + 1; j < ordered.Count; j++) // Process the indexed range using j to select the current entry.
             { // Process the current item selected by the j index.
-                if (ordered[j].Cleared)
+                if (ordered[j].Cleared) // Use the completed condition to select whether this branch may proceed.
                     continue; // Leave this entry out of the remaining work for the current pass.
 
                 if (MultimodalToolkit.Distance( // Enter this case when the value reaches the upper side of the comparison boundary.
@@ -180,7 +180,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         return ordered // Return the result produced by ToList directly to the caller.
             .OrderBy(candidate => candidate.Cleared ? 1 : 0) // Apply the stated ordering key to the sequence.
             .ThenBy(candidate => // Apply the stated ordering key to the sequence.
-                MultimodalToolkit.Key(
+                MultimodalToolkit.Key( // Supply the final input to Key before using its outcome.
                     candidate.Objective, // Use candidate's objective as an input to Key.
                     sense)) // Pass the objective direction to Key.
             .Take(populationSize) // Restrict the sequence to the requested number of leading entries.

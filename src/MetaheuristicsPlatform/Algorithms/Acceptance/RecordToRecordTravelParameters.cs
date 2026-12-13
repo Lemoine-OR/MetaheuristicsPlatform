@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.Acceptance; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Acceptance namespace.
 
 /// <summary>Defines the settings passed to the Record To Record Travel implementation.</summary>
-public sealed class RecordToRecordTravelParameters : IMetaheuristicParameters
+public sealed class RecordToRecordTravelParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through RecordToRecordTravelParameters.
 { // Keep the implementation and owned state for RecordToRecordTravelParameters within this type.
     /// <summary>Gets the configured deviation for the search.</summary>
     /// <remarks>The property initializer supplies <c>1.0</c>.</remarks>

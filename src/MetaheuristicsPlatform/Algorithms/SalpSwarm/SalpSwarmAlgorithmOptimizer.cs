@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.SalpSwarm; // Keep the following typ
 
 /// <summary>Implements Salp Swarm Algorithm for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous derivative-free optimization with food-directed leaders and chain-following salps</remarks>
-public sealed class SalpSwarmAlgorithmOptimizer :
+public sealed class SalpSwarmAlgorithmOptimizer : // Keep the state and operations for SalpSwarmAlgorithmOptimizer together.
     IMetaheuristic<double[], SalpSwarmAlgorithmParameters> // Provide the IMetaheuristic<double[], SalpSwarmAlgorithmParameters> contract through this implementation.
 { // Keep the implementation and owned state for SalpSwarmAlgorithmOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -143,9 +143,9 @@ public sealed class SalpSwarmAlgorithmOptimizer :
                         double displacement = // Keep the displacement local to the operation that uses it below.
                             c1 * // Use this value as a factor in the product.
                             ( // Use this value as a factor in the product.
-                                (upperBounds[d] - lowerBounds[d]) * c2 +
+                                (upperBounds[d] - lowerBounds[d]) * c2 + // Include this term in the result computed by the surrounding expression.
                                 lowerBounds[d] // Include this value in the accumulated sum.
-                            );
+                            ); // Finish establishing the local displacement before using it below.
 
                         salps[i][d] = // Store this step's value in the selected entry of salps[i].
                             c3 < 0.5 // Select the next selected buffer entry through the condition below.
@@ -162,7 +162,7 @@ public sealed class SalpSwarmAlgorithmOptimizer :
                             ( // Use this value as a factor in the product.
                                 salps[i][d] + // Include this value in the accumulated sum.
                                 salps[i - 1][d] // Include this value in the accumulated sum.
-                            );
+                            ); // Store the updated value for later work in this operation.
                     } // Finish the current indexed update before advancing d.
                 } // Finish the alternative path before continuing.
             } // Finish the current indexed update before advancing i.

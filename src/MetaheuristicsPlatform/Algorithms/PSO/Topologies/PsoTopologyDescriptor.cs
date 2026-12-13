@@ -5,7 +5,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies; // Keep the followin
 /// <summary>
 /// Scientific and structural metadata for a PSO communication topology.
 /// </summary>
-public sealed record PsoTopologyDescriptor
+public sealed record PsoTopologyDescriptor // Group the inputs or result fields represented by PsoTopologyDescriptor.
 { // Keep the implementation and owned state for PsoTopologyDescriptor within this type.
     /// <summary>Identifier exposed by the component for lookup and reporting.</summary>
     public required string Id { get; init; } // Identifier exposed by the component for lookup and reporting.
@@ -23,5 +23,5 @@ public sealed record PsoTopologyDescriptor
     public string? Notes { get; init; } // Optional notes on the implementation and its relationship to the published method.
     /// <summary>Scientific references associated with the component.</summary>
     public IReadOnlyList<ScientificReference> References { get; init; } = // Expose the references through this member.
-        Array.Empty<ScientificReference>();
+        Array.Empty<ScientificReference>(); // Expose the references through the property's declared accessors.
 } // End the scope of the members that make up PsoTopologyDescriptor.

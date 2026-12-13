@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.Firefly; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Firefly namespace.
 
 /// <summary>Parameters of the canonical continuous Firefly Algorithm.</summary>
-public sealed class FireflyParameters : IMetaheuristicParameters
+public sealed class FireflyParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through FireflyParameters.
 { // Keep the implementation and owned state for FireflyParameters within this type.
     /// <summary>Number of fireflies in the population.</summary>
     public int PopulationSize { get; init; } = 20; // Number of fireflies in the population.
@@ -37,19 +37,19 @@ public sealed class FireflyParameters : IMetaheuristicParameters
         } // Continue into the operation only when the guard permits it.
 
         if (!double.IsFinite(BaseAttractiveness) || // Reject the invalid input or state before the remaining operation can use it.
-            BaseAttractiveness < 0.0)
+            BaseAttractiveness < 0.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException(nameof(BaseAttractiveness)); // Stop this path and report the exception instead of returning a partial result.
         } // Keep the validation failure inside the guard condition.
 
         if (!double.IsFinite(LightAbsorptionCoefficient) || // Reject the invalid input or state before the remaining operation can use it.
-            LightAbsorptionCoefficient < 0.0)
+            LightAbsorptionCoefficient < 0.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException(nameof(LightAbsorptionCoefficient)); // Stop this path and report the exception instead of returning a partial result.
         } // Keep the validation failure inside the guard condition.
 
         if (!double.IsFinite(RandomizationAmplitude) || // Reject the invalid input or state before the remaining operation can use it.
-            RandomizationAmplitude < 0.0)
+            RandomizationAmplitude < 0.0) // Allow this final alternative to satisfy the branch condition.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException(nameof(RandomizationAmplitude)); // Stop this path and report the exception instead of returning a partial result.
         } // Keep the validation failure inside the guard condition.

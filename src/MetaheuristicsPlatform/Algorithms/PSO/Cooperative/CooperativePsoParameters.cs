@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.PSO.Cooperative; // Keep the following types in the MetaheuristicsPlatform.Algorithms.PSO.Cooperative namespace.
 
 /// <summary>Defines the settings passed to the Cooperative Pso implementation.</summary>
-public sealed class CooperativePsoParameters : IMetaheuristicParameters
+public sealed class CooperativePsoParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through CooperativePsoParameters.
 { // Keep the implementation and owned state for CooperativePsoParameters within this type.
     /// <summary>Gets the configured subswarm count for the search.</summary>
     /// <remarks>The property initializer supplies <c>6</c>.</remarks>
@@ -34,7 +34,7 @@ public sealed class CooperativePsoParameters : IMetaheuristicParameters
         RequireFiniteNonNegative(InitialVelocityRangeFraction, nameof(InitialVelocityRangeFraction)); // Enforce the constraint checked by RequireFiniteNonNegative before using the value below.
     } // Return normally once the applicable validation checks have passed.
 
-    private static void RequireFiniteNonNegative(double value, string name)
+    private static void RequireFiniteNonNegative(double value, string name) // Perform require finite non negative using the supplied inputs.
     { // Limit intermediate state for RequireFiniteNonNegative to the current operation.
         if (!double.IsFinite(value) || value < 0.0) // Reject the invalid input or state before the remaining operation can use it.
             throw new ArgumentOutOfRangeException(name); // Stop this path and report the exception instead of returning a partial result.

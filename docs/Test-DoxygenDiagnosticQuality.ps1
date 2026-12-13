@@ -49,13 +49,13 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     'GRAPHICAL_HIERARCHY', # Keep this text entry in the order expected by its consumer.
     'DOT_GRAPH_MAX_NODES', # Keep this text entry in the order expected by its consumer.
     'MAX_DOT_GRAPH_DEPTH' # Keep this text entry in the order expected by its consumer.
-)) {
+)) { # Finish establishing the input list before visiting its entries.
     if (-not $doxyfile.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Doxygen quality validation: Doxyfile is missing '$marker'." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
-foreach ($graphPolicyMarker in @(
+foreach ($graphPolicyMarker in @( # Gather the selected values as an array, even when there are zero or one results.
     'CLASS_GRAPH            = BUILTIN', # Keep this text entry in the order expected by its consumer.
     'COLLABORATION_GRAPH    = NO', # Keep this text entry in the order expected by its consumer.
     'GROUP_GRAPHS           = NO', # Keep this text entry in the order expected by its consumer.
@@ -90,7 +90,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     'required\s+', # Keep this text entry in the order expected by its consumer.
     'init\s*;', # Keep this text entry in the order expected by its consumer.
     'GuidedDescentResult' # Keep this text entry in the order expected by its consumer.
-)) {
+)) { # Finish establishing the input list before visiting its entries.
     if (-not $filter.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Doxygen quality validation: C# compatibility filter is missing '$marker'." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
@@ -103,7 +103,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     'doxygen-build.log', # Keep this text entry in the order expected by its consumer.
     'Doxygen emitted diagnostics', # Keep this text entry in the order expected by its consumer.
     '(?i)(^|:\s)(warning|error):' # Keep this text entry in the order expected by its consumer.
-)) {
+)) { # Finish establishing the input list before visiting its entries.
     if (-not $build.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Doxygen quality validation: documentation build is missing '$marker'." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
@@ -140,16 +140,16 @@ foreach ($file in $markdownFiles) { # Process the current file before advancing 
             $file.FullName, # Pass this argument to ReadAllText as part of the current transformation.
             [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 
-    if ($bareDisplayOpen.IsMatch($text) -or
+    if ($bareDisplayOpen.IsMatch($text) -or # Apply the following work only when this condition is satisfied.
         $bareDisplayClose.IsMatch($text)) { # Run the IsMatch operation using the supplied arguments.
         throw ( # Stop before proceeding with invalid or incomplete inputs.
-            "Doxygen quality validation: legacy display-math delimiter remains in '{0}'." -f
+            "Doxygen quality validation: legacy display-math delimiter remains in '{0}'." -f # Fill the placeholders using the values supplied on the following lines.
             $file.FullName)
     } # Continue only if this validation guard passes.
 
     if ($legacyInline.IsMatch($text)) { # Check the stated validation precondition.
         throw ( # Stop before proceeding with invalid or incomplete inputs.
-            "Doxygen quality validation: legacy inline-math delimiter remains in '{0}'." -f
+            "Doxygen quality validation: legacy inline-math delimiter remains in '{0}'." -f # Fill the placeholders using the values supplied on the following lines.
             $file.FullName)
     } # Continue only if this validation guard passes.
 } # Complete the work for the current file before moving to the next item.

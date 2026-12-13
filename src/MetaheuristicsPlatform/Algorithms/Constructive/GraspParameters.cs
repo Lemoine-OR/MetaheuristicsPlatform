@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.Constructive; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Constructive namespace.
 
 /// <summary>Parameters for canonical GRASP.</summary>
-public sealed class GraspParameters : IMetaheuristicParameters
+public sealed class GraspParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through GraspParameters.
 { // Keep the implementation and owned state for GraspParameters within this type.
     /// <summary>
     /// Maximum number of complete construction + local-search GRASP iterations.

@@ -57,7 +57,7 @@ public sealed class JadeArchiveTests // Group the scenarios that exercise this f
                 random); // Pass the caller's random stream to Add.
 
             Assert.True( // Require the predicate below to hold for the resulting state.
-                archive.Count <= 3);
+                archive.Count <= 3); // Apply True at this point before continuing.
         } // Finish the current indexed update before advancing i.
     } // End the scenario after all assertions have been evaluated.
 } // End the fixture scope for JadeArchiveTests.

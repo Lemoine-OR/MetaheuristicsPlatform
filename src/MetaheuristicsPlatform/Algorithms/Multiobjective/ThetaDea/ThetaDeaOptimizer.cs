@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Algorithms.Multiobjective.ThetaDea; // Keep the
 
 /// <summary>Implements Theta-Dominance Evolutionary Algorithm for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous native multiobjective Pareto optimization</remarks>
-public sealed class ThetaDeaOptimizer :
+public sealed class ThetaDeaOptimizer : // Keep the state and operations for ThetaDeaOptimizer together.
     IMultiobjectiveOptimizer<ThetaDeaParameters> // Provide the IMultiobjectiveOptimizer<ThetaDeaParameters> contract through this implementation.
 { // Keep the implementation and owned state for ThetaDeaOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -152,7 +152,7 @@ public sealed class ThetaDeaOptimizer :
             seed); // Pass the seed controlling the stochastic sequence to MultiobjectiveOptimizationResult.
     } // End the run after its result or stopping path has been resolved.
 
-    private static void AssignThetaFitness(
+    private static void AssignThetaFitness( // Perform assign theta fitness using the supplied inputs.
         IReadOnlyList<MoCandidate> candidates, // Receive the candidates through the IReadOnlyList<MoCandidate> contract.
         double[][] references, // Receive the references through the double[][] contract.
         double theta, // Receive the theta through the double contract.
@@ -162,7 +162,7 @@ public sealed class ThetaDeaOptimizer :
             candidates // Use the result of ToArray as the normalized for subsequent work.
                 .Select( // Project each input entry to the form consumed by the next stage.
                     candidate => // Use the candidate solution supplied by the caller.
-                        MultiobjectiveAdvancedToolkit.NormalizeObjectives(
+                        MultiobjectiveAdvancedToolkit.NormalizeObjectives( // Supply the final input to NormalizeObjectives before using its outcome.
                             candidate, // Pass the candidate solution to NormalizeObjectives.
                             candidates, // Supply candidates as input 2 to NormalizeObjectives.
                             senses)) // Pass the directions for the objective coordinates to NormalizeObjectives.
@@ -200,7 +200,7 @@ public sealed class ThetaDeaOptimizer :
             int rank = 0; // Keep the rank local to the operation that uses it below.
 
             foreach (int index in // Process each index from the supplied sequence.
-                cluster.OrderBy(
+                cluster.OrderBy( // Supply the final input to OrderBy before using its outcome.
                     value => pbi[value])) // Provide the callback that supplies this argument's behavior when invoked.
             { // Handle the current index from the input sequence.
                 candidates[index].Fitness = // Update the fitness on the existing instance.

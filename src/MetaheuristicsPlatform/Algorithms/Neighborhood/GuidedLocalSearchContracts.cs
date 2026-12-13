@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.Neighborhood; // Keep the following 
 /// Allocation-free cursor over the active Guided Local Search features of one solution.
 /// Active features must be unique within one enumeration.
 /// </summary>
-public interface IGuidedLocalSearchFeatureEnumerator<TFeature>
+public interface IGuidedLocalSearchFeatureEnumerator<TFeature> // Define the contract that implementations of IGuidedLocalSearchFeatureEnumerator must supply.
 { // Keep the implementation and owned state for IGuidedLocalSearchFeatureEnumerator within this type.
     /// <summary>Moves to the next active feature.</summary>
     bool MoveNext(out TFeature feature); // Moves to the next active feature.
@@ -14,7 +14,7 @@ public interface IGuidedLocalSearchFeatureEnumerator<TFeature>
 /// Domain-owned feature model used by Guided Local Search.
 /// A feature is active when returned by <see cref="GetEnumerator"/> for the current solution.
 /// </summary>
-public interface IGuidedLocalSearchFeatureModel<
+public interface IGuidedLocalSearchFeatureModel< // Define the contract that implementations of IGuidedLocalSearchFeatureModel must supply.
     TSolution, // Keep the implementation generic over TSolution.
     TFeature, // Keep the implementation generic over TFeature.
     TFeatureEnumerator> // Keep the implementation generic over TFeatureEnumerator.
@@ -28,13 +28,13 @@ public interface IGuidedLocalSearchFeatureModel<
     /// Returns the non-negative feature cost used by the canonical GLS utility
     /// c_i / (1 + p_i). The value must be finite.
     /// </summary>
-    double GetFeatureCost(in TSolution solution, in TFeature feature);
+    double GetFeatureCost(in TSolution solution, in TFeature feature); // Expose the result of get feature cost through the double contract.
 } // End the scope of the members that make up IGuidedLocalSearchFeatureModel.
 
 /// <summary>
 /// Optional exact fast path for the unscaled GLS penalty sum after applying a move.
 /// </summary>
-public interface IGuidedLocalSearchPenaltyDeltaEvaluator<
+public interface IGuidedLocalSearchPenaltyDeltaEvaluator< // Define the contract that implementations of IGuidedLocalSearchPenaltyDeltaEvaluator must supply.
     TSolution, // Keep the implementation generic over TSolution.
     TMove, // Keep the implementation generic over TMove.
     TFeature> // Keep the implementation generic over TFeature.
@@ -53,7 +53,7 @@ public interface IGuidedLocalSearchPenaltyDeltaEvaluator<
 } // End the scope of the members that make up IGuidedLocalSearchPenaltyDeltaEvaluator.
 
 /// <summary>Observable state exposed to common stopping criteria during Guided Local Search.</summary>
-public readonly record struct GuidedLocalSearchState(
+public readonly record struct GuidedLocalSearchState( // Keep the supplied values together in the GuidedLocalSearchState record.
     int PenaltyUpdates, // Receive the penalty updates through the int contract.
     long AcceptedMoves, // Receive the accepted moves through the long contract.
     int DistinctPenalizedFeatures, // Receive the distinct penalized features through the int contract.

@@ -82,7 +82,7 @@ foreach($marker in @( # Check each required content marker against the generated
     "10.1016/j.asoc.2020.106629", # Provide the recorded publication DOI for the current documentation entry.
     "10.1016/j.swevo.2021.100874", # Provide the recorded publication DOI for the current documentation entry.
     "10.1016/j.eswa.2025.130422" # Provide the recorded publication DOI for the current documentation entry.
-)) {
+)) { # Finish establishing the input list before visiting its entries.
     if(-not $references.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Advanced Iterated Greedy validation: reference source is missing '$marker'." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
@@ -109,7 +109,7 @@ if([int]$catalog.implementedCount -ne 5 -or
 $ids = # Set the ids for the operations that follow.
     @($entries | ForEach-Object { [string]$_.id }) # Compute the value assigned to the ids.
 
-foreach($id in @(
+foreach($id in @( # Gather the selected values as an array, even when there are zero or one results.
     "ig.destruction.fixed", # Keep this text entry in the order expected by its consumer.
     "ig.destruction.stagnation-escalating", # Keep this text entry in the order expected by its consumer.
     "ig.partial-improvement.hook", # Keep this text entry in the order expected by its consumer.

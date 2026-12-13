@@ -5,7 +5,7 @@ namespace MetaheuristicsPlatform.Algorithms.GeneticAlgorithm; // Keep the follow
 /// <summary>
 /// Parameters for the fixed-size generational Genetic Algorithm foundation.
 /// </summary>
-public sealed class GeneticAlgorithmParameters : IMetaheuristicParameters
+public sealed class GeneticAlgorithmParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through GeneticAlgorithmParameters.
 { // Keep the implementation and owned state for GeneticAlgorithmParameters within this type.
     /// <summary>Number of evaluated members maintained in each complete population.</summary>
     public int PopulationSize { get; init; } = 100; // Number of evaluated members maintained in each complete population.
@@ -49,7 +49,7 @@ public sealed class GeneticAlgorithmParameters : IMetaheuristicParameters
         } // Keep the validation failure inside the guard condition.
 
         if (!double.IsFinite(MutationProbability) || // Reject the invalid input or state before the remaining operation can use it.
-            MutationProbability < 0.0 ||
+            MutationProbability < 0.0 || // Allow this condition as an alternative to the preceding predicate.
             MutationProbability > 1.0) // Reject mutation probabilities above the upper endpoint of the unit interval.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
@@ -57,7 +57,7 @@ public sealed class GeneticAlgorithmParameters : IMetaheuristicParameters
         } // Keep the validation failure inside the guard condition.
 
         if (EliteCount < 0 || // Reject the invalid input or state before the remaining operation can use it.
-            EliteCount >= PopulationSize)
+            EliteCount >= PopulationSize) // Allow this final alternative to satisfy the branch condition.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(EliteCount), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.

@@ -52,7 +52,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "context.Evaluate(", # Keep this text entry in the order expected by its consumer.
     "context.EvaluateStopping", # Keep this text entry in the order expected by its consumer.
     "MaximumAntSystemIterations" # Keep this text entry in the order expected by its consumer.
-)) {
+)) { # Finish establishing the input list before visiting its entries.
     if (-not $optimizer.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Ant System validation: optimizer is missing '$marker'." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
@@ -68,7 +68,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "GetPheromoneKey", # Keep this text entry in the order expected by its consumer.
     "EvaluateHeuristic", # Keep this text entry in the order expected by its consumer.
     "MaximumConstructionSteps" # Keep this text entry in the order expected by its consumer.
-)) {
+)) { # Finish establishing the input list before visiting its entries.
     if (-not $engine.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Ant System validation: construction engine is missing '$marker'." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
@@ -82,7 +82,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "_evaporationRounds++", # Keep this text entry in the order expected by its consumer.
     "Math.Pow(_retention, rounds)", # Keep this text entry in the order expected by its consumer.
     "double.Epsilon" # Keep this text entry in the order expected by its consumer.
-)) {
+)) { # Finish establishing the input list before visiting its entries.
     if (-not $memory.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Ant System validation: pheromone memory is missing '$marker'." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
@@ -96,7 +96,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "PositiveInverseObjectiveAntSystemDepositPolicy", # Keep this text entry in the order expected by its consumer.
     "OptimizationSense.Minimize", # Keep this text entry in the order expected by its consumer.
     "_q / objective" # Keep this text entry in the order expected by its consumer.
-)) {
+)) { # Finish establishing the input list before visiting its entries.
     if (-not $deposit.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Ant System validation: deposit policies are missing '$marker'." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
@@ -111,7 +111,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "SameSeedProducesSameResult", # Keep this text entry in the order expected by its consumer.
     "PositiveInverseDepositRejectsUnsupportedObjectiveScales", # Keep this text entry in the order expected by its consumer.
     "StableIdSupportsTypedFactoryRegistration" # Keep this text entry in the order expected by its consumer.
-)) {
+)) { # Finish establishing the input list before visiting its entries.
     if (-not $tests.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Ant System validation: focused test '$marker' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
@@ -125,7 +125,7 @@ $entries = @($catalog.entries) # Collect the entries for the next processing ste
 
 # Historical validators validate their own foundation identities only.
 # They must not freeze future family-wide entry counts or statuses.
-foreach ($foundationId in @(
+foreach ($foundationId in @( # Gather the selected values as an array, even when there are zero or one results.
     "aco.transition.ant-system-proportional", # Keep this text entry in the order expected by its consumer.
     "aco.update.all-ants", # Keep this text entry in the order expected by its consumer.
     "aco.deposit.constant", # Keep this text entry in the order expected by its consumer.
@@ -134,13 +134,13 @@ foreach ($foundationId in @(
     $foundation = # Set the foundation for the operations that follow.
         @($entries | Where-Object { [string]$_.id -eq $foundationId }) # Compute the value assigned to the foundation.
 
-    if ($foundation.Count -ne 1 -or
+    if ($foundation.Count -ne 1 -or # Choose this case from the comparison with the expected value.
         [string]$foundation[0].status -ne "implemented") { # Allow this alternative to satisfy the check.
         throw "Ant System validation: foundation identity '$foundationId' is missing, duplicated or not implemented." # Fail when the result count does not meet the contract.
     } # Continue only with the expected number of matches.
 } # Finish the per-entry work before advancing the enumeration.
 
-foreach ($id in @(
+foreach ($id in @( # Gather the selected values as an array, even when there are zero or one results.
     "aco.transition.ant-system-proportional", # Keep this text entry in the order expected by its consumer.
     "aco.update.all-ants", # Keep this text entry in the order expected by its consumer.
     "aco.deposit.constant", # Keep this text entry in the order expected by its consumer.
@@ -175,7 +175,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "10.1109/3477.484436", # Provide the recorded publication DOI for the current documentation entry.
     "10.1109/4235.585892", # Provide the recorded publication DOI for the current documentation entry.
     "10.1016/S0167-739X(00)00043-1" # Provide the recorded publication DOI for the current documentation entry.
-)) {
+)) { # Finish establishing the input list before visiting its entries.
     if (-not $page.Contains($marker)) { # Treat a missing required marker as a validation failure.
         throw "Ant System validation: scientific page is missing '$marker'." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
@@ -183,13 +183,13 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
 
 
 # ACO Markdown/Doxygen delimiter regression guard
-if ([regex]::IsMatch(
+if ([regex]::IsMatch( # Apply the following work only when this condition is satisfied.
         $page, # Pass this argument to IsMatch as part of the current transformation.
         '\\\([^\r\n]*?\\\)')) { # Pass this argument to IsMatch as part of the current transformation.
     throw "Ant System validation: scientific page contains legacy inline Doxygen math delimiters." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
-if ([regex]::IsMatch(
+if ([regex]::IsMatch( # Apply the following work only when this condition is satisfied.
         $page, # Pass this argument to IsMatch as part of the current transformation.
         '(?m)^[ \t]*\\\[[ \t]*$') -or # Pass this argument to IsMatch as part of the current transformation.
     [regex]::IsMatch( # Run the IsMatch operation using the supplied arguments.

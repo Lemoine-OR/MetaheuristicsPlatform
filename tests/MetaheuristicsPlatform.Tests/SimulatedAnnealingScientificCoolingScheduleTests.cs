@@ -423,33 +423,33 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () => // Defer the invalid call until the assertion can observe its exception.
-                new LinearCoolingSchedule(
+                new LinearCoolingSchedule( // Construct the LinearCoolingSchedule value consumed at this point.
                     decrement: 0.0)); // Set the decrement input explicitly for LinearCoolingSchedule.
 
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () => // Defer the invalid call until the assertion can observe its exception.
-                new IngberVeryFastCoolingSchedule(
+                new IngberVeryFastCoolingSchedule( // Construct the IngberVeryFastCoolingSchedule value consumed at this point.
                     dimension: 0, // Set the dimension input explicitly for IngberVeryFastCoolingSchedule.
                     c: 1.0)); // Set the c input explicitly for IngberVeryFastCoolingSchedule.
 
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () => // Defer the invalid call until the assertion can observe its exception.
-                new TsallisStarioloGeneralizedCoolingSchedule(
+                new TsallisStarioloGeneralizedCoolingSchedule( // Construct the TsallisStarioloGeneralizedCoolingSchedule value consumed at this point.
                     visitingQ: 3.0)); // Set the visiting q input explicitly for TsallisStarioloGeneralizedCoolingSchedule.
 
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () => // Defer the invalid call until the assertion can observe its exception.
-                new HuangStatisticalCoolingSchedule(
+                new HuangStatisticalCoolingSchedule( // Construct the HuangStatisticalCoolingSchedule value consumed at this point.
                     lambda: 0.0)); // Set the lambda input explicitly for HuangStatisticalCoolingSchedule.
     } // End the scenario after all assertions have been evaluated.
 
-    private readonly record struct IntSolution(
+    private readonly record struct IntSolution( // Keep the supplied values together in the IntSolution record.
         int Value); // Receive the value through the int contract.
 
-    private readonly record struct AddMove(
+    private readonly record struct AddMove( // Keep the supplied values together in the AddMove record.
         int Delta); // Receive the delta through the int contract.
 
-    private sealed class QuadraticProblem :
+    private sealed class QuadraticProblem : // Keep the fixture inputs and operations supplied by QuadraticProblem together.
         IOptimizationProblem<IntSolution> // Provide the IOptimizationProblem<IntSolution> contract through this implementation.
     { // Keep scenario setup and checks for QuadraticProblem together.
         public OptimizationSense Sense => // Expose the sense through this member.
@@ -461,8 +461,8 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
             solution.Value; // Use this value as a factor in the product.
     } // End the fixture scope for QuadraticProblem.
 
-    private sealed class TowardZeroNeighborhood :
-        IStochasticNeighborhood<
+    private sealed class TowardZeroNeighborhood : // Keep the fixture inputs and operations supplied by TowardZeroNeighborhood together.
+        IStochasticNeighborhood< // Supply the type arguments used by IStochasticNeighborhood.
             IntSolution, // Bind IStochasticNeighborhood's generic slot 1 to IntSolution.
             AddMove> // Bind IStochasticNeighborhood's generic slot 2 to AddMove.
     { // Keep scenario setup and checks for TowardZeroNeighborhood together.
@@ -483,18 +483,18 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
         } // Return the outcome after resolving the method's success and failure paths.
     } // End the fixture scope for TowardZeroNeighborhood.
 
-    private sealed class AddMoveOperator :
-        IReversibleMoveOperator<
+    private sealed class AddMoveOperator : // Keep the fixture inputs and operations supplied by AddMoveOperator together.
+        IReversibleMoveOperator< // Supply the type arguments used by IReversibleMoveOperator.
             IntSolution, // Bind IReversibleMoveOperator's generic slot 1 to IntSolution.
             AddMove, // Bind IReversibleMoveOperator's generic slot 2 to AddMove.
             int> // Bind IReversibleMoveOperator's generic slot 3 to int.
     { // Keep scenario setup and checks for AddMoveOperator together.
-        public int CaptureUndo(
+        public int CaptureUndo( // Capture the fixture's undo information before the proposed mutation can change the solution.
             in IntSolution solution, // Use the solution representation supplied by the caller.
             in AddMove move) => // Receive the move through the AddMove contract.
             solution.Value; // Produce the result of CaptureUndo from this expression.
 
-        public void Apply(
+        public void Apply( // Apply the selected operation to the supplied candidate or search state.
             ref IntSolution solution, // Allow this operation to update the solution representation in the caller.
             in AddMove move) // Receive the move through the AddMove contract.
         { // Apply the proposed operation to the supplied candidate or state.
@@ -504,7 +504,7 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
                     move.Delta); // Include this value in the accumulated sum.
         } // End the update before the surrounding search consumes the resulting state.
 
-        public void Undo(
+        public void Undo( // Restore fixture state using the information captured before the update.
             ref IntSolution solution, // Allow this operation to update the solution representation in the caller.
             in AddMove move, // Receive the move through the AddMove contract.
             in int undo) // Receive the undo through the int contract.
@@ -515,8 +515,8 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
         } // Return control to the caller after Undo completes.
     } // End the fixture scope for AddMoveOperator.
 
-    private sealed class QuadraticDeltaEvaluator :
-        IMoveObjectiveDeltaEvaluator<
+    private sealed class QuadraticDeltaEvaluator : // Keep the fixture inputs and operations supplied by QuadraticDeltaEvaluator together.
+        IMoveObjectiveDeltaEvaluator< // Supply the type arguments used by IMoveObjectiveDeltaEvaluator.
             IntSolution, // Bind IMoveObjectiveDeltaEvaluator's generic slot 1 to IntSolution.
             AddMove> // Bind IMoveObjectiveDeltaEvaluator's generic slot 2 to AddMove.
     { // Keep scenario setup and checks for QuadraticDeltaEvaluator together.
@@ -538,7 +538,7 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
         } // Return the outcome after resolving the method's success and failure paths.
     } // End the fixture scope for QuadraticDeltaEvaluator.
 
-    private sealed class CapturingStatisticalSchedule :
+    private sealed class CapturingStatisticalSchedule : // Keep the fixture inputs and operations supplied by CapturingStatisticalSchedule together.
         ISimulatedAnnealingStatisticalCoolingSchedule // Provide the ISimulatedAnnealingStatisticalCoolingSchedule contract through this implementation.
     { // Keep scenario setup and checks for CapturingStatisticalSchedule together.
         public string Id => // Expose the id through this member.
@@ -548,7 +548,7 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
 
         public SimulatedAnnealingCoolingContext LastContext { get; private set; } // Expose the last context through this member.
 
-        public double GetNextTemperature(
+        public double GetNextTemperature( // Expose the result of get next temperature through the double contract.
             in SimulatedAnnealingCoolingContext context) // Use the context carrying run state and services supplied by the caller.
         { // Resolve the requested value from the available inputs and state.
             CallCount++; // Advance the call count before processing the next candidate.
@@ -561,36 +561,36 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
     } // End the fixture scope for CapturingStatisticalSchedule.
 
     private static SimulatedAnnealingCoolingContext // Construct the context consumed by the caller.
-        CreateContext(
+        CreateContext( // Expose the result of create context through the SimulatedAnnealingCoolingContext contract.
             long completedLevels, // Receive the completed levels through the long contract.
             double currentTemperature) => // Receive the current temperature through the double contract.
         new( // Assemble the target-typed result using the ordered inputs below.
             CompletedTemperatureLevels: // Set the completed temperature levels input explicitly for the target-typed constructor.
-                completedLevels,
+                completedLevels, // Complete the nested call or constructor before passing its value to the enclosing operation.
             AttemptedTransitions: // Set the attempted transitions input explicitly for the target-typed constructor.
-                100,
+                100, // Complete the nested call or constructor before passing its value to the enclosing operation.
             AcceptedTransitions: // Set the accepted transitions input explicitly for the target-typed constructor.
-                50,
+                50, // Complete the nested call or constructor before passing its value to the enclosing operation.
             InitialTemperature: // Set the initial temperature input explicitly for the target-typed constructor.
-                10.0,
+                10.0, // Complete the nested call or constructor before passing its value to the enclosing operation.
             CurrentTemperature: // Set the current temperature input explicitly for the target-typed constructor.
-                currentTemperature);
+                currentTemperature); // Expose the result of create context through the SimulatedAnnealingCoolingContext contract.
 
     private static SimulatedAnnealingCoolingContext // Construct the statistical context consumed by the caller.
-        CreateStatisticalContext(
+        CreateStatisticalContext( // Expose the result of create statistical context through the SimulatedAnnealingCoolingContext contract.
             double currentTemperature, // Receive the current temperature through the double contract.
             double variance) => // Receive the variance through the double contract.
         new SimulatedAnnealingCoolingContext( // Produce the result of CreateStatisticalContext from this expression.
             CompletedTemperatureLevels: // Set the completed temperature levels input explicitly for SimulatedAnnealingCoolingContext.
-                1,
+                1, // Supply the SimulatedAnnealingCoolingContext instance constructed for this argument.
             AttemptedTransitions: // Set the attempted transitions input explicitly for SimulatedAnnealingCoolingContext.
-                100,
+                100, // Supply the SimulatedAnnealingCoolingContext instance constructed for this argument.
             AcceptedTransitions: // Set the accepted transitions input explicitly for SimulatedAnnealingCoolingContext.
-                50,
+                50, // Supply the SimulatedAnnealingCoolingContext instance constructed for this argument.
             InitialTemperature: // Set the initial temperature input explicitly for SimulatedAnnealingCoolingContext.
-                10.0,
+                10.0, // Supply the SimulatedAnnealingCoolingContext instance constructed for this argument.
             CurrentTemperature: // Set the current temperature input explicitly for SimulatedAnnealingCoolingContext.
-                currentTemperature)
+                currentTemperature) // Finish passing the inputs required by this operation.
         { // Supply the configuration values before the constructed object is used.
             LevelAttemptedTransitions = // Set the constructed object's level attempted transitions before using it.
                 100, // Use this value for the level attempted transitions update.

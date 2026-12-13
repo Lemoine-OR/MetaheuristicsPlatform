@@ -167,19 +167,19 @@ public sealed class IteratedGreedyTests // Group the scenarios that exercise thi
             new IteratedGreedyParameters { MaximumIterations = 0 }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
-            new ConstantTemperatureIteratedGreedyAcceptancePolicy(0.0));
+            new ConstantTemperatureIteratedGreedyAcceptancePolicy(0.0)); // Apply Throws at this point before continuing.
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
-            new ConstantTemperatureIteratedGreedyAcceptancePolicy(double.NaN));
+            new ConstantTemperatureIteratedGreedyAcceptancePolicy(double.NaN)); // Apply Throws at this point before continuing.
     } // End the scenario after all assertions have been evaluated.
 
-    private sealed class MinProblem : IOptimizationProblem<int>
+    private sealed class MinProblem : IOptimizationProblem<int> // Provide the IOptimizationProblem<int> contract through MinProblem.
     { // Keep scenario setup and checks for MinProblem together.
         public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
         public double Evaluate(int solution) => solution; // Compute the objective or decision for the state supplied by the caller.
     } // End the fixture scope for MinProblem.
 
-    private sealed class RejectPartialProblem : IOptimizationProblem<int>
+    private sealed class RejectPartialProblem : IOptimizationProblem<int> // Provide the IOptimizationProblem<int> contract through RejectPartialProblem.
     { // Keep scenario setup and checks for RejectPartialProblem together.
         public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
 
@@ -192,22 +192,22 @@ public sealed class IteratedGreedyTests // Group the scenarios that exercise thi
         } // End Evaluate after resolving its result or failure path.
     } // End the fixture scope for RejectPartialProblem.
 
-    private sealed class ConstantInitial : INeighborhoodSearchInitialSolutionGenerator<int>
+    private sealed class ConstantInitial : INeighborhoodSearchInitialSolutionGenerator<int> // Provide the INeighborhoodSearchInitialSolutionGenerator<int> contract through ConstantInitial.
     { // Keep scenario setup and checks for ConstantInitial together.
         private readonly int _value; // Retain the fixture's value for use across its operations.
 
-        public ConstantInitial(int value) => _value = value;
+        public ConstantInitial(int value) => _value = value; // Initialize the state owned by this ConstantInitial instance.
 
         public int Create( // Construct the  consumed by the caller.
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) => _value; // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     } // End the fixture scope for ConstantInitial.
 
-    private sealed class RecordingDestruction : IIteratedGreedyDestruction<int,int>
+    private sealed class RecordingDestruction : IIteratedGreedyDestruction<int,int> // Provide the IIteratedGreedyDestruction<int,int> contract through RecordingDestruction.
     { // Keep scenario setup and checks for RecordingDestruction together.
         private readonly List<string> _trace; // Retain the shared trace used to check the order of fixture operations.
 
-        public RecordingDestruction(List<string> trace) => _trace = trace;
+        public RecordingDestruction(List<string> trace) => _trace = trace; // Initialize the state owned by this RecordingDestruction instance.
 
         public int Destroy( // Apply the fixture's destruction operation and return the information removed.
             ref int partialSolution, // Permit the fixture to mutate the partial integer candidate during construction.
@@ -221,13 +221,13 @@ public sealed class IteratedGreedyTests // Group the scenarios that exercise thi
         } // End Destroy after resolving its result or failure path.
     } // End the fixture scope for RecordingDestruction.
 
-    private sealed class ImprovingConstruction : IIteratedGreedyConstruction<int,int>
+    private sealed class ImprovingConstruction : IIteratedGreedyConstruction<int,int> // Provide the IIteratedGreedyConstruction<int,int> contract through ImprovingConstruction.
     { // Keep scenario setup and checks for ImprovingConstruction together.
         private readonly List<string> _trace; // Retain the shared trace used to check the order of fixture operations.
 
-        public ImprovingConstruction(List<string> trace) => _trace = trace;
+        public ImprovingConstruction(List<string> trace) => _trace = trace; // Initialize the state owned by this ImprovingConstruction instance.
 
-        public void Reconstruct(
+        public void Reconstruct( // Perform reconstruct using the supplied inputs.
             ref int partialSolution, // Permit the fixture to mutate the partial integer candidate during construction.
             in int removedComponents, // Receive the removed components through the int contract.
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
@@ -238,9 +238,9 @@ public sealed class IteratedGreedyTests // Group the scenarios that exercise thi
         } // Return control to the caller after Reconstruct completes.
     } // End the fixture scope for ImprovingConstruction.
 
-    private sealed class WorseningConstruction : IIteratedGreedyConstruction<int,int>
+    private sealed class WorseningConstruction : IIteratedGreedyConstruction<int,int> // Provide the IIteratedGreedyConstruction<int,int> contract through WorseningConstruction.
     { // Keep scenario setup and checks for WorseningConstruction together.
-        public void Reconstruct(
+        public void Reconstruct( // Perform reconstruct using the supplied inputs.
             ref int partialSolution, // Permit the fixture to mutate the partial integer candidate during construction.
             in int removedComponents, // Receive the removed components through the int contract.
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
@@ -250,7 +250,7 @@ public sealed class IteratedGreedyTests // Group the scenarios that exercise thi
         } // Return control to the caller after Reconstruct completes.
     } // End the fixture scope for WorseningConstruction.
 
-    private sealed class SentinelDestruction : IIteratedGreedyDestruction<int,int>
+    private sealed class SentinelDestruction : IIteratedGreedyDestruction<int,int> // Provide the IIteratedGreedyDestruction<int,int> contract through SentinelDestruction.
     { // Keep scenario setup and checks for SentinelDestruction together.
         public int Destroy( // Apply the fixture's destruction operation and return the information removed.
             ref int partialSolution, // Permit the fixture to mutate the partial integer candidate during construction.
@@ -263,9 +263,9 @@ public sealed class IteratedGreedyTests // Group the scenarios that exercise thi
         } // End Destroy after resolving its result or failure path.
     } // End the fixture scope for SentinelDestruction.
 
-    private sealed class SentinelConstruction : IIteratedGreedyConstruction<int,int>
+    private sealed class SentinelConstruction : IIteratedGreedyConstruction<int,int> // Provide the IIteratedGreedyConstruction<int,int> contract through SentinelConstruction.
     { // Keep scenario setup and checks for SentinelConstruction together.
-        public void Reconstruct(
+        public void Reconstruct( // Perform reconstruct using the supplied inputs.
             ref int partialSolution, // Permit the fixture to mutate the partial integer candidate during construction.
             in int removedComponents, // Receive the removed components through the int contract.
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
@@ -275,7 +275,7 @@ public sealed class IteratedGreedyTests // Group the scenarios that exercise thi
         } // Return control to the caller after Reconstruct completes.
     } // End the fixture scope for SentinelConstruction.
 
-    private sealed class DecrementLocalSearch : ILocalSearchProcedure<int>
+    private sealed class DecrementLocalSearch : ILocalSearchProcedure<int> // Provide the ILocalSearchProcedure<int> contract through DecrementLocalSearch.
     { // Keep scenario setup and checks for DecrementLocalSearch together.
         public int Invocations { get; private set; } // Expose the invocations through this member.
 
@@ -299,27 +299,27 @@ public sealed class IteratedGreedyTests // Group the scenarios that exercise thi
         } // End Improve after resolving its result or failure path.
     } // End the fixture scope for DecrementLocalSearch.
 
-    private sealed class FixedRandomSource : IRandomSource
+    private sealed class FixedRandomSource : IRandomSource // Provide the IRandomSource contract through FixedRandomSource.
     { // Keep scenario setup and checks for FixedRandomSource together.
         private readonly double _nextDouble; // Retain the fixture's next double for use across its operations.
 
-        public FixedRandomSource(double nextDouble) => _nextDouble = nextDouble;
+        public FixedRandomSource(double nextDouble) => _nextDouble = nextDouble; // Initialize the state owned by this FixedRandomSource instance.
 
         public ulong Seed => 1UL; // Expose the seed through this member.
         public int NextDoubleCalls { get; private set; } // Expose the next double calls through this member.
 
-        public ulong NextUInt64() => 0UL;
+        public ulong NextUInt64() => 0UL; // Return a fixed unsigned draw to make this fixture deterministic.
 
-        public double NextDouble()
+        public double NextDouble() // Supply controlled floating-point draws for the scenario.
         { // Prepare the local state needed to produce the result of NextDouble.
             NextDoubleCalls++; // Advance the next double calls after processing the current value.
             return _nextDouble; // Pass the resulting next double back to the caller.
         } // End NextDouble after resolving its result or failure path.
 
-        public int NextInt32(int exclusiveMax) => 0;
+        public int NextInt32(int exclusiveMax) => 0; // Return the first eligible index for this deterministic fixture.
 
-        public int NextInt32(int inclusiveMin, int exclusiveMax) => inclusiveMin;
+        public int NextInt32(int inclusiveMin, int exclusiveMax) => inclusiveMin; // Expose the result of next int32 through the int contract.
 
-        public void Fill(Span<byte> buffer) => buffer.Clear();
+        public void Fill(Span<byte> buffer) => buffer.Clear(); // Perform fill using the supplied inputs.
     } // End the fixture scope for FixedRandomSource.
 } // End the fixture scope for IteratedGreedyTests.

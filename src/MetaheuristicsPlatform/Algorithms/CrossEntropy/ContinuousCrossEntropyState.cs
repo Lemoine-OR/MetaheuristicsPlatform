@@ -12,7 +12,7 @@ public enum CrossEntropyPhase // Lifecycle phase of the continuous Cross-Entropy
 } // Close the set of named values used by this enumeration.
 
 /// <summary>Observable state of the continuous Cross-Entropy Method.</summary>
-public readonly record struct ContinuousCrossEntropyState(
+public readonly record struct ContinuousCrossEntropyState( // Keep the supplied values together in the ContinuousCrossEntropyState record.
     int Iteration, // Receive the iteration through the int contract.
     CrossEntropyPhase Phase, // Receive the phase through the CrossEntropyPhase contract.
     int SampleCount, // Use the caller's sample count to scope this operation.

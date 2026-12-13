@@ -5,9 +5,9 @@ namespace MetaheuristicsPlatform.Algorithms.CMAES; // Keep the following types i
 /// Eigenvectors are stored column-major inside a row-major square array:
 /// element (row,column) is vectors[(row*n)+column].
 /// </summary>
-internal static class CmaEsSymmetricEigenSolver
+internal static class CmaEsSymmetricEigenSolver // Keep the state and operations for CmaEsSymmetricEigenSolver together.
 { // Keep the implementation and owned state for CmaEsSymmetricEigenSolver within this type.
-    public static double Decompose(
+    public static double Decompose( // Expose the result of decompose through the double contract.
         ReadOnlySpan<double> matrix, // Receive the matrix through the ReadOnlySpan<double> contract.
         int dimension, // Use the coordinate count of the representation processed by this operation.
         double minimumEigenvalue, // Receive the minimum eigenvalue through the double contract.
@@ -20,8 +20,8 @@ internal static class CmaEsSymmetricEigenSolver
         } // Continue into the operation only when the guard permits it.
 
         if (matrix.Length != dimension * dimension || // Reject the invalid input or state before the remaining operation can use it.
-            eigenvectors.Length != dimension * dimension ||
-            axisScales.Length != dimension)
+            eigenvectors.Length != dimension * dimension || // Allow this condition as an alternative to the preceding predicate.
+            axisScales.Length != dimension) // Allow this final alternative to satisfy the branch condition.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "CMA-ES eigensolver buffer dimensions are inconsistent."); // Supply this fixed value at argument 1 of ArgumentException.
@@ -205,7 +205,7 @@ internal static class CmaEsSymmetricEigenSolver
             minEigenvalue; // Use this denominator to scale the numerator.
     } // End Decompose after resolving its result or failure path.
 
-    public static void ReconstructPositiveDefinite(
+    public static void ReconstructPositiveDefinite( // Perform reconstruct positive definite using the supplied inputs.
         ReadOnlySpan<double> eigenvectors, // Receive the eigenvectors through the ReadOnlySpan<double> contract.
         ReadOnlySpan<double> axisScales, // Receive the axis scales through the ReadOnlySpan<double> contract.
         Span<double> matrix) // Receive the matrix through the Span<double> contract.
@@ -214,7 +214,7 @@ internal static class CmaEsSymmetricEigenSolver
             axisScales.Length; // Read the current length into the local dimension.
 
         if (eigenvectors.Length != dimension * dimension || // Reject the invalid input or state before the remaining operation can use it.
-            matrix.Length != dimension * dimension)
+            matrix.Length != dimension * dimension) // Allow this final alternative to satisfy the branch condition.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "CMA-ES reconstruction buffer dimensions are inconsistent."); // Supply this fixed value at argument 1 of ArgumentException.
@@ -256,18 +256,18 @@ internal static class CmaEsSymmetricEigenSolver
                     matrix[ // Store this step's value in the selected entry of matrix.
                         (row * dimension) + // Include this value in the accumulated sum.
                         other] = // Include the other in the accumulated sum.
-                        value;
+                        value; // Store the updated value for later work in this operation.
 
                     matrix[ // Store this step's value in the selected entry of matrix.
                         (other * dimension) + // Include this value in the accumulated sum.
                         row] = // Include the row in the accumulated sum.
-                        value;
+                        value; // Store the updated value for later work in this operation.
                 } // Finish the current indexed update before advancing other.
             } // Finish the current indexed update before advancing row.
         } // Finish the current indexed update before advancing column.
     } // Return control to the caller after ReconstructPositiveDefinite completes.
 
-    public static void Transform(
+    public static void Transform( // Perform transform using the supplied inputs.
         ReadOnlySpan<double> eigenvectors, // Receive the eigenvectors through the ReadOnlySpan<double> contract.
         ReadOnlySpan<double> axisScales, // Receive the axis scales through the ReadOnlySpan<double> contract.
         ReadOnlySpan<double> standardNormal, // Receive the standard normal through the ReadOnlySpan<double> contract.
@@ -277,8 +277,8 @@ internal static class CmaEsSymmetricEigenSolver
             axisScales.Length; // Read the current length into the local dimension.
 
         if (eigenvectors.Length != dimension * dimension || // Reject the invalid input or state before the remaining operation can use it.
-            standardNormal.Length != dimension ||
-            destination.Length != dimension)
+            standardNormal.Length != dimension || // Allow this condition as an alternative to the preceding predicate.
+            destination.Length != dimension) // Allow this final alternative to satisfy the branch condition.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "CMA-ES transform buffer dimensions are inconsistent."); // Supply this fixed value at argument 1 of ArgumentException.
@@ -307,7 +307,7 @@ internal static class CmaEsSymmetricEigenSolver
         } // Finish the current indexed update before advancing column.
     } // Return control to the caller after Transform completes.
 
-    public static void ApplyInverseSquareRoot(
+    public static void ApplyInverseSquareRoot( // Perform apply inverse square root using the supplied inputs.
         ReadOnlySpan<double> eigenvectors, // Receive the eigenvectors through the ReadOnlySpan<double> contract.
         ReadOnlySpan<double> axisScales, // Receive the axis scales through the ReadOnlySpan<double> contract.
         ReadOnlySpan<double> vector, // Receive the vector through the ReadOnlySpan<double> contract.
@@ -317,8 +317,8 @@ internal static class CmaEsSymmetricEigenSolver
             axisScales.Length; // Read the current length into the local dimension.
 
         if (eigenvectors.Length != dimension * dimension || // Reject the invalid input or state before the remaining operation can use it.
-            vector.Length != dimension ||
-            destination.Length != dimension)
+            vector.Length != dimension || // Allow this condition as an alternative to the preceding predicate.
+            destination.Length != dimension) // Allow this final alternative to satisfy the branch condition.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "CMA-ES inverse-square-root buffer dimensions are inconsistent."); // Supply this fixed value at argument 1 of ArgumentException.

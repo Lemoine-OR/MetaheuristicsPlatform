@@ -1,7 +1,7 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 namespace MetaheuristicsPlatform.Algorithms.Constraints.EnsembleConstraintHandling; // Keep the following types in the MetaheuristicsPlatform.Algorithms.Constraints.EnsembleConstraintHandling namespace.
 /// <summary>Defines the settings passed to the Ensemble Constraint Handling implementation.</summary>
-public sealed class EnsembleConstraintHandlingParameters : IMetaheuristicParameters
+public sealed class EnsembleConstraintHandlingParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through EnsembleConstraintHandlingParameters.
 { // Keep the implementation and owned state for EnsembleConstraintHandlingParameters within this type.
     /// <summary>Number of constraint-handling policies used by the ensemble.</summary>
     public int PolicyCount { get; init; }=4; // Number of constraint-handling policies used by the ensemble.

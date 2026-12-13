@@ -11,14 +11,14 @@ if ($null -eq $gh) { # Check the stated validation precondition.
     throw "GitHub CLI (gh) is required for repository metadata configuration." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
-& gh auth status
-if ($LASTEXITCODE -ne 0) { throw "GitHub CLI authentication is not ready." }
+& gh auth status # Pass the configured repository operation to the GitHub CLI.
+if ($LASTEXITCODE -ne 0) { throw "GitHub CLI authentication is not ready." } # Choose this case from the comparison with the expected value.
 
 $description = "High-performance scientific C#/.NET metaheuristics with a common generic architecture, stable IDs and literature-backed documentation." # Set the description for the operations that follow.
 $homepage = "https://lemoine-or.github.io/MetaheuristicsPlatform/" # Retain the homepage for rendering or validation.
 
-& gh api --method PATCH "repos/$Repository" -f "description=$description" -f "homepage=$homepage" | Out-Null
-if ($LASTEXITCODE -ne 0) { throw "Unable to update repository description/homepage." }
+& gh api --method PATCH "repos/$Repository" -f "description=$description" -f "homepage=$homepage" | Out-Null # Pass the configured repository operation to the GitHub CLI.
+if ($LASTEXITCODE -ne 0) { throw "Unable to update repository description/homepage." } # Choose this case from the comparison with the expected value.
 
 $topicArgs = @( # Set the topic args for the operations that follow.
     "api", "--method", "PUT", "repos/$Repository/topics", # Keep this text entry in the order expected by its consumer.
@@ -34,8 +34,8 @@ $topicArgs = @( # Set the topic args for the operations that follow.
     "-f", "names[]=tabu-search", # Keep this text entry in the order expected by its consumer.
     "-f", "names[]=local-search" # Keep this text entry in the order expected by its consumer.
 ) # Finish collecting the inputs for the next operation.
-& gh @topicArgs | Out-Null
-if ($LASTEXITCODE -ne 0) { throw "Unable to update repository topics." }
+& gh @topicArgs | Out-Null # Pass the configured repository operation to the GitHub CLI.
+if ($LASTEXITCODE -ne 0) { throw "Unable to update repository topics." } # Choose this case from the comparison with the expected value.
 
 Write-Host "Repository metadata updated successfully." -ForegroundColor Green # Emit the operation status to the runner log.
 Write-Host "Description: $description" # Emit the operation status to the runner log.

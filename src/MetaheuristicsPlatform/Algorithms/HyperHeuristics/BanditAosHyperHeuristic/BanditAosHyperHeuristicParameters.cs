@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.BanditAosHyperHeuristic; // Keep the following types in the MetaheuristicsPlatform.Algorithms.HyperHeuristics.BanditAosHyperHeuristic namespace.
 
 /// <summary>Defines the settings passed to the Bandit Aos Hyper Heuristic implementation.</summary>
-public sealed class BanditAosHyperHeuristicParameters : IMetaheuristicParameters
+public sealed class BanditAosHyperHeuristicParameters : IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through BanditAosHyperHeuristicParameters.
 { // Keep the implementation and owned state for BanditAosHyperHeuristicParameters within this type.
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 400; // Expose the iteration budget used by the search loop.

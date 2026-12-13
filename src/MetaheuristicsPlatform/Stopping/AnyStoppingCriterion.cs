@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Core; // Share the library's common optimization co
 namespace MetaheuristicsPlatform.Stopping; // Keep the following types in the MetaheuristicsPlatform.Stopping namespace.
 
 /// <summary>Stops as soon as any child criterion stops.</summary>
-public sealed class AnyStoppingCriterion : IStoppingCriterion
+public sealed class AnyStoppingCriterion : IStoppingCriterion // Provide the IStoppingCriterion contract through AnyStoppingCriterion.
 { // Keep the implementation and owned state for AnyStoppingCriterion within this type.
     private readonly IReadOnlyList<IStoppingCriterion> _criteria; // Keep the criteria as state owned by this type.
 
@@ -40,7 +40,7 @@ public sealed class AnyStoppingCriterion : IStoppingCriterion
         foreach (IStoppingCriterion criterion in _criteria) // Process each criterion from the supplied sequence.
         { // Handle the current criterion from the input sequence.
             StoppingDecision decision = criterion.Evaluate(in state, sense); // Compute the checkpoint decision once for the operations that follow.
-            if (decision.ShouldStop)
+            if (decision.ShouldStop) // Use the configured stopping decision before performing more search work.
             { // Honor the current stop decision before attempting more search work.
                 return decision; // Return the checkpoint decision to the caller.
             } // Keep the termination handling within the positive stop branch.

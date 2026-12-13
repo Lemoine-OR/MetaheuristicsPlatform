@@ -47,7 +47,7 @@ public sealed class PsoImplicitFullyConnectedTests // Group the scenarios that e
             parallel.BestSolution); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
-    private static OptimizationResult<double[]> Run(
+    private static OptimizationResult<double[]> Run( // Run the scenario with the fixture inputs and report its observed result.
         PsoExecutionMode mode) // Receive the mode through the PsoExecutionMode contract.
     { // Prepare the local state needed to produce the result of Run.
         var problem = // Keep the problem local to the operation that uses it below.

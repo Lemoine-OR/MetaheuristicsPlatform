@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.Multimodal.BiobjectiveMultimodalEa; 
 
 /// <summary>Implements Bi-Objective Evolutionary Multimodal Optimizer for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous multimodal optimization</remarks>
-public sealed class BiobjectiveMultimodalEaOptimizer :
+public sealed class BiobjectiveMultimodalEaOptimizer : // Keep the state and operations for BiobjectiveMultimodalEaOptimizer together.
     IMultimodalOptimizer<BiobjectiveMultimodalEaParameters> // Provide the IMultimodalOptimizer<BiobjectiveMultimodalEaParameters> contract through this implementation.
 { // Keep the implementation and owned state for BiobjectiveMultimodalEaOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -134,7 +134,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
             seed); // Pass the seed controlling the stochastic sequence to MultimodalOptimizationResult.
     } // End the run after its result or stopping path has been resolved.
 
-    private static List<MultimodalCandidate> BuildBiobjectiveScores(
+    private static List<MultimodalCandidate> BuildBiobjectiveScores( // Expose the result of build biobjective scores through the List<MultimodalCandidate> contract.
         IReadOnlyList<MultimodalCandidate> candidates, // Receive the candidates through the IReadOnlyList<MultimodalCandidate> contract.
         int populationSize, // Use the number of active candidates rather than the allocated population capacity.
         IContinuousMultimodalOptimizationProblem problem, // Use the problem definition supplied by the caller.
@@ -160,7 +160,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
             new(populationSize); // Construct the value used for selected before invoking its consumers.
 
         while (remaining.Count > 0 && // Recheck the continuation condition before performing another pass.
-               selected.Count < populationSize)
+               selected.Count < populationSize) // Finish the continuation test before attempting the next pass.
         { // Perform one pass while the loop condition still permits progress.
             List<int> front = new(); // Keep the front local to the operation that uses it below.
 
@@ -211,9 +211,9 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
             foreach (int i in // Process each i from the supplied sequence.
                 front
                     .OrderBy(index => // Apply the stated ordering key to the sequence.
-                        gradientNorm[index])
+                        gradientNorm[index]) // Finish passing the inputs required by this operation.
                     .ThenBy(index => // Apply the stated ordering key to the sequence.
-                        MultimodalToolkit.Key(
+                        MultimodalToolkit.Key( // Supply the final input to Key before using its outcome.
                             candidates[index].Objective, // Read the objective value for Key.
                             problem.Sense))) // Carry the problem's minimize or maximize direction into this operation.
             { // Handle the current i from the input sequence.
@@ -230,7 +230,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         return selected; // Pass the resulting selected back to the caller.
     } // End BuildBiobjectiveScores after resolving its result or failure path.
 
-    private static double GradientNorm(
+    private static double GradientNorm( // Expose the result of gradient norm through the double contract.
         ReadOnlySpan<double> position, // Receive the position through the ReadOnlySpan<double> contract.
         IContinuousMultimodalOptimizationProblem problem, // Use the problem definition supplied by the caller.
         double relativeStep, // Receive the relative step through the double contract.

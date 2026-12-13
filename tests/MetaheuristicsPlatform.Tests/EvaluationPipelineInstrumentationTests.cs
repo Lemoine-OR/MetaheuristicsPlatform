@@ -20,26 +20,26 @@ public sealed class EvaluationPipelineInstrumentationTests // Group the scenario
                         new MutableSolution(candidate)), // Wrap the candidate in the mutable fixture representation before passing it on.
                 new DelegateSolutionEvaluator<MutableSolution>( // Construct the value consumed as input 2 to EvaluationPipeline<int, MutableSolution>.
                     static (solution, _) => // Supply a callback that the enclosing operation invokes with its current input.
-                        solution.Value),
+                        solution.Value), // Supply the EvaluationPipeline<int, MutableSolution> instance constructed for this argument.
                 new EvaluationCharacteristics(false), // Construct the value consumed as input 3 to EvaluationPipeline<int, MutableSolution>.
                 repair: // Set the repair input explicitly for EvaluationPipeline<int, MutableSolution>.
-                    new DelegateSolutionRepair<MutableSolution>(
+                    new DelegateSolutionRepair<MutableSolution>( // Construct the DelegateSolutionRepair<MutableSolution> value consumed at this point.
                         static (solution, _) => // Supply a callback that the enclosing operation invokes with its current input.
                         { // Keep the callback's work scoped to the current invocation.
-                            solution.Value++;
+                            solution.Value++; // Advance the count or index after processing the current entry.
                             return true; // Report the affirmative outcome for this path.
                         }), // Finish the fixture input before running or checking the operation.
                 improver: // Set the improver input explicitly for EvaluationPipeline<int, MutableSolution>.
-                    new DelegateSolutionImprover<MutableSolution>(
+                    new DelegateSolutionImprover<MutableSolution>( // Construct the DelegateSolutionImprover<MutableSolution> value consumed at this point.
                         static (solution, _) => // Supply a callback that the enclosing operation invokes with its current input.
                         { // Keep the callback's work scoped to the current invocation.
-                            solution.Value++;
+                            solution.Value++; // Advance the count or index after processing the current entry.
                             return true; // Report the affirmative outcome for this path.
                         }), // Finish the fixture input before running or checking the operation.
                 feedbackMode: // Set the feedback mode input explicitly for EvaluationPipeline<int, MutableSolution>.
-                    ImprovementFeedbackMode.Lamarckian,
+                    ImprovementFeedbackMode.Lamarckian, // Supply the EvaluationPipeline<int, MutableSolution> instance constructed for this argument.
                 feedback: // Set the feedback input explicitly for EvaluationPipeline<int, MutableSolution>.
-                    new DelegateLamarckianFeedback<int, MutableSolution>(
+                    new DelegateLamarckianFeedback<int, MutableSolution>( // Construct the DelegateLamarckianFeedback<int, MutableSolution> value consumed at this point.
                         static ( // Provide the callback that supplies this argument's behavior when invoked.
                             MutableSolution solution, // Use the solution representation supplied by the caller.
                             ref int candidate, // Allow this operation to update the candidate solution in the caller.
@@ -49,7 +49,7 @@ public sealed class EvaluationPipelineInstrumentationTests // Group the scenario
                                 solution.Value; // Use this value for the candidate update.
                         }), // Finish the fixture input before running or checking the operation.
                 metricsSink: // Set the metrics sink input explicitly for EvaluationPipeline<int, MutableSolution>.
-                    metrics);
+                    metrics); // Finish establishing the local pipeline before using it below.
 
         int candidate = 5; // Keep the candidate local to the operation that uses it below.
 
@@ -99,9 +99,9 @@ public sealed class EvaluationPipelineInstrumentationTests // Group the scenario
         Assert.Equal(0, snapshot.EvaluationCount); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
-    private sealed class MutableSolution
+    private sealed class MutableSolution // Keep the fixture inputs and operations supplied by MutableSolution together.
     { // Keep scenario setup and checks for MutableSolution together.
-        internal MutableSolution(int value)
+        internal MutableSolution(int value) // Initialize a MutableSolution with the state supplied by its caller.
         { // Establish the initial state of MutableSolution.
             Value = value; // Set the value for later work on this path.
         } // Complete MutableSolution construction after its initialization steps.

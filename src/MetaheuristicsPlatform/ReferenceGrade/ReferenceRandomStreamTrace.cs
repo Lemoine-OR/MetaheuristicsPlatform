@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.ReferenceGrade; // Keep the following types in 
 /// <param name="StreamName">Name used to identify the random substream.</param>
 /// <param name="Ordinal">Ordinal used to distinguish streams carrying the same name.</param>
 /// <param name="DerivedSeed">Seed derived for the named stream and ordinal.</param>
-public sealed record ReferenceRandomStreamEntry(
+public sealed record ReferenceRandomStreamEntry( // Keep the supplied values together in the ReferenceRandomStreamEntry record.
     string StreamName, // Name used to identify the random substream.
     int Ordinal, // Ordinal used to distinguish streams carrying the same name.
     ulong DerivedSeed); // Seed derived for the named stream and ordinal.
@@ -52,7 +52,7 @@ public sealed class ReferenceRandomStreamTrace // Records the derivation of name
         byte[] payload = new byte[12 + nameBytes.Length]; // Keep the payload local to the operation that uses it below.
         BinaryPrimitives.WriteUInt64LittleEndian(payload.AsSpan(0, 8), MasterSeed); // Perform the write uint64 little endian operation before continuing with this path.
         BinaryPrimitives.WriteInt32LittleEndian(payload.AsSpan(8, 4), ordinal); // Perform the write int32 little endian operation before continuing with this path.
-        nameBytes.AsSpan().CopyTo(payload.AsSpan(12));
+        nameBytes.AsSpan().CopyTo(payload.AsSpan(12)); // Apply CopyTo at this point before continuing.
 
         byte[] hash = SHA256.HashData(payload); // Keep the hash local to the operation that uses it below.
         ulong seed = BinaryPrimitives.ReadUInt64LittleEndian(hash.AsSpan(0, 8)); // Compute the seed controlling the stochastic sequence once for the operations that follow.

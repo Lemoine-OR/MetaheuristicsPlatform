@@ -13,7 +13,7 @@ namespace MetaheuristicsPlatform.Algorithms.Acceptance; // Keep the following ty
 /// Scientific basis: Creutz (1983) energy exchange; generic optimization presentation
 /// in Talbi (2009), Chapter 2.
 /// </summary>
-public sealed class DemonBasedAcceptanceOptimizer<TSolution,TMove,TUndo> :
+public sealed class DemonBasedAcceptanceOptimizer<TSolution,TMove,TUndo> : // Keep the state and operations for DemonBasedAcceptanceOptimizer together.
     IMetaheuristic<TSolution,DemonAcceptanceParameters> // Provide the IMetaheuristic<TSolution,DemonAcceptanceParameters> contract through this implementation.
 { // Keep the implementation and owned state for DemonBasedAcceptanceOptimizer within this type.
     private readonly IAcceptanceTrajectoryInitialSolutionGenerator<TSolution> _initial; // Keep the initial as state owned by this type.
