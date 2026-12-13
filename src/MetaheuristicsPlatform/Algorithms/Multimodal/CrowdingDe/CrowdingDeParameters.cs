@@ -2,6 +2,7 @@ using MetaheuristicsPlatform.Parameters;
 
 namespace MetaheuristicsPlatform.Algorithms.Multimodal.CrowdingDe;
 
+/// <summary>Defines the settings passed to the Crowding De implementation.</summary>
 public sealed class CrowdingDeParameters : IMetaheuristicParameters
 {
     /// <summary>Gets the configured population size for the search.</summary>

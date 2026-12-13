@@ -2,6 +2,7 @@ using MetaheuristicsPlatform.Parameters;
 
 namespace MetaheuristicsPlatform.Algorithms.Multimodal.ClearingGa;
 
+/// <summary>Defines the settings passed to the Clearing Ga implementation.</summary>
 public sealed class ClearingGaParameters : IMetaheuristicParameters
 {
     /// <summary>Gets the configured population size for the search.</summary>
@@ -18,6 +19,7 @@ public sealed class ClearingGaParameters : IMetaheuristicParameters
     public double NicheRadius { get; init; } = 0.1; // Pass the configured distance threshold to niching decisions.
     /// <summary>Configured upper bound on the number of optima retained.</summary>
     public int MaximumOptima { get; init; } = 20;
+    /// <summary>Maximum number of candidates retained within a niche.</summary>
     public int NicheCapacity { get; init; } = 1;
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.

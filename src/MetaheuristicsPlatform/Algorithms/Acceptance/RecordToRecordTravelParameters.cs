@@ -2,8 +2,11 @@ using MetaheuristicsPlatform.Parameters;
 
 namespace MetaheuristicsPlatform.Algorithms.Acceptance;
 
+/// <summary>Defines the settings passed to the Record To Record Travel implementation.</summary>
 public sealed class RecordToRecordTravelParameters : IMetaheuristicParameters
 {
+    /// <summary>Gets the configured deviation for the search.</summary>
+    /// <remarks>The property initializer supplies <c>1.0</c>.</remarks>
     public double Deviation { get; init; } = 1.0;
     /// <summary>Limit on consecutive samples that produce no move.</summary>
     public int MaximumConsecutiveSamplingFailures { get; init; } = 64;

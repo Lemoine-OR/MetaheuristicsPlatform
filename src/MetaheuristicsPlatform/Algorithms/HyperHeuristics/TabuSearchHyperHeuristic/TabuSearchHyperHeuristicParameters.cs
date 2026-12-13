@@ -2,12 +2,14 @@ using MetaheuristicsPlatform.Parameters;
 
 namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.TabuSearchHyperHeuristic;
 
+/// <summary>Defines the settings passed to the Tabu Search Hyper Heuristic implementation.</summary>
 public sealed class TabuSearchHyperHeuristicParameters : IMetaheuristicParameters
 {
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 400; // Expose the iteration budget used by the search loop.
     /// <summary>Configured weight governing the magnitude of an adaptive update.</summary>
     public double LearningRate { get; init; } = 0.2;
+    /// <summary>Weight assigned to exploration in the search update.</summary>
     public double Exploration { get; init; } = 1.0;
     /// <summary>Configured duration of a tabu restriction.</summary>
     public int TabuTenure { get; init; } = 5;

@@ -2,11 +2,16 @@ using MetaheuristicsPlatform.Parameters;
 
 namespace MetaheuristicsPlatform.Algorithms.Matheuristics.CMSA;
 
+/// <summary>Defines the settings passed to the Cmsa Matheuristic implementation.</summary>
 public sealed class CmsaMatheuristicParameters : IMetaheuristicParameters
 {
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 12; // Expose the iteration budget used by the search loop.
+    /// <summary>Gets the configured constructions per iteration for the search.</summary>
+    /// <remarks>The property initializer supplies <c>4</c>.</remarks>
     public int ConstructionsPerIteration { get; init; } = 4;
+    /// <summary>Gets the configured maximum age for the search.</summary>
+    /// <remarks>The property initializer supplies <c>4</c>.</remarks>
     public int MaximumAge { get; init; } = 4;
     /// <summary>Configured node limit for the delegated subproblem solve.</summary>
     public int NodeLimit { get; init; } = 1000;

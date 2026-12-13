@@ -2,6 +2,7 @@ using MetaheuristicsPlatform.Parameters;
 
 namespace MetaheuristicsPlatform.Algorithms.Jaya;
 
+/// <summary>Defines the settings passed to the Jaya implementation.</summary>
 public sealed class JayaParameters : IMetaheuristicParameters
 {
     /// <summary>Gets the configured population size for the search.</summary>

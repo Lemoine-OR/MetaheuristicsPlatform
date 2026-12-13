@@ -22,6 +22,7 @@ public sealed class ClercKennedyConstrictionDynamics :
     public double Kappa { get; }
     public double Chi { get; }
 
+    /// <summary>Gets the component identifier reported as <c>clerc-kennedy-constriction</c>.</summary>
     public string Id => "clerc-kennedy-constriction";
 
     public PsoVelocityCoefficients GetCoefficients(

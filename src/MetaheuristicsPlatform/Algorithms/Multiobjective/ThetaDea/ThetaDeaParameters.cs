@@ -1,12 +1,16 @@
 using MetaheuristicsPlatform.Parameters;
 namespace MetaheuristicsPlatform.Algorithms.Multiobjective.ThetaDea;
+/// <summary>Defines the settings passed to the Theta Dea implementation.</summary>
 public sealed class ThetaDeaParameters : IMetaheuristicParameters
 {
     /// <summary>Gets the configured population size for the search.</summary>
     public int PopulationSize { get; init; } = 100; // Pass the configured population budget to the algorithm.
     /// <summary>Gets the configured generation limit.</summary>
     public int MaximumGenerations { get; init; } = 200; // Expose the generation budget independently of the stopping criterion.
+    /// <summary>Number of divisions used to construct the reference directions.</summary>
     public int ReferenceDivisions { get; init; } = 12;
+    /// <summary>Gets the configured theta for the search.</summary>
+    /// <remarks>The property initializer supplies <c>5.0</c>.</remarks>
     public double Theta { get; init; } = 5.0;
     /// <summary>Gets the configured probability of attempting crossover.</summary>
     public double CrossoverProbability { get; init; } = 1.0; // Supply the probability used by the recombination decision.

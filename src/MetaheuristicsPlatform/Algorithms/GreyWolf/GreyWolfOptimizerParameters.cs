@@ -2,6 +2,7 @@ using MetaheuristicsPlatform.Parameters;
 
 namespace MetaheuristicsPlatform.Algorithms.GreyWolf;
 
+/// <summary>Defines the settings passed to the Grey Wolf Optimizer implementation.</summary>
 public sealed class GreyWolfOptimizerParameters : IMetaheuristicParameters
 {
     /// <summary>Gets the configured population size for the search.</summary>

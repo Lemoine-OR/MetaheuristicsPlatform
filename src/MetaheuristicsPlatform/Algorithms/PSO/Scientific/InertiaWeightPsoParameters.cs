@@ -2,6 +2,7 @@ using MetaheuristicsPlatform.Parameters;
 
 namespace MetaheuristicsPlatform.Algorithms.PSO.Scientific;
 
+/// <summary>Defines the settings passed to the Inertia Weight Pso implementation.</summary>
 public sealed class InertiaWeightPsoParameters : IMetaheuristicParameters
 {
     /// <summary>Gets the configured number of particles in the swarm.</summary>

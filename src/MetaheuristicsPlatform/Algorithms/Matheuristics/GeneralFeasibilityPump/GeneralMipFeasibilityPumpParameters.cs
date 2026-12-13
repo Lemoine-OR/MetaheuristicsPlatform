@@ -2,10 +2,13 @@ using MetaheuristicsPlatform.Parameters;
 
 namespace MetaheuristicsPlatform.Algorithms.Matheuristics.GeneralFeasibilityPump;
 
+/// <summary>Defines the settings passed to the General Mip Feasibility Pump implementation.</summary>
 public sealed class GeneralMipFeasibilityPumpParameters : IMetaheuristicParameters
 {
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 24; // Expose the iteration budget used by the search loop.
+    /// <summary>Gets the configured perturbation fraction for the search.</summary>
+    /// <remarks>The property initializer supplies <c>0.2</c>.</remarks>
     public double PerturbationFraction { get; init; } = 0.2;
     /// <summary>Configured node limit for the delegated subproblem solve.</summary>
     public int NodeLimit { get; init; } = 1000;

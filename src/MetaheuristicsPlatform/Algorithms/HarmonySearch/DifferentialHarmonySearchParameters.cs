@@ -2,6 +2,7 @@ using MetaheuristicsPlatform.Parameters;
 
 namespace MetaheuristicsPlatform.Algorithms.HarmonySearch;
 
+/// <summary>Defines the settings passed to the Differential Harmony Search implementation.</summary>
 public sealed class DifferentialHarmonySearchParameters : IMetaheuristicParameters
 {
     /// <summary>Gets the configured number of solutions retained in harmony memory.</summary>
@@ -12,7 +13,9 @@ public sealed class DifferentialHarmonySearchParameters : IMetaheuristicParamete
     public double HarmonyMemoryConsiderationRate { get; init; } = 0.9; // Use this rate to choose between memory and exploration.
 
     // DHS replaces pitch adjustment entirely by differential mutation.
+    /// <summary>Pitch-adjustment rate exposed for reporting.</summary>
     public double ReportedPitchAdjustmentRate => 1.0;
+    /// <summary>Pitch-adjustment bandwidth exposed for reporting.</summary>
     public double ReportedPitchAdjustmentBandwidth => 0.0;
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>

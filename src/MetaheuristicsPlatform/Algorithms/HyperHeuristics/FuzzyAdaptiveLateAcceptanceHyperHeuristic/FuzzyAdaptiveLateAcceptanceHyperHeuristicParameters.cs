@@ -2,14 +2,20 @@ using MetaheuristicsPlatform.Parameters;
 
 namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.FuzzyAdaptiveLateAcceptanceHyperHeuristic;
 
+/// <summary>Defines the settings passed to the Fuzzy Adaptive Late Acceptance Hyper Heuristic implementation.</summary>
 public sealed class FuzzyAdaptiveLateAcceptanceHyperHeuristicParameters : IMetaheuristicParameters
 {
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 400; // Expose the iteration budget used by the search loop.
     /// <summary>Configured weight governing the magnitude of an adaptive update.</summary>
     public double LearningRate { get; init; } = 0.2;
+    /// <summary>Weight assigned to exploration in the search update.</summary>
     public double Exploration { get; init; } = 1.0;
+    /// <summary>Gets the configured minimum history length for the search.</summary>
+    /// <remarks>The property initializer supplies <c>10</c>.</remarks>
     public int MinimumHistoryLength { get; init; } = 10;
+    /// <summary>Gets the configured maximum history length for the search.</summary>
+    /// <remarks>The property initializer supplies <c>100</c>.</remarks>
     public int MaximumHistoryLength { get; init; } = 100;
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>

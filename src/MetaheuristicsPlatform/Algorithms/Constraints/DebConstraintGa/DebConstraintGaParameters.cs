@@ -2,6 +2,7 @@ using MetaheuristicsPlatform.Parameters;
 
 namespace MetaheuristicsPlatform.Algorithms.Constraints.DebConstraintGa;
 
+/// <summary>Defines the settings passed to the Deb Constraint Ga implementation.</summary>
 public sealed class DebConstraintGaParameters : IMetaheuristicParameters
 {
     /// <summary>Gets the configured population size for the search.</summary>

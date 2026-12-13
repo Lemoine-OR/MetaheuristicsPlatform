@@ -1,5 +1,6 @@
 using MetaheuristicsPlatform.Parameters;
 namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Spea2;
+/// <summary>Defines the settings passed to the Spea2 implementation.</summary>
 public sealed class Spea2Parameters : IMetaheuristicParameters
 {
     /// <summary>Gets the configured population size for the search.</summary>

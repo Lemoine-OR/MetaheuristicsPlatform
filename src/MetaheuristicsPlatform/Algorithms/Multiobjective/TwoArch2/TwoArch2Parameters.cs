@@ -1,13 +1,20 @@
 using MetaheuristicsPlatform.Parameters;
 namespace MetaheuristicsPlatform.Algorithms.Multiobjective.TwoArch2;
+/// <summary>Defines the settings passed to the Two Arch2 implementation.</summary>
 public sealed class TwoArch2Parameters : IMetaheuristicParameters
 {
     /// <summary>Gets the configured population size for the search.</summary>
     public int PopulationSize { get; init; } = 100; // Pass the configured population budget to the algorithm.
+    /// <summary>Gets the configured convergence archive size for the search.</summary>
+    /// <remarks>The property initializer supplies <c>100</c>.</remarks>
     public int ConvergenceArchiveSize { get; init; } = 100;
+    /// <summary>Gets the configured diversity archive size for the search.</summary>
+    /// <remarks>The property initializer supplies <c>100</c>.</remarks>
     public int DiversityArchiveSize { get; init; } = 100;
     /// <summary>Gets the configured generation limit.</summary>
     public int MaximumGenerations { get; init; } = 200; // Expose the generation budget independently of the stopping criterion.
+    /// <summary>Gets the configured diversity norm exponent for the search.</summary>
+    /// <remarks>The property initializer supplies <c>0.5</c>.</remarks>
     public double DiversityNormExponent { get; init; } = 0.5;
     /// <summary>Gets the configured probability of attempting crossover.</summary>
     public double CrossoverProbability { get; init; } = 1.0; // Supply the probability used by the recombination decision.

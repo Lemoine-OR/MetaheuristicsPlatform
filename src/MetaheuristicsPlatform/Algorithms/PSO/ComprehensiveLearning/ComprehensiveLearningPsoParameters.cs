@@ -2,15 +2,24 @@ using MetaheuristicsPlatform.Parameters;
 
 namespace MetaheuristicsPlatform.Algorithms.PSO.ComprehensiveLearning;
 
+/// <summary>Defines the settings passed to the Comprehensive Learning Pso implementation.</summary>
 public sealed class ComprehensiveLearningPsoParameters : IMetaheuristicParameters
 {
     /// <summary>Gets the configured number of particles in the swarm.</summary>
     public int SwarmSize { get; init; } = 40; // Expose the particle count used when the swarm is initialized.
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 1000; // Expose the iteration budget used by the search loop.
+    /// <summary>Gets the configured initial inertia weight for the search.</summary>
+    /// <remarks>The property initializer supplies <c>0.9</c>.</remarks>
     public double InitialInertiaWeight { get; init; } = 0.9;
+    /// <summary>Gets the configured final inertia weight for the search.</summary>
+    /// <remarks>The property initializer supplies <c>0.4</c>.</remarks>
     public double FinalInertiaWeight { get; init; } = 0.4;
+    /// <summary>Gets the configured acceleration coefficient for the search.</summary>
+    /// <remarks>The property initializer supplies <c>1.49445</c>.</remarks>
     public double AccelerationCoefficient { get; init; } = 1.49445;
+    /// <summary>Gets the configured refreshing gap for the search.</summary>
+    /// <remarks>The property initializer supplies <c>7</c>.</remarks>
     public int RefreshingGap { get; init; } = 7;
     /// <summary>Fraction of the coordinate range used to initialize particle velocities.</summary>
     public double InitialVelocityRangeFraction { get; init; } = 0.2;

@@ -5,6 +5,7 @@ public enum CuckooSearchPhase
 {
     /// <summary>Initializes the search state before the main search loop.</summary>
     Initialization = 0,
+    /// <summary>Identifies a checkpoint during the main search phase.</summary>
     Search = 1,
     /// <summary>Publishes the state after the current iteration has completed.</summary>
     CompletedIteration = 2

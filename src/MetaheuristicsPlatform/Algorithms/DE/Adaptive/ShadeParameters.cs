@@ -26,9 +26,12 @@ public sealed class ShadeParameters :
     public int MemorySize { get; init; } =
         100;
 
+    /// <summary>Value assigned to the adaptation memory at initialization.</summary>
     public double InitialMemoryValue { get; init; } =
         0.5;
 
+    /// <summary>Gets the configured distribution scale for the search.</summary>
+    /// <remarks>The property initializer supplies <c>0.1</c>.</remarks>
     public double DistributionScale { get; init; } =
         0.1;
 
@@ -39,6 +42,7 @@ public sealed class ShadeParameters :
     public bool UseExternalArchive { get; init; } =
         true;
 
+    /// <summary>Policy used to handle candidate coordinates outside the search bounds.</summary>
     public JadeBoundaryHandling BoundaryHandling { get; init; } =
         JadeBoundaryHandling.MidpointToTarget;
 

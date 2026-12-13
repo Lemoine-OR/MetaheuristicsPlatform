@@ -1,12 +1,17 @@
 using MetaheuristicsPlatform.Parameters;
 namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Knea;
+/// <summary>Defines the settings passed to the Knea implementation.</summary>
 public sealed class KneaParameters : IMetaheuristicParameters
 {
     /// <summary>Gets the configured population size for the search.</summary>
     public int PopulationSize { get; init; } = 100; // Pass the configured population budget to the algorithm.
     /// <summary>Gets the configured generation limit.</summary>
     public int MaximumGenerations { get; init; } = 200; // Expose the generation budget independently of the stopping criterion.
+    /// <summary>Gets the configured knee neighbors for the search.</summary>
+    /// <remarks>The property initializer supplies <c>5</c>.</remarks>
     public int KneeNeighbors { get; init; } = 5;
+    /// <summary>Gets the configured knee preference for the search.</summary>
+    /// <remarks>The property initializer supplies <c>0.5</c>.</remarks>
     public double KneePreference { get; init; } = 0.5;
     /// <summary>Gets the configured probability of attempting crossover.</summary>
     public double CrossoverProbability { get; init; } = 1.0; // Supply the probability used by the recombination decision.

@@ -1,5 +1,6 @@
 using MetaheuristicsPlatform.Parameters;
 namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Mopso;
+/// <summary>Defines the settings passed to the Mopso implementation.</summary>
 public sealed class MopsoParameters : IMetaheuristicParameters
 {
     /// <summary>Gets the configured number of particles in the swarm.</summary>
@@ -8,9 +9,12 @@ public sealed class MopsoParameters : IMetaheuristicParameters
     public int ArchiveSize { get; init; } = 100; // Expose the archive size used by the algorithm.
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 100; // Expose the iteration budget used by the search loop.
+    /// <summary>Number of intervals used to partition each objective-space grid dimension.</summary>
     public int GridDivisions { get; init; } = 30;
     /// <summary>Multiplier applied to the particle's previous velocity.</summary>
     public double InertiaWeight { get; init; } = 0.4;
+    /// <summary>Gets the configured mutation rate for the search.</summary>
+    /// <remarks>The property initializer supplies <c>0.5</c>.</remarks>
     public double MutationRate { get; init; } = 0.5;
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.

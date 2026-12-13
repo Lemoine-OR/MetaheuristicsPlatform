@@ -2,9 +2,14 @@ using MetaheuristicsPlatform.Parameters;
 
 namespace MetaheuristicsPlatform.Algorithms.PSO.Cooperative;
 
+/// <summary>Defines the settings passed to the Cooperative Pso implementation.</summary>
 public sealed class CooperativePsoParameters : IMetaheuristicParameters
 {
+    /// <summary>Gets the configured subswarm count for the search.</summary>
+    /// <remarks>The property initializer supplies <c>6</c>.</remarks>
     public int SubswarmCount { get; init; } = 6;
+    /// <summary>Gets the configured subswarm size for the search.</summary>
+    /// <remarks>The property initializer supplies <c>20</c>.</remarks>
     public int SubswarmSize { get; init; } = 20;
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 1000; // Expose the iteration budget used by the search loop.

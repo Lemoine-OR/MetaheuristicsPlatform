@@ -1,5 +1,6 @@
 using MetaheuristicsPlatform.Parameters;
 namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Smpso;
+/// <summary>Defines the settings passed to the Smpso implementation.</summary>
 public sealed class SmpsoParameters : IMetaheuristicParameters
 {
     /// <summary>Gets the configured number of particles in the swarm.</summary>
@@ -10,8 +11,13 @@ public sealed class SmpsoParameters : IMetaheuristicParameters
     public int MaximumIterations { get; init; } = 250; // Expose the iteration budget used by the search loop.
     /// <summary>Multiplier applied to the particle's previous velocity.</summary>
     public double InertiaWeight { get; init; } = 0.2;
+    /// <summary>Gets the configured min acceleration for the search.</summary>
+    /// <remarks>The property initializer supplies <c>1.0</c>.</remarks>
     public double MinAcceleration { get; init; } = 1.0;
+    /// <summary>Gets the configured max acceleration for the search.</summary>
+    /// <remarks>The property initializer supplies <c>2.5</c>.</remarks>
     public double MaxAcceleration { get; init; } = 2.5;
+    /// <summary>Distribution index controlling the spread of polynomial mutation.</summary>
     public double MutationDistributionIndex { get; init; } = 20.0;
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.

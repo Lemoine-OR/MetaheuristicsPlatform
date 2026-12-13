@@ -20,6 +20,7 @@ public sealed class ConstantInertiaDynamics :
 
     public double InertiaWeight { get; }
 
+    /// <summary>Gets the component identifier reported as <c>constant-inertia</c>.</summary>
     public string Id => "constant-inertia";
 
     public PsoVelocityCoefficients GetCoefficients(

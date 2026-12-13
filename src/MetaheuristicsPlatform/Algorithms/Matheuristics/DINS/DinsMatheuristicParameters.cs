@@ -2,10 +2,13 @@ using MetaheuristicsPlatform.Parameters;
 
 namespace MetaheuristicsPlatform.Algorithms.Matheuristics.DINS;
 
+/// <summary>Defines the settings passed to the Dins Matheuristic implementation.</summary>
 public sealed class DinsMatheuristicParameters : IMetaheuristicParameters
 {
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 4; // Expose the iteration budget used by the search loop.
+    /// <summary>Gets the configured agreement tolerance for the search.</summary>
+    /// <remarks>The property initializer supplies <c>1e-6</c>.</remarks>
     public double AgreementTolerance { get; init; } = 1e-6;
     /// <summary>Configured node limit for the delegated subproblem solve.</summary>
     public int NodeLimit { get; init; } = 1000;

@@ -22,12 +22,17 @@ public sealed class DifferentialEvolutionParameters :
     public double CrossoverProbability { get; init; } =
         0.9;
 
+    /// <summary>Gets the configured mutation strategy for the search.</summary>
+    /// <remarks>The property initializer supplies <c>DeMutationStrategy.Rand1</c>.</remarks>
     public DeMutationStrategy MutationStrategy { get; init; } =
         DeMutationStrategy.Rand1;
 
+    /// <summary>Gets the configured crossover strategy for the search.</summary>
+    /// <remarks>The property initializer supplies <c>DeCrossoverStrategy.Binomial</c>.</remarks>
     public DeCrossoverStrategy CrossoverStrategy { get; init; } =
         DeCrossoverStrategy.Binomial;
 
+    /// <summary>Policy used to handle candidate coordinates outside the search bounds.</summary>
     public DeBoundaryHandling BoundaryHandling { get; init; } =
         DeBoundaryHandling.Clamp;
 

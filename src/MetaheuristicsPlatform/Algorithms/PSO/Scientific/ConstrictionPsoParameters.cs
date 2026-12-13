@@ -2,6 +2,7 @@ using MetaheuristicsPlatform.Parameters;
 
 namespace MetaheuristicsPlatform.Algorithms.PSO.Scientific;
 
+/// <summary>Defines the settings passed to the Constriction Pso implementation.</summary>
 public sealed class ConstrictionPsoParameters : IMetaheuristicParameters
 {
     /// <summary>Gets the configured number of particles in the swarm.</summary>
@@ -12,6 +13,8 @@ public sealed class ConstrictionPsoParameters : IMetaheuristicParameters
     public double CognitiveCoefficient { get; init; } = 2.05;
     /// <summary>Coefficient weighting attraction toward the social guide.</summary>
     public double SocialCoefficient { get; init; } = 2.05;
+    /// <summary>Gets the configured kappa for the search.</summary>
+    /// <remarks>The property initializer supplies <c>1.0</c>.</remarks>
     public double Kappa { get; init; } = 1.0;
     /// <summary>Fraction of the coordinate range used to initialize particle velocities.</summary>
     public double InitialVelocityRangeFraction { get; init; } = 0.5;

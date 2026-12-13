@@ -5,4 +5,10 @@ public enum BlackHolePhase {
     Initialization=0, Attraction=1, EventHorizon=2,
     /// <summary>Publishes the state after the current iteration has completed.</summary>
     CompletedIteration=3 }
+/// <summary>Snapshot of the associated algorithm at a search checkpoint.</summary>
+/// <param name="Iteration">Iteration index recorded at this checkpoint.</param>
+/// <param name="Phase">Algorithm phase represented by this checkpoint.</param>
+/// <param name="PopulationSize">Number of candidates recorded in the population at this checkpoint.</param>
+/// <param name="BlackHoleFitness">Fitness of the candidate currently serving as the black hole.</param>
+/// <param name="EventHorizonRadius">Radius used to decide whether a star is replaced.</param>
 public readonly record struct BlackHoleState(int Iteration, BlackHolePhase Phase, int PopulationSize, double? BlackHoleFitness, double? EventHorizonRadius);

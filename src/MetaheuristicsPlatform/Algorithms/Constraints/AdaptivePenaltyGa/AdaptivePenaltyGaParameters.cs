@@ -2,6 +2,7 @@ using MetaheuristicsPlatform.Parameters;
 
 namespace MetaheuristicsPlatform.Algorithms.Constraints.AdaptivePenaltyGa;
 
+/// <summary>Defines the settings passed to the Adaptive Penalty Ga implementation.</summary>
 public sealed class AdaptivePenaltyGaParameters : IMetaheuristicParameters
 {
     /// <summary>Gets the configured population size for the search.</summary>

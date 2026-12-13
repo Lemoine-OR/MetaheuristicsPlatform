@@ -2,6 +2,7 @@ using MetaheuristicsPlatform.Parameters;
 
 namespace MetaheuristicsPlatform.Algorithms.Constraints.TessemaYenPenaltyGa;
 
+/// <summary>Defines the settings passed to the Tessema Yen Penalty Ga implementation.</summary>
 public sealed class TessemaYenPenaltyGaParameters : IMetaheuristicParameters
 {
     /// <summary>Gets the configured population size for the search.</summary>

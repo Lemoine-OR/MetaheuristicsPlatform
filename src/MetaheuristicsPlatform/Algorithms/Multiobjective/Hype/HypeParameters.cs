@@ -1,11 +1,14 @@
 using MetaheuristicsPlatform.Parameters;
 namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Hype;
+/// <summary>Defines the settings passed to the Hype implementation.</summary>
 public sealed class HypeParameters : IMetaheuristicParameters
 {
     /// <summary>Gets the configured population size for the search.</summary>
     public int PopulationSize { get; init; } = 80; // Pass the configured population budget to the algorithm.
     /// <summary>Gets the configured generation limit.</summary>
     public int MaximumGenerations { get; init; } = 200; // Expose the generation budget independently of the stopping criterion.
+    /// <summary>Gets the configured hypervolume samples for the search.</summary>
+    /// <remarks>The property initializer supplies <c>10000</c>.</remarks>
     public int HypervolumeSamples { get; init; } = 10000;
     /// <summary>Gets the configured probability of attempting crossover.</summary>
     public double CrossoverProbability { get; init; } = 0.9; // Supply the probability used by the recombination decision.

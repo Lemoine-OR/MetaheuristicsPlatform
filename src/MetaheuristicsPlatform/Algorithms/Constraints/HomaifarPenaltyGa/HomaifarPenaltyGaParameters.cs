@@ -2,6 +2,7 @@ using MetaheuristicsPlatform.Parameters;
 
 namespace MetaheuristicsPlatform.Algorithms.Constraints.HomaifarPenaltyGa;
 
+/// <summary>Defines the settings passed to the Homaifar Penalty Ga implementation.</summary>
 public sealed class HomaifarPenaltyGaParameters : IMetaheuristicParameters
 {
     /// <summary>Gets the configured population size for the search.</summary>

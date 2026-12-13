@@ -2,10 +2,13 @@ using MetaheuristicsPlatform.Parameters;
 
 namespace MetaheuristicsPlatform.Algorithms.Matheuristics.MipAdaptiveLns;
 
+/// <summary>Defines the settings passed to the Mip Adaptive Large Neighborhood Search implementation.</summary>
 public sealed class MipAdaptiveLargeNeighborhoodSearchParameters : IMetaheuristicParameters
 {
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 16; // Expose the iteration budget used by the search loop.
+    /// <summary>Gets the configured destroy fraction for the search.</summary>
+    /// <remarks>The property initializer supplies <c>0.5</c>.</remarks>
     public double DestroyFraction { get; init; } = 0.5;
     /// <summary>Configured node limit for the delegated subproblem solve.</summary>
     public int NodeLimit { get; init; } = 1000;

@@ -1,5 +1,6 @@
 using MetaheuristicsPlatform.Parameters;
 namespace MetaheuristicsPlatform.Algorithms.Constraints.InfeasibilityDrivenEa;
+/// <summary>Defines the settings passed to the Infeasibility Driven Ea implementation.</summary>
 public sealed class InfeasibilityDrivenEaParameters : IMetaheuristicParameters
 {
     /// <summary>Configured population size for the search.</summary>
@@ -9,6 +10,8 @@ public sealed class InfeasibilityDrivenEaParameters : IMetaheuristicParameters
     /// <summary>Scale applied to the difference vector in differential mutation.</summary>
     public double DifferentialWeight { get; init; }=0.5;
     /// <summary>Configured probability of attempting crossover.</summary>
-    public double CrossoverProbability { get; init; }=0.9; public double InfeasibleFraction { get; init; }=0.2;
+    public double CrossoverProbability { get; init; }=0.9;
+        /// <summary>Configured fraction reserved for infeasible candidates.</summary>
+        public double InfeasibleFraction { get; init; }=0.2;
         /// <summary>Validates the parameter set and throws an argument-related exception when invalid.</summary>
         public void Validate(){if(PopulationSize<4)throw new ArgumentOutOfRangeException(nameof(PopulationSize));if(MaximumGenerations<=0)throw new ArgumentOutOfRangeException(nameof(MaximumGenerations));if(!double.IsFinite(DifferentialWeight)||DifferentialWeight<=0.0)throw new ArgumentOutOfRangeException(nameof(DifferentialWeight));if(!double.IsFinite(CrossoverProbability)||CrossoverProbability<0.0||CrossoverProbability>1.0)throw new ArgumentOutOfRangeException(nameof(CrossoverProbability));if(!double.IsFinite(InfeasibleFraction)||InfeasibleFraction<0.0||InfeasibleFraction>=1.0)throw new ArgumentOutOfRangeException(nameof(InfeasibleFraction));} }

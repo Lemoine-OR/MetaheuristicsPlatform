@@ -5,14 +5,25 @@ namespace MetaheuristicsPlatform.Algorithms.AntColony;
 /// <summary>Canonical Ant Colony System parameters.</summary>
 public sealed class AntColonySystemParameters : IMetaheuristicParameters
 {
+    /// <summary>Number of ants used by the colony.</summary>
     public int AntCount { get; init; } = 10;
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 100; // Expose the iteration budget used by the search loop.
+    /// <summary>Gets the configured beta for the search.</summary>
+    /// <remarks>The property initializer supplies <c>2.0</c>.</remarks>
     public double Beta { get; init; } = 2.0;
+    /// <summary>Gets the configured exploitation probability for the search.</summary>
+    /// <remarks>The property initializer supplies <c>0.9</c>.</remarks>
     public double ExploitationProbability { get; init; } = 0.9;
+    /// <summary>Gets the configured global evaporation rate for the search.</summary>
+    /// <remarks>The property initializer supplies <c>0.1</c>.</remarks>
     public double GlobalEvaporationRate { get; init; } = 0.1;
+    /// <summary>Gets the configured local update rate for the search.</summary>
+    /// <remarks>The property initializer supplies <c>0.1</c>.</remarks>
     public double LocalUpdateRate { get; init; } = 0.1;
+    /// <summary>Initial intensity assigned to the pheromone representation.</summary>
     public double InitialPheromone { get; init; } = 0.1;
+    /// <summary>Maximum number of steps available to the construction procedure.</summary>
     public int MaximumConstructionSteps { get; init; } = 100000;
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
@@ -50,18 +61,35 @@ public enum MaxMinAntSystemBestSource
 /// <summary>Canonical MAX-MIN Ant System parameters.</summary>
 public sealed class MaxMinAntSystemParameters : IMetaheuristicParameters
 {
+    /// <summary>Number of ants used by the colony.</summary>
     public int AntCount { get; init; } = 20;
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 100; // Expose the iteration budget used by the search loop.
+    /// <summary>Gets the configured alpha for the search.</summary>
+    /// <remarks>The property initializer supplies <c>1.0</c>.</remarks>
     public double Alpha { get; init; } = 1.0;
+    /// <summary>Gets the configured beta for the search.</summary>
+    /// <remarks>The property initializer supplies <c>2.0</c>.</remarks>
     public double Beta { get; init; } = 2.0;
+    /// <summary>Gets the configured evaporation rate for the search.</summary>
+    /// <remarks>The property initializer supplies <c>0.2</c>.</remarks>
     public double EvaporationRate { get; init; } = 0.2;
+    /// <summary>Initial intensity assigned to the pheromone representation.</summary>
     public double InitialPheromone { get; init; } = 1.0;
+    /// <summary>Gets the configured minimum pheromone for the search.</summary>
+    /// <remarks>The property initializer supplies <c>0.01</c>.</remarks>
     public double MinimumPheromone { get; init; } = 0.01;
+    /// <summary>Gets the configured maximum pheromone for the search.</summary>
+    /// <remarks>The property initializer supplies <c>1.0</c>.</remarks>
     public double MaximumPheromone { get; init; } = 1.0;
+    /// <summary>Gets the configured best source for the search.</summary>
+    /// <remarks>The property initializer supplies <c>MaxMinAntSystemBestSource.BestSoFar</c>.</remarks>
     public MaxMinAntSystemBestSource BestSource { get; init; } =
         MaxMinAntSystemBestSource.BestSoFar;
+    /// <summary>Gets the configured restart after non improving iterations for the search.</summary>
+    /// <remarks>The property initializer supplies <c>0</c>.</remarks>
     public int RestartAfterNonImprovingIterations { get; init; } = 0;
+    /// <summary>Maximum number of steps available to the construction procedure.</summary>
     public int MaximumConstructionSteps { get; init; } = 100000;
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>

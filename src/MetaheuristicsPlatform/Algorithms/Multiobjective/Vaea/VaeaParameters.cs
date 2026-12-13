@@ -1,5 +1,6 @@
 using MetaheuristicsPlatform.Parameters;
 namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Vaea;
+/// <summary>Defines the settings passed to the Vaea implementation.</summary>
 public sealed class VaeaParameters : IMetaheuristicParameters
 {
     /// <summary>Gets the configured population size for the search.</summary>

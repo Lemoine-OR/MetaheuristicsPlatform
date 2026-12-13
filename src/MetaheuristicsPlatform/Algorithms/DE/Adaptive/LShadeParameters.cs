@@ -16,6 +16,8 @@ public sealed class LShadeParameters :
     /// </summary>
     public int InitialPopulationSize { get; init; }
 
+    /// <summary>Gets the configured initial population size multiplier for the search.</summary>
+    /// <remarks>The property initializer supplies <c>18.0</c>.</remarks>
     public double InitialPopulationSizeMultiplier { get; init; } =
         18.0;
 
@@ -23,18 +25,26 @@ public sealed class LShadeParameters :
     public int MinimumPopulationSize { get; init; } =
         4;
 
+    /// <summary>Gets the configured archive size ratio for the search.</summary>
+    /// <remarks>The property initializer supplies <c>2.6</c>.</remarks>
     public double ArchiveSizeRatio { get; init; } =
         2.6;
 
+    /// <summary>Fraction of the ranked population eligible for p-best selection.</summary>
     public double PBestFraction { get; init; } =
         0.11;
 
+    /// <summary>Gets the configured memory size for the search.</summary>
+    /// <remarks>The property initializer supplies <c>6</c>.</remarks>
     public int MemorySize { get; init; } =
         6;
 
+    /// <summary>Value assigned to the adaptation memory at initialization.</summary>
     public double InitialMemoryValue { get; init; } =
         0.5;
 
+    /// <summary>Gets the configured distribution scale for the search.</summary>
+    /// <remarks>The property initializer supplies <c>0.1</c>.</remarks>
     public double DistributionScale { get; init; } =
         0.1;
 
@@ -44,12 +54,16 @@ public sealed class LShadeParameters :
     /// </summary>
     public long MaximumFunctionEvaluations { get; init; }
 
+    /// <summary>Gets the configured function evaluations per dimension for the search.</summary>
+    /// <remarks>The property initializer supplies <c>10_000</c>.</remarks>
     public long FunctionEvaluationsPerDimension { get; init; } =
         10_000;
 
+    /// <summary>Controls whether the search uses its external archive.</summary>
     public bool UseExternalArchive { get; init; } =
         true;
 
+    /// <summary>Policy used to handle candidate coordinates outside the search bounds.</summary>
     public JadeBoundaryHandling BoundaryHandling { get; init; } =
         JadeBoundaryHandling.MidpointToTarget;
 

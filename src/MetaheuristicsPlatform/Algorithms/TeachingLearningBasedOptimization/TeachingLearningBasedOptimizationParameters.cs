@@ -2,6 +2,7 @@ using MetaheuristicsPlatform.Parameters;
 
 namespace MetaheuristicsPlatform.Algorithms.TeachingLearningBasedOptimization;
 
+/// <summary>Defines the settings passed to the Teaching Learning Based Optimization implementation.</summary>
 public sealed class TeachingLearningBasedOptimizationParameters : IMetaheuristicParameters
 {
     /// <summary>Gets the configured population size for the search.</summary>

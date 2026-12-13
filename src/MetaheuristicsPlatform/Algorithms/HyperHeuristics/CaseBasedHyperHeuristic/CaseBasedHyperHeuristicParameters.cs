@@ -2,13 +2,17 @@ using MetaheuristicsPlatform.Parameters;
 
 namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.CaseBasedHyperHeuristic;
 
+/// <summary>Defines the settings passed to the Case Based Hyper Heuristic implementation.</summary>
 public sealed class CaseBasedHyperHeuristicParameters : IMetaheuristicParameters
 {
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 400; // Expose the iteration budget used by the search loop.
     /// <summary>Configured weight governing the magnitude of an adaptive update.</summary>
     public double LearningRate { get; init; } = 0.2;
+    /// <summary>Weight assigned to exploration in the search update.</summary>
     public double Exploration { get; init; } = 1.0;
+    /// <summary>Gets the configured maximum cases for the search.</summary>
+    /// <remarks>The property initializer supplies <c>64</c>.</remarks>
     public int MaximumCases { get; init; } = 64;
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>

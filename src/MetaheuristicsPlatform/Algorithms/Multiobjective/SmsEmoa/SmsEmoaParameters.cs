@@ -1,5 +1,6 @@
 using MetaheuristicsPlatform.Parameters;
 namespace MetaheuristicsPlatform.Algorithms.Multiobjective.SmsEmoa;
+/// <summary>Defines the settings passed to the Sms Emoa implementation.</summary>
 public sealed class SmsEmoaParameters : IMetaheuristicParameters
 {
     /// <summary>Gets the configured population size for the search.</summary>

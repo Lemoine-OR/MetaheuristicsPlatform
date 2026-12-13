@@ -41,6 +41,7 @@ public sealed class LinearInertiaDynamics :
     public double FinalWeight { get; }
     public long TransitionIterations { get; }
 
+    /// <summary>Gets the component identifier reported as <c>linear-inertia</c>.</summary>
     public string Id => "linear-inertia";
 
     public PsoVelocityCoefficients GetCoefficients(

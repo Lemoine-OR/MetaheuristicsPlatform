@@ -2,6 +2,7 @@ using MetaheuristicsPlatform.Parameters;
 
 namespace MetaheuristicsPlatform.Algorithms.HarmonySearch;
 
+/// <summary>Defines the settings passed to the Adaptive Harmony Search Differential Evolution implementation.</summary>
 public sealed class AdaptiveHarmonySearchDifferentialEvolutionParameters : IMetaheuristicParameters
 {
     /// <summary>Gets the configured number of solutions retained in harmony memory.</summary>
@@ -11,15 +12,31 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionParameters : IMeta
     /// <summary>Gets the configured probability of drawing a coordinate from harmony memory.</summary>
     public double HarmonyMemoryConsiderationRate { get; init; } = 0.99; // Use this rate to choose between memory and exploration.
 
+    /// <summary>Gets the configured minimum harmony memory size for the search.</summary>
+    /// <remarks>The property initializer supplies <c>5</c>.</remarks>
     public int MinimumHarmonyMemorySize { get; init; } = 5;
+    /// <summary>Gets the configured maximum harmony memory size per dimension for the search.</summary>
+    /// <remarks>The property initializer supplies <c>18</c>.</remarks>
     public int MaximumHarmonyMemorySizePerDimension { get; init; } = 18;
+    /// <summary>Gets the configured maximum function evaluations per dimension for the search.</summary>
+    /// <remarks>The property initializer supplies <c>10000</c>.</remarks>
     public int MaximumFunctionEvaluationsPerDimension { get; init; } = 10000;
+    /// <summary>Gets the configured learning period for the search.</summary>
+    /// <remarks>The property initializer supplies <c>100</c>.</remarks>
     public int LearningPeriod { get; init; } = 100;
+    /// <summary>Gets the configured pitch adjustment bandwidth for the search.</summary>
+    /// <remarks>The property initializer supplies <c>0.01</c>.</remarks>
     public double PitchAdjustmentBandwidth { get; init; } = 0.01;
+    /// <summary>Gets the configured initial pitch adjustment rate mean for the search.</summary>
+    /// <remarks>The property initializer supplies <c>0.5</c>.</remarks>
     public double InitialPitchAdjustmentRateMean { get; init; } = 0.5;
+    /// <summary>Gets the configured initial scale factor mean for the search.</summary>
+    /// <remarks>The property initializer supplies <c>0.5</c>.</remarks>
     public double InitialScaleFactorMean { get; init; } = 0.5;
 
+    /// <summary>Pitch-adjustment rate exposed for reporting.</summary>
     public double ReportedPitchAdjustmentRate => InitialPitchAdjustmentRateMean;
+    /// <summary>Pitch-adjustment bandwidth exposed for reporting.</summary>
     public double ReportedPitchAdjustmentBandwidth => PitchAdjustmentBandwidth;
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>

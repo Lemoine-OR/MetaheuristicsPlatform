@@ -2,6 +2,7 @@ using MetaheuristicsPlatform.Parameters;
 
 namespace MetaheuristicsPlatform.Algorithms.Multimodal.FuzzyClusteringNichingGa;
 
+/// <summary>Defines the settings passed to the Fuzzy Clustering Niching Ga implementation.</summary>
 public sealed class FuzzyClusteringNichingGaParameters : IMetaheuristicParameters
 {
     /// <summary>Gets the configured population size for the search.</summary>
@@ -18,7 +19,11 @@ public sealed class FuzzyClusteringNichingGaParameters : IMetaheuristicParameter
     public double NicheRadius { get; init; } = 0.1; // Pass the configured distance threshold to niching decisions.
     /// <summary>Configured upper bound on the number of optima retained.</summary>
     public int MaximumOptima { get; init; } = 20;
+    /// <summary>Gets the configured cluster count for the search.</summary>
+    /// <remarks>The property initializer supplies <c>6</c>.</remarks>
     public int ClusterCount { get; init; } = 6;
+    /// <summary>Gets the configured fuzziness for the search.</summary>
+    /// <remarks>The property initializer supplies <c>2.0</c>.</remarks>
     public double Fuzziness { get; init; } = 2.0;
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.

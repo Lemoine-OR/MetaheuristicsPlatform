@@ -2,15 +2,19 @@ using MetaheuristicsPlatform.Parameters;
 
 namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.LateAcceptanceCrossDomainHyperHeuristic;
 
+/// <summary>Defines the settings passed to the Late Acceptance Cross Domain Hyper Heuristic implementation.</summary>
 public sealed class LateAcceptanceCrossDomainHyperHeuristicParameters : IMetaheuristicParameters
 {
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 400; // Expose the iteration budget used by the search loop.
     /// <summary>Configured weight governing the magnitude of an adaptive update.</summary>
     public double LearningRate { get; init; } = 0.2;
+    /// <summary>Weight assigned to exploration in the search update.</summary>
     public double Exploration { get; init; } = 1.0;
     /// <summary>Number of entries retained by the history mechanism.</summary>
     public int HistoryLength { get; init; } = 50;
+    /// <summary>Gets the configured choice recency weight for the search.</summary>
+    /// <remarks>The property initializer supplies <c>0.2</c>.</remarks>
     public double ChoiceRecencyWeight { get; init; } = 0.2;
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>

@@ -2,14 +2,18 @@ using MetaheuristicsPlatform.Parameters;
 
 namespace MetaheuristicsPlatform.Algorithms.Multimodal.SpeciesBasedPso;
 
+/// <summary>Defines the settings passed to the Species Based Pso implementation.</summary>
 public sealed class SpeciesBasedPsoParameters : IMetaheuristicParameters
 {
     /// <summary>Gets the configured number of particles in the swarm.</summary>
     public int SwarmSize { get; init; } = 80; // Expose the particle count used when the swarm is initialized.
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 180; // Expose the iteration budget used by the search loop.
+    /// <summary>Weight on the particle's current velocity.</summary>
     public double Inertia { get; init; } = 0.7;
+    /// <summary>Multiplier for attraction toward the particle's personal best.</summary>
     public double Cognitive { get; init; } = 1.5;
+    /// <summary>Multiplier for attraction toward the particle's social guide.</summary>
     public double Social { get; init; } = 1.5;
     /// <summary>Gets the configured radius used by the niching policy.</summary>
     public double NicheRadius { get; init; } = 0.1; // Pass the configured distance threshold to niching decisions.

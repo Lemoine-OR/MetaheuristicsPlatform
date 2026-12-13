@@ -1,12 +1,17 @@
 using MetaheuristicsPlatform.Parameters;
 namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Nsga;
+/// <summary>Defines the settings passed to the Nsga implementation.</summary>
 public sealed class NsgaParameters : IMetaheuristicParameters
 {
     /// <summary>Gets the configured population size for the search.</summary>
     public int PopulationSize { get; init; } = 80; // Pass the configured population budget to the algorithm.
     /// <summary>Gets the configured generation limit.</summary>
     public int MaximumGenerations { get; init; } = 200; // Expose the generation budget independently of the stopping criterion.
+    /// <summary>Gets the configured sharing radius for the search.</summary>
+    /// <remarks>The property initializer supplies <c>0.2</c>.</remarks>
     public double SharingRadius { get; init; } = 0.2;
+    /// <summary>Gets the configured sharing alpha for the search.</summary>
+    /// <remarks>The property initializer supplies <c>1.0</c>.</remarks>
     public double SharingAlpha { get; init; } = 1.0;
     /// <summary>Gets the configured probability of attempting crossover.</summary>
     public double CrossoverProbability { get; init; } = 0.9; // Supply the probability used by the recombination decision.

@@ -8,6 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.AdaptiveLargeNeighborhoodSearch;
 public sealed class PairCoupledSegmentedRouletteOperatorSelectionStrategy :
     IAdaptiveLargeNeighborhoodOperatorSelectionStrategy
 {
+    /// <summary>Gets the component identifier reported as <c>alns.advanced.selection.pair-coupled-segmented-roulette</c>.</summary>
     public string Id =>
         "alns.advanced.selection.pair-coupled-segmented-roulette";
 
@@ -206,6 +207,7 @@ public sealed class AlphaUcbOperatorPairSelectionStrategy :
             initialAverageReward;
     }
 
+    /// <summary>Gets the component identifier reported as <c>alns.advanced.selection.alpha-ucb-hendel-2022</c>.</summary>
     public string Id =>
         "alns.advanced.selection.alpha-ucb-hendel-2022";
 

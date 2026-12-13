@@ -35,9 +35,12 @@ public sealed class PsoParameters :
     public double InitialVelocityRangeFraction { get; init; } =
         0.5;
 
+    /// <summary>Gets the configured velocity limit range fraction for the search.</summary>
+    /// <remarks>The property initializer supplies <c>1.0</c>.</remarks>
     public double? VelocityLimitRangeFraction { get; init; } =
         1.0;
 
+    /// <summary>Policy used to handle candidate coordinates outside the search bounds.</summary>
     public PsoBoundaryHandling BoundaryHandling { get; init; } =
         PsoBoundaryHandling.Clamp;
 

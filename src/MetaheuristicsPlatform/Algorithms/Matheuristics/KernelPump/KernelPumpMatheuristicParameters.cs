@@ -2,9 +2,14 @@ using MetaheuristicsPlatform.Parameters;
 
 namespace MetaheuristicsPlatform.Algorithms.Matheuristics.KernelPump;
 
+/// <summary>Defines the settings passed to the Kernel Pump Matheuristic implementation.</summary>
 public sealed class KernelPumpMatheuristicParameters : IMetaheuristicParameters
 {
+    /// <summary>Gets the configured bucket count for the search.</summary>
+    /// <remarks>The property initializer supplies <c>3</c>.</remarks>
     public int BucketCount { get; init; } = 3;
+    /// <summary>Gets the configured maximum pump iterations for the search.</summary>
+    /// <remarks>The property initializer supplies <c>8</c>.</remarks>
     public int MaximumPumpIterations { get; init; } = 8;
     /// <summary>Configured node limit for the delegated subproblem solve.</summary>
     public int NodeLimit { get; init; } = 1000;

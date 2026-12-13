@@ -2,6 +2,7 @@ using MetaheuristicsPlatform.Parameters;
 
 namespace MetaheuristicsPlatform.Algorithms.Multimodal.BiobjectiveMultimodalEa;
 
+/// <summary>Defines the settings passed to the Biobjective Multimodal Ea implementation.</summary>
 public sealed class BiobjectiveMultimodalEaParameters : IMetaheuristicParameters
 {
     /// <summary>Gets the configured population size for the search.</summary>
@@ -18,6 +19,8 @@ public sealed class BiobjectiveMultimodalEaParameters : IMetaheuristicParameters
     public double NicheRadius { get; init; } = 0.1; // Pass the configured distance threshold to niching decisions.
     /// <summary>Configured upper bound on the number of optima retained.</summary>
     public int MaximumOptima { get; init; } = 20;
+        /// <summary>Gets the configured gradient step for the search.</summary>
+        /// <remarks>The property initializer supplies <c>1e-4</c>.</remarks>
         public double GradientStep { get; init; } = 1e-4;
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>

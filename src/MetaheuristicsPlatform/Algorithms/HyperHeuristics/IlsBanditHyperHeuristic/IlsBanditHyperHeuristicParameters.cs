@@ -2,14 +2,20 @@ using MetaheuristicsPlatform.Parameters;
 
 namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.IlsBanditHyperHeuristic;
 
+/// <summary>Defines the settings passed to the Ils Bandit Hyper Heuristic implementation.</summary>
 public sealed class IlsBanditHyperHeuristicParameters : IMetaheuristicParameters
 {
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 400; // Expose the iteration budget used by the search loop.
     /// <summary>Configured weight governing the magnitude of an adaptive update.</summary>
     public double LearningRate { get; init; } = 0.2;
+    /// <summary>Weight assigned to exploration in the search update.</summary>
     public double Exploration { get; init; } = 1.0;
+    /// <summary>Gets the configured subset size for the search.</summary>
+    /// <remarks>The property initializer supplies <c>4</c>.</remarks>
     public int SubsetSize { get; init; } = 4;
+    /// <summary>Gets the configured perturbation period for the search.</summary>
+    /// <remarks>The property initializer supplies <c>25</c>.</remarks>
     public int PerturbationPeriod { get; init; } = 25;
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>

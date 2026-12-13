@@ -2,6 +2,7 @@ using MetaheuristicsPlatform.Parameters;
 
 namespace MetaheuristicsPlatform.Algorithms.Acceptance;
 
+/// <summary>Defines the settings passed to the Great Deluge implementation.</summary>
 public sealed class GreatDelugeParameters : IMetaheuristicParameters
 {
     /// <summary>Positive absolute level change after each attempted transition.</summary>

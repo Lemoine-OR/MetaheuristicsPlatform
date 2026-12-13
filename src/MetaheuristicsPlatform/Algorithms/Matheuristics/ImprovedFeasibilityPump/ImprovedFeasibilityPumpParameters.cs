@@ -2,10 +2,13 @@ using MetaheuristicsPlatform.Parameters;
 
 namespace MetaheuristicsPlatform.Algorithms.Matheuristics.ImprovedFeasibilityPump;
 
+/// <summary>Defines the settings passed to the Improved Feasibility Pump implementation.</summary>
 public sealed class ImprovedFeasibilityPumpParameters : IMetaheuristicParameters
 {
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 20; // Expose the iteration budget used by the search loop.
+    /// <summary>Gets the configured objective weight for the search.</summary>
+    /// <remarks>The property initializer supplies <c>0.15</c>.</remarks>
     public double ObjectiveWeight { get; init; } = 0.15;
     /// <summary>Configured node limit for the delegated subproblem solve.</summary>
     public int NodeLimit { get; init; } = 1000;

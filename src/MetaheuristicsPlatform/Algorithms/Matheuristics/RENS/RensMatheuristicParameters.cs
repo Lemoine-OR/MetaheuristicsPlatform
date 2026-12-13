@@ -2,8 +2,11 @@ using MetaheuristicsPlatform.Parameters;
 
 namespace MetaheuristicsPlatform.Algorithms.Matheuristics.RENS;
 
+/// <summary>Defines the settings passed to the Rens Matheuristic implementation.</summary>
 public sealed class RensMatheuristicParameters : IMetaheuristicParameters
 {
+    /// <summary>Gets the configured integrality tolerance for the search.</summary>
+    /// <remarks>The property initializer supplies <c>1e-6</c>.</remarks>
     public double IntegralityTolerance { get; init; } = 1e-6;
     /// <summary>Configured node limit for the delegated subproblem solve.</summary>
     public int NodeLimit { get; init; } = 1000;

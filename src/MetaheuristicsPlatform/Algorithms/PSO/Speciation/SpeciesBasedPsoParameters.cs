@@ -2,12 +2,15 @@ using MetaheuristicsPlatform.Parameters;
 
 namespace MetaheuristicsPlatform.Algorithms.PSO.Speciation;
 
+/// <summary>Defines the settings passed to the Species Based Pso implementation.</summary>
 public sealed class SpeciesBasedPsoParameters : IMetaheuristicParameters
 {
     /// <summary>Gets the configured number of particles in the swarm.</summary>
     public int SwarmSize { get; init; } = 50; // Expose the particle count used when the swarm is initialized.
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 1000; // Expose the iteration budget used by the search loop.
+    /// <summary>Gets the configured species radius fraction for the search.</summary>
+    /// <remarks>The property initializer supplies <c>0.1</c>.</remarks>
     public double SpeciesRadiusFraction { get; init; } = 0.1;
     /// <summary>Multiplier applied to the particle's previous velocity.</summary>
     public double InertiaWeight { get; init; } = 0.729844;

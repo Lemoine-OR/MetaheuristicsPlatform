@@ -1,5 +1,6 @@
 using MetaheuristicsPlatform.Parameters;
 namespace MetaheuristicsPlatform.Algorithms.SymbioticOrganismsSearch;
+/// <summary>Defines the settings passed to the Symbiotic Organisms Search implementation.</summary>
 public sealed class SymbioticOrganismsSearchParameters : IMetaheuristicParameters {
     /// <summary>Configured population size for the search.</summary>
     public int PopulationSize { get; init; }=30;

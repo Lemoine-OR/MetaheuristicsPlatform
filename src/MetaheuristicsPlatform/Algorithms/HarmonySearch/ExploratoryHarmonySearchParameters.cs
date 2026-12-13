@@ -2,6 +2,7 @@ using MetaheuristicsPlatform.Parameters;
 
 namespace MetaheuristicsPlatform.Algorithms.HarmonySearch;
 
+/// <summary>Defines the settings passed to the Exploratory Harmony Search implementation.</summary>
 public sealed class ExploratoryHarmonySearchParameters : IMetaheuristicParameters
 {
     /// <summary>Gets the configured number of solutions retained in harmony memory.</summary>
@@ -10,10 +11,16 @@ public sealed class ExploratoryHarmonySearchParameters : IMetaheuristicParameter
     public int MaximumImprovisations { get; init; } = 1000;
     /// <summary>Gets the configured probability of drawing a coordinate from harmony memory.</summary>
     public double HarmonyMemoryConsiderationRate { get; init; } = 0.99; // Use this rate to choose between memory and exploration.
+    /// <summary>Gets the configured pitch adjustment rate for the search.</summary>
+    /// <remarks>The property initializer supplies <c>0.33</c>.</remarks>
     public double PitchAdjustmentRate { get; init; } = 0.33;
+    /// <summary>Gets the configured standard deviation multiplier for the search.</summary>
+    /// <remarks>The property initializer supplies <c>1.17</c>.</remarks>
     public double StandardDeviationMultiplier { get; init; } = 1.17;
 
+    /// <summary>Pitch-adjustment rate exposed for reporting.</summary>
     public double ReportedPitchAdjustmentRate => PitchAdjustmentRate;
+    /// <summary>Pitch-adjustment bandwidth exposed for reporting.</summary>
     public double ReportedPitchAdjustmentBandwidth => StandardDeviationMultiplier;
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>

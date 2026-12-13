@@ -2,6 +2,7 @@ using MetaheuristicsPlatform.Parameters;
 
 namespace MetaheuristicsPlatform.Algorithms.HarmonySearch;
 
+/// <summary>Defines the settings passed to the Improved Harmony Search Differential Mutation implementation.</summary>
 public sealed class ImprovedHarmonySearchDifferentialMutationParameters : IMetaheuristicParameters
 {
     /// <summary>Gets the configured number of solutions retained in harmony memory.</summary>
@@ -11,7 +12,9 @@ public sealed class ImprovedHarmonySearchDifferentialMutationParameters : IMetah
     /// <summary>Gets the configured probability of drawing a coordinate from harmony memory.</summary>
     public double HarmonyMemoryConsiderationRate { get; init; } = 0.8; // Use this rate to choose between memory and exploration.
 
+    /// <summary>Pitch-adjustment rate exposed for reporting.</summary>
     public double ReportedPitchAdjustmentRate => 1.0;
+    /// <summary>Pitch-adjustment bandwidth exposed for reporting.</summary>
     public double ReportedPitchAdjustmentBandwidth => 0.0;
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>

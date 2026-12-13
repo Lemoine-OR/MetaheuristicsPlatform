@@ -7,17 +7,35 @@ namespace MetaheuristicsPlatform.Algorithms.TS;
 /// </summary>
 public sealed class ReactiveTabuSearchParameters : IMetaheuristicParameters
 {
+    /// <summary>Gets the configured initial tabu tenure for the search.</summary>
+    /// <remarks>The property initializer supplies <c>1</c>.</remarks>
     public int InitialTabuTenure { get; init; } = 1;
+    /// <summary>Lower bound of the configured tabu tenure.</summary>
     public int MinimumTabuTenure { get; init; } = 1;
+    /// <summary>Upper bound of the configured tabu tenure.</summary>
     public int MaximumTabuTenure { get; init; } = 128;
 
+    /// <summary>Gets the configured tenure increase factor for the search.</summary>
+    /// <remarks>The property initializer supplies <c>1.3</c>.</remarks>
     public double TenureIncreaseFactor { get; init; } = 1.3;
+    /// <summary>Gets the configured tenure decrease factor for the search.</summary>
+    /// <remarks>The property initializer supplies <c>0.9</c>.</remarks>
     public double TenureDecreaseFactor { get; init; } = 0.9;
+    /// <summary>Gets the configured tenure decrease after iterations without repetition for the search.</summary>
+    /// <remarks>The property initializer supplies <c>100</c>.</remarks>
     public int TenureDecreaseAfterIterationsWithoutRepetition { get; init; } = 100;
 
+    /// <summary>Gets the configured cycle length moving average alpha for the search.</summary>
+    /// <remarks>The property initializer supplies <c>0.1</c>.</remarks>
     public double CycleLengthMovingAverageAlpha { get; init; } = 0.1;
+    /// <summary>Gets the configured diversification repetition threshold for the search.</summary>
+    /// <remarks>The property initializer supplies <c>3</c>.</remarks>
     public int DiversificationRepetitionThreshold { get; init; } = 3;
+    /// <summary>Gets the configured diversification cycle multiplier for the search.</summary>
+    /// <remarks>The property initializer supplies <c>1.0</c>.</remarks>
     public double DiversificationCycleMultiplier { get; init; } = 1.0;
+    /// <summary>Gets the configured maximum diversification moves for the search.</summary>
+    /// <remarks>The property initializer supplies <c>10_000</c>.</remarks>
     public int MaximumDiversificationMoves { get; init; } = 10_000;
 
     /// <summary>
@@ -32,13 +50,16 @@ public sealed class ReactiveTabuSearchParameters : IMetaheuristicParameters
     /// </summary>
     public int IntensificationAfterIterationsWithoutImprovement { get; init; }
 
+    /// <summary>Selects the default aspiration policy when a custom one is absent.</summary>
     public TabuAspirationCriterionKind AspirationCriterionKind { get; init; } =
         TabuAspirationCriterionKind.BestSoFar;
 
+    /// <summary>Optional aspiration policy supplied by the caller.</summary>
     public ITabuAspirationCriterion? CustomAspirationCriterion { get; init; }
 
     public IReactiveTabuTenurePolicy? CustomReactiveTenurePolicy { get; init; }
 
+    /// <summary>Initial storage capacity requested for the search memory.</summary>
     public int MemoryInitialCapacity { get; init; } = 256;
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>

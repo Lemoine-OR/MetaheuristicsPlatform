@@ -2,6 +2,7 @@ using MetaheuristicsPlatform.Parameters;
 
 namespace MetaheuristicsPlatform.Algorithms.Multimodal.NeighborhoodMutationDe;
 
+/// <summary>Defines the settings passed to the Neighborhood Mutation De implementation.</summary>
 public sealed class NeighborhoodMutationDeParameters : IMetaheuristicParameters
 {
     /// <summary>Gets the configured population size for the search.</summary>
@@ -16,6 +17,7 @@ public sealed class NeighborhoodMutationDeParameters : IMetaheuristicParameters
     public double NicheRadius { get; init; } = 0.1; // Pass the configured distance threshold to niching decisions.
     /// <summary>Configured upper bound on the number of optima retained.</summary>
     public int MaximumOptima { get; init; } = 20;
+    /// <summary>Configured number of entries considered in the neighborhood.</summary>
     public int NeighborhoodSize { get; init; } = 8;
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.

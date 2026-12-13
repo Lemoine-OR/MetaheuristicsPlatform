@@ -2,10 +2,13 @@ using MetaheuristicsPlatform.Parameters;
 
 namespace MetaheuristicsPlatform.Algorithms.Matheuristics.LocalBranching;
 
+/// <summary>Defines the settings passed to the Local Branching Matheuristic implementation.</summary>
 public sealed class LocalBranchingMatheuristicParameters : IMetaheuristicParameters
 {
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 8; // Expose the iteration budget used by the search loop.
+    /// <summary>Gets the configured hamming radius for the search.</summary>
+    /// <remarks>The property initializer supplies <c>2</c>.</remarks>
     public int HammingRadius { get; init; } = 2;
     /// <summary>Configured node limit for the delegated subproblem solve.</summary>
     public int NodeLimit { get; init; } = 1000;

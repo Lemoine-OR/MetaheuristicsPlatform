@@ -2,6 +2,7 @@ using MetaheuristicsPlatform.Parameters;
 
 namespace MetaheuristicsPlatform.Algorithms.Acceptance;
 
+/// <summary>Defines the settings passed to the Demon Acceptance implementation.</summary>
 public sealed class DemonAcceptanceParameters : IMetaheuristicParameters
 {
     /// <summary>

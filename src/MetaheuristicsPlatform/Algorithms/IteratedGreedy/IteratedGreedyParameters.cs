@@ -2,6 +2,7 @@ using MetaheuristicsPlatform.Parameters;
 
 namespace MetaheuristicsPlatform.Algorithms.IteratedGreedy;
 
+/// <summary>Defines the settings passed to the Iterated Greedy implementation.</summary>
 public sealed class IteratedGreedyParameters : IMetaheuristicParameters
 {
     /// <summary>

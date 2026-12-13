@@ -1,14 +1,17 @@
 using MetaheuristicsPlatform.Parameters;
 namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Paes;
+/// <summary>Defines the settings passed to the Paes implementation.</summary>
 public sealed class PaesParameters : IMetaheuristicParameters
 {
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 1000; // Expose the iteration budget used by the search loop.
     /// <summary>Gets the configured size of the algorithm archive.</summary>
     public int ArchiveSize { get; init; } = 100; // Expose the archive size used by the algorithm.
+    /// <summary>Number of intervals used to partition each objective-space grid dimension.</summary>
     public int GridDivisions { get; init; } = 10;
     /// <summary>Gets the configured probability of attempting mutation.</summary>
     public double MutationProbability { get; init; } = -1.0; // Supply the probability used by the mutation decision.
+    /// <summary>Distribution index controlling the spread of polynomial mutation.</summary>
     public double MutationDistributionIndex { get; init; } = 20.0;
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.

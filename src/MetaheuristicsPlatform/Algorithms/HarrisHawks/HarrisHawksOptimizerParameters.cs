@@ -1,5 +1,6 @@
 using MetaheuristicsPlatform.Parameters;
 namespace MetaheuristicsPlatform.Algorithms.HarrisHawks;
+/// <summary>Defines the settings passed to the Harris Hawks Optimizer implementation.</summary>
 public sealed class HarrisHawksOptimizerParameters : IMetaheuristicParameters
 {
     /// <summary>Gets the configured population size for the search.</summary>

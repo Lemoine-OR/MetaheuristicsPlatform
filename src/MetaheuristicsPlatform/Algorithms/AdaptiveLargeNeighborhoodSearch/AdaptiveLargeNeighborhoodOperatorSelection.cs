@@ -60,6 +60,7 @@ public sealed class IndependentSegmentedRouletteOperatorSelectionStrategy :
     {
     }
 
+    /// <summary>Gets the component identifier reported as <c>alns.selection.roulette-independent</c>.</summary>
     public string Id =>
         "alns.selection.roulette-independent";
 

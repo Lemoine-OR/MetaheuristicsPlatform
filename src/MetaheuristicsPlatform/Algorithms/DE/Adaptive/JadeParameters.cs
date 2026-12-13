@@ -24,18 +24,26 @@ public sealed class JadeParameters :
     public double AdaptationRate { get; init; } =
         0.1;
 
+    /// <summary>Gets the configured initial mean differential weight for the search.</summary>
+    /// <remarks>The property initializer supplies <c>0.5</c>.</remarks>
     public double InitialMeanDifferentialWeight { get; init; } =
         0.5;
 
+    /// <summary>Gets the configured initial mean crossover probability for the search.</summary>
+    /// <remarks>The property initializer supplies <c>0.5</c>.</remarks>
     public double InitialMeanCrossoverProbability { get; init; } =
         0.5;
 
+    /// <summary>Gets the configured distribution scale for the search.</summary>
+    /// <remarks>The property initializer supplies <c>0.1</c>.</remarks>
     public double DistributionScale { get; init; } =
         0.1;
 
+    /// <summary>Controls whether the search uses its external archive.</summary>
     public bool UseExternalArchive { get; init; } =
         true;
 
+    /// <summary>Policy used to handle candidate coordinates outside the search bounds.</summary>
     public JadeBoundaryHandling BoundaryHandling { get; init; } =
         JadeBoundaryHandling.MidpointToTarget;
 

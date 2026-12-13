@@ -1,11 +1,14 @@
 using MetaheuristicsPlatform.Parameters;
 namespace MetaheuristicsPlatform.Algorithms.WhaleOptimization;
+/// <summary>Defines the settings passed to the Whale Optimization Algorithm implementation.</summary>
 public sealed class WhaleOptimizationAlgorithmParameters : IMetaheuristicParameters
 {
     /// <summary>Gets the configured population size for the search.</summary>
     public int PopulationSize { get; init; } = 30; // Pass the configured population budget to the algorithm.
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 200; // Expose the iteration budget used by the search loop.
+    /// <summary>Gets the configured spiral constant for the search.</summary>
+    /// <remarks>The property initializer supplies <c>1.0</c>.</remarks>
     public double SpiralConstant { get; init; } = 1.0;
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.

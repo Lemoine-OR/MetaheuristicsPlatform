@@ -1,5 +1,6 @@
 using MetaheuristicsPlatform.Parameters;
 namespace MetaheuristicsPlatform.Algorithms.BlackHole;
+/// <summary>Defines the settings passed to the Black Hole implementation.</summary>
 public sealed class BlackHoleParameters : IMetaheuristicParameters {
     /// <summary>Configured population size for the search.</summary>
     public int PopulationSize { get; init; }=30;

@@ -2,6 +2,7 @@ using MetaheuristicsPlatform.Parameters;
 
 namespace MetaheuristicsPlatform.Algorithms.Multimodal.DynamicNicheSharingGa;
 
+/// <summary>Defines the settings passed to the Dynamic Niche Sharing Ga implementation.</summary>
 public sealed class DynamicNicheSharingGaParameters : IMetaheuristicParameters
 {
     /// <summary>Gets the configured population size for the search.</summary>
@@ -18,6 +19,8 @@ public sealed class DynamicNicheSharingGaParameters : IMetaheuristicParameters
     public double NicheRadius { get; init; } = 0.1; // Pass the configured distance threshold to niching decisions.
     /// <summary>Configured upper bound on the number of optima retained.</summary>
     public int MaximumOptima { get; init; } = 20;
+    /// <summary>Gets the configured sharing alpha for the search.</summary>
+    /// <remarks>The property initializer supplies <c>1.0</c>.</remarks>
     public double SharingAlpha { get; init; } = 1.0;
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.

@@ -2,6 +2,7 @@ using MetaheuristicsPlatform.Parameters;
 
 namespace MetaheuristicsPlatform.Algorithms.PSO.BareBones;
 
+/// <summary>Defines the settings passed to the Bare Bones Pso implementation.</summary>
 public sealed class BareBonesPsoParameters : IMetaheuristicParameters
 {
     /// <summary>Gets the configured number of particles in the swarm.</summary>

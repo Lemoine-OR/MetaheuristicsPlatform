@@ -1,5 +1,6 @@
 using MetaheuristicsPlatform.Parameters;
 namespace MetaheuristicsPlatform.Algorithms.SalpSwarm;
+/// <summary>Defines the settings passed to the Salp Swarm Algorithm implementation.</summary>
 public sealed class SalpSwarmAlgorithmParameters : IMetaheuristicParameters
 {
     /// <summary>Gets the configured population size for the search.</summary>

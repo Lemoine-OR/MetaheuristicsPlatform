@@ -2,6 +2,7 @@ using MetaheuristicsPlatform.Parameters;
 
 namespace MetaheuristicsPlatform.Algorithms.SA;
 
+/// <summary>Defines the settings passed to the Simulated Annealing implementation.</summary>
 public sealed class SimulatedAnnealingParameters :
     IMetaheuristicParameters
 {
@@ -13,9 +14,13 @@ public sealed class SimulatedAnnealingParameters :
     public double MinimumTemperature { get; init; } =
         1e-9;
 
+    /// <summary>Gets the configured transitions per temperature level for the search.</summary>
+    /// <remarks>The property initializer supplies <c>100</c>.</remarks>
     public int TransitionsPerTemperatureLevel { get; init; } =
         100;
 
+    /// <summary>Gets the configured cooling schedule for the search.</summary>
+    /// <remarks>The property initializer supplies <c>SimulatedAnnealingCoolingScheduleKind.Geometric</c>.</remarks>
     public SimulatedAnnealingCoolingScheduleKind CoolingSchedule { get; init; } =
         SimulatedAnnealingCoolingScheduleKind.Geometric;
 
@@ -25,33 +30,53 @@ public sealed class SimulatedAnnealingParameters :
     /// </summary>
     public ISimulatedAnnealingCoolingSchedule? CustomCoolingSchedule { get; init; }
 
+    /// <summary>Gets the configured geometric alpha for the search.</summary>
+    /// <remarks>The property initializer supplies <c>0.95</c>.</remarks>
     public double GeometricAlpha { get; init; } =
         0.95;
 
+    /// <summary>Gets the configured lundy mees beta for the search.</summary>
+    /// <remarks>The property initializer supplies <c>0.001</c>.</remarks>
     public double LundyMeesBeta { get; init; } =
         0.001;
 
+    /// <summary>Gets the configured linear decrement for the search.</summary>
+    /// <remarks>The property initializer supplies <c>0.01</c>.</remarks>
     public double LinearDecrement { get; init; } =
         0.01;
 
+    /// <summary>Gets the configured ingber dimension for the search.</summary>
+    /// <remarks>The property initializer supplies <c>1</c>.</remarks>
     public int IngberDimension { get; init; } =
         1;
 
+    /// <summary>Gets the configured ingber c for the search.</summary>
+    /// <remarks>The property initializer supplies <c>1.0</c>.</remarks>
     public double IngberC { get; init; } =
         1.0;
 
+    /// <summary>Gets the configured tsallis visiting q for the search.</summary>
+    /// <remarks>The property initializer supplies <c>2.0</c>.</remarks>
     public double TsallisVisitingQ { get; init; } =
         2.0;
 
+    /// <summary>Gets the configured aarts van laarhoven delta for the search.</summary>
+    /// <remarks>The property initializer supplies <c>0.1</c>.</remarks>
     public double AartsVanLaarhovenDelta { get; init; } =
         0.1;
 
+    /// <summary>Gets the configured huang lambda for the search.</summary>
+    /// <remarks>The property initializer supplies <c>0.6</c>.</remarks>
     public double HuangLambda { get; init; } =
         0.6;
 
+    /// <summary>Gets the configured triki target mean objective decrease for the search.</summary>
+    /// <remarks>The property initializer supplies <c>0.001</c>.</remarks>
     public double TrikiTargetMeanObjectiveDecrease { get; init; } =
         0.001;
 
+    /// <summary>Gets the configured stop at minimum temperature for the search.</summary>
+    /// <remarks>The property initializer supplies <c>true</c>.</remarks>
     public bool StopAtMinimumTemperature { get; init; } =
         true;
 

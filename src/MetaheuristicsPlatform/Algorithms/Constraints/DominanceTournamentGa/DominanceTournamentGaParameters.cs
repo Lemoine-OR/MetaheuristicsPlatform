@@ -2,6 +2,7 @@ using MetaheuristicsPlatform.Parameters;
 
 namespace MetaheuristicsPlatform.Algorithms.Constraints.DominanceTournamentGa;
 
+/// <summary>Defines the settings passed to the Dominance Tournament Ga implementation.</summary>
 public sealed class DominanceTournamentGaParameters : IMetaheuristicParameters
 {
     /// <summary>Gets the configured population size for the search.</summary>

@@ -2,14 +2,21 @@ using MetaheuristicsPlatform.Parameters;
 
 namespace MetaheuristicsPlatform.Algorithms.GravitationalSearch;
 
+/// <summary>Defines the settings passed to the Gravitational Search implementation.</summary>
 public sealed class GravitationalSearchParameters : IMetaheuristicParameters
 {
     /// <summary>Gets the configured population size for the search.</summary>
     public int PopulationSize { get; init; } = 30; // Pass the configured population budget to the algorithm.
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 200; // Expose the iteration budget used by the search loop.
+    /// <summary>Gets the configured initial gravitational constant for the search.</summary>
+    /// <remarks>The property initializer supplies <c>100.0</c>.</remarks>
     public double InitialGravitationalConstant { get; init; } = 100.0;
+    /// <summary>Gets the configured gravity decay for the search.</summary>
+    /// <remarks>The property initializer supplies <c>20.0</c>.</remarks>
     public double GravityDecay { get; init; } = 20.0;
+    /// <summary>Gets the configured distance epsilon for the search.</summary>
+    /// <remarks>The property initializer supplies <c>1e-12</c>.</remarks>
     public double DistanceEpsilon { get; init; } = 1e-12;
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.

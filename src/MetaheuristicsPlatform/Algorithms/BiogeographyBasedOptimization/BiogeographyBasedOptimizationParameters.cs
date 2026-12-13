@@ -2,6 +2,7 @@ using MetaheuristicsPlatform.Parameters;
 
 namespace MetaheuristicsPlatform.Algorithms.BiogeographyBasedOptimization;
 
+/// <summary>Defines the settings passed to the Biogeography Based Optimization implementation.</summary>
 public sealed class BiogeographyBasedOptimizationParameters : IMetaheuristicParameters
 {
     /// <summary>Gets the configured population size for the search.</summary>
@@ -10,8 +11,14 @@ public sealed class BiogeographyBasedOptimizationParameters : IMetaheuristicPara
     public int MaximumIterations { get; init; } = 200; // Expose the iteration budget used by the search loop.
     /// <summary>Number of leading candidates designated as elite.</summary>
     public int EliteCount { get; init; } = 2;
+    /// <summary>Gets the configured maximum immigration rate for the search.</summary>
+    /// <remarks>The property initializer supplies <c>1.0</c>.</remarks>
     public double MaximumImmigrationRate { get; init; } = 1.0;
+    /// <summary>Gets the configured maximum emigration rate for the search.</summary>
+    /// <remarks>The property initializer supplies <c>1.0</c>.</remarks>
     public double MaximumEmigrationRate { get; init; } = 1.0;
+    /// <summary>Gets the configured maximum mutation rate for the search.</summary>
+    /// <remarks>The property initializer supplies <c>0.01</c>.</remarks>
     public double MaximumMutationRate { get; init; } = 0.01;
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>

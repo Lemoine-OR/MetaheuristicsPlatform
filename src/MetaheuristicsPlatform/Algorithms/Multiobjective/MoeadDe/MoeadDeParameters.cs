@@ -1,17 +1,22 @@
 using MetaheuristicsPlatform.Parameters;
 namespace MetaheuristicsPlatform.Algorithms.Multiobjective.MoeadDe;
+/// <summary>Defines the settings passed to the Moead De implementation.</summary>
 public sealed class MoeadDeParameters : IMetaheuristicParameters
 {
     /// <summary>Gets the configured population size for the search.</summary>
     public int PopulationSize { get; init; } = 100; // Pass the configured population budget to the algorithm.
     /// <summary>Gets the configured generation limit.</summary>
     public int MaximumGenerations { get; init; } = 200; // Expose the generation budget independently of the stopping criterion.
+    /// <summary>Configured number of entries considered in the neighborhood.</summary>
     public int NeighborhoodSize { get; init; } = 20;
+    /// <summary>Probability of selecting parents from the local mating neighborhood.</summary>
     public double NeighborhoodMatingProbability { get; init; } = 0.9;
     /// <summary>Scale applied to the difference vector in differential mutation.</summary>
     public double DifferentialWeight { get; init; } = 0.5;
     /// <summary>Gets the configured probability of attempting crossover.</summary>
     public double CrossoverProbability { get; init; } = 1.0; // Supply the probability used by the recombination decision.
+    /// <summary>Gets the configured maximum replacements for the search.</summary>
+    /// <remarks>The property initializer supplies <c>2</c>.</remarks>
     public int MaximumReplacements { get; init; } = 2;
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.

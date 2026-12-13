@@ -2,17 +2,28 @@ using MetaheuristicsPlatform.Parameters;
 
 namespace MetaheuristicsPlatform.Algorithms.BatAlgorithm;
 
+/// <summary>Defines the settings passed to the Bat Algorithm implementation.</summary>
 public sealed class BatAlgorithmParameters : IMetaheuristicParameters
 {
     /// <summary>Gets the configured population size for the search.</summary>
     public int PopulationSize { get; init; } = 25; // Pass the configured population budget to the algorithm.
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 200; // Expose the iteration budget used by the search loop.
+    /// <summary>Lower endpoint of the bat frequency range.</summary>
     public double MinimumFrequency { get; init; } = 0.0;
+    /// <summary>Upper endpoint of the bat frequency range.</summary>
     public double MaximumFrequency { get; init; } = 2.0;
+    /// <summary>Gets the configured initial loudness for the search.</summary>
+    /// <remarks>The property initializer supplies <c>1.0</c>.</remarks>
     public double InitialLoudness { get; init; } = 1.0;
+    /// <summary>Gets the configured initial pulse rate for the search.</summary>
+    /// <remarks>The property initializer supplies <c>0.5</c>.</remarks>
     public double InitialPulseRate { get; init; } = 0.5;
+    /// <summary>Gets the configured loudness decay for the search.</summary>
+    /// <remarks>The property initializer supplies <c>0.9</c>.</remarks>
     public double LoudnessDecay { get; init; } = 0.9;
+    /// <summary>Gets the configured pulse growth for the search.</summary>
+    /// <remarks>The property initializer supplies <c>0.9</c>.</remarks>
     public double PulseGrowth { get; init; } = 0.9;
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>

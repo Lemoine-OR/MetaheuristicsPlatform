@@ -2,6 +2,7 @@ using MetaheuristicsPlatform.Parameters;
 
 namespace MetaheuristicsPlatform.Algorithms.Acceptance;
 
+/// <summary>Defines the settings passed to the Late Acceptance implementation.</summary>
 public sealed class LateAcceptanceParameters : IMetaheuristicParameters
 {
     /// <summary>

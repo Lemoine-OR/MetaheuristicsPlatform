@@ -2,19 +2,36 @@ using MetaheuristicsPlatform.Parameters;
 
 namespace MetaheuristicsPlatform.Algorithms.AdaptiveLargeNeighborhoodSearch;
 
+/// <summary>Defines the settings passed to the Adaptive Large Neighborhood Search implementation.</summary>
 public sealed class AdaptiveLargeNeighborhoodSearchParameters : IMetaheuristicParameters
 {
+    /// <summary>Gets the configured destruction size for the search.</summary>
+    /// <remarks>The property initializer supplies <c>10</c>.</remarks>
     public int DestructionSize { get; init; } = 10;
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 1000; // Expose the iteration budget used by the search loop.
+    /// <summary>Gets the configured segment length for the search.</summary>
+    /// <remarks>The property initializer supplies <c>100</c>.</remarks>
     public int SegmentLength { get; init; } = 100;
+    /// <summary>Gets the configured reaction factor for the search.</summary>
+    /// <remarks>The property initializer supplies <c>0.1</c>.</remarks>
     public double ReactionFactor { get; init; } = 0.1;
+    /// <summary>Gets the configured initial operator weight for the search.</summary>
+    /// <remarks>The property initializer supplies <c>1.0</c>.</remarks>
     public double InitialOperatorWeight { get; init; } = 1.0;
+    /// <summary>Gets the configured global best reward for the search.</summary>
+    /// <remarks>The property initializer supplies <c>33.0</c>.</remarks>
     public double GlobalBestReward { get; init; } = 33.0;
+    /// <summary>Gets the configured improving reward for the search.</summary>
+    /// <remarks>The property initializer supplies <c>9.0</c>.</remarks>
     public double ImprovingReward { get; init; } = 9.0;
+    /// <summary>Gets the configured accepted reward for the search.</summary>
+    /// <remarks>The property initializer supplies <c>13.0</c>.</remarks>
     public double AcceptedReward { get; init; } = 13.0;
     /// <summary>Effective temperature supplied at the start of cooling.</summary>
     public double InitialTemperature { get; init; } = 1.0;
+    /// <summary>Gets the configured cooling rate for the search.</summary>
+    /// <remarks>The property initializer supplies <c>0.99975</c>.</remarks>
     public double CoolingRate { get; init; } = 0.99975;
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>

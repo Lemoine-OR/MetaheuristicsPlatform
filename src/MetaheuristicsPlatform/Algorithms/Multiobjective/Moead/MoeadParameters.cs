@@ -1,11 +1,13 @@
 using MetaheuristicsPlatform.Parameters;
 namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Moead;
+/// <summary>Defines the settings passed to the Moead implementation.</summary>
 public sealed class MoeadParameters : IMetaheuristicParameters
 {
     /// <summary>Gets the configured population size for the search.</summary>
     public int PopulationSize { get; init; } = 100; // Pass the configured population budget to the algorithm.
     /// <summary>Gets the configured generation limit.</summary>
     public int MaximumGenerations { get; init; } = 200; // Expose the generation budget independently of the stopping criterion.
+    /// <summary>Configured number of entries considered in the neighborhood.</summary>
     public int NeighborhoodSize { get; init; } = 20;
     /// <summary>Scale applied to the difference vector in differential mutation.</summary>
     public double DifferentialWeight { get; init; } = 0.5;

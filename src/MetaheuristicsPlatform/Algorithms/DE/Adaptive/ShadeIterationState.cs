@@ -9,6 +9,7 @@ public readonly record struct ShadeIterationState(
     double MeanMemoryDifferentialWeight,
     double MeanMemoryCrossoverProbability)
 {
+    /// <summary>Fraction of trials classified as successful.</summary>
     public double SuccessRatio =>
         PopulationSize == 0
             ? 0.0

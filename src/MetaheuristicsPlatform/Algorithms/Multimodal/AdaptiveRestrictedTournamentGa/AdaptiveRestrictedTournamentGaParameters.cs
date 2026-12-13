@@ -2,6 +2,7 @@ using MetaheuristicsPlatform.Parameters;
 
 namespace MetaheuristicsPlatform.Algorithms.Multimodal.AdaptiveRestrictedTournamentGa;
 
+/// <summary>Defines the settings passed to the Adaptive Restricted Tournament Ga implementation.</summary>
 public sealed class AdaptiveRestrictedTournamentGaParameters : IMetaheuristicParameters
 {
     /// <summary>Gets the configured population size for the search.</summary>
@@ -18,6 +19,8 @@ public sealed class AdaptiveRestrictedTournamentGaParameters : IMetaheuristicPar
     public double NicheRadius { get; init; } = 0.1; // Pass the configured distance threshold to niching decisions.
     /// <summary>Configured upper bound on the number of optima retained.</summary>
     public int MaximumOptima { get; init; } = 20;
+    /// <summary>Gets the configured minimum tournament window for the search.</summary>
+    /// <remarks>The property initializer supplies <c>3</c>.</remarks>
     public int MinimumTournamentWindow { get; init; } = 3;
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.

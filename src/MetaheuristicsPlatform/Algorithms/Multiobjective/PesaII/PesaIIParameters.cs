@@ -1,5 +1,6 @@
 using MetaheuristicsPlatform.Parameters;
 namespace MetaheuristicsPlatform.Algorithms.Multiobjective.PesaII;
+/// <summary>Defines the settings passed to the Pesa II implementation.</summary>
 public sealed class PesaIIParameters : IMetaheuristicParameters
 {
     /// <summary>Gets the configured population size for the search.</summary>
@@ -8,6 +9,7 @@ public sealed class PesaIIParameters : IMetaheuristicParameters
     public int ArchiveSize { get; init; } = 100; // Expose the archive size used by the algorithm.
     /// <summary>Gets the configured generation limit.</summary>
     public int MaximumGenerations { get; init; } = 200; // Expose the generation budget independently of the stopping criterion.
+    /// <summary>Number of intervals used to partition each objective-space grid dimension.</summary>
     public int GridDivisions { get; init; } = 10;
     /// <summary>Gets the configured probability of attempting crossover.</summary>
     public double CrossoverProbability { get; init; } = 0.9; // Supply the probability used by the recombination decision.

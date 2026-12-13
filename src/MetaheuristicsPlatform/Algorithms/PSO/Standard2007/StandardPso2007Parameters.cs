@@ -2,10 +2,13 @@ using MetaheuristicsPlatform.Parameters;
 
 namespace MetaheuristicsPlatform.Algorithms.PSO.Standard2007;
 
+/// <summary>Defines the settings passed to the Standard Pso2007 implementation.</summary>
 public sealed class StandardPso2007Parameters : IMetaheuristicParameters
 {
     /// <summary>Configured number of particles in the swarm.</summary>
     public int? SwarmSize { get; init; }
+    /// <summary>Gets the configured expected informer count for the search.</summary>
+    /// <remarks>The property initializer supplies <c>3</c>.</remarks>
     public int ExpectedInformerCount { get; init; } = 3;
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 1000; // Expose the iteration budget used by the search loop.

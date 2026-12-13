@@ -2,13 +2,18 @@ using MetaheuristicsPlatform.Parameters;
 
 namespace MetaheuristicsPlatform.Algorithms.PSO.Scientific;
 
+/// <summary>Defines the settings passed to the Fully Informed Pso implementation.</summary>
 public sealed class FullyInformedPsoParameters : IMetaheuristicParameters
 {
     /// <summary>Gets the configured number of particles in the swarm.</summary>
     public int SwarmSize { get; init; } = 40; // Expose the particle count used when the swarm is initialized.
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 1000; // Expose the iteration budget used by the search loop.
+    /// <summary>Gets the configured total acceleration coefficient for the search.</summary>
+    /// <remarks>The property initializer supplies <c>4.10</c>.</remarks>
     public double TotalAccelerationCoefficient { get; init; } = 4.10;
+    /// <summary>Gets the configured kappa for the search.</summary>
+    /// <remarks>The property initializer supplies <c>1.0</c>.</remarks>
     public double Kappa { get; init; } = 1.0;
     /// <summary>Fraction of the coordinate range used to initialize particle velocities.</summary>
     public double InitialVelocityRangeFraction { get; init; } = 0.5;

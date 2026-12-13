@@ -2,6 +2,7 @@ using MetaheuristicsPlatform.Parameters;
 
 namespace MetaheuristicsPlatform.Algorithms.Matheuristics.FeasibilityPump;
 
+/// <summary>Defines the settings passed to the Feasibility Pump Matheuristic implementation.</summary>
 public sealed class FeasibilityPumpMatheuristicParameters : IMetaheuristicParameters
 {
     /// <summary>Gets the configured limit on search iterations.</summary>

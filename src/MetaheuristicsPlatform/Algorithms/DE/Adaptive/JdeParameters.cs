@@ -14,9 +14,13 @@ public sealed class JdeParameters :
     public int PopulationSize { get; init; } = // Pass the configured population budget to the algorithm.
         100;
 
+    /// <summary>Gets the configured initial differential weight for the search.</summary>
+    /// <remarks>The property initializer supplies <c>0.5</c>.</remarks>
     public double InitialDifferentialWeight { get; init; } =
         0.5;
 
+    /// <summary>Gets the configured initial crossover probability for the search.</summary>
+    /// <remarks>The property initializer supplies <c>0.9</c>.</remarks>
     public double InitialCrossoverProbability { get; init; } =
         0.9;
 
@@ -39,6 +43,7 @@ public sealed class JdeParameters :
     public double CrossoverAdaptationProbability { get; init; } =
         0.1;
 
+    /// <summary>Policy used to handle candidate coordinates outside the search bounds.</summary>
     public DeBoundaryHandling BoundaryHandling { get; init; } =
         DeBoundaryHandling.Clamp;
 
