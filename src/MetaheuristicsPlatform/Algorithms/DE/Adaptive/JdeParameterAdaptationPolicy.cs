@@ -27,6 +27,14 @@ public sealed class JdeParameterAdaptationPolicy :
 {
     private readonly DeControlParameters _initialParameters;
 
+    /// <summary>Creates the policy with the supplied configuration.</summary>
+    /// <param name="initialDifferentialWeight">Initial differential weight stored for the targets.</param>
+    /// <param name="initialCrossoverProbability">Initial crossover probability stored for the targets.</param>
+    /// <param name="differentialWeightLowerBound">Lower endpoint used when resampling the differential weight.</param>
+    /// <param name="differentialWeightRange">Width of the interval used when resampling the differential weight.</param>
+    /// <param name="differentialWeightAdaptationProbability">Probability of updating a target&apos;s differential weight.</param>
+    /// <param name="crossoverAdaptationProbability">Probability of updating a target&apos;s crossover setting.</param>
+    /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public JdeParameterAdaptationPolicy(
         double initialDifferentialWeight = 0.5,
         double initialCrossoverProbability = 0.9,

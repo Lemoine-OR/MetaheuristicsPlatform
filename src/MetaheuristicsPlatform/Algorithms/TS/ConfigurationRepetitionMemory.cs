@@ -12,6 +12,9 @@ public sealed class ConfigurationRepetitionMemory
 {
     private readonly Dictionary<ulong, Entry> _entries;
 
+    /// <summary>Initializes the component with the supplied settings.</summary>
+    /// <param name="initialCapacity">Initial storage capacity requested for the component.</param>
+    /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public ConfigurationRepetitionMemory(int initialCapacity = 256)
     {
         if (initialCapacity < 0)

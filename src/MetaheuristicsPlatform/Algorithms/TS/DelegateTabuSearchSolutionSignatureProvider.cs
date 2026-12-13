@@ -11,6 +11,9 @@ public sealed class DelegateTabuSearchSolutionSignatureProvider<TSolution> :
 {
     private readonly TabuSearchSolutionSignatureFactory<TSolution> _factory;
 
+    /// <summary>Creates an adapter around a caller-supplied callback.</summary>
+    /// <param name="factory">Callback or factory used to create the requested run component.</param>
+    /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public DelegateTabuSearchSolutionSignatureProvider(
         TabuSearchSolutionSignatureFactory<TSolution> factory)
     {

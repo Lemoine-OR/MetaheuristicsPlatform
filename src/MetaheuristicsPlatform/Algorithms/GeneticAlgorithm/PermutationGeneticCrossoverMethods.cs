@@ -10,6 +10,8 @@ public sealed class PartiallyMappedGeneticCrossoverMethod<T> :
 {
     private readonly IEqualityComparer<T> _comparer;
 
+    /// <summary>Initializes the component with the supplied settings.</summary>
+    /// <param name="comparer">Equality comparer used by the component.</param>
     public PartiallyMappedGeneticCrossoverMethod(
         IEqualityComparer<T>? comparer = null)
     {
@@ -125,6 +127,8 @@ public sealed class OrderGeneticCrossoverMethod<T> :
 {
     private readonly IEqualityComparer<T> _comparer;
 
+    /// <summary>Initializes the component with the supplied settings.</summary>
+    /// <param name="comparer">Equality comparer used by the component.</param>
     public OrderGeneticCrossoverMethod(
         IEqualityComparer<T>? comparer = null)
     {

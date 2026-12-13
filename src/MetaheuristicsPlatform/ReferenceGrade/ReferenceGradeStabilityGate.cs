@@ -1,5 +1,13 @@
 namespace MetaheuristicsPlatform.ReferenceGrade;
 
+/// <summary>Groups the records required by the reference-grade stability gate.</summary>
+/// <param name="Provenance">Scientific provenance supplied to the gate.</param>
+/// <param name="Reproducibility">Reproducibility manifest supplied to the gate.</param>
+/// <param name="ParameterSchemas">Parameter schemas supplied to the gate.</param>
+/// <param name="BenchmarkProtocol">Benchmarking protocol supplied to the gate.</param>
+/// <param name="Composition">Cross-family composition supplied to the gate.</param>
+/// <param name="RandomTrace">Random-stream trace supplied to the gate.</param>
+/// <param name="References">Locked scientific references supplied to the gate.</param>
 public sealed record ReferenceGradeGateInput(
     ScientificProvenanceRecord Provenance,
     ReproducibilityManifest Reproducibility,
@@ -9,6 +17,12 @@ public sealed record ReferenceGradeGateInput(
     ReferenceRandomStreamTrace RandomTrace,
     IReadOnlyList<LockedScientificReference> References);
 
+/// <summary>Records the outcome and fingerprints of the reference-grade checks.</summary>
+/// <param name="IsGreen">Whether the reference-grade checks passed.</param>
+/// <param name="Checks">Labels of the checks recorded by the gate.</param>
+/// <param name="ProvenanceFingerprint">Canonical fingerprint of the scientific provenance record.</param>
+/// <param name="ReproducibilityFingerprint">Canonical fingerprint of the reproducibility manifest.</param>
+/// <param name="ReferenceFingerprint">Canonical fingerprint of the locked references.</param>
 public sealed record ReferenceGradeGateReport(
     bool IsGreen,
     IReadOnlyList<string> Checks,

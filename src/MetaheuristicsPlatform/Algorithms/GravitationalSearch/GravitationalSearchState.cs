@@ -9,4 +9,11 @@ public enum GravitationalSearchPhase {
     /// <summary>Publishes the state after the current iteration has completed.</summary>
     CompletedIteration = 2 }
 
+/// <summary>Captures observables reported at an algorithm checkpoint.</summary>
+/// <param name="Iteration">Iteration index recorded at the checkpoint.</param>
+/// <param name="Phase">Algorithm phase represented by the checkpoint.</param>
+/// <param name="PopulationSize">Number of candidates recorded in the population.</param>
+/// <param name="KBest">Number of agents included in the best-agent interaction set.</param>
+/// <param name="Gravity">Current gravitational constant used by the update.</param>
+/// <param name="BestFitness">Best fitness recorded at the checkpoint.</param>
 public readonly record struct GravitationalSearchState(int Iteration, GravitationalSearchPhase Phase, int PopulationSize, int KBest, double Gravity, double? BestFitness);

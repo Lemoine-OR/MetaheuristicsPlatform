@@ -5,4 +5,9 @@ public enum SymbioticOrganismsSearchPhase {
     Initialization=0, Mutualism=1, Commensalism=2, Parasitism=3,
     /// <summary>Publishes the state after the current iteration has completed.</summary>
     CompletedIteration=4 }
+/// <summary>Captures observables reported at an algorithm checkpoint.</summary>
+/// <param name="Iteration">Iteration index recorded at the checkpoint.</param>
+/// <param name="Phase">Algorithm phase represented by the checkpoint.</param>
+/// <param name="OrganismIndex">Index of the organism involved at the checkpoint.</param>
+/// <param name="BestFitness">Best fitness recorded at the checkpoint.</param>
 public readonly record struct SymbioticOrganismsSearchState(int Iteration, SymbioticOrganismsSearchPhase Phase, int OrganismIndex, double? BestFitness);

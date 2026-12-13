@@ -61,6 +61,9 @@ public sealed class ImprovingOnlyIteratedGreedyAcceptancePolicy :
 public sealed class ConstantTemperatureIteratedGreedyAcceptancePolicy :
     IIteratedGreedyAcceptancePolicy
 {
+    /// <summary>Creates the policy with the supplied configuration.</summary>
+    /// <param name="temperature">Temperature used by the acceptance rule.</param>
+    /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public ConstantTemperatureIteratedGreedyAcceptancePolicy(double temperature)
     {
         if (!double.IsFinite(temperature) || temperature <= 0.0)

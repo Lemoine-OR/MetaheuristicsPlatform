@@ -15,6 +15,10 @@ public sealed class ReducedVariableNeighborhoodSearchOptimizer<TSolution> :
     private readonly INeighborhoodSearchInitialSolutionGenerator<TSolution> _initialGenerator;
     private readonly ISolutionPerturbation<TSolution>[] _shakingNeighborhoods;
 
+    /// <summary>Creates the optimizer with the components it will use to execute a run.</summary>
+    /// <param name="initialGenerator">Generator that supplies the initial solution for a run.</param>
+    /// <param name="shakingNeighborhoods">Neighborhoods available to the shaking phase.</param>
+    /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public ReducedVariableNeighborhoodSearchOptimizer(
         INeighborhoodSearchInitialSolutionGenerator<TSolution> initialGenerator,
         IReadOnlyList<ISolutionPerturbation<TSolution>> shakingNeighborhoods)
@@ -199,6 +203,11 @@ public sealed class GeneralVariableNeighborhoodSearchOptimizer<TSolution> :
     private readonly ISolutionPerturbation<TSolution>[] _shakingNeighborhoods;
     private readonly ILocalSearchProcedure<TSolution>[] _localSearchNeighborhoods;
 
+    /// <summary>Creates the optimizer with the components it will use to execute a run.</summary>
+    /// <param name="initialGenerator">Generator that supplies the initial solution for a run.</param>
+    /// <param name="shakingNeighborhoods">Neighborhoods available to the shaking phase.</param>
+    /// <param name="localSearchNeighborhoods">Neighborhoods available to the local search phase.</param>
+    /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public GeneralVariableNeighborhoodSearchOptimizer(
         INeighborhoodSearchInitialSolutionGenerator<TSolution> initialGenerator,
         IReadOnlyList<ISolutionPerturbation<TSolution>> shakingNeighborhoods,
@@ -430,6 +439,12 @@ public sealed class SkewedVariableNeighborhoodSearchOptimizer<TSolution> :
     private readonly ILocalSearchProcedure<TSolution> _localSearch;
     private readonly ISolutionDistance<TSolution> _distance;
 
+    /// <summary>Creates the optimizer with the components it will use to execute a run.</summary>
+    /// <param name="initialGenerator">Generator that supplies the initial solution for a run.</param>
+    /// <param name="shakingNeighborhoods">Neighborhoods available to the shaking phase.</param>
+    /// <param name="localSearch">Local improvement procedure used by the search.</param>
+    /// <param name="distance">Distance function or component used to compare solutions.</param>
+    /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public SkewedVariableNeighborhoodSearchOptimizer(
         INeighborhoodSearchInitialSolutionGenerator<TSolution> initialGenerator,
         IReadOnlyList<ISolutionPerturbation<TSolution>> shakingNeighborhoods,

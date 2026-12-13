@@ -97,6 +97,9 @@ public sealed class TwoPointGeneticCrossoverMethod<T> :
 public sealed class UniformGeneticCrossoverMethod<T> :
     IGeneticCrossoverMethod<T[]>
 {
+    /// <summary>Initializes the component with the supplied settings.</summary>
+    /// <param name="exchangeProbability">Probability of exchanging a coordinate between parents.</param>
+    /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public UniformGeneticCrossoverMethod(
         double exchangeProbability = 0.5)
     {

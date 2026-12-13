@@ -228,6 +228,7 @@ public sealed class PsoSocialContext
     }
 
     public int SwarmSize { get; }
+    /// <summary>Number of coordinates in the candidate representation.</summary>
     public int Dimension { get; }
     private NeighborhoodGraph? _graph;
 
@@ -245,6 +246,7 @@ public sealed class PsoSocialContext
         throw new InvalidOperationException(
             "This PSO social context uses an implicit informer structure and has no materialized graph.");
 
+    /// <summary>Direction used to compare objective values.</summary>
     public OptimizationSense Sense { get; }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]

@@ -14,6 +14,10 @@ public sealed class PsoSwarmBuffers
     private readonly double[] _currentFitness;
     private readonly double[] _personalBestFitness;
 
+    /// <summary>Initializes the component with the supplied settings.</summary>
+    /// <param name="swarmSize">Number of particles for which the component is configured.</param>
+    /// <param name="dimension">Number of coordinates per solution or archived vector.</param>
+    /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public PsoSwarmBuffers(
         int swarmSize,
         int dimension)

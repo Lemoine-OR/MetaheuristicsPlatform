@@ -3,6 +3,12 @@ using System.Text;
 
 namespace MetaheuristicsPlatform.ReferenceGrade;
 
+/// <summary>Describes the scientific source and adaptation boundary of an algorithm.</summary>
+/// <param name="StableId">Stable catalog identifier associated with the entry.</param>
+/// <param name="LibraryVersion">Library version associated with the record.</param>
+/// <param name="PrimaryIdentifier">Primary scientific identifier recorded for the entry.</param>
+/// <param name="ReproductionMode">Mode declared for reproducing the scientific method.</param>
+/// <param name="AdaptationBoundary">Description of the boundaries of the implementation&apos;s adaptation.</param>
 public sealed record ScientificProvenanceRecord(
     string StableId,
     string LibraryVersion,

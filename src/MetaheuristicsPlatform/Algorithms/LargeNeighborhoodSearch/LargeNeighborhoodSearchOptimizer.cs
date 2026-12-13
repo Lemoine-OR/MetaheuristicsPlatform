@@ -19,6 +19,10 @@ public sealed class LargeNeighborhoodSearchOptimizer<TSolution,TRemoved> :
     private readonly ILargeNeighborhoodRepairOperator<TSolution,TRemoved> _repair;
     private readonly ILargeNeighborhoodAcceptancePolicy _acceptance;
 
+    /// <summary>Creates the optimizer with the components it will use to execute a run.</summary>
+    /// <param name="initialSolutionGenerator">Generator that supplies the initial solution for a run.</param>
+    /// <param name="destroy">Operator used to remove parts of a candidate solution.</param>
+    /// <param name="repair">Operator that repairs or reconstructs a candidate.</param>
     public LargeNeighborhoodSearchOptimizer(
         INeighborhoodSearchInitialSolutionGenerator<TSolution> initialSolutionGenerator,
         ILargeNeighborhoodDestroyOperator<TSolution,TRemoved> destroy,
@@ -31,6 +35,12 @@ public sealed class LargeNeighborhoodSearchOptimizer<TSolution,TRemoved> :
     {
     }
 
+    /// <summary>Creates the optimizer with the components it will use to execute a run.</summary>
+    /// <param name="initialSolutionGenerator">Generator that supplies the initial solution for a run.</param>
+    /// <param name="destroy">Operator used to remove parts of a candidate solution.</param>
+    /// <param name="repair">Operator that repairs or reconstructs a candidate.</param>
+    /// <param name="acceptance">Policy that decides whether to retain a proposed solution.</param>
+    /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public LargeNeighborhoodSearchOptimizer(
         INeighborhoodSearchInitialSolutionGenerator<TSolution> initialSolutionGenerator,
         ILargeNeighborhoodDestroyOperator<TSolution,TRemoved> destroy,

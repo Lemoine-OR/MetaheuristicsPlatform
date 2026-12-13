@@ -8,6 +8,9 @@ namespace MetaheuristicsPlatform.Algorithms.GeneticAlgorithm;
 /// </summary>
 public sealed class GeneticPopulationMember<TSolution>
 {
+    /// <summary>Initializes the component with the supplied settings.</summary>
+    /// <param name="solution">Solution represented by this entry.</param>
+    /// <param name="objective">Objective value associated with the solution.</param>
     public GeneticPopulationMember(
         TSolution solution,
         double objective)
@@ -98,6 +101,9 @@ public sealed class DelegateGeneticPopulationInitializer<TSolution> :
 {
     private readonly GeneticPopulationInitializerDelegate<TSolution> _initializer;
 
+    /// <summary>Creates an adapter around a caller-supplied callback.</summary>
+    /// <param name="initializer">Component or callback that supplies the initial population.</param>
+    /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public DelegateGeneticPopulationInitializer(
         GeneticPopulationInitializerDelegate<TSolution> initializer)
     {
@@ -117,6 +123,9 @@ public sealed class DelegateGeneticParentSelectionMethod<TSolution> :
 {
     private readonly GeneticParentSelectionDelegate<TSolution> _selection;
 
+    /// <summary>Creates an adapter around a caller-supplied callback.</summary>
+    /// <param name="selection">Callback used to select a parent.</param>
+    /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public DelegateGeneticParentSelectionMethod(
         GeneticParentSelectionDelegate<TSolution> selection)
     {
@@ -137,6 +146,9 @@ public sealed class DelegateGeneticCrossoverMethod<TSolution> :
 {
     private readonly GeneticCrossoverDelegate<TSolution> _crossover;
 
+    /// <summary>Creates an adapter around a caller-supplied callback.</summary>
+    /// <param name="crossover">Component or callback that combines parent solutions.</param>
+    /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public DelegateGeneticCrossoverMethod(
         GeneticCrossoverDelegate<TSolution> crossover)
     {
@@ -162,6 +174,9 @@ public sealed class DelegateGeneticMutationMethod<TSolution> :
 {
     private readonly GeneticMutationDelegate<TSolution> _mutation;
 
+    /// <summary>Creates an adapter around a caller-supplied callback.</summary>
+    /// <param name="mutation">Component or callback that generates a variation of a solution.</param>
+    /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public DelegateGeneticMutationMethod(
         GeneticMutationDelegate<TSolution> mutation)
     {

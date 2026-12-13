@@ -664,6 +664,8 @@ public sealed class GloverScatterSearchSubsetGenerationMethod<TSolution> :
 {
     private readonly OptimizationSense _sense;
 
+    /// <summary>Initializes the component with the supplied settings.</summary>
+    /// <param name="sense">Direction in which objective values are compared.</param>
     public GloverScatterSearchSubsetGenerationMethod(
         OptimizationSense sense) =>
         _sense = sense;

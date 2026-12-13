@@ -4,6 +4,10 @@ namespace MetaheuristicsPlatform.Algorithms.AdaptiveLargeNeighborhoodSearch;
 
 public sealed class AdaptiveLargeNeighborhoodDestroyOperator<TSolution,TRemoved>
 {
+    /// <summary>Initializes the component with the supplied settings.</summary>
+    /// <param name="id">Stable identifier under which the component can be selected.</param>
+    /// <param name="operator">Implementation invoked for the registered operation.</param>
+    /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public AdaptiveLargeNeighborhoodDestroyOperator(
         string id,
         ILargeNeighborhoodDestroyOperator<TSolution,TRemoved> @operator)
@@ -21,6 +25,10 @@ public sealed class AdaptiveLargeNeighborhoodDestroyOperator<TSolution,TRemoved>
 
 public sealed class AdaptiveLargeNeighborhoodRepairOperator<TSolution,TRemoved>
 {
+    /// <summary>Initializes the component with the supplied settings.</summary>
+    /// <param name="id">Stable identifier under which the component can be selected.</param>
+    /// <param name="operator">Implementation invoked for the registered operation.</param>
+    /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public AdaptiveLargeNeighborhoodRepairOperator(
         string id,
         ILargeNeighborhoodRepairOperator<TSolution,TRemoved> @operator)

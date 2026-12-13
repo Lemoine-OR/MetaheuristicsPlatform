@@ -20,6 +20,11 @@ public sealed class ContinuousMultimodalOptimizationProblem :
 {
     private readonly ContinuousMultimodalEvaluator _evaluator;
 
+    /// <summary>Initializes the component with the supplied settings.</summary>
+    /// <param name="searchSpace">Bounds and dimensionality of the continuous decision space.</param>
+    /// <param name="sense">Direction in which objective values are compared.</param>
+    /// <param name="evaluator">Component that computes the problem objective.</param>
+    /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public ContinuousMultimodalOptimizationProblem(
         IBoundedContinuousSearchSpace searchSpace,
         OptimizationSense sense,
@@ -54,6 +59,10 @@ public sealed class ContinuousMultimodalOptimizationProblem :
 
 public sealed class MultimodalPoint
 {
+    /// <summary>Initializes the component with the supplied settings.</summary>
+    /// <param name="solution">Solution represented by this entry.</param>
+    /// <param name="objective">Objective value associated with the solution.</param>
+    /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public MultimodalPoint(double[] solution, double objective)
     {
         ArgumentNullException.ThrowIfNull(solution);
@@ -89,6 +98,12 @@ public sealed class MultimodalOptimizationResult
 public interface IMultimodalOptimizer<in TParameters>
     where TParameters : IMetaheuristicParameters
 {
+    /// <summary>Runs the optimizer for the supplied problem or domain.</summary>
+    /// <param name="problem">Bounded objective used to search for distinct optima.</param>
+    /// <param name="parameters">Algorithm-specific settings for this run.</param>
+    /// <param name="options">Optional common run settings, including the seed where applicable.</param>
+    /// <param name="cancellationToken">Token used to observe cancellation during the run.</param>
+    /// <returns>The result, including the outcome recorded by the implementation.</returns>
     MultimodalOptimizationResult Optimize(
         IContinuousMultimodalOptimizationProblem problem,
         TParameters parameters,

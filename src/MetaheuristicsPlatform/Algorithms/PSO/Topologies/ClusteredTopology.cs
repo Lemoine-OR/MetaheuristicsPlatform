@@ -13,6 +13,11 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies;
 /// </remarks>
 public sealed class ClusteredTopology : IPsoTopology
 {
+    /// <summary>Creates the communication topology with the supplied structure.</summary>
+    /// <param name="clusterCount">Number of clusters used to organize the topology.</param>
+    /// <param name="gatewaysPerAdjacentPair">Number of gateways requested between adjacent clusters.</param>
+    /// <param name="includeSelf">Whether particles can appear in their own neighborhoods.</param>
+    /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public ClusteredTopology(
         int clusterCount,
         int gatewaysPerAdjacentPair = 1,

@@ -31,6 +31,9 @@ public sealed class LundyMeesCoolingSchedule :
 
     public double Beta { get; }
 
+    /// <summary>Computes the next temperature proposed by this cooling law.</summary>
+    /// <param name="context">Temperature and transition statistics available when the cooling level ends.</param>
+    /// <returns>The temperature proposed for the next annealing level.</returns>
     public double GetNextTemperature(
         in SimulatedAnnealingCoolingContext context)
     {

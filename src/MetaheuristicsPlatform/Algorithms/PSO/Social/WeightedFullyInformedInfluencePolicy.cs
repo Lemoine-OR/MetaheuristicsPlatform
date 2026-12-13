@@ -14,6 +14,11 @@ public sealed class WeightedFullyInformedInfluencePolicy : IPsoInfluencePolicy
 {
     private readonly IInformerWeightProvider _weightProvider;
 
+    /// <summary>Creates the policy with the supplied configuration.</summary>
+    /// <param name="totalAccelerationCoefficient">Total acceleration assigned across informers.</param>
+    /// <param name="weightProvider">Component that supplies individual informer weights.</param>
+    /// <exception cref="ArgumentNullException">A required argument is null.</exception>
+    /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public WeightedFullyInformedInfluencePolicy(
         double totalAccelerationCoefficient,
         IInformerWeightProvider weightProvider)

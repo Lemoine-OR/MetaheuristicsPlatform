@@ -17,6 +17,10 @@ public sealed class ExpirationTabuMemory<TAttribute> :
     private readonly Dictionary<TAttribute, long> _tabuUntil;
     private readonly PriorityQueue<ExpirationEntry, long> _expirations;
 
+    /// <summary>Initializes the component with the supplied settings.</summary>
+    /// <param name="initialCapacity">Initial storage capacity requested for the component.</param>
+    /// <param name="comparer">Equality comparer used by the component.</param>
+    /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public ExpirationTabuMemory(
         int initialCapacity = 128,
         IEqualityComparer<TAttribute>? comparer = null)

@@ -12,6 +12,10 @@ public sealed class DePopulationBuffers
     private readonly double[] _fitness;
     private readonly double[] _trialFitness;
 
+    /// <summary>Initializes the component with the supplied settings.</summary>
+    /// <param name="populationSize">Number of candidates for which the component is configured.</param>
+    /// <param name="dimension">Number of coordinates per solution or archived vector.</param>
+    /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public DePopulationBuffers(
         int populationSize,
         int dimension)

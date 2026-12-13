@@ -8,6 +8,9 @@ namespace MetaheuristicsPlatform.Algorithms.Acceptance;
 /// <summary>Classical Dueck (1993) best-record deviation acceptance.</summary>
 public sealed class RecordToRecordTravelAcceptancePolicy : ITrajectoryAcceptancePolicy
 {
+    /// <summary>Creates the policy with the supplied configuration.</summary>
+    /// <param name="deviation">Permitted objective deviation from the current record.</param>
+    /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public RecordToRecordTravelAcceptancePolicy(double deviation)
     {
         if (!double.IsFinite(deviation) || deviation < 0.0)

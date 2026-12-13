@@ -8,6 +8,8 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies;
 /// </summary>
 public sealed class FullyConnectedTopology : IPsoTopology
 {
+    /// <summary>Creates the communication topology with the supplied structure.</summary>
+    /// <param name="includeSelf">Whether particles can appear in their own neighborhoods.</param>
     public FullyConnectedTopology(bool includeSelf = true)
     {
         IncludeSelf = includeSelf;

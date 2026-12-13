@@ -10,6 +10,11 @@ public sealed class CustomGraphTopology : IPsoTopology
 {
     private readonly NeighborhoodGraph _graph;
 
+    /// <summary>Creates the communication topology with the supplied structure.</summary>
+    /// <param name="graph">Prebuilt graph used by the topology.</param>
+    /// <param name="id">Stable identifier under which the component can be selected.</param>
+    /// <param name="name">Human-readable name used to present the component.</param>
+    /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public CustomGraphTopology(
         NeighborhoodGraph graph,
         string id = "custom-graph",

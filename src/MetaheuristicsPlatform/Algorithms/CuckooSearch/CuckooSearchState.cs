@@ -11,5 +11,12 @@ public enum CuckooSearchPhase
     CompletedIteration = 2
 }
 
+/// <summary>Captures observables reported at an algorithm checkpoint.</summary>
+/// <param name="Iteration">Iteration index recorded at the checkpoint.</param>
+/// <param name="Phase">Algorithm phase represented by the checkpoint.</param>
+/// <param name="NestCount">Number of nests represented by the state.</param>
+/// <param name="LevyFlights">Number of Lévy-flight proposals recorded in the iteration.</param>
+/// <param name="AbandonedNests">Number of nests abandoned in the iteration.</param>
+/// <param name="IterationBestFitness">Best fitness recorded for this iteration, when available.</param>
 public readonly record struct CuckooSearchState(
     int Iteration, CuckooSearchPhase Phase, int NestCount, int LevyFlights, int AbandonedNests, double? IterationBestFitness);

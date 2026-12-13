@@ -47,6 +47,9 @@ public sealed class DelegateIteratedGreedyDestruction<TSolution,TRemoved> :
 {
     private readonly IteratedGreedyDestructionDelegate<TSolution,TRemoved> _destruction;
 
+    /// <summary>Creates an adapter around a caller-supplied callback.</summary>
+    /// <param name="destruction">Procedure that removes selected components from a solution.</param>
+    /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public DelegateIteratedGreedyDestruction(
         IteratedGreedyDestructionDelegate<TSolution,TRemoved> destruction)
     {
@@ -67,6 +70,9 @@ public sealed class DelegateIteratedGreedyConstruction<TSolution,TRemoved> :
 {
     private readonly IteratedGreedyConstructionDelegate<TSolution,TRemoved> _construction;
 
+    /// <summary>Creates an adapter around a caller-supplied callback.</summary>
+    /// <param name="construction">Construction method used to assemble a solution.</param>
+    /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public DelegateIteratedGreedyConstruction(
         IteratedGreedyConstructionDelegate<TSolution,TRemoved> construction)
     {

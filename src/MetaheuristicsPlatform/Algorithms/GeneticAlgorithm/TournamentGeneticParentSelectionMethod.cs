@@ -9,6 +9,9 @@ namespace MetaheuristicsPlatform.Algorithms.GeneticAlgorithm;
 public sealed class TournamentGeneticParentSelectionMethod<TSolution> :
     IGeneticParentSelectionMethod<TSolution>
 {
+    /// <summary>Initializes the component with the supplied settings.</summary>
+    /// <param name="tournamentSize">Number of candidates compared in a selection tournament.</param>
+    /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public TournamentGeneticParentSelectionMethod(
         int tournamentSize = 2)
     {

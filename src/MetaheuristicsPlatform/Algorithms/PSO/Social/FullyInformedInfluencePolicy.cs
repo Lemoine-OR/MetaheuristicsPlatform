@@ -19,6 +19,9 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Social;
 /// </remarks>
 public sealed class FullyInformedInfluencePolicy : IPsoInfluencePolicy
 {
+    /// <summary>Creates the policy with the supplied configuration.</summary>
+    /// <param name="totalAccelerationCoefficient">Total acceleration assigned across informers.</param>
+    /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public FullyInformedInfluencePolicy(
         double totalAccelerationCoefficient)
     {

@@ -1,5 +1,11 @@
 namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive;
 
+/// <summary>Captures observables reported at an algorithm checkpoint.</summary>
+/// <param name="PopulationSize">Number of candidates recorded in the population.</param>
+/// <param name="Dimension">Number of coordinates in the candidate representation.</param>
+/// <param name="AcceptedTrials">Number of differential evolution trials accepted by selection.</param>
+/// <param name="MeanDifferentialWeight">Mean differential weight recorded for the iteration.</param>
+/// <param name="MeanCrossoverProbability">Mean crossover probability recorded for the iteration.</param>
 public readonly record struct JdeIterationState(
     int PopulationSize,
     int Dimension,
@@ -7,6 +13,7 @@ public readonly record struct JdeIterationState(
     double MeanDifferentialWeight,
     double MeanCrossoverProbability)
 {
+    /// <summary>Fraction of trials accepted in the recorded population, or zero when it is empty.</summary>
     public double AcceptanceRatio =>
         PopulationSize == 0
             ? 0.0

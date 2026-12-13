@@ -9,6 +9,10 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies;
 /// </summary>
 public sealed class RandomConnectedTopology : IPsoTopology
 {
+    /// <summary>Creates the communication topology with the supplied structure.</summary>
+    /// <param name="extraEdgeProbability">Probability of adding an edge beyond the required connected structure.</param>
+    /// <param name="includeSelf">Whether particles can appear in their own neighborhoods.</param>
+    /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public RandomConnectedTopology(
         double extraEdgeProbability = 0.15,
         bool includeSelf = true)

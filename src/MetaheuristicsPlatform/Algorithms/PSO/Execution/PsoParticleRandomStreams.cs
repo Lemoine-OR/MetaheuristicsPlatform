@@ -11,6 +11,12 @@ public sealed class PsoParticleRandomStreams
 {
     private readonly IRandomSource[] _streams;
 
+    /// <summary>Initializes the component with the supplied settings.</summary>
+    /// <param name="swarmSize">Number of particles for which the component is configured.</param>
+    /// <param name="rootSeed">Seed from which independent streams are derived.</param>
+    /// <param name="factory">Callback or factory used to create the requested run component.</param>
+    /// <exception cref="ArgumentNullException">A required argument is null.</exception>
+    /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public PsoParticleRandomStreams(
         int swarmSize,
         ulong rootSeed,

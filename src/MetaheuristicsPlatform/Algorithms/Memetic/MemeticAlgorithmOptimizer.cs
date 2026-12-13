@@ -18,6 +18,14 @@ public sealed class MemeticAlgorithmOptimizer<TSolution> :
     private readonly MemeticGeneticExecutionExtension<TSolution> _memeticExtension;
     private readonly GenerationalGeneticAlgorithmOptimizer<TSolution> _engine;
 
+    /// <summary>Creates the optimizer with the components it will use to execute a run.</summary>
+    /// <param name="initializer">Component or callback that supplies the initial population.</param>
+    /// <param name="crossover">Component or callback that combines parent solutions.</param>
+    /// <param name="mutation">Component or callback that generates a variation of a solution.</param>
+    /// <param name="localSearch">Local improvement procedure used by the search.</param>
+    /// <param name="localSearchPolicy">Policy that determines when to apply local search.</param>
+    /// <param name="learningPolicy">Policy that controls how local improvements are written back.</param>
+    /// <param name="tournamentSize">Number of candidates compared in a selection tournament.</param>
     public MemeticAlgorithmOptimizer(
         IGeneticPopulationInitializer<TSolution> initializer,
         IGeneticCrossoverMethod<TSolution> crossover,
@@ -38,6 +46,14 @@ public sealed class MemeticAlgorithmOptimizer<TSolution> :
     {
     }
 
+    /// <summary>Creates the optimizer with the components it will use to execute a run.</summary>
+    /// <param name="initializer">Component or callback that supplies the initial population.</param>
+    /// <param name="parentSelection">Strategy that selects parents from the current population.</param>
+    /// <param name="crossover">Component or callback that combines parent solutions.</param>
+    /// <param name="mutation">Component or callback that generates a variation of a solution.</param>
+    /// <param name="localSearch">Local improvement procedure used by the search.</param>
+    /// <param name="localSearchPolicy">Policy that determines when to apply local search.</param>
+    /// <param name="learningPolicy">Policy that controls how local improvements are written back.</param>
     public MemeticAlgorithmOptimizer(
         IGeneticPopulationInitializer<TSolution> initializer,
         IGeneticParentSelectionMethod<TSolution> parentSelection,

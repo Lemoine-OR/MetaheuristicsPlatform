@@ -4,6 +4,10 @@ using System.Text.RegularExpressions;
 
 namespace MetaheuristicsPlatform.ReferenceGrade;
 
+/// <summary>Stores the citation and scientific identifier locked for an algorithm.</summary>
+/// <param name="StableId">Stable catalog identifier associated with the entry.</param>
+/// <param name="PrimaryIdentifier">Primary scientific identifier recorded for the entry.</param>
+/// <param name="Citation">Bibliographic citation stored in the locked entry.</param>
 public sealed record LockedScientificReference(
     string StableId,
     string PrimaryIdentifier,

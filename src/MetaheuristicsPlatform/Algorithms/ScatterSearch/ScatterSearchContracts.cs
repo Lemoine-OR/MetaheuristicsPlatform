@@ -160,6 +160,9 @@ public sealed class DelegateScatterSearchImprovementMethod<TSolution> :
 {
     private readonly ScatterSearchImprovementDelegate<TSolution> _improvement;
 
+    /// <summary>Creates an adapter around a caller-supplied callback.</summary>
+    /// <param name="improvement">Improvement method or callback applied to the candidate.</param>
+    /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public DelegateScatterSearchImprovementMethod(
         ScatterSearchImprovementDelegate<TSolution> improvement)
     {
@@ -185,6 +188,9 @@ public sealed class DelegateScatterSearchDistance<TSolution> :
 {
     private readonly ScatterSearchDistanceDelegate<TSolution> _distance;
 
+    /// <summary>Creates an adapter around a caller-supplied callback.</summary>
+    /// <param name="distance">Distance function or component used to compare solutions.</param>
+    /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public DelegateScatterSearchDistance(
         ScatterSearchDistanceDelegate<TSolution> distance)
     {

@@ -20,6 +20,10 @@ public sealed class LateAcceptancePolicy : ITrajectoryAcceptancePolicy
     private readonly double[] _history;
     private int _index;
 
+    /// <summary>Creates the policy with the supplied configuration.</summary>
+    /// <param name="historyLength">Number of objective values kept in the acceptance history.</param>
+    /// <param name="initialObjective">Objective used to initialize the acceptance policy.</param>
+    /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public LateAcceptancePolicy(int historyLength, double initialObjective)
     {
         if (historyLength <= 0)

@@ -8,6 +8,9 @@ public sealed class FixedInformerWeightProvider : IInformerWeightProvider
 {
     private readonly Func<int, int, double> _weight;
 
+    /// <summary>Initializes the component with the supplied settings.</summary>
+    /// <param name="weight">Fixed weight supplied by the informer policy.</param>
+    /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public FixedInformerWeightProvider(
         Func<int, int, double> weight)
     {

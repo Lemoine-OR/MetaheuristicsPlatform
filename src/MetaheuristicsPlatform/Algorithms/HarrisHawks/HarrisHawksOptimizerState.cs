@@ -7,4 +7,11 @@ public enum HarrisHawksOptimizerPhase {
         Search = 1,
     /// <summary>Publishes the state after the current iteration has completed.</summary>
     CompletedIteration = 2 }
+/// <summary>Captures observables reported at an algorithm checkpoint.</summary>
+/// <param name="Iteration">Iteration index recorded at the checkpoint.</param>
+/// <param name="Phase">Algorithm phase represented by the checkpoint.</param>
+/// <param name="PopulationSize">Number of candidates recorded in the population.</param>
+/// <param name="E1">Current energy scaling coefficient reported by the hawk search.</param>
+/// <param name="RapidDiveEvaluations">Number of objective evaluations attributed to rapid dives.</param>
+/// <param name="RabbitFitness">Fitness of the rabbit guide, when available.</param>
 public readonly record struct HarrisHawksOptimizerState(int Iteration, HarrisHawksOptimizerPhase Phase, int PopulationSize, double E1, int RapidDiveEvaluations, double? RabbitFitness);

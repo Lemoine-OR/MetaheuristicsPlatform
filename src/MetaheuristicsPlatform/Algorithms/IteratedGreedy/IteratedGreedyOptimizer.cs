@@ -23,6 +23,12 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
     private readonly IIteratedGreedyPartialSolutionImprovement<TSolution,TRemoved>? _partialSolutionImprovement;
     private readonly ILocalSearchProcedure<TSolution>? _localSearch;
 
+    /// <summary>Creates the optimizer with the components it will use to execute a run.</summary>
+    /// <param name="initialSolutionGenerator">Generator that supplies the initial solution for a run.</param>
+    /// <param name="destruction">Procedure that removes selected components from a solution.</param>
+    /// <param name="construction">Construction method used to assemble a solution.</param>
+    /// <param name="acceptance">Policy that decides whether to retain a proposed solution.</param>
+    /// <param name="localSearch">Local improvement procedure used by the search.</param>
     public IteratedGreedyOptimizer(
         INeighborhoodSearchInitialSolutionGenerator<TSolution> initialSolutionGenerator,
         IIteratedGreedyDestruction<TSolution,TRemoved> destruction,

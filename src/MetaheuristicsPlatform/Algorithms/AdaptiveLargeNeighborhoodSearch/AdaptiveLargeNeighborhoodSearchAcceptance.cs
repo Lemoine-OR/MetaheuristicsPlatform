@@ -7,6 +7,10 @@ namespace MetaheuristicsPlatform.Algorithms.AdaptiveLargeNeighborhoodSearch;
 public sealed class GeometricSimulatedAnnealingLargeNeighborhoodAcceptancePolicy :
     ILargeNeighborhoodAcceptancePolicy
 {
+    /// <summary>Creates the policy with the supplied configuration.</summary>
+    /// <param name="initialTemperature">Temperature used when the acceptance policy starts.</param>
+    /// <param name="coolingRate">Factor used when the policy reduces temperature.</param>
+    /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public GeometricSimulatedAnnealingLargeNeighborhoodAcceptancePolicy(
         double initialTemperature,
         double coolingRate)

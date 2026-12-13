@@ -9,4 +9,10 @@ public enum CrowSearchPhase {
     /// <summary>Publishes the state after the current iteration has completed.</summary>
     CompletedIteration = 2 }
 
+/// <summary>Captures observables reported at an algorithm checkpoint.</summary>
+/// <param name="Iteration">Iteration index recorded at the checkpoint.</param>
+/// <param name="Phase">Algorithm phase represented by the checkpoint.</param>
+/// <param name="PopulationSize">Number of candidates recorded in the population.</param>
+/// <param name="RandomRelocations">Number of candidates relocated by the random branch.</param>
+/// <param name="BestMemoryFitness">Best fitness recorded in the candidates&apos; memory, when available.</param>
 public readonly record struct CrowSearchState(int Iteration, CrowSearchPhase Phase, int PopulationSize, int RandomRelocations, double? BestMemoryFitness);

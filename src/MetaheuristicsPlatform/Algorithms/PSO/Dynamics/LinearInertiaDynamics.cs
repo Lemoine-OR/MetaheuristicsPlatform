@@ -6,6 +6,11 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Dynamics;
 public sealed class LinearInertiaDynamics :
     IPsoVelocityDynamics
 {
+    /// <summary>Initializes the component with the supplied settings.</summary>
+    /// <param name="initialWeight">Inertia weight used at the beginning of the transition.</param>
+    /// <param name="finalWeight">Inertia weight used at the end of the transition.</param>
+    /// <param name="transitionIterations">Number of iterations over which the inertia weight transitions.</param>
+    /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public LinearInertiaDynamics(
         double initialWeight,
         double finalWeight,

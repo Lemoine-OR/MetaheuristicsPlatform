@@ -19,10 +19,20 @@ public enum MatheuristicSolveMode
     ProximityToReference = 3
 }
 
+/// <summary>Stores the lower and upper limits of a matheuristic variable.</summary>
+/// <param name="Lower">Lower bound for the variable.</param>
+/// <param name="Upper">Upper bound for the variable.</param>
 public readonly record struct MatheuristicVariableBound(double Lower, double Upper);
 
 public sealed class MatheuristicPoint
 {
+    /// <summary>Initializes the component with the supplied settings.</summary>
+    /// <param name="values">Coordinate values associated with the point.</param>
+    /// <param name="objective">Objective value associated with the solution.</param>
+    /// <param name="isIntegerFeasible">Whether the point satisfies the recorded integrality requirement.</param>
+    /// <param name="reducedCosts">Reduced costs associated with the point, when available.</param>
+    /// <exception cref="ArgumentNullException">A required argument is null.</exception>
+    /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public MatheuristicPoint(
         IReadOnlyList<double> values,
         double objective,
@@ -146,6 +156,12 @@ public sealed class MatheuristicOptimizationResult
 public interface IExactRepairMatheuristicOptimizer<in TParameters>
     where TParameters : IMetaheuristicParameters
 {
+    /// <summary>Runs the optimizer for the supplied problem or domain.</summary>
+    /// <param name="domain">Domain that supplies problem data and the exact repair backend.</param>
+    /// <param name="parameters">Algorithm-specific settings for this run.</param>
+    /// <param name="options">Optional common run settings, including the seed where applicable.</param>
+    /// <param name="cancellationToken">Token used to observe cancellation during the run.</param>
+    /// <returns>The result, including the outcome recorded by the implementation.</returns>
     MatheuristicOptimizationResult Optimize(
         IExactRepairMatheuristicDomain domain,
         TParameters parameters,

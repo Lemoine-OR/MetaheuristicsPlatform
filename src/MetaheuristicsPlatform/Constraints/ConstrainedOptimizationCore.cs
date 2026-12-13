@@ -24,6 +24,16 @@ public sealed class ContinuousConstrainedOptimizationProblem : IContinuousConstr
     private readonly ContinuousConstrainedObjective _objective;
     private readonly ContinuousConstraintEvaluator _constraints;
 
+    /// <summary>Initializes the component with the supplied settings.</summary>
+    /// <param name="searchSpace">Bounds and dimensionality of the continuous decision space.</param>
+    /// <param name="sense">Direction in which objective values are compared.</param>
+    /// <param name="inequalityCount">Number of inequality constraint values supplied by the problem.</param>
+    /// <param name="equalityCount">Number of equality constraint values supplied by the problem.</param>
+    /// <param name="objective">Callback that evaluates the scalar objective.</param>
+    /// <param name="constraints">Callback that writes inequality and equality values.</param>
+    /// <param name="equalityTolerance">Tolerance used to decide equality-constraint feasibility.</param>
+    /// <exception cref="ArgumentNullException">A required argument is null.</exception>
+    /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public ContinuousConstrainedOptimizationProblem(
         IBoundedContinuousSearchSpace searchSpace,
         OptimizationSense sense,
@@ -81,6 +91,11 @@ public sealed class ContinuousConstrainedOptimizationProblem : IContinuousConstr
 
 public sealed class ConstraintEvaluation
 {
+    /// <summary>Initializes the component with the supplied settings.</summary>
+    /// <param name="inequalities">Values recorded for the inequality constraints.</param>
+    /// <param name="equalities">Values recorded for the equality constraints.</param>
+    /// <param name="equalityTolerance">Tolerance used to decide equality-constraint feasibility.</param>
+    /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public ConstraintEvaluation(double[] inequalities, double[] equalities, double equalityTolerance)
     {
         ArgumentNullException.ThrowIfNull(inequalities);
@@ -110,6 +125,11 @@ public sealed class ConstraintEvaluation
 
 public sealed class ConstrainedPoint
 {
+    /// <summary>Initializes the component with the supplied settings.</summary>
+    /// <param name="solution">Solution represented by this entry.</param>
+    /// <param name="objective">Objective value associated with the solution.</param>
+    /// <param name="constraints">Constraint evaluator or constraint values associated with the candidate.</param>
+    /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public ConstrainedPoint(double[] solution, double objective, ConstraintEvaluation constraints)
     {
         ArgumentNullException.ThrowIfNull(solution);
@@ -123,6 +143,12 @@ public sealed class ConstrainedPoint
 
 public sealed class ConstrainedOptimizationResult
 {
+    /// <summary>Initializes the component with the supplied settings.</summary>
+    /// <param name="best">Best point recorded for the optimization run.</param>
+    /// <param name="evaluations">Number of objective evaluations recorded by the run.</param>
+    /// <param name="iterations">Number of completed iterations recorded by the run.</param>
+    /// <param name="seed">Random seed recorded for the run.</param>
+    /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public ConstrainedOptimizationResult(ConstrainedPoint best, int evaluations, int iterations, ulong seed)
     {
         ArgumentNullException.ThrowIfNull(best); Best = best; Evaluations = evaluations; Iterations = iterations; Seed = seed;
@@ -135,6 +161,12 @@ public sealed class ConstrainedOptimizationResult
 
 public interface IConstrainedOptimizer<in TParameters> where TParameters : IMetaheuristicParameters
 {
+    /// <summary>Runs the optimizer for the supplied problem or domain.</summary>
+    /// <param name="problem">Continuous objective and constraints evaluated during the search.</param>
+    /// <param name="parameters">Algorithm-specific settings for this run.</param>
+    /// <param name="options">Optional common run settings, including the seed where applicable.</param>
+    /// <param name="cancellationToken">Token used to observe cancellation during the run.</param>
+    /// <returns>The result, including the outcome recorded by the implementation.</returns>
     ConstrainedOptimizationResult Optimize(IContinuousConstrainedOptimizationProblem problem, TParameters parameters, OptimizationOptions? options = null, CancellationToken cancellationToken = default);
 }
 

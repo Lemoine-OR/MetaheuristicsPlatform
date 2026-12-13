@@ -25,6 +25,10 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies;
 /// </remarks>
 public sealed class DClusterTopology : IPsoTopology
 {
+    /// <summary>Creates the communication topology with the supplied structure.</summary>
+    /// <param name="clusterSize">Configured cluster size for the topology.</param>
+    /// <param name="includeSelf">Whether particles can appear in their own neighborhoods.</param>
+    /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public DClusterTopology(
         int clusterSize,
         bool includeSelf = true)

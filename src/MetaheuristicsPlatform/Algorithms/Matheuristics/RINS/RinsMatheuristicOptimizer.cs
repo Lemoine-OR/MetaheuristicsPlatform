@@ -40,6 +40,12 @@ public sealed class RinsMatheuristicOptimizer :
                 }
         };
 
+    /// <summary>Runs the optimizer for the supplied problem or domain.</summary>
+    /// <param name="domain">Domain that supplies problem data and the exact repair backend.</param>
+    /// <param name="parameters">Algorithm-specific settings for this run.</param>
+    /// <param name="options">Optional common run settings, including the seed where applicable.</param>
+    /// <param name="cancellationToken">Token used to observe cancellation during the run.</param>
+    /// <returns>The result, including the outcome recorded by the implementation.</returns>
     public MatheuristicOptimizationResult Optimize(
         IExactRepairMatheuristicDomain domain,
         RinsMatheuristicParameters parameters,

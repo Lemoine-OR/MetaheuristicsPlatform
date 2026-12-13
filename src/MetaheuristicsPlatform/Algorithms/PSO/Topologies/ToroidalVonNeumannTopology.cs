@@ -9,6 +9,11 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies;
 /// </summary>
 public sealed class ToroidalVonNeumannTopology : IPsoTopology
 {
+    /// <summary>Creates the communication topology with the supplied structure.</summary>
+    /// <param name="rows">Number of rows in the toroidal grid.</param>
+    /// <param name="columns">Number of columns in the toroidal grid.</param>
+    /// <param name="includeSelf">Whether particles can appear in their own neighborhoods.</param>
+    /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public ToroidalVonNeumannTopology(
         int? rows = null,
         int? columns = null,

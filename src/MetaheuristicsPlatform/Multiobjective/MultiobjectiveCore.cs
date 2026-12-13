@@ -23,6 +23,11 @@ public sealed class ContinuousMultiobjectiveOptimizationProblem :
     private readonly OptimizationSense[] _senses;
     private readonly ContinuousMultiobjectiveEvaluator _evaluator;
 
+    /// <summary>Initializes the component with the supplied settings.</summary>
+    /// <param name="searchSpace">Bounds and dimensionality of the continuous decision space.</param>
+    /// <param name="objectiveSenses">Direction in which each objective is compared.</param>
+    /// <param name="evaluator">Component that computes the problem objective.</param>
+    /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public ContinuousMultiobjectiveOptimizationProblem(
         IBoundedContinuousSearchSpace searchSpace,
         IReadOnlyList<OptimizationSense> objectiveSenses,
@@ -105,6 +110,12 @@ public sealed class MultiobjectiveOptimizationResult
 public interface IMultiobjectiveOptimizer<in TParameters>
     where TParameters : IMetaheuristicParameters
 {
+    /// <summary>Runs the optimizer for the supplied problem or domain.</summary>
+    /// <param name="problem">Bounded problem and its objective directions used for multiobjective search.</param>
+    /// <param name="parameters">Algorithm-specific settings for this run.</param>
+    /// <param name="options">Optional common run settings, including the seed where applicable.</param>
+    /// <param name="cancellationToken">Token used to observe cancellation during the run.</param>
+    /// <returns>The result, including the outcome recorded by the implementation.</returns>
     MultiobjectiveOptimizationResult Optimize(
         IContinuousMultiobjectiveOptimizationProblem problem,
         TParameters parameters,

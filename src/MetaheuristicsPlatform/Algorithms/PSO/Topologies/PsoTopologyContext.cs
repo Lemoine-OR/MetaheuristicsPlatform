@@ -58,7 +58,9 @@ public sealed class PsoTopologyContext
     }
 
     public int SwarmSize { get; }
+    /// <summary>Iteration index recorded at the checkpoint.</summary>
     public long Iteration { get; }
+    /// <summary>Direction used to compare objective values.</summary>
     public OptimizationSense Sense { get; }
 
     public bool HasCurrentFitness => _currentFitness.Length == SwarmSize;

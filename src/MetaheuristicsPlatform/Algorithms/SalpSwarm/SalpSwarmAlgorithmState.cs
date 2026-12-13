@@ -7,4 +7,10 @@ public enum SalpSwarmAlgorithmPhase {
         Search = 1,
     /// <summary>Publishes the state after the current iteration has completed.</summary>
     CompletedIteration = 2 }
+/// <summary>Captures observables reported at an algorithm checkpoint.</summary>
+/// <param name="Iteration">Iteration index recorded at the checkpoint.</param>
+/// <param name="Phase">Algorithm phase represented by the checkpoint.</param>
+/// <param name="PopulationSize">Number of candidates recorded in the population.</param>
+/// <param name="C1">Current leader movement coefficient in the salp update.</param>
+/// <param name="FoodFitness">Fitness of the food-source guide, when available.</param>
 public readonly record struct SalpSwarmAlgorithmState(int Iteration, SalpSwarmAlgorithmPhase Phase, int PopulationSize, double C1, double? FoodFitness);

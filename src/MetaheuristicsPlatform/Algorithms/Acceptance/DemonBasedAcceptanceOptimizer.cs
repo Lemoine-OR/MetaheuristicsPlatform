@@ -21,6 +21,12 @@ public sealed class DemonBasedAcceptanceOptimizer<TSolution,TMove,TUndo> :
     private readonly IReversibleMoveOperator<TSolution,TMove,TUndo> _moveOperator;
     private readonly IMoveObjectiveDeltaEvaluator<TSolution,TMove>? _delta;
 
+    /// <summary>Creates the optimizer with the components it will use to execute a run.</summary>
+    /// <param name="initialSolutionGenerator">Generator that supplies the initial solution for a run.</param>
+    /// <param name="neighborhood">Neighborhood used to produce moves from the current solution.</param>
+    /// <param name="moveOperator">Operator responsible for applying a proposed move.</param>
+    /// <param name="deltaEvaluator">Optional evaluator for objective changes attributable to a move.</param>
+    /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public DemonBasedAcceptanceOptimizer(
         IAcceptanceTrajectoryInitialSolutionGenerator<TSolution> initialSolutionGenerator,
         IStochasticNeighborhood<TSolution,TMove> neighborhood,

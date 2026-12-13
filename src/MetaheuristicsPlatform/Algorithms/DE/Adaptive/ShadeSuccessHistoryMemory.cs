@@ -15,6 +15,10 @@ public sealed class ShadeSuccessHistoryMemory
     private readonly double[] _differentialWeights;
     private readonly double[] _crossoverProbabilities;
 
+    /// <summary>Initializes the component with the supplied settings.</summary>
+    /// <param name="capacity">Number of entries that the storage can hold.</param>
+    /// <param name="initialValue">Value stored at initialization.</param>
+    /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public ShadeSuccessHistoryMemory(
         int capacity,
         double initialValue = 0.5)

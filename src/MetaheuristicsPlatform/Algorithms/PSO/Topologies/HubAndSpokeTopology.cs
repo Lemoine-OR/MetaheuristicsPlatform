@@ -9,6 +9,10 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies;
 /// </summary>
 public sealed class HubAndSpokeTopology : IPsoTopology
 {
+    /// <summary>Creates the communication topology with the supplied structure.</summary>
+    /// <param name="hubIndex">Index of the particle that acts as the hub.</param>
+    /// <param name="includeSelf">Whether particles can appear in their own neighborhoods.</param>
+    /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public HubAndSpokeTopology(int hubIndex = 0, bool includeSelf = true)
     {
         if (hubIndex < 0)

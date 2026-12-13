@@ -7,6 +7,10 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Social;
 /// </summary>
 public sealed class CanonicalBestInfluencePolicy : IPsoInfluencePolicy
 {
+    /// <summary>Creates the policy with the supplied configuration.</summary>
+    /// <param name="cognitiveCoefficient">Acceleration coefficient toward the particle&apos;s personal best.</param>
+    /// <param name="socialCoefficient">Acceleration coefficient toward the social guide.</param>
+    /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public CanonicalBestInfluencePolicy(
         double cognitiveCoefficient,
         double socialCoefficient)

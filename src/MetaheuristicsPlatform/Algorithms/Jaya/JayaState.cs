@@ -9,4 +9,10 @@ public enum JayaPhase {
     /// <summary>Publishes the state after the current iteration has completed.</summary>
     CompletedIteration = 2 }
 
+/// <summary>Captures observables reported at an algorithm checkpoint.</summary>
+/// <param name="Iteration">Iteration index recorded at the checkpoint.</param>
+/// <param name="Phase">Algorithm phase represented by the checkpoint.</param>
+/// <param name="PopulationSize">Number of candidates recorded in the population.</param>
+/// <param name="BestFitness">Best fitness recorded at the checkpoint.</param>
+/// <param name="WorstFitness">Worst fitness recorded for the population at this checkpoint.</param>
 public readonly record struct JayaState(int Iteration, JayaPhase Phase, int PopulationSize, double? BestFitness, double? WorstFitness);

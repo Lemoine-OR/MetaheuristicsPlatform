@@ -12,6 +12,10 @@ public sealed class EvaluationPipelineProblemAdapter<TCandidate, TSolution> :
 {
     private readonly IEvaluationPipeline<TCandidate, TSolution> _pipeline;
 
+    /// <summary>Initializes the component with the supplied settings.</summary>
+    /// <param name="sense">Direction in which objective values are compared.</param>
+    /// <param name="pipeline">Pipeline used to evaluate a candidate.</param>
+    /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public EvaluationPipelineProblemAdapter(
         OptimizationSense sense,
         IEvaluationPipeline<TCandidate, TSolution> pipeline)

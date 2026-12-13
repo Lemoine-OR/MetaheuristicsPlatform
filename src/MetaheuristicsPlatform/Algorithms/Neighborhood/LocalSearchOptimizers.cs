@@ -113,6 +113,12 @@ public sealed class BestImprovementLocalSearchOptimizer<
     TEnumerator> : LocalSearchOptimizerBase<TSolution, TMove, TUndo, TEnumerator>
     where TEnumerator : struct, INeighborhoodEnumerator<TMove>
 {
+    /// <summary>Creates the optimizer with the components it will use to execute a run.</summary>
+    /// <param name="initialGenerator">Generator that supplies the initial solution for a run.</param>
+    /// <param name="neighborhood">Neighborhood used to produce moves from the current solution.</param>
+    /// <param name="moveOperator">Operator responsible for applying a proposed move.</param>
+    /// <param name="deltaEvaluator">Optional evaluator for objective changes attributable to a move.</param>
+    /// <param name="moveApplicability">Optional predicate that determines whether a move can be applied.</param>
     public BestImprovementLocalSearchOptimizer(
         INeighborhoodSearchInitialSolutionGenerator<TSolution> initialGenerator,
         IEnumeratedNeighborhood<TSolution, TMove, TEnumerator> neighborhood,
@@ -147,6 +153,12 @@ public sealed class FirstImprovementLocalSearchOptimizer<
     TEnumerator> : LocalSearchOptimizerBase<TSolution, TMove, TUndo, TEnumerator>
     where TEnumerator : struct, INeighborhoodEnumerator<TMove>
 {
+    /// <summary>Creates the optimizer with the components it will use to execute a run.</summary>
+    /// <param name="initialGenerator">Generator that supplies the initial solution for a run.</param>
+    /// <param name="neighborhood">Neighborhood used to produce moves from the current solution.</param>
+    /// <param name="moveOperator">Operator responsible for applying a proposed move.</param>
+    /// <param name="deltaEvaluator">Optional evaluator for objective changes attributable to a move.</param>
+    /// <param name="moveApplicability">Optional predicate that determines whether a move can be applied.</param>
     public FirstImprovementLocalSearchOptimizer(
         INeighborhoodSearchInitialSolutionGenerator<TSolution> initialGenerator,
         IEnumeratedNeighborhood<TSolution, TMove, TEnumerator> neighborhood,

@@ -9,6 +9,10 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies;
 /// </summary>
 public sealed class RingTopology : IPsoTopology
 {
+    /// <summary>Creates the communication topology with the supplied structure.</summary>
+    /// <param name="radius">Number of offsets considered in each direction around the ring.</param>
+    /// <param name="includeSelf">Whether particles can appear in their own neighborhoods.</param>
+    /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public RingTopology(int radius = 1, bool includeSelf = true)
     {
         if (radius <= 0)

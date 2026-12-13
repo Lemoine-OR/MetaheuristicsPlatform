@@ -4,6 +4,10 @@ using System.Text;
 
 namespace MetaheuristicsPlatform.ReferenceGrade;
 
+/// <summary>Records how one named random stream was identified and seeded.</summary>
+/// <param name="StreamName">Name used to identify the random substream.</param>
+/// <param name="Ordinal">Ordinal used to distinguish streams carrying the same name.</param>
+/// <param name="DerivedSeed">Seed derived for the named stream and ordinal.</param>
 public sealed record ReferenceRandomStreamEntry(
     string StreamName,
     int Ordinal,

@@ -13,6 +13,11 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies;
 /// </remarks>
 public sealed class BarabasiAlbertScaleFreeTopology : IPsoTopology
 {
+    /// <summary>Creates the communication topology with the supplied structure.</summary>
+    /// <param name="initialCliqueSize">Number of nodes in the initial clique.</param>
+    /// <param name="edgesPerNewNode">Number of incident edges requested for each newly added node.</param>
+    /// <param name="includeSelf">Whether particles can appear in their own neighborhoods.</param>
+    /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public BarabasiAlbertScaleFreeTopology(
         int initialCliqueSize = 3,
         int edgesPerNewNode = 2,

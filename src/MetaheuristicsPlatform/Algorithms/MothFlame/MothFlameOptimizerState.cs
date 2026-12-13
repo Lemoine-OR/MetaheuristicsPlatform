@@ -7,4 +7,11 @@ public enum MothFlameOptimizerPhase {
         Search = 1,
     /// <summary>Publishes the state after the current iteration has completed.</summary>
     CompletedIteration = 2 }
+/// <summary>Captures observables reported at an algorithm checkpoint.</summary>
+/// <param name="Iteration">Iteration index recorded at the checkpoint.</param>
+/// <param name="Phase">Algorithm phase represented by the checkpoint.</param>
+/// <param name="PopulationSize">Number of candidates recorded in the population.</param>
+/// <param name="FlameCount">Number of flame guides in use at the checkpoint.</param>
+/// <param name="A">Current value of the algorithm&apos;s control coefficient A.</param>
+/// <param name="BestFlameFitness">Best flame fitness, when available.</param>
 public readonly record struct MothFlameOptimizerState(int Iteration, MothFlameOptimizerPhase Phase, int PopulationSize, int FlameCount, double A, double? BestFlameFitness);

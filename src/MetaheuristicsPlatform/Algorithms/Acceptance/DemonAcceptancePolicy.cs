@@ -17,6 +17,9 @@ namespace MetaheuristicsPlatform.Algorithms.Acceptance;
 /// </remarks>
 public sealed class DemonAcceptancePolicy : ITrajectoryAcceptancePolicy
 {
+    /// <summary>Creates the policy with the supplied configuration.</summary>
+    /// <param name="initialCredit">Credit available to the acceptance policy before the first proposal.</param>
+    /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public DemonAcceptancePolicy(double initialCredit)
     {
         if (!double.IsFinite(initialCredit) || initialCredit < 0.0)

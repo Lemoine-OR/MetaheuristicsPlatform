@@ -55,6 +55,12 @@ public sealed class FixedIteratedGreedyDestructionSizePolicy :
 public sealed class StagnationEscalatingIteratedGreedyDestructionSizePolicy :
     IIteratedGreedyDestructionSizePolicy
 {
+    /// <summary>Creates the policy with the supplied configuration.</summary>
+    /// <param name="minimumDestructionSize">Lower bound on the number of components selected for destruction.</param>
+    /// <param name="maximumDestructionSize">Upper bound on the number of components selected for destruction.</param>
+    /// <param name="stagnationWindow">Number of non-improving steps considered by the stagnation policy.</param>
+    /// <param name="increment">Configured amount by which the destruction size increases.</param>
+    /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public StagnationEscalatingIteratedGreedyDestructionSizePolicy(
         int minimumDestructionSize,
         int maximumDestructionSize,
@@ -136,6 +142,9 @@ public sealed class DelegateIteratedGreedyPartialSolutionImprovement<TSolution,T
 {
     private readonly IteratedGreedyPartialSolutionImprovementDelegate<TSolution,TRemoved> _improvement;
 
+    /// <summary>Creates an adapter around a caller-supplied callback.</summary>
+    /// <param name="improvement">Improvement method or callback applied to the candidate.</param>
+    /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public DelegateIteratedGreedyPartialSolutionImprovement(
         IteratedGreedyPartialSolutionImprovementDelegate<TSolution,TRemoved> improvement)
     {

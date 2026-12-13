@@ -11,6 +11,9 @@ namespace MetaheuristicsPlatform.Algorithms.Acceptance;
 /// </remarks>
 public sealed class GreatDelugeAcceptancePolicy : ITrajectoryAcceptancePolicy
 {
+    /// <summary>Creates the policy with the supplied configuration.</summary>
+    /// <param name="initialWaterLevel">Acceptance level used before the first update.</param>
+    /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public GreatDelugeAcceptancePolicy(double initialWaterLevel)
     {
         if (!double.IsFinite(initialWaterLevel))

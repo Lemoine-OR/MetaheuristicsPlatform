@@ -13,6 +13,11 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies;
 /// </remarks>
 public sealed class WattsStrogatzSmallWorldTopology : IPsoTopology
 {
+    /// <summary>Creates the communication topology with the supplied structure.</summary>
+    /// <param name="neighborhoodSize">Configured number of neighbors associated with the base topology.</param>
+    /// <param name="rewiringProbability">Probability of rewiring an eligible edge.</param>
+    /// <param name="includeSelf">Whether particles can appear in their own neighborhoods.</param>
+    /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public WattsStrogatzSmallWorldTopology(
         int neighborhoodSize = 4,
         double rewiringProbability = 0.1,

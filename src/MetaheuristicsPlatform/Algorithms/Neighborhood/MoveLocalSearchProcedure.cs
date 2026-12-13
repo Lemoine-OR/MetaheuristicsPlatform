@@ -23,6 +23,15 @@ public sealed class MoveLocalSearchProcedure<
     private readonly LocalSearchSelectionPolicy _selectionPolicy;
     private readonly int _maximumAcceptedMoves;
 
+    /// <summary>Initializes the component with the supplied settings.</summary>
+    /// <param name="neighborhood">Neighborhood used to produce moves from the current solution.</param>
+    /// <param name="moveOperator">Operator responsible for applying a proposed move.</param>
+    /// <param name="selectionPolicy">Policy used to choose a move from the available proposals.</param>
+    /// <param name="deltaEvaluator">Optional evaluator for objective changes attributable to a move.</param>
+    /// <param name="moveApplicability">Optional predicate that determines whether a move can be applied.</param>
+    /// <param name="maximumAcceptedMoves">Limit on moves accepted by the local search procedure.</param>
+    /// <exception cref="ArgumentNullException">A required argument is null.</exception>
+    /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public MoveLocalSearchProcedure(
         IEnumeratedNeighborhood<TSolution, TMove, TEnumerator> neighborhood,
         IReversibleMoveOperator<TSolution, TMove, TUndo> moveOperator,

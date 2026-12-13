@@ -14,6 +14,9 @@ public sealed class TrajectoryAcceptanceLargeNeighborhoodAdapter :
 {
     private readonly ITrajectoryAcceptancePolicy _policy;
 
+    /// <summary>Initializes the component with the supplied settings.</summary>
+    /// <param name="policy">Underlying policy delegated to by the adapter.</param>
+    /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public TrajectoryAcceptanceLargeNeighborhoodAdapter(
         ITrajectoryAcceptancePolicy policy)
     {

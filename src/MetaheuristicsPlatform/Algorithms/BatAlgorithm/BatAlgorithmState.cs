@@ -11,5 +11,12 @@ public enum BatAlgorithmPhase
     CompletedIteration = 2
 }
 
+/// <summary>Captures observables reported at an algorithm checkpoint.</summary>
+/// <param name="Iteration">Iteration index recorded at the checkpoint.</param>
+/// <param name="Phase">Algorithm phase represented by the checkpoint.</param>
+/// <param name="PopulationSize">Number of candidates recorded in the population.</param>
+/// <param name="AcceptedMoves">Number of moves accepted in the iteration.</param>
+/// <param name="MeanLoudness">Mean loudness reported for the bat population.</param>
+/// <param name="IterationBestFitness">Best fitness recorded for this iteration, when available.</param>
 public readonly record struct BatAlgorithmState(
     int Iteration, BatAlgorithmPhase Phase, int PopulationSize, int AcceptedMoves, double MeanLoudness, double? IterationBestFitness);

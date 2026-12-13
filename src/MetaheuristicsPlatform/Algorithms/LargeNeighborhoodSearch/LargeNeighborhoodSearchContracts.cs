@@ -41,6 +41,9 @@ public sealed class DelegateLargeNeighborhoodDestroyOperator<TSolution,TRemoved>
 {
     private readonly LargeNeighborhoodDestroyDelegate<TSolution,TRemoved> _destroy;
 
+    /// <summary>Creates an adapter around a caller-supplied callback.</summary>
+    /// <param name="destroy">Operator used to remove parts of a candidate solution.</param>
+    /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public DelegateLargeNeighborhoodDestroyOperator(
         LargeNeighborhoodDestroyDelegate<TSolution,TRemoved> destroy)
     {
@@ -74,6 +77,9 @@ public sealed class DelegateLargeNeighborhoodRepairOperator<TSolution,TRemoved> 
 {
     private readonly LargeNeighborhoodRepairDelegate<TSolution,TRemoved> _repair;
 
+    /// <summary>Creates an adapter around a caller-supplied callback.</summary>
+    /// <param name="repair">Operator that repairs or reconstructs a candidate.</param>
+    /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public DelegateLargeNeighborhoodRepairOperator(
         LargeNeighborhoodRepairDelegate<TSolution,TRemoved> repair)
     {

@@ -11,5 +11,12 @@ public enum BiogeographyBasedOptimizationPhase
     CompletedIteration = 2
 }
 
+/// <summary>Captures observables reported at an algorithm checkpoint.</summary>
+/// <param name="Iteration">Iteration index recorded at the checkpoint.</param>
+/// <param name="Phase">Algorithm phase represented by the checkpoint.</param>
+/// <param name="PopulationSize">Number of candidates recorded in the population.</param>
+/// <param name="MigrationEvents">Number of migration events counted in the iteration.</param>
+/// <param name="MutationEvents">Number of mutation events counted in the iteration.</param>
+/// <param name="IterationBestFitness">Best fitness recorded for this iteration, when available.</param>
 public readonly record struct BiogeographyBasedOptimizationState(
     int Iteration, BiogeographyBasedOptimizationPhase Phase, int PopulationSize, int MigrationEvents, int MutationEvents, double? IterationBestFitness);

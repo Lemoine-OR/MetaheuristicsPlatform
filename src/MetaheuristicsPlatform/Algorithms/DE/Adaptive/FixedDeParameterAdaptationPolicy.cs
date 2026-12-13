@@ -10,6 +10,9 @@ public sealed class FixedDeParameterAdaptationPolicy :
 {
     private readonly DeControlParameters _parameters;
 
+    /// <summary>Creates the policy with the supplied configuration.</summary>
+    /// <param name="differentialWeight">Scale applied to the difference vector during mutation.</param>
+    /// <param name="crossoverProbability">Probability used by the crossover decision.</param>
     public FixedDeParameterAdaptationPolicy(
         double differentialWeight,
         double crossoverProbability)

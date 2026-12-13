@@ -23,6 +23,11 @@ public sealed class MaxMinAntSystemOptimizer<
     private readonly IAntSystemDepositPolicy<TSolution> _depositPolicy;
     private readonly IEqualityComparer<TPheromoneKey>? _pheromoneKeyComparer;
 
+    /// <summary>Creates the optimizer with the components it will use to execute a run.</summary>
+    /// <param name="constructionModel">Problem-specific model used to construct candidate solutions.</param>
+    /// <param name="depositPolicy">Policy that computes pheromone deposits.</param>
+    /// <param name="pheromoneKeyComparer">Optional equality comparer for pheromone keys.</param>
+    /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public MaxMinAntSystemOptimizer(
         IAntColonyConstructionModel<
             TSolution,TComponent,TPheromoneKey,TEnumerator> constructionModel,

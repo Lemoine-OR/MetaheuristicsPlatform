@@ -59,6 +59,9 @@ public sealed class EveryOffspringMemeticLocalSearchPolicy :
 public sealed class PeriodicMemeticLocalSearchPolicy :
     IMemeticLocalSearchPolicy
 {
+    /// <summary>Creates the policy with the supplied configuration.</summary>
+    /// <param name="period">Interval between applications of the periodic policy.</param>
+    /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public PeriodicMemeticLocalSearchPolicy(
         int period)
     {
@@ -93,6 +96,9 @@ public sealed class PeriodicMemeticLocalSearchPolicy :
 public sealed class ProbabilisticMemeticLocalSearchPolicy :
     IMemeticLocalSearchPolicy
 {
+    /// <summary>Creates the policy with the supplied configuration.</summary>
+    /// <param name="probability">Probability with which the policy attempts the operation.</param>
+    /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public ProbabilisticMemeticLocalSearchPolicy(
         double probability)
     {
@@ -138,6 +144,9 @@ public sealed class ProbabilisticMemeticLocalSearchPolicy :
 public sealed class TopFractionMemeticLocalSearchPolicy :
     IMemeticLocalSearchPolicy
 {
+    /// <summary>Creates the policy with the supplied configuration.</summary>
+    /// <param name="fraction">Fraction of eligible candidates selected by the policy.</param>
+    /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public TopFractionMemeticLocalSearchPolicy(
         double fraction)
     {
@@ -187,6 +196,11 @@ public sealed class TopFractionMemeticLocalSearchPolicy :
 public sealed class StagnationAdaptiveMemeticLocalSearchPolicy :
     IMemeticLocalSearchPolicy
 {
+    /// <summary>Creates the policy with the supplied configuration.</summary>
+    /// <param name="minimumProbability">Lower endpoint of the adaptive probability range.</param>
+    /// <param name="maximumProbability">Upper endpoint of the adaptive probability range.</param>
+    /// <param name="stagnationWindow">Number of non-improving steps considered by the stagnation policy.</param>
+    /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public StagnationAdaptiveMemeticLocalSearchPolicy(
         double minimumProbability = 0.1,
         double maximumProbability = 1.0,

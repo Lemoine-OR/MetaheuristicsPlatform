@@ -29,6 +29,9 @@ public interface IThresholdAcceptingSchedule
 public sealed class LinearThresholdSchedule :
     IThresholdAcceptingSchedule
 {
+    /// <summary>Initializes the component with the supplied settings.</summary>
+    /// <param name="decrement">Amount subtracted at each threshold update.</param>
+    /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public LinearThresholdSchedule(
         double decrement)
     {
@@ -95,6 +98,10 @@ public sealed class ExplicitThresholdSchedule :
 {
     private readonly double[] _thresholds;
 
+    /// <summary>Initializes the component with the supplied settings.</summary>
+    /// <param name="thresholds">Sequence of threshold values supplied by the caller.</param>
+    /// <exception cref="ArgumentNullException">A required argument is null.</exception>
+    /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public ExplicitThresholdSchedule(
         IEnumerable<double> thresholds)
     {

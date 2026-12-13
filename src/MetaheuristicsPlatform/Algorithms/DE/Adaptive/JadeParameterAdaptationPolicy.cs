@@ -19,6 +19,12 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive;
 public sealed class JadeParameterAdaptationPolicy :
     IDeParameterAdaptationPolicy
 {
+    /// <summary>Creates the policy with the supplied configuration.</summary>
+    /// <param name="initialMeanDifferentialWeight">Starting mean of the adaptive differential-weight distribution.</param>
+    /// <param name="initialMeanCrossoverProbability">Starting mean of the adaptive crossover distribution.</param>
+    /// <param name="adaptationRate">Weight given to observed feedback in the adaptation update.</param>
+    /// <param name="distributionScale">Scale of the sampling distribution used by the policy.</param>
+    /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public JadeParameterAdaptationPolicy(
         double initialMeanDifferentialWeight = 0.5,
         double initialMeanCrossoverProbability = 0.5,

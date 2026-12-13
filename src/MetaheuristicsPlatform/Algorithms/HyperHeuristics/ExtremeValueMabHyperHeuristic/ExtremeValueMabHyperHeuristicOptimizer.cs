@@ -41,6 +41,12 @@ public sealed class ExtremeValueMabHyperHeuristicOptimizer :
                 }
         };
 
+/// <summary>Runs the optimizer for the supplied problem or domain.</summary>
+/// <param name="domain">Domain that supplies objective evaluation and low-level heuristics.</param>
+/// <param name="parameters">Algorithm-specific settings for this run.</param>
+/// <param name="options">Optional common run settings, including the seed where applicable.</param>
+/// <param name="cancellationToken">Token used to observe cancellation during the run.</param>
+/// <returns>The result, including the outcome recorded by the implementation.</returns>
 public HyperHeuristicOptimizationResult Optimize(
         IHyperHeuristicDomain domain,
         ExtremeValueMabHyperHeuristicParameters parameters,

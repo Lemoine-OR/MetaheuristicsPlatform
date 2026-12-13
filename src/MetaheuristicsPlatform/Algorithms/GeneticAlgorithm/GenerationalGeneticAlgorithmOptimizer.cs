@@ -22,6 +22,11 @@ public sealed class GenerationalGeneticAlgorithmOptimizer<TSolution> :
     private readonly MetaheuristicDescriptor _descriptor;
     private readonly IGeneticAlgorithmExecutionExtension<TSolution>? _executionExtension;
 
+    /// <summary>Creates the optimizer with the components it will use to execute a run.</summary>
+    /// <param name="initializer">Component or callback that supplies the initial population.</param>
+    /// <param name="crossover">Component or callback that combines parent solutions.</param>
+    /// <param name="mutation">Component or callback that generates a variation of a solution.</param>
+    /// <param name="tournamentSize">Number of candidates compared in a selection tournament.</param>
     public GenerationalGeneticAlgorithmOptimizer(
         IGeneticPopulationInitializer<TSolution> initializer,
         IGeneticCrossoverMethod<TSolution> crossover,
@@ -36,6 +41,11 @@ public sealed class GenerationalGeneticAlgorithmOptimizer<TSolution> :
     {
     }
 
+    /// <summary>Creates the optimizer with the components it will use to execute a run.</summary>
+    /// <param name="initializer">Component or callback that supplies the initial population.</param>
+    /// <param name="parentSelection">Strategy that selects parents from the current population.</param>
+    /// <param name="crossover">Component or callback that combines parent solutions.</param>
+    /// <param name="mutation">Component or callback that generates a variation of a solution.</param>
     public GenerationalGeneticAlgorithmOptimizer(
         IGeneticPopulationInitializer<TSolution> initializer,
         IGeneticParentSelectionMethod<TSolution> parentSelection,

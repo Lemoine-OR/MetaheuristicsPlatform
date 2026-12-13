@@ -12,6 +12,10 @@ namespace MetaheuristicsPlatform.Algorithms.TS;
 /// </remarks>
 public sealed class UniformRandomTabuTenurePolicy : ITabuTenurePolicy
 {
+    /// <summary>Creates the policy with the supplied configuration.</summary>
+    /// <param name="minimumTenure">Lower bound on the tabu tenure.</param>
+    /// <param name="maximumTenure">Upper bound on the tabu tenure.</param>
+    /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public UniformRandomTabuTenurePolicy(
         int minimumTenure,
         int maximumTenure)

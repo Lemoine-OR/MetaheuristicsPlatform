@@ -11,11 +11,18 @@ public enum ReferenceCompositionRole
     ExactRepair = 6
 }
 
+/// <summary>Represents one algorithm role in a composition graph.</summary>
+/// <param name="NodeId">Identifier of the node within the composition graph.</param>
+/// <param name="StableAlgorithmId">Catalog identifier of the algorithm associated with the node.</param>
+/// <param name="Role">Role assigned to the node in the composition.</param>
 public sealed record ReferenceCompositionNode(
     string NodeId,
     string StableAlgorithmId,
     ReferenceCompositionRole Role);
 
+/// <summary>Represents a directed connection between composition nodes.</summary>
+/// <param name="FromNodeId">Identifier of the edge&apos;s source node.</param>
+/// <param name="ToNodeId">Identifier of the edge&apos;s destination node.</param>
 public sealed record ReferenceCompositionEdge(
     string FromNodeId,
     string ToNodeId);

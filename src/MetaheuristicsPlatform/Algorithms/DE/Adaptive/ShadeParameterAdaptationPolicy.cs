@@ -23,6 +23,11 @@ public sealed class ShadeParameterAdaptationPolicy :
 {
     private readonly ShadeSuccessHistoryMemory _memory;
 
+    /// <summary>Creates the policy with the supplied configuration.</summary>
+    /// <param name="memorySize">Number of entries in the adaptation memory.</param>
+    /// <param name="initialMemoryValue">Value assigned to the adaptation memory before any feedback.</param>
+    /// <param name="distributionScale">Scale of the sampling distribution used by the policy.</param>
+    /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public ShadeParameterAdaptationPolicy(
         int memorySize = 100,
         double initialMemoryValue = 0.5,

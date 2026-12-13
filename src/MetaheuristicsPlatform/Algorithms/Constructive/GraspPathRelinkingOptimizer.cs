@@ -18,6 +18,12 @@ public sealed class GraspPathRelinkingOptimizer<TSolution> :
     private readonly IPathRelinkingProcedure<TSolution> _pathRelinking;
     private readonly IPathRelinkingDistance<TSolution> _distance;
 
+    /// <summary>Creates the optimizer with the components it will use to execute a run.</summary>
+    /// <param name="construction">Construction method used to assemble a solution.</param>
+    /// <param name="localSearch">Local improvement procedure used by the search.</param>
+    /// <param name="pathRelinking">Procedure that explores paths between selected solutions.</param>
+    /// <param name="distance">Distance function or component used to compare solutions.</param>
+    /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public GraspPathRelinkingOptimizer(
         IGraspConstructionProcedure<TSolution> construction,
         ILocalSearchProcedure<TSolution> localSearch,

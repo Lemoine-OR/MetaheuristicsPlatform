@@ -23,9 +23,11 @@ public readonly struct TabuTenureContext
         AspirationOverrides = aspirationOverrides;
     }
 
+    /// <summary>Iteration index recorded at the checkpoint.</summary>
     public long Iteration { get; }
     public double PreviousObjective { get; }
     public double SelectedObjective { get; }
+    /// <summary>Best objective observed by the run at this checkpoint.</summary>
     public double BestObjective { get; }
     public long MovesExamined { get; }
     public long TabuRejections { get; }

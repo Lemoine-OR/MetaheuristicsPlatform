@@ -11,6 +11,9 @@ public sealed class ConstantAntSystemDepositPolicy<TSolution> :
 {
     private readonly double _deposit;
 
+    /// <summary>Creates the policy with the supplied configuration.</summary>
+    /// <param name="deposit">Constant pheromone amount supplied by the policy.</param>
+    /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public ConstantAntSystemDepositPolicy(double deposit = 1.0)
     {
         if (!double.IsFinite(deposit) || deposit < 0.0)

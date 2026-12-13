@@ -14,6 +14,9 @@ public sealed class DeParameterBuffers
     private readonly double[] _trialF;
     private readonly double[] _trialCr;
 
+    /// <summary>Initializes the component with the supplied settings.</summary>
+    /// <param name="capacity">Number of entries that the storage can hold.</param>
+    /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public DeParameterBuffers(int capacity)
     {
         if (capacity <= 0)

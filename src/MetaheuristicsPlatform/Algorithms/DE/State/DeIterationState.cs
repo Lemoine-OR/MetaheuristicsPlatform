@@ -1,5 +1,11 @@
 namespace MetaheuristicsPlatform.Algorithms.DE.State;
 
+/// <summary>Captures observables reported at an algorithm checkpoint.</summary>
+/// <param name="PopulationSize">Number of candidates recorded in the population.</param>
+/// <param name="Dimension">Number of coordinates in the candidate representation.</param>
+/// <param name="MutationStrategy">Mutation strategy recorded for this iteration.</param>
+/// <param name="CrossoverStrategy">Crossover strategy recorded for this iteration.</param>
+/// <param name="AcceptedTrials">Number of differential evolution trials accepted by selection.</param>
 public readonly record struct DeIterationState(
     int PopulationSize,
     int Dimension,
@@ -7,6 +13,7 @@ public readonly record struct DeIterationState(
     DeCrossoverStrategy CrossoverStrategy,
     int AcceptedTrials)
 {
+    /// <summary>Fraction of trials accepted in the recorded population, or zero when it is empty.</summary>
     public double AcceptanceRatio =>
         PopulationSize == 0
             ? 0.0

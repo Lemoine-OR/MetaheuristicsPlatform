@@ -4,6 +4,14 @@ using System.Text.Json;
 
 namespace MetaheuristicsPlatform.ReferenceGrade;
 
+/// <summary>Records the settings and fingerprints needed to identify an optimization run.</summary>
+/// <param name="AlgorithmId">Stable identifier of the algorithm associated with the record.</param>
+/// <param name="LibraryVersion">Library version associated with the record.</param>
+/// <param name="Seed">Seed recorded for the optimization run.</param>
+/// <param name="ParameterFingerprint">Fingerprint of the recorded parameter configuration.</param>
+/// <param name="DatasetFingerprint">Fingerprint of the recorded dataset.</param>
+/// <param name="ProvenanceFingerprint">Canonical fingerprint of the scientific provenance record.</param>
+/// <param name="RuntimeId">Identifier of the runtime associated with the run.</param>
 public sealed record ReproducibilityManifest(
     string AlgorithmId,
     string LibraryVersion,

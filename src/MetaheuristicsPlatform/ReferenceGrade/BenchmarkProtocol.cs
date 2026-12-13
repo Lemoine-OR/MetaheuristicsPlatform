@@ -1,5 +1,12 @@
 namespace MetaheuristicsPlatform.ReferenceGrade;
 
+/// <summary>Defines the dataset, seeds, repetition counts, and time limit for a benchmark protocol.</summary>
+/// <param name="ProtocolId">Identifier of the benchmarking protocol.</param>
+/// <param name="DatasetId">Identifier of the dataset used by the protocol.</param>
+/// <param name="Seeds">Sequence of random seeds specified by the protocol.</param>
+/// <param name="WarmupRuns">Number of warm-up runs before measurement.</param>
+/// <param name="MeasuredRuns">Number of runs designated for measurement.</param>
+/// <param name="PerRunTimeout">Time budget specified for each run.</param>
 public sealed record BenchmarkProtocol(
     string ProtocolId,
     string DatasetId,
@@ -29,6 +36,10 @@ public sealed record BenchmarkProtocol(
     }
 }
 
+/// <summary>Stores one named benchmark measurement and its unit.</summary>
+/// <param name="Name">Name used to identify the entry.</param>
+/// <param name="Value">Numeric value recorded for the metric.</param>
+/// <param name="Unit">Unit in which the recorded metric is expressed.</param>
 public sealed record BenchmarkMetric(
     string Name,
     double Value,
@@ -44,6 +55,13 @@ public sealed record BenchmarkMetric(
     }
 }
 
+/// <summary>Associates a benchmark result with its protocol and reproducibility information.</summary>
+/// <param name="ProtocolId">Identifier of the benchmarking protocol.</param>
+/// <param name="AlgorithmId">Stable identifier of the algorithm associated with the record.</param>
+/// <param name="LibraryVersion">Library version associated with the record.</param>
+/// <param name="Seed">Seed recorded for the optimization run.</param>
+/// <param name="Metrics">Metrics recorded for the benchmark outcome.</param>
+/// <param name="ReproducibilityFingerprint">Canonical fingerprint of the reproducibility manifest.</param>
 public sealed record BenchmarkResultEnvelope(
     string ProtocolId,
     string AlgorithmId,

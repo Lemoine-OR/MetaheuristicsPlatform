@@ -16,6 +16,8 @@ namespace MetaheuristicsPlatform.Algorithms.TA;
 public sealed class ThresholdAcceptancePolicy :
     ITrajectoryAcceptancePolicy
 {
+    /// <summary>Creates the policy with the supplied configuration.</summary>
+    /// <param name="threshold">Acceptance threshold used when the policy starts.</param>
     public ThresholdAcceptancePolicy(
         double threshold)
     {

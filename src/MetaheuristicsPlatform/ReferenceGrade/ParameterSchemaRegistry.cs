@@ -1,5 +1,12 @@
 namespace MetaheuristicsPlatform.ReferenceGrade;
 
+/// <summary>Records the type, default, and optional numeric bounds of a parameter.</summary>
+/// <param name="Name">Name used to identify the entry.</param>
+/// <param name="TypeName">Name of the parameter type recorded in the schema.</param>
+/// <param name="DefaultValue">Text representation of the schema default.</param>
+/// <param name="Description">Description associated with the entry.</param>
+/// <param name="Minimum">Optional lower bound recorded in the parameter schema.</param>
+/// <param name="Maximum">Optional upper bound recorded in the parameter schema.</param>
 public sealed record ReferenceParameterDescriptor(
     string Name,
     string TypeName,

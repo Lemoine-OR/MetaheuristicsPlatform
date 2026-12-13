@@ -16,6 +16,10 @@ public sealed class DeExternalArchive :
     private readonly double[] _storage;
     private int _count;
 
+    /// <summary>Initializes the component with the supplied settings.</summary>
+    /// <param name="capacity">Number of entries that the storage can hold.</param>
+    /// <param name="dimension">Number of coordinates per solution or archived vector.</param>
+    /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public DeExternalArchive(
         int capacity,
         int dimension)

@@ -7,4 +7,10 @@ public enum BigBangBigCrunchPhase {
     /// <summary>Publishes the state after the current iteration has completed.</summary>
     CompletedIteration = 2 }
 
+/// <summary>Captures observables reported at an algorithm checkpoint.</summary>
+/// <param name="Iteration">Iteration index recorded at the checkpoint.</param>
+/// <param name="Phase">Algorithm phase represented by the checkpoint.</param>
+/// <param name="PopulationSize">Number of candidates recorded in the population.</param>
+/// <param name="RadiusFactor">Current factor used to scale the search radius.</param>
+/// <param name="RepresentativeFitness">Fitness of the representative point, when available.</param>
 public readonly record struct BigBangBigCrunchState(int Iteration, BigBangBigCrunchPhase Phase, int PopulationSize, double RadiusFactor, double? RepresentativeFitness);

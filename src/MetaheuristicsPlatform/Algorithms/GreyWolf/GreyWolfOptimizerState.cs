@@ -11,5 +11,13 @@ public enum GreyWolfOptimizerPhase
     CompletedIteration = 2
 }
 
+/// <summary>Captures observables reported at an algorithm checkpoint.</summary>
+/// <param name="Iteration">Iteration index recorded at the checkpoint.</param>
+/// <param name="Phase">Algorithm phase represented by the checkpoint.</param>
+/// <param name="PopulationSize">Number of candidates recorded in the population.</param>
+/// <param name="A">Current value of the algorithm&apos;s control coefficient A.</param>
+/// <param name="AlphaFitness">Fitness of the alpha guide, when available.</param>
+/// <param name="BetaFitness">Fitness of the beta guide, when available.</param>
+/// <param name="DeltaFitness">Fitness of the delta guide, when available.</param>
 public readonly record struct GreyWolfOptimizerState(
     int Iteration, GreyWolfOptimizerPhase Phase, int PopulationSize, double A, double? AlphaFitness, double? BetaFitness, double? DeltaFitness);

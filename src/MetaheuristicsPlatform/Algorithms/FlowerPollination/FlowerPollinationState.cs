@@ -11,5 +11,12 @@ public enum FlowerPollinationPhase
     CompletedIteration = 2
 }
 
+/// <summary>Captures observables reported at an algorithm checkpoint.</summary>
+/// <param name="Iteration">Iteration index recorded at the checkpoint.</param>
+/// <param name="Phase">Algorithm phase represented by the checkpoint.</param>
+/// <param name="PopulationSize">Number of candidates recorded in the population.</param>
+/// <param name="GlobalPollinations">Number of global-pollination proposals in the iteration.</param>
+/// <param name="LocalPollinations">Number of local-pollination proposals in the iteration.</param>
+/// <param name="IterationBestFitness">Best fitness recorded for this iteration, when available.</param>
 public readonly record struct FlowerPollinationState(
     int Iteration, FlowerPollinationPhase Phase, int PopulationSize, int GlobalPollinations, int LocalPollinations, double? IterationBestFitness);

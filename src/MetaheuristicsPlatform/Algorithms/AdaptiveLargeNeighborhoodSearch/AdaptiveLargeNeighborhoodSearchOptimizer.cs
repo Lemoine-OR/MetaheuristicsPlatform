@@ -18,6 +18,11 @@ public sealed class AdaptiveLargeNeighborhoodSearchOptimizer<TSolution,TRemoved>
     private readonly ILargeNeighborhoodAcceptancePolicy? _acceptanceOverride;
     private readonly IAdaptiveLargeNeighborhoodOperatorSelectionStrategy _selectionStrategy;
 
+    /// <summary>Creates the optimizer with the components it will use to execute a run.</summary>
+    /// <param name="initialSolutionGenerator">Generator that supplies the initial solution for a run.</param>
+    /// <param name="destroyOperators">Destroy operations available to the adaptive selection policy.</param>
+    /// <param name="repairOperators">Repair operations available to the adaptive selection policy.</param>
+    /// <param name="solutionComparer">Comparer used when deciding whether solutions are equivalent.</param>
     public AdaptiveLargeNeighborhoodSearchOptimizer(
         INeighborhoodSearchInitialSolutionGenerator<TSolution> initialSolutionGenerator,
         IEnumerable<AdaptiveLargeNeighborhoodDestroyOperator<TSolution,TRemoved>> destroyOperators,
@@ -33,6 +38,12 @@ public sealed class AdaptiveLargeNeighborhoodSearchOptimizer<TSolution,TRemoved>
     {
     }
 
+    /// <summary>Creates the optimizer with the components it will use to execute a run.</summary>
+    /// <param name="initialSolutionGenerator">Generator that supplies the initial solution for a run.</param>
+    /// <param name="destroyOperators">Destroy operations available to the adaptive selection policy.</param>
+    /// <param name="repairOperators">Repair operations available to the adaptive selection policy.</param>
+    /// <param name="solutionComparer">Comparer used when deciding whether solutions are equivalent.</param>
+    /// <param name="acceptanceOverride">Optional acceptance component that replaces the default policy.</param>
     public AdaptiveLargeNeighborhoodSearchOptimizer(
         INeighborhoodSearchInitialSolutionGenerator<TSolution> initialSolutionGenerator,
         IEnumerable<AdaptiveLargeNeighborhoodDestroyOperator<TSolution,TRemoved>> destroyOperators,
@@ -49,6 +60,14 @@ public sealed class AdaptiveLargeNeighborhoodSearchOptimizer<TSolution,TRemoved>
     {
     }
 
+    /// <summary>Creates the optimizer with the components it will use to execute a run.</summary>
+    /// <param name="initialSolutionGenerator">Generator that supplies the initial solution for a run.</param>
+    /// <param name="destroyOperators">Destroy operations available to the adaptive selection policy.</param>
+    /// <param name="repairOperators">Repair operations available to the adaptive selection policy.</param>
+    /// <param name="solutionComparer">Comparer used when deciding whether solutions are equivalent.</param>
+    /// <param name="acceptanceOverride">Optional acceptance component that replaces the default policy.</param>
+    /// <param name="selectionStrategy">Policy that selects the next operator or operator pair.</param>
+    /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public AdaptiveLargeNeighborhoodSearchOptimizer(
         INeighborhoodSearchInitialSolutionGenerator<TSolution> initialSolutionGenerator,
         IEnumerable<AdaptiveLargeNeighborhoodDestroyOperator<TSolution,TRemoved>> destroyOperators,

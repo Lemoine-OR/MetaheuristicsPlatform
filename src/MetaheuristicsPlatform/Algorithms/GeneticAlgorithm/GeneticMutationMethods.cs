@@ -7,6 +7,8 @@ namespace MetaheuristicsPlatform.Algorithms.GeneticAlgorithm;
 public sealed class BitFlipGeneticMutationMethod :
     IGeneticMutationMethod<bool[]>
 {
+    /// <summary>Initializes the component with the supplied settings.</summary>
+    /// <param name="perBitProbability">Probability of attempting to flip each bit.</param>
     public BitFlipGeneticMutationMethod(
         double perBitProbability)
     {
@@ -61,6 +63,11 @@ public sealed class IntegerRandomResetGeneticMutationMethod :
     private readonly int[] _inclusiveLowerBounds;
     private readonly int[] _exclusiveUpperBounds;
 
+    /// <summary>Initializes the component with the supplied settings.</summary>
+    /// <param name="inclusiveLowerBounds">Inclusive lower bounds for the integer coordinates.</param>
+    /// <param name="exclusiveUpperBounds">Exclusive upper bounds for the integer coordinates.</param>
+    /// <param name="perGeneProbability">Probability of attempting mutation at each gene.</param>
+    /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public IntegerRandomResetGeneticMutationMethod(
         IReadOnlyList<int> inclusiveLowerBounds,
         IReadOnlyList<int> exclusiveUpperBounds,
@@ -234,6 +241,12 @@ public sealed class BoundedGaussianGeneticMutationMethod :
     private readonly double[] _lowerBounds;
     private readonly double[] _upperBounds;
 
+    /// <summary>Initializes the component with the supplied settings.</summary>
+    /// <param name="lowerBounds">Lower bounds for the candidate coordinates.</param>
+    /// <param name="upperBounds">Upper bounds for the candidate coordinates.</param>
+    /// <param name="standardDeviation">Spread of the Gaussian perturbation.</param>
+    /// <param name="perGeneProbability">Probability of attempting mutation at each gene.</param>
+    /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public BoundedGaussianGeneticMutationMethod(
         IReadOnlyList<double> lowerBounds,
         IReadOnlyList<double> upperBounds,
@@ -304,6 +317,12 @@ public sealed class BoundedPolynomialGeneticMutationMethod :
     private readonly double[] _lowerBounds;
     private readonly double[] _upperBounds;
 
+    /// <summary>Initializes the component with the supplied settings.</summary>
+    /// <param name="lowerBounds">Lower bounds for the candidate coordinates.</param>
+    /// <param name="upperBounds">Upper bounds for the candidate coordinates.</param>
+    /// <param name="distributionIndex">Distribution index controlling the spread of the variation operator.</param>
+    /// <param name="perGeneProbability">Probability of attempting mutation at each gene.</param>
+    /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public BoundedPolynomialGeneticMutationMethod(
         IReadOnlyList<double> lowerBounds,
         IReadOnlyList<double> upperBounds,

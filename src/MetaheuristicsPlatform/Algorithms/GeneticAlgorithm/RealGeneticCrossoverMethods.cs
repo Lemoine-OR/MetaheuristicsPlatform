@@ -13,6 +13,13 @@ public sealed class BoundedSimulatedBinaryGeneticCrossoverMethod :
     private readonly double[] _lowerBounds;
     private readonly double[] _upperBounds;
 
+    /// <summary>Initializes the component with the supplied settings.</summary>
+    /// <param name="lowerBounds">Lower bounds for the candidate coordinates.</param>
+    /// <param name="upperBounds">Upper bounds for the candidate coordinates.</param>
+    /// <param name="distributionIndex">Distribution index controlling the spread of the variation operator.</param>
+    /// <param name="perVariableCrossoverProbability">Probability of attempting crossover at each coordinate.</param>
+    /// <exception cref="ArgumentNullException">A required argument is null.</exception>
+    /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public BoundedSimulatedBinaryGeneticCrossoverMethod(
         IReadOnlyList<double> lowerBounds,
         IReadOnlyList<double> upperBounds,

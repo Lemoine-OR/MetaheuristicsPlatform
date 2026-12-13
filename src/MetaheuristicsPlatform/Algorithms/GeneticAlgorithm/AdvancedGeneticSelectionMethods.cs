@@ -9,6 +9,9 @@ namespace MetaheuristicsPlatform.Algorithms.GeneticAlgorithm;
 public sealed class TruncationGeneticParentSelectionMethod<TSolution> :
     IGeneticParentSelectionMethod<TSolution>
 {
+    /// <summary>Initializes the component with the supplied settings.</summary>
+    /// <param name="selectedFraction">Fraction of ranked candidates eligible for truncation selection.</param>
+    /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public TruncationGeneticParentSelectionMethod(
         double selectedFraction = 0.5)
     {
@@ -53,6 +56,9 @@ public sealed class TruncationGeneticParentSelectionMethod<TSolution> :
 public sealed class LinearRankingGeneticParentSelectionMethod<TSolution> :
     IGeneticParentSelectionMethod<TSolution>
 {
+    /// <summary>Initializes the component with the supplied settings.</summary>
+    /// <param name="selectivePressure">Ranking parameter controlling the bias toward higher-ranked candidates.</param>
+    /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public LinearRankingGeneticParentSelectionMethod(
         double selectivePressure = 1.5)
     {
@@ -111,6 +117,9 @@ public sealed class LinearRankingGeneticParentSelectionMethod<TSolution> :
 public sealed class ExponentialRankingGeneticParentSelectionMethod<TSolution> :
     IGeneticParentSelectionMethod<TSolution>
 {
+    /// <summary>Initializes the component with the supplied settings.</summary>
+    /// <param name="decay">Decay factor used to downweight lower ranks.</param>
+    /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public ExponentialRankingGeneticParentSelectionMethod(
         double decay = 0.25)
     {
@@ -163,6 +172,9 @@ public sealed class ExplicitFitnessProportionateGeneticParentSelectionMethod<TSo
 {
     private readonly Func<GeneticPopulationMember<TSolution>,OptimizationSense,double> _weightSelector;
 
+    /// <summary>Initializes the component with the supplied settings.</summary>
+    /// <param name="weightSelector">Function used to obtain a selection weight for a candidate.</param>
+    /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public ExplicitFitnessProportionateGeneticParentSelectionMethod(
         Func<GeneticPopulationMember<TSolution>,OptimizationSense,double> weightSelector)
     {

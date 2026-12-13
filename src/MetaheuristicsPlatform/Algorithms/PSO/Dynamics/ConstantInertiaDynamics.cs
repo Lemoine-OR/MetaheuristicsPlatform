@@ -6,6 +6,9 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Dynamics;
 public sealed class ConstantInertiaDynamics :
     IPsoVelocityDynamics
 {
+    /// <summary>Initializes the component with the supplied settings.</summary>
+    /// <param name="inertiaWeight">Multiplier applied to the previous velocity.</param>
+    /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public ConstantInertiaDynamics(double inertiaWeight)
     {
         if (!double.IsFinite(inertiaWeight) ||

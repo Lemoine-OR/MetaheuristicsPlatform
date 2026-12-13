@@ -7,4 +7,10 @@ public enum WhaleOptimizationAlgorithmPhase {
         Search = 1,
     /// <summary>Publishes the state after the current iteration has completed.</summary>
     CompletedIteration = 2 }
+/// <summary>Captures observables reported at an algorithm checkpoint.</summary>
+/// <param name="Iteration">Iteration index recorded at the checkpoint.</param>
+/// <param name="Phase">Algorithm phase represented by the checkpoint.</param>
+/// <param name="PopulationSize">Number of candidates recorded in the population.</param>
+/// <param name="A">Current value of the algorithm&apos;s control coefficient A.</param>
+/// <param name="BestFitness">Best fitness recorded at the checkpoint.</param>
 public readonly record struct WhaleOptimizationAlgorithmState(int Iteration, WhaleOptimizationAlgorithmPhase Phase, int PopulationSize, double A, double? BestFitness);
