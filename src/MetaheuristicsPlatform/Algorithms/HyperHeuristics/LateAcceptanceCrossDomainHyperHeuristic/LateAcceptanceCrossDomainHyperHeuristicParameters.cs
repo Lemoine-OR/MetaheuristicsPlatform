@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Parameters;
+using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
 namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.LateAcceptanceCrossDomainHyperHeuristic;
 
@@ -19,7 +19,7 @@ public sealed class LateAcceptanceCrossDomainHyperHeuristicParameters : IMetaheu
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
-    {
+    { // Check the preconditions handled by Validate.
         if (MaximumIterations <= 0)
             throw new ArgumentOutOfRangeException(nameof(MaximumIterations));
 
@@ -34,5 +34,5 @@ public sealed class LateAcceptanceCrossDomainHyperHeuristicParameters : IMetaheu
 
         if (HistoryLength <= 0) throw new ArgumentOutOfRangeException(nameof(HistoryLength));
         if (!double.IsFinite(ChoiceRecencyWeight) || ChoiceRecencyWeight < 0.0) throw new ArgumentOutOfRangeException(nameof(ChoiceRecencyWeight));
-    }
+    } // Return normally once the applicable validation checks have passed.
 }

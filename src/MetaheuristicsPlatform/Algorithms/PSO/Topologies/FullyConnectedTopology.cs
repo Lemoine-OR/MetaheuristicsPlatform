@@ -1,5 +1,5 @@
 using MetaheuristicsPlatform.Graphs;
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
 namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies;
 
@@ -11,9 +11,9 @@ public sealed class FullyConnectedTopology : IPsoTopology
     /// <summary>Creates the communication topology with the supplied structure.</summary>
     /// <param name="includeSelf">Whether particles can appear in their own neighborhoods.</param>
     public FullyConnectedTopology(bool includeSelf = true)
-    {
+    { // Establish the initial state of FullyConnectedTopology.
         IncludeSelf = includeSelf;
-    }
+    } // Complete FullyConnectedTopology construction after its initialization steps.
 
     /// <summary>Whether particles can appear in their own neighborhoods.</summary>
     public bool IncludeSelf { get; }
@@ -40,7 +40,7 @@ public sealed class FullyConnectedTopology : IPsoTopology
         IRandomSource random)
     {
         ArgumentNullException.ThrowIfNull(context);
-        ArgumentNullException.ThrowIfNull(random);
+        ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         var builder = new UndirectedGraphBuilder(context.SwarmSize);
 

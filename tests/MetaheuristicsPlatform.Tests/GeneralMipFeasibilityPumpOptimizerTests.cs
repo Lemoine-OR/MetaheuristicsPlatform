@@ -1,27 +1,27 @@
-using MetaheuristicsPlatform.Algorithms.Matheuristics.GeneralFeasibilityPump;
-using MetaheuristicsPlatform.Catalog;
-using MetaheuristicsPlatform.Core;
+using MetaheuristicsPlatform.Algorithms.Matheuristics.GeneralFeasibilityPump; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Matheuristics;
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class GeneralMipFeasibilityPumpOptimizerTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for GeneralMipFeasibilityPumpOptimizerTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void Optimize_UsesExactRepairDomain_AndFactoryCreatesCanonicalType()
-    {
+    { // Set up the input and exercise the contract under test.
         TestDomain domain = new();
 
         MatheuristicOptimizationResult result =
-            new GeneralMipFeasibilityPumpOptimizer().Optimize(
+            new GeneralMipFeasibilityPumpOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 domain,
                 new GeneralMipFeasibilityPumpParameters(),
                 new OptimizationOptions
                 {
                     Seed = 77553311UL
                 },
-                cancellationToken: TestContext.Current.CancellationToken);
+                cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.True(double.IsFinite(result.BestObjective));
         Assert.True(result.Best.IsIntegerFeasible);
@@ -32,12 +32,12 @@ public sealed class GeneralMipFeasibilityPumpOptimizerTests
         Assert.IsType<GeneralMipFeasibilityPumpOptimizer>(
             MetaheuristicFactory.Create<GeneralMipFeasibilityPumpOptimizer>(
                 MetaheuristicAlgorithmIds.GeneralMipFeasibilityPump));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
 
     private sealed class TestDomain :
         IExactRepairMatheuristicDomain
-    {
+    { // Keep scenario setup and checks for TestDomain together.
         private static readonly MatheuristicVariableKind[] Kinds =
         {
             MatheuristicVariableKind.Binary,
@@ -60,7 +60,7 @@ public sealed class GeneralMipFeasibilityPumpOptimizerTests
 
         public MatheuristicPoint CreateInitial(
             IRandomSource random)
-        {
+        { // Assemble the fixture supplied by CreateInitial.
             int choice = random.NextInt32(4);
 
             double[] values =
@@ -76,7 +76,7 @@ public sealed class GeneralMipFeasibilityPumpOptimizerTests
                 values,
                 Evaluate(values),
                 true);
-        }
+        } // Keep fixture construction outside the assertions so the test can focus on the outcome.
 
         public double Evaluate(
             IReadOnlyList<double> values)
@@ -124,7 +124,7 @@ public sealed class GeneralMipFeasibilityPumpOptimizerTests
             ExactRepairRequest request,
             CancellationToken cancellationToken)
         {
-            cancellationToken.ThrowIfCancellationRequested();
+            cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             double[] values =
             {
@@ -191,7 +191,7 @@ public sealed class GeneralMipFeasibilityPumpOptimizerTests
             ExactRepairRequest request,
             CancellationToken cancellationToken)
         {
-            cancellationToken.ThrowIfCancellationRequested();
+            cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             HashSet<int>? allowed =
                 request.AllowedActiveIndices is null
@@ -354,6 +354,6 @@ public sealed class GeneralMipFeasibilityPumpOptimizerTests
 
             return distance;
         }
-    }
+    } // End the fixture scope for TestDomain.
 
-}
+} // End the fixture scope for GeneralMipFeasibilityPumpOptimizerTests.

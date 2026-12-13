@@ -1,14 +1,14 @@
-using MetaheuristicsPlatform.Classification;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Stopping;
+using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class OptimizationContextExternalEvaluationTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for OptimizationContextExternalEvaluationTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void NonImprovingExternalEvaluation_DoesNotNeedCandidate()
-    {
+    { // Set up the input and exercise the contract under test.
         var context =
             CreateContext();
 
@@ -28,11 +28,11 @@ public sealed class OptimizationContextExternalEvaluationTests
         Assert.Equal(
             1.0,
             context.State.BestFitness);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void ImprovingExternalEvaluation_WithoutCandidateIsRejected()
-    {
+    { // Set up the input and exercise the contract under test.
         var context =
             CreateContext();
 
@@ -42,11 +42,11 @@ public sealed class OptimizationContextExternalEvaluationTests
             () =>
                 context.RegisterExternalEvaluation(
                     1.0));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
     private static OptimizationContext<double[]>
         CreateContext()
-    {
+    { // Assemble the fixture supplied by CreateContext.
         var descriptor =
             new MetaheuristicDescriptor
             {
@@ -59,17 +59,17 @@ public sealed class OptimizationContextExternalEvaluationTests
         return new OptimizationContext<double[]>(
             descriptor,
             new ArrayProblem(),
-            new ArraySolutionCloner<double>(),
+            new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
             new MaxIterationsStoppingCriterion(1));
-    }
+    } // Keep fixture construction outside the assertions so the test can focus on the outcome.
 
     private sealed class ArrayProblem :
         IOptimizationProblem<double[]>
-    {
+    { // Keep scenario setup and checks for ArrayProblem together.
         public OptimizationSense Sense =>
             OptimizationSense.Minimize;
 
         public double Evaluate(double[] solution) =>
             solution[0];
-    }
-}
+    } // End the fixture scope for ArrayProblem.
+} // End the fixture scope for OptimizationContextExternalEvaluationTests.

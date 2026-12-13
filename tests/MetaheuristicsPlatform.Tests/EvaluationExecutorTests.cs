@@ -1,12 +1,12 @@
 using MetaheuristicsPlatform.Execution;
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class EvaluationExecutorTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for EvaluationExecutorTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void SequentialEvaluation_VisitsEveryCandidateOnce()
-    {
+    { // Set up the input and exercise the contract under test.
         int[] visits = new int[100];
 
         EvaluationExecutor.ForCandidates(
@@ -28,17 +28,17 @@ public sealed class EvaluationExecutorTests
                     visits[i]++;
                 }
             },
-            TestContext.Current.CancellationToken);
+            TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         Assert.All(
             visits,
             static count =>
                 Assert.Equal(1, count));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void HeavyVariableParallelEvaluation_VisitsEveryCandidateOnce()
-    {
+    { // Set up the input and exercise the contract under test.
         int[] visits = new int[100];
 
         EvaluationExecutor.ForCandidates(
@@ -62,11 +62,11 @@ public sealed class EvaluationExecutorTests
                         ref visits[i]);
                 }
             },
-            TestContext.Current.CancellationToken);
+            TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         Assert.All(
             visits,
             static count =>
                 Assert.Equal(1, count));
-    }
-}
+    } // End the scenario after all assertions have been evaluated.
+} // End the fixture scope for EvaluationExecutorTests.

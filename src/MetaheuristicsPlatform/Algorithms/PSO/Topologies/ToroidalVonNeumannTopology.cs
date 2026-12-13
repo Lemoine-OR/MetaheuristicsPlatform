@@ -1,5 +1,5 @@
 using MetaheuristicsPlatform.Graphs;
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
 namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies;
 
@@ -18,7 +18,7 @@ public sealed class ToroidalVonNeumannTopology : IPsoTopology
         int? rows = null,
         int? columns = null,
         bool includeSelf = true)
-    {
+    { // Establish the initial state of ToroidalVonNeumannTopology.
         if (rows <= 0)
         {
             throw new ArgumentOutOfRangeException(nameof(rows));
@@ -32,7 +32,7 @@ public sealed class ToroidalVonNeumannTopology : IPsoTopology
         Rows = rows;
         Columns = columns;
         IncludeSelf = includeSelf;
-    }
+    } // Complete ToroidalVonNeumannTopology construction after its initialization steps.
 
     /// <summary>The explicit row count for arranging particles on a toroidal grid, if supplied.</summary>
     public int? Rows { get; }
@@ -62,7 +62,7 @@ public sealed class ToroidalVonNeumannTopology : IPsoTopology
         IRandomSource random)
     {
         ArgumentNullException.ThrowIfNull(context);
-        ArgumentNullException.ThrowIfNull(random);
+        ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         (int rows, int columns) = ResolveDimensions(context.SwarmSize);
 

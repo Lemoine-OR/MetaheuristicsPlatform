@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Parameters;
+using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Paes;
 /// <summary>Defines the settings passed to the Paes implementation.</summary>
 public sealed class PaesParameters : IMetaheuristicParameters
@@ -15,11 +15,11 @@ public sealed class PaesParameters : IMetaheuristicParameters
     public double MutationDistributionIndex { get; init; } = 20.0;
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
-    {
+    { // Check the preconditions handled by Validate.
         if (MaximumIterations <= 0) throw new ArgumentOutOfRangeException(nameof(MaximumIterations));
         if (ArchiveSize < 2) throw new ArgumentOutOfRangeException(nameof(ArchiveSize));
         if (GridDivisions < 2) throw new ArgumentOutOfRangeException(nameof(GridDivisions));
         if (!double.IsFinite(MutationProbability) || MutationProbability > 1.0) throw new ArgumentOutOfRangeException(nameof(MutationProbability));
         if (!double.IsFinite(MutationDistributionIndex) || MutationDistributionIndex <= 0.0) throw new ArgumentOutOfRangeException(nameof(MutationDistributionIndex));
-    }
+    } // Return normally once the applicable validation checks have passed.
 }

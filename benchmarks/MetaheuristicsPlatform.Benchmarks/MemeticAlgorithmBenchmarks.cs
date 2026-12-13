@@ -1,16 +1,16 @@
-using BenchmarkDotNet.Attributes;
-using MetaheuristicsPlatform.Algorithms.GeneticAlgorithm;
-using MetaheuristicsPlatform.Algorithms.Memetic;
-using MetaheuristicsPlatform.Algorithms.Neighborhood;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Random;
-using MetaheuristicsPlatform.Stopping;
+using BenchmarkDotNet.Attributes; // Expose benchmark lifecycle and measurement metadata to the runner.
+using MetaheuristicsPlatform.Algorithms.GeneticAlgorithm; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Algorithms.Memetic; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Algorithms.Neighborhood; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
-namespace MetaheuristicsPlatform.Benchmarks;
+namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate from the library's API.
 
-[MemoryDiagnoser]
+[MemoryDiagnoser] // Record allocations alongside elapsed time to characterize the workload.
 public class MemeticAlgorithmBenchmarks
-{
+{ // Keep scenario setup and checks for MemeticAlgorithmBenchmarks together.
     private readonly RandomInitializer _initializer = new();
     private readonly TournamentGeneticParentSelectionMethod<int> _selection = new(2);
     private readonly IdentityCrossover _crossover = new();
@@ -61,7 +61,7 @@ public class MemeticAlgorithmBenchmarks
             new OptimizationOptions { Seed = 123456UL }).BestFitness;
     }
 
-    [Benchmark]
+    [Benchmark] // Include this operation in the benchmark workload.
     public double MemeticLayerDisabled()
     {
         var optimizer =
@@ -82,7 +82,7 @@ public class MemeticAlgorithmBenchmarks
             new OptimizationOptions { Seed = 123456UL }).BestFitness;
     }
 
-    [Benchmark]
+    [Benchmark] // Include this operation in the benchmark workload.
     public double MemeticEveryOffspring()
     {
         var optimizer =
@@ -104,40 +104,40 @@ public class MemeticAlgorithmBenchmarks
     }
 
     private sealed class LinearProblem : IOptimizationProblem<int>
-    {
+    { // Keep scenario setup and checks for LinearProblem together.
         public OptimizationSense Sense => OptimizationSense.Minimize;
         public double Evaluate(int solution) => solution;
-    }
+    } // End the fixture scope for LinearProblem.
 
     private sealed class RandomInitializer : IGeneticPopulationInitializer<int>
-    {
+    { // Keep scenario setup and checks for RandomInitializer together.
         public int Create(
-            IOptimizationProblem<int> problem,
+            IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) =>
             random.NextInt32(0, 10000);
-    }
+    } // End the fixture scope for RandomInitializer.
 
     private sealed class IdentityCrossover : IGeneticCrossoverMethod<int>
-    {
+    { // Keep scenario setup and checks for IdentityCrossover together.
         public GeneticOffspringPair<int> Crossover(
             int firstParent,
             int secondParent,
-            IOptimizationProblem<int> problem,
+            IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) =>
             new(firstParent, secondParent);
-    }
+    } // End the fixture scope for IdentityCrossover.
 
     private sealed class NoOpMutation : IGeneticMutationMethod<int>
-    {
+    { // Keep scenario setup and checks for NoOpMutation together.
         public int Mutate(
             int solution,
-            IOptimizationProblem<int> problem,
+            IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) =>
             solution;
-    }
+    } // End the fixture scope for NoOpMutation.
 
     private sealed class OneStepLocalSearch : ILocalSearchProcedure<int>
-    {
+    { // Keep scenario setup and checks for OneStepLocalSearch together.
         public LocalSearchProcedureResult Improve(
             ref int solution,
             double currentFitness,
@@ -156,5 +156,5 @@ public class MemeticAlgorithmBenchmarks
                 localOptimum: true,
                 context.EvaluateStopping());
         }
-    }
-}
+    } // End the fixture scope for OneStepLocalSearch.
+} // End the fixture scope for MemeticAlgorithmBenchmarks.

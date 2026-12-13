@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Parameters;
+using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
 namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.LateAcceptanceHyperHeuristic;
 
@@ -16,7 +16,7 @@ public sealed class LateAcceptanceHyperHeuristicParameters : IMetaheuristicParam
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
-    {
+    { // Check the preconditions handled by Validate.
         if (MaximumIterations <= 0)
             throw new ArgumentOutOfRangeException(nameof(MaximumIterations));
 
@@ -30,5 +30,5 @@ public sealed class LateAcceptanceHyperHeuristicParameters : IMetaheuristicParam
             throw new ArgumentOutOfRangeException(nameof(Exploration));
 
         if (HistoryLength <= 0) throw new ArgumentOutOfRangeException(nameof(HistoryLength));
-    }
+    } // Return normally once the applicable validation checks have passed.
 }

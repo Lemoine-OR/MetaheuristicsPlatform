@@ -1,36 +1,36 @@
-using MetaheuristicsPlatform.Algorithms.CrossEntropy;
-using MetaheuristicsPlatform.Catalog;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.SearchSpaces.Continuous;
-using MetaheuristicsPlatform.Stopping;
-using Xunit;
+using MetaheuristicsPlatform.Algorithms.CrossEntropy; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
+using Xunit; // Use xUnit's test discovery and assertion APIs.
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class ContinuousCrossEntropyTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for ContinuousCrossEntropyTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void DescriptorUsesContinuousCeStableIdAndScientificDoi()
-    {
+    { // Set up the input and exercise the contract under test.
         var optimizer =
             new ContinuousCrossEntropyOptimizer();
 
         Assert.Equal(
             "cross-entropy-continuous-kroese-porotsky-rubinstein-2006",
-            optimizer.Descriptor.Id);
+            optimizer.Descriptor.Id); // Read the stable identifier advertised by the implementation.
 
         Assert.Contains(
-            optimizer.Descriptor.References,
+            optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference =>
                 reference.Doi ==
                 "10.1007/s11009-006-9753-0");
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void TwoCompleteIterationsUseExactlyTwoSamplePopulations()
-    {
+    { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result =
-            new ContinuousCrossEntropyOptimizer().Optimize(
+            new ContinuousCrossEntropyOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateSphere(4),
                 new ContinuousCrossEntropyParameters
                 {
@@ -39,24 +39,24 @@ public sealed class ContinuousCrossEntropyTests
                     MaximumIterations = 2,
                     MinimumStandardDeviation = 1e-14
                 },
-                new ArraySolutionCloner<double>(),
-                new NeverStoppingCriterion(),
-                new OptimizationOptions { Seed = 17UL },
-                cancellationToken:
-                    TestContext.Current.CancellationToken);
+                new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
+                new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
+                new OptimizationOptions { Seed = 17UL }, // Control the input random stream so repeated runs can be compared.
+                cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
+                    TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
-        Assert.Equal(20, result.Statistics.Evaluations);
-        Assert.Equal(2, result.Statistics.Iterations);
+        Assert.Equal(20, result.Statistics.Evaluations); // Check the exact objective-call budget consumed by this scenario.
+        Assert.Equal(2, result.Statistics.Iterations); // Check how many iterations the run actually completed.
         Assert.Equal(
             "MaximumCrossEntropyIterations",
             result.StopDecision.Criterion);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void EvaluationBudgetStopsInsideIterationWithoutDistributionUpdate()
-    {
+    { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result =
-            new ContinuousCrossEntropyOptimizer().Optimize(
+            new ContinuousCrossEntropyOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateSphere(4),
                 new ContinuousCrossEntropyParameters
                 {
@@ -65,64 +65,64 @@ public sealed class ContinuousCrossEntropyTests
                     MaximumIterations = 20,
                     MinimumStandardDeviation = 1e-14
                 },
-                new ArraySolutionCloner<double>(),
+                new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new MaxEvaluationsStoppingCriterion(13),
-                new OptimizationOptions { Seed = 23UL },
-                cancellationToken:
-                    TestContext.Current.CancellationToken);
+                new OptimizationOptions { Seed = 23UL }, // Control the input random stream so repeated runs can be compared.
+                cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
+                    TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
-        Assert.Equal(13, result.Statistics.Evaluations);
-        Assert.Equal(1, result.Statistics.Iterations);
+        Assert.Equal(13, result.Statistics.Evaluations); // Check the exact objective-call budget consumed by this scenario.
+        Assert.Equal(1, result.Statistics.Iterations); // Check how many iterations the run actually completed.
         Assert.Equal(
             "MaxEvaluations",
             result.StopDecision.Criterion);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
-    public void SameSeedProducesSameResult()
-    {
+    [Fact] // Run this scenario once with its fixed fixture.
+    public void SameSeedProducesSameResult() // Exercise reproducibility when both runs use the same seed.
+    { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> first =
             RunDeterministic();
 
         OptimizationResult<double[]> second =
             RunDeterministic();
 
-        Assert.Equal(first.BestFitness, second.BestFitness);
-        Assert.Equal(first.BestSolution, second.BestSolution);
-        Assert.Equal(first.Statistics.Evaluations, second.Statistics.Evaluations);
-    }
+        Assert.Equal(first.BestFitness, second.BestFitness); // Check that both runs reach the same best objective value.
+        Assert.Equal(first.BestSolution, second.BestSolution); // Check that both runs retain the same best solution.
+        Assert.Equal(first.Statistics.Evaluations, second.Statistics.Evaluations); // Check that both runs spend the same objective-call budget.
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void InvalidParametersAreRejected()
-    {
-        Assert.Throws<ArgumentOutOfRangeException>(
+    { // Set up the input and exercise the contract under test.
+        Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () =>
                 new ContinuousCrossEntropyParameters
                 {
                     SampleCount = 1
                 }.Validate());
 
-        Assert.Throws<ArgumentOutOfRangeException>(
+        Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () =>
                 new ContinuousCrossEntropyParameters
                 {
                     EliteFraction = 1.0
                 }.Validate());
 
-        Assert.Throws<ArgumentOutOfRangeException>(
+        Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () =>
                 new ContinuousCrossEntropyParameters
                 {
                     StandardDeviationSmoothingBase = 1.0
                 }.Validate());
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void InitialMeanMustBelongToBoundedDomain()
-    {
-        Assert.Throws<ArgumentOutOfRangeException>(
+    { // Set up the input and exercise the contract under test.
+        Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () =>
-                new ContinuousCrossEntropyOptimizer().Optimize(
+                new ContinuousCrossEntropyOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                     CreateSphere(2),
                     new ContinuousCrossEntropyParameters
                     {
@@ -130,25 +130,25 @@ public sealed class ContinuousCrossEntropyTests
                         MaximumIterations = 1,
                         InitialMean = [50.0, 0.0]
                     },
-                    new ArraySolutionCloner<double>(),
-                    new NeverStoppingCriterion(),
-                    new OptimizationOptions { Seed = 3UL },
-                    cancellationToken:
+                    new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
+                    new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
+                    new OptimizationOptions { Seed = 3UL }, // Control the input random stream so repeated runs can be compared.
+                    cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                         TestContext.Current.CancellationToken));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void FactoryCreatesContinuousCrossEntropy()
-    {
+    { // Set up the input and exercise the contract under test.
         ContinuousCrossEntropyOptimizer optimizer =
             MetaheuristicFactory.Create<ContinuousCrossEntropyOptimizer>(
                 MetaheuristicAlgorithmIds.ContinuousCrossEntropy);
 
         Assert.NotNull(optimizer);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
     private static OptimizationResult<double[]> RunDeterministic() =>
-        new ContinuousCrossEntropyOptimizer().Optimize(
+        new ContinuousCrossEntropyOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
             CreateSphere(6),
             new ContinuousCrossEntropyParameters
             {
@@ -157,11 +157,11 @@ public sealed class ContinuousCrossEntropyTests
                 MaximumIterations = 8,
                 MinimumStandardDeviation = 1e-14
             },
-            new ArraySolutionCloner<double>(),
-            new NeverStoppingCriterion(),
-            new OptimizationOptions { Seed = 12345UL },
-            cancellationToken:
-                TestContext.Current.CancellationToken);
+            new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
+            new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
+            new OptimizationOptions { Seed = 12345UL }, // Control the input random stream so repeated runs can be compared.
+            cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
+                TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
     private static ContinuousOptimizationProblem
         CreateSphere(int dimension) =>
@@ -170,7 +170,7 @@ public sealed class ContinuousCrossEntropyTests
                 dimension,
                 -10.0,
                 10.0),
-            OptimizationSense.Minimize,
+            OptimizationSense.Minimize, // Treat lower objective values as preferable.
             Sphere);
 
     private static double Sphere(
@@ -190,12 +190,12 @@ public sealed class ContinuousCrossEntropyTests
 
     private sealed class NeverStoppingCriterion :
         IStoppingCriterion
-    {
-        public string Name => "Never";
+    { // Keep scenario setup and checks for NeverStoppingCriterion together.
+        public string Name => "Never"; // Identify the fixture policy that never asks the run to stop.
 
         public StoppingDecision Evaluate(
-            in OptimizationState state,
+            in OptimizationState state, // Read the current run snapshot without modifying it.
             OptimizationSense sense) =>
-            StoppingDecision.Continue(Name);
-    }
-}
+            StoppingDecision.Continue(Name); // Leave the run's termination decision to the other applicable limits.
+    } // End the fixture scope for NeverStoppingCriterion.
+} // End the fixture scope for ContinuousCrossEntropyTests.

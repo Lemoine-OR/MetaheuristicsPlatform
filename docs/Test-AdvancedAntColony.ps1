@@ -1,26 +1,26 @@
-[CmdletBinding()]
-param(
-    [string]$Root = (Split-Path -Parent $PSScriptRoot)
+[CmdletBinding()] # Enable standard PowerShell advanced-script binding.
+param( # Allow callers to select the inputs used by the documentation script.
+    [string]$Root = (Split-Path -Parent $PSScriptRoot) # Default to the repository containing this script.
 )
 
-$ErrorActionPreference = "Stop"
-Set-StrictMode -Version Latest
+$ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
+Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
-function Read-Utf8([string]$Relative) {
+function Read-Utf8([string]$Relative) { # Resolve an input relative to the configured root and read it as UTF-8.
     $path = Join-Path $Root $Relative
 
     if (-not (Test-Path -LiteralPath $path)) {
         throw "Advanced ACO validation: missing '$Relative'."
     }
 
-    return [System.IO.File]::ReadAllText(
+    return [System.IO.File]::ReadAllText( # Return the complete decoded text to the caller.
         $path,
-        [System.Text.Encoding]::UTF8)
+        [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 }
 
 $version =
     (Read-Utf8 "version.json") |
-    ConvertFrom-Json
+    ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 if ([version]([string]$version.version) -lt [version]"0.45.0") {
     throw "Advanced ACO validation: expected repository version 0.45.0 or later."
@@ -47,7 +47,7 @@ foreach ($relative in @(
 $acs =
     Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\AntColony\AntColonySystemOptimizer.cs"
 
-foreach ($marker in @(
+foreach ($marker in @( # Check the required documentation markers one at a time.
     "MetaheuristicAlgorithmIds.AntColonySystem",
     "ExploitationProbability",
     "LocalUpdateRate",
@@ -63,7 +63,7 @@ foreach ($marker in @(
 $mmas =
     Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\AntColony\MaxMinAntSystemOptimizer.cs"
 
-foreach ($marker in @(
+foreach ($marker in @( # Check the required documentation markers one at a time.
     "MetaheuristicAlgorithmIds.MaxMinAntSystem",
     "MinimumPheromone",
     "MaximumPheromone",
@@ -79,7 +79,7 @@ foreach ($marker in @(
 $engine =
     Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\AntColony\AntSystemConstructionEngine.cs"
 
-foreach ($marker in @(
+foreach ($marker in @( # Check the required documentation markers one at a time.
     "exploitationProbability",
     "Gumbel-max",
     "selectedKeyUpdate",
@@ -94,7 +94,7 @@ foreach ($marker in @(
 $memory =
     Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\AntColony\AntSystemPheromoneMemory.cs"
 
-foreach ($marker in @(
+foreach ($marker in @( # Check the required documentation markers one at a time.
     "minimum",
     "maximum",
     "public void Set",
@@ -109,7 +109,7 @@ foreach ($marker in @(
 $tests =
     Read-Utf8 "tests\MetaheuristicsPlatform.Tests\AdvancedAntColonyTests.cs"
 
-foreach ($marker in @(
+foreach ($marker in @( # Check the required documentation markers one at a time.
     "AcsUsesExactlyOneObjectiveEvaluationPerConstructedAnt",
     "MmasBudgetStopsInsideColonyWithoutOvershoot",
     "SameSeedProducesSameAcsResult",
@@ -122,7 +122,7 @@ foreach ($marker in @(
 
 $catalog =
     (Read-Utf8 "docs\advanced-ant-colony-optimization-catalog.json") |
-    ConvertFrom-Json
+    ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 $entries = @($catalog.entries)
 $implemented = @($entries | Where-Object status -eq "implemented")
@@ -157,4 +157,4 @@ foreach ($pageRelative in @(
 
 Write-Host `
     "Advanced ACO validation passed: ACS + MMAS public algorithms, shared construction engine/memory, 8 executable mechanisms, 2 reviewed/deferred variants." `
-    -ForegroundColor Green
+    -ForegroundColor Green # Make the success message easy to distinguish in console output.

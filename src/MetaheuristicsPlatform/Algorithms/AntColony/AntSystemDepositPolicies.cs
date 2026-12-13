@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Core;
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 
 namespace MetaheuristicsPlatform.Algorithms.AntColony;
 
@@ -15,14 +15,14 @@ public sealed class ConstantAntSystemDepositPolicy<TSolution> :
     /// <param name="deposit">Constant pheromone amount supplied by the policy.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public ConstantAntSystemDepositPolicy(double deposit = 1.0)
-    {
+    { // Establish the initial state of ConstantAntSystemDepositPolicy.
         if (!double.IsFinite(deposit) || deposit < 0.0)
         {
             throw new ArgumentOutOfRangeException(nameof(deposit));
         }
 
         _deposit = deposit;
-    }
+    } // Complete ConstantAntSystemDepositPolicy construction after its initialization steps.
 
     /// <summary>Stable component identifier.</summary>
     public string Id => AntColonyComponentIds.ConstantDeposit;
@@ -50,14 +50,14 @@ public sealed class PositiveInverseObjectiveAntSystemDepositPolicy<TSolution> :
     /// <param name="q">Numerator used in the inverse-objective deposit.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public PositiveInverseObjectiveAntSystemDepositPolicy(double q = 1.0)
-    {
+    { // Establish the initial state of PositiveInverseObjectiveAntSystemDepositPolicy.
         if (!double.IsFinite(q) || q <= 0.0)
         {
             throw new ArgumentOutOfRangeException(nameof(q));
         }
 
         _q = q;
-    }
+    } // Complete PositiveInverseObjectiveAntSystemDepositPolicy construction after its initialization steps.
 
     /// <summary>Stable component identifier.</summary>
     public string Id => AntColonyComponentIds.PositiveInverseObjectiveDeposit;
@@ -70,7 +70,7 @@ public sealed class PositiveInverseObjectiveAntSystemDepositPolicy<TSolution> :
         int antCount,
         IOptimizationProblem<TSolution> problem)
     {
-        ArgumentNullException.ThrowIfNull(problem);
+        ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
 
         if (problem.Sense != OptimizationSense.Minimize)
         {

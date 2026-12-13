@@ -1,12 +1,12 @@
-using MetaheuristicsPlatform.Algorithms.PSO.Dynamics;
+using MetaheuristicsPlatform.Algorithms.PSO.Dynamics; // Bring the algorithm family under evaluation into scope.
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class PsoDynamicsTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for PsoDynamicsTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void ClercKennedy_DefaultPhi_HasExpectedConstriction()
-    {
+    { // Set up the input and exercise the contract under test.
         double chi =
             PsoConstrictionFactor.Compute(4.10);
 
@@ -14,11 +14,11 @@ public sealed class PsoDynamicsTests
             0.7298437881283576,
             chi,
             12);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void ConstantInertia_ReturnsExpectedMultipliers()
-    {
+    { // Set up the input and exercise the contract under test.
         var dynamics =
             new ConstantInertiaDynamics(0.7);
 
@@ -32,11 +32,11 @@ public sealed class PsoDynamicsTests
         Assert.Equal(
             1.0,
             coefficients.AttractionMultiplier);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void LinearInertia_InterpolatesAndClamps()
-    {
+    { // Set up the input and exercise the contract under test.
         var dynamics =
             new LinearInertiaDynamics(
                 0.9,
@@ -60,5 +60,5 @@ public sealed class PsoDynamicsTests
             dynamics.GetCoefficients(200)
                 .PreviousVelocityMultiplier,
             12);
-    }
-}
+    } // End the scenario after all assertions have been evaluated.
+} // End the fixture scope for PsoDynamicsTests.

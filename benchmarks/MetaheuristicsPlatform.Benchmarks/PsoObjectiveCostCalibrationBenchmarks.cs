@@ -1,23 +1,23 @@
-using BenchmarkDotNet.Attributes;
-using MetaheuristicsPlatform.Algorithms.PSO;
-using MetaheuristicsPlatform.Algorithms.PSO.Dynamics;
-using MetaheuristicsPlatform.Algorithms.PSO.Execution;
-using MetaheuristicsPlatform.Algorithms.PSO.Social;
-using MetaheuristicsPlatform.Algorithms.PSO.Topologies;
-using MetaheuristicsPlatform.Callbacks;
-using MetaheuristicsPlatform.Core;
+using BenchmarkDotNet.Attributes; // Expose benchmark lifecycle and measurement metadata to the runner.
+using MetaheuristicsPlatform.Algorithms.PSO; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Algorithms.PSO.Dynamics; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Algorithms.PSO.Execution; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Algorithms.PSO.Social; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Algorithms.PSO.Topologies; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Callbacks; // Use the shared hooks for recording optimization progress.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Execution;
-using MetaheuristicsPlatform.SearchSpaces.Continuous;
-using MetaheuristicsPlatform.Stopping;
+using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
-namespace MetaheuristicsPlatform.Benchmarks;
+namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate from the library's API.
 
 /// <summary>
 /// Measures how objective-function cost changes the value of parallel evaluation.
 /// </summary>
-[MemoryDiagnoser]
+[MemoryDiagnoser] // Record allocations alongside elapsed time to characterize the workload.
 public class PsoObjectiveCostCalibrationBenchmarks
-{
+{ // Keep scenario setup and checks for PsoObjectiveCostCalibrationBenchmarks together.
     private ParticleSwarmOptimizer _optimizer = null!;
     private ContinuousOptimizationProblem _cheapProblem = null!;
     private ContinuousOptimizationProblem _mediumProblem = null!;
@@ -32,9 +32,9 @@ public class PsoObjectiveCostCalibrationBenchmarks
     [Params(32, 128)]
     public int Dimension { get; set; }
 
-    [GlobalSetup]
+    [GlobalSetup] // Prepare fixture state outside the timed benchmark iterations.
     public void Setup()
-    {
+    { // Prepare reusable inputs outside the timed benchmark iterations.
         _optimizer = new ParticleSwarmOptimizer();
 
         IBoundedContinuousSearchSpace space =
@@ -45,7 +45,7 @@ public class PsoObjectiveCostCalibrationBenchmarks
 
         _cheapProblem = new ContinuousOptimizationProblem(
             space,
-            OptimizationSense.Minimize,
+            OptimizationSense.Minimize, // Treat lower objective values as preferable.
             static position =>
             {
                 double sum = 0.0;
@@ -65,7 +65,7 @@ public class PsoObjectiveCostCalibrationBenchmarks
 
         _mediumProblem = new ContinuousOptimizationProblem(
             space,
-            OptimizationSense.Minimize,
+            OptimizationSense.Minimize, // Treat lower objective values as preferable.
             static position =>
             {
                 double sum = 0.0;
@@ -102,21 +102,21 @@ public class PsoObjectiveCostCalibrationBenchmarks
         };
 
         _stopping = new MaxIterationsStoppingCriterion(20);
-    }
+    } // Leave the timed benchmark with its prepared inputs.
 
     [Benchmark(Baseline = true)]
     public OptimizationResult<double[]> CheapSequential() =>
         Run(_cheapProblem, _sequential);
 
-    [Benchmark]
+    [Benchmark] // Include this operation in the benchmark workload.
     public OptimizationResult<double[]> CheapParallel() =>
         Run(_cheapProblem, _parallel);
 
-    [Benchmark]
+    [Benchmark] // Include this operation in the benchmark workload.
     public OptimizationResult<double[]> MediumSequential() =>
         Run(_mediumProblem, _sequential);
 
-    [Benchmark]
+    [Benchmark] // Include this operation in the benchmark workload.
     public OptimizationResult<double[]> MediumParallel() =>
         Run(_mediumProblem, _parallel);
 
@@ -146,7 +146,7 @@ public class PsoObjectiveCostCalibrationBenchmarks
         _optimizer.Optimize(
             problem,
             parameters,
-            new ArraySolutionCloner<double>(),
+            new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
             _stopping,
             _runtime);
-}
+} // End the fixture scope for PsoObjectiveCostCalibrationBenchmarks.

@@ -1,9 +1,9 @@
 using MetaheuristicsPlatform.Algorithms.Multiobjective.Advanced;
-using MetaheuristicsPlatform.Catalog;
-using MetaheuristicsPlatform.Classification;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Multiobjective;
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
+using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Multiobjective; // Share the Pareto result and comparison contracts.
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
 namespace MetaheuristicsPlatform.Algorithms.Multiobjective.MoeadDe;
 
@@ -19,11 +19,11 @@ public sealed class MoeadDeOptimizer :
             Id = MetaheuristicAlgorithmIds.MoeadDe,
             Name = "MOEA/D-DE",
             Acronym = "MOEA/D-DE",
-            SolutionModel = MetaheuristicSolutionModel.Population,
+            SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
             Families = MetaheuristicFamily.Evolutionary,
             Mechanisms = MetaheuristicMechanism.Adaptive,
-            SearchSpaces = SearchSpaceKind.Continuous,
-            IsStochastic = true,
+            SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
+            IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References = new[] { MoeadDeReferences.LiZhang2009 }
         };
 
@@ -36,12 +36,12 @@ public sealed class MoeadDeOptimizer :
     public MultiobjectiveOptimizationResult Optimize(
         IContinuousMultiobjectiveOptimizationProblem problem,
         MoeadDeParameters parameters,
-        OptimizationOptions? options = null,
-        CancellationToken cancellationToken = default)
+        OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
+        CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {
-        ArgumentNullException.ThrowIfNull(problem);
-        ArgumentNullException.ThrowIfNull(parameters);
-        parameters.Validate();
+        ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
+        ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
+        parameters.Validate(); // Reject inconsistent search settings before using them.
 
         IRandomSource random =
             MultiobjectiveToolkit.CreateRandom(
@@ -83,7 +83,7 @@ public sealed class MoeadDeOptimizer :
              generation < parameters.MaximumGenerations;
              generation++)
         {
-            cancellationToken.ThrowIfCancellationRequested();
+            cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             for (int subproblem = 0;
                  subproblem < n;
@@ -153,7 +153,7 @@ public sealed class MoeadDeOptimizer :
                 int replacements = 0;
 
                 foreach (int neighbor in neighborhoods[subproblem])
-                {
+                { // Handle the current neighbor from the input sequence.
                     if (replacements >=
                         parameters.MaximumReplacements)
                         break;
@@ -180,7 +180,7 @@ public sealed class MoeadDeOptimizer :
 
                         replacements++;
                     }
-                }
+                } // Finish the current neighbor before advancing the sequence.
             }
         }
 

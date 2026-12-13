@@ -1,9 +1,9 @@
 using MetaheuristicsPlatform.Algorithms.Neighborhood;
-using MetaheuristicsPlatform.Callbacks;
-using MetaheuristicsPlatform.Catalog;
-using MetaheuristicsPlatform.Classification;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Stopping;
+using MetaheuristicsPlatform.Callbacks; // Use the shared hooks for recording optimization progress.
+using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
+using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
 namespace MetaheuristicsPlatform.Algorithms.LargeNeighborhoodSearch;
 
@@ -32,8 +32,8 @@ public sealed class LargeNeighborhoodSearchOptimizer<TSolution,TRemoved> :
             destroy,
             repair,
             ImprovingOnlyLargeNeighborhoodAcceptancePolicy.Instance)
-    {
-    }
+    { // Establish the initial state of LargeNeighborhoodSearchOptimizer.
+    } // Complete LargeNeighborhoodSearchOptimizer construction after its initialization steps.
 
     /// <summary>Creates the optimizer with the components it will use to execute a run.</summary>
     /// <param name="initialSolutionGenerator">Generator that supplies the initial solution for a run.</param>
@@ -46,7 +46,7 @@ public sealed class LargeNeighborhoodSearchOptimizer<TSolution,TRemoved> :
         ILargeNeighborhoodDestroyOperator<TSolution,TRemoved> destroy,
         ILargeNeighborhoodRepairOperator<TSolution,TRemoved> repair,
         ILargeNeighborhoodAcceptancePolicy acceptance)
-    {
+    { // Establish the initial state of LargeNeighborhoodSearchOptimizer.
         _initial =
             initialSolutionGenerator ??
             throw new ArgumentNullException(nameof(initialSolutionGenerator));
@@ -62,7 +62,7 @@ public sealed class LargeNeighborhoodSearchOptimizer<TSolution,TRemoved> :
         _acceptance =
             acceptance ??
             throw new ArgumentNullException(nameof(acceptance));
-    }
+    } // Complete LargeNeighborhoodSearchOptimizer construction after its initialization steps.
 
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
@@ -83,7 +83,7 @@ public sealed class LargeNeighborhoodSearchOptimizer<TSolution,TRemoved> :
                 SearchSpaceKind.Permutation |
                 SearchSpaceKind.Combinatorial |
                 SearchSpaceKind.Mixed,
-            IsStochastic = true,
+            IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References =
             [
                 LargeNeighborhoodSearchReferences.Shaw1998,
@@ -109,17 +109,17 @@ public sealed class LargeNeighborhoodSearchOptimizer<TSolution,TRemoved> :
         IOptimizationProblem<TSolution> problem,
         LargeNeighborhoodSearchParameters parameters,
         ISolutionCloner<TSolution> solutionCloner,
-        IStoppingCriterion stoppingCriterion,
-        OptimizationOptions? options = null,
+        IStoppingCriterion stoppingCriterion, // Receive the policy that decides when to stop at a checkpoint.
+        OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         IOptimizationCallback<TSolution>? callback = null,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {
-        ArgumentNullException.ThrowIfNull(problem);
-        ArgumentNullException.ThrowIfNull(parameters);
-        ArgumentNullException.ThrowIfNull(solutionCloner);
-        ArgumentNullException.ThrowIfNull(stoppingCriterion);
+        ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
+        ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
+        ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
+        ArgumentNullException.ThrowIfNull(stoppingCriterion); // Require the policy that controls termination at search checkpoints.
 
-        parameters.Validate();
+        parameters.Validate(); // Reject inconsistent search settings before using them.
 
         var context =
             new OptimizationContext<TSolution>(
@@ -179,9 +179,9 @@ public sealed class LargeNeighborhoodSearchOptimizer<TSolution,TRemoved> :
             context.EvaluateStopping(
                 state);
 
-        if (stop.ShouldStop)
+        if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
         {
-            return context.Complete(
+            return context.Complete( // Finalize the run using the stop decision and state supplied below.
                 stop,
                 state);
         }
@@ -190,7 +190,7 @@ public sealed class LargeNeighborhoodSearchOptimizer<TSolution,TRemoved> :
              iteration <= parameters.MaximumIterations;
              iteration++)
         {
-            cancellationToken.ThrowIfCancellationRequested();
+            cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             TSolution candidate =
                 solutionCloner.Clone(
@@ -249,11 +249,11 @@ public sealed class LargeNeighborhoodSearchOptimizer<TSolution,TRemoved> :
                 context.EvaluateStopping(
                     state);
 
-            if (stop.ShouldStop)
+            if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
             {
                 // The candidate was fully repaired and evaluated, but the
                 // destroy-repair-accept cycle is incomplete and is not counted.
-                return context.Complete(
+                return context.Complete( // Finalize the run using the stop decision and state supplied below.
                     stop,
                     state);
             }
@@ -279,7 +279,7 @@ public sealed class LargeNeighborhoodSearchOptimizer<TSolution,TRemoved> :
                 acceptedCandidates++;
             }
             else
-            {
+            { // Handle the complementary case after the preceding condition failed.
                 rejectedCandidates++;
             }
 
@@ -303,15 +303,15 @@ public sealed class LargeNeighborhoodSearchOptimizer<TSolution,TRemoved> :
                 context.EvaluateStopping(
                     state);
 
-            if (stop.ShouldStop)
+            if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
             {
-                return context.Complete(
+                return context.Complete( // Finalize the run using the stop decision and state supplied below.
                     stop,
                     state);
             }
         }
 
-        return context.Complete(
+        return context.Complete( // Finalize the run using the stop decision and state supplied below.
             StoppingDecision.Stop(
                 "MaximumLargeNeighborhoodSearchIterations",
                 "The configured Large Neighborhood Search iteration limit was reached."),

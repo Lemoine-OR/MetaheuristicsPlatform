@@ -1,16 +1,16 @@
-using MetaheuristicsPlatform.Algorithms.PSO.Social;
-using MetaheuristicsPlatform.Algorithms.PSO.Topologies;
-using MetaheuristicsPlatform.Core;
+using MetaheuristicsPlatform.Algorithms.PSO.Social; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Algorithms.PSO.Topologies; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Graphs;
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class PsoSocialContextTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for PsoSocialContextTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void Context_RejectsInconsistentDimensions()
-    {
+    { // Set up the input and exercise the contract under test.
         double[][] positions =
         {
             new[] { 0.0, 0.0 },
@@ -41,5 +41,5 @@ public sealed class PsoSocialContextTests
                 new[] { 1.0, 2.0 },
                 graph,
                 OptimizationSense.Minimize));
-    }
-}
+    } // End the scenario after all assertions have been evaluated.
+} // End the fixture scope for PsoSocialContextTests.

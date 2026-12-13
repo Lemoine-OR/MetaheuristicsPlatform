@@ -1,5 +1,5 @@
-using MetaheuristicsPlatform.Callbacks;
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Callbacks; // Use the shared hooks for recording optimization progress.
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
 namespace MetaheuristicsPlatform.Core;
 
@@ -34,7 +34,7 @@ public sealed class OptimizationOptions
 
     /// <summary>Validates common options.</summary>
     public void Validate()
-    {
+    { // Check the preconditions handled by Validate.
         if (RandomSourceFactory is null)
         {
             throw new ArgumentNullException(nameof(RandomSourceFactory));
@@ -46,5 +46,5 @@ public sealed class OptimizationOptions
                 nameof(IterationCallbackFrequency),
                 "Iteration callback frequency must be strictly positive.");
         }
-    }
+    } // Return normally once the applicable validation checks have passed.
 }

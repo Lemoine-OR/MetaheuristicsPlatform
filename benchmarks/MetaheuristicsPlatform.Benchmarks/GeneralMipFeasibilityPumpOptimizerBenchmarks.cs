@@ -1,17 +1,17 @@
-using BenchmarkDotNet.Attributes;
-using MetaheuristicsPlatform.Algorithms.Matheuristics.GeneralFeasibilityPump;
-using MetaheuristicsPlatform.Core;
+using BenchmarkDotNet.Attributes; // Expose benchmark lifecycle and measurement metadata to the runner.
+using MetaheuristicsPlatform.Algorithms.Matheuristics.GeneralFeasibilityPump; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Matheuristics;
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Benchmarks;
+namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate from the library's API.
 
-[MemoryDiagnoser]
+[MemoryDiagnoser] // Record allocations alongside elapsed time to characterize the workload.
 public class GeneralMipFeasibilityPumpOptimizerBenchmarks
-{
+{ // Keep scenario setup and checks for GeneralMipFeasibilityPumpOptimizerBenchmarks together.
     private readonly BenchmarkDomain _domain = new();
 
-    [Benchmark]
+    [Benchmark] // Include this operation in the benchmark workload.
     public double Optimize()
     {
         return new GeneralMipFeasibilityPumpOptimizer()
@@ -28,7 +28,7 @@ public class GeneralMipFeasibilityPumpOptimizerBenchmarks
 
     private sealed class BenchmarkDomain :
         IExactRepairMatheuristicDomain
-    {
+    { // Keep scenario setup and checks for BenchmarkDomain together.
         private static readonly MatheuristicVariableKind[] Kinds =
         {
             MatheuristicVariableKind.Binary,
@@ -115,7 +115,7 @@ public class GeneralMipFeasibilityPumpOptimizerBenchmarks
             ExactRepairRequest request,
             CancellationToken cancellationToken)
         {
-            cancellationToken.ThrowIfCancellationRequested();
+            cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             double[] values =
             {
@@ -182,7 +182,7 @@ public class GeneralMipFeasibilityPumpOptimizerBenchmarks
             ExactRepairRequest request,
             CancellationToken cancellationToken)
         {
-            cancellationToken.ThrowIfCancellationRequested();
+            cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             HashSet<int>? allowed =
                 request.AllowedActiveIndices is null
@@ -345,6 +345,6 @@ public class GeneralMipFeasibilityPumpOptimizerBenchmarks
 
             return distance;
         }
-    }
+    } // End the fixture scope for BenchmarkDomain.
 
-}
+} // End the fixture scope for GeneralMipFeasibilityPumpOptimizerBenchmarks.

@@ -1,5 +1,5 @@
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
 namespace MetaheuristicsPlatform.Algorithms.IteratedGreedy;
 
@@ -78,9 +78,9 @@ public sealed class DelegateIteratedGreedyDestruction<TSolution,TRemoved> :
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public DelegateIteratedGreedyDestruction(
         IteratedGreedyDestructionDelegate<TSolution,TRemoved> destruction)
-    {
+    { // Establish the initial state of DelegateIteratedGreedyDestruction.
         _destruction = destruction ?? throw new ArgumentNullException(nameof(destruction));
-    }
+    } // Complete DelegateIteratedGreedyDestruction construction after its initialization steps.
 
     /// <summary>Removes selected components as part of the destruction phase.</summary>
     /// <param name="partialSolution">Partial solution passed to the operation.</param>
@@ -107,9 +107,9 @@ public sealed class DelegateIteratedGreedyConstruction<TSolution,TRemoved> :
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public DelegateIteratedGreedyConstruction(
         IteratedGreedyConstructionDelegate<TSolution,TRemoved> construction)
-    {
+    { // Establish the initial state of DelegateIteratedGreedyConstruction.
         _construction = construction ?? throw new ArgumentNullException(nameof(construction));
-    }
+    } // Complete DelegateIteratedGreedyConstruction construction after its initialization steps.
 
     /// <summary>Reconstructs a full solution after destruction.</summary>
     /// <param name="partialSolution">Partial solution passed to the operation.</param>

@@ -1,16 +1,16 @@
-using MetaheuristicsPlatform.Algorithms.PSO.Social;
-using MetaheuristicsPlatform.Algorithms.PSO.Topologies;
-using MetaheuristicsPlatform.Core;
+using MetaheuristicsPlatform.Algorithms.PSO.Social; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Algorithms.PSO.Topologies; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Graphs;
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class PsoInfluencePolicyTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for PsoInfluencePolicyTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void CanonicalInfluence_IsReproducibleForFixedSeed()
-    {
+    { // Set up the input and exercise the contract under test.
         PsoSocialContext context = CreateFullyConnectedContext();
         var policy =
             new CanonicalBestInfluencePolicy(
@@ -33,11 +33,11 @@ public sealed class PsoInfluencePolicyTests
             second);
 
         Assert.Equal(first, second);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void Fips_UsesAllTopologyDefinedInformers()
-    {
+    { // Set up the input and exercise the contract under test.
         double[][] positions =
         {
             new[] { 0.0 },
@@ -88,11 +88,11 @@ public sealed class PsoInfluencePolicyTests
 
         // 4.1 / 3 * 0.5 * (1 + 2 + 3) = 4.1
         Assert.Equal(4.1, attraction[0], 12);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void Fips_RespectsTopologyRatherThanGlobalPopulation()
-    {
+    { // Set up the input and exercise the contract under test.
         double[][] positions =
         {
             new[] { 0.0 },
@@ -148,11 +148,11 @@ public sealed class PsoInfluencePolicyTests
         // Particle 0 informers are 0,1,4 only.
         // coefficient = 3/3 = 1; random=.5; deltas 1,2,5 => 4.
         Assert.Equal(4.0, attraction[0], 12);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void WeightedFullyInformed_EqualWeightsMatchesFips()
-    {
+    { // Set up the input and exercise the contract under test.
         PsoSocialContext context =
             CreateFullyConnectedContext();
 
@@ -180,10 +180,10 @@ public sealed class PsoInfluencePolicyTests
             second);
 
         Assert.Equal(first, second);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
     private static PsoSocialContext CreateFullyConnectedContext()
-    {
+    { // Assemble the fixture supplied by CreateFullyConnectedContext.
         double[][] positions =
         {
             new[] { 0.0, 0.0 },
@@ -223,10 +223,10 @@ public sealed class PsoInfluencePolicyTests
             fitness,
             graph,
             OptimizationSense.Minimize);
-    }
+    } // Keep fixture construction outside the assertions so the test can focus on the outcome.
 
     private sealed class ConstantHalfRandomSource : IRandomSource
-    {
+    { // Keep scenario setup and checks for ConstantHalfRandomSource together.
         public ulong Seed => 0UL;
 
         public ulong NextUInt64() =>
@@ -254,5 +254,5 @@ public sealed class PsoInfluencePolicyTests
 
         public void Fill(Span<byte> buffer) =>
             buffer.Fill(128);
-    }
-}
+    } // End the fixture scope for ConstantHalfRandomSource.
+} // End the fixture scope for PsoInfluencePolicyTests.

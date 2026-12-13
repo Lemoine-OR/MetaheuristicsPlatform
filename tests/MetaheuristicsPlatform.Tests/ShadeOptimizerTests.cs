@@ -1,19 +1,19 @@
-using MetaheuristicsPlatform.Algorithms.DE.Adaptive;
-using MetaheuristicsPlatform.Algorithms.DE.Execution;
-using MetaheuristicsPlatform.Algorithms.DE.Random;
-using MetaheuristicsPlatform.Core;
+using MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Algorithms.DE.Execution; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Algorithms.DE.Random; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Execution;
-using MetaheuristicsPlatform.Random;
-using MetaheuristicsPlatform.SearchSpaces.Continuous;
-using MetaheuristicsPlatform.Stopping;
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
+using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class ShadeOptimizerTests
-{
-    [Fact]
-    public void SameSeedProducesSameResult()
-    {
+{ // Keep scenario setup and checks for ShadeOptimizerTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
+    public void SameSeedProducesSameResult() // Exercise reproducibility when both runs use the same seed.
+    { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> first =
             Run(
                 seed: 20260814UL,
@@ -33,11 +33,11 @@ public sealed class ShadeOptimizerTests
         Assert.Equal(
             first.BestSolution,
             second.BestSolution);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void SequentialAndParallelAreDeterministicallyEquivalent()
-    {
+    { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> sequential =
             Run(
                 seed: 987654321UL,
@@ -57,11 +57,11 @@ public sealed class ShadeOptimizerTests
         Assert.Equal(
             sequential.BestSolution,
             parallel.BestSolution);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void ShadeImprovesItsExactInitialPopulationOnSphere()
-    {
+    { // Set up the input and exercise the contract under test.
         const int populationSize = 100;
         const ulong seed = 123456789UL;
 
@@ -95,7 +95,7 @@ public sealed class ShadeOptimizerTests
                                     EvaluationExecutionMode.Sequential
                             }
                     },
-                    new ArraySolutionCloner<double>(),
+                    new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                     new MaxIterationsStoppingCriterion(50),
                     new OptimizationOptions
                     {
@@ -103,18 +103,18 @@ public sealed class ShadeOptimizerTests
                         RandomSourceFactory =
                             Xoshiro256StarStarRandomSourceFactory.Instance
                     },
-                    cancellationToken:
-                        TestContext.Current.CancellationToken);
+                    cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
+                        TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         Assert.True(
             result.BestFitness < initialBest,
             $"Expected SHADE to improve its exact initial population. " +
             $"Initial={initialBest:R}; Final={result.BestFitness:R}.");
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void DescriptorContainsCanonicalReference()
-    {
+    { // Set up the input and exercise the contract under test.
         var descriptor =
             new ShadeOptimizer()
                 .Descriptor;
@@ -136,7 +136,7 @@ public sealed class ShadeOptimizerTests
             reference =>
                 reference.Doi ==
                 "10.1109/CEC.2013.6557555");
-    }
+    } // End the scenario after all assertions have been evaluated.
 
     private static OptimizationResult<double[]> Run(
         ulong seed,
@@ -163,14 +163,14 @@ public sealed class ShadeOptimizerTests
                             MaxDegreeOfParallelism = 4
                         }
                 },
-                new ArraySolutionCloner<double>(),
+                new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new MaxIterationsStoppingCriterion(30),
                 new OptimizationOptions
                 {
                     Seed = seed
                 },
-                cancellationToken:
-                    TestContext.Current.CancellationToken);
+                cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
+                    TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
     }
 
     private static double ComputeInitialBest(
@@ -219,7 +219,7 @@ public sealed class ShadeOptimizerTests
                 16,
                 -5.12,
                 5.12),
-            OptimizationSense.Minimize,
+            OptimizationSense.Minimize, // Treat lower objective values as preferable.
             static position =>
             {
                 double sum = 0.0;
@@ -240,4 +240,4 @@ public sealed class ShadeOptimizerTests
                 EvaluationCostHint.Light,
             evaluationVariabilityHint:
                 EvaluationVariabilityHint.Uniform);
-}
+} // End the fixture scope for ShadeOptimizerTests.

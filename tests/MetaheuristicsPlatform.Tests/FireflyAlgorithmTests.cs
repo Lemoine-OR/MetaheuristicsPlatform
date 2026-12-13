@@ -1,36 +1,36 @@
-using MetaheuristicsPlatform.Algorithms.Firefly;
-using MetaheuristicsPlatform.Catalog;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.SearchSpaces.Continuous;
-using MetaheuristicsPlatform.Stopping;
-using Xunit;
+using MetaheuristicsPlatform.Algorithms.Firefly; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
+using Xunit; // Use xUnit's test discovery and assertion APIs.
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class FireflyAlgorithmTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for FireflyAlgorithmTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void DescriptorUsesCanonicalStableIdAndPrimaryDoi()
-    {
+    { // Set up the input and exercise the contract under test.
         var optimizer =
             new FireflyOptimizer();
 
         Assert.Equal(
             "firefly-algorithm-yang-2009",
-            optimizer.Descriptor.Id);
+            optimizer.Descriptor.Id); // Read the stable identifier advertised by the implementation.
 
         Assert.Contains(
-            optimizer.Descriptor.References,
+            optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference =>
                 reference.Doi ==
                 "10.1007/978-3-642-04944-6_14");
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void TwoFirefliesWithPureAttractionPerformExactlyOneMove()
-    {
+    { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result =
-            new FireflyOptimizer().Optimize(
+            new FireflyOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateLinearProblem(
                     OptimizationSense.Minimize),
                 new FireflyParameters
@@ -41,24 +41,24 @@ public sealed class FireflyAlgorithmTests
                     LightAbsorptionCoefficient = 0.0,
                     RandomizationAmplitude = 0.0
                 },
-                new ArraySolutionCloner<double>(),
-                new NeverStoppingCriterion(),
-                new OptimizationOptions { Seed = 17UL },
-                cancellationToken:
-                    TestContext.Current.CancellationToken);
+                new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
+                new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
+                new OptimizationOptions { Seed = 17UL }, // Control the input random stream so repeated runs can be compared.
+                cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
+                    TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
-        Assert.Equal(3, result.Statistics.Evaluations);
-        Assert.Equal(1, result.Statistics.Iterations);
+        Assert.Equal(3, result.Statistics.Evaluations); // Check the exact objective-call budget consumed by this scenario.
+        Assert.Equal(1, result.Statistics.Iterations); // Check how many iterations the run actually completed.
         Assert.Equal(
             "MaximumFireflyIterations",
             result.StopDecision.Criterion);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void EvaluationBudgetStopsInsidePairwiseSweepWithoutCountingIteration()
-    {
+    { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result =
-            new FireflyOptimizer().Optimize(
+            new FireflyOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateLinearProblem(
                     OptimizationSense.Minimize),
                 new FireflyParameters
@@ -69,45 +69,45 @@ public sealed class FireflyAlgorithmTests
                     LightAbsorptionCoefficient = 0.0,
                     RandomizationAmplitude = 0.0
                 },
-                new ArraySolutionCloner<double>(),
+                new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new MaxEvaluationsStoppingCriterion(3),
-                new OptimizationOptions { Seed = 23UL },
-                cancellationToken:
-                    TestContext.Current.CancellationToken);
+                new OptimizationOptions { Seed = 23UL }, // Control the input random stream so repeated runs can be compared.
+                cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
+                    TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
-        Assert.Equal(3, result.Statistics.Evaluations);
-        Assert.Equal(0, result.Statistics.Iterations);
+        Assert.Equal(3, result.Statistics.Evaluations); // Check the exact objective-call budget consumed by this scenario.
+        Assert.Equal(0, result.Statistics.Iterations); // Check how many iterations the run actually completed.
         Assert.Equal(
             "MaxEvaluations",
             result.StopDecision.Criterion);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void ConstantBrightnessCompletesIterationWithoutAttractionEvaluations()
-    {
+    { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result =
-            new FireflyOptimizer().Optimize(
+            new FireflyOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateConstantProblem(3),
                 new FireflyParameters
                 {
                     PopulationSize = 4,
                     MaximumIterations = 1
                 },
-                new ArraySolutionCloner<double>(),
-                new NeverStoppingCriterion(),
-                new OptimizationOptions { Seed = 7UL },
-                cancellationToken:
-                    TestContext.Current.CancellationToken);
+                new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
+                new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
+                new OptimizationOptions { Seed = 7UL }, // Control the input random stream so repeated runs can be compared.
+                cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
+                    TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
-        Assert.Equal(4, result.Statistics.Evaluations);
-        Assert.Equal(1, result.Statistics.Iterations);
-    }
+        Assert.Equal(4, result.Statistics.Evaluations); // Check the exact objective-call budget consumed by this scenario.
+        Assert.Equal(1, result.Statistics.Iterations); // Check how many iterations the run actually completed.
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void MaximizationUsesObjectiveSenseSymmetrically()
-    {
+    { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result =
-            new FireflyOptimizer().Optimize(
+            new FireflyOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateLinearProblem(
                     OptimizationSense.Maximize),
                 new FireflyParameters
@@ -118,19 +118,19 @@ public sealed class FireflyAlgorithmTests
                     LightAbsorptionCoefficient = 0.0,
                     RandomizationAmplitude = 0.0
                 },
-                new ArraySolutionCloner<double>(),
-                new NeverStoppingCriterion(),
-                new OptimizationOptions { Seed = 31UL },
-                cancellationToken:
-                    TestContext.Current.CancellationToken);
+                new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
+                new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
+                new OptimizationOptions { Seed = 31UL }, // Control the input random stream so repeated runs can be compared.
+                cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
+                    TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
-        Assert.Equal(3, result.Statistics.Evaluations);
-        Assert.Equal(1, result.Statistics.Iterations);
-    }
+        Assert.Equal(3, result.Statistics.Evaluations); // Check the exact objective-call budget consumed by this scenario.
+        Assert.Equal(1, result.Statistics.Iterations); // Check how many iterations the run actually completed.
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
-    public void SameSeedProducesSameResult()
-    {
+    [Fact] // Run this scenario once with its fixed fixture.
+    public void SameSeedProducesSameResult() // Exercise reproducibility when both runs use the same seed.
+    { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> first =
             RunDeterministic();
 
@@ -148,39 +148,39 @@ public sealed class FireflyAlgorithmTests
         Assert.Equal(
             first.Statistics.Evaluations,
             second.Statistics.Evaluations);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void InvalidParametersAreRejected()
-    {
-        Assert.Throws<ArgumentOutOfRangeException>(
+    { // Set up the input and exercise the contract under test.
+        Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () =>
                 new FireflyParameters
                 {
                     PopulationSize = 1
                 }.Validate());
 
-        Assert.Throws<ArgumentOutOfRangeException>(
+        Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () =>
                 new FireflyParameters
                 {
                     LightAbsorptionCoefficient = -1.0
                 }.Validate());
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void FactoryCreatesFireflyAlgorithm()
-    {
+    { // Set up the input and exercise the contract under test.
         FireflyOptimizer optimizer =
             MetaheuristicFactory.Create<FireflyOptimizer>(
                 MetaheuristicAlgorithmIds.Firefly);
 
         Assert.NotNull(
             optimizer);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
     private static OptimizationResult<double[]> RunDeterministic() =>
-        new FireflyOptimizer().Optimize(
+        new FireflyOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
             CreateSphere(5),
             new FireflyParameters
             {
@@ -190,11 +190,11 @@ public sealed class FireflyAlgorithmTests
                 LightAbsorptionCoefficient = 0.5,
                 RandomizationAmplitude = 0.2
             },
-            new ArraySolutionCloner<double>(),
-            new NeverStoppingCriterion(),
-            new OptimizationOptions { Seed = 12345UL },
-            cancellationToken:
-                TestContext.Current.CancellationToken);
+            new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
+            new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
+            new OptimizationOptions { Seed = 12345UL }, // Control the input random stream so repeated runs can be compared.
+            cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
+                TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
     private static ContinuousOptimizationProblem
         CreateLinearProblem(OptimizationSense sense) =>
@@ -213,7 +213,7 @@ public sealed class FireflyAlgorithmTests
                 dimension,
                 -10.0,
                 10.0),
-            OptimizationSense.Minimize,
+            OptimizationSense.Minimize, // Treat lower objective values as preferable.
             static _ => 1.0);
 
     private static ContinuousOptimizationProblem
@@ -223,7 +223,7 @@ public sealed class FireflyAlgorithmTests
                 dimension,
                 -5.0,
                 5.0),
-            OptimizationSense.Minimize,
+            OptimizationSense.Minimize, // Treat lower objective values as preferable.
             Sphere);
 
     private static double Sphere(
@@ -243,14 +243,14 @@ public sealed class FireflyAlgorithmTests
 
     private sealed class NeverStoppingCriterion :
         IStoppingCriterion
-    {
+    { // Keep scenario setup and checks for NeverStoppingCriterion together.
         public string Name =>
             "Never";
 
         public StoppingDecision Evaluate(
-            in OptimizationState state,
+            in OptimizationState state, // Read the current run snapshot without modifying it.
             OptimizationSense sense) =>
             StoppingDecision.Continue(
                 Name);
-    }
-}
+    } // End the fixture scope for NeverStoppingCriterion.
+} // End the fixture scope for FireflyAlgorithmTests.

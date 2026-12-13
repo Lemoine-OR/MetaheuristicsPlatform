@@ -1,7 +1,7 @@
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Parameters;
-using MetaheuristicsPlatform.Random;
-using MetaheuristicsPlatform.SearchSpaces.Continuous;
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
+using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
 
 namespace MetaheuristicsPlatform.Constraints;
 
@@ -63,7 +63,7 @@ public sealed class ContinuousConstrainedOptimizationProblem : IContinuousConstr
         ContinuousConstrainedObjective objective,
         ContinuousConstraintEvaluator constraints,
         double equalityTolerance = 1e-6)
-    {
+    { // Establish the initial state of ContinuousConstrainedOptimizationProblem.
         ArgumentNullException.ThrowIfNull(searchSpace);
         ArgumentNullException.ThrowIfNull(objective);
         ArgumentNullException.ThrowIfNull(constraints);
@@ -78,7 +78,7 @@ public sealed class ContinuousConstrainedOptimizationProblem : IContinuousConstr
         EqualityTolerance = equalityTolerance;
         _objective = objective;
         _constraints = constraints;
-    }
+    } // Complete ContinuousConstrainedOptimizationProblem construction after its initialization steps.
 
     /// <summary>Domain and coordinate dimensions of the problem.</summary>
     public IBoundedContinuousSearchSpace SearchSpace { get; }
@@ -131,7 +131,7 @@ public sealed class ConstraintEvaluation
     /// <param name="equalityTolerance">Tolerance used to decide equality-constraint feasibility.</param>
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public ConstraintEvaluation(double[] inequalities, double[] equalities, double equalityTolerance)
-    {
+    { // Establish the initial state of ConstraintEvaluation.
         ArgumentNullException.ThrowIfNull(inequalities);
         ArgumentNullException.ThrowIfNull(equalities);
         Inequalities = (double[])inequalities.Clone();
@@ -142,7 +142,7 @@ public sealed class ConstraintEvaluation
         for (int i = 0; i < equalities.Length; i++) total += Math.Max(0.0, Math.Abs(equalities[i]) - equalityTolerance);
         TotalViolation = total;
         IsFeasible = total <= 0.0;
-    }
+    } // Complete ConstraintEvaluation construction after its initialization steps.
     /// <summary>The residuals for inequality constraints.</summary>
     public double[] Inequalities { get; }
     /// <summary>The residuals for equality constraints.</summary>
@@ -173,11 +173,11 @@ public sealed class ConstrainedPoint
     /// <param name="constraints">Constraint evaluator or constraint values associated with the candidate.</param>
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public ConstrainedPoint(double[] solution, double objective, ConstraintEvaluation constraints)
-    {
+    { // Establish the initial state of ConstrainedPoint.
         ArgumentNullException.ThrowIfNull(solution);
         ArgumentNullException.ThrowIfNull(constraints);
         Solution = (double[])solution.Clone(); Objective = objective; Constraints = constraints;
-    }
+    } // Complete ConstrainedPoint construction after its initialization steps.
     /// <summary>Solution represented by this entry.</summary>
     public double[] Solution { get; }
     /// <summary>Objective value associated with this entry.</summary>
@@ -196,9 +196,9 @@ public sealed class ConstrainedOptimizationResult
     /// <param name="seed">Random seed recorded for the run.</param>
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public ConstrainedOptimizationResult(ConstrainedPoint best, int evaluations, int iterations, ulong seed)
-    {
+    { // Establish the initial state of ConstrainedOptimizationResult.
         ArgumentNullException.ThrowIfNull(best); Best = best; Evaluations = evaluations; Iterations = iterations; Seed = seed;
-    }
+    } // Complete ConstrainedOptimizationResult construction after its initialization steps.
     /// <summary>Best point recorded for the run.</summary>
     public ConstrainedPoint Best { get; }
     /// <summary>Number of objective evaluations recorded by the run.</summary>

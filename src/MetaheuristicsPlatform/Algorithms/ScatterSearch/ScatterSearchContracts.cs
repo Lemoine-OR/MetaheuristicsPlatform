@@ -1,5 +1,5 @@
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
 namespace MetaheuristicsPlatform.Algorithms.ScatterSearch;
 
@@ -14,11 +14,11 @@ public sealed class ScatterSearchReferencePoint<TSolution>
         TSolution solution,
         double objective,
         bool isNew)
-    {
+    { // Establish the initial state of ScatterSearchReferencePoint.
         Solution = solution;
         Objective = objective;
         IsNew = isNew;
-    }
+    } // Complete ScatterSearchReferencePoint construction after its initialization steps.
 
     /// <summary>Solution represented by this entry.</summary>
     public TSolution Solution { get; set; }
@@ -36,7 +36,7 @@ public sealed class ScatterSearchSubset<TSolution>
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public ScatterSearchSubset(
         IReadOnlyList<ScatterSearchReferencePoint<TSolution>> members)
-    {
+    { // Establish the initial state of ScatterSearchSubset.
         ArgumentNullException.ThrowIfNull(members);
 
         if (members.Count < 2)
@@ -45,7 +45,7 @@ public sealed class ScatterSearchSubset<TSolution>
                 nameof(members));
 
         Members = members;
-    }
+    } // Complete ScatterSearchSubset construction after its initialization steps.
 
     /// <summary>Entries represented by this set.</summary>
     public IReadOnlyList<ScatterSearchReferencePoint<TSolution>> Members { get; }
@@ -217,11 +217,11 @@ public sealed class DelegateScatterSearchDiversificationGenerationMethod<TSoluti
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public DelegateScatterSearchDiversificationGenerationMethod(
         ScatterSearchDiversificationDelegate<TSolution> generator)
-    {
+    { // Establish the initial state of DelegateScatterSearchDiversificationGenerationMethod.
         _generator =
             generator ??
             throw new ArgumentNullException(nameof(generator));
-    }
+    } // Complete DelegateScatterSearchDiversificationGenerationMethod construction after its initialization steps.
 
     /// <summary>Produces candidates for the supplied problem.</summary>
     /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
@@ -245,11 +245,11 @@ public sealed class DelegateScatterSearchImprovementMethod<TSolution> :
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public DelegateScatterSearchImprovementMethod(
         ScatterSearchImprovementDelegate<TSolution> improvement)
-    {
+    { // Establish the initial state of DelegateScatterSearchImprovementMethod.
         _improvement =
             improvement ??
             throw new ArgumentNullException(nameof(improvement));
-    }
+    } // Complete DelegateScatterSearchImprovementMethod construction after its initialization steps.
 
     /// <summary>Applies local improvement to the supplied solution.</summary>
     /// <param name="solution">Solution passed to the operation.</param>
@@ -280,11 +280,11 @@ public sealed class DelegateScatterSearchDistance<TSolution> :
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public DelegateScatterSearchDistance(
         ScatterSearchDistanceDelegate<TSolution> distance)
-    {
+    { // Establish the initial state of DelegateScatterSearchDistance.
         _distance =
             distance ??
             throw new ArgumentNullException(nameof(distance));
-    }
+    } // Complete DelegateScatterSearchDistance construction after its initialization steps.
 
     /// <summary>Measures separation between two candidate solutions.</summary>
     /// <param name="left">First solution to compare.</param>
@@ -308,11 +308,11 @@ public sealed class DelegateScatterSearchSolutionCombinationMethod<TSolution> :
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public DelegateScatterSearchSolutionCombinationMethod(
         ScatterSearchCombinationDelegate<TSolution> combination)
-    {
+    { // Establish the initial state of DelegateScatterSearchSolutionCombinationMethod.
         _combination =
             combination ??
             throw new ArgumentNullException(nameof(combination));
-    }
+    } // Complete DelegateScatterSearchSolutionCombinationMethod construction after its initialization steps.
 
     /// <summary>Combines members of a reference subset into candidate solutions.</summary>
     /// <param name="subset">Subset of reference points selected for combination.</param>

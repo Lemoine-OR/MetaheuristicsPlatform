@@ -1,10 +1,10 @@
-[CmdletBinding()]
-param(
-    [string]$Root = (Split-Path -Parent $PSScriptRoot)
+[CmdletBinding()] # Enable standard PowerShell advanced-script binding.
+param( # Allow callers to select the inputs used by the documentation script.
+    [string]$Root = (Split-Path -Parent $PSScriptRoot) # Default to the repository containing this script.
 )
 
-$ErrorActionPreference = "Stop"
-Set-StrictMode -Version Latest
+$ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
+Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
 $required = @(
     "src\MetaheuristicsPlatform\Algorithms\TS\TabuSearchOptimizer.cs",
@@ -26,7 +26,7 @@ foreach ($relative in $required) {
 
 $version =
     Get-Content (Join-Path $Root "version.json") -Raw |
-    ConvertFrom-Json
+    ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 $versionText = [string]$version.version
 $versionMatch =
@@ -84,7 +84,7 @@ $context =
         Join-Path $Root "src\MetaheuristicsPlatform\Core\OptimizationContext.cs"
     ) -Raw
 
-foreach ($marker in @(
+foreach ($marker in @( # Check the required documentation markers one at a time.
     "RegisterExternalProbeEvaluation",
     "PromoteOwnedExternalProbeSnapshot"
 )) {
@@ -115,7 +115,7 @@ $docsCatalog =
     Get-Content (
         Join-Path $Root "docs\algorithm-catalog.json"
     ) -Raw |
-    ConvertFrom-Json
+    ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 $entry =
     @(
@@ -123,7 +123,7 @@ $entry =
         Where-Object id -eq "tabu-search-glover"
     )
 
-if ($entry.Count -ne 1) {
+if ($entry.Count -ne 1) { # Require exactly one matching catalog entry to avoid an ambiguous association.
     throw "Tabu Search foundation: documentation catalog must contain exactly one TS entry."
 }
 
@@ -136,7 +136,7 @@ $memory =
         Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\TS\ExpirationTabuMemory.cs"
     ) -Raw
 
-foreach ($marker in @(
+foreach ($marker in @( # Check the required documentation markers one at a time.
     "PriorityQueue<ExpirationEntry, long>",
     "TryPeek",
     "TabuUntilIteration"
@@ -164,27 +164,27 @@ $page =
         Join-Path $Root "docs\pages\algorithms\tabu-search-glover.md"
     ) -Raw
 
-foreach ($marker in @(
-    "## General description",
-    "## Technical specifications",
-    "## Complexity",
-    "## Applicability",
-    "## Detailed operation",
-    "## Parameters",
-    "## API example",
-    "## Stable factory ID",
-    "## Mathematical details",
-    "### Problem formulation",
-    "### Update equations / iterations",
-    "### Assumptions",
-    "### Convergence conditions",
-    "### Scientific references",
+foreach ($marker in @( # Check the required documentation markers one at a time.
+    "## General description", # Require an overview of the algorithm.
+    "## Technical specifications", # Require the implementation's technical details as a distinct section.
+    "## Complexity", # Require an account of computational cost.
+    "## Applicability", # Require a section that explains where the method applies.
+    "## Detailed operation", # Require a section that explains the algorithm's main steps.
+    "## Parameters", # Require the method's settings to be described.
+    "## API example", # Require a usage example in the checked material.
+    "## Stable factory ID", # Require the stable key used for catalog lookup.
+    "## Mathematical details", # Require a section for the method's mathematical formulation.
+    "### Problem formulation", # Require the problem formulation that defines the method's inputs and objective.
+    "### Update equations / iterations", # Require the update rules or a description of the iteration.
+    "### Assumptions", # Require explicit assumptions for applying the method.
+    "### Convergence conditions", # Require a section covering convergence conditions and their limits.
+    "### Scientific references", # Require a section that identifies the supporting scientific sources.
     "10.1287/ijoc.1.3.190",
     "10.1287/ijoc.2.1.4",
     "10.1287/ijoc.6.2.126",
     "implemented separately in v0.22"
 )) {
-    if (-not $page.Contains($marker)) {
+    if (-not $page.Contains($marker)) { # Treat a missing required marker as a validation failure.
         throw "Tabu Search foundation: documentation page missing '$marker'."
     }
 }

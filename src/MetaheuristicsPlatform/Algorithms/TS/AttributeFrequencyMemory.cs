@@ -20,7 +20,7 @@ public sealed class AttributeFrequencyMemory<TAttribute>
     public AttributeFrequencyMemory(
         int initialCapacity = 128,
         IEqualityComparer<TAttribute>? comparer = null)
-    {
+    { // Establish the initial state of AttributeFrequencyMemory.
         if (initialCapacity < 0)
         {
             throw new ArgumentOutOfRangeException(nameof(initialCapacity));
@@ -29,7 +29,7 @@ public sealed class AttributeFrequencyMemory<TAttribute>
         _frequency = new Dictionary<TAttribute, long>(
             initialCapacity,
             comparer);
-    }
+    } // Complete AttributeFrequencyMemory construction after its initialization steps.
 
     /// <summary>Number of entries currently represented by the component.</summary>
     public int Count => _frequency.Count;

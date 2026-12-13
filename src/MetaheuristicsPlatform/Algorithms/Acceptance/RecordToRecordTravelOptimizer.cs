@@ -1,8 +1,8 @@
-using MetaheuristicsPlatform.Callbacks;
-using MetaheuristicsPlatform.Classification;
-using MetaheuristicsPlatform.Core;
+using MetaheuristicsPlatform.Callbacks; // Use the shared hooks for recording optimization progress.
+using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Neighborhoods;
-using MetaheuristicsPlatform.Stopping;
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 using MetaheuristicsPlatform.Trajectory;
 using MetaheuristicsPlatform.Trajectory.Moves;
 
@@ -31,12 +31,12 @@ public sealed class RecordToRecordTravelOptimizer<TSolution,TMove,TUndo> :
         IStochasticNeighborhood<TSolution,TMove> neighborhood,
         IReversibleMoveOperator<TSolution,TMove,TUndo> moveOperator,
         IMoveObjectiveDeltaEvaluator<TSolution,TMove>? deltaEvaluator = null)
-    {
+    { // Establish the initial state of RecordToRecordTravelOptimizer.
         _initial = initialSolutionGenerator ?? throw new ArgumentNullException(nameof(initialSolutionGenerator));
         _neighborhood = neighborhood ?? throw new ArgumentNullException(nameof(neighborhood));
         _moveOperator = moveOperator ?? throw new ArgumentNullException(nameof(moveOperator));
         _delta = deltaEvaluator;
-    }
+    } // Complete RecordToRecordTravelOptimizer construction after its initialization steps.
 
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
@@ -50,7 +50,7 @@ public sealed class RecordToRecordTravelOptimizer<TSolution,TMove,TUndo> :
         SearchSpaces =
             SearchSpaceKind.Continuous | SearchSpaceKind.Binary | SearchSpaceKind.Integer |
             SearchSpaceKind.Permutation | SearchSpaceKind.Combinatorial | SearchSpaceKind.Mixed,
-        IsStochastic = true,
+        IsStochastic = true, // Indicate that the algorithm consumes a random stream.
         References = [ DueckAcceptanceReferences.Dueck1993 ]
     };
 
@@ -71,16 +71,16 @@ public sealed class RecordToRecordTravelOptimizer<TSolution,TMove,TUndo> :
         IOptimizationProblem<TSolution> problem,
         RecordToRecordTravelParameters parameters,
         ISolutionCloner<TSolution> solutionCloner,
-        IStoppingCriterion stoppingCriterion,
-        OptimizationOptions? options = null,
+        IStoppingCriterion stoppingCriterion, // Receive the policy that decides when to stop at a checkpoint.
+        OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         IOptimizationCallback<TSolution>? callback = null,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {
-        ArgumentNullException.ThrowIfNull(problem);
-        ArgumentNullException.ThrowIfNull(parameters);
-        ArgumentNullException.ThrowIfNull(solutionCloner);
-        ArgumentNullException.ThrowIfNull(stoppingCriterion);
-        parameters.Validate();
+        ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
+        ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
+        ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
+        ArgumentNullException.ThrowIfNull(stoppingCriterion); // Require the policy that controls termination at search checkpoints.
+        parameters.Validate(); // Reject inconsistent search settings before using them.
 
         var context = new OptimizationContext<TSolution>(
             Descriptor, problem, solutionCloner, stoppingCriterion, options, callback, cancellationToken);
@@ -113,7 +113,7 @@ public sealed class RecordToRecordTravelOptimizer<TSolution,TMove,TUndo> :
 
         while (true)
         {
-            cancellationToken.ThrowIfCancellationRequested();
+            cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             if (!_neighborhood.TrySampleMove(in solution,context.Random,out TMove move))
             {
@@ -122,7 +122,7 @@ public sealed class RecordToRecordTravelOptimizer<TSolution,TMove,TUndo> :
                     current,context.State.BestFitness,parameters.Deviation,in statistics,failures);
 
                 if (failures >= parameters.MaximumConsecutiveSamplingFailures)
-                    return context.Complete(
+                    return context.Complete( // Finalize the run using the stop decision and state supplied below.
                         StoppingDecision.Stop("NeighborhoodExhausted",
                             "The stochastic neighborhood could not provide a move within the configured consecutive-failure limit."),
                         state);

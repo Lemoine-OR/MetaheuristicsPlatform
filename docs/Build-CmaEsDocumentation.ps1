@@ -1,20 +1,20 @@
-[CmdletBinding()]
-param(
+[CmdletBinding()] # Enable standard PowerShell advanced-script binding.
+param( # Allow callers to select the inputs used by the documentation script.
     [string]$Root = (Split-Path -Parent $PSScriptRoot),
     [string]$Site = (Join-Path (Split-Path -Parent $PSScriptRoot) "Documentation\site")
 )
 
-$ErrorActionPreference = "Stop"
-Set-StrictMode -Version Latest
+$ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
+Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
 function Read-Utf8([string]$Path) {
     if (-not (Test-Path -LiteralPath $Path)) {
         throw "CMA-ES documentation: missing '$Path'."
     }
 
-    return [System.IO.File]::ReadAllText(
+    return [System.IO.File]::ReadAllText( # Return the complete decoded text to the caller.
         $Path,
-        [System.Text.Encoding]::UTF8)
+        [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 }
 
 function Write-Utf8([string]$Path,[string]$Text) {
@@ -39,7 +39,7 @@ $catalogPath =
 
 $catalog =
     (Read-Utf8 $catalogPath) |
-    ConvertFrom-Json
+    ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 $cards =
     New-Object System.Collections.Generic.List[string]

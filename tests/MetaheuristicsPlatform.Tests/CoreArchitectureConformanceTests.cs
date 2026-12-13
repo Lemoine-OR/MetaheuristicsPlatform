@@ -1,14 +1,14 @@
-using MetaheuristicsPlatform.Classification;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Stopping;
+using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class CoreArchitectureConformanceTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for CoreArchitectureConformanceTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void SingleSolutionSearch_UsesCommonContext()
-    {
+    { // Set up the input and exercise the contract under test.
         MetaheuristicDescriptor descriptor = Descriptor(
             "single-probe",
             MetaheuristicSolutionModel.SingleSolution,
@@ -24,11 +24,11 @@ public sealed class CoreArchitectureConformanceTests
         while (true)
         {
             StoppingDecision stop = context.EvaluateStopping();
-            if (stop.ShouldStop)
+            if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
             {
                 OptimizationResult<double> result = context.Complete(stop);
                 Assert.Equal(5.0, result.BestFitness);
-                Assert.Equal(3, result.Statistics.Iterations);
+                Assert.Equal(3, result.Statistics.Iterations); // Check how many iterations the run actually completed.
                 return;
             }
 
@@ -36,11 +36,11 @@ public sealed class CoreArchitectureConformanceTests
             context.Evaluate(current);
             context.CompleteIteration(current);
         }
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void PopulationBasedSearch_UsesSameCommonContext()
-    {
+    { // Set up the input and exercise the contract under test.
         MetaheuristicDescriptor descriptor = Descriptor(
             "population-probe",
             MetaheuristicSolutionModel.Population,
@@ -58,27 +58,27 @@ public sealed class CoreArchitectureConformanceTests
         };
 
         foreach (double[] population in populations)
-        {
+        { // Handle the current population from the input sequence.
             foreach (double candidate in population)
-            {
+            { // Handle the current candidate from the input sequence.
                 context.Evaluate(candidate);
-            }
+            } // Finish the current candidate before advancing the sequence.
 
             context.CompleteIteration();
-        }
+        } // Finish the current population before advancing the sequence.
 
         StoppingDecision stop = context.EvaluateStopping();
         OptimizationResult<double> result = context.Complete(stop);
 
         Assert.True(stop.ShouldStop);
         Assert.Equal(4.0, result.BestFitness);
-        Assert.Equal(9, result.Statistics.Evaluations);
-        Assert.Equal(3, result.Statistics.Iterations);
-    }
+        Assert.Equal(9, result.Statistics.Evaluations); // Check the exact objective-call budget consumed by this scenario.
+        Assert.Equal(3, result.Statistics.Iterations); // Check how many iterations the run actually completed.
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void NeighborhoodBasedSearch_UsesSameCommonContext()
-    {
+    { // Set up the input and exercise the contract under test.
         MetaheuristicDescriptor descriptor = Descriptor(
             "neighborhood-probe",
             MetaheuristicSolutionModel.SingleSolution,
@@ -108,8 +108,8 @@ public sealed class CoreArchitectureConformanceTests
 
         Assert.True(stop.ShouldStop);
         Assert.Equal(7.0, result.BestFitness);
-        Assert.Equal(7, result.Statistics.Evaluations);
-    }
+        Assert.Equal(7, result.Statistics.Evaluations); // Check the exact objective-call budget consumed by this scenario.
+    } // End the scenario after all assertions have been evaluated.
 
     private static OptimizationContext<double> NewContext(MetaheuristicDescriptor descriptor) =>
         new(
@@ -131,14 +131,14 @@ public sealed class CoreArchitectureConformanceTests
             SolutionModel = solutionModel,
             Families = family,
             Mechanisms = mechanism,
-            SearchSpaces = SearchSpaceKind.Continuous,
+            SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = false
         };
 
     private sealed class ScalarProblem : IOptimizationProblem<double>
-    {
+    { // Keep scenario setup and checks for ScalarProblem together.
         public OptimizationSense Sense => OptimizationSense.Minimize;
 
         public double Evaluate(double solution) => solution;
-    }
-}
+    } // End the fixture scope for ScalarProblem.
+} // End the fixture scope for CoreArchitectureConformanceTests.

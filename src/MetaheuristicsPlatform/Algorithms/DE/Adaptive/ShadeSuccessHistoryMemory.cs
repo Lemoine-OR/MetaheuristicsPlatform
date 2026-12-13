@@ -22,7 +22,7 @@ public sealed class ShadeSuccessHistoryMemory
     public ShadeSuccessHistoryMemory(
         int capacity,
         double initialValue = 0.5)
-    {
+    { // Establish the initial state of ShadeSuccessHistoryMemory.
         if (capacity <= 0)
         {
             throw new ArgumentOutOfRangeException(
@@ -54,7 +54,7 @@ public sealed class ShadeSuccessHistoryMemory
         Array.Fill(
             _crossoverProbabilities,
             initialValue);
-    }
+    } // Complete ShadeSuccessHistoryMemory construction after its initialization steps.
 
     /// <summary>Number of entries the storage can hold.</summary>
     public int Capacity { get; }
@@ -130,12 +130,12 @@ public sealed class ShadeSuccessHistoryMemory
     }
 
     private void ValidateIndex(int index)
-    {
+    { // Check the preconditions handled by ValidateIndex.
         if ((uint)index >=
             (uint)Capacity)
         {
             throw new ArgumentOutOfRangeException(
                 nameof(index));
         }
-    }
+    } // Return normally once the applicable validation checks have passed.
 }

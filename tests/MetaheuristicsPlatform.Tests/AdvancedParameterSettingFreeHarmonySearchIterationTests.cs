@@ -1,39 +1,39 @@
-using MetaheuristicsPlatform.Algorithms.HarmonySearch;
-using MetaheuristicsPlatform.Catalog;
-using MetaheuristicsPlatform.Classification;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.SearchSpaces.Continuous;
-using MetaheuristicsPlatform.Stopping;
-using Xunit;
+using MetaheuristicsPlatform.Algorithms.HarmonySearch; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
+using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
+using Xunit; // Use xUnit's test discovery and assertion APIs.
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class AdvancedParameterSettingFreeHarmonySearchIterationTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for AdvancedParameterSettingFreeHarmonySearchIterationTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void DescriptorUsesJeongParkGeemSimStableIdAndDoi()
-    {
+    { // Set up the input and exercise the contract under test.
         var optimizer =
             new AdvancedParameterSettingFreeHarmonySearchIterationOptimizer();
 
         Assert.Equal(
             "advanced-parameter-setting-free-harmony-search-iteration-jeong-park-geem-sim-2020",
-            optimizer.Descriptor.Id);
+            optimizer.Descriptor.Id); // Read the stable identifier advertised by the implementation.
 
         Assert.True(
             optimizer.Descriptor.Families.HasFlag(
                 MetaheuristicFamily.Other));
 
         Assert.Contains(
-            optimizer.Descriptor.References,
+            optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference =>
                 reference.Doi ==
                 "10.3390/app10072586");
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void PublishedHmcrEquationIsMatched()
-    {
+    { // Set up the input and exercise the contract under test.
         var parameters =
             new AdvancedParameterSettingFreeHarmonySearchIterationParameters
             {
@@ -58,11 +58,11 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationTests
                 improvisation,
                 dimension),
             12);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void PublishedParEquationIsMatched()
-    {
+    { // Set up the input and exercise the contract under test.
         const double hmcr = 0.83;
         const int dimension = 32;
 
@@ -81,11 +81,11 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationTests
                     hmcr,
                     dimension),
             12);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void HmcrIncreasesWithIteration()
-    {
+    { // Set up the input and exercise the contract under test.
         var parameters =
             new AdvancedParameterSettingFreeHarmonySearchIterationParameters
             {
@@ -114,11 +114,11 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationTests
             late,
             0.5,
             1.0);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void OneDimensionUsesDocumentedRightHandLimit()
-    {
+    { // Set up the input and exercise the contract under test.
         var parameters =
             new AdvancedParameterSettingFreeHarmonySearchIterationParameters();
 
@@ -128,11 +128,11 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationTests
                 1,
                 1),
             12);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void PublicParametersDoNotExposeHmcrParOrOperationTypeMemory()
-    {
+    { // Set up the input and exercise the contract under test.
         string[] names =
             typeof(AdvancedParameterSettingFreeHarmonySearchIterationParameters)
                 .GetProperties()
@@ -152,24 +152,24 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationTests
                 name.Equals(
                     "PitchAdjustmentRate",
                     StringComparison.Ordinal));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void OneImprovisationUsesOneEvaluationAfterHarmonyMemoryInitialization()
-    {
+    { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result =
-            new AdvancedParameterSettingFreeHarmonySearchIterationOptimizer().Optimize(
+            new AdvancedParameterSettingFreeHarmonySearchIterationOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateSphere(3),
                 new AdvancedParameterSettingFreeHarmonySearchIterationParameters
                 {
                     HarmonyMemorySize = 4,
                     MaximumImprovisations = 1
                 },
-                new ArraySolutionCloner<double>(),
-                new NeverStoppingCriterion(),
-                new OptimizationOptions { Seed = 17UL },
-                cancellationToken:
-                    TestContext.Current.CancellationToken);
+                new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
+                new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
+                new OptimizationOptions { Seed = 17UL }, // Control the input random stream so repeated runs can be compared.
+                cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
+                    TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         Assert.Equal(
             5,
@@ -182,24 +182,24 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationTests
         Assert.Equal(
             "MaximumAdvancedParameterSettingFreeHarmonySearchIterationImprovisations",
             result.StopDecision.Criterion);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void EvaluationBudgetMayStopDuringHarmonyMemoryInitialization()
-    {
+    { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result =
-            new AdvancedParameterSettingFreeHarmonySearchIterationOptimizer().Optimize(
+            new AdvancedParameterSettingFreeHarmonySearchIterationOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateSphere(2),
                 new AdvancedParameterSettingFreeHarmonySearchIterationParameters
                 {
                     HarmonyMemorySize = 5,
                     MaximumImprovisations = 10
                 },
-                new ArraySolutionCloner<double>(),
+                new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new MaxEvaluationsStoppingCriterion(3),
-                new OptimizationOptions { Seed = 23UL },
-                cancellationToken:
-                    TestContext.Current.CancellationToken);
+                new OptimizationOptions { Seed = 23UL }, // Control the input random stream so repeated runs can be compared.
+                cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
+                    TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         Assert.Equal(
             3,
@@ -208,13 +208,13 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationTests
         Assert.Equal(
             0,
             result.Statistics.Iterations);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void MaximizationIsSupported()
-    {
+    { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result =
-            new AdvancedParameterSettingFreeHarmonySearchIterationOptimizer().Optimize(
+            new AdvancedParameterSettingFreeHarmonySearchIterationOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateLinearProblem(
                     OptimizationSense.Maximize),
                 new AdvancedParameterSettingFreeHarmonySearchIterationParameters
@@ -222,11 +222,11 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationTests
                     HarmonyMemorySize = 3,
                     MaximumImprovisations = 4
                 },
-                new ArraySolutionCloner<double>(),
-                new NeverStoppingCriterion(),
-                new OptimizationOptions { Seed = 31UL },
-                cancellationToken:
-                    TestContext.Current.CancellationToken);
+                new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
+                new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
+                new OptimizationOptions { Seed = 31UL }, // Control the input random stream so repeated runs can be compared.
+                cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
+                    TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         Assert.Equal(
             7,
@@ -235,11 +235,11 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationTests
         Assert.Equal(
             4,
             result.Statistics.Iterations);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
-    public void SameSeedProducesSameResult()
-    {
+    [Fact] // Run this scenario once with its fixed fixture.
+    public void SameSeedProducesSameResult() // Exercise reproducibility when both runs use the same seed.
+    { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> first =
             RunDeterministic();
 
@@ -253,11 +253,11 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationTests
         Assert.Equal(
             first.BestSolution,
             second.BestSolution);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void FactoryCreatesSevenDistinctHarmonySearchIdentities()
-    {
+    { // Set up the input and exercise the contract under test.
         string[] ids =
         [
             MetaheuristicFactory.Create<HarmonySearchOptimizer>(
@@ -281,10 +281,10 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationTests
             7,
             ids.Distinct(
                 StringComparer.Ordinal).Count());
-    }
+    } // End the scenario after all assertions have been evaluated.
 
     private static OptimizationResult<double[]> RunDeterministic() =>
-        new AdvancedParameterSettingFreeHarmonySearchIterationOptimizer().Optimize(
+        new AdvancedParameterSettingFreeHarmonySearchIterationOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
             CreateSphere(5),
             new AdvancedParameterSettingFreeHarmonySearchIterationParameters
             {
@@ -292,11 +292,11 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationTests
                 MaximumImprovisations = 40,
                 PitchAdjustmentBandwidthFractionOfRange = 0.001
             },
-            new ArraySolutionCloner<double>(),
-            new NeverStoppingCriterion(),
-            new OptimizationOptions { Seed = 12345UL },
-            cancellationToken:
-                TestContext.Current.CancellationToken);
+            new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
+            new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
+            new OptimizationOptions { Seed = 12345UL }, // Control the input random stream so repeated runs can be compared.
+            cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
+                TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
     private static ContinuousOptimizationProblem CreateSphere(
         int dimension) =>
@@ -305,7 +305,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationTests
                 dimension,
                 -5.0,
                 5.0),
-            OptimizationSense.Minimize,
+            OptimizationSense.Minimize, // Treat lower objective values as preferable.
             Sphere);
 
     private static ContinuousOptimizationProblem CreateLinearProblem(
@@ -337,14 +337,14 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationTests
 
     private sealed class NeverStoppingCriterion :
         IStoppingCriterion
-    {
+    { // Keep scenario setup and checks for NeverStoppingCriterion together.
         public string Name =>
             "Never";
 
         public StoppingDecision Evaluate(
-            in OptimizationState state,
+            in OptimizationState state, // Read the current run snapshot without modifying it.
             OptimizationSense sense) =>
             StoppingDecision.Continue(
                 Name);
-    }
-}
+    } // End the fixture scope for NeverStoppingCriterion.
+} // End the fixture scope for AdvancedParameterSettingFreeHarmonySearchIterationTests.

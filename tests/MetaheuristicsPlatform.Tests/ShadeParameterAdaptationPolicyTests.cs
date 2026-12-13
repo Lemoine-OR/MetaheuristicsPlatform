@@ -1,14 +1,14 @@
-using MetaheuristicsPlatform.Algorithms.DE.Adaptive;
-using MetaheuristicsPlatform.Algorithms.DE.Random;
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Algorithms.DE.Random; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class ShadeParameterAdaptationPolicyTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for ShadeParameterAdaptationPolicyTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void DefaultsMatchCanonicalShadeMemory()
-    {
+    { // Set up the input and exercise the contract under test.
         var policy =
             new ShadeParameterAdaptationPolicy();
 
@@ -31,11 +31,11 @@ public sealed class ShadeParameterAdaptationPolicyTests
         Assert.Equal(
             0.5,
             policy.Memory.GetCrossoverProbability(0));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void PrepareGenerationSamplesValidRanges()
-    {
+    { // Set up the input and exercise the contract under test.
         const int populationSize = 256;
 
         var buffers =
@@ -85,11 +85,11 @@ public sealed class ShadeParameterAdaptationPolicyTests
                 0.0,
                 1.0);
         }
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void SuccessfulValuesUseImprovementWeightedMeans()
-    {
+    { // Set up the input and exercise the contract under test.
         var buffers =
             new DeParameterBuffers(2);
 
@@ -172,11 +172,11 @@ public sealed class ShadeParameterAdaptationPolicyTests
         Assert.Equal(
             1,
             policy.MemoryPosition);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void NoSuccessDoesNotAdvanceMemory()
-    {
+    { // Set up the input and exercise the contract under test.
         var buffers =
             new DeParameterBuffers(1);
 
@@ -222,5 +222,5 @@ public sealed class ShadeParameterAdaptationPolicyTests
         Assert.Equal(
             0.5,
             policy.Memory.GetCrossoverProbability(0));
-    }
-}
+    } // End the scenario after all assertions have been evaluated.
+} // End the fixture scope for ShadeParameterAdaptationPolicyTests.

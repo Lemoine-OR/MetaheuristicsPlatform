@@ -1,8 +1,8 @@
-using MetaheuristicsPlatform.Callbacks;
-using MetaheuristicsPlatform.Classification;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.SearchSpaces.Continuous;
-using MetaheuristicsPlatform.Stopping;
+using MetaheuristicsPlatform.Callbacks; // Use the shared hooks for recording optimization progress.
+using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
 namespace MetaheuristicsPlatform.Algorithms.CMAES;
 
@@ -20,18 +20,18 @@ internal static class AdvancedCmaEsKernel
         IOptimizationProblem<double[]> problem,
         CmaEsParameters parameters,
         ISolutionCloner<double[]> solutionCloner,
-        IStoppingCriterion stoppingCriterion,
+        IStoppingCriterion stoppingCriterion, // Receive the policy that decides when to stop at a checkpoint.
         OptimizationOptions? options,
         IOptimizationCallback<double[]>? callback,
         CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(descriptor);
-        ArgumentNullException.ThrowIfNull(problem);
-        ArgumentNullException.ThrowIfNull(parameters);
-        ArgumentNullException.ThrowIfNull(solutionCloner);
-        ArgumentNullException.ThrowIfNull(stoppingCriterion);
+        ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
+        ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
+        ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
+        ArgumentNullException.ThrowIfNull(stoppingCriterion); // Require the policy that controls termination at search checkpoints.
 
-        parameters.Validate();
+        parameters.Validate(); // Reject inconsistent search settings before using them.
 
         if (problem is not ISpanContinuousOptimizationProblem continuousProblem)
         {
@@ -192,7 +192,7 @@ internal static class AdvancedCmaEsKernel
                 eigenvectors[(i * dimension) + i] = 1.0;
             }
             else
-            {
+            { // Handle the complementary case after the preceding condition failed.
                 variances[i] = 1.0;
             }
         }
@@ -253,7 +253,7 @@ internal static class AdvancedCmaEsKernel
              generation <= parameters.MaximumGenerations;
              generation++)
         {
-            cancellationToken.ThrowIfCancellationRequested();
+            cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             double[] oldMean =
                 (double[])mean.Clone();
@@ -275,7 +275,7 @@ internal static class AdvancedCmaEsKernel
                         transformed);
                 }
                 else
-                {
+                { // Handle the complementary case after the preceding condition failed.
                     for (int i = 0; i < dimension; i++)
                     {
                         transformed[i] =
@@ -344,7 +344,7 @@ internal static class AdvancedCmaEsKernel
                 if (partialStop.ShouldStop)
                 {
                     // Never update the distribution from a partial generation.
-                    return context.Complete(
+                    return context.Complete( // Finalize the run using the stop decision and state supplied below.
                         partialStop,
                         state);
                 }
@@ -394,7 +394,7 @@ internal static class AdvancedCmaEsKernel
                     whitenedDelta);
             }
             else
-            {
+            { // Handle the complementary case after the preceding condition failed.
                 for (int i = 0; i < dimension; i++)
                 {
                     whitenedDelta[i] =
@@ -487,7 +487,7 @@ internal static class AdvancedCmaEsKernel
                     covariance);
             }
             else
-            {
+            { // Handle the complementary case after the preceding condition failed.
                 conditionNumber =
                     UpdateSeparableCovariance(
                         variances,
@@ -542,7 +542,7 @@ internal static class AdvancedCmaEsKernel
 
             if (generationStop.ShouldStop)
             {
-                return context.Complete(
+                return context.Complete( // Finalize the run using the stop decision and state supplied below.
                     generationStop,
                     state);
             }
@@ -558,7 +558,7 @@ internal static class AdvancedCmaEsKernel
                 ? "The configured Active CMA-ES generation limit was reached."
                 : "The configured sep-CMA-ES generation limit was reached.";
 
-        return context.Complete(
+        return context.Complete( // Finalize the run using the stop decision and state supplied below.
             StoppingDecision.Stop(
                 criterion,
                 message),

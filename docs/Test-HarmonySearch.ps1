@@ -1,12 +1,12 @@
-﻿[CmdletBinding()]
-param(
-    [string]$Root = (Split-Path -Parent $PSScriptRoot)
+﻿[CmdletBinding()] # Enable standard PowerShell advanced-script binding.
+param( # Allow callers to select the inputs used by the documentation script.
+    [string]$Root = (Split-Path -Parent $PSScriptRoot) # Default to the repository containing this script.
 )
 
-$ErrorActionPreference = "Stop"
-Set-StrictMode -Version Latest
+$ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
+Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
-function Read-Utf8([string]$Relative) {
+function Read-Utf8([string]$Relative) { # Resolve an input relative to the configured root and read it as UTF-8.
     $path =
         Join-Path $Root $Relative
 
@@ -14,14 +14,14 @@ function Read-Utf8([string]$Relative) {
         throw "Harmony Search validation: missing '$Relative'."
     }
 
-    return [System.IO.File]::ReadAllText(
+    return [System.IO.File]::ReadAllText( # Return the complete decoded text to the caller.
         $path,
-        [System.Text.Encoding]::UTF8)
+        [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 }
 
 $version =
     (Read-Utf8 "version.json") |
-    ConvertFrom-Json
+    ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 if ([version][string]$version.version -lt [version]"0.55.0") {
     throw "Harmony Search validation requires repository version 0.55.0 or later."
@@ -60,7 +60,7 @@ $tests =
 $page =
     Read-Utf8 "docs\pages\algorithms\harmony-search-geem-kim-loganathan-2001.md"
 
-foreach ($marker in @(
+foreach ($marker in @( # Check the required documentation markers one at a time.
     "MetaheuristicAlgorithmIds.HarmonySearch",
     "MetaheuristicFamily.Other",
     "MetaheuristicMechanism.MemoryBased",
@@ -98,7 +98,7 @@ if (-not $tests.Contains("SameSeedProducesSameResult") -or
 
 $catalog =
     (Read-Utf8 "docs\algorithm-catalog.json") |
-    ConvertFrom-Json
+    ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 $matchItems =
     @(
@@ -141,21 +141,21 @@ if ($page.Contains('\\f') -or
         "command escaping. PowerShell here-strings preserve backslashes literally.")
 }
 
-foreach ($marker in @(
-    "## General description",
-    "## Technical specifications",
-    "## Complexity",
-    "## Applicability",
-    "## Detailed operation",
-    "## Parameters",
-    "## API example",
-    "## Stable factory ID",
-    "## Mathematical details",
-    "### Problem formulation",
-    "### Update equations / iterations",
-    "### Assumptions",
-    "### Convergence conditions",
-    "### Scientific references",
+foreach ($marker in @( # Check the required documentation markers one at a time.
+    "## General description", # Require an overview of the algorithm.
+    "## Technical specifications", # Require the implementation's technical details as a distinct section.
+    "## Complexity", # Require an account of computational cost.
+    "## Applicability", # Require a section that explains where the method applies.
+    "## Detailed operation", # Require a section that explains the algorithm's main steps.
+    "## Parameters", # Require the method's settings to be described.
+    "## API example", # Require a usage example in the checked material.
+    "## Stable factory ID", # Require the stable key used for catalog lookup.
+    "## Mathematical details", # Require a section for the method's mathematical formulation.
+    "### Problem formulation", # Require the problem formulation that defines the method's inputs and objective.
+    "### Update equations / iterations", # Require the update rules or a description of the iteration.
+    "### Assumptions", # Require explicit assumptions for applying the method.
+    "### Convergence conditions", # Require a section covering convergence conditions and their limits.
+    "### Scientific references", # Require a section that identifies the supporting scientific sources.
     "10.1177/003754970107600201",
     "10.1016/j.amc.2006.11.033",
     "10.1016/j.amc.2007.09.004",
@@ -163,11 +163,11 @@ foreach ($marker in @(
     "separate public identity since v0.56.0",
     "separate public identity since v0.57.0"
 )) {
-    if (-not $page.Contains($marker)) {
+    if (-not $page.Contains($marker)) { # Treat a missing required marker as a validation failure.
         throw "Harmony Search validation: algorithm page is missing '$marker'."
     }
 }
 
 Write-Host `
     "Harmony Search validation passed: canonical 2001 HS unchanged; IHS 2007 and GHS 2008 remain separate public identities." `
-    -ForegroundColor Green
+    -ForegroundColor Green # Make the success message easy to distinguish in console output.

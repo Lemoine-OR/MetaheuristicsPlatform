@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Parameters;
+using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
 namespace MetaheuristicsPlatform.Algorithms.Matheuristics.RENS;
 
@@ -13,10 +13,10 @@ public sealed class RensMatheuristicParameters : IMetaheuristicParameters
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
-    {
+    { // Check the preconditions handled by Validate.
         if (!double.IsFinite(IntegralityTolerance) || IntegralityTolerance < 0.0)
             throw new ArgumentOutOfRangeException(nameof(IntegralityTolerance));
         if (NodeLimit <= 0)
             throw new ArgumentOutOfRangeException(nameof(NodeLimit));
-    }
+    } // Return normally once the applicable validation checks have passed.
 }

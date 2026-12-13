@@ -1,5 +1,5 @@
 using System.Runtime.CompilerServices;
-using MetaheuristicsPlatform.Core;
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 
 namespace MetaheuristicsPlatform.Trajectory;
 

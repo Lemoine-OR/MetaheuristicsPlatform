@@ -1,10 +1,10 @@
-﻿[CmdletBinding()]
-param(
-    [string]$Root = (Split-Path -Parent $PSScriptRoot)
+﻿[CmdletBinding()] # Enable standard PowerShell advanced-script binding.
+param( # Allow callers to select the inputs used by the documentation script.
+    [string]$Root = (Split-Path -Parent $PSScriptRoot) # Default to the repository containing this script.
 )
 
-$ErrorActionPreference = "Stop"
-Set-StrictMode -Version Latest
+$ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
+Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
 $readmePath =
     Join-Path $Root "README.md"
@@ -14,9 +14,9 @@ if (-not (Test-Path -LiteralPath $readmePath)) {
 }
 
 $readme =
-    [System.IO.File]::ReadAllText(
+    [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
         $readmePath,
-        [System.Text.Encoding]::UTF8)
+        [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 
 if ($readme.Contains("## Documentation contract")) {
     throw "README quality: the internal Documentation contract section must not be exposed in README.md."
@@ -128,7 +128,7 @@ foreach ($linkedTitle in @(
     }
 }
 
-foreach ($marker in @(
+foreach ($marker in @( # Check the required documentation markers one at a time.
     "artificial-bee-colony-karaboga-basturk-2007"
 )) {
     if (-not $readme.Contains($marker)) {
@@ -137,10 +137,10 @@ foreach ($marker in @(
 }
 
 $catalog =
-    [System.IO.File]::ReadAllText(
+    [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
         (Join-Path $Root "docs\algorithm-catalog.json"),
         [System.Text.Encoding]::UTF8) |
-    ConvertFrom-Json
+    ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 $algorithms =
     @($catalog.algorithms)
@@ -225,4 +225,4 @@ foreach ($algorithm in $algorithms) {
 
 Write-Host `
     "README quality validation passed: all cards clickable, tables balanced, components integrated and internal contract removed." `
-    -ForegroundColor Green
+    -ForegroundColor Green # Make the success message easy to distinguish in console output.

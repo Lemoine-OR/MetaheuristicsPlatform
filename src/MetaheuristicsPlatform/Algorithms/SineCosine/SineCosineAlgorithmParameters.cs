@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Parameters;
+using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 namespace MetaheuristicsPlatform.Algorithms.SineCosine;
 /// <summary>Defines the settings passed to the Sine Cosine Algorithm implementation.</summary>
 public sealed class SineCosineAlgorithmParameters : IMetaheuristicParameters
@@ -12,9 +12,9 @@ public sealed class SineCosineAlgorithmParameters : IMetaheuristicParameters
     public double InitialAmplitude { get; init; } = 2.0;
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
-    {
+    { // Check the preconditions handled by Validate.
         if (PopulationSize < 2) throw new ArgumentOutOfRangeException(nameof(PopulationSize));
         if (MaximumIterations <= 0) throw new ArgumentOutOfRangeException(nameof(MaximumIterations));
         if (!double.IsFinite(InitialAmplitude) || InitialAmplitude <= 0.0) throw new ArgumentOutOfRangeException(nameof(InitialAmplitude));
-    }
+    } // Return normally once the applicable validation checks have passed.
 }

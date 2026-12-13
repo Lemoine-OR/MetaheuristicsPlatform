@@ -1,15 +1,15 @@
-using MetaheuristicsPlatform.Algorithms.AdaptiveLargeNeighborhoodSearch;
-using MetaheuristicsPlatform.Algorithms.LargeNeighborhoodSearch;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Algorithms.AdaptiveLargeNeighborhoodSearch; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Algorithms.LargeNeighborhoodSearch; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class AdvancedAdaptiveLargeNeighborhoodSearchTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for AdvancedAdaptiveLargeNeighborhoodSearchTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void PairCoupledSegmentedRouletteLearnsJointPairWeight()
-    {
+    { // Set up the input and exercise the contract under test.
         var parameters =
             new AdaptiveLargeNeighborhoodSearchParameters
             {
@@ -55,11 +55,11 @@ public sealed class AdvancedAdaptiveLargeNeighborhoodSearchTests
         Assert.Equal(0, second.DestroyIndex);
         Assert.Equal(0, second.RepairIndex);
         Assert.Equal(1, session.SegmentUpdateCount);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void AlphaUcbExploresAllPairsBeforeExploitation()
-    {
+    { // Set up the input and exercise the contract under test.
         var strategy =
             new AlphaUcbOperatorPairSelectionStrategy(
                 alpha: 0.05,
@@ -112,11 +112,11 @@ public sealed class AdvancedAdaptiveLargeNeighborhoodSearchTests
         Assert.Equal(0, exploit.DestroyIndex);
         Assert.Equal(0, exploit.RepairIndex);
         Assert.Equal(0, session.SegmentUpdateCount);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void ThresholdAdapterUsesTrajectoryAcceptanceWithoutRandomDraw()
-    {
+    { // Set up the input and exercise the contract under test.
         ILargeNeighborhoodAcceptancePolicy acceptance =
             AdvancedAdaptiveLargeNeighborhoodAcceptance.Threshold(
                 2.0);
@@ -126,7 +126,7 @@ public sealed class AdvancedAdaptiveLargeNeighborhoodSearchTests
 
         var accepted =
             new LargeNeighborhoodAcceptanceContext(
-                OptimizationSense.Minimize,
+                OptimizationSense.Minimize, // Treat lower objective values as preferable.
                 1,
                 10.0,
                 11.5,
@@ -134,7 +134,7 @@ public sealed class AdvancedAdaptiveLargeNeighborhoodSearchTests
 
         var rejected =
             new LargeNeighborhoodAcceptanceContext(
-                OptimizationSense.Minimize,
+                OptimizationSense.Minimize, // Treat lower objective values as preferable.
                 2,
                 10.0,
                 13.0,
@@ -151,11 +151,11 @@ public sealed class AdvancedAdaptiveLargeNeighborhoodSearchTests
                 random));
 
         Assert.Equal(0, random.NextDoubleCalls);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void RecordToRecordAdapterUsesBestRecordDeviation()
-    {
+    { // Set up the input and exercise the contract under test.
         ILargeNeighborhoodAcceptancePolicy acceptance =
             AdvancedAdaptiveLargeNeighborhoodAcceptance.RecordToRecordTravel(
                 2.0);
@@ -165,7 +165,7 @@ public sealed class AdvancedAdaptiveLargeNeighborhoodSearchTests
 
         var accepted =
             new LargeNeighborhoodAcceptanceContext(
-                OptimizationSense.Minimize,
+                OptimizationSense.Minimize, // Treat lower objective values as preferable.
                 1,
                 10.0,
                 11.0,
@@ -173,7 +173,7 @@ public sealed class AdvancedAdaptiveLargeNeighborhoodSearchTests
 
         var rejected =
             new LargeNeighborhoodAcceptanceContext(
-                OptimizationSense.Minimize,
+                OptimizationSense.Minimize, // Treat lower objective values as preferable.
                 2,
                 10.0,
                 12.0,
@@ -188,33 +188,33 @@ public sealed class AdvancedAdaptiveLargeNeighborhoodSearchTests
             acceptance.ShouldAccept(
                 in rejected,
                 random));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void AlphaUcbParameterGuardsAreStrict()
-    {
-        Assert.Throws<ArgumentOutOfRangeException>(
+    { // Set up the input and exercise the contract under test.
+        Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () => new AlphaUcbOperatorPairSelectionStrategy(alpha: -0.01));
 
-        Assert.Throws<ArgumentOutOfRangeException>(
+        Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () => new AlphaUcbOperatorPairSelectionStrategy(alpha: 1.01));
 
-        Assert.Throws<ArgumentOutOfRangeException>(
+        Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () => new AlphaUcbOperatorPairSelectionStrategy(
                 alpha: 0.05,
                 initialAverageReward: -1.0));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
     private sealed class SequenceRandomSource :
         IRandomSource
-    {
+    { // Keep scenario setup and checks for SequenceRandomSource together.
         private readonly Queue<double> _doubles;
         private readonly Queue<int> _ints;
 
         public SequenceRandomSource(
             IEnumerable<double>? doubles = null,
             IEnumerable<int>? ints = null)
-        {
+        { // Establish the initial state of SequenceRandomSource.
             _doubles =
                 new Queue<double>(
                     doubles ?? Array.Empty<double>());
@@ -222,7 +222,7 @@ public sealed class AdvancedAdaptiveLargeNeighborhoodSearchTests
             _ints =
                 new Queue<int>(
                     ints ?? Array.Empty<int>());
-        }
+        } // Complete SequenceRandomSource construction after its initialization steps.
 
         public ulong Seed =>
             0UL;
@@ -276,5 +276,5 @@ public sealed class AdvancedAdaptiveLargeNeighborhoodSearchTests
         {
             buffer.Clear();
         }
-    }
-}
+    } // End the fixture scope for SequenceRandomSource.
+} // End the fixture scope for AdvancedAdaptiveLargeNeighborhoodSearchTests.

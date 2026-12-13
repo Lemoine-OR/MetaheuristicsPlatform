@@ -1,10 +1,10 @@
-using MetaheuristicsPlatform.Callbacks;
-using MetaheuristicsPlatform.Catalog;
-using MetaheuristicsPlatform.Classification;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Random;
-using MetaheuristicsPlatform.SearchSpaces.Continuous;
-using MetaheuristicsPlatform.Stopping;
+using MetaheuristicsPlatform.Callbacks; // Use the shared hooks for recording optimization progress.
+using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
+using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
+using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
 namespace MetaheuristicsPlatform.Algorithms.HarrisHawks;
 
@@ -23,11 +23,11 @@ public sealed class HarrisHawksOptimizer :
             Id = MetaheuristicAlgorithmIds.HarrisHawksOptimization,
             Name = "Harris Hawks Optimization",
             Acronym = "HHO",
-            SolutionModel = MetaheuristicSolutionModel.Population,
+            SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
             Families = MetaheuristicFamily.SwarmIntelligence,
             Mechanisms = MetaheuristicMechanism.Swarm,
-            SearchSpaces = SearchSpaceKind.Continuous,
-            IsStochastic = true,
+            SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
+            IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References = [HarrisHawksOptimizerReferences.HeidariMirjaliliFarisAljarahMafarjaChen2019]
         };
 
@@ -48,16 +48,16 @@ public sealed class HarrisHawksOptimizer :
         IOptimizationProblem<double[]> problem,
         HarrisHawksOptimizerParameters parameters,
         ISolutionCloner<double[]> solutionCloner,
-        IStoppingCriterion stoppingCriterion,
-        OptimizationOptions? options = null,
+        IStoppingCriterion stoppingCriterion, // Receive the policy that decides when to stop at a checkpoint.
+        OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         IOptimizationCallback<double[]>? callback = null,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {
-        ArgumentNullException.ThrowIfNull(problem);
-        ArgumentNullException.ThrowIfNull(parameters);
-        ArgumentNullException.ThrowIfNull(solutionCloner);
-        ArgumentNullException.ThrowIfNull(stoppingCriterion);
-        parameters.Validate();
+        ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
+        ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
+        ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
+        ArgumentNullException.ThrowIfNull(stoppingCriterion); // Require the policy that controls termination at search checkpoints.
+        parameters.Validate(); // Reject inconsistent search settings before using them.
 
         if (problem is not ISpanContinuousOptimizationProblem continuousProblem)
             throw new NotSupportedException("HHO requires ISpanContinuousOptimizationProblem.");
@@ -100,8 +100,8 @@ public sealed class HarrisHawksOptimizer :
             RequireFinite(objectives[i]);
 
             StoppingDecision stop = context.EvaluateStopping(state);
-            if (stop.ShouldStop)
-                return context.Complete(stop, state);
+            if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
+                return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
         }
 
         int rapidDiveEvaluations = 0;
@@ -113,7 +113,7 @@ public sealed class HarrisHawksOptimizer :
              iteration <= parameters.MaximumIterations;
              iteration++)
         {
-            cancellationToken.ThrowIfCancellationRequested();
+            cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             int rabbitIndex = BestIndex(objectives, problem.Sense);
             double[] rabbit = (double[])hawks[rabbitIndex].Clone();
@@ -160,7 +160,7 @@ public sealed class HarrisHawksOptimizer :
                         }
                     }
                     else
-                    {
+                    { // Handle the complementary case after the preceding condition failed.
                         MeanPosition(hawks, mean);
                         double r3 = context.Random.NextDouble();
                         double r4 = context.Random.NextDouble();
@@ -184,7 +184,7 @@ public sealed class HarrisHawksOptimizer :
                     objectives[i] = candidateObjective;
                 }
                 else
-                {
+                { // Handle the complementary case after the preceding condition failed.
                     double r = context.Random.NextDouble();
 
                     if (r >= 0.5 && absoluteEnergy < 0.5)
@@ -226,7 +226,7 @@ public sealed class HarrisHawksOptimizer :
                         objectives[i] = candidateObjective;
                     }
                     else
-                    {
+                    { // Handle the complementary case after the preceding condition failed.
                         double jumpStrength =
                             2.0 *
                             (1.0 - context.Random.NextDouble());
@@ -244,7 +244,7 @@ public sealed class HarrisHawksOptimizer :
                             }
                         }
                         else
-                        {
+                        { // Handle the complementary case after the preceding condition failed.
                             MeanPosition(hawks, mean);
 
                             for (int d = 0; d < dimension; d++)
@@ -275,7 +275,7 @@ public sealed class HarrisHawksOptimizer :
                             objectives[i] = candidateObjective;
                         }
                         else
-                        {
+                        { // Handle the complementary case after the preceding condition failed.
                             for (int d = 0; d < dimension; d++)
                             {
                                 secondCandidate[d] =
@@ -305,8 +305,8 @@ public sealed class HarrisHawksOptimizer :
                 };
 
                 StoppingDecision stop = context.EvaluateStopping(state);
-                if (stop.ShouldStop)
-                    return context.Complete(stop, state);
+                if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
+                    return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
             }
 
             rabbitIndex = BestIndex(objectives, problem.Sense);
@@ -326,7 +326,7 @@ public sealed class HarrisHawksOptimizer :
                 return context.Complete(iterationStop, state);
         }
 
-        return context.Complete(
+        return context.Complete( // Finalize the run using the stop decision and state supplied below.
             StoppingDecision.Stop(
                 "MaximumHarrisHawksIterations",
                 "The configured HHO iteration limit was reached."),

@@ -1,12 +1,12 @@
-using MetaheuristicsPlatform.Algorithms.PSO.Execution;
+using MetaheuristicsPlatform.Algorithms.PSO.Execution; // Bring the algorithm family under evaluation into scope.
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class PsoAutoExecutionPolicyTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for PsoAutoExecutionPolicyTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void CalibratedPolicy_MatchesMeasuredCrossoverOnSixteenProcessors()
-    {
+    { // Set up the input and exercise the contract under test.
         const int processors = 16;
 
         Assert.False(
@@ -20,11 +20,11 @@ public sealed class PsoAutoExecutionPolicyTests
                 particleCount: 80,
                 dimension: 32,
                 processorCount: processors));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void CalibratedPolicy_IsShapeAwareAtEqualWork()
-    {
+    { // Set up the input and exercise the contract under test.
         const int processors = 16;
 
         Assert.True(
@@ -38,5 +38,5 @@ public sealed class PsoAutoExecutionPolicyTests
                 particleCount: 256,
                 dimension: 16,
                 processorCount: processors));
-    }
-}
+    } // End the scenario after all assertions have been evaluated.
+} // End the fixture scope for PsoAutoExecutionPolicyTests.

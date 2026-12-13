@@ -1,8 +1,8 @@
-using MetaheuristicsPlatform.Callbacks;
-using MetaheuristicsPlatform.Classification;
-using MetaheuristicsPlatform.Core;
+using MetaheuristicsPlatform.Callbacks; // Use the shared hooks for recording optimization progress.
+using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Neighborhoods;
-using MetaheuristicsPlatform.Stopping;
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 using MetaheuristicsPlatform.Trajectory;
 using MetaheuristicsPlatform.Trajectory.Moves;
 
@@ -63,7 +63,7 @@ public sealed class ThresholdAcceptingOptimizer<
         IMoveObjectiveDeltaEvaluator<
             TSolution,
             TMove>? deltaEvaluator = null)
-    {
+    { // Establish the initial state of ThresholdAcceptingOptimizer.
         _initialSolutionGenerator =
             initialSolutionGenerator ??
             throw new ArgumentNullException(
@@ -81,7 +81,7 @@ public sealed class ThresholdAcceptingOptimizer<
 
         _deltaEvaluator =
             deltaEvaluator;
-    }
+    } // Complete ThresholdAcceptingOptimizer construction after its initialization steps.
 
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
@@ -136,17 +136,17 @@ public sealed class ThresholdAcceptingOptimizer<
         IOptimizationProblem<TSolution> problem,
         ThresholdAcceptingParameters parameters,
         ISolutionCloner<TSolution> solutionCloner,
-        IStoppingCriterion stoppingCriterion,
-        OptimizationOptions? options = null,
+        IStoppingCriterion stoppingCriterion, // Receive the policy that decides when to stop at a checkpoint.
+        OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         IOptimizationCallback<TSolution>? callback = null,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {
-        ArgumentNullException.ThrowIfNull(problem);
-        ArgumentNullException.ThrowIfNull(parameters);
-        ArgumentNullException.ThrowIfNull(solutionCloner);
-        ArgumentNullException.ThrowIfNull(stoppingCriterion);
+        ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
+        ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
+        ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
+        ArgumentNullException.ThrowIfNull(stoppingCriterion); // Require the policy that controls termination at search checkpoints.
 
-        parameters.Validate();
+        parameters.Validate(); // Reject inconsistent search settings before using them.
 
         var context =
             new OptimizationContext<TSolution>(
@@ -244,7 +244,7 @@ public sealed class ThresholdAcceptingOptimizer<
             context.EvaluateStopping(
                 state);
 
-        if (stop.ShouldStop)
+        if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
         {
             return
                 context.Complete(
@@ -267,7 +267,7 @@ public sealed class ThresholdAcceptingOptimizer<
 
         while (true)
         {
-            cancellationToken.ThrowIfCancellationRequested();
+            cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             if (!_neighborhood.TrySampleMove(
                     in solution,
@@ -301,7 +301,7 @@ public sealed class ThresholdAcceptingOptimizer<
                     context.EvaluateStopping(
                         state);
 
-                if (stop.ShouldStop)
+                if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
                 {
                     return
                         context.Complete(
@@ -416,7 +416,7 @@ public sealed class ThresholdAcceptingOptimizer<
                 context.EvaluateStopping(
                     state);
 
-            if (stop.ShouldStop)
+            if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
             {
                 return
                     context.Complete(

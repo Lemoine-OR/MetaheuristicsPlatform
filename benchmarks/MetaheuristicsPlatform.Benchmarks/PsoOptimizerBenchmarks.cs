@@ -1,18 +1,18 @@
-using BenchmarkDotNet.Attributes;
-using MetaheuristicsPlatform.Algorithms.PSO;
-using MetaheuristicsPlatform.Algorithms.PSO.Dynamics;
-using MetaheuristicsPlatform.Algorithms.PSO.Execution;
-using MetaheuristicsPlatform.Algorithms.PSO.Social;
-using MetaheuristicsPlatform.Algorithms.PSO.Topologies;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.SearchSpaces.Continuous;
-using MetaheuristicsPlatform.Stopping;
+using BenchmarkDotNet.Attributes; // Expose benchmark lifecycle and measurement metadata to the runner.
+using MetaheuristicsPlatform.Algorithms.PSO; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Algorithms.PSO.Dynamics; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Algorithms.PSO.Execution; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Algorithms.PSO.Social; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Algorithms.PSO.Topologies; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
-namespace MetaheuristicsPlatform.Benchmarks;
+namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate from the library's API.
 
-[MemoryDiagnoser]
+[MemoryDiagnoser] // Record allocations alongside elapsed time to characterize the workload.
 public class PsoOptimizerBenchmarks
-{
+{ // Keep scenario setup and checks for PsoOptimizerBenchmarks together.
     private ContinuousOptimizationProblem _problem = null!;
     private ParticleSwarmOptimizer _optimizer = null!;
 
@@ -22,16 +22,16 @@ public class PsoOptimizerBenchmarks
     [Params(40, 256)]
     public int SwarmSize { get; set; }
 
-    [GlobalSetup]
+    [GlobalSetup] // Prepare fixture state outside the timed benchmark iterations.
     public void Setup()
-    {
+    { // Prepare reusable inputs outside the timed benchmark iterations.
         _problem =
             new ContinuousOptimizationProblem(
                 BoundedContinuousSearchSpace.Uniform(
                     Dimension,
                     -5.12,
                     5.12),
-                OptimizationSense.Minimize,
+                OptimizationSense.Minimize, // Treat lower objective values as preferable.
                 static position =>
                 {
                     double sum = 0.0;
@@ -51,13 +51,13 @@ public class PsoOptimizerBenchmarks
 
         _optimizer =
             new ParticleSwarmOptimizer();
-    }
+    } // Leave the timed benchmark with its prepared inputs.
 
     [Benchmark(Baseline = true)]
     public OptimizationResult<double[]> SequentialCanonical() =>
         Run(PsoExecutionMode.Sequential);
 
-    [Benchmark]
+    [Benchmark] // Include this operation in the benchmark workload.
     public OptimizationResult<double[]> ParallelCanonical() =>
         Run(PsoExecutionMode.Parallel);
 
@@ -88,7 +88,7 @@ public class PsoOptimizerBenchmarks
         return _optimizer.Optimize(
             _problem,
             parameters,
-            new ArraySolutionCloner<double>(),
+            new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
             new MaxIterationsStoppingCriterion(50),
             new OptimizationOptions
             {
@@ -98,4 +98,4 @@ public class PsoOptimizerBenchmarks
                         .OptimizationCallbackEvents.None
             });
     }
-}
+} // End the fixture scope for PsoOptimizerBenchmarks.

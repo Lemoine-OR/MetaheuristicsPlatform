@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Core;
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Execution;
 
 namespace MetaheuristicsPlatform.SearchSpaces.Continuous;

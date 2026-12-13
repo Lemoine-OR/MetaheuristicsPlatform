@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Parameters;
+using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
 namespace MetaheuristicsPlatform.Algorithms.Multimodal.LocallyInformedPso;
 
@@ -23,7 +23,7 @@ public sealed class LocallyInformedPsoParameters : IMetaheuristicParameters
     public int NeighborhoodSize { get; init; } = 5;
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
-    {
+    { // Check the preconditions handled by Validate.
         if (SwarmSize < 4)
             throw new ArgumentOutOfRangeException(nameof(SwarmSize));
         if (MaximumIterations <= 0)
@@ -40,5 +40,5 @@ public sealed class LocallyInformedPsoParameters : IMetaheuristicParameters
             throw new ArgumentOutOfRangeException(nameof(MaximumOptima));
         if (NeighborhoodSize < 2)
             throw new ArgumentOutOfRangeException(nameof(NeighborhoodSize));
-    }
+    } // Return normally once the applicable validation checks have passed.
 }

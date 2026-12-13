@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Parameters;
+using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Smpso;
 /// <summary>Defines the settings passed to the Smpso implementation.</summary>
 public sealed class SmpsoParameters : IMetaheuristicParameters
@@ -21,7 +21,7 @@ public sealed class SmpsoParameters : IMetaheuristicParameters
     public double MutationDistributionIndex { get; init; } = 20.0;
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
-    {
+    { // Check the preconditions handled by Validate.
         if (SwarmSize < 4) throw new ArgumentOutOfRangeException(nameof(SwarmSize));
         if (ArchiveSize < 2) throw new ArgumentOutOfRangeException(nameof(ArchiveSize));
         if (MaximumIterations <= 0) throw new ArgumentOutOfRangeException(nameof(MaximumIterations));
@@ -29,5 +29,5 @@ public sealed class SmpsoParameters : IMetaheuristicParameters
         if (!double.IsFinite(MinAcceleration) || !double.IsFinite(MaxAcceleration) ||
             MinAcceleration <= 0 || MaxAcceleration < MinAcceleration) throw new ArgumentOutOfRangeException(nameof(MinAcceleration));
         if (!double.IsFinite(MutationDistributionIndex) || MutationDistributionIndex <= 0) throw new ArgumentOutOfRangeException(nameof(MutationDistributionIndex));
-    }
+    } // Return normally once the applicable validation checks have passed.
 }

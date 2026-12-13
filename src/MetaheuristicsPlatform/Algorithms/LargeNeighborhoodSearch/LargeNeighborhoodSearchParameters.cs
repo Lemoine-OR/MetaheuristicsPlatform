@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Parameters;
+using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
 namespace MetaheuristicsPlatform.Algorithms.LargeNeighborhoodSearch;
 
@@ -15,7 +15,7 @@ public sealed class LargeNeighborhoodSearchParameters : IMetaheuristicParameters
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
-    {
+    { // Check the preconditions handled by Validate.
         if (DestructionSize <= 0)
         {
             throw new ArgumentOutOfRangeException(nameof(DestructionSize));
@@ -25,5 +25,5 @@ public sealed class LargeNeighborhoodSearchParameters : IMetaheuristicParameters
         {
             throw new ArgumentOutOfRangeException(nameof(MaximumIterations));
         }
-    }
+    } // Return normally once the applicable validation checks have passed.
 }

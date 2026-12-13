@@ -1,5 +1,5 @@
 using MetaheuristicsPlatform.Algorithms.LargeNeighborhoodSearch;
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 using MetaheuristicsPlatform.Trajectory;
 
 namespace MetaheuristicsPlatform.Algorithms.AdaptiveLargeNeighborhoodSearch;
@@ -15,7 +15,7 @@ public sealed class GeometricSimulatedAnnealingLargeNeighborhoodAcceptancePolicy
     public GeometricSimulatedAnnealingLargeNeighborhoodAcceptancePolicy(
         double initialTemperature,
         double coolingRate)
-    {
+    { // Establish the initial state of GeometricSimulatedAnnealingLargeNeighborhoodAcceptancePolicy.
         if (!double.IsFinite(initialTemperature) || initialTemperature <= 0.0)
             throw new ArgumentOutOfRangeException(nameof(initialTemperature));
         if (!double.IsFinite(coolingRate) || coolingRate <= 0.0 || coolingRate > 1.0)
@@ -23,7 +23,7 @@ public sealed class GeometricSimulatedAnnealingLargeNeighborhoodAcceptancePolicy
 
         InitialTemperature = initialTemperature;
         CoolingRate = coolingRate;
-    }
+    } // Complete GeometricSimulatedAnnealingLargeNeighborhoodAcceptancePolicy construction after its initialization steps.
 
     /// <summary>The temperature before applying geometric decay.</summary>
     public double InitialTemperature { get; }
@@ -49,7 +49,7 @@ public sealed class GeometricSimulatedAnnealingLargeNeighborhoodAcceptancePolicy
         in LargeNeighborhoodAcceptanceContext context,
         IRandomSource random)
     {
-        ArgumentNullException.ThrowIfNull(random);
+        ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         double degradation =
             TrajectoryObjectiveComparison.ComputeDegradation(

@@ -1,12 +1,12 @@
-using MetaheuristicsPlatform.Algorithms.PSO.Execution;
+using MetaheuristicsPlatform.Algorithms.PSO.Execution; // Bring the algorithm family under evaluation into scope.
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class PsoRangeExecutorTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for PsoRangeExecutorTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void Sequential_VisitsEveryParticleExactlyOnce()
-    {
+    { // Set up the input and exercise the contract under test.
         int[] visits = new int[100];
 
         PsoRangeExecutor.ForParticles(
@@ -23,16 +23,16 @@ public sealed class PsoRangeExecutorTests
                     visits[i]++;
                 }
             },
-            TestContext.Current.CancellationToken);
+            TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         Assert.All(
             visits,
             static count => Assert.Equal(1, count));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void Parallel_VisitsEveryParticleExactlyOnce()
-    {
+    { // Set up the input and exercise the contract under test.
         int[] visits = new int[1_000];
 
         PsoRangeExecutor.ForParticles(
@@ -51,10 +51,10 @@ public sealed class PsoRangeExecutorTests
                         ref visits[i]);
                 }
             },
-            TestContext.Current.CancellationToken);
+            TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         Assert.All(
             visits,
             static count => Assert.Equal(1, count));
-    }
-}
+    } // End the scenario after all assertions have been evaluated.
+} // End the fixture scope for PsoRangeExecutorTests.

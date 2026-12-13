@@ -1,12 +1,12 @@
-﻿[CmdletBinding()]
-param(
-    [string]$Root = (Split-Path -Parent $PSScriptRoot)
+﻿[CmdletBinding()] # Enable standard PowerShell advanced-script binding.
+param( # Allow callers to select the inputs used by the documentation script.
+    [string]$Root = (Split-Path -Parent $PSScriptRoot) # Default to the repository containing this script.
 )
 
-$ErrorActionPreference = "Stop"
-Set-StrictMode -Version Latest
+$ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
+Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
-function Read-Utf8([string]$Relative) {
+function Read-Utf8([string]$Relative) { # Resolve an input relative to the configured root and read it as UTF-8.
     $path =
         Join-Path $Root $Relative
 
@@ -14,14 +14,14 @@ function Read-Utf8([string]$Relative) {
         throw "PSF-HS validation: missing '$Relative'."
     }
 
-    return [System.IO.File]::ReadAllText(
+    return [System.IO.File]::ReadAllText( # Return the complete decoded text to the caller.
         $path,
-        [System.Text.Encoding]::UTF8)
+        [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 }
 
 $version =
     (Read-Utf8 "version.json") |
-    ConvertFrom-Json
+    ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 if ([version][string]$version.version -lt [version]"0.60.0") {
     throw "PSF-HS validation requires repository version 0.60.0 or later."
@@ -42,7 +42,7 @@ $tests =
 $page =
     Read-Utf8 "docs\pages\algorithms\parameter-setting-free-harmony-search-geem-sim-2010.md"
 
-foreach ($marker in @(
+foreach ($marker in @( # Check the required documentation markers one at a time.
     "ParameterSettingFreeHarmonySearchOperationType.RandomSelection",
     "ParameterSettingFreeHarmonySearchOperationType.MemoryConsideration",
     "ParameterSettingFreeHarmonySearchOperationType.PitchAdjustment",
@@ -89,7 +89,7 @@ foreach ($testMarker in @(
 
 $catalog =
     (Read-Utf8 "docs\algorithm-catalog.json") |
-    ConvertFrom-Json
+    ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 $ids =
     @(
@@ -131,7 +131,7 @@ if ($page.Contains('\\f') -or
     throw "PSF-HS validation: doubled Doxygen/TeX escaping detected."
 }
 
-foreach ($marker in @(
+foreach ($marker in @( # Check the required documentation markers one at a time.
     "Operation Type Matrix",
     "RandomSelection",
     "MemoryConsideration",
@@ -144,11 +144,11 @@ foreach ($marker in @(
     "0/0",
     "10.1016/j.amc.2010.09.049"
 )) {
-    if (-not $page.Contains($marker)) {
+    if (-not $page.Contains($marker)) { # Treat a missing required marker as a validation failure.
         throw "PSF-HS validation: page marker '$marker' is missing."
     }
 }
 
 Write-Host `
     "PSF-HS validation passed: Geem-Sim 2010 OTM rehearsal/performance HMCR-PAR adaptation executable; zero-denominator corner case explicit." `
-    -ForegroundColor Green
+    -ForegroundColor Green # Make the success message easy to distinguish in console output.

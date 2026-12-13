@@ -1,7 +1,7 @@
 using MetaheuristicsPlatform.Algorithms.Acceptance;
 using MetaheuristicsPlatform.Algorithms.LargeNeighborhoodSearch;
 using MetaheuristicsPlatform.Algorithms.TA;
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 using MetaheuristicsPlatform.Trajectory.Acceptance;
 
 namespace MetaheuristicsPlatform.Algorithms.AdaptiveLargeNeighborhoodSearch;
@@ -19,11 +19,11 @@ public sealed class TrajectoryAcceptanceLargeNeighborhoodAdapter :
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public TrajectoryAcceptanceLargeNeighborhoodAdapter(
         ITrajectoryAcceptancePolicy policy)
-    {
+    { // Establish the initial state of TrajectoryAcceptanceLargeNeighborhoodAdapter.
         _policy =
             policy ??
             throw new ArgumentNullException(nameof(policy));
-    }
+    } // Complete TrajectoryAcceptanceLargeNeighborhoodAdapter construction after its initialization steps.
 
     /// <summary>Decides whether to retain the proposed transition.</summary>
     /// <param name="context">Search state used by this operation.</param>
@@ -33,7 +33,7 @@ public sealed class TrajectoryAcceptanceLargeNeighborhoodAdapter :
         in LargeNeighborhoodAcceptanceContext context,
         IRandomSource random)
     {
-        ArgumentNullException.ThrowIfNull(random);
+        ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         var trajectoryContext =
             new TrajectoryAcceptanceContext(

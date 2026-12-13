@@ -21,7 +21,7 @@ public readonly struct TabuTenureContext
         long movesExamined,
         long tabuRejections,
         long aspirationOverrides)
-    {
+    { // Establish the initial state of TabuTenureContext.
         Iteration = iteration;
         PreviousObjective = previousObjective;
         SelectedObjective = selectedObjective;
@@ -29,7 +29,7 @@ public readonly struct TabuTenureContext
         MovesExamined = movesExamined;
         TabuRejections = tabuRejections;
         AspirationOverrides = aspirationOverrides;
-    }
+    } // Complete TabuTenureContext construction after its initialization steps.
 
     /// <summary>Iteration index recorded at the checkpoint.</summary>
     public long Iteration { get; }

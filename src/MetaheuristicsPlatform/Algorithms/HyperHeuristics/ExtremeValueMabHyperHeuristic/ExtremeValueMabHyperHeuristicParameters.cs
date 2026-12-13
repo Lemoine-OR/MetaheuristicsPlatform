@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Parameters;
+using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
 namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.ExtremeValueMabHyperHeuristic;
 
@@ -17,7 +17,7 @@ public sealed class ExtremeValueMabHyperHeuristicParameters : IMetaheuristicPara
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
-    {
+    { // Check the preconditions handled by Validate.
         if (MaximumIterations <= 0)
             throw new ArgumentOutOfRangeException(nameof(MaximumIterations));
 
@@ -31,5 +31,5 @@ public sealed class ExtremeValueMabHyperHeuristicParameters : IMetaheuristicPara
             throw new ArgumentOutOfRangeException(nameof(Exploration));
 
         if (RewardWindow <= 0) throw new ArgumentOutOfRangeException(nameof(RewardWindow));
-    }
+    } // Return normally once the applicable validation checks have passed.
 }

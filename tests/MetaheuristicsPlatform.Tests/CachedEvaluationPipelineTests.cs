@@ -4,13 +4,13 @@ using MetaheuristicsPlatform.Evaluation.Delegates;
 using MetaheuristicsPlatform.Evaluation.Instrumentation;
 using MetaheuristicsPlatform.Execution;
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class CachedEvaluationPipelineTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for CachedEvaluationPipelineTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void BaldwinianCache_HitDoesNotAliasCachedSolution()
-    {
+    { // Set up the input and exercise the contract under test.
         int evaluations = 0;
 
         var inner =
@@ -64,7 +64,7 @@ public sealed class CachedEvaluationPipelineTests
         EvaluationPipelineResult<MutableSolution> first =
             cached.Evaluate(
                 ref firstCandidate,
-                TestContext.Current.CancellationToken);
+                TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         first.Solution.Value = 999;
 
@@ -73,7 +73,7 @@ public sealed class CachedEvaluationPipelineTests
         EvaluationPipelineResult<MutableSolution> second =
             cached.Evaluate(
                 ref secondCandidate,
-                TestContext.Current.CancellationToken);
+                TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         Assert.Equal(1, evaluations);
         Assert.Equal(5.0, second.Fitness);
@@ -82,11 +82,11 @@ public sealed class CachedEvaluationPipelineTests
             first.Solution,
             second.Solution);
         Assert.Equal(10, secondCandidate);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void LamarckianCache_HitReplaysCandidateFeedback()
-    {
+    { // Set up the input and exercise the contract under test.
         int evaluations = 0;
 
         var inner =
@@ -147,7 +147,7 @@ public sealed class CachedEvaluationPipelineTests
 
         cached.Evaluate(
             ref firstCandidate,
-            TestContext.Current.CancellationToken);
+            TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         Assert.Equal(7, firstCandidate);
 
@@ -156,16 +156,16 @@ public sealed class CachedEvaluationPipelineTests
         EvaluationPipelineResult<MutableSolution> second =
             cached.Evaluate(
                 ref secondCandidate,
-                TestContext.Current.CancellationToken);
+                TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         Assert.Equal(1, evaluations);
         Assert.Equal(7, secondCandidate);
         Assert.Equal(7.0, second.Fitness);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void CacheMetrics_DistinguishMissAndHit()
-    {
+    { // Set up the input and exercise the contract under test.
         var metrics =
             new EvaluationPipelineMetrics();
 
@@ -201,13 +201,13 @@ public sealed class CachedEvaluationPipelineTests
 
         cached.Evaluate(
             ref candidate,
-            TestContext.Current.CancellationToken);
+            TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         candidate = 42;
 
         cached.Evaluate(
             ref candidate,
-            TestContext.Current.CancellationToken);
+            TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         EvaluationPipelineMetricsSnapshot snapshot =
             metrics.Snapshot();
@@ -215,11 +215,11 @@ public sealed class CachedEvaluationPipelineTests
         Assert.Equal(1, snapshot.CacheMissCount);
         Assert.Equal(1, snapshot.CacheHitCount);
         Assert.Equal(0.5, snapshot.CacheHitRatio);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void LamarckianCache_RequiresCandidateCloner()
-    {
+    { // Set up the input and exercise the contract under test.
         var inner =
             new EvaluationPipeline<int, MutableSolution>(
                 new DelegateSolutionDecoder<int, MutableSolution>(
@@ -261,15 +261,15 @@ public sealed class CachedEvaluationPipelineTests
                         static solution =>
                             new MutableSolution(
                                 solution.Value))));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
     private sealed class MutableSolution
-    {
+    { // Keep scenario setup and checks for MutableSolution together.
         internal MutableSolution(int value)
-        {
+        { // Establish the initial state of MutableSolution.
             Value = value;
-        }
+        } // Complete MutableSolution construction after its initialization steps.
 
         internal int Value { get; set; }
-    }
-}
+    } // End the fixture scope for MutableSolution.
+} // End the fixture scope for CachedEvaluationPipelineTests.

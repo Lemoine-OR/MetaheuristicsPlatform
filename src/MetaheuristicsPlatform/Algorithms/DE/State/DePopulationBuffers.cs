@@ -19,7 +19,7 @@ public sealed class DePopulationBuffers
     public DePopulationBuffers(
         int populationSize,
         int dimension)
-    {
+    { // Establish the initial state of DePopulationBuffers.
         if (populationSize <= 0)
         {
             throw new ArgumentOutOfRangeException(
@@ -55,7 +55,7 @@ public sealed class DePopulationBuffers
         _trialFitness =
             GC.AllocateUninitializedArray<double>(
                 populationSize);
-    }
+    } // Complete DePopulationBuffers construction after its initialization steps.
 
     /// <summary>Number of candidates represented by this component.</summary>
     public int PopulationSize { get; }
@@ -175,12 +175,12 @@ public sealed class DePopulationBuffers
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private void ValidateTarget(int target)
-    {
+    { // Check the preconditions handled by ValidateTarget.
         if ((uint)target >=
             (uint)PopulationSize)
         {
             throw new ArgumentOutOfRangeException(
                 nameof(target));
         }
-    }
+    } // Return normally once the applicable validation checks have passed.
 }

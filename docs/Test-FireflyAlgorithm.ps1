@@ -1,12 +1,12 @@
-﻿[CmdletBinding()]
-param(
-    [string]$Root = (Split-Path -Parent $PSScriptRoot)
+﻿[CmdletBinding()] # Enable standard PowerShell advanced-script binding.
+param( # Allow callers to select the inputs used by the documentation script.
+    [string]$Root = (Split-Path -Parent $PSScriptRoot) # Default to the repository containing this script.
 )
 
-$ErrorActionPreference = "Stop"
-Set-StrictMode -Version Latest
+$ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
+Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
-function Read-Utf8([string]$Relative) {
+function Read-Utf8([string]$Relative) { # Resolve an input relative to the configured root and read it as UTF-8.
     $path =
         Join-Path $Root $Relative
 
@@ -14,14 +14,14 @@ function Read-Utf8([string]$Relative) {
         throw "Firefly validation: missing '$Relative'."
     }
 
-    return [System.IO.File]::ReadAllText(
+    return [System.IO.File]::ReadAllText( # Return the complete decoded text to the caller.
         $path,
-        [System.Text.Encoding]::UTF8)
+        [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 }
 
 $version =
     (Read-Utf8 "version.json") |
-    ConvertFrom-Json
+    ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 if ([version]([string]$version.version) -lt [version]"0.51.0") {
     throw "Firefly validation: expected repository version 0.51.0 or later."
@@ -44,7 +44,7 @@ foreach ($relative in @(
 $source =
     Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\Firefly\FireflyOptimizer.cs"
 
-foreach ($marker in @(
+foreach ($marker in @( # Check the required documentation markers one at a time.
     "SquaredDistance(",
     "Math.Exp(exponent)",
     "random.NextDouble() - 0.5",
@@ -74,7 +74,7 @@ foreach ($doi in @(
 $tests =
     Read-Utf8 "tests\MetaheuristicsPlatform.Tests\FireflyAlgorithmTests.cs"
 
-foreach ($marker in @(
+foreach ($marker in @( # Check the required documentation markers one at a time.
     "TwoFirefliesWithPureAttractionPerformExactlyOneMove",
     "EvaluationBudgetStopsInsidePairwiseSweepWithoutCountingIteration",
     "ConstantBrightnessCompletesIterationWithoutAttractionEvaluations",
@@ -89,7 +89,7 @@ foreach ($marker in @(
 
 $catalog =
     (Read-Utf8 "docs\algorithm-catalog.json") |
-    ConvertFrom-Json
+    ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 $entry =
     @(
@@ -100,7 +100,7 @@ $entry =
         }
     )
 
-if ($entry.Count -ne 1) {
+if ($entry.Count -ne 1) { # Require exactly one matching catalog entry to avoid an ambiguous association.
     throw "Firefly validation: catalog identity is missing or duplicated."
 }
 
@@ -125,4 +125,4 @@ if ([regex]::IsMatch($page, '(?m)^[ \t]*\\(?:\[|\])[ \t]*$')) {
 
 Write-Host `
     "Firefly validation passed: distance-decaying attraction + canonical randomization + exact partial-sweep accounting." `
-    -ForegroundColor Green
+    -ForegroundColor Green # Make the success message easy to distinguish in console output.

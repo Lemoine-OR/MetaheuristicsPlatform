@@ -1,26 +1,26 @@
-[CmdletBinding()]
-param(
-    [string]$Root = (Split-Path -Parent $PSScriptRoot)
+[CmdletBinding()] # Enable standard PowerShell advanced-script binding.
+param( # Allow callers to select the inputs used by the documentation script.
+    [string]$Root = (Split-Path -Parent $PSScriptRoot) # Default to the repository containing this script.
 )
 
-$ErrorActionPreference = "Stop"
-Set-StrictMode -Version Latest
+$ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
+Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
-function Read-Utf8([string]$Relative) {
+function Read-Utf8([string]$Relative) { # Resolve an input relative to the configured root and read it as UTF-8.
     $path = Join-Path $Root $Relative
 
     if (-not (Test-Path -LiteralPath $path)) {
         throw "Doxygen quality validation: missing '$Relative'."
     }
 
-    return [System.IO.File]::ReadAllText(
+    return [System.IO.File]::ReadAllText( # Return the complete decoded text to the caller.
         $path,
-        [System.Text.Encoding]::UTF8)
+        [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 }
 
 $version =
     (Read-Utf8 "version.json") |
-    ConvertFrom-Json
+    ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 $versionText = [version]([string]$version.version)
 
@@ -30,7 +30,7 @@ if ($versionText -lt [version]"0.27.1") {
 
 $doxyfile = Read-Utf8 "docs\Doxyfile"
 
-foreach ($marker in @(
+foreach ($marker in @( # Check the required documentation markers one at a time.
     'FILTER_PATTERNS',
     'Doxygen-CSharpCompatibilityFilter.ps1',
     'WARN_AS_ERROR',
@@ -85,7 +85,7 @@ if (-not $doxyfile.Contains('NUM_PROC_THREADS       = 0')) {
 $filter =
     Read-Utf8 "docs\Doxygen-CSharpCompatibilityFilter.ps1"
 
-foreach ($marker in @(
+foreach ($marker in @( # Check the required documentation markers one at a time.
     'record(?!\s+struct\b)',
     'required\s+',
     'init\s*;',
@@ -99,7 +99,7 @@ foreach ($marker in @(
 $build =
     Read-Utf8 "docs\build-documentation.ps1"
 
-foreach ($marker in @(
+foreach ($marker in @( # Check the required documentation markers one at a time.
     'doxygen-build.log',
     'Doxygen emitted diagnostics',
     '(?i)(^|:\s)(warning|error):'
@@ -136,9 +136,9 @@ $legacyInline =
 
 foreach ($file in $markdownFiles) {
     $text =
-        [System.IO.File]::ReadAllText(
+        [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
             $file.FullName,
-            [System.Text.Encoding]::UTF8)
+            [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 
     if ($bareDisplayOpen.IsMatch($text) -or
         $bareDisplayClose.IsMatch($text)) {
@@ -156,4 +156,4 @@ foreach ($file in $markdownFiles) {
 
 Write-Host `
     "Doxygen quality validation passed: compatibility filter wired, strict diagnostics enabled, Markdown math normalized." `
-    -ForegroundColor Green
+    -ForegroundColor Green # Make the success message easy to distinguish in console output.

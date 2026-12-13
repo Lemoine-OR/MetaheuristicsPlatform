@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Core;
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 
 namespace MetaheuristicsPlatform.Trajectory;
 
@@ -28,7 +28,7 @@ public static class TrajectoryStepEvaluationAccounting
         in TrajectoryStepResult step)
     {
         ArgumentNullException.ThrowIfNull(context);
-        ArgumentNullException.ThrowIfNull(solutionCloner);
+        ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
 
         long evaluationIndex =
             context.RegisterExternalProbeEvaluation(step.CandidateObjective, step);

@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Parameters;
+using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
 namespace MetaheuristicsPlatform.Algorithms.TA;
 
@@ -51,7 +51,7 @@ public sealed class ThresholdAcceptingParameters :
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
-    {
+    { // Check the preconditions handled by Validate.
         if (!double.IsFinite(InitialThreshold) ||
             InitialThreshold < 0.0)
         {
@@ -91,7 +91,7 @@ public sealed class ThresholdAcceptingParameters :
                 nameof(ExplicitThresholds),
                 "The first explicit next threshold cannot exceed InitialThreshold.");
         }
-    }
+    } // Return normally once the applicable validation checks have passed.
 
     internal IThresholdAcceptingSchedule
         CreateThresholdSchedule()

@@ -1,5 +1,5 @@
 using MetaheuristicsPlatform.Algorithms.DE.State;
-using MetaheuristicsPlatform.Core;
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 
 namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive;
 
@@ -16,14 +16,14 @@ internal sealed class DeFitnessIndexComparer :
     internal DeFitnessIndexComparer(
         DePopulationBuffers population,
         OptimizationSense sense)
-    {
+    { // Establish the initial state of DeFitnessIndexComparer.
         _population =
             population ??
             throw new ArgumentNullException(
                 nameof(population));
 
         _sense = sense;
-    }
+    } // Complete DeFitnessIndexComparer construction after its initialization steps.
 
     public int Compare(
         int left,

@@ -1,6 +1,6 @@
 using System.Runtime.CompilerServices;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 using MetaheuristicsPlatform.Trajectory;
 using MetaheuristicsPlatform.Trajectory.Acceptance;
 
@@ -25,7 +25,7 @@ public sealed class LateAcceptancePolicy : ITrajectoryAcceptancePolicy
     /// <param name="initialObjective">Objective used to initialize the acceptance policy.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public LateAcceptancePolicy(int historyLength, double initialObjective)
-    {
+    { // Establish the initial state of LateAcceptancePolicy.
         if (historyLength <= 0)
             throw new ArgumentOutOfRangeException(nameof(historyLength));
 
@@ -34,7 +34,7 @@ public sealed class LateAcceptancePolicy : ITrajectoryAcceptancePolicy
 
         _history = new double[historyLength];
         Array.Fill(_history, initialObjective);
-    }
+    } // Complete LateAcceptancePolicy construction after its initialization steps.
 
     /// <summary>The number of historical objectives retained in the circular buffer.</summary>
     public int HistoryLength => _history.Length;

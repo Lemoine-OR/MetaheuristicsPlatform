@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Parameters;
+using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
 namespace MetaheuristicsPlatform.Algorithms.HarmonySearch;
 
@@ -31,7 +31,7 @@ public sealed class ImprovedHarmonySearchParameters : IMetaheuristicParameters
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
-    {
+    { // Check the preconditions handled by Validate.
         if (HarmonyMemorySize <= 0)
         {
             throw new ArgumentOutOfRangeException(
@@ -91,7 +91,7 @@ public sealed class ImprovedHarmonySearchParameters : IMetaheuristicParameters
             throw new ArgumentException(
                 "bw_min must not exceed bw_max.");
         }
-    }
+    } // Return normally once the applicable validation checks have passed.
 
     /// <summary>
     /// Returns PAR(t) = PAR_min + (PAR_max - PAR_min) * t / NI.
@@ -135,7 +135,7 @@ public sealed class ImprovedHarmonySearchParameters : IMetaheuristicParameters
     }
 
     private void ValidateGeneration(int generation)
-    {
+    { // Check the preconditions handled by ValidateGeneration.
         if (generation < 1 ||
             generation > MaximumImprovisations)
         {
@@ -144,12 +144,12 @@ public sealed class ImprovedHarmonySearchParameters : IMetaheuristicParameters
                 generation,
                 $"Generation must be in [1,{MaximumImprovisations}].");
         }
-    }
+    } // Return normally once the applicable validation checks have passed.
 
     private static void ValidateProbability(
         double value,
         string parameterName)
-    {
+    { // Check the preconditions handled by ValidateProbability.
         if (!double.IsFinite(value) ||
             value < 0.0 ||
             value > 1.0)
@@ -159,5 +159,5 @@ public sealed class ImprovedHarmonySearchParameters : IMetaheuristicParameters
                 value,
                 "Probability parameters must be finite and in [0,1].");
         }
-    }
+    } // Return normally once the applicable validation checks have passed.
 }

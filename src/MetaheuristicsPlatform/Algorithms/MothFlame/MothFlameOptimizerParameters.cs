@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Parameters;
+using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 namespace MetaheuristicsPlatform.Algorithms.MothFlame;
 /// <summary>Defines the settings passed to the Moth Flame Optimizer implementation.</summary>
 public sealed class MothFlameOptimizerParameters : IMetaheuristicParameters
@@ -12,9 +12,9 @@ public sealed class MothFlameOptimizerParameters : IMetaheuristicParameters
     public double SpiralConstant { get; init; } = 1.0;
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
-    {
+    { // Check the preconditions handled by Validate.
         if (PopulationSize < 2) throw new ArgumentOutOfRangeException(nameof(PopulationSize));
         if (MaximumIterations <= 0) throw new ArgumentOutOfRangeException(nameof(MaximumIterations));
         if (!double.IsFinite(SpiralConstant) || SpiralConstant <= 0.0) throw new ArgumentOutOfRangeException(nameof(SpiralConstant));
-    }
+    } // Return normally once the applicable validation checks have passed.
 }

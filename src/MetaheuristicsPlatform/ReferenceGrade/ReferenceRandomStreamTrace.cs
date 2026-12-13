@@ -21,9 +21,9 @@ public sealed class ReferenceRandomStreamTrace
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="masterSeed">Seed from which the named random streams are derived.</param>
     public ReferenceRandomStreamTrace(ulong masterSeed)
-    {
+    { // Establish the initial state of ReferenceRandomStreamTrace.
         MasterSeed = masterSeed;
-    }
+    } // Complete ReferenceRandomStreamTrace construction after its initialization steps.
 
     /// <summary>The root seed used to derive named random streams.</summary>
     public ulong MasterSeed { get; }

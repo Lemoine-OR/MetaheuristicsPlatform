@@ -1,18 +1,18 @@
-using MetaheuristicsPlatform.Algorithms.Constraints.InfeasibilityDrivenEa;
-using MetaheuristicsPlatform.Catalog;
+using MetaheuristicsPlatform.Algorithms.Constraints.InfeasibilityDrivenEa; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
 using MetaheuristicsPlatform.Constraints;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.SearchSpaces.Continuous;
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 public sealed class InfeasibilityDrivenEaOptimizerTests
-{
+{ // Keep scenario setup and checks for InfeasibilityDrivenEaOptimizerTests together.
  [Fact] public void Optimize_UsesNativeConstraintContract_AndFactoryCreatesCanonicalType()
- {
+ { // Set up the input and exercise the contract under test.
    var problem=CreateProblem();
    ConstrainedOptimizationResult result=new InfeasibilityDrivenEaOptimizer().Optimize(problem,new InfeasibilityDrivenEaParameters { MaximumGenerations = 4, PopulationSize = 24 },new OptimizationOptions{Seed=11223344UL},cancellationToken: TestContext.Current.CancellationToken);
    Assert.True(result.Evaluations>0);Assert.True(double.IsFinite(result.Best.Objective));Assert.True(result.Best.Constraints.TotalViolation>=0.0);
    Assert.IsType<InfeasibilityDrivenEaOptimizer>(MetaheuristicFactory.Create<InfeasibilityDrivenEaOptimizer>(MetaheuristicAlgorithmIds.InfeasibilityDrivenEa));
- }
+ } // End the scenario after all assertions have been evaluated.
  private static ContinuousConstrainedOptimizationProblem CreateProblem()=>new(BoundedContinuousSearchSpace.Uniform(2,0.0,1.0),OptimizationSense.Minimize,1,0,static x=>x[0]*x[0]+x[1]*x[1],static(ReadOnlySpan<double> x,Span<double> inequalities,Span<double> equalities)=>{inequalities[0]=1.0-x[0]-x[1];});
-}
+} // End the fixture scope for InfeasibilityDrivenEaOptimizerTests.

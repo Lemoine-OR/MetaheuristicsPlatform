@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Algorithms.Neighborhood;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Stopping;
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
 namespace MetaheuristicsPlatform.Algorithms.Constructive;
 
@@ -36,12 +36,12 @@ public sealed class EvolutionaryPathRelinkingProcedure<TSolution>
     public EvolutionaryPathRelinkingProcedure(
         IPathRelinkingProcedure<TSolution> pathRelinking,
         ILocalSearchProcedure<TSolution> localSearch)
-    {
+    { // Establish the initial state of EvolutionaryPathRelinkingProcedure.
         _pathRelinking =
             pathRelinking ?? throw new ArgumentNullException(nameof(pathRelinking));
         _localSearch =
             localSearch ?? throw new ArgumentNullException(nameof(localSearch));
-    }
+    } // Complete EvolutionaryPathRelinkingProcedure construction after its initialization steps.
 
     /// <summary>
     /// Evolves the supplied elite population through exhaustive unordered-pair relinking.
@@ -58,7 +58,7 @@ public sealed class EvolutionaryPathRelinkingProcedure<TSolution>
     {
         ArgumentNullException.ThrowIfNull(initialPopulation);
         ArgumentNullException.ThrowIfNull(context);
-        ArgumentNullException.ThrowIfNull(solutionCloner);
+        ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
 
         if (maximumGenerations <= 0)
         {
@@ -120,7 +120,7 @@ public sealed class EvolutionaryPathRelinkingProcedure<TSolution>
              generation <= maximumGenerations;
              generation++)
         {
-            cancellationToken.ThrowIfCancellationRequested();
+            cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             if (!population.TryGetBest(
                     out _,
@@ -163,7 +163,7 @@ public sealed class EvolutionaryPathRelinkingProcedure<TSolution>
                      secondIndex < populationCount;
                      secondIndex++)
                 {
-                    cancellationToken.ThrowIfCancellationRequested();
+                    cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
                     population.GetAt(
                         secondIndex,
@@ -190,7 +190,7 @@ public sealed class EvolutionaryPathRelinkingProcedure<TSolution>
                                 cancellationToken);
                     }
                     else
-                    {
+                    { // Handle the complementary case after the preceding condition failed.
                         relinkingResult =
                             _pathRelinking.Relink(
                                 in first,
@@ -277,7 +277,7 @@ public sealed class EvolutionaryPathRelinkingProcedure<TSolution>
                     StoppingDecision stop =
                         context.EvaluateStopping();
 
-                    if (stop.ShouldStop)
+                    if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
                     {
                         return new EvolutionaryPathRelinkingResult<TSolution>(
                             bestSolution,

@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
 namespace MetaheuristicsPlatform.Algorithms.TS;
 
@@ -9,14 +9,14 @@ public sealed class FixedTabuTenurePolicy : ITabuTenurePolicy
     /// <param name="tenure">Number of iterations for which the policy registers a restriction.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public FixedTabuTenurePolicy(int tenure)
-    {
+    { // Establish the initial state of FixedTabuTenurePolicy.
         if (tenure <= 0)
         {
             throw new ArgumentOutOfRangeException(nameof(tenure));
         }
 
         Tenure = tenure;
-    }
+    } // Complete FixedTabuTenurePolicy construction after its initialization steps.
 
     /// <summary>Duration of the tabu restriction in iterations.</summary>
     public int Tenure { get; }
@@ -29,7 +29,7 @@ public sealed class FixedTabuTenurePolicy : ITabuTenurePolicy
         in TabuTenureContext context,
         IRandomSource random)
     {
-        ArgumentNullException.ThrowIfNull(random);
+        ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
         return Tenure;
     }
 }

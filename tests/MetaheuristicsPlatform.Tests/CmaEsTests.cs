@@ -1,68 +1,68 @@
-using MetaheuristicsPlatform.Algorithms.CMAES;
-using MetaheuristicsPlatform.Catalog;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.SearchSpaces.Continuous;
-using MetaheuristicsPlatform.Stopping;
-using Xunit;
+using MetaheuristicsPlatform.Algorithms.CMAES; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
+using Xunit; // Use xUnit's test discovery and assertion APIs.
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class CmaEsTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for CmaEsTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void DescriptorUsesCanonicalStableIdAndReference()
-    {
+    { // Set up the input and exercise the contract under test.
         var optimizer =
             new CmaEsOptimizer();
 
         Assert.Equal(
             "cma-es-hansen-ostermeier-2001",
-            optimizer.Descriptor.Id);
+            optimizer.Descriptor.Id); // Read the stable identifier advertised by the implementation.
 
         Assert.Contains(
-            optimizer.Descriptor.References,
+            optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference =>
                 reference.Doi ==
                 "10.1162/106365601750190398");
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void DefaultParametersAreValid()
-    {
+    { // Set up the input and exercise the contract under test.
         new CmaEsParameters().Validate();
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void InvalidParametersAreRejected()
-    {
-        Assert.Throws<ArgumentOutOfRangeException>(
+    { // Set up the input and exercise the contract under test.
+        Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () => new CmaEsParameters
             {
                 PopulationSize = -1
             }.Validate());
 
-        Assert.Throws<ArgumentOutOfRangeException>(
+        Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () => new CmaEsParameters
             {
                 MaximumGenerations = 0
             }.Validate());
 
-        Assert.Throws<ArgumentOutOfRangeException>(
+        Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () => new CmaEsParameters
             {
                 InitialStepSize = 0.0
             }.Validate());
 
-        Assert.Throws<ArgumentOutOfRangeException>(
+        Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () => new CmaEsParameters
             {
                 MinimumCovarianceEigenvalue = 0.0
             }.Validate());
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void CompleteGenerationsUseExactlyLambdaEvaluations()
-    {
+    { // Set up the input and exercise the contract under test.
         var optimizer =
             new CmaEsOptimizer();
 
@@ -76,22 +76,22 @@ public sealed class CmaEsTests
                     MaximumGenerations = 3,
                     InitialStepSize = 1.0
                 },
-                new ArraySolutionCloner<double>(),
-                new NeverStoppingCriterion(),
-                new OptimizationOptions { Seed = 42UL },
-                cancellationToken:
-                    TestContext.Current.CancellationToken);
+                new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
+                new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
+                new OptimizationOptions { Seed = 42UL }, // Control the input random stream so repeated runs can be compared.
+                cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
+                    TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
-        Assert.Equal(24, result.Statistics.Evaluations);
-        Assert.Equal(3, result.Statistics.Iterations);
+        Assert.Equal(24, result.Statistics.Evaluations); // Check the exact objective-call budget consumed by this scenario.
+        Assert.Equal(3, result.Statistics.Iterations); // Check how many iterations the run actually completed.
         Assert.Equal(
             "MaximumCmaEsGenerations",
             result.StopDecision.Criterion);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void EvaluationBudgetStopsInsideGenerationWithoutOvershoot()
-    {
+    { // Set up the input and exercise the contract under test.
         var optimizer =
             new CmaEsOptimizer();
 
@@ -105,52 +105,52 @@ public sealed class CmaEsTests
                     MaximumGenerations = 100,
                     InitialStepSize = 1.0
                 },
-                new ArraySolutionCloner<double>(),
+                new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new MaxEvaluationsStoppingCriterion(5),
-                new OptimizationOptions { Seed = 7UL },
-                cancellationToken:
-                    TestContext.Current.CancellationToken);
+                new OptimizationOptions { Seed = 7UL }, // Control the input random stream so repeated runs can be compared.
+                cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
+                    TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
-        Assert.Equal(5, result.Statistics.Evaluations);
-        Assert.Equal(0, result.Statistics.Iterations);
+        Assert.Equal(5, result.Statistics.Evaluations); // Check the exact objective-call budget consumed by this scenario.
+        Assert.Equal(0, result.Statistics.Iterations); // Check how many iterations the run actually completed.
         Assert.Equal(
             "MaxEvaluations",
             result.StopDecision.Criterion);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
-    public void SameSeedProducesSameResult()
-    {
+    [Fact] // Run this scenario once with its fixed fixture.
+    public void SameSeedProducesSameResult() // Exercise reproducibility when both runs use the same seed.
+    { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> first =
             RunDeterministic();
 
         OptimizationResult<double[]> second =
             RunDeterministic();
 
-        Assert.Equal(first.BestFitness, second.BestFitness);
-        Assert.Equal(first.BestSolution, second.BestSolution);
+        Assert.Equal(first.BestFitness, second.BestFitness); // Check that both runs reach the same best objective value.
+        Assert.Equal(first.BestSolution, second.BestSolution); // Check that both runs retain the same best solution.
         Assert.Equal(
             first.Statistics.Evaluations,
             second.Statistics.Evaluations);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void CanonicalIdIsRegisteredByFactory()
-    {
+    { // Set up the input and exercise the contract under test.
         CmaEsOptimizer created =
             MetaheuristicFactory.Create<CmaEsOptimizer>(
                 MetaheuristicAlgorithmIds.CmaEs);
 
         Assert.NotNull(created);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void InitialMeanMustBelongToBoundedSearchSpace()
-    {
+    { // Set up the input and exercise the contract under test.
         var optimizer =
             new CmaEsOptimizer();
 
-        Assert.Throws<ArgumentOutOfRangeException>(
+        Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () => optimizer.Optimize(
                 CreateSphere(2),
                 new CmaEsParameters
@@ -161,15 +161,15 @@ public sealed class CmaEsTests
                     InitialMean = [100.0, 100.0],
                     InitialStepSize = 1.0
                 },
-                new ArraySolutionCloner<double>(),
-                new NeverStoppingCriterion(),
-                new OptimizationOptions { Seed = 1UL },
-                cancellationToken:
+                new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
+                new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
+                new OptimizationOptions { Seed = 1UL }, // Control the input random stream so repeated runs can be compared.
+                cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                     TestContext.Current.CancellationToken));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
     private static OptimizationResult<double[]> RunDeterministic() =>
-        new CmaEsOptimizer().Optimize(
+        new CmaEsOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
             CreateSphere(5),
             new CmaEsParameters
             {
@@ -178,11 +178,11 @@ public sealed class CmaEsTests
                 MaximumGenerations = 7,
                 InitialStepSize = 1.5
             },
-            new ArraySolutionCloner<double>(),
-            new NeverStoppingCriterion(),
-            new OptimizationOptions { Seed = 123456UL },
-            cancellationToken:
-                TestContext.Current.CancellationToken);
+            new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
+            new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
+            new OptimizationOptions { Seed = 123456UL }, // Control the input random stream so repeated runs can be compared.
+            cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
+                TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
     private static ContinuousOptimizationProblem
         CreateSphere(int dimension) =>
@@ -191,7 +191,7 @@ public sealed class CmaEsTests
                 dimension,
                 -10.0,
                 10.0),
-            OptimizationSense.Minimize,
+            OptimizationSense.Minimize, // Treat lower objective values as preferable.
             Sphere);
 
     private static double Sphere(
@@ -209,12 +209,12 @@ public sealed class CmaEsTests
 
     private sealed class NeverStoppingCriterion :
         IStoppingCriterion
-    {
-        public string Name => "Never";
+    { // Keep scenario setup and checks for NeverStoppingCriterion together.
+        public string Name => "Never"; // Identify the fixture policy that never asks the run to stop.
 
         public StoppingDecision Evaluate(
-            in OptimizationState state,
+            in OptimizationState state, // Read the current run snapshot without modifying it.
             OptimizationSense sense) =>
-            StoppingDecision.Continue(Name);
-    }
-}
+            StoppingDecision.Continue(Name); // Leave the run's termination decision to the other applicable limits.
+    } // End the fixture scope for NeverStoppingCriterion.
+} // End the fixture scope for CmaEsTests.

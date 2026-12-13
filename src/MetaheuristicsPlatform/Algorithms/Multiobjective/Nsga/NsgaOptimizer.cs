@@ -1,9 +1,9 @@
 using MetaheuristicsPlatform.Algorithms.Multiobjective.Advanced;
-using MetaheuristicsPlatform.Catalog;
-using MetaheuristicsPlatform.Classification;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Multiobjective;
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
+using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Multiobjective; // Share the Pareto result and comparison contracts.
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
 namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Nsga;
 
@@ -19,11 +19,11 @@ public sealed class NsgaOptimizer :
             Id = MetaheuristicAlgorithmIds.Nsga,
             Name = "Nondominated Sorting Genetic Algorithm",
             Acronym = "NSGA",
-            SolutionModel = MetaheuristicSolutionModel.Population,
+            SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
             Families = MetaheuristicFamily.Evolutionary,
             Mechanisms = MetaheuristicMechanism.Adaptive,
-            SearchSpaces = SearchSpaceKind.Continuous,
-            IsStochastic = true,
+            SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
+            IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References = new[] { NsgaReferences.SrinivasDeb1994 }
         };
 
@@ -36,12 +36,12 @@ public sealed class NsgaOptimizer :
     public MultiobjectiveOptimizationResult Optimize(
         IContinuousMultiobjectiveOptimizationProblem problem,
         NsgaParameters parameters,
-        OptimizationOptions? options = null,
-        CancellationToken cancellationToken = default)
+        OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
+        CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {
-        ArgumentNullException.ThrowIfNull(problem);
-        ArgumentNullException.ThrowIfNull(parameters);
-        parameters.Validate();
+        ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
+        ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
+        parameters.Validate(); // Reject inconsistent search settings before using them.
 
         IRandomSource random =
             MultiobjectiveToolkit.CreateRandom(
@@ -66,7 +66,7 @@ public sealed class NsgaOptimizer :
              generation < parameters.MaximumGenerations;
              generation++)
         {
-            cancellationToken.ThrowIfCancellationRequested();
+            cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             AssignSharedRankFitness(
                 population,
@@ -147,11 +147,11 @@ public sealed class NsgaOptimizer :
             List<MoCandidate> front = fronts[rank];
 
             foreach (MoCandidate candidate in front)
-            {
+            { // Handle the current candidate from the input sequence.
                 double nicheCount = 0.0;
 
                 foreach (MoCandidate other in front)
-                {
+                { // Handle the current other from the input sequence.
                     double distance =
                         MultiobjectiveAdvancedToolkit.ObjectiveDistance(
                             candidate,
@@ -165,7 +165,7 @@ public sealed class NsgaOptimizer :
                             Math.Pow(
                                 distance / radius,
                                 alpha);
-                }
+                } // Finish the current other before advancing the sequence.
 
                 double raw =
                     Math.Max(
@@ -177,7 +177,7 @@ public sealed class NsgaOptimizer :
                     Math.Max(
                         nicheCount,
                         1e-12);
-            }
+            } // Finish the current candidate before advancing the sequence.
         }
     }
 }

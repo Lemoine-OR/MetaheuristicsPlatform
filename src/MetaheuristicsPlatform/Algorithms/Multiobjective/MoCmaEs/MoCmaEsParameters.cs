@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Parameters;
+using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 namespace MetaheuristicsPlatform.Algorithms.Multiobjective.MoCmaEs;
 /// <summary>Defines the settings passed to the Mo Cma Es implementation.</summary>
 public sealed class MoCmaEsParameters : IMetaheuristicParameters
@@ -21,12 +21,12 @@ public sealed class MoCmaEsParameters : IMetaheuristicParameters
     public double StepSizeDamping { get; init; } = 1.0;
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
-    {
+    { // Check the preconditions handled by Validate.
         if (PopulationSize < 4) throw new ArgumentOutOfRangeException(nameof(PopulationSize));
         if (MaximumGenerations <= 0) throw new ArgumentOutOfRangeException(nameof(MaximumGenerations));
         if (!double.IsFinite(InitialStepSizeFraction) || InitialStepSizeFraction <= 0) throw new ArgumentOutOfRangeException(nameof(InitialStepSizeFraction));
         if (!double.IsFinite(CovarianceLearningRate) || CovarianceLearningRate <= 0 || CovarianceLearningRate >= 1) throw new ArgumentOutOfRangeException(nameof(CovarianceLearningRate));
         if (!double.IsFinite(SuccessTarget) || SuccessTarget <= 0 || SuccessTarget >= 1) throw new ArgumentOutOfRangeException(nameof(SuccessTarget));
         if (!double.IsFinite(StepSizeDamping) || StepSizeDamping <= 0) throw new ArgumentOutOfRangeException(nameof(StepSizeDamping));
-    }
+    } // Return normally once the applicable validation checks have passed.
 }

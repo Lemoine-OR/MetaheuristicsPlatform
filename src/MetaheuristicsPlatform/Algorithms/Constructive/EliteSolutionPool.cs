@@ -1,5 +1,5 @@
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
 namespace MetaheuristicsPlatform.Algorithms.Constructive;
 
@@ -24,7 +24,7 @@ public sealed class EliteSolutionPool<TSolution>
         IPathRelinkingDistance<TSolution> distance,
         IOptimizationProblem<TSolution> problem,
         ISolutionCloner<TSolution> solutionCloner)
-    {
+    { // Establish the initial state of EliteSolutionPool.
         if (capacity <= 0)
         {
             throw new ArgumentOutOfRangeException(nameof(capacity));
@@ -45,7 +45,7 @@ public sealed class EliteSolutionPool<TSolution>
         _minimumDistance = minimumDistance;
         _solutions = new TSolution[capacity];
         _fitness = new double[capacity];
-    }
+    } // Complete EliteSolutionPool construction after its initialization steps.
 
     /// <summary>Number of entries the storage can hold.</summary>
     public int Capacity => _solutions.Length;
@@ -279,7 +279,7 @@ public sealed class EliteSolutionPool<TSolution>
         out TSolution guidingSolution,
         out double guidingFitness)
     {
-        ArgumentNullException.ThrowIfNull(random);
+        ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         int eligible = 0;
         int selectedIndex = -1;
@@ -439,12 +439,12 @@ public sealed class EliteSolutionPool<TSolution>
 
     private static void ValidateFitness(
         double fitness)
-    {
+    { // Check the preconditions handled by ValidateFitness.
         if (double.IsNaN(fitness))
         {
             throw new ArgumentOutOfRangeException(nameof(fitness));
         }
-    }
+    } // Return normally once the applicable validation checks have passed.
 
     private int GetValidatedDistance(
         in TSolution first,

@@ -1,20 +1,20 @@
-using BenchmarkDotNet.Attributes;
-using MetaheuristicsPlatform.Algorithms.Neighborhood;
-using MetaheuristicsPlatform.Core;
+using BenchmarkDotNet.Attributes; // Expose benchmark lifecycle and measurement metadata to the runner.
+using MetaheuristicsPlatform.Algorithms.Neighborhood; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Neighborhoods;
-using MetaheuristicsPlatform.Random;
-using MetaheuristicsPlatform.Stopping;
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 using MetaheuristicsPlatform.Trajectory.Moves;
 
-namespace MetaheuristicsPlatform.Benchmarks;
+namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate from the library's API.
 
 /// <summary>
 /// Composed local search on a bounded landscape with multiple basins.
 /// End-to-end cases include the optimizer, stopping and ownership used by production runs.
 /// </summary>
-[MemoryDiagnoser]
+[MemoryDiagnoser] // Record allocations alongside elapsed time to characterize the workload.
 public class MissingLocalSearchBenchmarks
-{
+{ // Keep scenario setup and checks for MissingLocalSearchBenchmarks together.
     private const int BasinWidth = 32;
     private static readonly ImmutableSolutionCloner<int> Cloner = new();
     private static readonly OptimizationOptions Options = new() { Seed = 123456UL };
@@ -32,9 +32,9 @@ public class MissingLocalSearchBenchmarks
     [Params(256, 4096)]
     public int Capacity { get; set; }
 
-    [GlobalSetup]
+    [GlobalSetup] // Prepare fixture state outside the timed benchmark iterations.
     public void Setup()
-    {
+    { // Prepare reusable inputs outside the timed benchmark iterations.
         _problem = new MultiBasinProblem(Capacity * 3 / 4);
         _bounds = new BoundedMoves(Capacity);
         _starts = new DelegateNeighborhoodSearchInitialSolutionGenerator<int>(
@@ -54,7 +54,7 @@ public class MissingLocalSearchBenchmarks
             new BoundedShake(BasinWidth, Capacity),
             new BoundedShake(BasinWidth * 4, Capacity)
         ];
-    }
+    } // Leave the timed benchmark with its prepared inputs.
 
     [Benchmark(Description = "local-search-best-improvement")]
     public OptimizationResult<int> BestImprovement() =>
@@ -126,7 +126,7 @@ public class MissingLocalSearchBenchmarks
             }, Cloner, Budget, Options);
 
     private sealed class MultiBasinProblem(int target) : IOptimizationProblem<int>
-    {
+    { // Keep scenario setup and checks for MultiBasinProblem together.
         public OptimizationSense Sense => OptimizationSense.Minimize;
 
         public double Evaluate(int solution)
@@ -136,15 +136,15 @@ public class MissingLocalSearchBenchmarks
             int distanceToBasin = Math.Min(phase, BasinWidth - phase);
             return 16 * distanceToBasin * distanceToBasin + Math.Abs(solution - target);
         }
-    }
+    } // End the fixture scope for MultiBasinProblem.
 
     private sealed class StepNeighborhood(int step) : IEnumeratedNeighborhood<int, int, StepEnumerator>
-    {
+    { // Keep scenario setup and checks for StepNeighborhood together.
         public StepEnumerator GetEnumerator(in int solution) => new(step);
-    }
+    } // End the fixture scope for StepNeighborhood.
 
     private struct StepEnumerator(int step) : INeighborhoodEnumerator<int>
-    {
+    { // Keep scenario setup and checks for StepEnumerator together.
         private int _index;
 
         public bool MoveNext(out int move)
@@ -158,41 +158,41 @@ public class MissingLocalSearchBenchmarks
 
             return false;
         }
-    }
+    } // End the fixture scope for StepEnumerator.
 
     private sealed class StepOperator : IReversibleMoveOperator<int, int, int>
-    {
+    { // Keep scenario setup and checks for StepOperator together.
         public int CaptureUndo(in int solution, in int move) => solution;
         public void Apply(ref int solution, in int move) => solution += move;
         public void Undo(ref int solution, in int move, in int undo) => solution = undo;
-    }
+    } // End the fixture scope for StepOperator.
 
     private sealed class BoundedMoves(int capacity) : IMoveApplicability<int, int>
-    {
+    { // Keep scenario setup and checks for BoundedMoves together.
         public bool IsApplicable(in int solution, in int move) => (uint)(solution + move) < capacity;
-    }
+    } // End the fixture scope for BoundedMoves.
 
     private sealed class BoundedShake(int radius, int capacity) : ISolutionPerturbation<int>
-    {
+    { // Keep scenario setup and checks for BoundedShake together.
         public void Perturb(ref int solution, IOptimizationProblem<int> problem, IRandomSource random) =>
             solution = Math.Clamp(solution + random.NextInt32(-radius, radius + 1), 0, capacity - 1);
-    }
+    } // End the fixture scope for BoundedShake.
 
     private sealed class AbsoluteDistance : ISolutionDistance<int>
-    {
+    { // Keep scenario setup and checks for AbsoluteDistance together.
         public double Distance(in int first, in int second) => Math.Abs(first - second);
-    }
+    } // End the fixture scope for AbsoluteDistance.
 
     private sealed class LocationFeatureModel(MultiBasinProblem problem) :
         IGuidedLocalSearchFeatureModel<int, int, FeatureEnumerator>
-    {
+    { // Keep scenario setup and checks for LocationFeatureModel together.
         public FeatureEnumerator GetEnumerator(in int solution) => new(solution);
 
         public double GetFeatureCost(in int solution, in int feature) => 1.0 + problem.Evaluate(feature);
-    }
+    } // End the fixture scope for LocationFeatureModel.
 
     private struct FeatureEnumerator(int location) : IGuidedLocalSearchFeatureEnumerator<int>
-    {
+    { // Keep scenario setup and checks for FeatureEnumerator together.
         private bool _emitted;
 
         public bool MoveNext(out int feature)
@@ -206,5 +206,5 @@ public class MissingLocalSearchBenchmarks
             _emitted = true;
             return true;
         }
-    }
-}
+    } // End the fixture scope for FeatureEnumerator.
+} // End the fixture scope for MissingLocalSearchBenchmarks.

@@ -1,5 +1,5 @@
 using MetaheuristicsPlatform.Graphs;
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
 namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies;
 
@@ -22,7 +22,7 @@ public sealed class WattsStrogatzSmallWorldTopology : IPsoTopology
         int neighborhoodSize = 4,
         double rewiringProbability = 0.1,
         bool includeSelf = true)
-    {
+    { // Establish the initial state of WattsStrogatzSmallWorldTopology.
         if (neighborhoodSize <= 0 || (neighborhoodSize & 1) != 0)
         {
             throw new ArgumentOutOfRangeException(
@@ -38,7 +38,7 @@ public sealed class WattsStrogatzSmallWorldTopology : IPsoTopology
         NeighborhoodSize = neighborhoodSize;
         RewiringProbability = rewiringProbability;
         IncludeSelf = includeSelf;
-    }
+    } // Complete WattsStrogatzSmallWorldTopology construction after its initialization steps.
 
     /// <summary>Configured number of entries considered in the neighborhood.</summary>
     public int NeighborhoodSize { get; }
@@ -64,7 +64,7 @@ public sealed class WattsStrogatzSmallWorldTopology : IPsoTopology
         IRandomSource random)
     {
         ArgumentNullException.ThrowIfNull(context);
-        ArgumentNullException.ThrowIfNull(random);
+        ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         int n = context.SwarmSize;
 
@@ -129,14 +129,14 @@ public sealed class WattsStrogatzSmallWorldTopology : IPsoTopology
 
         var builder = new UndirectedGraphBuilder(n);
         foreach (ulong encoded in edges)
-        {
+        { // Handle the current encoded from the input sequence.
             UndirectedGraphBuilder.Decode(
                 encoded,
                 out int first,
                 out int second);
 
             builder.AddEdge(first, second);
-        }
+        } // Finish the current encoded before advancing the sequence.
 
         PsoTopologyUtilities.AddOptionalSelfLoops(builder, IncludeSelf);
         return builder.Build();

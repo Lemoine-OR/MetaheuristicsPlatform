@@ -1,5 +1,5 @@
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
 namespace MetaheuristicsPlatform.Algorithms.GeneticAlgorithm;
 
@@ -25,7 +25,7 @@ public sealed class BoundedSimulatedBinaryGeneticCrossoverMethod :
         IReadOnlyList<double> upperBounds,
         double distributionIndex = 20.0,
         double perVariableCrossoverProbability = 0.5)
-    {
+    { // Establish the initial state of BoundedSimulatedBinaryGeneticCrossoverMethod.
         ArgumentNullException.ThrowIfNull(lowerBounds);
         ArgumentNullException.ThrowIfNull(upperBounds);
 
@@ -65,7 +65,7 @@ public sealed class BoundedSimulatedBinaryGeneticCrossoverMethod :
         DistributionIndex = distributionIndex;
         PerVariableCrossoverProbability =
             perVariableCrossoverProbability;
-    }
+    } // Complete BoundedSimulatedBinaryGeneticCrossoverMethod construction after its initialization steps.
 
     /// <summary>Index governing the spread of the variation distribution.</summary>
     public double DistributionIndex { get; }
@@ -86,7 +86,7 @@ public sealed class BoundedSimulatedBinaryGeneticCrossoverMethod :
     {
         ArgumentNullException.ThrowIfNull(firstParent);
         ArgumentNullException.ThrowIfNull(secondParent);
-        ArgumentNullException.ThrowIfNull(random);
+        ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         if (firstParent.Length != secondParent.Length ||
             firstParent.Length != _lowerBounds.Length)
@@ -171,7 +171,7 @@ public sealed class BoundedSimulatedBinaryGeneticCrossoverMethod :
                 secondChild[index] = childLow;
             }
             else
-            {
+            { // Handle the complementary case after the preceding condition failed.
                 firstChild[index] = childLow;
                 secondChild[index] = childHigh;
             }
@@ -182,7 +182,7 @@ public sealed class BoundedSimulatedBinaryGeneticCrossoverMethod :
 
     private void ValidateInsideBounds(
         IReadOnlyList<double> values)
-    {
+    { // Check the preconditions handled by ValidateInsideBounds.
         for (int index = 0;
              index < values.Count;
              index++)
@@ -198,5 +198,5 @@ public sealed class BoundedSimulatedBinaryGeneticCrossoverMethod :
                     "SBX requires finite parents inside the configured bounds.");
             }
         }
-    }
+    } // Return normally once the applicable validation checks have passed.
 }

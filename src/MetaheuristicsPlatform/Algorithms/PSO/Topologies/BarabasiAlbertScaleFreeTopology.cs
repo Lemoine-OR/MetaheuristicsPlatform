@@ -1,5 +1,5 @@
 using MetaheuristicsPlatform.Graphs;
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
 namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies;
 
@@ -22,7 +22,7 @@ public sealed class BarabasiAlbertScaleFreeTopology : IPsoTopology
         int initialCliqueSize = 3,
         int edgesPerNewNode = 2,
         bool includeSelf = true)
-    {
+    { // Establish the initial state of BarabasiAlbertScaleFreeTopology.
         if (initialCliqueSize < 2)
         {
             throw new ArgumentOutOfRangeException(nameof(initialCliqueSize));
@@ -37,7 +37,7 @@ public sealed class BarabasiAlbertScaleFreeTopology : IPsoTopology
         InitialCliqueSize = initialCliqueSize;
         EdgesPerNewNode = edgesPerNewNode;
         IncludeSelf = includeSelf;
-    }
+    } // Complete BarabasiAlbertScaleFreeTopology construction after its initialization steps.
 
     /// <summary>The number of particles in the initial fully connected group.</summary>
     public int InitialCliqueSize { get; }
@@ -63,7 +63,7 @@ public sealed class BarabasiAlbertScaleFreeTopology : IPsoTopology
         IRandomSource random)
     {
         ArgumentNullException.ThrowIfNull(context);
-        ArgumentNullException.ThrowIfNull(random);
+        ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         int n = context.SwarmSize;
 
@@ -103,11 +103,11 @@ public sealed class BarabasiAlbertScaleFreeTopology : IPsoTopology
             }
 
             foreach (int target in selected)
-            {
+            { // Handle the current target from the input sequence.
                 builder.AddEdge(node, target);
                 degrees[node]++;
                 degrees[target]++;
-            }
+            } // Finish the current target before advancing the sequence.
         }
 
         PsoTopologyUtilities.AddOptionalSelfLoops(builder, IncludeSelf);

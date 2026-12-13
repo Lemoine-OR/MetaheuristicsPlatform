@@ -1,19 +1,19 @@
-using MetaheuristicsPlatform.Algorithms.PSO;
-using MetaheuristicsPlatform.Algorithms.PSO.Dynamics;
-using MetaheuristicsPlatform.Algorithms.PSO.Execution;
-using MetaheuristicsPlatform.Algorithms.PSO.Social;
-using MetaheuristicsPlatform.Algorithms.PSO.Topologies;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.SearchSpaces.Continuous;
-using MetaheuristicsPlatform.Stopping;
+using MetaheuristicsPlatform.Algorithms.PSO; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Algorithms.PSO.Dynamics; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Algorithms.PSO.Execution; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Algorithms.PSO.Social; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Algorithms.PSO.Topologies; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class PsoImplicitFullyConnectedTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for PsoImplicitFullyConnectedTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void GraphlessSocialContext_RejectsExplicitGraphAccess()
-    {
+    { // Set up the input and exercise the contract under test.
         var context =
             new PsoSocialContext(
                 new double[8],
@@ -27,11 +27,11 @@ public sealed class PsoImplicitFullyConnectedTests
 
         Assert.Throws<InvalidOperationException>(
             () => _ = context.Graph);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void FullyConnectedCanonical_SequentialAndParallelRemainEquivalent()
-    {
+    { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> sequential =
             Run(PsoExecutionMode.Sequential);
 
@@ -45,7 +45,7 @@ public sealed class PsoImplicitFullyConnectedTests
         Assert.Equal(
             sequential.BestSolution,
             parallel.BestSolution);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
     private static OptimizationResult<double[]> Run(
         PsoExecutionMode mode)
@@ -56,7 +56,7 @@ public sealed class PsoImplicitFullyConnectedTests
                     16,
                     -5.12,
                     5.12),
-                OptimizationSense.Minimize,
+                OptimizationSense.Minimize, // Treat lower objective values as preferable.
                 static position =>
                 {
                     double sum = 0.0;
@@ -96,13 +96,13 @@ public sealed class PsoImplicitFullyConnectedTests
                         MinimumParallelWork = 0
                     }
             },
-            new ArraySolutionCloner<double>(),
+            new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
             new MaxIterationsStoppingCriterion(15),
             new OptimizationOptions
             {
                 Seed = 20260814UL
             },
-            cancellationToken:
-                TestContext.Current.CancellationToken);
+            cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
+                TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
     }
-}
+} // End the fixture scope for PsoImplicitFullyConnectedTests.

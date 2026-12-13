@@ -25,7 +25,7 @@ public sealed class PsoExecutionOptions
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
-    {
+    { // Check the preconditions handled by Validate.
         if (MaxDegreeOfParallelism == 0 ||
             MaxDegreeOfParallelism < -1)
         {
@@ -44,7 +44,7 @@ public sealed class PsoExecutionOptions
             throw new ArgumentOutOfRangeException(
                 nameof(RangesPerWorker));
         }
-    }
+    } // Return normally once the applicable validation checks have passed.
 
     /// <summary>Decides whether to dispatch the iteration concurrently under the execution policy.</summary>
     /// <param name="particleCount">The number of particles in the swarm.</param>

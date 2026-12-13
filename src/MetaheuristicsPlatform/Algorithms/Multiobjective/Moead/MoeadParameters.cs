@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Parameters;
+using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Moead;
 /// <summary>Defines the settings passed to the Moead implementation.</summary>
 public sealed class MoeadParameters : IMetaheuristicParameters
@@ -15,11 +15,11 @@ public sealed class MoeadParameters : IMetaheuristicParameters
     public double CrossoverProbability { get; init; } = 1.0; // Supply the probability used by the recombination decision.
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
-    {
+    { // Check the preconditions handled by Validate.
         if (PopulationSize < 5) throw new ArgumentOutOfRangeException(nameof(PopulationSize));
         if (MaximumGenerations <= 0) throw new ArgumentOutOfRangeException(nameof(MaximumGenerations));
         if (NeighborhoodSize < 3 || NeighborhoodSize > PopulationSize) throw new ArgumentOutOfRangeException(nameof(NeighborhoodSize));
         if (!double.IsFinite(DifferentialWeight) || DifferentialWeight <= 0 || DifferentialWeight > 2) throw new ArgumentOutOfRangeException(nameof(DifferentialWeight));
         if (!double.IsFinite(CrossoverProbability) || CrossoverProbability < 0 || CrossoverProbability > 1) throw new ArgumentOutOfRangeException(nameof(CrossoverProbability));
-    }
+    } // Return normally once the applicable validation checks have passed.
 }

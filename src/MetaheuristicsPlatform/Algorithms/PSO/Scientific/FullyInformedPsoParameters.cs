@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Parameters;
+using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
 namespace MetaheuristicsPlatform.Algorithms.PSO.Scientific;
 
@@ -20,7 +20,7 @@ public sealed class FullyInformedPsoParameters : IMetaheuristicParameters
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
-    {
+    { // Check the preconditions handled by Validate.
         if (SwarmSize <= 1) throw new ArgumentOutOfRangeException(nameof(SwarmSize));
         if (MaximumIterations <= 0) throw new ArgumentOutOfRangeException(nameof(MaximumIterations));
         if (!double.IsFinite(TotalAccelerationCoefficient) || TotalAccelerationCoefficient <= 4.0)
@@ -29,5 +29,5 @@ public sealed class FullyInformedPsoParameters : IMetaheuristicParameters
             throw new ArgumentOutOfRangeException(nameof(Kappa));
         if (!double.IsFinite(InitialVelocityRangeFraction) || InitialVelocityRangeFraction < 0.0)
             throw new ArgumentOutOfRangeException(nameof(InitialVelocityRangeFraction));
-    }
+    } // Return normally once the applicable validation checks have passed.
 }

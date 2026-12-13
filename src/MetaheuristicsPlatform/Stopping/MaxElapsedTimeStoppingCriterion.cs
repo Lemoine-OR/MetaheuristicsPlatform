@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Core;
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 
 namespace MetaheuristicsPlatform.Stopping;
 
@@ -9,14 +9,14 @@ public sealed class MaxElapsedTimeStoppingCriterion : IStoppingCriterion
     /// <param name="maxElapsed">Positive wall-clock duration to allow.</param>
     /// <exception cref="ArgumentOutOfRangeException">The duration is zero or negative.</exception>
     public MaxElapsedTimeStoppingCriterion(TimeSpan maxElapsed)
-    {
+    { // Establish the initial state of MaxElapsedTimeStoppingCriterion.
         if (maxElapsed <= TimeSpan.Zero)
         {
             throw new ArgumentOutOfRangeException(nameof(maxElapsed));
         }
 
         MaxElapsed = maxElapsed;
-    }
+    } // Complete MaxElapsedTimeStoppingCriterion construction after its initialization steps.
 
     /// <summary>Gets the inclusive elapsed-time limit.</summary>
     public TimeSpan MaxElapsed { get; }

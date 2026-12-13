@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Parameters;
+using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
 namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.FrrmabHyperHeuristic;
 
@@ -20,7 +20,7 @@ public sealed class FrrmabHyperHeuristicParameters : IMetaheuristicParameters
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
-    {
+    { // Check the preconditions handled by Validate.
         if (MaximumIterations <= 0)
             throw new ArgumentOutOfRangeException(nameof(MaximumIterations));
 
@@ -35,5 +35,5 @@ public sealed class FrrmabHyperHeuristicParameters : IMetaheuristicParameters
 
         if (SlidingWindow <= 0) throw new ArgumentOutOfRangeException(nameof(SlidingWindow));
         if (!double.IsFinite(Decay) || Decay <= 0.0 || Decay > 1.0) throw new ArgumentOutOfRangeException(nameof(Decay));
-    }
+    } // Return normally once the applicable validation checks have passed.
 }

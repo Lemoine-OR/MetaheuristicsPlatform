@@ -24,7 +24,7 @@ public sealed class ExpirationTabuMemory<TAttribute> :
     public ExpirationTabuMemory(
         int initialCapacity = 128,
         IEqualityComparer<TAttribute>? comparer = null)
-    {
+    { // Establish the initial state of ExpirationTabuMemory.
         if (initialCapacity < 0)
         {
             throw new ArgumentOutOfRangeException(nameof(initialCapacity));
@@ -32,7 +32,7 @@ public sealed class ExpirationTabuMemory<TAttribute> :
 
         _tabuUntil = new Dictionary<TAttribute, long>(initialCapacity, comparer);
         _expirations = new PriorityQueue<ExpirationEntry, long>(initialCapacity);
-    }
+    } // Complete ExpirationTabuMemory construction after its initialization steps.
 
     /// <summary>Gets the number of attributes currently retained in memory.</summary>
     public int Count => _tabuUntil.Count;
@@ -101,10 +101,10 @@ public sealed class ExpirationTabuMemory<TAttribute> :
         public ExpirationEntry(
             TAttribute attribute,
             long tabuUntilIteration)
-        {
+        { // Establish the initial state of ExpirationEntry.
             Attribute = attribute;
             TabuUntilIteration = tabuUntilIteration;
-        }
+        } // Complete ExpirationEntry construction after its initialization steps.
 
         public TAttribute Attribute { get; }
         public long TabuUntilIteration { get; }

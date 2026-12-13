@@ -1,14 +1,14 @@
-using BenchmarkDotNet.Attributes;
-using MetaheuristicsPlatform.Algorithms.Multiobjective.SmsEmoa;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Multiobjective;
-using MetaheuristicsPlatform.SearchSpaces.Continuous;
+using BenchmarkDotNet.Attributes; // Expose benchmark lifecycle and measurement metadata to the runner.
+using MetaheuristicsPlatform.Algorithms.Multiobjective.SmsEmoa; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Multiobjective; // Share the Pareto result and comparison contracts.
+using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
 
-namespace MetaheuristicsPlatform.Benchmarks;
+namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate from the library's API.
 
-[MemoryDiagnoser]
+[MemoryDiagnoser] // Record allocations alongside elapsed time to characterize the workload.
 public class SmsEmoaBenchmarks
-{
+{ // Keep scenario setup and checks for SmsEmoaBenchmarks together.
     private readonly ContinuousMultiobjectiveOptimizationProblem _problem =
         new(
             BoundedContinuousSearchSpace.Uniform(6, 0.0, 1.0),
@@ -22,14 +22,14 @@ public class SmsEmoaBenchmarks
                 f[1] = g * (1.0 - Math.Sqrt(x[0] / g));
             });
 
-    [Benchmark]
+    [Benchmark] // Include this operation in the benchmark workload.
     public int Optimize()
     {
         return new SmsEmoaOptimizer()
             .Optimize(
                 _problem,
-                new SmsEmoaParameters { MaximumIterations = 20 },
+                new SmsEmoaParameters { MaximumIterations = 20 }, // Bound the search effort so the fixture exercises a small, known run.
                 new OptimizationOptions { Seed = 123456UL })
             .ParetoFront.Count;
     }
-}
+} // End the fixture scope for SmsEmoaBenchmarks.

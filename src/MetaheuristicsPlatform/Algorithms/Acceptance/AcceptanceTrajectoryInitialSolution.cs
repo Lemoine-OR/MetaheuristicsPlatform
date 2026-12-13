@@ -1,5 +1,5 @@
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
 namespace MetaheuristicsPlatform.Algorithms.Acceptance;
 
@@ -24,9 +24,9 @@ public sealed class DelegateAcceptanceTrajectoryInitialSolutionGenerator<TSoluti
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public DelegateAcceptanceTrajectoryInitialSolutionGenerator(
         Func<IOptimizationProblem<TSolution>, IRandomSource, TSolution> factory)
-    {
+    { // Establish the initial state of DelegateAcceptanceTrajectoryInitialSolutionGenerator.
         _factory = factory ?? throw new ArgumentNullException(nameof(factory));
-    }
+    } // Complete DelegateAcceptanceTrajectoryInitialSolutionGenerator construction after its initialization steps.
 
     /// <summary>Produces a starting solution for the supplied problem.</summary>
     /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
@@ -34,8 +34,8 @@ public sealed class DelegateAcceptanceTrajectoryInitialSolutionGenerator<TSoluti
     /// <returns>The starting solution.</returns>
     public TSolution Create(IOptimizationProblem<TSolution> problem, IRandomSource random)
     {
-        ArgumentNullException.ThrowIfNull(problem);
-        ArgumentNullException.ThrowIfNull(random);
+        ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
+        ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
         return _factory(problem, random);
     }
 }

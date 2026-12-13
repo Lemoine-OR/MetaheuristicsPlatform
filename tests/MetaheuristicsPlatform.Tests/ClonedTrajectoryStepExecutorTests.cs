@@ -1,16 +1,16 @@
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 using MetaheuristicsPlatform.Trajectory;
 using MetaheuristicsPlatform.Trajectory.Acceptance;
 using MetaheuristicsPlatform.Trajectory.Moves;
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class ClonedTrajectoryStepExecutorTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for ClonedTrajectoryStepExecutorTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void DeltaRejectedMoveDoesNotClone()
-    {
+    { // Set up the input and exercise the contract under test.
         int cloneCount = 0;
 
         var executor =
@@ -46,9 +46,9 @@ public sealed class ClonedTrajectoryStepExecutorTests
                 bestObjective: 10.0,
                 in move,
                 iteration: 1,
-                OptimizationSense.Minimize,
+                OptimizationSense.Minimize, // Treat lower objective values as preferable.
                 random,
-                TestContext.Current.CancellationToken);
+                TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         Assert.False(
             result.Accepted);
@@ -60,11 +60,11 @@ public sealed class ClonedTrajectoryStepExecutorTests
         Assert.Equal(
             10,
             solution.Value);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void AcceptedMoveReplacesValueTypeSolution()
-    {
+    { // Set up the input and exercise the contract under test.
         var executor =
             new ClonedTrajectoryStepExecutor<
                 IntSolution,
@@ -94,9 +94,9 @@ public sealed class ClonedTrajectoryStepExecutorTests
                 bestObjective: 10.0,
                 in move,
                 iteration: 1,
-                OptimizationSense.Minimize,
+                OptimizationSense.Minimize, // Treat lower objective values as preferable.
                 random,
-                TestContext.Current.CancellationToken);
+                TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         Assert.True(
             result.Accepted);
@@ -104,7 +104,7 @@ public sealed class ClonedTrajectoryStepExecutorTests
         Assert.Equal(
             8,
             solution.Value);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
     private static IRandomSource CreateRandom() =>
         Xoshiro256StarStarRandomSourceFactory
@@ -121,7 +121,7 @@ public sealed class ClonedTrajectoryStepExecutorTests
         IMoveOperator<
             IntSolution,
             AddMove>
-    {
+    { // Keep scenario setup and checks for AddMoveOperator together.
         public void Apply(
             ref IntSolution solution,
             in AddMove move)
@@ -131,13 +131,13 @@ public sealed class ClonedTrajectoryStepExecutorTests
                     solution.Value +
                     move.Delta);
         }
-    }
+    } // End the fixture scope for AddMoveOperator.
 
     private sealed class AddMoveDeltaEvaluator :
         IMoveObjectiveDeltaEvaluator<
             IntSolution,
             AddMove>
-    {
+    { // Keep scenario setup and checks for AddMoveDeltaEvaluator together.
         public bool TryEvaluateCandidateObjective(
             in IntSolution solution,
             double currentObjective,
@@ -150,5 +150,5 @@ public sealed class ClonedTrajectoryStepExecutorTests
 
             return true;
         }
-    }
-}
+    } // End the fixture scope for AddMoveDeltaEvaluator.
+} // End the fixture scope for ClonedTrajectoryStepExecutorTests.

@@ -14,7 +14,7 @@ public static class DeRangeExecutor
         int dimension,
         DeExecutionOptions options,
         DeRangeAction action,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {
         if (populationSize <= 0)
         {
@@ -35,7 +35,7 @@ public static class DeRangeExecutor
                 populationSize,
                 dimension))
         {
-            cancellationToken.ThrowIfCancellationRequested();
+            cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
             action(0, populationSize);
             return;
         }

@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Parameters;
+using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
 namespace MetaheuristicsPlatform.Algorithms.Matheuristics.DINS;
 
@@ -15,12 +15,12 @@ public sealed class DinsMatheuristicParameters : IMetaheuristicParameters
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
-    {
+    { // Check the preconditions handled by Validate.
         if (MaximumIterations <= 0)
             throw new ArgumentOutOfRangeException(nameof(MaximumIterations));
         if (!double.IsFinite(AgreementTolerance) || AgreementTolerance < 0.0)
             throw new ArgumentOutOfRangeException(nameof(AgreementTolerance));
         if (NodeLimit <= 0)
             throw new ArgumentOutOfRangeException(nameof(NodeLimit));
-    }
+    } // Return normally once the applicable validation checks have passed.
 }

@@ -1,8 +1,8 @@
-using MetaheuristicsPlatform.Callbacks;
-using MetaheuristicsPlatform.Catalog;
-using MetaheuristicsPlatform.Classification;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Stopping;
+using MetaheuristicsPlatform.Callbacks; // Use the shared hooks for recording optimization progress.
+using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
+using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
 namespace MetaheuristicsPlatform.Algorithms.AntColony;
 
@@ -43,7 +43,7 @@ public sealed class AntSystemOptimizer<
             TEnumerator> constructionModel,
         IAntSystemDepositPolicy<TSolution> depositPolicy,
         IEqualityComparer<TPheromoneKey>? pheromoneKeyComparer = null)
-    {
+    { // Establish the initial state of AntSystemOptimizer.
         _construction =
             new AntSystemConstructionEngine<
                 TSolution,
@@ -58,7 +58,7 @@ public sealed class AntSystemOptimizer<
             throw new ArgumentNullException(nameof(depositPolicy));
 
         _pheromoneKeyComparer = pheromoneKeyComparer;
-    }
+    } // Complete AntSystemOptimizer construction after its initialization steps.
 
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
@@ -66,7 +66,7 @@ public sealed class AntSystemOptimizer<
         Id = MetaheuristicAlgorithmIds.AntSystem,
         Name = "Ant System - Dorigo-Maniezzo-Colorni",
         Acronym = "AS",
-        SolutionModel = MetaheuristicSolutionModel.Population,
+        SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
         Families =
             MetaheuristicFamily.SwarmIntelligence |
             MetaheuristicFamily.Constructive,
@@ -80,7 +80,7 @@ public sealed class AntSystemOptimizer<
             SearchSpaceKind.Permutation |
             SearchSpaceKind.Combinatorial |
             SearchSpaceKind.Mixed,
-        IsStochastic = true,
+        IsStochastic = true, // Indicate that the algorithm consumes a random stream.
         References =
         [
             AntSystemReferences.DorigoManiezzoColorni1996
@@ -104,17 +104,17 @@ public sealed class AntSystemOptimizer<
         IOptimizationProblem<TSolution> problem,
         AntSystemParameters parameters,
         ISolutionCloner<TSolution> solutionCloner,
-        IStoppingCriterion stoppingCriterion,
-        OptimizationOptions? options = null,
+        IStoppingCriterion stoppingCriterion, // Receive the policy that decides when to stop at a checkpoint.
+        OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         IOptimizationCallback<TSolution>? callback = null,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {
-        ArgumentNullException.ThrowIfNull(problem);
-        ArgumentNullException.ThrowIfNull(parameters);
-        ArgumentNullException.ThrowIfNull(solutionCloner);
-        ArgumentNullException.ThrowIfNull(stoppingCriterion);
+        ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
+        ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
+        ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
+        ArgumentNullException.ThrowIfNull(stoppingCriterion); // Require the policy that controls termination at search checkpoints.
 
-        parameters.Validate();
+        parameters.Validate(); // Reject inconsistent search settings before using them.
 
         var context =
             new OptimizationContext<TSolution>(
@@ -154,7 +154,7 @@ public sealed class AntSystemOptimizer<
              iteration <= parameters.MaximumIterations;
              iteration++)
         {
-            cancellationToken.ThrowIfCancellationRequested();
+            cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             var colony =
                 new List<CompletedAnt>(
@@ -166,7 +166,7 @@ public sealed class AntSystemOptimizer<
                  ant < parameters.AntCount;
                  ant++)
             {
-                cancellationToken.ThrowIfCancellationRequested();
+                cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
                 AntColonyConstructionResult<TSolution, TPheromoneKey> construction =
                     _construction.Construct(
@@ -226,9 +226,9 @@ public sealed class AntSystemOptimizer<
                 StoppingDecision stop =
                     context.EvaluateStopping(state);
 
-                if (stop.ShouldStop)
+                if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
                 {
-                    return context.Complete(stop, state);
+                    return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
                 }
             }
 
@@ -257,10 +257,10 @@ public sealed class AntSystemOptimizer<
                 }
 
                 foreach (TPheromoneKey key in completed.PheromoneKeys)
-                {
+                { // Handle the current key from the input sequence.
                     pheromones.Deposit(key, deposit);
                     depositApplications++;
-                }
+                } // Finish the current key before advancing the sequence.
             }
 
             state =
@@ -287,7 +287,7 @@ public sealed class AntSystemOptimizer<
             }
         }
 
-        return context.Complete(
+        return context.Complete( // Finalize the run using the stop decision and state supplied below.
             StoppingDecision.Stop(
                 "MaximumAntSystemIterations",
                 "The configured Ant System iteration limit was reached."),

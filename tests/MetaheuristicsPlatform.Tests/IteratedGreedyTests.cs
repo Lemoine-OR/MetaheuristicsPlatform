@@ -1,17 +1,17 @@
-using MetaheuristicsPlatform.Algorithms.IteratedGreedy;
-using MetaheuristicsPlatform.Algorithms.Neighborhood;
-using MetaheuristicsPlatform.Catalog;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Random;
-using MetaheuristicsPlatform.Stopping;
+using MetaheuristicsPlatform.Algorithms.IteratedGreedy; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Algorithms.Neighborhood; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class IteratedGreedyTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for IteratedGreedyTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void ImprovingOnlyAcceptanceIsStrictAndDeterministic()
-    {
+    { // Set up the input and exercise the contract under test.
         var policy = ImprovingOnlyIteratedGreedyAcceptancePolicy.Instance;
         var random = new FixedRandomSource(0.5);
 
@@ -23,22 +23,22 @@ public sealed class IteratedGreedyTests
         Assert.True(policy.ShouldAccept(in improving, random));
         Assert.False(policy.ShouldAccept(in equal, random));
         Assert.Equal(0, random.NextDoubleCalls);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void ConstantTemperatureAcceptanceUsesMetropolisProbability()
-    {
+    { // Set up the input and exercise the contract under test.
         var policy = new ConstantTemperatureIteratedGreedyAcceptancePolicy(1.0);
         var candidate = new IteratedGreedyAcceptanceContext(
             OptimizationSense.Minimize, 1, 10.0, 12.0, 10.0);
 
         Assert.True(policy.ShouldAccept(in candidate, new FixedRandomSource(0.10)));
         Assert.False(policy.ShouldAccept(in candidate, new FixedRandomSource(0.20)));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void ConstantTemperatureAcceptanceMirrorsMaximization()
-    {
+    { // Set up the input and exercise the contract under test.
         var policy = new ConstantTemperatureIteratedGreedyAcceptancePolicy(1.0);
         var candidate = new IteratedGreedyAcceptanceContext(
             OptimizationSense.Maximize, 1, 10.0, 8.0, 10.0);
@@ -46,11 +46,11 @@ public sealed class IteratedGreedyTests
         Assert.Equal(2.0, candidate.Degradation);
         Assert.True(policy.ShouldAccept(in candidate, new FixedRandomSource(0.10)));
         Assert.False(policy.ShouldAccept(in candidate, new FixedRandomSource(0.20)));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void DestructionPrecedesReconstructionAndImprovingCandidateIsAccepted()
-    {
+    { // Set up the input and exercise the contract under test.
         var trace = new List<string>();
         var algorithm = new IteratedGreedyOptimizer<int,int>(
             new ConstantInitial(10),
@@ -65,18 +65,18 @@ public sealed class IteratedGreedyTests
                 DestructionSize = 2,
                 MaximumIterations = 1
             },
-            new ImmutableSolutionCloner<int>(),
+            new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
             new MaxEvaluationsStoppingCriterion(100),
-            cancellationToken: TestContext.Current.CancellationToken);
+            cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.Equal(9, result.BestSolution);
         Assert.Equal(new[] { "destroy:2", "construct:2" }, trace);
         Assert.Equal("MaximumIteratedGreedyIterations", result.StopDecision.Criterion);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void WorseningCandidateCanBeRejectedWithoutLosingBestSoFar()
-    {
+    { // Set up the input and exercise the contract under test.
         var algorithm = new IteratedGreedyOptimizer<int,int>(
             new ConstantInitial(10),
             new RecordingDestruction(new List<string>()),
@@ -90,17 +90,17 @@ public sealed class IteratedGreedyTests
                 DestructionSize = 2,
                 MaximumIterations = 1
             },
-            new ImmutableSolutionCloner<int>(),
+            new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
             new MaxEvaluationsStoppingCriterion(100),
-            cancellationToken: TestContext.Current.CancellationToken);
+            cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.Equal(10, result.BestSolution);
         Assert.Equal(10.0, result.BestFitness);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void PartialSolutionIsNeverEvaluatedBeforeReconstruction()
-    {
+    { // Set up the input and exercise the contract under test.
         var algorithm = new IteratedGreedyOptimizer<int,int>(
             new ConstantInitial(10),
             new SentinelDestruction(),
@@ -109,17 +109,17 @@ public sealed class IteratedGreedyTests
 
         var result = algorithm.Optimize(
             new RejectPartialProblem(),
-            new IteratedGreedyParameters { MaximumIterations = 1 },
-            new ImmutableSolutionCloner<int>(),
+            new IteratedGreedyParameters { MaximumIterations = 1 }, // Bound the search effort so the fixture exercises a small, known run.
+            new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
             new MaxEvaluationsStoppingCriterion(100),
-            cancellationToken: TestContext.Current.CancellationToken);
+            cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.Equal(9, result.BestSolution);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void OptionalLocalSearchRunsOnInitialAndReconstructedSolutions()
-    {
+    { // Set up the input and exercise the contract under test.
         var localSearch = new DecrementLocalSearch();
         var algorithm = new IteratedGreedyOptimizer<int,int>(
             new ConstantInitial(10),
@@ -135,17 +135,17 @@ public sealed class IteratedGreedyTests
                 DestructionSize = 2,
                 MaximumIterations = 1
             },
-            new ImmutableSolutionCloner<int>(),
+            new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
             new MaxEvaluationsStoppingCriterion(100),
-            cancellationToken: TestContext.Current.CancellationToken);
+            cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.Equal(7, result.BestSolution);
         Assert.Equal(2, localSearch.Invocations);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void StableIdAndCatalogExposeIteratedGreedy()
-    {
+    { // Set up the input and exercise the contract under test.
         Assert.Equal(
             "iterated-greedy-ruiz-stutzle-2007",
             MetaheuristicAlgorithmIds.IteratedGreedy);
@@ -155,32 +155,32 @@ public sealed class IteratedGreedyTests
 
         Assert.True(entry.RequiresComposition);
         Assert.Equal("10.1016/j.ejor.2005.12.009", entry.Doi);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void InvalidParametersAndTemperatureAreRejected()
-    {
-        Assert.Throws<ArgumentOutOfRangeException>(() =>
+    { // Set up the input and exercise the contract under test.
+        Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new IteratedGreedyParameters { DestructionSize = 0 }.Validate());
 
-        Assert.Throws<ArgumentOutOfRangeException>(() =>
+        Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new IteratedGreedyParameters { MaximumIterations = 0 }.Validate());
 
-        Assert.Throws<ArgumentOutOfRangeException>(() =>
+        Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new ConstantTemperatureIteratedGreedyAcceptancePolicy(0.0));
 
-        Assert.Throws<ArgumentOutOfRangeException>(() =>
+        Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new ConstantTemperatureIteratedGreedyAcceptancePolicy(double.NaN));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
     private sealed class MinProblem : IOptimizationProblem<int>
-    {
+    { // Keep scenario setup and checks for MinProblem together.
         public OptimizationSense Sense => OptimizationSense.Minimize;
         public double Evaluate(int solution) => solution;
-    }
+    } // End the fixture scope for MinProblem.
 
     private sealed class RejectPartialProblem : IOptimizationProblem<int>
-    {
+    { // Keep scenario setup and checks for RejectPartialProblem together.
         public OptimizationSense Sense => OptimizationSense.Minimize;
 
         public double Evaluate(int solution)
@@ -190,21 +190,21 @@ public sealed class IteratedGreedyTests
 
             return solution;
         }
-    }
+    } // End the fixture scope for RejectPartialProblem.
 
     private sealed class ConstantInitial : INeighborhoodSearchInitialSolutionGenerator<int>
-    {
+    { // Keep scenario setup and checks for ConstantInitial together.
         private readonly int _value;
 
         public ConstantInitial(int value) => _value = value;
 
         public int Create(
-            IOptimizationProblem<int> problem,
+            IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) => _value;
-    }
+    } // End the fixture scope for ConstantInitial.
 
     private sealed class RecordingDestruction : IIteratedGreedyDestruction<int,int>
-    {
+    { // Keep scenario setup and checks for RecordingDestruction together.
         private readonly List<string> _trace;
 
         public RecordingDestruction(List<string> trace) => _trace = trace;
@@ -212,17 +212,17 @@ public sealed class IteratedGreedyTests
         public int Destroy(
             ref int partialSolution,
             int destructionSize,
-            IOptimizationProblem<int> problem,
+            IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random)
         {
             _trace.Add($"destroy:{destructionSize}");
             partialSolution -= destructionSize;
             return destructionSize;
         }
-    }
+    } // End the fixture scope for RecordingDestruction.
 
     private sealed class ImprovingConstruction : IIteratedGreedyConstruction<int,int>
-    {
+    { // Keep scenario setup and checks for ImprovingConstruction together.
         private readonly List<string> _trace;
 
         public ImprovingConstruction(List<string> trace) => _trace = trace;
@@ -230,53 +230,53 @@ public sealed class IteratedGreedyTests
         public void Reconstruct(
             ref int partialSolution,
             in int removedComponents,
-            IOptimizationProblem<int> problem,
+            IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random)
         {
             _trace.Add($"construct:{removedComponents}");
             partialSolution += removedComponents - 1;
         }
-    }
+    } // End the fixture scope for ImprovingConstruction.
 
     private sealed class WorseningConstruction : IIteratedGreedyConstruction<int,int>
-    {
+    { // Keep scenario setup and checks for WorseningConstruction together.
         public void Reconstruct(
             ref int partialSolution,
             in int removedComponents,
-            IOptimizationProblem<int> problem,
+            IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random)
         {
             partialSolution += removedComponents + 2;
         }
-    }
+    } // End the fixture scope for WorseningConstruction.
 
     private sealed class SentinelDestruction : IIteratedGreedyDestruction<int,int>
-    {
+    { // Keep scenario setup and checks for SentinelDestruction together.
         public int Destroy(
             ref int partialSolution,
             int destructionSize,
-            IOptimizationProblem<int> problem,
+            IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random)
         {
             partialSolution = -999;
             return 9;
         }
-    }
+    } // End the fixture scope for SentinelDestruction.
 
     private sealed class SentinelConstruction : IIteratedGreedyConstruction<int,int>
-    {
+    { // Keep scenario setup and checks for SentinelConstruction together.
         public void Reconstruct(
             ref int partialSolution,
             in int removedComponents,
-            IOptimizationProblem<int> problem,
+            IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random)
         {
             partialSolution = removedComponents;
         }
-    }
+    } // End the fixture scope for SentinelConstruction.
 
     private sealed class DecrementLocalSearch : ILocalSearchProcedure<int>
-    {
+    { // Keep scenario setup and checks for DecrementLocalSearch together.
         public int Invocations { get; private set; }
 
         public LocalSearchProcedureResult Improve(
@@ -286,7 +286,7 @@ public sealed class IteratedGreedyTests
             ISolutionCloner<int> solutionCloner,
             CancellationToken cancellationToken)
         {
-            cancellationToken.ThrowIfCancellationRequested();
+            cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
             Invocations++;
             solution--;
             double fitness = context.Evaluate(solution);
@@ -297,10 +297,10 @@ public sealed class IteratedGreedyTests
                 false,
                 StoppingDecision.Continue("TestLocalSearch"));
         }
-    }
+    } // End the fixture scope for DecrementLocalSearch.
 
     private sealed class FixedRandomSource : IRandomSource
-    {
+    { // Keep scenario setup and checks for FixedRandomSource together.
         private readonly double _nextDouble;
 
         public FixedRandomSource(double nextDouble) => _nextDouble = nextDouble;
@@ -321,5 +321,5 @@ public sealed class IteratedGreedyTests
         public int NextInt32(int inclusiveMin, int exclusiveMax) => inclusiveMin;
 
         public void Fill(Span<byte> buffer) => buffer.Clear();
-    }
-}
+    } // End the fixture scope for FixedRandomSource.
+} // End the fixture scope for IteratedGreedyTests.

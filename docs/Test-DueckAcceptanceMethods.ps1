@@ -1,8 +1,8 @@
-﻿[CmdletBinding()]
-param([string]$Root = (Split-Path -Parent $PSScriptRoot))
+﻿[CmdletBinding()] # Enable standard PowerShell advanced-script binding.
+param([string]$Root = (Split-Path -Parent $PSScriptRoot)) # Default to the repository containing this script while allowing an explicit checkout.
 
 $ErrorActionPreference="Stop"
-Set-StrictMode -Version Latest
+Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
 function Read-Utf8([string]$r){
 $p=Join-Path $Root $r

@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
 namespace MetaheuristicsPlatform.Algorithms.CMAES;
 
@@ -13,7 +13,7 @@ internal sealed class CmaEsGaussianSampler
 
     public double Next(IRandomSource random)
     {
-        ArgumentNullException.ThrowIfNull(random);
+        ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         if (_hasSpare)
         {

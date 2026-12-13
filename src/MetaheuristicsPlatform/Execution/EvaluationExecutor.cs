@@ -25,7 +25,7 @@ public static class EvaluationExecutor
         EvaluationCharacteristics characteristics,
         EvaluationExecutionOptions options,
         CandidateRangeAction action,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {
         if (candidateCount <= 0)
         {
@@ -55,7 +55,7 @@ public static class EvaluationExecutor
 
         if (!parallel)
         {
-            cancellationToken.ThrowIfCancellationRequested();
+            cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
             action(0, candidateCount);
             return;
         }

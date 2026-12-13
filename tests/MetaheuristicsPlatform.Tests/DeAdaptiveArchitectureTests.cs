@@ -1,14 +1,14 @@
-using MetaheuristicsPlatform.Algorithms.DE.Adaptive;
-using MetaheuristicsPlatform.Algorithms.DE.Random;
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Algorithms.DE.Random; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class DeAdaptiveArchitectureTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for DeAdaptiveArchitectureTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void ParameterBuffers_AcceptTrialCopiesTrialToParent()
-    {
+    { // Set up the input and exercise the contract under test.
         var buffers =
             new DeParameterBuffers(4);
 
@@ -31,11 +31,11 @@ public sealed class DeAdaptiveArchitectureTests
         Assert.Equal(
             trial,
             buffers.GetParent(1));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void FixedPolicy_FillsParentAndTrialParameters()
-    {
+    { // Set up the input and exercise the contract under test.
         var buffers =
             new DeParameterBuffers(8);
 
@@ -60,11 +60,11 @@ public sealed class DeAdaptiveArchitectureTests
                 new DeControlParameters(0.7, 0.9),
                 buffers.GetTrial(target));
         }
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void FixedPolicy_IsGenerationStable()
-    {
+    { // Set up the input and exercise the contract under test.
         var buffers =
             new DeParameterBuffers(4);
 
@@ -105,11 +105,11 @@ public sealed class DeAdaptiveArchitectureTests
         Assert.Equal(
             new DeControlParameters(0.6, 0.4),
             buffers.GetTrial(0));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void LinearPopulationReduction_HitsEndpointsAndMidpoint()
-    {
+    { // Set up the input and exercise the contract under test.
         var policy =
             new LinearDePopulationSizeReductionPolicy();
 
@@ -147,11 +147,11 @@ public sealed class DeAdaptiveArchitectureTests
             4,
             policy.GetTargetPopulationSize(
                 in end));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void ExternalArchive_CopiesVectorsAndDoesNotAliasCaller()
-    {
+    { // Set up the input and exercise the contract under test.
         var archive =
             new DeExternalArchive(
                 capacity: 3,
@@ -181,11 +181,11 @@ public sealed class DeAdaptiveArchitectureTests
         Assert.Equal(
             new[] { 1.0, 2.0 },
             sampled);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void ExternalArchive_NeverExceedsCapacity()
-    {
+    { // Set up the input and exercise the contract under test.
         var archive =
             new DeExternalArchive(
                 capacity: 4,
@@ -221,11 +221,11 @@ public sealed class DeAdaptiveArchitectureTests
         Assert.Equal(
             4,
             archive.Count);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void AdaptiveReferences_ContainCanonicalDois()
-    {
+    { // Set up the input and exercise the contract under test.
         Assert.Equal(
             "10.1109/TEVC.2006.872133",
             DeAdaptiveReferences.BrestEtAl2006.Doi);
@@ -241,5 +241,5 @@ public sealed class DeAdaptiveArchitectureTests
         Assert.Equal(
             "10.1109/CEC.2014.6900380",
             DeAdaptiveReferences.TanabeFukunaga2014.Doi);
-    }
-}
+    } // End the scenario after all assertions have been evaluated.
+} // End the fixture scope for DeAdaptiveArchitectureTests.

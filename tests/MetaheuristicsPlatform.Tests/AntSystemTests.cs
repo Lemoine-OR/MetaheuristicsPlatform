@@ -1,67 +1,67 @@
-using MetaheuristicsPlatform.Algorithms.AntColony;
-using MetaheuristicsPlatform.Catalog;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Random;
-using MetaheuristicsPlatform.Stopping;
-using Xunit;
+using MetaheuristicsPlatform.Algorithms.AntColony; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
+using Xunit; // Use xUnit's test discovery and assertion APIs.
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class AntSystemTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for AntSystemTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void DescriptorUsesStableCanonicalIdAndReference()
-    {
+    { // Set up the input and exercise the contract under test.
         AntSystemOptimizer<int, int, int, ThreeCandidateEnumerator> optimizer =
             CreateOptimizer();
 
         Assert.Equal(
             "ant-system-dorigo-maniezzo-colorni-1996",
-            optimizer.Descriptor.Id);
+            optimizer.Descriptor.Id); // Read the stable identifier advertised by the implementation.
 
         Assert.Contains(
-            optimizer.Descriptor.References,
+            optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference =>
                 reference.Doi == "10.1109/3477.484436");
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void DefaultParametersAreValid()
-    {
+    { // Set up the input and exercise the contract under test.
         new AntSystemParameters().Validate();
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void InvalidParametersAreRejected()
-    {
-        Assert.Throws<ArgumentOutOfRangeException>(
+    { // Set up the input and exercise the contract under test.
+        Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () => new AntSystemParameters { AntCount = 0 }.Validate());
 
-        Assert.Throws<ArgumentOutOfRangeException>(
+        Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () => new AntSystemParameters { MaximumIterations = 0 }.Validate());
 
-        Assert.Throws<ArgumentOutOfRangeException>(
+        Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () => new AntSystemParameters { Alpha = -1.0 }.Validate());
 
-        Assert.Throws<ArgumentOutOfRangeException>(
+        Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () => new AntSystemParameters { Beta = -1.0 }.Validate());
 
-        Assert.Throws<ArgumentOutOfRangeException>(
+        Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () => new AntSystemParameters { EvaporationRate = 0.0 }.Validate());
 
-        Assert.Throws<ArgumentOutOfRangeException>(
+        Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () => new AntSystemParameters { EvaporationRate = 1.0 }.Validate());
 
-        Assert.Throws<ArgumentOutOfRangeException>(
+        Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () => new AntSystemParameters { InitialPheromone = 0.0 }.Validate());
 
-        Assert.Throws<ArgumentOutOfRangeException>(
+        Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () => new AntSystemParameters { MaximumConstructionSteps = 0 }.Validate());
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void FullIterationsUseExactlyOneObjectiveEvaluationPerAnt()
-    {
+    { // Set up the input and exercise the contract under test.
         AntSystemOptimizer<int, int, int, ThreeCandidateEnumerator> optimizer =
             CreateOptimizer();
 
@@ -75,21 +75,21 @@ public sealed class AntSystemTests
                     Alpha = 1.0,
                     Beta = 1.0
                 },
-                new ImmutableSolutionCloner<int>(),
-                new NeverStoppingCriterion(),
-                new OptimizationOptions { Seed = 42UL },
-                cancellationToken: TestContext.Current.CancellationToken);
+                new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
+                new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
+                new OptimizationOptions { Seed = 42UL }, // Control the input random stream so repeated runs can be compared.
+                cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
-        Assert.Equal(12, result.Statistics.Evaluations);
-        Assert.Equal(3, result.Statistics.Iterations);
+        Assert.Equal(12, result.Statistics.Evaluations); // Check the exact objective-call budget consumed by this scenario.
+        Assert.Equal(3, result.Statistics.Iterations); // Check how many iterations the run actually completed.
         Assert.Equal(
             "MaximumAntSystemIterations",
             result.StopDecision.Criterion);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void GlobalEvaluationBudgetStopsInsideColonyWithoutOvershoot()
-    {
+    { // Set up the input and exercise the contract under test.
         AntSystemOptimizer<int, int, int, ThreeCandidateEnumerator> optimizer =
             CreateOptimizer();
 
@@ -101,19 +101,19 @@ public sealed class AntSystemTests
                     AntCount = 10,
                     MaximumIterations = 10
                 },
-                new ImmutableSolutionCloner<int>(),
+                new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
                 new MaxEvaluationsStoppingCriterion(5),
-                new OptimizationOptions { Seed = 7UL },
-                cancellationToken: TestContext.Current.CancellationToken);
+                new OptimizationOptions { Seed = 7UL }, // Control the input random stream so repeated runs can be compared.
+                cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
-        Assert.Equal(5, result.Statistics.Evaluations);
+        Assert.Equal(5, result.Statistics.Evaluations); // Check the exact objective-call budget consumed by this scenario.
         Assert.Equal("MaxEvaluations", result.StopDecision.Criterion);
-        Assert.Equal(0, result.Statistics.Iterations);
-    }
+        Assert.Equal(0, result.Statistics.Iterations); // Check how many iterations the run actually completed.
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
-    public void SameSeedProducesSameResult()
-    {
+    [Fact] // Run this scenario once with its fixed fixture.
+    public void SameSeedProducesSameResult() // Exercise reproducibility when both runs use the same seed.
+    { // Set up the input and exercise the contract under test.
         AntSystemOptimizer<int, int, int, ThreeCandidateEnumerator> first =
             CreateOptimizer();
 
@@ -133,28 +133,28 @@ public sealed class AntSystemTests
             first.Optimize(
                 new TargetProblem(),
                 parameters,
-                new ImmutableSolutionCloner<int>(),
-                new NeverStoppingCriterion(),
-                new OptimizationOptions { Seed = 123456UL },
-                cancellationToken: TestContext.Current.CancellationToken);
+                new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
+                new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
+                new OptimizationOptions { Seed = 123456UL }, // Control the input random stream so repeated runs can be compared.
+                cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         OptimizationResult<int> b =
             second.Optimize(
                 new TargetProblem(),
                 parameters,
-                new ImmutableSolutionCloner<int>(),
-                new NeverStoppingCriterion(),
-                new OptimizationOptions { Seed = 123456UL },
-                cancellationToken: TestContext.Current.CancellationToken);
+                new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
+                new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
+                new OptimizationOptions { Seed = 123456UL }, // Control the input random stream so repeated runs can be compared.
+                cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.Equal(a.BestSolution, b.BestSolution);
         Assert.Equal(a.BestFitness, b.BestFitness);
         Assert.Equal(a.Statistics.Evaluations, b.Statistics.Evaluations);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void PositiveInverseDepositRejectsUnsupportedObjectiveScales()
-    {
+    { // Set up the input and exercise the contract under test.
         var policy =
             new PositiveInverseObjectiveAntSystemDepositPolicy<int>();
 
@@ -173,11 +173,11 @@ public sealed class AntSystemTests
                 0,
                 1,
                 new TargetProblem()));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void IncompleteConstructionWithoutCandidatesIsRejected()
-    {
+    { // Set up the input and exercise the contract under test.
         var optimizer =
             new AntSystemOptimizer<int, int, int, EmptyCandidateEnumerator>(
                 new EmptyModel(),
@@ -191,15 +191,15 @@ public sealed class AntSystemTests
                     AntCount = 1,
                     MaximumIterations = 1
                 },
-                new ImmutableSolutionCloner<int>(),
-                new NeverStoppingCriterion(),
-                new OptimizationOptions { Seed = 1UL },
+                new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
+                new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
+                new OptimizationOptions { Seed = 1UL }, // Control the input random stream so repeated runs can be compared.
                 cancellationToken: TestContext.Current.CancellationToken));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void NonPositiveHeuristicIsRejectedWhenBetaIsPositive()
-    {
+    { // Set up the input and exercise the contract under test.
         var optimizer =
             new AntSystemOptimizer<int, int, int, ThreeCandidateEnumerator>(
                 new ZeroHeuristicModel(),
@@ -214,15 +214,15 @@ public sealed class AntSystemTests
                     MaximumIterations = 1,
                     Beta = 1.0
                 },
-                new ImmutableSolutionCloner<int>(),
-                new NeverStoppingCriterion(),
-                new OptimizationOptions { Seed = 2UL },
+                new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
+                new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
+                new OptimizationOptions { Seed = 2UL }, // Control the input random stream so repeated runs can be compared.
                 cancellationToken: TestContext.Current.CancellationToken));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void StableIdSupportsTypedFactoryRegistration()
-    {
+    { // Set up the input and exercise the contract under test.
         AntSystemOptimizer<int, int, int, ThreeCandidateEnumerator> configured =
             CreateOptimizer();
 
@@ -237,7 +237,7 @@ public sealed class AntSystemTests
                 MetaheuristicAlgorithmIds.AntSystem);
 
         Assert.Same(configured, created);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
     private static AntSystemOptimizer<int, int, int, ThreeCandidateEnumerator>
         CreateOptimizer() =>
@@ -246,23 +246,23 @@ public sealed class AntSystemTests
             new ConstantAntSystemDepositPolicy<int>(1.0));
 
     private sealed class TargetProblem : IOptimizationProblem<int>
-    {
+    { // Keep scenario setup and checks for TargetProblem together.
         public OptimizationSense Sense => OptimizationSense.Minimize;
 
         public double Evaluate(int solution) =>
             Math.Abs(10 - solution) + 1.0;
-    }
+    } // End the fixture scope for TargetProblem.
 
     private sealed class MaximizeProblem : IOptimizationProblem<int>
-    {
+    { // Keep scenario setup and checks for MaximizeProblem together.
         public OptimizationSense Sense => OptimizationSense.Maximize;
 
         public double Evaluate(int solution) => solution;
-    }
+    } // End the fixture scope for MaximizeProblem.
 
     private struct ThreeCandidateEnumerator :
         IAntColonyCandidateEnumerator<int>
-    {
+    { // Keep scenario setup and checks for ThreeCandidateEnumerator together.
         private int _index;
 
         public bool MoveNext(out int component)
@@ -278,23 +278,23 @@ public sealed class AntSystemTests
             component = default;
             return false;
         }
-    }
+    } // End the fixture scope for ThreeCandidateEnumerator.
 
     private readonly struct EmptyCandidateEnumerator :
         IAntColonyCandidateEnumerator<int>
-    {
+    { // Keep scenario setup and checks for EmptyCandidateEnumerator together.
         public bool MoveNext(out int component)
         {
             component = default;
             return false;
         }
-    }
+    } // End the fixture scope for EmptyCandidateEnumerator.
 
     private sealed class SumToTargetConstructionModel :
         IAntColonyConstructionModel<int, int, int, ThreeCandidateEnumerator>
-    {
+    { // Keep scenario setup and checks for SumToTargetConstructionModel together.
         public int CreateInitialSolution(
-            IOptimizationProblem<int> problem,
+            IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) => 0;
 
         public bool IsComplete(
@@ -324,13 +324,13 @@ public sealed class AntSystemTests
             in int component,
             IOptimizationProblem<int> problem) =>
             solution += component;
-    }
+    } // End the fixture scope for SumToTargetConstructionModel.
 
     private sealed class ZeroHeuristicModel :
         IAntColonyConstructionModel<int, int, int, ThreeCandidateEnumerator>
-    {
+    { // Keep scenario setup and checks for ZeroHeuristicModel together.
         public int CreateInitialSolution(
-            IOptimizationProblem<int> problem,
+            IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) => 0;
 
         public bool IsComplete(
@@ -360,13 +360,13 @@ public sealed class AntSystemTests
             in int component,
             IOptimizationProblem<int> problem) =>
             solution = component;
-    }
+    } // End the fixture scope for ZeroHeuristicModel.
 
     private sealed class EmptyModel :
         IAntColonyConstructionModel<int, int, int, EmptyCandidateEnumerator>
-    {
+    { // Keep scenario setup and checks for EmptyModel together.
         public int CreateInitialSolution(
-            IOptimizationProblem<int> problem,
+            IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) => 0;
 
         public bool IsComplete(
@@ -397,15 +397,15 @@ public sealed class AntSystemTests
             IOptimizationProblem<int> problem)
         {
         }
-    }
+    } // End the fixture scope for EmptyModel.
 
     private sealed class NeverStoppingCriterion : IStoppingCriterion
-    {
-        public string Name => "Never";
+    { // Keep scenario setup and checks for NeverStoppingCriterion together.
+        public string Name => "Never"; // Identify the fixture policy that never asks the run to stop.
 
         public StoppingDecision Evaluate(
-            in OptimizationState state,
+            in OptimizationState state, // Read the current run snapshot without modifying it.
             OptimizationSense sense) =>
-            StoppingDecision.Continue(Name);
-    }
-}
+            StoppingDecision.Continue(Name); // Leave the run's termination decision to the other applicable limits.
+    } // End the fixture scope for NeverStoppingCriterion.
+} // End the fixture scope for AntSystemTests.

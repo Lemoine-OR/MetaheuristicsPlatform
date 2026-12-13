@@ -21,7 +21,7 @@ public sealed class ConvergenceTraceCallback<TSolution> : IOptimizationCallback<
             OptimizationCallbackEvents.IterationCompleted |
             OptimizationCallbackEvents.Completed,
         int? maxPoints = null)
-    {
+    { // Establish the initial state of ConvergenceTraceCallback.
         if (maxPoints.HasValue && maxPoints.Value <= 0)
         {
             throw new ArgumentOutOfRangeException(nameof(maxPoints));
@@ -29,7 +29,7 @@ public sealed class ConvergenceTraceCallback<TSolution> : IOptimizationCallback<
 
         Events = events;
         _maxPoints = maxPoints;
-    }
+    } // Complete ConvergenceTraceCallback construction after its initialization steps.
 
     /// <inheritdoc />
     public OptimizationCallbackEvents Events { get; }
@@ -38,9 +38,9 @@ public sealed class ConvergenceTraceCallback<TSolution> : IOptimizationCallback<
     public IReadOnlyList<ConvergencePoint> GetSnapshot()
     {
         lock (_gate)
-        {
+        { // Keep the critical section under the acquired lock.
             return _points.ToArray();
-        }
+        } // Release exclusive access after the protected work.
     }
 
     /// <inheritdoc />
@@ -52,7 +52,7 @@ public sealed class ConvergenceTraceCallback<TSolution> : IOptimizationCallback<
         }
 
         lock (_gate)
-        {
+        { // Keep the critical section under the acquired lock.
             if (_maxPoints.HasValue && _points.Count >= _maxPoints.Value)
             {
                 return;
@@ -65,6 +65,6 @@ public sealed class ConvergenceTraceCallback<TSolution> : IOptimizationCallback<
                 optimizationEvent.State.Elapsed,
                 optimizationEvent.State.BestFitness,
                 optimizationEvent.CurrentFitness));
-        }
+        } // Release exclusive access after the protected work.
     }
 }

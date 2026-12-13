@@ -1,5 +1,5 @@
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
 namespace MetaheuristicsPlatform.Algorithms.IteratedGreedy;
 
@@ -38,8 +38,8 @@ public sealed class FixedIteratedGreedyDestructionSizePolicy :
     public static FixedIteratedGreedyDestructionSizePolicy Instance { get; } = new();
 
     private FixedIteratedGreedyDestructionSizePolicy()
-    {
-    }
+    { // Establish the initial state of FixedIteratedGreedyDestructionSizePolicy.
+    } // Complete FixedIteratedGreedyDestructionSizePolicy construction after its initialization steps.
 
     /// <summary>Selects the number of components to remove at the current search step.</summary>
     /// <param name="context">Search state used by this operation.</param>
@@ -73,7 +73,7 @@ public sealed class StagnationEscalatingIteratedGreedyDestructionSizePolicy :
         int maximumDestructionSize,
         int stagnationWindow,
         int increment = 1)
-    {
+    { // Establish the initial state of StagnationEscalatingIteratedGreedyDestructionSizePolicy.
         if (minimumDestructionSize <= 0)
             throw new ArgumentOutOfRangeException(nameof(minimumDestructionSize));
 
@@ -90,7 +90,7 @@ public sealed class StagnationEscalatingIteratedGreedyDestructionSizePolicy :
         MaximumDestructionSize = maximumDestructionSize;
         StagnationWindow = stagnationWindow;
         Increment = increment;
-    }
+    } // Complete StagnationEscalatingIteratedGreedyDestructionSizePolicy construction after its initialization steps.
 
     /// <summary>Lower bound on the number of components selected for destruction.</summary>
     public int MinimumDestructionSize { get; }
@@ -175,11 +175,11 @@ public sealed class DelegateIteratedGreedyPartialSolutionImprovement<TSolution,T
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public DelegateIteratedGreedyPartialSolutionImprovement(
         IteratedGreedyPartialSolutionImprovementDelegate<TSolution,TRemoved> improvement)
-    {
+    { // Establish the initial state of DelegateIteratedGreedyPartialSolutionImprovement.
         _improvement =
             improvement ??
             throw new ArgumentNullException(nameof(improvement));
-    }
+    } // Complete DelegateIteratedGreedyPartialSolutionImprovement construction after its initialization steps.
 
     /// <summary>Improves a partial solution before reconstruction.</summary>
     /// <param name="partialSolution">Partial solution passed to the operation.</param>

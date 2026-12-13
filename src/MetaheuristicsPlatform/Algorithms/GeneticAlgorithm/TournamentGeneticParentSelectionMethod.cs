@@ -1,5 +1,5 @@
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
 namespace MetaheuristicsPlatform.Algorithms.GeneticAlgorithm;
 
@@ -14,12 +14,12 @@ public sealed class TournamentGeneticParentSelectionMethod<TSolution> :
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public TournamentGeneticParentSelectionMethod(
         int tournamentSize = 2)
-    {
+    { // Establish the initial state of TournamentGeneticParentSelectionMethod.
         if (tournamentSize < 2)
             throw new ArgumentOutOfRangeException(nameof(tournamentSize));
 
         TournamentSize = tournamentSize;
-    }
+    } // Complete TournamentGeneticParentSelectionMethod construction after its initialization steps.
 
     /// <summary>Number of competitors compared in a tournament.</summary>
     public int TournamentSize { get; }
@@ -35,7 +35,7 @@ public sealed class TournamentGeneticParentSelectionMethod<TSolution> :
         IRandomSource random)
     {
         ArgumentNullException.ThrowIfNull(population);
-        ArgumentNullException.ThrowIfNull(random);
+        ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         if (population.Count == 0)
         {

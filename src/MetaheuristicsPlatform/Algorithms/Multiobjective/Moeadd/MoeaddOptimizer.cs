@@ -1,10 +1,10 @@
 using MetaheuristicsPlatform.Algorithms.Multiobjective.Advanced;
 using MetaheuristicsPlatform.Algorithms.Multiobjective.NsgaIII;
-using MetaheuristicsPlatform.Catalog;
-using MetaheuristicsPlatform.Classification;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Multiobjective;
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
+using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Multiobjective; // Share the Pareto result and comparison contracts.
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
 namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Moeadd;
 
@@ -20,11 +20,11 @@ public sealed class MoeaddOptimizer :
             Id = MetaheuristicAlgorithmIds.Moeadd,
             Name = "MOEA/DD",
             Acronym = "MOEA/DD",
-            SolutionModel = MetaheuristicSolutionModel.Population,
+            SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
             Families = MetaheuristicFamily.Evolutionary,
             Mechanisms = MetaheuristicMechanism.Adaptive,
-            SearchSpaces = SearchSpaceKind.Continuous,
-            IsStochastic = true,
+            SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
+            IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References = new[] { MoeaddReferences.LiDebZhangKwong2015 }
         };
 
@@ -37,12 +37,12 @@ public sealed class MoeaddOptimizer :
     public MultiobjectiveOptimizationResult Optimize(
         IContinuousMultiobjectiveOptimizationProblem problem,
         MoeaddParameters parameters,
-        OptimizationOptions? options = null,
-        CancellationToken cancellationToken = default)
+        OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
+        CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {
-        ArgumentNullException.ThrowIfNull(problem);
-        ArgumentNullException.ThrowIfNull(parameters);
-        parameters.Validate();
+        ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
+        ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
+        parameters.Validate(); // Reject inconsistent search settings before using them.
 
         IRandomSource random =
             MultiobjectiveToolkit.CreateRandom(
@@ -72,7 +72,7 @@ public sealed class MoeaddOptimizer :
              generation < parameters.MaximumGenerations;
              generation++)
         {
-            cancellationToken.ThrowIfCancellationRequested();
+            cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             MultiobjectiveToolkit.SortFronts(
                 population,
@@ -159,7 +159,7 @@ public sealed class MoeaddOptimizer :
             new(size);
 
         foreach (List<MoCandidate> front in fronts)
-        {
+        { // Handle the current front from the input sequence.
             if (selected.Count + front.Count <= size)
             {
                 selected.AddRange(front);
@@ -180,7 +180,7 @@ public sealed class MoeaddOptimizer :
                     needed));
 
             break;
-        }
+        } // Finish the current front before advancing the sequence.
 
         return selected
             .Select(MultiobjectiveToolkit.Clone)
@@ -199,7 +199,7 @@ public sealed class MoeaddOptimizer :
             new();
 
         foreach (MoCandidate candidate in front)
-        {
+        { // Handle the current candidate from the input sequence.
             double[] normalized =
                 MultiobjectiveAdvancedToolkit.NormalizeObjectives(
                     candidate,
@@ -226,7 +226,7 @@ public sealed class MoeaddOptimizer :
             }
 
             list.Add((candidate, value));
-        }
+        } // Finish the current candidate before advancing the sequence.
 
         List<MoCandidate> chosen = new();
 
@@ -234,7 +234,7 @@ public sealed class MoeaddOptimizer :
                regions.Count > 0)
         {
             foreach (int region in regions.Keys.ToArray())
-            {
+            { // Handle the current region from the input sequence.
                 if (chosen.Count >= needed)
                     break;
 
@@ -259,7 +259,7 @@ public sealed class MoeaddOptimizer :
 
                 if (list.Count == 0)
                     regions.Remove(region);
-            }
+            } // Finish the current region before advancing the sequence.
         }
 
         return chosen;

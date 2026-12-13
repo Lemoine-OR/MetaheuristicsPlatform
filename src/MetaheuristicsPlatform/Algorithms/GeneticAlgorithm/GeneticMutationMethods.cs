@@ -1,5 +1,5 @@
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
 namespace MetaheuristicsPlatform.Algorithms.GeneticAlgorithm;
 
@@ -11,13 +11,13 @@ public sealed class BitFlipGeneticMutationMethod :
     /// <param name="perBitProbability">Probability of attempting to flip each bit.</param>
     public BitFlipGeneticMutationMethod(
         double perBitProbability)
-    {
+    { // Establish the initial state of BitFlipGeneticMutationMethod.
         ValidateProbability(
             perBitProbability,
             nameof(perBitProbability));
 
         PerBitProbability = perBitProbability;
-    }
+    } // Complete BitFlipGeneticMutationMethod construction after its initialization steps.
 
     /// <summary>Probability of attempting mutation at each bit.</summary>
     public double PerBitProbability { get; }
@@ -33,7 +33,7 @@ public sealed class BitFlipGeneticMutationMethod :
         IRandomSource random)
     {
         ArgumentNullException.ThrowIfNull(solution);
-        ArgumentNullException.ThrowIfNull(random);
+        ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         for (int index = 0;
              index < solution.Length;
@@ -49,14 +49,14 @@ public sealed class BitFlipGeneticMutationMethod :
     internal static void ValidateProbability(
         double probability,
         string parameterName)
-    {
+    { // Check the preconditions handled by ValidateProbability.
         if (!double.IsFinite(probability) ||
             probability < 0.0 ||
             probability > 1.0)
         {
             throw new ArgumentOutOfRangeException(parameterName);
         }
-    }
+    } // Return normally once the applicable validation checks have passed.
 }
 
 /// <summary>
@@ -78,7 +78,7 @@ public sealed class IntegerRandomResetGeneticMutationMethod :
         IReadOnlyList<int> inclusiveLowerBounds,
         IReadOnlyList<int> exclusiveUpperBounds,
         double perGeneProbability)
-    {
+    { // Establish the initial state of IntegerRandomResetGeneticMutationMethod.
         ArgumentNullException.ThrowIfNull(inclusiveLowerBounds);
         ArgumentNullException.ThrowIfNull(exclusiveUpperBounds);
 
@@ -118,7 +118,7 @@ public sealed class IntegerRandomResetGeneticMutationMethod :
         }
 
         PerGeneProbability = perGeneProbability;
-    }
+    } // Complete IntegerRandomResetGeneticMutationMethod construction after its initialization steps.
 
     /// <summary>Probability of attempting mutation at each gene.</summary>
     public double PerGeneProbability { get; }
@@ -134,7 +134,7 @@ public sealed class IntegerRandomResetGeneticMutationMethod :
         IRandomSource random)
     {
         ArgumentNullException.ThrowIfNull(solution);
-        ArgumentNullException.ThrowIfNull(random);
+        ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         if (solution.Length != _inclusiveLowerBounds.Length)
         {
@@ -195,7 +195,7 @@ public sealed class SwapGeneticMutationMethod<T> :
         IRandomSource random)
     {
         ArgumentNullException.ThrowIfNull(solution);
-        ArgumentNullException.ThrowIfNull(random);
+        ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         if (solution.Length < 2)
             return solution;
@@ -228,7 +228,7 @@ public sealed class InversionGeneticMutationMethod<T> :
         IRandomSource random)
     {
         ArgumentNullException.ThrowIfNull(solution);
-        ArgumentNullException.ThrowIfNull(random);
+        ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         if (solution.Length < 2)
             return solution;
@@ -274,7 +274,7 @@ public sealed class BoundedGaussianGeneticMutationMethod :
         IReadOnlyList<double> upperBounds,
         double standardDeviation,
         double perGeneProbability)
-    {
+    { // Establish the initial state of BoundedGaussianGeneticMutationMethod.
         (_lowerBounds, _upperBounds) =
             RealMutationUtilities.CopyAndValidateBounds(
                 lowerBounds,
@@ -289,7 +289,7 @@ public sealed class BoundedGaussianGeneticMutationMethod :
 
         StandardDeviation = standardDeviation;
         PerGeneProbability = perGeneProbability;
-    }
+    } // Complete BoundedGaussianGeneticMutationMethod construction after its initialization steps.
 
     /// <summary>Spread of the sampling distribution.</summary>
     public double StandardDeviation { get; }
@@ -357,7 +357,7 @@ public sealed class BoundedPolynomialGeneticMutationMethod :
         IReadOnlyList<double> upperBounds,
         double distributionIndex = 20.0,
         double perGeneProbability = 0.01)
-    {
+    { // Establish the initial state of BoundedPolynomialGeneticMutationMethod.
         (_lowerBounds, _upperBounds) =
             RealMutationUtilities.CopyAndValidateBounds(
                 lowerBounds,
@@ -372,7 +372,7 @@ public sealed class BoundedPolynomialGeneticMutationMethod :
 
         DistributionIndex = distributionIndex;
         PerGeneProbability = perGeneProbability;
-    }
+    } // Complete BoundedPolynomialGeneticMutationMethod construction after its initialization steps.
 
     /// <summary>Index governing the spread of the variation distribution.</summary>
     public double DistributionIndex { get; }
@@ -433,7 +433,7 @@ public sealed class BoundedPolynomialGeneticMutationMethod :
                     Math.Pow(term, mutationPower) - 1.0;
             }
             else
-            {
+            { // Handle the complementary case after the preceding condition failed.
                 double xy = 1.0 - delta2;
                 double term =
                     2.0 * (1.0 - randomValue) +
@@ -494,9 +494,9 @@ internal static class RealMutationUtilities
         IReadOnlyList<double> lowerBounds,
         IReadOnlyList<double> upperBounds,
         IRandomSource random)
-    {
+    { // Check the preconditions handled by ValidateSolution.
         ArgumentNullException.ThrowIfNull(solution);
-        ArgumentNullException.ThrowIfNull(random);
+        ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         if (solution.Length != lowerBounds.Count)
         {
@@ -518,7 +518,7 @@ internal static class RealMutationUtilities
                     "Real mutation requires a finite solution inside configured bounds.");
             }
         }
-    }
+    } // Return normally once the applicable validation checks have passed.
 
     public static double NextStandardNormal(
         IRandomSource random)

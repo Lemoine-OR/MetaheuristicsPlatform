@@ -1,54 +1,54 @@
-using MetaheuristicsPlatform.Algorithms.AntColony;
-using MetaheuristicsPlatform.Catalog;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Random;
-using MetaheuristicsPlatform.Stopping;
-using Xunit;
+using MetaheuristicsPlatform.Algorithms.AntColony; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
+using Xunit; // Use xUnit's test discovery and assertion APIs.
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class AdvancedAntColonyTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for AdvancedAntColonyTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void AcsDescriptorUsesCanonicalReference()
-    {
+    { // Set up the input and exercise the contract under test.
         var optimizer = CreateAcs();
 
         Assert.Equal(
             "ant-colony-system-dorigo-gambardella-1997",
-            optimizer.Descriptor.Id);
+            optimizer.Descriptor.Id); // Read the stable identifier advertised by the implementation.
 
         Assert.Contains(
-            optimizer.Descriptor.References,
+            optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference =>
                 reference.Doi == "10.1109/4235.585892");
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void MmasDescriptorUsesCanonicalReference()
-    {
+    { // Set up the input and exercise the contract under test.
         var optimizer = CreateMmas();
 
         Assert.Equal(
             "max-min-ant-system-stutzle-hoos-2000",
-            optimizer.Descriptor.Id);
+            optimizer.Descriptor.Id); // Read the stable identifier advertised by the implementation.
 
         Assert.Contains(
-            optimizer.Descriptor.References,
+            optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference =>
                 reference.Doi == "10.1016/S0167-739X(00)00043-1");
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void DefaultAdvancedParametersAreValid()
-    {
+    { // Set up the input and exercise the contract under test.
         new AntColonySystemParameters().Validate();
         new MaxMinAntSystemParameters().Validate();
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void AcsUsesExactlyOneObjectiveEvaluationPerConstructedAnt()
-    {
+    { // Set up the input and exercise the contract under test.
         OptimizationResult<int> result =
             CreateAcs().Optimize(
                 new TargetProblem(),
@@ -57,18 +57,18 @@ public sealed class AdvancedAntColonyTests
                     AntCount = 4,
                     MaximumIterations = 3
                 },
-                new ImmutableSolutionCloner<int>(),
-                new NeverStoppingCriterion(),
-                new OptimizationOptions { Seed = 42UL },
-                cancellationToken: TestContext.Current.CancellationToken);
+                new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
+                new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
+                new OptimizationOptions { Seed = 42UL }, // Control the input random stream so repeated runs can be compared.
+                cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
-        Assert.Equal(12, result.Statistics.Evaluations);
-        Assert.Equal(3, result.Statistics.Iterations);
-    }
+        Assert.Equal(12, result.Statistics.Evaluations); // Check the exact objective-call budget consumed by this scenario.
+        Assert.Equal(3, result.Statistics.Iterations); // Check how many iterations the run actually completed.
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void MmasBudgetStopsInsideColonyWithoutOvershoot()
-    {
+    { // Set up the input and exercise the contract under test.
         OptimizationResult<int> result =
             CreateMmas().Optimize(
                 new TargetProblem(),
@@ -77,19 +77,19 @@ public sealed class AdvancedAntColonyTests
                     AntCount = 10,
                     MaximumIterations = 10
                 },
-                new ImmutableSolutionCloner<int>(),
+                new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
                 new MaxEvaluationsStoppingCriterion(5),
-                new OptimizationOptions { Seed = 7UL },
-                cancellationToken: TestContext.Current.CancellationToken);
+                new OptimizationOptions { Seed = 7UL }, // Control the input random stream so repeated runs can be compared.
+                cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
-        Assert.Equal(5, result.Statistics.Evaluations);
+        Assert.Equal(5, result.Statistics.Evaluations); // Check the exact objective-call budget consumed by this scenario.
         Assert.Equal("MaxEvaluations", result.StopDecision.Criterion);
-        Assert.Equal(0, result.Statistics.Iterations);
-    }
+        Assert.Equal(0, result.Statistics.Iterations); // Check how many iterations the run actually completed.
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void SameSeedProducesSameAcsResult()
-    {
+    { // Set up the input and exercise the contract under test.
         var a = CreateAcs().Optimize(
             new TargetProblem(),
             new AntColonySystemParameters
@@ -97,10 +97,10 @@ public sealed class AdvancedAntColonyTests
                 AntCount = 6,
                 MaximumIterations = 4
             },
-            new ImmutableSolutionCloner<int>(),
-            new NeverStoppingCriterion(),
-            new OptimizationOptions { Seed = 1234UL },
-            cancellationToken: TestContext.Current.CancellationToken);
+            new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
+            new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
+            new OptimizationOptions { Seed = 1234UL }, // Control the input random stream so repeated runs can be compared.
+            cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         var b = CreateAcs().Optimize(
             new TargetProblem(),
@@ -109,19 +109,19 @@ public sealed class AdvancedAntColonyTests
                 AntCount = 6,
                 MaximumIterations = 4
             },
-            new ImmutableSolutionCloner<int>(),
-            new NeverStoppingCriterion(),
-            new OptimizationOptions { Seed = 1234UL },
-            cancellationToken: TestContext.Current.CancellationToken);
+            new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
+            new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
+            new OptimizationOptions { Seed = 1234UL }, // Control the input random stream so repeated runs can be compared.
+            cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.Equal(a.BestSolution, b.BestSolution);
         Assert.Equal(a.BestFitness, b.BestFitness);
         Assert.Equal(a.Statistics.Evaluations, b.Statistics.Evaluations);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void StableIdsSupportTypedFactoryRegistration()
-    {
+    { // Set up the input and exercise the contract under test.
         var acs = CreateAcs();
         var mmas = CreateMmas();
 
@@ -146,7 +146,7 @@ public sealed class AdvancedAntColonyTests
             MetaheuristicFactory.Create<
                 MaxMinAntSystemOptimizer<int,int,int,ThreeCandidateEnumerator>>(
                 MetaheuristicAlgorithmIds.MaxMinAntSystem));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
     private static AntColonySystemOptimizer<
         int,int,int,ThreeCandidateEnumerator> CreateAcs() =>
@@ -161,15 +161,15 @@ public sealed class AdvancedAntColonyTests
             new ConstantAntSystemDepositPolicy<int>(0.1));
 
     private sealed class TargetProblem : IOptimizationProblem<int>
-    {
+    { // Keep scenario setup and checks for TargetProblem together.
         public OptimizationSense Sense => OptimizationSense.Minimize;
         public double Evaluate(int solution) =>
             Math.Abs(10 - solution) + 1.0;
-    }
+    } // End the fixture scope for TargetProblem.
 
     private struct ThreeCandidateEnumerator :
         IAntColonyCandidateEnumerator<int>
-    {
+    { // Keep scenario setup and checks for ThreeCandidateEnumerator together.
         private int _index;
 
         public bool MoveNext(out int component)
@@ -185,14 +185,14 @@ public sealed class AdvancedAntColonyTests
             component = default;
             return false;
         }
-    }
+    } // End the fixture scope for ThreeCandidateEnumerator.
 
     private sealed class SumToTargetConstructionModel :
         IAntColonyConstructionModel<
             int,int,int,ThreeCandidateEnumerator>
-    {
+    { // Keep scenario setup and checks for SumToTargetConstructionModel together.
         public int CreateInitialSolution(
-            IOptimizationProblem<int> problem,
+            IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) => 0;
 
         public bool IsComplete(
@@ -222,15 +222,15 @@ public sealed class AdvancedAntColonyTests
             in int component,
             IOptimizationProblem<int> problem) =>
             solution += component;
-    }
+    } // End the fixture scope for SumToTargetConstructionModel.
 
     private sealed class NeverStoppingCriterion : IStoppingCriterion
-    {
-        public string Name => "Never";
+    { // Keep scenario setup and checks for NeverStoppingCriterion together.
+        public string Name => "Never"; // Identify the fixture policy that never asks the run to stop.
 
         public StoppingDecision Evaluate(
-            in OptimizationState state,
+            in OptimizationState state, // Read the current run snapshot without modifying it.
             OptimizationSense sense) =>
-            StoppingDecision.Continue(Name);
-    }
-}
+            StoppingDecision.Continue(Name); // Leave the run's termination decision to the other applicable limits.
+    } // End the fixture scope for NeverStoppingCriterion.
+} // End the fixture scope for AdvancedAntColonyTests.

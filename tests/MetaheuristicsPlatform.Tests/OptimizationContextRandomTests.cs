@@ -1,14 +1,14 @@
-using MetaheuristicsPlatform.Classification;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Stopping;
+using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class OptimizationContextRandomTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for OptimizationContextRandomTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void ContextsWithSameSeed_ExposeSameRandomSequence()
-    {
+    { // Set up the input and exercise the contract under test.
         OptimizationContext<double> first = CreateContext(20260814UL);
         OptimizationContext<double> second = CreateContext(20260814UL);
 
@@ -16,10 +16,10 @@ public sealed class OptimizationContextRandomTests
         {
             Assert.Equal(first.Random.NextUInt64(), second.Random.NextUInt64());
         }
-    }
+    } // End the scenario after all assertions have been evaluated.
 
     private static OptimizationContext<double> CreateContext(ulong seed)
-    {
+    { // Assemble the fixture supplied by CreateContext.
         var descriptor = new MetaheuristicDescriptor
         {
             Id = "test",
@@ -35,11 +35,11 @@ public sealed class OptimizationContextRandomTests
             new ImmutableSolutionCloner<double>(),
             new MaxIterationsStoppingCriterion(1),
             new OptimizationOptions { Seed = seed });
-    }
+    } // Keep fixture construction outside the assertions so the test can focus on the outcome.
 
     private sealed class ScalarProblem : IOptimizationProblem<double>
-    {
+    { // Keep scenario setup and checks for ScalarProblem together.
         public OptimizationSense Sense => OptimizationSense.Minimize;
         public double Evaluate(double solution) => solution;
-    }
-}
+    } // End the fixture scope for ScalarProblem.
+} // End the fixture scope for OptimizationContextRandomTests.

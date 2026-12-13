@@ -37,7 +37,7 @@ public readonly struct TabuSearchState
         long worseningMoves,
         int activeTabuAttributes,
         int lastTabuTenure)
-    {
+    { // Establish the initial state of TabuSearchState.
         CurrentObjective = currentObjective;
         BestObjective = bestObjective;
         MovesExamined = movesExamined;
@@ -53,7 +53,7 @@ public readonly struct TabuSearchState
         WorseningMoves = worseningMoves;
         ActiveTabuAttributes = activeTabuAttributes;
         LastTabuTenure = lastTabuTenure;
-    }
+    } // Complete TabuSearchState construction after its initialization steps.
 
     /// <summary>Objective of the current search state.</summary>
     public double CurrentObjective { get; }

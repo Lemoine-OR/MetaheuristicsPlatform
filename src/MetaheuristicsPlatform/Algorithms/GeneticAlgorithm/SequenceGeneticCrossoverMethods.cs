@@ -1,5 +1,5 @@
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
 namespace MetaheuristicsPlatform.Algorithms.GeneticAlgorithm;
 
@@ -45,17 +45,17 @@ public sealed class OnePointGeneticCrossoverMethod<T> :
         T[] firstParent,
         T[] secondParent,
         IRandomSource random)
-    {
+    { // Check the preconditions handled by ValidateParents.
         ArgumentNullException.ThrowIfNull(firstParent);
         ArgumentNullException.ThrowIfNull(secondParent);
-        ArgumentNullException.ThrowIfNull(random);
+        ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         if (firstParent.Length != secondParent.Length)
         {
             throw new ArgumentException(
                 "Sequence crossover requires parents with equal lengths.");
         }
-    }
+    } // Return normally once the applicable validation checks have passed.
 }
 
 /// <summary>Classical two-point crossover for equal-length array representations.</summary>
@@ -114,7 +114,7 @@ public sealed class UniformGeneticCrossoverMethod<T> :
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public UniformGeneticCrossoverMethod(
         double exchangeProbability = 0.5)
-    {
+    { // Establish the initial state of UniformGeneticCrossoverMethod.
         if (!double.IsFinite(exchangeProbability) ||
             exchangeProbability < 0.0 ||
             exchangeProbability > 1.0)
@@ -123,7 +123,7 @@ public sealed class UniformGeneticCrossoverMethod<T> :
         }
 
         ExchangeProbability = exchangeProbability;
-    }
+    } // Complete UniformGeneticCrossoverMethod construction after its initialization steps.
 
     /// <summary>The probability of exchanging a gene at an eligible position.</summary>
     public double ExchangeProbability { get; }

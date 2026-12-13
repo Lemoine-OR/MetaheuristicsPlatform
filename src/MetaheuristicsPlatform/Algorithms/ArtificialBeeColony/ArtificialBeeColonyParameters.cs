@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Parameters;
+using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
 namespace MetaheuristicsPlatform.Algorithms.ArtificialBeeColony;
 
@@ -25,7 +25,7 @@ public sealed class ArtificialBeeColonyParameters : IMetaheuristicParameters
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
-    {
+    { // Check the preconditions handled by Validate.
         if (FoodSourceCount < 2)
         {
             throw new ArgumentOutOfRangeException(
@@ -44,5 +44,5 @@ public sealed class ArtificialBeeColonyParameters : IMetaheuristicParameters
             throw new ArgumentOutOfRangeException(
                 nameof(AbandonmentLimit));
         }
-    }
+    } // Return normally once the applicable validation checks have passed.
 }

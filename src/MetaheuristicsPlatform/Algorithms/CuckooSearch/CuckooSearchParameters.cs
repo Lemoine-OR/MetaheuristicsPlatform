@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Parameters;
+using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
 namespace MetaheuristicsPlatform.Algorithms.CuckooSearch;
 
@@ -18,7 +18,7 @@ public sealed class CuckooSearchParameters : IMetaheuristicParameters
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
-    {
+    { // Check the preconditions handled by Validate.
         if (NestCount < 3)
             throw new ArgumentOutOfRangeException(nameof(NestCount));
         if (MaximumIterations <= 0)
@@ -29,5 +29,5 @@ public sealed class CuckooSearchParameters : IMetaheuristicParameters
             throw new ArgumentOutOfRangeException(nameof(DiscoveryProbability));
         if (!double.IsFinite(LevyScale) || LevyScale <= 0.0)
             throw new ArgumentOutOfRangeException(nameof(LevyScale));
-    }
+    } // Return normally once the applicable validation checks have passed.
 }

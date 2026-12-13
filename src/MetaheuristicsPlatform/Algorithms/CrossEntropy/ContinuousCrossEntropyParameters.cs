@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Parameters;
+using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
 namespace MetaheuristicsPlatform.Algorithms.CrossEntropy;
 
@@ -49,7 +49,7 @@ public sealed class ContinuousCrossEntropyParameters : IMetaheuristicParameters
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
-    {
+    { // Check the preconditions handled by Validate.
         if (SampleCount < 2)
         {
             throw new ArgumentOutOfRangeException(nameof(SampleCount));
@@ -115,5 +115,5 @@ public sealed class ContinuousCrossEntropyParameters : IMetaheuristicParameters
                 }
             }
         }
-    }
+    } // Return normally once the applicable validation checks have passed.
 }

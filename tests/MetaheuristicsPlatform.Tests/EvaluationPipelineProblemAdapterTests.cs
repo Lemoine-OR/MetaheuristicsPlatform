@@ -1,15 +1,15 @@
-using MetaheuristicsPlatform.Core;
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Evaluation;
 using MetaheuristicsPlatform.Evaluation.Delegates;
 using MetaheuristicsPlatform.Execution;
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class EvaluationPipelineProblemAdapterTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for EvaluationPipelineProblemAdapterTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void BaldwinianPipeline_CanBeUsedAsStandardOptimizationProblem()
-    {
+    { // Set up the input and exercise the contract under test.
         var pipeline =
             new EvaluationPipeline<int, MutableSolution>(
                 new DelegateSolutionDecoder<int, MutableSolution>(
@@ -31,17 +31,17 @@ public sealed class EvaluationPipelineProblemAdapterTests
 
         var problem =
             new EvaluationPipelineProblemAdapter<int, MutableSolution>(
-                OptimizationSense.Minimize,
+                OptimizationSense.Minimize, // Treat lower objective values as preferable.
                 pipeline);
 
         Assert.Equal(
             1.0,
             problem.Evaluate(100));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void LamarckianPipeline_IsRejectedByValueOnlyProblemAdapter()
-    {
+    { // Set up the input and exercise the contract under test.
         var pipeline =
             new EvaluationPipeline<int, MutableSolution>(
                 new DelegateSolutionDecoder<int, MutableSolution>(
@@ -70,17 +70,17 @@ public sealed class EvaluationPipelineProblemAdapterTests
         Assert.Throws<ArgumentException>(
             () =>
                 new EvaluationPipelineProblemAdapter<int, MutableSolution>(
-                    OptimizationSense.Minimize,
+                    OptimizationSense.Minimize, // Treat lower objective values as preferable.
                     pipeline));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
     private sealed class MutableSolution
-    {
+    { // Keep scenario setup and checks for MutableSolution together.
         internal MutableSolution(int value)
-        {
+        { // Establish the initial state of MutableSolution.
             Value = value;
-        }
+        } // Complete MutableSolution construction after its initialization steps.
 
         internal int Value { get; set; }
-    }
-}
+    } // End the fixture scope for MutableSolution.
+} // End the fixture scope for EvaluationPipelineProblemAdapterTests.

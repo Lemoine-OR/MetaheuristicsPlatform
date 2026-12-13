@@ -1,14 +1,14 @@
-using MetaheuristicsPlatform.Classification;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Stopping;
+using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class OptimizationContextTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for OptimizationContextTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void Context_TracksEvaluationsIterationsAndBest()
-    {
+    { // Set up the input and exercise the contract under test.
         var descriptor = new MetaheuristicDescriptor
         {
             Id = "test",
@@ -39,16 +39,16 @@ public sealed class OptimizationContextTests
 
         Assert.True(stop.ShouldStop);
         Assert.Equal(3.0, result.BestFitness);
-        Assert.Equal(2, result.Statistics.Iterations);
-        Assert.Equal(2, result.Statistics.Evaluations);
+        Assert.Equal(2, result.Statistics.Iterations); // Check how many iterations the run actually completed.
+        Assert.Equal(2, result.Statistics.Evaluations); // Check the exact objective-call budget consumed by this scenario.
         Assert.Equal(2, result.Statistics.Improvements);
         Assert.True(result.Statistics.Elapsed >= runningElapsed);
         Assert.Equal(result.Statistics.Elapsed, context.State.Elapsed);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void EvaluationLimit_UsesCountBeforeReadingProblemSense()
-    {
+    { // Set up the input and exercise the contract under test.
         var descriptor = new MetaheuristicDescriptor
         {
             Id = "evaluation-limit-test",
@@ -75,10 +75,10 @@ public sealed class OptimizationContextTests
         Assert.Equal(1, context.State.Evaluations);
         Assert.True(context.EvaluateStopping().ShouldStop);
         Assert.Equal(2, context.State.Evaluations);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
     private sealed class ScalarProblem : IOptimizationProblem<double>
-    {
+    { // Keep scenario setup and checks for ScalarProblem together.
         public Action? OnSenseRead { get; init; }
 
         public OptimizationSense Sense
@@ -91,5 +91,5 @@ public sealed class OptimizationContextTests
         }
 
         public double Evaluate(double solution) => solution;
-    }
-}
+    } // End the fixture scope for ScalarProblem.
+} // End the fixture scope for OptimizationContextTests.

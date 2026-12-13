@@ -1,14 +1,14 @@
-using BenchmarkDotNet.Attributes;
-using MetaheuristicsPlatform.Algorithms.CMAES;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.SearchSpaces.Continuous;
-using MetaheuristicsPlatform.Stopping;
+using BenchmarkDotNet.Attributes; // Expose benchmark lifecycle and measurement metadata to the runner.
+using MetaheuristicsPlatform.Algorithms.CMAES; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
-namespace MetaheuristicsPlatform.Benchmarks;
+namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate from the library's API.
 
-[MemoryDiagnoser]
+[MemoryDiagnoser] // Record allocations alongside elapsed time to characterize the workload.
 public class CmaEsBenchmarks
-{
+{ // Keep scenario setup and checks for CmaEsBenchmarks together.
     private readonly CmaEsOptimizer _optimizer = new();
 
     private readonly ContinuousOptimizationProblem _problem =
@@ -17,13 +17,13 @@ public class CmaEsBenchmarks
                 20,
                 -5.0,
                 5.0),
-            OptimizationSense.Minimize,
+            OptimizationSense.Minimize, // Treat lower objective values as preferable.
             Sphere);
 
     private readonly ArraySolutionCloner<double> _cloner =
         new();
 
-    [Benchmark]
+    [Benchmark] // Include this operation in the benchmark workload.
     public double CanonicalFullCovarianceCmaEs()
     {
         OptimizationResult<double[]> result =
@@ -55,4 +55,4 @@ public class CmaEsBenchmarks
 
         return sum;
     }
-}
+} // End the fixture scope for CmaEsBenchmarks.

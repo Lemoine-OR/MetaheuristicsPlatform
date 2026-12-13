@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
 namespace MetaheuristicsPlatform.SearchSpaces.Continuous;
 
@@ -17,7 +17,7 @@ public sealed class BoundedContinuousSearchSpace : IBoundedContinuousSearchSpace
     public BoundedContinuousSearchSpace(
         IReadOnlyList<double> lowerBounds,
         IReadOnlyList<double> upperBounds)
-    {
+    { // Establish the initial state of BoundedContinuousSearchSpace.
         ArgumentNullException.ThrowIfNull(lowerBounds);
         ArgumentNullException.ThrowIfNull(upperBounds);
 
@@ -69,7 +69,7 @@ public sealed class BoundedContinuousSearchSpace : IBoundedContinuousSearchSpace
             _lowerBounds[i] = lower;
             _upperBounds[i] = upper;
         }
-    }
+    } // Complete BoundedContinuousSearchSpace construction after its initialization steps.
 
     /// <summary>Creates a search space using the same bounds in every dimension.</summary>
     public static BoundedContinuousSearchSpace Uniform(
@@ -102,7 +102,7 @@ public sealed class BoundedContinuousSearchSpace : IBoundedContinuousSearchSpace
     /// <inheritdoc />
     public void Sample(IRandomSource random, Span<double> destination)
     {
-        ArgumentNullException.ThrowIfNull(random);
+        ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
         ValidateDimension(destination.Length, nameof(destination));
 
         for (int i = 0; i < _lowerBounds.Length; i++)
@@ -156,12 +156,12 @@ public sealed class BoundedContinuousSearchSpace : IBoundedContinuousSearchSpace
     }
 
     private void ValidateDimension(int dimension, string parameterName)
-    {
+    { // Check the preconditions handled by ValidateDimension.
         if (dimension != _lowerBounds.Length)
         {
             throw new ArgumentException(
                 $"Expected dimension {_lowerBounds.Length}, received {dimension}.",
                 parameterName);
         }
-    }
+    } // Return normally once the applicable validation checks have passed.
 }

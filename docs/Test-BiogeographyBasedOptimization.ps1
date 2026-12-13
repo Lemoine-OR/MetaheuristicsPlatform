@@ -1,10 +1,10 @@
-[CmdletBinding()]
-param(
-    [string]$Root = (Split-Path -Parent $PSScriptRoot)
+[CmdletBinding()] # Enable standard PowerShell advanced-script binding.
+param( # Allow callers to select the inputs used by the documentation script.
+    [string]$Root = (Split-Path -Parent $PSScriptRoot) # Default to the repository containing this script.
 )
 
-$ErrorActionPreference = "Stop"
-Set-StrictMode -Version Latest
+$ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
+Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
 $catalogPath =
     Join-Path $Root "docs\algorithm-catalog.json"
@@ -26,10 +26,10 @@ foreach ($requiredPath in @(
 }
 
 $catalog =
-    [System.IO.File]::ReadAllText(
+    [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
         $catalogPath,
         [System.Text.Encoding]::UTF8) |
-    ConvertFrom-Json
+    ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 $entry =
     @(
@@ -39,7 +39,7 @@ $entry =
         }
     )
 
-if ($entry.Count -ne 1) {
+if ($entry.Count -ne 1) { # Require exactly one matching catalog entry to avoid an ambiguous association.
     throw "Scientific contract expected exactly one structured catalog entry for biogeography-based-optimization-simon-2008."
 }
 
@@ -56,9 +56,9 @@ if ([string]$entry[0].factoryMode -ne "direct") {
 }
 
 $page =
-    [System.IO.File]::ReadAllText(
+    [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
         $pagePath,
-        [System.Text.Encoding]::UTF8)
+        [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 
 if (-not $page.Contains("10.1109/TEVC.2008.919004") -or
     -not $page.Contains("biogeography-based-optimization-simon-2008") -or
@@ -67,9 +67,9 @@ if (-not $page.Contains("10.1109/TEVC.2008.919004") -or
 }
 
 $source =
-    [System.IO.File]::ReadAllText(
+    [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
         $sourcePath,
-        [System.Text.Encoding]::UTF8)
+        [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 
 if (-not $source.Contains("MetaheuristicAlgorithmIds.BiogeographyBasedOptimization") -or
     -not $source.Contains("BiogeographyBasedOptimizationReferences")) {

@@ -30,9 +30,9 @@ public sealed class DelegateSolutionCloner<TSolution> : ISolutionCloner<TSolutio
 
     /// <summary>Initializes the cloner.</summary>
     public DelegateSolutionCloner(Func<TSolution, TSolution> clone)
-    {
+    { // Establish the initial state of DelegateSolutionCloner.
         _clone = clone ?? throw new ArgumentNullException(nameof(clone));
-    }
+    } // Complete DelegateSolutionCloner construction after its initialization steps.
 
     /// <inheritdoc />
     public TSolution Clone(TSolution solution) => _clone(solution);

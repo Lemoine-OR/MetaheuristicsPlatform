@@ -53,7 +53,7 @@ public readonly struct ReactiveTabuSearchState
         long diversificationMoves,
         int diversificationMovesRemaining,
         long iterationsSinceBestImprovement)
-    {
+    { // Establish the initial state of ReactiveTabuSearchState.
         CurrentObjective = currentObjective;
         BestObjective = bestObjective;
         MovesExamined = movesExamined;
@@ -77,7 +77,7 @@ public readonly struct ReactiveTabuSearchState
         DiversificationMoves = diversificationMoves;
         DiversificationMovesRemaining = diversificationMovesRemaining;
         IterationsSinceBestImprovement = iterationsSinceBestImprovement;
-    }
+    } // Complete ReactiveTabuSearchState construction after its initialization steps.
 
     /// <summary>Objective of the current search state.</summary>
     public double CurrentObjective { get; }

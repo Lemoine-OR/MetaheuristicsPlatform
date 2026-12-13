@@ -4,8 +4,8 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Social;
 public sealed class EqualInformerWeightProvider : IInformerWeightProvider
 {
     private EqualInformerWeightProvider()
-    {
-    }
+    { // Establish the initial state of EqualInformerWeightProvider.
+    } // Complete EqualInformerWeightProvider construction after its initialization steps.
 
     /// <summary>Shared instance exposed by the component.</summary>
     public static EqualInformerWeightProvider Instance { get; } = new();

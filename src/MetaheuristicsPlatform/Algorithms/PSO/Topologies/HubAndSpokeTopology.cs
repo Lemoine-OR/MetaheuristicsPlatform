@@ -1,5 +1,5 @@
 using MetaheuristicsPlatform.Graphs;
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
 namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies;
 
@@ -14,7 +14,7 @@ public sealed class HubAndSpokeTopology : IPsoTopology
     /// <param name="includeSelf">Whether particles can appear in their own neighborhoods.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public HubAndSpokeTopology(int hubIndex = 0, bool includeSelf = true)
-    {
+    { // Establish the initial state of HubAndSpokeTopology.
         if (hubIndex < 0)
         {
             throw new ArgumentOutOfRangeException(nameof(hubIndex));
@@ -22,7 +22,7 @@ public sealed class HubAndSpokeTopology : IPsoTopology
 
         HubIndex = hubIndex;
         IncludeSelf = includeSelf;
-    }
+    } // Complete HubAndSpokeTopology construction after its initialization steps.
 
     /// <summary>The index of the particle that acts as the hub.</summary>
     public int HubIndex { get; }
@@ -47,7 +47,7 @@ public sealed class HubAndSpokeTopology : IPsoTopology
         IRandomSource random)
     {
         ArgumentNullException.ThrowIfNull(context);
-        ArgumentNullException.ThrowIfNull(random);
+        ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         if (HubIndex >= context.SwarmSize)
         {

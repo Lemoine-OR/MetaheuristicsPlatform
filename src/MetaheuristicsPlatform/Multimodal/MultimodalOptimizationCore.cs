@@ -1,7 +1,7 @@
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Parameters;
-using MetaheuristicsPlatform.Random;
-using MetaheuristicsPlatform.SearchSpaces.Continuous;
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
+using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
 
 namespace MetaheuristicsPlatform.Multimodal;
 
@@ -39,13 +39,13 @@ public sealed class ContinuousMultimodalOptimizationProblem :
         IBoundedContinuousSearchSpace searchSpace,
         OptimizationSense sense,
         ContinuousMultimodalEvaluator evaluator)
-    {
+    { // Establish the initial state of ContinuousMultimodalOptimizationProblem.
         ArgumentNullException.ThrowIfNull(searchSpace);
         ArgumentNullException.ThrowIfNull(evaluator);
         SearchSpace = searchSpace;
         Sense = sense;
         _evaluator = evaluator;
-    }
+    } // Complete ContinuousMultimodalOptimizationProblem construction after its initialization steps.
 
     /// <summary>Domain and coordinate dimensions of the problem.</summary>
     public IBoundedContinuousSearchSpace SearchSpace { get; }
@@ -80,11 +80,11 @@ public sealed class MultimodalPoint
     /// <param name="objective">Objective value associated with the solution.</param>
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public MultimodalPoint(double[] solution, double objective)
-    {
+    { // Establish the initial state of MultimodalPoint.
         ArgumentNullException.ThrowIfNull(solution);
         Solution = (double[])solution.Clone();
         Objective = objective;
-    }
+    } // Complete MultimodalPoint construction after its initialization steps.
 
     /// <summary>Solution represented by this entry.</summary>
     public double[] Solution { get; }
@@ -106,13 +106,13 @@ public sealed class MultimodalOptimizationResult
         int evaluations,
         int iterations,
         ulong seed)
-    {
+    { // Establish the initial state of MultimodalOptimizationResult.
         ArgumentNullException.ThrowIfNull(optima);
         Optima = optima;
         Evaluations = evaluations;
         Iterations = iterations;
         Seed = seed;
-    }
+    } // Complete MultimodalOptimizationResult construction after its initialization steps.
 
     /// <summary>Distinct optima reported by the search.</summary>
     public IReadOnlyList<MultimodalPoint> Optima { get; }
@@ -138,20 +138,20 @@ public interface IMultimodalOptimizer<in TParameters>
     MultimodalOptimizationResult Optimize(
         IContinuousMultimodalOptimizationProblem problem,
         TParameters parameters,
-        OptimizationOptions? options = null,
+        OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         CancellationToken cancellationToken = default);
 }
 
 internal sealed class MultimodalCandidate
 {
     public MultimodalCandidate(double[] position, double objective)
-    {
+    { // Establish the initial state of MultimodalCandidate.
         Position = position;
         Objective = objective;
         PersonalBest = (double[])position.Clone();
         PersonalBestObjective = objective;
         Velocity = new double[position.Length];
-    }
+    } // Complete MultimodalCandidate construction after its initialization steps.
 
     public double[] Position { get; }
     public double Objective { get; set; }
@@ -465,7 +465,7 @@ internal static class MultimodalToolkit
 
         foreach (MultimodalCandidate candidate in
             population.OrderBy(c => Key(c.Objective, sense)))
-        {
+        { // Handle the current candidate from the input sequence.
             bool distinct =
                 optima.All(point =>
                     Distance(
@@ -482,7 +482,7 @@ internal static class MultimodalToolkit
 
             if (optima.Count >= maximumOptima)
                 break;
-        }
+        } // Finish the current candidate before advancing the sequence.
 
         return optima;
     }

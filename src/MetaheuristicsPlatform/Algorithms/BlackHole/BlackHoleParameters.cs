@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Parameters;
+using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 namespace MetaheuristicsPlatform.Algorithms.BlackHole;
 /// <summary>Defines the settings passed to the Black Hole implementation.</summary>
 public sealed class BlackHoleParameters : IMetaheuristicParameters {

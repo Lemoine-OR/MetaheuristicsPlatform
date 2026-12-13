@@ -1,12 +1,12 @@
-using MetaheuristicsPlatform.Algorithms.PSO.Social;
+using MetaheuristicsPlatform.Algorithms.PSO.Social; // Bring the algorithm family under evaluation into scope.
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class PsoSocialDescriptorTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for PsoSocialDescriptorTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void FipsDescriptor_ContainsOriginalDoi()
-    {
+    { // Set up the input and exercise the contract under test.
         var fips =
             new FullyInformedInfluencePolicy(4.1);
 
@@ -18,11 +18,11 @@ public sealed class PsoSocialDescriptorTests
             reference =>
                 reference.Doi ==
                 "10.1109/TEVC.2004.826074");
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void GenericWeightedPolicy_IsNotClaimedAsExactSfipso()
-    {
+    { // Set up the input and exercise the contract under test.
         var policy =
             new WeightedFullyInformedInfluencePolicy(
                 4.1,
@@ -35,5 +35,5 @@ public sealed class PsoSocialDescriptorTests
             "sfipso",
             policy.Descriptor.Id,
             StringComparison.OrdinalIgnoreCase);
-    }
-}
+    } // End the scenario after all assertions have been evaluated.
+} // End the fixture scope for PsoSocialDescriptorTests.

@@ -4,16 +4,16 @@ using System.Globalization;
 using System.Linq;
 using System.Reflection;
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 internal static class V1PublicApiSurface
-{
+{ // Keep scenario setup and checks for V1PublicApiSurface together.
     internal static string[] Capture(Assembly assembly)
     {
         var signatures = new List<string>();
 
         foreach (var type in assembly.GetExportedTypes().OrderBy(FormatType, StringComparer.Ordinal))
-        {
+        { // Handle the current type from the input sequence.
             var typeName = FormatType(type);
             var kind =
                 type.IsInterface ? "interface" :
@@ -28,14 +28,14 @@ internal static class V1PublicApiSurface
                 "|base=" + (type.BaseType is null ? "" : FormatType(type.BaseType)));
 
             foreach (var implemented in type.GetInterfaces().OrderBy(FormatType, StringComparer.Ordinal))
-            {
+            { // Handle the current implemented from the input sequence.
                 signatures.Add("IMPLEMENTS|" + typeName + "|" + FormatType(implemented));
-            }
+            } // Finish the current implemented before advancing the sequence.
 
             foreach (var constraint in FormatGenericConstraints(type.GetGenericArguments()))
-            {
+            { // Handle the current constraint from the input sequence.
                 signatures.Add("TYPECONSTRAINT|" + typeName + "|" + constraint);
-            }
+            } // Finish the current constraint before advancing the sequence.
 
             var flags =
                 BindingFlags.Public |
@@ -44,12 +44,12 @@ internal static class V1PublicApiSurface
                 BindingFlags.DeclaredOnly;
 
             foreach (var constructor in type.GetConstructors(flags).OrderBy(FormatConstructor, StringComparer.Ordinal))
-            {
+            { // Handle the current constructor from the input sequence.
                 signatures.Add("CTOR|" + typeName + "|" + FormatConstructor(constructor));
-            }
+            } // Finish the current constructor before advancing the sequence.
 
             foreach (var method in type.GetMethods(flags).OrderBy(FormatMethod, StringComparer.Ordinal))
-            {
+            { // Handle the current method from the input sequence.
                 if (method.IsSpecialName &&
                     (method.Name.StartsWith("get_", StringComparison.Ordinal) ||
                      method.Name.StartsWith("set_", StringComparison.Ordinal) ||
@@ -67,7 +67,7 @@ internal static class V1PublicApiSurface
                     signatures.Add("METHODSTATIC|" + typeName + "|" + methodKey);
                 }
                 else
-                {
+                { // Handle the complementary case after the preceding condition failed.
                     signatures.Add("METHODINSTANCE|" + typeName + "|" + methodKey);
                 }
 
@@ -82,13 +82,13 @@ internal static class V1PublicApiSurface
                 }
 
                 foreach (var constraint in FormatGenericConstraints(method.GetGenericArguments()))
-                {
+                { // Handle the current constraint from the input sequence.
                     signatures.Add("METHODCONSTRAINT|" + typeName + "|" + methodKey + "|" + constraint);
-                }
-            }
+                } // Finish the current constraint before advancing the sequence.
+            } // Finish the current method before advancing the sequence.
 
             foreach (var property in type.GetProperties(flags).OrderBy(FormatProperty, StringComparer.Ordinal))
-            {
+            { // Handle the current property from the input sequence.
                 var getter = property.GetMethod;
                 var setter = property.SetMethod;
 
@@ -110,10 +110,10 @@ internal static class V1PublicApiSurface
                 {
                     signatures.Add("PROPERTYSET|" + typeName + "|" + propertyKey);
                 }
-            }
+            } // Finish the current property before advancing the sequence.
 
             foreach (var eventInfo in type.GetEvents(flags).OrderBy(e => e.Name, StringComparer.Ordinal))
-            {
+            { // Handle the current eventInfo from the input sequence.
                 var add = eventInfo.AddMethod;
                 var remove = eventInfo.RemoveMethod;
 
@@ -126,10 +126,10 @@ internal static class V1PublicApiSurface
                 signatures.Add(
                     "EVENT|" + typeName + "|" + eventInfo.Name + ":" +
                     FormatType(eventInfo.EventHandlerType!));
-            }
+            } // Finish the current eventInfo before advancing the sequence.
 
             foreach (var field in type.GetFields(flags).OrderBy(f => f.Name, StringComparer.Ordinal))
-            {
+            { // Handle the current field from the input sequence.
                 var fieldKey = field.Name + ":" + FormatType(field.FieldType);
                 signatures.Add("FIELD|" + typeName + "|" + fieldKey);
                 signatures.Add(
@@ -147,11 +147,11 @@ internal static class V1PublicApiSurface
                     signatures.Add("FIELDREADONLY|" + typeName + "|" + fieldKey);
                 }
                 else
-                {
+                { // Handle the complementary case after the preceding condition failed.
                     signatures.Add("FIELDMUTABLE|" + typeName + "|" + fieldKey);
                 }
-            }
-        }
+            } // Finish the current field before advancing the sequence.
+        } // Finish the current type before advancing the sequence.
 
         return signatures
             .Distinct(StringComparer.Ordinal)
@@ -208,7 +208,7 @@ internal static class V1PublicApiSurface
                 modifier = "in ";
             }
             else
-            {
+            { // Handle the complementary case after the preceding condition failed.
                 modifier = "ref ";
             }
 
@@ -230,7 +230,7 @@ internal static class V1PublicApiSurface
     private static IEnumerable<string> FormatGenericConstraints(IEnumerable<Type> parameters)
     {
         foreach (var parameter in parameters.Where(value => value.IsGenericParameter))
-        {
+        { // Handle the current parameter from the input sequence.
             var parts = new List<string>();
             var attributes =
                 parameter.GenericParameterAttributes &
@@ -247,9 +247,9 @@ internal static class V1PublicApiSurface
             }
 
             foreach (var constraint in parameter.GetGenericParameterConstraints().OrderBy(FormatType, StringComparer.Ordinal))
-            {
+            { // Handle the current constraint from the input sequence.
                 parts.Add(FormatType(constraint));
-            }
+            } // Finish the current constraint before advancing the sequence.
 
             if ((attributes & GenericParameterAttributes.DefaultConstructorConstraint) != 0)
             {
@@ -257,7 +257,7 @@ internal static class V1PublicApiSurface
             }
 
             yield return parameter.Name + ":" + string.Join(",", parts);
-        }
+        } // Finish the current parameter before advancing the sequence.
     }
 
     private static string FormatType(Type type)
@@ -319,4 +319,4 @@ internal static class V1PublicApiSurface
             .Replace("\r", "\\r", StringComparison.Ordinal)
             .Replace("\n", "\\n", StringComparison.Ordinal);
     }
-}
+} // End the fixture scope for V1PublicApiSurface.

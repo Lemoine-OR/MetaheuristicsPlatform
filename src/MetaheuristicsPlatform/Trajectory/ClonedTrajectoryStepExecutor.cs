@@ -1,5 +1,5 @@
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 using MetaheuristicsPlatform.Trajectory.Acceptance;
 using MetaheuristicsPlatform.Trajectory.Moves;
 
@@ -55,7 +55,7 @@ public sealed class ClonedTrajectoryStepExecutor<
         IMoveObjectiveDeltaEvaluator<
             TSolution,
             TMove>? deltaEvaluator = null)
-    {
+    { // Establish the initial state of ClonedTrajectoryStepExecutor.
         _moveOperator =
             moveOperator ??
             throw new ArgumentNullException(
@@ -78,7 +78,7 @@ public sealed class ClonedTrajectoryStepExecutor<
 
         _deltaEvaluator =
             deltaEvaluator;
-    }
+    } // Complete ClonedTrajectoryStepExecutor construction after its initialization steps.
 
     /// <summary>Evaluates a proposed trajectory move and applies the configured acceptance logic.</summary>
     /// <param name="solution">Solution passed to the operation.</param>
@@ -98,11 +98,11 @@ public sealed class ClonedTrajectoryStepExecutor<
         long iteration,
         OptimizationSense sense,
         IRandomSource random,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {
-        ArgumentNullException.ThrowIfNull(random);
+        ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
-        cancellationToken.ThrowIfCancellationRequested();
+        cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
         if (_deltaEvaluator is not null &&
             _deltaEvaluator.TryEvaluateCandidateObjective(
@@ -164,7 +164,7 @@ public sealed class ClonedTrajectoryStepExecutor<
             ref candidate,
             in move);
 
-        cancellationToken.ThrowIfCancellationRequested();
+        cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
         double candidateObjective =
             _objectiveEvaluator(

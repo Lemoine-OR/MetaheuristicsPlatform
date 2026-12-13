@@ -1,7 +1,7 @@
 using MetaheuristicsPlatform.Algorithms.GeneticAlgorithm;
 using MetaheuristicsPlatform.Algorithms.Neighborhood;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Stopping;
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
 namespace MetaheuristicsPlatform.Algorithms.Memetic;
 
@@ -27,7 +27,7 @@ internal sealed class MemeticGeneticExecutionExtension<TSolution> :
         ILocalSearchProcedure<TSolution> localSearch,
         IMemeticLocalSearchPolicy localSearchPolicy,
         IMemeticLearningPolicy learningPolicy)
-    {
+    { // Establish the initial state of MemeticGeneticExecutionExtension.
         _localSearch =
             localSearch ??
             throw new ArgumentNullException(nameof(localSearch));
@@ -39,7 +39,7 @@ internal sealed class MemeticGeneticExecutionExtension<TSolution> :
         _learningPolicy =
             learningPolicy ??
             throw new ArgumentNullException(nameof(learningPolicy));
-    }
+    } // Complete MemeticGeneticExecutionExtension construction after its initialization steps.
 
     public void Reset()
     {
@@ -78,7 +78,7 @@ internal sealed class MemeticGeneticExecutionExtension<TSolution> :
     {
         ArgumentNullException.ThrowIfNull(nextPopulation);
         ArgumentNullException.ThrowIfNull(context);
-        ArgumentNullException.ThrowIfNull(solutionCloner);
+        ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
 
         int firstOffspringIndex =
             Math.Clamp(
@@ -116,7 +116,7 @@ internal sealed class MemeticGeneticExecutionExtension<TSolution> :
              index < nextPopulation.Count;
              index++)
         {
-            cancellationToken.ThrowIfCancellationRequested();
+            cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             GeneticPopulationMember<TSolution> member =
                 nextPopulation[index];
@@ -200,7 +200,7 @@ internal sealed class MemeticGeneticExecutionExtension<TSolution> :
                 {
                     _cumulativeLocalSearchGain +=
                         context.Problem.Sense ==
-                        OptimizationSense.Minimize
+                        OptimizationSense.Minimize // Treat lower objective values as preferable.
                             ? member.Objective -
                               localResult.Fitness
                             : localResult.Fitness -
@@ -241,7 +241,7 @@ internal sealed class MemeticGeneticExecutionExtension<TSolution> :
                 context.EvaluateStopping(
                     CreateAlgorithmState(state));
 
-            if (stop.ShouldStop)
+            if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
                 return stop;
         }
 
@@ -257,7 +257,7 @@ internal sealed class MemeticGeneticExecutionExtension<TSolution> :
             _consecutiveNonImprovingGenerations = 0;
         }
         else
-        {
+        { // Handle the complementary case after the preceding condition failed.
             _consecutiveNonImprovingGenerations++;
         }
     }

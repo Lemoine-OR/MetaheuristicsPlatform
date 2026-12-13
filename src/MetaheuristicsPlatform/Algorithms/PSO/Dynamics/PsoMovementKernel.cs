@@ -2,8 +2,8 @@ using System.Runtime.CompilerServices;
 using MetaheuristicsPlatform.Algorithms.PSO.Execution;
 using MetaheuristicsPlatform.Algorithms.PSO.Social;
 using MetaheuristicsPlatform.Algorithms.PSO.State;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
 namespace MetaheuristicsPlatform.Algorithms.PSO.Dynamics;
 
@@ -201,7 +201,7 @@ internal static class PsoMovementKernel
             double attraction = 0.0;
 
             foreach (int informer in informers)
-            {
+            { // Handle the current informer from the input sequence.
                 ReadOnlySpan<double> informerBest =
                     context.GetPersonalBestPosition(
                         informer);
@@ -211,7 +211,7 @@ internal static class PsoMovementKernel
                     random.NextDouble() *
                     (informerBest[d] -
                      current);
-            }
+            } // Finish the current informer before advancing the sequence.
 
             double nextVelocity =
                 dynamics.PreviousVelocityMultiplier *
@@ -391,7 +391,7 @@ internal static class PsoMovementKernel
                 lower + shifted;
         }
         else
-        {
+        { // Handle the complementary case after the preceding condition failed.
             position =
                 upper -
                 (shifted - width);

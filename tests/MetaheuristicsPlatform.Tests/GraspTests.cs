@@ -1,18 +1,18 @@
-using MetaheuristicsPlatform.Algorithms.Constructive;
-using MetaheuristicsPlatform.Algorithms.Neighborhood;
-using MetaheuristicsPlatform.Catalog;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Random;
-using MetaheuristicsPlatform.Stopping;
-using Xunit;
+using MetaheuristicsPlatform.Algorithms.Constructive; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Algorithms.Neighborhood; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
+using Xunit; // Use xUnit's test discovery and assertion APIs.
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class GraspTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for GraspTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void AlphaZeroKeepsOnlyGreedyBestCandidateForMinimizationScore()
-    {
+    { // Set up the input and exercise the contract under test.
         var procedure =
             new CanonicalGraspConstructionProcedure<int, int, ThreeCandidateEnumerator>(
                 new OneStepConstructionModel(GraspGreedyScoreSense.Minimize));
@@ -23,16 +23,16 @@ public sealed class GraspTests
                 new AlwaysReplaceRandomSource(),
                 alpha: 0.0,
                 maximumConstructionSteps: 10,
-                TestContext.Current.CancellationToken);
+                TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         Assert.Equal(1, result.Solution);
         Assert.Equal(1, result.ConstructionSteps);
         Assert.Equal(6, result.GreedyScoreEvaluations);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void AlphaOneAdmitsEntireCandidateListAndUsesUniformReservoirSelection()
-    {
+    { // Set up the input and exercise the contract under test.
         var procedure =
             new CanonicalGraspConstructionProcedure<int, int, ThreeCandidateEnumerator>(
                 new OneStepConstructionModel(GraspGreedyScoreSense.Minimize));
@@ -43,14 +43,14 @@ public sealed class GraspTests
                 new AlwaysReplaceRandomSource(),
                 alpha: 1.0,
                 maximumConstructionSteps: 10,
-                TestContext.Current.CancellationToken);
+                TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         Assert.Equal(3, result.Solution);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void AlphaZeroRespectsMaximizationGreedyScore()
-    {
+    { // Set up the input and exercise the contract under test.
         var procedure =
             new CanonicalGraspConstructionProcedure<int, int, ThreeCandidateEnumerator>(
                 new OneStepConstructionModel(GraspGreedyScoreSense.Maximize));
@@ -61,14 +61,14 @@ public sealed class GraspTests
                 new AlwaysReplaceRandomSource(),
                 alpha: 0.0,
                 maximumConstructionSteps: 10,
-                TestContext.Current.CancellationToken);
+                TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         Assert.Equal(3, result.Solution);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void ConstructionIsAdaptiveAndRecomputesCandidateScoresAfterEachSelection()
-    {
+    { // Set up the input and exercise the contract under test.
         var model = new AdaptiveTargetConstructionModel();
 
         var procedure =
@@ -81,17 +81,17 @@ public sealed class GraspTests
                 new AlwaysReplaceRandomSource(),
                 alpha: 0.0,
                 maximumConstructionSteps: 10,
-                TestContext.Current.CancellationToken);
+                TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         Assert.Equal(5, result.Solution);
         Assert.Equal(2, result.ConstructionSteps);
         Assert.Equal(12, result.GreedyScoreEvaluations);
         Assert.Equal(12, model.ScoreCalls);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void ConstructionRejectsNonFiniteGreedyScores()
-    {
+    { // Set up the input and exercise the contract under test.
         var procedure =
             new CanonicalGraspConstructionProcedure<int, int, ThreeCandidateEnumerator>(
                 new NonFiniteConstructionModel());
@@ -103,11 +103,11 @@ public sealed class GraspTests
                 alpha: 0.2,
                 maximumConstructionSteps: 10,
                 TestContext.Current.CancellationToken));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void ConstructionRejectsIncompleteSolutionWithNoCandidates()
-    {
+    { // Set up the input and exercise the contract under test.
         var procedure =
             new CanonicalGraspConstructionProcedure<int, int, EmptyCandidateEnumerator>(
                 new EmptyConstructionModel());
@@ -119,11 +119,11 @@ public sealed class GraspTests
                 alpha: 0.2,
                 maximumConstructionSteps: 10,
                 TestContext.Current.CancellationToken));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void GraspOptimizerComposesConstructionAndReusableLocalSearch()
-    {
+    { // Set up the input and exercise the contract under test.
         var optimizer =
             new GraspOptimizer<int>(
                 new FixedConstructionProcedure(5),
@@ -137,34 +137,34 @@ public sealed class GraspTests
                     MaximumIterations = 3,
                     Alpha = 0.2
                 },
-                new ImmutableSolutionCloner<int>(),
-                new NeverStoppingCriterion(),
-                cancellationToken: TestContext.Current.CancellationToken);
+                new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
+                new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
+                cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.Equal(10, result.BestSolution);
         Assert.Equal(0.0, result.BestFitness);
         Assert.Equal("MaximumGraspIterations", result.StopDecision.Criterion);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void GraspParametersRejectInvalidValues()
-    {
-        Assert.Throws<ArgumentOutOfRangeException>(() =>
+    { // Set up the input and exercise the contract under test.
+        Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new GraspParameters { MaximumIterations = 0 }.Validate());
 
-        Assert.Throws<ArgumentOutOfRangeException>(() =>
+        Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new GraspParameters { Alpha = -0.01 }.Validate());
 
-        Assert.Throws<ArgumentOutOfRangeException>(() =>
+        Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new GraspParameters { Alpha = 1.01 }.Validate());
 
-        Assert.Throws<ArgumentOutOfRangeException>(() =>
+        Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new GraspParameters { MaximumConstructionSteps = 0 }.Validate());
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void StableIdAndRuntimeCatalogExposeCanonicalGrasp()
-    {
+    { // Set up the input and exercise the contract under test.
         Assert.Equal(
             "grasp-feo-resende-1995",
             MetaheuristicAlgorithmIds.Grasp);
@@ -175,11 +175,11 @@ public sealed class GraspTests
 
         Assert.Equal("constructive-methods", entry.Category);
         Assert.True(entry.RequiresComposition);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void DescriptorCarriesCanonicalFeoResendeReference()
-    {
+    { // Set up the input and exercise the contract under test.
         var optimizer =
             new GraspOptimizer<int>(
                 new FixedConstructionProcedure(5),
@@ -187,31 +187,31 @@ public sealed class GraspTests
 
         Assert.Equal(
             "grasp-feo-resende-1995",
-            optimizer.Descriptor.Id);
+            optimizer.Descriptor.Id); // Read the stable identifier advertised by the implementation.
 
         Assert.Contains(
-            optimizer.Descriptor.References,
+            optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference =>
                 reference.Doi == "10.1007/BF01096763");
-    }
+    } // End the scenario after all assertions have been evaluated.
 
     private sealed class DistanceProblem : IOptimizationProblem<int>
-    {
+    { // Keep scenario setup and checks for DistanceProblem together.
         public OptimizationSense Sense => OptimizationSense.Minimize;
 
         public double Evaluate(int solution) =>
             Math.Abs(10 - solution);
-    }
+    } // End the fixture scope for DistanceProblem.
 
     private struct ThreeCandidateEnumerator :
         IGraspCandidateEnumerator<int>
-    {
+    { // Keep scenario setup and checks for ThreeCandidateEnumerator together.
         private int _index;
 
         public ThreeCandidateEnumerator()
-        {
+        { // Establish the initial state of ThreeCandidateEnumerator.
             _index = 0;
-        }
+        } // Complete ThreeCandidateEnumerator construction after its initialization steps.
 
         public bool MoveNext(out int candidate)
         {
@@ -226,30 +226,30 @@ public sealed class GraspTests
             candidate = default;
             return false;
         }
-    }
+    } // End the fixture scope for ThreeCandidateEnumerator.
 
     private readonly struct EmptyCandidateEnumerator :
         IGraspCandidateEnumerator<int>
-    {
+    { // Keep scenario setup and checks for EmptyCandidateEnumerator together.
         public bool MoveNext(out int candidate)
         {
             candidate = default;
             return false;
         }
-    }
+    } // End the fixture scope for EmptyCandidateEnumerator.
 
     private sealed class OneStepConstructionModel :
         IGraspConstructionModel<int, int, ThreeCandidateEnumerator>
-    {
+    { // Keep scenario setup and checks for OneStepConstructionModel together.
         public OneStepConstructionModel(GraspGreedyScoreSense sense)
-        {
+        { // Establish the initial state of OneStepConstructionModel.
             GreedyScoreSense = sense;
-        }
+        } // Complete OneStepConstructionModel construction after its initialization steps.
 
         public GraspGreedyScoreSense GreedyScoreSense { get; }
 
         public int CreateInitialSolution(
-            IOptimizationProblem<int> problem,
+            IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) => 0;
 
         public bool IsComplete(
@@ -273,18 +273,18 @@ public sealed class GraspTests
             in int candidate,
             IOptimizationProblem<int> problem) =>
             solution = candidate;
-    }
+    } // End the fixture scope for OneStepConstructionModel.
 
     private sealed class AdaptiveTargetConstructionModel :
         IGraspConstructionModel<int, int, ThreeCandidateEnumerator>
-    {
+    { // Keep scenario setup and checks for AdaptiveTargetConstructionModel together.
         public int ScoreCalls { get; private set; }
 
         public GraspGreedyScoreSense GreedyScoreSense =>
             GraspGreedyScoreSense.Minimize;
 
         public int CreateInitialSolution(
-            IOptimizationProblem<int> problem,
+            IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) => 0;
 
         public bool IsComplete(
@@ -311,16 +311,16 @@ public sealed class GraspTests
             in int candidate,
             IOptimizationProblem<int> problem) =>
             solution += candidate;
-    }
+    } // End the fixture scope for AdaptiveTargetConstructionModel.
 
     private sealed class NonFiniteConstructionModel :
         IGraspConstructionModel<int, int, ThreeCandidateEnumerator>
-    {
+    { // Keep scenario setup and checks for NonFiniteConstructionModel together.
         public GraspGreedyScoreSense GreedyScoreSense =>
             GraspGreedyScoreSense.Minimize;
 
         public int CreateInitialSolution(
-            IOptimizationProblem<int> problem,
+            IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) => 0;
 
         public bool IsComplete(
@@ -345,16 +345,16 @@ public sealed class GraspTests
             IOptimizationProblem<int> problem)
         {
         }
-    }
+    } // End the fixture scope for NonFiniteConstructionModel.
 
     private sealed class EmptyConstructionModel :
         IGraspConstructionModel<int, int, EmptyCandidateEnumerator>
-    {
+    { // Keep scenario setup and checks for EmptyConstructionModel together.
         public GraspGreedyScoreSense GreedyScoreSense =>
             GraspGreedyScoreSense.Minimize;
 
         public int CreateInitialSolution(
-            IOptimizationProblem<int> problem,
+            IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) => 0;
 
         public bool IsComplete(
@@ -379,30 +379,30 @@ public sealed class GraspTests
             IOptimizationProblem<int> problem)
         {
         }
-    }
+    } // End the fixture scope for EmptyConstructionModel.
 
     private sealed class FixedConstructionProcedure :
         IGraspConstructionProcedure<int>
-    {
+    { // Keep scenario setup and checks for FixedConstructionProcedure together.
         private readonly int _solution;
 
         public FixedConstructionProcedure(int solution)
-        {
+        { // Establish the initial state of FixedConstructionProcedure.
             _solution = solution;
-        }
+        } // Complete FixedConstructionProcedure construction after its initialization steps.
 
         public GraspConstructionResult<int> Construct(
-            IOptimizationProblem<int> problem,
+            IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random,
             double alpha,
             int maximumConstructionSteps,
             CancellationToken cancellationToken) =>
             new(_solution, 1, 1);
-    }
+    } // End the fixture scope for FixedConstructionProcedure.
 
     private sealed class TargetLocalSearchProcedure :
         ILocalSearchProcedure<int>
-    {
+    { // Keep scenario setup and checks for TargetLocalSearchProcedure together.
         public LocalSearchProcedureResult Improve(
             ref int solution,
             double currentFitness,
@@ -419,20 +419,20 @@ public sealed class GraspTests
                 localOptimum: true,
                 StoppingDecision.Continue("TargetLocalSearch"));
         }
-    }
+    } // End the fixture scope for TargetLocalSearchProcedure.
 
     private sealed class NeverStoppingCriterion : IStoppingCriterion
-    {
-        public string Name => "Never";
+    { // Keep scenario setup and checks for NeverStoppingCriterion together.
+        public string Name => "Never"; // Identify the fixture policy that never asks the run to stop.
 
         public StoppingDecision Evaluate(
-            in OptimizationState state,
+            in OptimizationState state, // Read the current run snapshot without modifying it.
             OptimizationSense sense) =>
-            StoppingDecision.Continue(Name);
-    }
+            StoppingDecision.Continue(Name); // Leave the run's termination decision to the other applicable limits.
+    } // End the fixture scope for NeverStoppingCriterion.
 
     private sealed class AlwaysReplaceRandomSource : IRandomSource
-    {
+    { // Keep scenario setup and checks for AlwaysReplaceRandomSource together.
         public ulong Seed => 1UL;
 
         public ulong NextUInt64() => 0UL;
@@ -448,5 +448,5 @@ public sealed class GraspTests
 
         public void Fill(Span<byte> buffer) =>
             buffer.Clear();
-    }
-}
+    } // End the fixture scope for AlwaysReplaceRandomSource.
+} // End the fixture scope for GraspTests.

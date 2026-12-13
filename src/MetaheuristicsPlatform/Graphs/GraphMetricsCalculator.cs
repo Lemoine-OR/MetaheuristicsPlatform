@@ -62,12 +62,12 @@ public static class GraphMetricsCalculator
     {
         int degree = 0;
         foreach (int neighbor in graph.GetNeighbors(node))
-        {
+        { // Handle the current neighbor from the input sequence.
             if (neighbor != node)
             {
                 degree++;
             }
-        }
+        } // Finish the current neighbor before advancing the sequence.
 
         return degree;
     }
@@ -95,7 +95,7 @@ public static class GraphMetricsCalculator
                 int current = queue.Dequeue();
 
                 foreach (int neighbor in graph.GetNeighbors(current))
-                {
+                { // Handle the current neighbor from the input sequence.
                     if (neighbor == current || visited[neighbor])
                     {
                         continue;
@@ -103,7 +103,7 @@ public static class GraphMetricsCalculator
 
                     visited[neighbor] = true;
                     queue.Enqueue(neighbor);
-                }
+                } // Finish the current neighbor before advancing the sequence.
             }
         }
 
@@ -134,7 +134,7 @@ public static class GraphMetricsCalculator
                 int nextDistance = distances[current] + 1;
 
                 foreach (int neighbor in graph.GetNeighbors(current))
-                {
+                { // Handle the current neighbor from the input sequence.
                     if (neighbor == current || distances[neighbor] >= 0)
                     {
                         continue;
@@ -142,7 +142,7 @@ public static class GraphMetricsCalculator
 
                     distances[neighbor] = nextDistance;
                     queue.Enqueue(neighbor);
-                }
+                } // Finish the current neighbor before advancing the sequence.
             }
 
             for (int target = source + 1; target < n; target++)
@@ -175,12 +175,12 @@ public static class GraphMetricsCalculator
         {
             List<int> structuralNeighbors = [];
             foreach (int neighbor in graph.GetNeighbors(node))
-            {
+            { // Handle the current neighbor from the input sequence.
                 if (neighbor != node)
                 {
                     structuralNeighbors.Add(neighbor);
                 }
-            }
+            } // Finish the current neighbor before advancing the sequence.
 
             int degree = structuralNeighbors.Count;
             if (degree < 2)

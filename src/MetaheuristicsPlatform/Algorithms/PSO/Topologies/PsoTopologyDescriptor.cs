@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Classification;
+using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
 
 namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies;
 

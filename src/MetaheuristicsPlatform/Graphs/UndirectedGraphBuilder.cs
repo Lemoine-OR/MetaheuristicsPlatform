@@ -10,14 +10,14 @@ public sealed class UndirectedGraphBuilder
 
     /// <summary>Initializes a graph builder.</summary>
     public UndirectedGraphBuilder(int nodeCount)
-    {
+    { // Establish the initial state of UndirectedGraphBuilder.
         if (nodeCount <= 0)
         {
             throw new ArgumentOutOfRangeException(nameof(nodeCount));
         }
 
         NodeCount = nodeCount;
-    }
+    } // Complete UndirectedGraphBuilder construction after its initialization steps.
 
     /// <summary>Gets the number of vertices.</summary>
     public int NodeCount { get; }
@@ -70,7 +70,7 @@ public sealed class UndirectedGraphBuilder
         int selfLoopCount = 0;
 
         foreach (ulong encoded in _edges)
-        {
+        { // Handle the current encoded from the input sequence.
             Decode(encoded, out int first, out int second);
 
             adjacency[first].Add(second);
@@ -80,10 +80,10 @@ public sealed class UndirectedGraphBuilder
                 selfLoopCount++;
             }
             else
-            {
+            { // Handle the complementary case after the preceding condition failed.
                 adjacency[second].Add(first);
             }
-        }
+        } // Finish the current encoded before advancing the sequence.
 
         int[] offsets = new int[NodeCount + 1];
         int totalArcs = 0;
@@ -128,10 +128,10 @@ public sealed class UndirectedGraphBuilder
     }
 
     private void ValidateNode(int node)
-    {
+    { // Check the preconditions handled by ValidateNode.
         if ((uint)node >= (uint)NodeCount)
         {
             throw new ArgumentOutOfRangeException(nameof(node));
         }
-    }
+    } // Return normally once the applicable validation checks have passed.
 }

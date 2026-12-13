@@ -1,5 +1,5 @@
 using System.Runtime.CompilerServices;
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 using MetaheuristicsPlatform.Trajectory;
 using MetaheuristicsPlatform.Trajectory.Acceptance;
 
@@ -20,10 +20,10 @@ public sealed class ThresholdAcceptancePolicy :
     /// <param name="threshold">Acceptance threshold used when the policy starts.</param>
     public ThresholdAcceptancePolicy(
         double threshold)
-    {
+    { // Establish the initial state of ThresholdAcceptancePolicy.
         SetThreshold(
             threshold);
-    }
+    } // Complete ThresholdAcceptancePolicy construction after its initialization steps.
 
     /// <summary>Current non-negative acceptance threshold.</summary>
     public double Threshold { get; private set; }
@@ -49,7 +49,7 @@ public sealed class ThresholdAcceptancePolicy :
         in TrajectoryAcceptanceContext context,
         IRandomSource random)
     {
-        ArgumentNullException.ThrowIfNull(random);
+        ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         if (context.Quality !=
             TrajectoryTransitionQuality.Worsening)

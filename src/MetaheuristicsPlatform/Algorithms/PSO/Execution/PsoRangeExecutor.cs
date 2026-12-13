@@ -18,7 +18,7 @@ public static class PsoRangeExecutor
         int dimension,
         PsoExecutionOptions options,
         PsoParticleRangeAction action,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {
         if (particleCount <= 0)
         {
@@ -39,7 +39,7 @@ public static class PsoRangeExecutor
                 particleCount,
                 dimension))
         {
-            cancellationToken.ThrowIfCancellationRequested();
+            cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
             action(0, particleCount);
             return;
         }

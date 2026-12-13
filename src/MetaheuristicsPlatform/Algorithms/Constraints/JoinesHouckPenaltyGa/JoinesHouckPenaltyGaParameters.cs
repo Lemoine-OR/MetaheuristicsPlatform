@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Parameters;
+using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
 namespace MetaheuristicsPlatform.Algorithms.Constraints.JoinesHouckPenaltyGa;
 
@@ -26,7 +26,7 @@ public sealed class JoinesHouckPenaltyGaParameters : IMetaheuristicParameters
     public double Beta { get; init; } = 2.0;
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
-    {
+    { // Check the preconditions handled by Validate.
         if (PopulationSize < 4) throw new ArgumentOutOfRangeException(nameof(PopulationSize));
         if (MaximumGenerations <= 0) throw new ArgumentOutOfRangeException(nameof(MaximumGenerations));
         if (!double.IsFinite(CrossoverProbability) || CrossoverProbability < 0.0 || CrossoverProbability > 1.0) throw new ArgumentOutOfRangeException(nameof(CrossoverProbability));
@@ -35,5 +35,5 @@ public sealed class JoinesHouckPenaltyGaParameters : IMetaheuristicParameters
         if (!double.IsFinite(PenaltyConstant) || PenaltyConstant <= 0.0) throw new ArgumentOutOfRangeException(nameof(PenaltyConstant));
         if (!double.IsFinite(Alpha) || Alpha <= 0.0) throw new ArgumentOutOfRangeException(nameof(Alpha));
         if (!double.IsFinite(Beta) || Beta <= 0.0) throw new ArgumentOutOfRangeException(nameof(Beta));
-    }
+    } // Return normally once the applicable validation checks have passed.
 }

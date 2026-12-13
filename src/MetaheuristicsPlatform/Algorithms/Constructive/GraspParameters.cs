@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Parameters;
+using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
 namespace MetaheuristicsPlatform.Algorithms.Constructive;
 
@@ -23,7 +23,7 @@ public sealed class GraspParameters : IMetaheuristicParameters
 
     /// <inheritdoc />
     public void Validate()
-    {
+    { // Check the preconditions handled by Validate.
         if (MaximumIterations <= 0)
         {
             throw new ArgumentOutOfRangeException(nameof(MaximumIterations));
@@ -38,5 +38,5 @@ public sealed class GraspParameters : IMetaheuristicParameters
         {
             throw new ArgumentOutOfRangeException(nameof(MaximumConstructionSteps));
         }
-    }
+    } // Return normally once the applicable validation checks have passed.
 }

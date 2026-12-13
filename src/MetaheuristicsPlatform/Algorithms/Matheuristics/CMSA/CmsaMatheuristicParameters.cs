@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Parameters;
+using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
 namespace MetaheuristicsPlatform.Algorithms.Matheuristics.CMSA;
 
@@ -18,7 +18,7 @@ public sealed class CmsaMatheuristicParameters : IMetaheuristicParameters
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
-    {
+    { // Check the preconditions handled by Validate.
         if (MaximumIterations <= 0)
             throw new ArgumentOutOfRangeException(nameof(MaximumIterations));
         if (ConstructionsPerIteration <= 0)
@@ -27,5 +27,5 @@ public sealed class CmsaMatheuristicParameters : IMetaheuristicParameters
             throw new ArgumentOutOfRangeException(nameof(MaximumAge));
         if (NodeLimit <= 0)
             throw new ArgumentOutOfRangeException(nameof(NodeLimit));
-    }
+    } // Return normally once the applicable validation checks have passed.
 }

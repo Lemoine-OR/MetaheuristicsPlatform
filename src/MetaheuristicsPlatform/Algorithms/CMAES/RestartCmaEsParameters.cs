@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Parameters;
+using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
 namespace MetaheuristicsPlatform.Algorithms.CMAES;
 
@@ -53,7 +53,7 @@ public sealed class RestartCmaEsParameters : IMetaheuristicParameters
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
-    {
+    { // Check the preconditions handled by Validate.
         if (InitialPopulationSize < 0)
         {
             throw new ArgumentOutOfRangeException(nameof(InitialPopulationSize));
@@ -116,5 +116,5 @@ public sealed class RestartCmaEsParameters : IMetaheuristicParameters
                 }
             }
         }
-    }
+    } // Return normally once the applicable validation checks have passed.
 }

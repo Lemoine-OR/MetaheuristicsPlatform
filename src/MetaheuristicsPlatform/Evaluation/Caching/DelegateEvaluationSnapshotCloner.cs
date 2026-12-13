@@ -12,12 +12,12 @@ public sealed class DelegateEvaluationSnapshotCloner<T> :
     /// <exception cref="ArgumentNullException">The clone function is null.</exception>
     public DelegateEvaluationSnapshotCloner(
         Func<T, T> clone)
-    {
+    { // Establish the initial state of DelegateEvaluationSnapshotCloner.
         _clone =
             clone ??
             throw new ArgumentNullException(
                 nameof(clone));
-    }
+    } // Complete DelegateEvaluationSnapshotCloner construction after its initialization steps.
 
     /// <summary>Captures a snapshot through the configured function.</summary>
     /// <param name="value">Value passed to the snapshot function.</param>

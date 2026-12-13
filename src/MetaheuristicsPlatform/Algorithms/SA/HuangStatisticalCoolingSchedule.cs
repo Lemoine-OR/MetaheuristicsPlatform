@@ -17,7 +17,7 @@ public sealed class HuangStatisticalCoolingSchedule :
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public HuangStatisticalCoolingSchedule(
         double lambda = 0.6)
-    {
+    { // Establish the initial state of HuangStatisticalCoolingSchedule.
         if (!double.IsFinite(lambda) ||
             lambda <= 0.0 ||
             lambda > 1.0)
@@ -27,7 +27,7 @@ public sealed class HuangStatisticalCoolingSchedule :
         }
 
         Lambda = lambda;
-    }
+    } // Complete HuangStatisticalCoolingSchedule construction after its initialization steps.
 
     /// <summary>The cooling parameter scaling the effect of observed objective variation.</summary>
     public double Lambda { get; }

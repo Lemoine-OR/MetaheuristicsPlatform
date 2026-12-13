@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
 namespace MetaheuristicsPlatform.Algorithms.Memetic;
 
@@ -74,12 +74,12 @@ public sealed class PeriodicMemeticLocalSearchPolicy :
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public PeriodicMemeticLocalSearchPolicy(
         int period)
-    {
+    { // Establish the initial state of PeriodicMemeticLocalSearchPolicy.
         if (period <= 0)
             throw new ArgumentOutOfRangeException(nameof(period));
 
         Period = period;
-    }
+    } // Complete PeriodicMemeticLocalSearchPolicy construction after its initialization steps.
 
     /// <summary>Interval between applications of the periodic policy.</summary>
     public int Period { get; }
@@ -117,7 +117,7 @@ public sealed class ProbabilisticMemeticLocalSearchPolicy :
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public ProbabilisticMemeticLocalSearchPolicy(
         double probability)
-    {
+    { // Establish the initial state of ProbabilisticMemeticLocalSearchPolicy.
         if (!double.IsFinite(probability) ||
             probability < 0.0 ||
             probability > 1.0)
@@ -127,7 +127,7 @@ public sealed class ProbabilisticMemeticLocalSearchPolicy :
         }
 
         Probability = probability;
-    }
+    } // Complete ProbabilisticMemeticLocalSearchPolicy construction after its initialization steps.
 
     /// <summary>Probability used by the selection or activation policy.</summary>
     public double Probability { get; }
@@ -171,7 +171,7 @@ public sealed class TopFractionMemeticLocalSearchPolicy :
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public TopFractionMemeticLocalSearchPolicy(
         double fraction)
-    {
+    { // Establish the initial state of TopFractionMemeticLocalSearchPolicy.
         if (!double.IsFinite(fraction) ||
             fraction <= 0.0 ||
             fraction > 1.0)
@@ -181,7 +181,7 @@ public sealed class TopFractionMemeticLocalSearchPolicy :
         }
 
         Fraction = fraction;
-    }
+    } // Complete TopFractionMemeticLocalSearchPolicy construction after its initialization steps.
 
     /// <summary>The fraction of the ranked population selected for local search.</summary>
     public double Fraction { get; }
@@ -233,7 +233,7 @@ public sealed class StagnationAdaptiveMemeticLocalSearchPolicy :
         double minimumProbability = 0.1,
         double maximumProbability = 1.0,
         int stagnationWindow = 10)
-    {
+    { // Establish the initial state of StagnationAdaptiveMemeticLocalSearchPolicy.
         if (!double.IsFinite(minimumProbability) ||
             minimumProbability < 0.0 ||
             minimumProbability > 1.0)
@@ -259,7 +259,7 @@ public sealed class StagnationAdaptiveMemeticLocalSearchPolicy :
         MinimumProbability = minimumProbability;
         MaximumProbability = maximumProbability;
         StagnationWindow = stagnationWindow;
-    }
+    } // Complete StagnationAdaptiveMemeticLocalSearchPolicy construction after its initialization steps.
 
     /// <summary>Lower bound of the adaptive probability range.</summary>
     public double MinimumProbability { get; }

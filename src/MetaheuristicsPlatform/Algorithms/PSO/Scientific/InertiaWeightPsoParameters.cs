@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Parameters;
+using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
 namespace MetaheuristicsPlatform.Algorithms.PSO.Scientific;
 
@@ -20,14 +20,14 @@ public sealed class InertiaWeightPsoParameters : IMetaheuristicParameters
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
-    {
+    { // Check the preconditions handled by Validate.
         if (SwarmSize <= 0) throw new ArgumentOutOfRangeException(nameof(SwarmSize));
         if (MaximumIterations <= 0) throw new ArgumentOutOfRangeException(nameof(MaximumIterations));
         RequireFiniteNonNegative(InertiaWeight, nameof(InertiaWeight));
         RequireFiniteNonNegative(CognitiveCoefficient, nameof(CognitiveCoefficient));
         RequireFiniteNonNegative(SocialCoefficient, nameof(SocialCoefficient));
         RequireFiniteNonNegative(InitialVelocityRangeFraction, nameof(InitialVelocityRangeFraction));
-    }
+    } // Return normally once the applicable validation checks have passed.
 
     private static void RequireFiniteNonNegative(double value, string name)
     {

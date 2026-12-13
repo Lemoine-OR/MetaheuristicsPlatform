@@ -1,13 +1,13 @@
-using MetaheuristicsPlatform.Algorithms.DE.Adaptive;
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class JadeArchiveTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for JadeArchiveTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void IndexedArchiveReadReturnsOwnedSnapshot()
-    {
+    { // Set up the input and exercise the contract under test.
         var archive =
             new DeExternalArchive(
                 capacity: 4,
@@ -30,11 +30,11 @@ public sealed class JadeArchiveTests
         Assert.Equal(
             new[] { 1.0, 2.0, 3.0 },
             archive.GetVectorReadOnly(0).ToArray());
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void FullArchiveNeverExceedsConfiguredCapacity()
-    {
+    { // Set up the input and exercise the contract under test.
         var archive =
             new DeExternalArchive(
                 capacity: 3,
@@ -59,5 +59,5 @@ public sealed class JadeArchiveTests
             Assert.True(
                 archive.Count <= 3);
         }
-    }
-}
+    } // End the scenario after all assertions have been evaluated.
+} // End the fixture scope for JadeArchiveTests.

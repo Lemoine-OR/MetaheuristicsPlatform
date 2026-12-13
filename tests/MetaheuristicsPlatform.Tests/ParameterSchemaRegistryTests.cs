@@ -1,12 +1,12 @@
 using MetaheuristicsPlatform.ReferenceGrade;
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class ParameterSchemaRegistryTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for ParameterSchemaRegistryTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void Register_RejectsDuplicateParameterNames_AndDuplicateAlgorithmIds()
-    {
+    { // Set up the input and exercise the contract under test.
         ParameterSchemaRegistry registry = new();
         var schema = new[]
         {
@@ -19,5 +19,5 @@ public sealed class ParameterSchemaRegistryTests
         Assert.Throws<ArgumentException>(() => registry.Register(
             "other-id",
             new[] { schema[0], schema[0] }));
-    }
-}
+    } // End the scenario after all assertions have been evaluated.
+} // End the fixture scope for ParameterSchemaRegistryTests.

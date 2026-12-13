@@ -1,18 +1,18 @@
-using MetaheuristicsPlatform.Algorithms.DE.Adaptive;
-using MetaheuristicsPlatform.Algorithms.DE.Execution;
-using MetaheuristicsPlatform.Core;
+using MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Algorithms.DE.Execution; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Execution;
-using MetaheuristicsPlatform.Random;
-using MetaheuristicsPlatform.SearchSpaces.Continuous;
-using MetaheuristicsPlatform.Stopping;
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
+using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class JadeOptimizerTests
-{
-    [Fact]
-    public void SameSeedProducesSameResult()
-    {
+{ // Keep scenario setup and checks for JadeOptimizerTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
+    public void SameSeedProducesSameResult() // Exercise reproducibility when both runs use the same seed.
+    { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> first =
             Run(
                 seed: 20260814UL,
@@ -34,11 +34,11 @@ public sealed class JadeOptimizerTests
         Assert.Equal(
             first.BestSolution,
             second.BestSolution);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void SequentialAndParallelAreDeterministicallyEquivalent()
-    {
+    { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> sequential =
             Run(
                 seed: 987654321UL,
@@ -60,14 +60,14 @@ public sealed class JadeOptimizerTests
         Assert.Equal(
             sequential.BestSolution,
             parallel.BestSolution);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Theory]
+    [Theory] // Run the scenario for each supplied input case.
     [InlineData(true)]
     [InlineData(false)]
     public void OptionalArchiveModesRunAndImproveInitialPopulation(
         bool useArchive)
-    {
+    { // Set up the input and exercise the contract under test.
         const int populationSize = 64;
         const ulong seed = 123456UL;
 
@@ -101,7 +101,7 @@ public sealed class JadeOptimizerTests
                                     EvaluationExecutionMode.Sequential
                             }
                     },
-                    new ArraySolutionCloner<double>(),
+                    new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                     new MaxIterationsStoppingCriterion(50),
                     new OptimizationOptions
                     {
@@ -109,18 +109,18 @@ public sealed class JadeOptimizerTests
                         RandomSourceFactory =
                             Xoshiro256StarStarRandomSourceFactory.Instance
                     },
-                    cancellationToken:
-                        TestContext.Current.CancellationToken);
+                    cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
+                        TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         Assert.True(
             result.BestFitness < initialBest,
             $"Expected JADE to improve its exact initial population. " +
             $"Initial={initialBest:R}; Final={result.BestFitness:R}.");
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void DescriptorContainsCanonicalReferenceAndAdaptiveMemoryMechanisms()
-    {
+    { // Set up the input and exercise the contract under test.
         var descriptor =
             new JadeOptimizer()
                 .Descriptor;
@@ -142,7 +142,7 @@ public sealed class JadeOptimizerTests
             reference =>
                 reference.Doi ==
                 "10.1109/TEVC.2009.2014613");
-    }
+    } // End the scenario after all assertions have been evaluated.
 
     private static OptimizationResult<double[]> Run(
         ulong seed,
@@ -170,14 +170,14 @@ public sealed class JadeOptimizerTests
                             MaxDegreeOfParallelism = 4
                         }
                 },
-                new ArraySolutionCloner<double>(),
+                new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new MaxIterationsStoppingCriterion(30),
                 new OptimizationOptions
                 {
                     Seed = seed
                 },
-                cancellationToken:
-                    TestContext.Current.CancellationToken);
+                cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
+                    TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
     }
 
     private static double ComputeInitialBest(
@@ -226,7 +226,7 @@ public sealed class JadeOptimizerTests
                 16,
                 -5.12,
                 5.12),
-            OptimizationSense.Minimize,
+            OptimizationSense.Minimize, // Treat lower objective values as preferable.
             static position =>
             {
                 double sum = 0.0;
@@ -247,4 +247,4 @@ public sealed class JadeOptimizerTests
                 EvaluationCostHint.Light,
             evaluationVariabilityHint:
                 EvaluationVariabilityHint.Uniform);
-}
+} // End the fixture scope for JadeOptimizerTests.

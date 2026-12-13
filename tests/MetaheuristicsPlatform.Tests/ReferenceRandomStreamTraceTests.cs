@@ -1,12 +1,12 @@
 using MetaheuristicsPlatform.ReferenceGrade;
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class ReferenceRandomStreamTraceTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for ReferenceRandomStreamTraceTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void DeriveSeed_IsDeterministicAcrossEquivalentTraces()
-    {
+    { // Set up the input and exercise the contract under test.
         ReferenceRandomStreamTrace first = new(123456UL);
         ReferenceRandomStreamTrace second = new(123456UL);
 
@@ -15,5 +15,5 @@ public sealed class ReferenceRandomStreamTraceTests
 
         Assert.Equal(firstSeed, secondSeed);
         Assert.Throws<InvalidOperationException>(() => first.DeriveSeed("mutation", 0));
-    }
-}
+    } // End the scenario after all assertions have been evaluated.
+} // End the fixture scope for ReferenceRandomStreamTraceTests.

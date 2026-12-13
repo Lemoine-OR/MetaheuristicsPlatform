@@ -1,7 +1,7 @@
-using MetaheuristicsPlatform.Callbacks;
-using MetaheuristicsPlatform.Classification;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Stopping;
+using MetaheuristicsPlatform.Callbacks; // Use the shared hooks for recording optimization progress.
+using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
 namespace MetaheuristicsPlatform.Algorithms.ScatterSearch;
 
@@ -38,8 +38,8 @@ public sealed class ScatterSearchOptimizer<TSolution> :
             new PairwiseNewScatterSearchSubsetGenerationMethod<TSolution>(),
             combination,
             distance)
-    {
-    }
+    { // Establish the initial state of ScatterSearchOptimizer.
+    } // Complete ScatterSearchOptimizer construction after its initialization steps.
 
     /// <summary>Creates the optimizer with the components it will use to execute a run.</summary>
     /// <param name="diversification">Procedure used to produce diversified solutions.</param>
@@ -63,8 +63,8 @@ public sealed class ScatterSearchOptimizer<TSolution> :
             combination,
             distance,
             referenceSetRebuilding: null)
-    {
-    }
+    { // Establish the initial state of ScatterSearchOptimizer.
+    } // Complete ScatterSearchOptimizer construction after its initialization steps.
 
     /// <summary>Creates the optimizer with the components it will use to execute a run.</summary>
     /// <param name="diversification">Procedure used to produce diversified solutions.</param>
@@ -83,7 +83,7 @@ public sealed class ScatterSearchOptimizer<TSolution> :
         IScatterSearchSolutionCombinationMethod<TSolution> combination,
         IScatterSearchDistance<TSolution> distance,
         IScatterSearchReferenceSetRebuildingMethod<TSolution>? referenceSetRebuilding)
-    {
+    { // Establish the initial state of ScatterSearchOptimizer.
         _diversification =
             diversification ??
             throw new ArgumentNullException(nameof(diversification));
@@ -109,7 +109,7 @@ public sealed class ScatterSearchOptimizer<TSolution> :
 
         _referenceSetRebuilding =
             referenceSetRebuilding;
-    }
+    } // Complete ScatterSearchOptimizer construction after its initialization steps.
 
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
@@ -117,7 +117,7 @@ public sealed class ScatterSearchOptimizer<TSolution> :
         Id = "scatter-search-marti-laguna-glover-2006",
         Name = "Scatter Search",
         Acronym = "SS",
-        SolutionModel = MetaheuristicSolutionModel.Population,
+        SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
         Families = MetaheuristicFamily.Evolutionary,
         Mechanisms =
             MetaheuristicMechanism.EvolutionaryOperators |
@@ -156,17 +156,17 @@ public sealed class ScatterSearchOptimizer<TSolution> :
         IOptimizationProblem<TSolution> problem,
         ScatterSearchParameters parameters,
         ISolutionCloner<TSolution> solutionCloner,
-        IStoppingCriterion stoppingCriterion,
-        OptimizationOptions? options = null,
+        IStoppingCriterion stoppingCriterion, // Receive the policy that decides when to stop at a checkpoint.
+        OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         IOptimizationCallback<TSolution>? callback = null,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {
-        ArgumentNullException.ThrowIfNull(problem);
-        ArgumentNullException.ThrowIfNull(parameters);
-        ArgumentNullException.ThrowIfNull(solutionCloner);
-        ArgumentNullException.ThrowIfNull(stoppingCriterion);
+        ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
+        ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
+        ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
+        ArgumentNullException.ThrowIfNull(stoppingCriterion); // Require the policy that controls termination at search checkpoints.
 
-        parameters.Validate();
+        parameters.Validate(); // Reject inconsistent search settings before using them.
 
         var context =
             new OptimizationContext<TSolution>(
@@ -204,7 +204,7 @@ public sealed class ScatterSearchOptimizer<TSolution> :
 
         for (int i = 0; i < parameters.DiversificationPopulationSize; i++)
         {
-            cancellationToken.ThrowIfCancellationRequested();
+            cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             TSolution solution =
                 _diversification.Generate(
@@ -279,14 +279,14 @@ public sealed class ScatterSearchOptimizer<TSolution> :
         StoppingDecision stop =
             context.EvaluateStopping(state);
 
-        if (stop.ShouldStop)
-            return context.Complete(stop, state);
+        if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
+            return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
 
         for (int iteration = 1;
              iteration <= parameters.MaximumIterations;
              iteration++)
         {
-            cancellationToken.ThrowIfCancellationRequested();
+            cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             IReadOnlyList<ScatterSearchSubset<TSolution>> subsets =
                 _subsetGeneration.Generate(referenceSet);
@@ -309,7 +309,7 @@ public sealed class ScatterSearchOptimizer<TSolution> :
                         referenceSetUpdates,
                         improvementInvocations);
 
-                return context.Complete(
+                return context.Complete( // Finalize the run using the stop decision and state supplied below.
                     StoppingDecision.Stop(
                         "ReferenceSetStable",
                         "No new reference subset remains to be combined."),
@@ -322,7 +322,7 @@ public sealed class ScatterSearchOptimizer<TSolution> :
             bool refreshImmediately = false;
 
             foreach (ScatterSearchSubset<TSolution> subset in subsets)
-            {
+            { // Handle the current subset from the input sequence.
                 IEnumerable<TSolution> combined =
                     _combination.Combine(
                         subset,
@@ -332,8 +332,8 @@ public sealed class ScatterSearchOptimizer<TSolution> :
                         "The Scatter Search combination method returned null.");
 
                 foreach (TSolution rawCandidate in combined)
-                {
-                    cancellationToken.ThrowIfCancellationRequested();
+                { // Handle the current rawCandidate from the input sequence.
+                    cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
                     // A combination method may return a RefSet-owned object.
                     // Clone before optional improvement so domain code cannot mutate
@@ -404,16 +404,16 @@ public sealed class ScatterSearchOptimizer<TSolution> :
                     stop =
                         context.EvaluateStopping(state);
 
-                    if (stop.ShouldStop)
-                        return context.Complete(stop, state);
+                    if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
+                        return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
 
                     if (refreshImmediately)
                         break;
-                }
+                } // Finish the current rawCandidate before advancing the sequence.
 
                 if (refreshImmediately)
                     break;
-            }
+            } // Finish the current subset before advancing the sequence.
 
             state =
                 CreateState(
@@ -432,8 +432,8 @@ public sealed class ScatterSearchOptimizer<TSolution> :
             stop =
                 context.EvaluateStopping(state);
 
-            if (stop.ShouldStop)
-                return context.Complete(stop, state);
+            if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
+                return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
 
             if (refreshImmediately)
                 continue;
@@ -451,7 +451,7 @@ public sealed class ScatterSearchOptimizer<TSolution> :
                          rebuildIndex < parameters.RebuildDiversificationPopulationSize;
                          rebuildIndex++)
                     {
-                        cancellationToken.ThrowIfCancellationRequested();
+                        cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
                         TSolution rebuildSolution =
                             _diversification.Generate(
@@ -512,7 +512,7 @@ public sealed class ScatterSearchOptimizer<TSolution> :
                     }
                 }
 
-                return context.Complete(
+                return context.Complete( // Finalize the run using the stop decision and state supplied below.
                     StoppingDecision.Stop(
                         "ReferenceSetStable",
                         "The complete Scatter Search round produced no accepted RefSet update and no enabled RefSet rebuild refreshed the search."),
@@ -530,7 +530,7 @@ public sealed class ScatterSearchOptimizer<TSolution> :
                 referenceSetUpdates,
                 improvementInvocations);
 
-        return context.Complete(
+        return context.Complete( // Finalize the run using the stop decision and state supplied below.
             StoppingDecision.Stop(
                 "MaximumScatterSearchIterations",
                 "The configured Scatter Search round limit was reached."),

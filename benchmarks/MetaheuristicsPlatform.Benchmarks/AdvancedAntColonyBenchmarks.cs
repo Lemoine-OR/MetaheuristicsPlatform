@@ -1,20 +1,20 @@
-using BenchmarkDotNet.Attributes;
-using MetaheuristicsPlatform.Algorithms.AntColony;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Random;
-using MetaheuristicsPlatform.Stopping;
+using BenchmarkDotNet.Attributes; // Expose benchmark lifecycle and measurement metadata to the runner.
+using MetaheuristicsPlatform.Algorithms.AntColony; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
-namespace MetaheuristicsPlatform.Benchmarks;
+namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate from the library's API.
 
-[MemoryDiagnoser]
+[MemoryDiagnoser] // Record allocations alongside elapsed time to characterize the workload.
 public class AdvancedAntColonyBenchmarks
-{
+{ // Keep scenario setup and checks for AdvancedAntColonyBenchmarks together.
     private readonly Model _model = new();
     private readonly Problem _problem = new();
     private readonly ImmutableSolutionCloner<int> _cloner = new();
     private readonly ConstantAntSystemDepositPolicy<int> _deposit = new(0.1);
 
-    [Benchmark]
+    [Benchmark] // Include this operation in the benchmark workload.
     public double AntColonySystem()
     {
         var optimizer =
@@ -34,7 +34,7 @@ public class AdvancedAntColonyBenchmarks
             new OptimizationOptions { Seed = 123456UL }).BestFitness;
     }
 
-    [Benchmark]
+    [Benchmark] // Include this operation in the benchmark workload.
     public double MaxMinAntSystem()
     {
         var optimizer =
@@ -55,13 +55,13 @@ public class AdvancedAntColonyBenchmarks
     }
 
     private sealed class Problem : IOptimizationProblem<int>
-    {
+    { // Keep scenario setup and checks for Problem together.
         public OptimizationSense Sense => OptimizationSense.Minimize;
         public double Evaluate(int solution) => Math.Abs(100 - solution) + 1.0;
-    }
+    } // End the fixture scope for Problem.
 
     private struct Enumerator : IAntColonyCandidateEnumerator<int>
-    {
+    { // Keep scenario setup and checks for Enumerator together.
         private int _i;
         public bool MoveNext(out int component)
         {
@@ -74,16 +74,16 @@ public class AdvancedAntColonyBenchmarks
             component = 0;
             return false;
         }
-    }
+    } // End the fixture scope for Enumerator.
 
     private sealed class Model :
         IAntColonyConstructionModel<int,int,int,Enumerator>
-    {
+    { // Keep scenario setup and checks for Model together.
         public int CreateInitialSolution(IOptimizationProblem<int> problem, IRandomSource random) => 0;
         public bool IsComplete(in int solution, IOptimizationProblem<int> problem) => solution >= 100;
         public Enumerator GetCandidateEnumerator(in int solution, IOptimizationProblem<int> problem) => new();
         public int GetPheromoneKey(in int solution, in int component, IOptimizationProblem<int> problem) => (solution * 10) + component;
         public double EvaluateHeuristic(in int solution, in int component, IOptimizationProblem<int> problem) => 1.0 / (1.0 + Math.Abs(100 - (solution + component)));
         public void ApplyComponent(ref int solution, in int component, IOptimizationProblem<int> problem) => solution += component;
-    }
-}
+    } // End the fixture scope for Model.
+} // End the fixture scope for AdvancedAntColonyBenchmarks.

@@ -1,24 +1,24 @@
-using BenchmarkDotNet.Attributes;
-using MetaheuristicsPlatform.Algorithms.Acceptance;
-using MetaheuristicsPlatform.Algorithms.SA;
-using MetaheuristicsPlatform.Algorithms.TA;
-using MetaheuristicsPlatform.Algorithms.TS;
-using MetaheuristicsPlatform.Core;
+using BenchmarkDotNet.Attributes; // Expose benchmark lifecycle and measurement metadata to the runner.
+using MetaheuristicsPlatform.Algorithms.Acceptance; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Algorithms.SA; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Algorithms.TA; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Algorithms.TS; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Neighborhoods;
-using MetaheuristicsPlatform.Parameters;
-using MetaheuristicsPlatform.Random;
-using MetaheuristicsPlatform.Stopping;
+using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 using MetaheuristicsPlatform.Trajectory.Moves;
 
-namespace MetaheuristicsPlatform.Benchmarks;
+namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate from the library's API.
 
 /// <summary>
 /// Compares each optimizer against its own reference on a seeded integer landscape
 /// with a bounded evaluation budget and the same exact candidate objective for all methods.
 /// </summary>
-[MemoryDiagnoser]
+[MemoryDiagnoser] // Record allocations alongside elapsed time to characterize the workload.
 public class MissingTrajectoryBenchmarks
-{
+{ // Keep scenario setup and checks for MissingTrajectoryBenchmarks together.
     private const int DomainSize = 4096;
     private const int MoveCount = 16;
     private const int InitialSolution = 3500;
@@ -50,7 +50,7 @@ public class MissingTrajectoryBenchmarks
     [Params(1024, 8192)]
     public int EvaluationBudget { get; set; }
 
-    [GlobalSetup]
+    [GlobalSetup] // Prepare fixture state outside the timed benchmark iterations.
     public void Setup() => _stopping = new MaxEvaluationsStoppingCriterion(EvaluationBudget);
 
     [Benchmark(Description = "simulated-annealing-metropolis")]
@@ -118,7 +118,7 @@ public class MissingTrajectoryBenchmarks
     private static int Step(int index) => (index & 1) == 0 ? (index / 2) + 1 : -((index / 2) + 1);
 
     private sealed class RuggedRingProblem : IOptimizationProblem<int>
-    {
+    { // Keep scenario setup and checks for RuggedRingProblem together.
         public OptimizationSense Sense => OptimizationSense.Minimize;
 
         public double Evaluate(int solution) => Objective(solution);
@@ -131,12 +131,12 @@ public class MissingTrajectoryBenchmarks
             int ripple = ((1031 * solution) % 257) * 32;
             return (distance * distance) + ripple;
         }
-    }
+    } // End the fixture scope for RuggedRingProblem.
 
     private sealed class RingNeighborhood :
         IStochasticNeighborhood<int, int>,
         IEnumeratedNeighborhood<int, int, RingEnumerator>
-    {
+    { // Keep scenario setup and checks for RingNeighborhood together.
         public bool TrySampleMove(in int solution, IRandomSource random, out int move)
         {
             move = Step(random.NextInt32(MoveCount));
@@ -144,10 +144,10 @@ public class MissingTrajectoryBenchmarks
         }
 
         public RingEnumerator GetEnumerator(in int solution) => new();
-    }
+    } // End the fixture scope for RingNeighborhood.
 
     private struct RingEnumerator : INeighborhoodEnumerator<int>
-    {
+    { // Keep scenario setup and checks for RingEnumerator together.
         private int _index;
 
         public bool MoveNext(out int move)
@@ -161,10 +161,10 @@ public class MissingTrajectoryBenchmarks
             move = Step(_index++);
             return true;
         }
-    }
+    } // End the fixture scope for RingEnumerator.
 
     private sealed class RingMoves : IReversibleMoveOperator<int, int, int>, IMoveObjectiveDeltaEvaluator<int, int>
-    {
+    { // Keep scenario setup and checks for RingMoves together.
         public int CaptureUndo(in int solution, in int move) => solution;
 
         public void Apply(ref int solution, in int move) => solution = Candidate(solution, move);
@@ -177,12 +177,12 @@ public class MissingTrajectoryBenchmarks
             candidateObjective = RuggedRingProblem.Objective(Candidate(solution, move));
             return true;
         }
-    }
+    } // End the fixture scope for RingMoves.
 
     private sealed class RingTabuAttributes : ITabuAttributeProvider<int, int, int>
-    {
+    { // Keep scenario setup and checks for RingTabuAttributes together.
         public int GetCandidateAttribute(in int solution, in int move) => Candidate(solution, move);
 
         public int GetAttributeToForbid(in int solution, in int move) => solution;
-    }
-}
+    } // End the fixture scope for RingTabuAttributes.
+} // End the fixture scope for MissingTrajectoryBenchmarks.

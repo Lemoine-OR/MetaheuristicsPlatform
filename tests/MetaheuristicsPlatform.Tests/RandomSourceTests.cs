@@ -1,12 +1,12 @@
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class RandomSourceTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for RandomSourceTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void SameSeed_ProducesSameSequence()
-    {
+    { // Set up the input and exercise the contract under test.
         var first = new Xoshiro256StarStarRandomSource(123456789UL);
         var second = new Xoshiro256StarStarRandomSource(123456789UL);
 
@@ -14,20 +14,20 @@ public sealed class RandomSourceTests
         {
             Assert.Equal(first.NextUInt64(), second.NextUInt64());
         }
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void DifferentSeeds_ProduceDifferentInitialSequence()
-    {
+    { // Set up the input and exercise the contract under test.
         var first = new Xoshiro256StarStarRandomSource(1UL);
         var second = new Xoshiro256StarStarRandomSource(2UL);
 
         Assert.NotEqual(first.NextUInt64(), second.NextUInt64());
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void NextDouble_IsAlwaysInsideHalfOpenUnitInterval()
-    {
+    { // Set up the input and exercise the contract under test.
         var random = new Xoshiro256StarStarRandomSource(42UL);
 
         for (int i = 0; i < 10000; i++)
@@ -36,11 +36,11 @@ public sealed class RandomSourceTests
             Assert.True(value >= 0.0);
             Assert.True(value < 1.0);
         }
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void NextInt32_RespectsRequestedRange()
-    {
+    { // Set up the input and exercise the contract under test.
         var random = new Xoshiro256StarStarRandomSource(42UL);
 
         for (int i = 0; i < 10000; i++)
@@ -48,11 +48,11 @@ public sealed class RandomSourceTests
             int value = random.NextInt32(-17, 23);
             Assert.InRange(value, -17, 22);
         }
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void Fill_IsDeterministic()
-    {
+    { // Set up the input and exercise the contract under test.
         var first = new Xoshiro256StarStarRandomSource(99UL);
         var second = new Xoshiro256StarStarRandomSource(99UL);
 
@@ -63,5 +63,5 @@ public sealed class RandomSourceTests
         second.Fill(secondBytes);
 
         Assert.Equal(firstBytes, secondBytes);
-    }
-}
+    } // End the scenario after all assertions have been evaluated.
+} // End the fixture scope for RandomSourceTests.

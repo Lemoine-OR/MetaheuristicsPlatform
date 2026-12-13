@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Parameters;
+using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
 namespace MetaheuristicsPlatform.Algorithms.Neighborhood;
 
@@ -26,7 +26,7 @@ public sealed class GuidedLocalSearchParameters : IMetaheuristicParameters
 
     /// <inheritdoc />
     public void Validate()
-    {
+    { // Check the preconditions handled by Validate.
         if (!double.IsFinite(PenaltyWeight) || PenaltyWeight <= 0.0)
         {
             throw new ArgumentOutOfRangeException(nameof(PenaltyWeight));
@@ -47,5 +47,5 @@ public sealed class GuidedLocalSearchParameters : IMetaheuristicParameters
         {
             throw new ArgumentOutOfRangeException(nameof(SelectionPolicy));
         }
-    }
+    } // Return normally once the applicable validation checks have passed.
 }

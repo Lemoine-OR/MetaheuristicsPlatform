@@ -1,6 +1,6 @@
-using MetaheuristicsPlatform.Core;
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Graphs;
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
 namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies;
 
@@ -32,7 +32,7 @@ public sealed class DClusterTopology : IPsoTopology
     public DClusterTopology(
         int clusterSize,
         bool includeSelf = true)
-    {
+    { // Establish the initial state of DClusterTopology.
         if (clusterSize <= 0)
         {
             throw new ArgumentOutOfRangeException(nameof(clusterSize));
@@ -40,7 +40,7 @@ public sealed class DClusterTopology : IPsoTopology
 
         ClusterSize = clusterSize;
         IncludeSelf = includeSelf;
-    }
+    } // Complete DClusterTopology construction after its initialization steps.
 
     /// <summary>The configured size of a D-cluster.</summary>
     public int ClusterSize { get; }
@@ -66,7 +66,7 @@ public sealed class DClusterTopology : IPsoTopology
         IRandomSource random)
     {
         ArgumentNullException.ThrowIfNull(context);
-        ArgumentNullException.ThrowIfNull(random);
+        ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         if (!context.HasCurrentFitness)
         {

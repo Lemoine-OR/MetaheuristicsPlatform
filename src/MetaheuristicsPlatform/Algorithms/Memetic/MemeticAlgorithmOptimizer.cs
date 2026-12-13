@@ -1,10 +1,10 @@
 using MetaheuristicsPlatform.Algorithms.GeneticAlgorithm;
 using MetaheuristicsPlatform.Algorithms.Neighborhood;
-using MetaheuristicsPlatform.Callbacks;
-using MetaheuristicsPlatform.Catalog;
-using MetaheuristicsPlatform.Classification;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Stopping;
+using MetaheuristicsPlatform.Callbacks; // Use the shared hooks for recording optimization progress.
+using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
+using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
 namespace MetaheuristicsPlatform.Algorithms.Memetic;
 
@@ -43,8 +43,8 @@ public sealed class MemeticAlgorithmOptimizer<TSolution> :
             localSearch,
             localSearchPolicy,
             learningPolicy)
-    {
-    }
+    { // Establish the initial state of MemeticAlgorithmOptimizer.
+    } // Complete MemeticAlgorithmOptimizer construction after its initialization steps.
 
     /// <summary>Creates the optimizer with the components it will use to execute a run.</summary>
     /// <param name="initializer">Component or callback that supplies the initial population.</param>
@@ -62,7 +62,7 @@ public sealed class MemeticAlgorithmOptimizer<TSolution> :
         ILocalSearchProcedure<TSolution> localSearch,
         IMemeticLocalSearchPolicy? localSearchPolicy = null,
         IMemeticLearningPolicy? learningPolicy = null)
-    {
+    { // Establish the initial state of MemeticAlgorithmOptimizer.
         _memeticExtension =
             new MemeticGeneticExecutionExtension<TSolution>(
                 localSearch,
@@ -79,7 +79,7 @@ public sealed class MemeticAlgorithmOptimizer<TSolution> :
                 mutation,
                 Descriptor,
                 _memeticExtension);
-    }
+    } // Complete MemeticAlgorithmOptimizer construction after its initialization steps.
 
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
@@ -87,7 +87,7 @@ public sealed class MemeticAlgorithmOptimizer<TSolution> :
         Id = MetaheuristicAlgorithmIds.MemeticAlgorithm,
         Name = "Memetic Algorithm - Moscato",
         Acronym = "MA",
-        SolutionModel = MetaheuristicSolutionModel.Population,
+        SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
         Families =
             MetaheuristicFamily.Evolutionary |
             MetaheuristicFamily.LocalSearch |
@@ -103,7 +103,7 @@ public sealed class MemeticAlgorithmOptimizer<TSolution> :
             SearchSpaceKind.Permutation |
             SearchSpaceKind.Combinatorial |
             SearchSpaceKind.Mixed,
-        IsStochastic = true,
+        IsStochastic = true, // Indicate that the algorithm consumes a random stream.
         References =
         [
             MemeticAlgorithmReferences.Moscato1989,
@@ -128,13 +128,13 @@ public sealed class MemeticAlgorithmOptimizer<TSolution> :
         IOptimizationProblem<TSolution> problem,
         MemeticAlgorithmParameters parameters,
         ISolutionCloner<TSolution> solutionCloner,
-        IStoppingCriterion stoppingCriterion,
-        OptimizationOptions? options = null,
+        IStoppingCriterion stoppingCriterion, // Receive the policy that decides when to stop at a checkpoint.
+        OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         IOptimizationCallback<TSolution>? callback = null,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {
-        ArgumentNullException.ThrowIfNull(parameters);
-        parameters.Validate();
+        ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
+        parameters.Validate(); // Reject inconsistent search settings before using them.
 
         _memeticExtension.Reset();
 

@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Algorithms.GeneticAlgorithm;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Parameters;
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
 namespace MetaheuristicsPlatform.Algorithms.Memetic;
 
@@ -15,8 +15,8 @@ public sealed class MemeticAlgorithmParameters : IMetaheuristicParameters
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
-    {
+    { // Check the preconditions handled by Validate.
         ArgumentNullException.ThrowIfNull(GeneticAlgorithm);
         GeneticAlgorithm.Validate();
-    }
+    } // Return normally once the applicable validation checks have passed.
 }

@@ -1,8 +1,8 @@
 using System.Buffers;
 using System.Runtime.CompilerServices;
-using MetaheuristicsPlatform.Core;
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Neighborhoods;
-using MetaheuristicsPlatform.Stopping;
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 using MetaheuristicsPlatform.Trajectory.Moves;
 
 namespace MetaheuristicsPlatform.Algorithms.Constructive;
@@ -30,12 +30,12 @@ public sealed class AdvancedPathRelinkingProcedure<
         IPathRelinkingDistance<TSolution> distance,
         IReversibleMoveOperator<TSolution, TMove, TUndo> moveOperator,
         IMoveObjectiveDeltaEvaluator<TSolution, TMove>? deltaEvaluator = null)
-    {
+    { // Establish the initial state of AdvancedPathRelinkingProcedure.
         _neighborhood = neighborhood ?? throw new ArgumentNullException(nameof(neighborhood));
         _distance = distance ?? throw new ArgumentNullException(nameof(distance));
         _moveOperator = moveOperator ?? throw new ArgumentNullException(nameof(moveOperator));
         _deltaEvaluator = deltaEvaluator;
-    }
+    } // Complete AdvancedPathRelinkingProcedure construction after its initialization steps.
 
     /// <summary>
     /// Compatibility entry point preserving the v0.30.x greedy-forward behavior.
@@ -192,7 +192,7 @@ public sealed class AdvancedPathRelinkingProcedure<
             bestFitness = backward.BestFitness;
         }
         else
-        {
+        { // Handle the complementary case after the preceding condition failed.
             bestSolution = forward.BestSolution;
             bestFitness = forward.BestFitness;
         }
@@ -237,7 +237,7 @@ public sealed class AdvancedPathRelinkingProcedure<
                pathSteps < maximumPathSteps &&
                initialDistance - currentDistance < requiredReduction)
         {
-            cancellationToken.ThrowIfCancellationRequested();
+            cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             MoveSelectionResult selected =
                 SelectMove(
@@ -301,7 +301,7 @@ public sealed class AdvancedPathRelinkingProcedure<
             }
 
             StoppingDecision stop = context.EvaluateStopping();
-            if (stop.ShouldStop)
+            if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
             {
                 return new PathRelinkingProcedureResult<TSolution>(
                     best,
@@ -352,7 +352,7 @@ public sealed class AdvancedPathRelinkingProcedure<
             bestFitness = leftFitness;
         }
         else
-        {
+        { // Handle the complementary case after the preceding condition failed.
             best = solutionCloner.Clone(right);
             bestFitness = rightFitness;
         }
@@ -370,7 +370,7 @@ public sealed class AdvancedPathRelinkingProcedure<
                pathSteps < maximumPathSteps &&
                initialDistance - currentDistance < requiredReduction)
         {
-            cancellationToken.ThrowIfCancellationRequested();
+            cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             MoveSelectionResult selected;
 
@@ -386,7 +386,7 @@ public sealed class AdvancedPathRelinkingProcedure<
                     cancellationToken);
             }
             else
-            {
+            { // Handle the complementary case after the preceding condition failed.
                 selected = SelectMove(
                     ref right,
                     rightFitness,
@@ -425,7 +425,7 @@ public sealed class AdvancedPathRelinkingProcedure<
                 leftFitness = selected.Fitness;
             }
             else
-            {
+            { // Handle the complementary case after the preceding condition failed.
                 _moveOperator.Apply(ref right, in selectedMove);
                 rightFitness = selected.Fitness;
             }
@@ -459,7 +459,7 @@ public sealed class AdvancedPathRelinkingProcedure<
                 }
             }
             else
-            {
+            { // Handle the complementary case after the preceding condition failed.
                 PromoteVisitedProbe(
                     in right,
                     rightFitness,
@@ -477,7 +477,7 @@ public sealed class AdvancedPathRelinkingProcedure<
             advanceLeft = !advanceLeft;
 
             StoppingDecision stop = context.EvaluateStopping();
-            if (stop.ShouldStop)
+            if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
             {
                 return new PathRelinkingProcedureResult<TSolution>(
                     best,
@@ -551,7 +551,7 @@ public sealed class AdvancedPathRelinkingProcedure<
 
         while (enumerator.MoveNext(out TMove move))
         {
-            cancellationToken.ThrowIfCancellationRequested();
+            cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             double candidateFitness =
                 EvaluateCandidate(
@@ -619,7 +619,7 @@ public sealed class AdvancedPathRelinkingProcedure<
 
             while (enumerator.MoveNext(out TMove move))
             {
-                cancellationToken.ThrowIfCancellationRequested();
+                cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
                 double candidateFitness =
                     EvaluateCandidate(
@@ -670,7 +670,7 @@ public sealed class AdvancedPathRelinkingProcedure<
                     worst = candidateFitness;
                 }
                 else
-                {
+                { // Handle the complementary case after the preceding condition failed.
                     if (context.Problem.Sense.IsBetter(candidateFitness, best))
                     {
                         best = candidateFitness;
@@ -742,9 +742,9 @@ public sealed class AdvancedPathRelinkingProcedure<
                 "Unable to select a greedy-randomized path-relinking move.");
         }
         finally
-        {
+        { // Enter the cleanup path on both normal and exceptional exit.
             ReturnBuffer(buffer);
-        }
+        } // Complete cleanup before control leaves the protected operation.
     }
 
     private static bool IsEligible(
@@ -839,9 +839,9 @@ public sealed class AdvancedPathRelinkingProcedure<
             return evaluatedFitness;
         }
         finally
-        {
+        { // Enter the cleanup path on both normal and exceptional exit.
             _moveOperator.Undo(ref solution, in move, in undo);
-        }
+        } // Complete cleanup before control leaves the protected operation.
     }
 
     private static void ValidateCommon(
@@ -849,9 +849,9 @@ public sealed class AdvancedPathRelinkingProcedure<
         OptimizationContext<TSolution> context,
         ISolutionCloner<TSolution> solutionCloner,
         int maximumPathSteps)
-    {
+    { // Check the preconditions handled by ValidateCommon.
         ArgumentNullException.ThrowIfNull(context);
-        ArgumentNullException.ThrowIfNull(solutionCloner);
+        ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
 
         if (double.IsNaN(initiatingFitness))
         {
@@ -862,7 +862,7 @@ public sealed class AdvancedPathRelinkingProcedure<
         {
             throw new ArgumentOutOfRangeException(nameof(maximumPathSteps));
         }
-    }
+    } // Return normally once the applicable validation checks have passed.
 
     private static void ReturnBuffer(CandidateProbe[] buffer) =>
         ArrayPool<CandidateProbe>.Shared.Return(

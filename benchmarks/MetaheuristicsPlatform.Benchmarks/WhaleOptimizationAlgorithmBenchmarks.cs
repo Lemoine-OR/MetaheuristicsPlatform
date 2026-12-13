@@ -1,27 +1,27 @@
-using BenchmarkDotNet.Attributes;
-using MetaheuristicsPlatform.Algorithms.WhaleOptimization;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.SearchSpaces.Continuous;
-using MetaheuristicsPlatform.Stopping;
+using BenchmarkDotNet.Attributes; // Expose benchmark lifecycle and measurement metadata to the runner.
+using MetaheuristicsPlatform.Algorithms.WhaleOptimization; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
-namespace MetaheuristicsPlatform.Benchmarks;
+namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate from the library's API.
 
-[MemoryDiagnoser]
+[MemoryDiagnoser] // Record allocations alongside elapsed time to characterize the workload.
 public class WOAScientificBenchmarks
-{
+{ // Keep scenario setup and checks for WOAScientificBenchmarks together.
     private readonly ContinuousOptimizationProblem _problem =
         new(
             BoundedContinuousSearchSpace.Uniform(30, -5.0, 5.0),
-            OptimizationSense.Minimize,
+            OptimizationSense.Minimize, // Treat lower objective values as preferable.
             Sphere);
 
     private readonly ArraySolutionCloner<double> _cloner = new();
     private readonly WhaleOptimizationAlgorithmParameters _parameters =
         new() { PopulationSize = 20, MaximumIterations = 10 };
 
-    [Benchmark]
+    [Benchmark] // Include this operation in the benchmark workload.
     public double Optimize() =>
-        new WhaleOptimizationAlgorithmOptimizer().Optimize(
+        new WhaleOptimizationAlgorithmOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
             _problem,
             _parameters,
             _cloner,
@@ -34,4 +34,4 @@ public class WOAScientificBenchmarks
         for (int i = 0; i < x.Length; i++) sum += x[i] * x[i];
         return sum;
     }
-}
+} // End the fixture scope for WOAScientificBenchmarks.

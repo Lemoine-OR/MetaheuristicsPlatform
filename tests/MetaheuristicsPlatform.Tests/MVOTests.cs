@@ -1,10 +1,10 @@
-using MetaheuristicsPlatform.Algorithms.MultiVerseOptimizer;
-using MetaheuristicsPlatform.Catalog;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.SearchSpaces.Continuous;
-using MetaheuristicsPlatform.Stopping;
-using Xunit;
-namespace MetaheuristicsPlatform.Tests;
+using MetaheuristicsPlatform.Algorithms.MultiVerseOptimizer; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
+using Xunit; // Use xUnit's test discovery and assertion APIs.
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 public sealed class MVOScientificTests {
 [Fact] public void DescriptorAndFactoryUseCanonicalScientificIdentity(){var optimizer=new MultiVerseOptimizer();Assert.Equal(MetaheuristicAlgorithmIds.MultiVerseOptimizer,optimizer.Descriptor.Id);Assert.Contains(optimizer.Descriptor.References,r=>r.Doi=="10.1007/s00521-015-1870-7");Assert.NotNull(MetaheuristicFactory.Create<MultiVerseOptimizer>(MetaheuristicAlgorithmIds.MultiVerseOptimizer));}
 [Fact] public void SameSeedProducesSameResult(){var a=Run(12345UL);var b=Run(12345UL);Assert.Equal(a.BestFitness,b.BestFitness);Assert.Equal(a.BestSolution,b.BestSolution);Assert.Equal(a.Statistics.Evaluations,b.Statistics.Evaluations);}
@@ -17,4 +17,4 @@ private static ContinuousOptimizationProblem CreateShiftedSphere(int dimension)=
 private static ContinuousOptimizationProblem CreateLinearMaximizationProblem(int dimension)=>new(BoundedContinuousSearchSpace.Uniform(dimension,-5.0,5.0),OptimizationSense.Maximize,static x=>x[0]);
 private static double Sphere(ReadOnlySpan<double> x){double sum=0.0;for(int i=0;i<x.Length;i++)sum+=x[i]*x[i];return sum;}
 private sealed class NeverStoppingCriterion:IStoppingCriterion{public string Name=>"Never";public StoppingDecision Evaluate(in OptimizationState state,OptimizationSense sense)=>StoppingDecision.Continue(Name);}
-}
+} // End the fixture scope for MVOScientificTests.

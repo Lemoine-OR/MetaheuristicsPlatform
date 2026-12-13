@@ -1,5 +1,5 @@
 using System.Runtime.CompilerServices;
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
 namespace MetaheuristicsPlatform.Algorithms.PSO.Execution;
 
@@ -21,7 +21,7 @@ public sealed class PsoParticleRandomStreams
         int swarmSize,
         ulong rootSeed,
         IRandomSourceFactory factory)
-    {
+    { // Establish the initial state of PsoParticleRandomStreams.
         if (swarmSize <= 0)
         {
             throw new ArgumentOutOfRangeException(
@@ -50,7 +50,7 @@ public sealed class PsoParticleRandomStreams
                 throw new InvalidOperationException(
                     "Random-source factory returned null.");
         }
-    }
+    } // Complete PsoParticleRandomStreams construction after its initialization steps.
 
     /// <summary>Seed from which independent streams are derived.</summary>
     public ulong RootSeed { get; }

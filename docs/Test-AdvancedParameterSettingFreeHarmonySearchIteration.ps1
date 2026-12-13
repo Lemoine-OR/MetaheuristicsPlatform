@@ -1,20 +1,20 @@
-﻿[CmdletBinding()]
-param(
-    [string]$Root = (Split-Path -Parent $PSScriptRoot)
+﻿[CmdletBinding()] # Enable standard PowerShell advanced-script binding.
+param( # Allow callers to select the inputs used by the documentation script.
+    [string]$Root = (Split-Path -Parent $PSScriptRoot) # Default to the repository containing this script.
 )
 
-$ErrorActionPreference = "Stop"
-Set-StrictMode -Version Latest
+$ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
+Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
-function Read-Utf8([string]$Relative) {
+function Read-Utf8([string]$Relative) { # Resolve an input relative to the configured root and read it as UTF-8.
     $path = Join-Path $Root $Relative
     if (-not (Test-Path -LiteralPath $path -PathType Leaf)) {
         throw "Iteration APSF-HS validation: missing '$Relative'."
     }
 
-    return [System.IO.File]::ReadAllText(
+    return [System.IO.File]::ReadAllText( # Return the complete decoded text to the caller.
         $path,
-        [System.Text.Encoding]::UTF8)
+        [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 }
 
 $version = (Read-Utf8 "version.json") | ConvertFrom-Json
@@ -31,7 +31,7 @@ $tests =
 $page =
     Read-Utf8 "docs\pages\algorithms\advanced-parameter-setting-free-harmony-search-iteration-jeong-park-geem-sim-2020.md"
 
-foreach ($marker in @(
+foreach ($marker in @( # Check the required documentation markers one at a time.
     "10.0 * improvisation /",
     "5.0 / Math.Log(dimension)",
     "0.5 +",
@@ -111,7 +111,7 @@ if ($page.Contains('\\f') -or
     throw "Iteration APSF-HS validation: doubled Doxygen/TeX escaping detected."
 }
 
-foreach ($marker in @(
+foreach ($marker in @( # Check the required documentation markers one at a time.
     "iteration PSF scheme",
     "10.3390/app10072586",
     "HMCR(t)",
@@ -120,11 +120,11 @@ foreach ($marker in @(
     "object-dependent adaptive bandwidth method is possible only",
     "no Operation Type Matrix"
 )) {
-    if (-not $page.Contains($marker)) {
+    if (-not $page.Contains($marker)) { # Treat a missing required marker as a validation failure.
         throw "Iteration APSF-HS validation: page marker '$marker' is missing."
     }
 }
 
 Write-Host `
     "Iteration APSF-HS validation passed: Jeong-Park-Geem-Sim 2020 Equations (5),(6),(8) executable; object scheme excluded." `
-    -ForegroundColor Green
+    -ForegroundColor Green # Make the success message easy to distinguish in console output.

@@ -1,22 +1,22 @@
-using BenchmarkDotNet.Attributes;
-using MetaheuristicsPlatform.Algorithms.Jaya;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.SearchSpaces.Continuous;
-using MetaheuristicsPlatform.Stopping;
+using BenchmarkDotNet.Attributes; // Expose benchmark lifecycle and measurement metadata to the runner.
+using MetaheuristicsPlatform.Algorithms.Jaya; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
-namespace MetaheuristicsPlatform.Benchmarks;
+namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate from the library's API.
 
-[MemoryDiagnoser]
+[MemoryDiagnoser] // Record allocations alongside elapsed time to characterize the workload.
 public class JayaScientificBenchmarks
-{
+{ // Keep scenario setup and checks for JayaScientificBenchmarks together.
     private readonly ContinuousOptimizationProblem _problem =
         new(BoundedContinuousSearchSpace.Uniform(30, -5.0, 5.0), OptimizationSense.Minimize, Sphere);
     private readonly ArraySolutionCloner<double> _cloner = new();
     private readonly JayaParameters _parameters = new() { PopulationSize = 20, MaximumIterations = 10 };
 
-    [Benchmark]
+    [Benchmark] // Include this operation in the benchmark workload.
     public double Optimize() =>
-        new JayaOptimizer().Optimize(
+        new JayaOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
             _problem,
             _parameters,
             _cloner,
@@ -29,4 +29,4 @@ public class JayaScientificBenchmarks
         for (int i = 0; i < x.Length; i++) sum += x[i] * x[i];
         return sum;
     }
-}
+} // End the fixture scope for JayaScientificBenchmarks.

@@ -1,10 +1,10 @@
 using MetaheuristicsPlatform.Algorithms.LargeNeighborhoodSearch;
 using MetaheuristicsPlatform.Algorithms.Neighborhood;
-using MetaheuristicsPlatform.Callbacks;
-using MetaheuristicsPlatform.Catalog;
-using MetaheuristicsPlatform.Classification;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Stopping;
+using MetaheuristicsPlatform.Callbacks; // Use the shared hooks for recording optimization progress.
+using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
+using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
 namespace MetaheuristicsPlatform.Algorithms.AdaptiveLargeNeighborhoodSearch;
 
@@ -38,8 +38,8 @@ public sealed class AdaptiveLargeNeighborhoodSearchOptimizer<TSolution,TRemoved>
             solutionComparer,
             acceptanceOverride: null,
             selectionStrategy: null)
-    {
-    }
+    { // Establish the initial state of AdaptiveLargeNeighborhoodSearchOptimizer.
+    } // Complete AdaptiveLargeNeighborhoodSearchOptimizer construction after its initialization steps.
 
     /// <summary>Creates the optimizer with the components it will use to execute a run.</summary>
     /// <param name="initialSolutionGenerator">Generator that supplies the initial solution for a run.</param>
@@ -60,8 +60,8 @@ public sealed class AdaptiveLargeNeighborhoodSearchOptimizer<TSolution,TRemoved>
             solutionComparer,
             acceptanceOverride,
             selectionStrategy: null)
-    {
-    }
+    { // Establish the initial state of AdaptiveLargeNeighborhoodSearchOptimizer.
+    } // Complete AdaptiveLargeNeighborhoodSearchOptimizer construction after its initialization steps.
 
     /// <summary>Creates the optimizer with the components it will use to execute a run.</summary>
     /// <param name="initialSolutionGenerator">Generator that supplies the initial solution for a run.</param>
@@ -78,7 +78,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchOptimizer<TSolution,TRemoved>
         IEqualityComparer<TSolution> solutionComparer,
         ILargeNeighborhoodAcceptancePolicy? acceptanceOverride,
         IAdaptiveLargeNeighborhoodOperatorSelectionStrategy? selectionStrategy)
-    {
+    { // Establish the initial state of AdaptiveLargeNeighborhoodSearchOptimizer.
         _initial =
             initialSolutionGenerator ??
             throw new ArgumentNullException(nameof(initialSolutionGenerator));
@@ -107,7 +107,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchOptimizer<TSolution,TRemoved>
         ValidateOperatorPool(
             _repairOperators.Select(item => item.Id),
             "repair");
-    }
+    } // Complete AdaptiveLargeNeighborhoodSearchOptimizer construction after its initialization steps.
 
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
@@ -130,7 +130,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchOptimizer<TSolution,TRemoved>
                 SearchSpaceKind.Permutation |
                 SearchSpaceKind.Combinatorial |
                 SearchSpaceKind.Mixed,
-            IsStochastic = true,
+            IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References =
             [
                 AdaptiveLargeNeighborhoodSearchReferences.RopkePisinger2006,
@@ -156,17 +156,17 @@ public sealed class AdaptiveLargeNeighborhoodSearchOptimizer<TSolution,TRemoved>
         IOptimizationProblem<TSolution> problem,
         AdaptiveLargeNeighborhoodSearchParameters parameters,
         ISolutionCloner<TSolution> solutionCloner,
-        IStoppingCriterion stoppingCriterion,
-        OptimizationOptions? options = null,
+        IStoppingCriterion stoppingCriterion, // Receive the policy that decides when to stop at a checkpoint.
+        OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         IOptimizationCallback<TSolution>? callback = null,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {
-        ArgumentNullException.ThrowIfNull(problem);
-        ArgumentNullException.ThrowIfNull(parameters);
-        ArgumentNullException.ThrowIfNull(solutionCloner);
-        ArgumentNullException.ThrowIfNull(stoppingCriterion);
+        ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
+        ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
+        ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
+        ArgumentNullException.ThrowIfNull(stoppingCriterion); // Require the policy that controls termination at search checkpoints.
 
-        parameters.Validate();
+        parameters.Validate(); // Reject inconsistent search settings before using them.
 
         var context =
             new OptimizationContext<TSolution>(
@@ -264,9 +264,9 @@ public sealed class AdaptiveLargeNeighborhoodSearchOptimizer<TSolution,TRemoved>
             context.EvaluateStopping(
                 state);
 
-        if (stop.ShouldStop)
+        if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
         {
-            return context.Complete(
+            return context.Complete( // Finalize the run using the stop decision and state supplied below.
                 stop,
                 state);
         }
@@ -275,7 +275,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchOptimizer<TSolution,TRemoved>
              iteration <= parameters.MaximumIterations;
              iteration++)
         {
-            cancellationToken.ThrowIfCancellationRequested();
+            cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             AdaptiveLargeNeighborhoodOperatorSelection selection =
                 selectionSession.Select(
@@ -383,9 +383,9 @@ public sealed class AdaptiveLargeNeighborhoodSearchOptimizer<TSolution,TRemoved>
                 context.EvaluateStopping(
                     state);
 
-            if (stop.ShouldStop)
+            if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
             {
-                return context.Complete(
+                return context.Complete( // Finalize the run using the stop decision and state supplied below.
                     stop,
                     state);
             }
@@ -422,7 +422,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchOptimizer<TSolution,TRemoved>
                 acceptedCandidates++;
             }
             else
-            {
+            { // Handle the complementary case after the preceding condition failed.
                 rejectedCandidates++;
             }
 
@@ -466,15 +466,15 @@ public sealed class AdaptiveLargeNeighborhoodSearchOptimizer<TSolution,TRemoved>
                 context.EvaluateStopping(
                     state);
 
-            if (stop.ShouldStop)
+            if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
             {
-                return context.Complete(
+                return context.Complete( // Finalize the run using the stop decision and state supplied below.
                     stop,
                     state);
             }
         }
 
-        return context.Complete(
+        return context.Complete( // Finalize the run using the stop decision and state supplied below.
             StoppingDecision.Stop(
                 "MaximumAdaptiveLargeNeighborhoodSearchIterations",
                 "The configured Adaptive Large Neighborhood Search iteration limit was reached."),
@@ -484,7 +484,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchOptimizer<TSolution,TRemoved>
     private static void ValidateOperatorPool(
         IEnumerable<string> ids,
         string poolName)
-    {
+    { // Check the preconditions handled by ValidateOperatorPool.
         string[] materialized =
             ids.ToArray();
 
@@ -499,7 +499,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchOptimizer<TSolution,TRemoved>
                 StringComparer.Ordinal);
 
         foreach (string id in materialized)
-        {
+        { // Handle the current id from the input sequence.
             if (string.IsNullOrWhiteSpace(id))
             {
                 throw new ArgumentException(
@@ -511,8 +511,8 @@ public sealed class AdaptiveLargeNeighborhoodSearchOptimizer<TSolution,TRemoved>
                 throw new ArgumentException(
                     $"Adaptive LNS {poolName} operator ID '{id}' is duplicated.");
             }
-        }
-    }
+        } // Finish the current id before advancing the sequence.
+    } // Return normally once the applicable validation checks have passed.
 
     private static AdaptiveLargeNeighborhoodSearchState CreateState(
         int iterationsCompleted,

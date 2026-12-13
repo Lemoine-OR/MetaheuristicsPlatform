@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Parameters;
+using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
 namespace MetaheuristicsPlatform.Algorithms.Neighborhood;
 
@@ -13,12 +13,12 @@ public sealed class VariableNeighborhoodDescentParameters : IMetaheuristicParame
 
     /// <inheritdoc />
     public void Validate()
-    {
+    { // Check the preconditions handled by Validate.
         if (MaximumNeighborhoodRestarts <= 0)
         {
             throw new ArgumentOutOfRangeException(nameof(MaximumNeighborhoodRestarts));
         }
-    }
+    } // Return normally once the applicable validation checks have passed.
 }
 
 /// <summary>Parameters for canonical basic Variable Neighborhood Search.</summary>
@@ -32,10 +32,10 @@ public sealed class VariableNeighborhoodSearchParameters : IMetaheuristicParamet
 
     /// <inheritdoc />
     public void Validate()
-    {
+    { // Check the preconditions handled by Validate.
         if (MaximumCycles <= 0)
         {
             throw new ArgumentOutOfRangeException(nameof(MaximumCycles));
         }
-    }
+    } // Return normally once the applicable validation checks have passed.
 }

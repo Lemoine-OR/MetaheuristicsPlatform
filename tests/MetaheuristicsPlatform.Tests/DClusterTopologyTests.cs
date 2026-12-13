@@ -1,15 +1,15 @@
-using MetaheuristicsPlatform.Algorithms.PSO.Topologies;
-using MetaheuristicsPlatform.Core;
+using MetaheuristicsPlatform.Algorithms.PSO.Topologies; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Graphs;
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class DClusterTopologyTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for DClusterTopologyTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void Minimization_ReproducesRegularFourByFiveConstruction()
-    {
+    { // Set up the input and exercise the contract under test.
         // p = 4 => N = 4 * 5 = 20.
         // Fitness equals particle index; minimization therefore ranks
         // 19,18,...,0 from worst to best.
@@ -24,7 +24,7 @@ public sealed class DClusterTopologyTests
         var context = new PsoTopologyContext(
             20,
             iteration: 7,
-            OptimizationSense.Minimize,
+            OptimizationSense.Minimize, // Treat lower objective values as preferable.
             currentFitness: fitness);
 
         NeighborhoodGraph graph = topology.CreateGraph(
@@ -47,11 +47,11 @@ public sealed class DClusterTopologyTests
         Assert.True(graph.ContainsEdge(16, 3));
 
         Assert.False(graph.ContainsEdge(19, 11));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void Maximization_RanksLowFitnessAsWorst()
-    {
+    { // Set up the input and exercise the contract under test.
         double[] fitness = Enumerable.Range(0, 20)
             .Select(static value => (double)value)
             .ToArray();
@@ -63,7 +63,7 @@ public sealed class DClusterTopologyTests
         var context = new PsoTopologyContext(
             20,
             iteration: 1,
-            OptimizationSense.Maximize,
+            OptimizationSense.Maximize, // Treat higher objective values as preferable.
             currentFitness: fitness);
 
         NeighborhoodGraph graph = topology.CreateGraph(
@@ -76,11 +76,11 @@ public sealed class DClusterTopologyTests
         Assert.True(graph.ContainsEdge(1, 8));
         Assert.True(graph.ContainsEdge(2, 12));
         Assert.True(graph.ContainsEdge(3, 16));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void ExactVariant_RejectsNonRegularSwarmSize()
-    {
+    { // Set up the input and exercise the contract under test.
         double[] fitness = new double[21];
 
         var topology = new DClusterTopology(clusterSize: 4);
@@ -88,18 +88,18 @@ public sealed class DClusterTopologyTests
         var context = new PsoTopologyContext(
             21,
             iteration: 0,
-            OptimizationSense.Minimize,
+            OptimizationSense.Minimize, // Treat lower objective values as preferable.
             currentFitness: fitness);
 
         Assert.Throws<ArgumentException>(() =>
             topology.CreateGraph(
                 context,
                 new Xoshiro256StarStarRandomSource(1UL)));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void Descriptor_ContainsExactPublicationDoi()
-    {
+    { // Set up the input and exercise the contract under test.
         var topology = new DClusterTopology(clusterSize: 4);
 
         Assert.True(topology.Descriptor.IsPublishedExactVariant);
@@ -108,5 +108,5 @@ public sealed class DClusterTopologyTests
             topology.Descriptor.References,
             reference =>
                 reference.Doi == "10.1007/s11047-014-9465-2");
-    }
-}
+    } // End the scenario after all assertions have been evaluated.
+} // End the fixture scope for DClusterTopologyTests.

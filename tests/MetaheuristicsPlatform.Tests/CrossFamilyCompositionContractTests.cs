@@ -1,12 +1,12 @@
 using MetaheuristicsPlatform.ReferenceGrade;
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class CrossFamilyCompositionContractTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for CrossFamilyCompositionContractTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void ValidateAcyclic_RejectsCycles()
-    {
+    { // Set up the input and exercise the contract under test.
         var nodes = new[]
         {
             new ReferenceCompositionNode("search", "search-id", ReferenceCompositionRole.PrimarySearch),
@@ -25,5 +25,5 @@ public sealed class CrossFamilyCompositionContractTests
                 new ReferenceCompositionEdge("search", "repair"),
                 new ReferenceCompositionEdge("repair", "search")
             }));
-    }
-}
+    } // End the scenario after all assertions have been evaluated.
+} // End the fixture scope for CrossFamilyCompositionContractTests.

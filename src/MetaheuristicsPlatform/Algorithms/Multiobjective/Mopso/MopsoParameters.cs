@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Parameters;
+using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Mopso;
 /// <summary>Defines the settings passed to the Mopso implementation.</summary>
 public sealed class MopsoParameters : IMetaheuristicParameters
@@ -18,12 +18,12 @@ public sealed class MopsoParameters : IMetaheuristicParameters
     public double MutationRate { get; init; } = 0.5;
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
-    {
+    { // Check the preconditions handled by Validate.
         if (SwarmSize < 4) throw new ArgumentOutOfRangeException(nameof(SwarmSize));
         if (ArchiveSize < 2) throw new ArgumentOutOfRangeException(nameof(ArchiveSize));
         if (MaximumIterations <= 0) throw new ArgumentOutOfRangeException(nameof(MaximumIterations));
         if (GridDivisions < 2) throw new ArgumentOutOfRangeException(nameof(GridDivisions));
         if (!double.IsFinite(InertiaWeight) || InertiaWeight < 0) throw new ArgumentOutOfRangeException(nameof(InertiaWeight));
         if (!double.IsFinite(MutationRate) || MutationRate <= 0) throw new ArgumentOutOfRangeException(nameof(MutationRate));
-    }
+    } // Return normally once the applicable validation checks have passed.
 }

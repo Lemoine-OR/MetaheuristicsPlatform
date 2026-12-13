@@ -1,10 +1,10 @@
-using MetaheuristicsPlatform.Callbacks;
-using MetaheuristicsPlatform.Catalog;
-using MetaheuristicsPlatform.Classification;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Random;
-using MetaheuristicsPlatform.SearchSpaces.Continuous;
-using MetaheuristicsPlatform.Stopping;
+using MetaheuristicsPlatform.Callbacks; // Use the shared hooks for recording optimization progress.
+using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
+using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
+using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
 namespace MetaheuristicsPlatform.Algorithms.HarmonySearch;
 
@@ -20,11 +20,11 @@ public sealed class ExploratoryHarmonySearchOptimizer :
             Id = MetaheuristicAlgorithmIds.ExploratoryHarmonySearch,
             Name = "Exploratory Harmony Search",
             Acronym = "EHS",
-            SolutionModel = MetaheuristicSolutionModel.Population,
+            SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
             Families = MetaheuristicFamily.Other,
             Mechanisms = MetaheuristicMechanism.MemoryBased | MetaheuristicMechanism.Adaptive,
-            SearchSpaces = SearchSpaceKind.Continuous,
-            IsStochastic = true,
+            SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
+            IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References = [ HarmonySearchReferences.DasMukhopadhyayRoyAbrahamPanigrahi2011 ]
         };
 
@@ -45,16 +45,16 @@ public sealed class ExploratoryHarmonySearchOptimizer :
         IOptimizationProblem<double[]> problem,
         ExploratoryHarmonySearchParameters parameters,
         ISolutionCloner<double[]> solutionCloner,
-        IStoppingCriterion stoppingCriterion,
-        OptimizationOptions? options = null,
+        IStoppingCriterion stoppingCriterion, // Receive the policy that decides when to stop at a checkpoint.
+        OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         IOptimizationCallback<double[]>? callback = null,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {
-        ArgumentNullException.ThrowIfNull(problem);
-        ArgumentNullException.ThrowIfNull(parameters);
-        ArgumentNullException.ThrowIfNull(solutionCloner);
-        ArgumentNullException.ThrowIfNull(stoppingCriterion);
-        parameters.Validate();
+        ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
+        ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
+        ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
+        ArgumentNullException.ThrowIfNull(stoppingCriterion); // Require the policy that controls termination at search checkpoints.
+        parameters.Validate(); // Reject inconsistent search settings before using them.
 
         if (problem is not ISpanContinuousOptimizationProblem continuousProblem)
         {
@@ -121,7 +121,7 @@ public sealed class ExploratoryHarmonySearchOptimizer :
              improvisation <= parameters.MaximumImprovisations;
              improvisation++)
         {
-            cancellationToken.ThrowIfCancellationRequested();
+            cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             int worstIndex = FindWorstIndex(objectiveValues, problem.Sense);
             int bestIndex = FindBestIndex(objectiveValues, problem.Sense);
@@ -181,13 +181,13 @@ public sealed class ExploratoryHarmonySearchOptimizer :
             context.CompleteIteration(objectiveValues[bestIndex], state);
 
             StoppingDecision stop = context.EvaluateStopping(state);
-            if (stop.ShouldStop)
+            if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
             {
-                return context.Complete(stop, state);
+                return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
             }
         }
 
-        return context.Complete(
+        return context.Complete( // Finalize the run using the stop decision and state supplied below.
             StoppingDecision.Stop(
                 "MaximumExploratoryHarmonySearchImprovisations",
                 "The configured scientific Harmony Search improvisation limit was reached."),
@@ -247,7 +247,7 @@ public sealed class ExploratoryHarmonySearchOptimizer :
                 destination[coordinate] = value;
             }
             else
-            {
+            { // Handle the complementary case after the preceding condition failed.
                 destination[coordinate] =
                     lower[coordinate] +
                     random.NextDouble() *

@@ -1,5 +1,5 @@
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
 namespace MetaheuristicsPlatform.Algorithms.GeneticAlgorithm;
 
@@ -14,7 +14,7 @@ public sealed class TruncationGeneticParentSelectionMethod<TSolution> :
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public TruncationGeneticParentSelectionMethod(
         double selectedFraction = 0.5)
-    {
+    { // Establish the initial state of TruncationGeneticParentSelectionMethod.
         if (!double.IsFinite(selectedFraction) ||
             selectedFraction <= 0.0 ||
             selectedFraction > 1.0)
@@ -23,7 +23,7 @@ public sealed class TruncationGeneticParentSelectionMethod<TSolution> :
         }
 
         SelectedFraction = selectedFraction;
-    }
+    } // Complete TruncationGeneticParentSelectionMethod construction after its initialization steps.
 
     /// <summary>Fraction of ranked candidates eligible for selection.</summary>
     public double SelectedFraction { get; }
@@ -67,7 +67,7 @@ public sealed class LinearRankingGeneticParentSelectionMethod<TSolution> :
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public LinearRankingGeneticParentSelectionMethod(
         double selectivePressure = 1.5)
-    {
+    { // Establish the initial state of LinearRankingGeneticParentSelectionMethod.
         if (!double.IsFinite(selectivePressure) ||
             selectivePressure < 1.0 ||
             selectivePressure > 2.0)
@@ -76,7 +76,7 @@ public sealed class LinearRankingGeneticParentSelectionMethod<TSolution> :
         }
 
         SelectivePressure = selectivePressure;
-    }
+    } // Complete LinearRankingGeneticParentSelectionMethod construction after its initialization steps.
 
     /// <summary>Ranking parameter controlling the bias toward higher-ranked candidates.</summary>
     public double SelectivePressure { get; }
@@ -134,12 +134,12 @@ public sealed class ExponentialRankingGeneticParentSelectionMethod<TSolution> :
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public ExponentialRankingGeneticParentSelectionMethod(
         double decay = 0.25)
-    {
+    { // Establish the initial state of ExponentialRankingGeneticParentSelectionMethod.
         if (!double.IsFinite(decay) || decay <= 0.0)
             throw new ArgumentOutOfRangeException(nameof(decay));
 
         Decay = decay;
-    }
+    } // Complete ExponentialRankingGeneticParentSelectionMethod construction after its initialization steps.
 
     /// <summary>The decay factor applied across ranks when weighting parents.</summary>
     public double Decay { get; }
@@ -195,11 +195,11 @@ public sealed class ExplicitFitnessProportionateGeneticParentSelectionMethod<TSo
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public ExplicitFitnessProportionateGeneticParentSelectionMethod(
         Func<GeneticPopulationMember<TSolution>,OptimizationSense,double> weightSelector)
-    {
+    { // Establish the initial state of ExplicitFitnessProportionateGeneticParentSelectionMethod.
         _weightSelector =
             weightSelector ??
             throw new ArgumentNullException(nameof(weightSelector));
-    }
+    } // Complete ExplicitFitnessProportionateGeneticParentSelectionMethod construction after its initialization steps.
 
     /// <summary>Selects a parent from the current genetic population.</summary>
     /// <param name="population">Population from which candidates may be selected.</param>
@@ -245,9 +245,9 @@ internal static class GeneticSelectionUtilities
     public static void ValidatePopulation<TSolution>(
         IReadOnlyList<GeneticPopulationMember<TSolution>> population,
         IRandomSource random)
-    {
+    { // Check the preconditions handled by ValidatePopulation.
         ArgumentNullException.ThrowIfNull(population);
-        ArgumentNullException.ThrowIfNull(random);
+        ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         if (population.Count == 0)
         {
@@ -255,7 +255,7 @@ internal static class GeneticSelectionUtilities
                 "Parent selection requires a non-empty population.",
                 nameof(population));
         }
-    }
+    } // Return normally once the applicable validation checks have passed.
 
     public static int[] RankBestFirst<TSolution>(
         IReadOnlyList<GeneticPopulationMember<TSolution>> population,

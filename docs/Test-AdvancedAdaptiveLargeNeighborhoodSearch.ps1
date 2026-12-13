@@ -1,26 +1,26 @@
-[CmdletBinding()]
-param(
-    [string]$Root = (Split-Path -Parent $PSScriptRoot)
+[CmdletBinding()] # Enable standard PowerShell advanced-script binding.
+param( # Allow callers to select the inputs used by the documentation script.
+    [string]$Root = (Split-Path -Parent $PSScriptRoot) # Default to the repository containing this script.
 )
 
-$ErrorActionPreference = "Stop"
-Set-StrictMode -Version Latest
+$ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
+Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
-function Read-Utf8([string]$Relative) {
+function Read-Utf8([string]$Relative) { # Resolve an input relative to the configured root and read it as UTF-8.
     $path = Join-Path $Root $Relative
 
     if (-not (Test-Path -LiteralPath $path)) {
         throw "Advanced ALNS validation: missing '$Relative'."
     }
 
-    return [System.IO.File]::ReadAllText(
+    return [System.IO.File]::ReadAllText( # Return the complete decoded text to the caller.
         $path,
-        [System.Text.Encoding]::UTF8)
+        [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 }
 
 $version =
     (Read-Utf8 "version.json") |
-    ConvertFrom-Json
+    ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 if ([version]([string]$version.version) -lt [version]"0.54.0") {
     throw "Advanced ALNS validation: expected repository version 0.54.0 or later."
@@ -45,7 +45,7 @@ foreach ($relative in @(
 $optimizer =
     Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\AdaptiveLargeNeighborhoodSearch\AdaptiveLargeNeighborhoodSearchOptimizer.cs"
 
-foreach ($marker in @(
+foreach ($marker in @( # Check the required documentation markers one at a time.
     "IAdaptiveLargeNeighborhoodOperatorSelectionStrategy",
     "IndependentSegmentedRouletteOperatorSelectionStrategy.Instance",
     "selectionSession.Select(",
@@ -60,7 +60,7 @@ foreach ($marker in @(
 $selection =
     Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\AdaptiveLargeNeighborhoodSearch\AdvancedAdaptiveLargeNeighborhoodSelection.cs"
 
-foreach ($marker in @(
+foreach ($marker in @( # Check the required documentation markers one at a time.
     "PairCoupledSegmentedRouletteOperatorSelectionStrategy",
     "AlphaUcbOperatorPairSelectionStrategy",
     "Math.Sqrt(",
@@ -75,7 +75,7 @@ foreach ($marker in @(
 $acceptance =
     Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\AdaptiveLargeNeighborhoodSearch\AdvancedAdaptiveLargeNeighborhoodAcceptance.cs"
 
-foreach ($marker in @(
+foreach ($marker in @( # Check the required documentation markers one at a time.
     "TrajectoryAcceptanceLargeNeighborhoodAdapter",
     "ThresholdAcceptancePolicy",
     "RecordToRecordTravelAcceptancePolicy",
@@ -102,7 +102,7 @@ foreach ($doi in @(
 $tests =
     Read-Utf8 "tests\MetaheuristicsPlatform.Tests\AdvancedAdaptiveLargeNeighborhoodSearchTests.cs"
 
-foreach ($marker in @(
+foreach ($marker in @( # Check the required documentation markers one at a time.
     "PairCoupledSegmentedRouletteLearnsJointPairWeight",
     "AlphaUcbExploresAllPairsBeforeExploitation",
     "ThresholdAdapterUsesTrajectoryAcceptanceWithoutRandomDraw",
@@ -118,7 +118,7 @@ foreach ($marker in @(
 
 $catalog =
     (Read-Utf8 "docs\advanced-adaptive-large-neighborhood-search-catalog.json") |
-    ConvertFrom-Json
+    ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 if ([int]$catalog.implementedCount -ne 4 -or
     [int]$catalog.reviewedDeferredCount -ne 2) {
@@ -133,7 +133,7 @@ foreach ($entry in @($catalog.entries | Where-Object formulaMode -eq "math")) {
 
 $publicCatalog =
     (Read-Utf8 "docs\algorithm-catalog.json") |
-    ConvertFrom-Json
+    ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 if (@($publicCatalog.algorithms).Count -lt 44) {
     throw "Advanced ALNS validation: repositories at v0.54.0 or later must preserve at least the 44 public algorithms present when v0.54.0 was released."
@@ -146,4 +146,4 @@ if (@($publicCatalog.algorithms |
 
 Write-Host `
     "Advanced ALNS validation passed: pair-coupled segmented roulette + alpha-UCB pair learning + Threshold/RTR acceptance composition; v0.54 public-algorithm floor preserved." `
-    -ForegroundColor Green
+    -ForegroundColor Green # Make the success message easy to distinguish in console output.

@@ -1,26 +1,26 @@
-using MetaheuristicsPlatform.Algorithms.GeneticAlgorithm;
-using MetaheuristicsPlatform.Algorithms.Memetic;
-using MetaheuristicsPlatform.Algorithms.Neighborhood;
-using MetaheuristicsPlatform.Catalog;
-using MetaheuristicsPlatform.Classification;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Random;
-using MetaheuristicsPlatform.Stopping;
+using MetaheuristicsPlatform.Algorithms.GeneticAlgorithm; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Algorithms.Memetic; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Algorithms.Neighborhood; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
+using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class MemeticAlgorithmTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for MemeticAlgorithmTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void DescriptorUsesStableHybridId()
-    {
+    { // Set up the input and exercise the contract under test.
         MemeticAlgorithmOptimizer<int> optimizer =
             CreateOptimizer(
                 new SingleStepImprover());
 
         Assert.Equal(
             MetaheuristicAlgorithmIds.MemeticAlgorithm,
-            optimizer.Descriptor.Id);
+            optimizer.Descriptor.Id); // Read the stable identifier advertised by the implementation.
 
         Assert.True(
             optimizer.Descriptor.Families.HasFlag(
@@ -35,39 +35,39 @@ public sealed class MemeticAlgorithmTests
                 MetaheuristicFamily.Hybrid));
 
         Assert.Contains(
-            optimizer.Descriptor.References,
+            optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference =>
                 reference.Doi ==
                 "10.1109/TEVC.2005.850260");
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void DefaultParametersAreValid()
-    {
+    { // Set up the input and exercise the contract under test.
         new MemeticAlgorithmParameters().Validate();
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void PolicyConstructorsRejectInvalidParameters()
-    {
-        Assert.Throws<ArgumentOutOfRangeException>(
+    { // Set up the input and exercise the contract under test.
+        Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () => new PeriodicMemeticLocalSearchPolicy(0));
 
-        Assert.Throws<ArgumentOutOfRangeException>(
+        Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () => new ProbabilisticMemeticLocalSearchPolicy(-0.1));
 
-        Assert.Throws<ArgumentOutOfRangeException>(
+        Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () => new TopFractionMemeticLocalSearchPolicy(0.0));
 
-        Assert.Throws<ArgumentOutOfRangeException>(
+        Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () => new StagnationAdaptiveMemeticLocalSearchPolicy(
                 minimumProbability: 0.8,
                 maximumProbability: 0.2));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void DisabledLocalSearchMatchesGaEvaluationAccounting()
-    {
+    { // Set up the input and exercise the contract under test.
         var localSearch =
             new SingleStepImprover();
 
@@ -84,11 +84,11 @@ public sealed class MemeticAlgorithmTests
 
         Assert.Equal(0, localSearch.Calls);
         Assert.Equal(8L, result.Statistics.Evaluations);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void EveryOffspringRunsLocalSearchOnAllGeneratedChildren()
-    {
+    { // Set up the input and exercise the contract under test.
         var localSearch =
             new SingleStepImprover();
 
@@ -105,11 +105,11 @@ public sealed class MemeticAlgorithmTests
 
         Assert.Equal(4, localSearch.Calls);
         Assert.Equal(12L, result.Statistics.Evaluations);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void PeriodicPolicyRunsOnlyOnMatchingGeneration()
-    {
+    { // Set up the input and exercise the contract under test.
         var localSearch =
             new SingleStepImprover();
 
@@ -124,11 +124,11 @@ public sealed class MemeticAlgorithmTests
             populationSize: 4);
 
         Assert.Equal(4, localSearch.Calls);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void TopFractionPolicyImprovesOnlyBestHalfOfOffspring()
-    {
+    { // Set up the input and exercise the contract under test.
         var localSearch =
             new SingleStepImprover();
 
@@ -143,11 +143,11 @@ public sealed class MemeticAlgorithmTests
             populationSize: 4);
 
         Assert.Equal(2, localSearch.Calls);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void LocalSearchEvaluationsConsumeGlobalBudget()
-    {
+    { // Set up the input and exercise the contract under test.
         var localSearch =
             new SingleStepImprover();
 
@@ -161,18 +161,18 @@ public sealed class MemeticAlgorithmTests
                 Parameters(
                     populationSize: 2,
                     generations: 10),
-                new ImmutableSolutionCloner<int>(),
+                new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
                 new MaxEvaluationsStoppingCriterion(5),
-                cancellationToken:
-                    TestContext.Current.CancellationToken);
+                cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
+                    TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         Assert.Equal(5L, result.Statistics.Evaluations);
         Assert.Equal(1, localSearch.Calls);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void LamarckianLearningPassesImprovedGenotypeToNextGeneration()
-    {
+    { // Set up the input and exercise the contract under test.
         var crossover =
             new RecordingCrossover();
 
@@ -191,11 +191,11 @@ public sealed class MemeticAlgorithmTests
         Assert.True(crossover.FirstParents.Count >= 2);
         Assert.Equal(10, crossover.FirstParents[0]);
         Assert.Equal(5, crossover.FirstParents[1]);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void BaldwinianLearningKeepsGenotypeWhileSelectionUsesLearnedFitness()
-    {
+    { // Set up the input and exercise the contract under test.
         var crossover =
             new RecordingCrossover();
 
@@ -214,11 +214,11 @@ public sealed class MemeticAlgorithmTests
         Assert.True(crossover.FirstParents.Count >= 2);
         Assert.Equal(10, crossover.FirstParents[0]);
         Assert.Equal(10, crossover.FirstParents[1]);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void WorseningLocalSearchIsRejected()
-    {
+    { // Set up the input and exercise the contract under test.
         MemeticAlgorithmOptimizer<int> optimizer =
             CreateOptimizer(
                 new WorseningLocalSearch());
@@ -228,11 +228,11 @@ public sealed class MemeticAlgorithmTests
                 optimizer,
                 generations: 1,
                 populationSize: 2));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void SameSeedProducesSameMemeticResult()
-    {
+    { // Set up the input and exercise the contract under test.
         OptimizationResult<int> first =
             RunSeeded(123456789UL);
 
@@ -250,11 +250,11 @@ public sealed class MemeticAlgorithmTests
         Assert.Equal(
             first.Statistics.Evaluations,
             second.Statistics.Evaluations);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void StableIdSupportsTypedFactoryRegistration()
-    {
+    { // Set up the input and exercise the contract under test.
         MemeticAlgorithmOptimizer<int> optimizer =
             CreateOptimizer(
                 new SingleStepImprover());
@@ -270,11 +270,11 @@ public sealed class MemeticAlgorithmTests
                 MetaheuristicAlgorithmIds.MemeticAlgorithm);
 
         Assert.Same(optimizer, created);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void BaldwinianLearningDoesNotMutateInheritedArrayGenotype()
-    {
+    { // Set up the input and exercise the contract under test.
         var crossover =
             new RecordingArrayCrossover();
 
@@ -303,12 +303,12 @@ public sealed class MemeticAlgorithmTests
             },
             new ArraySolutionCloner<int>(),
             new MaxEvaluationsStoppingCriterion(100),
-            cancellationToken:
-                TestContext.Current.CancellationToken);
+            cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
+                TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         Assert.True(crossover.FirstParents.Count >= 2);
         Assert.Equal(10, crossover.FirstParents[1][0]);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
     private static MemeticAlgorithmOptimizer<int> CreateOptimizer(
         ILocalSearchProcedure<int> localSearch,
@@ -349,10 +349,10 @@ public sealed class MemeticAlgorithmTests
             Parameters(
                 populationSize,
                 generations),
-            new ImmutableSolutionCloner<int>(),
+            new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
             new MaxEvaluationsStoppingCriterion(1000),
-            cancellationToken:
-                TestContext.Current.CancellationToken);
+            cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
+                TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
     private static OptimizationResult<int> RunSeeded(
         ulong seed)
@@ -375,36 +375,36 @@ public sealed class MemeticAlgorithmTests
             Parameters(
                 populationSize: 6,
                 generations: 3),
-            new ImmutableSolutionCloner<int>(),
+            new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
             new MaxEvaluationsStoppingCriterion(1000),
             new OptimizationOptions
             {
                 Seed = seed
             },
-            cancellationToken:
-                TestContext.Current.CancellationToken);
+            cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
+                TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
     }
 
     private sealed class LinearProblem :
         IOptimizationProblem<int>
-    {
+    { // Keep scenario setup and checks for LinearProblem together.
         public OptimizationSense Sense =>
             OptimizationSense.Minimize;
 
         public double Evaluate(
             int solution) =>
             solution;
-    }
+    } // End the fixture scope for LinearProblem.
 
     private sealed class FixedInitializer :
         IGeneticPopulationInitializer<int>
-    {
+    { // Keep scenario setup and checks for FixedInitializer together.
         private int _index;
 
         public int Create(
-            IOptimizationProblem<int> problem,
+            IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random)
-        {
+        { // Assemble the fixture supplied by Create.
             int result =
                 _index == 0
                     ? 10
@@ -413,37 +413,37 @@ public sealed class MemeticAlgorithmTests
             _index++;
 
             return result;
-        }
-    }
+        } // Keep fixture construction outside the assertions so the test can focus on the outcome.
+    } // End the fixture scope for FixedInitializer.
 
     private sealed class RandomInitializer :
         IGeneticPopulationInitializer<int>
-    {
+    { // Keep scenario setup and checks for RandomInitializer together.
         public int Create(
-            IOptimizationProblem<int> problem,
+            IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) =>
             random.NextInt32(10, 101);
-    }
+    } // End the fixture scope for RandomInitializer.
 
     private sealed class FirstParentSelection :
         IGeneticParentSelectionMethod<int>
-    {
+    { // Keep scenario setup and checks for FirstParentSelection together.
         public int SelectParent(
             IReadOnlyList<GeneticPopulationMember<int>> population,
             OptimizationSense sense,
             IRandomSource random) =>
             0;
-    }
+    } // End the fixture scope for FirstParentSelection.
 
     private sealed class RecordingCrossover :
         IGeneticCrossoverMethod<int>
-    {
+    { // Keep scenario setup and checks for RecordingCrossover together.
         public List<int> FirstParents { get; } = new();
 
         public GeneticOffspringPair<int> Crossover(
             int firstParent,
             int secondParent,
-            IOptimizationProblem<int> problem,
+            IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random)
         {
             FirstParents.Add(firstParent);
@@ -452,39 +452,39 @@ public sealed class MemeticAlgorithmTests
                 firstParent,
                 firstParent);
         }
-    }
+    } // End the fixture scope for RecordingCrossover.
 
     private sealed class NoOpMutation :
         IGeneticMutationMethod<int>
-    {
+    { // Keep scenario setup and checks for NoOpMutation together.
         public int Mutate(
             int solution,
-            IOptimizationProblem<int> problem,
+            IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) =>
             solution;
-    }
+    } // End the fixture scope for NoOpMutation.
 
     private sealed class RandomStepMutation :
         IGeneticMutationMethod<int>
-    {
+    { // Keep scenario setup and checks for RandomStepMutation together.
         public int Mutate(
             int solution,
-            IOptimizationProblem<int> problem,
+            IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) =>
             solution -
             random.NextInt32(0, 3);
-    }
+    } // End the fixture scope for RandomStepMutation.
 
     private sealed class SingleStepImprover :
         ILocalSearchProcedure<int>
-    {
+    { // Keep scenario setup and checks for SingleStepImprover together.
         private readonly int _step;
 
         public SingleStepImprover(
             int step = 1)
-        {
+        { // Establish the initial state of SingleStepImprover.
             _step = step;
-        }
+        } // Complete SingleStepImprover construction after its initialization steps.
 
         public int Calls { get; private set; }
 
@@ -495,7 +495,7 @@ public sealed class MemeticAlgorithmTests
             ISolutionCloner<int> solutionCloner,
             CancellationToken cancellationToken)
         {
-            cancellationToken.ThrowIfCancellationRequested();
+            cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             Calls++;
             solution -= _step;
@@ -512,11 +512,11 @@ public sealed class MemeticAlgorithmTests
                 localOptimum: true,
                 stop);
         }
-    }
+    } // End the fixture scope for SingleStepImprover.
 
     private sealed class WorseningLocalSearch :
         ILocalSearchProcedure<int>
-    {
+    { // Keep scenario setup and checks for WorseningLocalSearch together.
         public LocalSearchProcedureResult Improve(
             ref int solution,
             double currentFitness,
@@ -535,49 +535,49 @@ public sealed class MemeticAlgorithmTests
                 localOptimum: true,
                 StoppingDecision.Continue("Worsened"));
         }
-    }
+    } // End the fixture scope for WorseningLocalSearch.
 
     private sealed class ArrayProblem :
         IOptimizationProblem<int[]>
-    {
+    { // Keep scenario setup and checks for ArrayProblem together.
         public OptimizationSense Sense =>
             OptimizationSense.Minimize;
 
         public double Evaluate(
             int[] solution) =>
             solution[0];
-    }
+    } // End the fixture scope for ArrayProblem.
 
     private sealed class ArrayInitializer :
         IGeneticPopulationInitializer<int[]>
-    {
+    { // Keep scenario setup and checks for ArrayInitializer together.
         private int _next = 10;
 
         public int[] Create(
             IOptimizationProblem<int[]> problem,
             IRandomSource random)
-        {
+        { // Assemble the fixture supplied by Create.
             int[] result =
                 new[] { _next };
 
             _next += 10;
             return result;
-        }
-    }
+        } // Keep fixture construction outside the assertions so the test can focus on the outcome.
+    } // End the fixture scope for ArrayInitializer.
 
     private sealed class FixedArrayParentSelection :
         IGeneticParentSelectionMethod<int[]>
-    {
+    { // Keep scenario setup and checks for FixedArrayParentSelection together.
         public int SelectParent(
             IReadOnlyList<GeneticPopulationMember<int[]>> population,
             OptimizationSense sense,
             IRandomSource random) =>
             0;
-    }
+    } // End the fixture scope for FixedArrayParentSelection.
 
     private sealed class RecordingArrayCrossover :
         IGeneticCrossoverMethod<int[]>
-    {
+    { // Keep scenario setup and checks for RecordingArrayCrossover together.
         public List<int[]> FirstParents { get; } = new();
 
         public GeneticOffspringPair<int[]> Crossover(
@@ -593,21 +593,21 @@ public sealed class MemeticAlgorithmTests
                 (int[])firstParent.Clone(),
                 (int[])firstParent.Clone());
         }
-    }
+    } // End the fixture scope for RecordingArrayCrossover.
 
     private sealed class NoOpArrayMutation :
         IGeneticMutationMethod<int[]>
-    {
+    { // Keep scenario setup and checks for NoOpArrayMutation together.
         public int[] Mutate(
             int[] solution,
             IOptimizationProblem<int[]> problem,
             IRandomSource random) =>
             solution;
-    }
+    } // End the fixture scope for NoOpArrayMutation.
 
     private sealed class ArrayImprover :
         ILocalSearchProcedure<int[]>
-    {
+    { // Keep scenario setup and checks for ArrayImprover together.
         public LocalSearchProcedureResult Improve(
             ref int[] solution,
             double currentFitness,
@@ -626,5 +626,5 @@ public sealed class MemeticAlgorithmTests
                 localOptimum: true,
                 context.EvaluateStopping());
         }
-    }
-}
+    } // End the fixture scope for ArrayImprover.
+} // End the fixture scope for MemeticAlgorithmTests.

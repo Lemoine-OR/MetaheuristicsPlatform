@@ -21,7 +21,7 @@ public sealed class Xoshiro256StarStarRandomSource : IRandomSource
 
     /// <summary>Initializes the generator from a deterministic 64-bit seed.</summary>
     public Xoshiro256StarStarRandomSource(ulong seed)
-    {
+    { // Establish the initial state of Xoshiro256StarStarRandomSource.
         Seed = seed;
 
         ulong splitMixState = seed;
@@ -36,7 +36,7 @@ public sealed class Xoshiro256StarStarRandomSource : IRandomSource
         {
             _s0 = 0x9E3779B97F4A7C15UL;
         }
-    }
+    } // Complete Xoshiro256StarStarRandomSource construction after its initialization steps.
 
     /// <inheritdoc />
     public ulong Seed { get; }

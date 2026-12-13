@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Parameters;
+using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
 namespace MetaheuristicsPlatform.Algorithms.HarmonySearch;
 
@@ -51,7 +51,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchParameters :
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
-    {
+    { // Check the preconditions handled by Validate.
         if (HarmonyMemorySize <= 0)
         {
             throw new ArgumentOutOfRangeException(
@@ -105,7 +105,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchParameters :
                 MaximumPitchAdjustmentBandwidthFractionOfRange,
                 "The BWmax range fraction must be finite and strictly positive.");
         }
-    }
+    } // Return normally once the applicable validation checks have passed.
 
     /// <summary>
     /// Returns the SGHS bandwidth for one coordinate.
@@ -168,7 +168,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchParameters :
         double minimum,
         double maximum,
         string parameterName)
-    {
+    { // Check the preconditions handled by ValidateInRange.
         if (!double.IsFinite(value) ||
             value < minimum ||
             value > maximum)
@@ -178,5 +178,5 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchParameters :
                 value,
                 $"Value must be finite and in [{minimum},{maximum}].");
         }
-    }
+    } // Return normally once the applicable validation checks have passed.
 }

@@ -1,18 +1,18 @@
-using MetaheuristicsPlatform.Algorithms.PSO.Topologies;
-using MetaheuristicsPlatform.Core;
+using MetaheuristicsPlatform.Algorithms.PSO.Topologies; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Graphs;
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class PsoStaticTopologyTests
-{
+{ // Keep scenario setup and checks for PsoStaticTopologyTests together.
     private static readonly IRandomSource Random =
         new Xoshiro256StarStarRandomSource(123UL);
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void FullyConnected_IncludesEveryParticleWhenSelfEnabled()
-    {
+    { // Set up the input and exercise the contract under test.
         var topology = new FullyConnectedTopology();
         NeighborhoodGraph graph = topology.CreateGraph(
             Context(6),
@@ -22,11 +22,11 @@ public sealed class PsoStaticTopologyTests
         {
             Assert.Equal(6, graph.GetNeighborCount(i));
         }
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void RingRadiusOne_HasLeftSelfRight()
-    {
+    { // Set up the input and exercise the contract under test.
         var topology = new RingTopology(radius: 1, includeSelf: true);
         NeighborhoodGraph graph = topology.CreateGraph(
             Context(8),
@@ -35,11 +35,11 @@ public sealed class PsoStaticTopologyTests
         Assert.Equal(
             new[] { 0, 1, 7 },
             graph.GetNeighbors(0).ToArray());
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void HubAndSpoke_HasExpectedNeighborhoodSizes()
-    {
+    { // Set up the input and exercise the contract under test.
         var topology = new HubAndSpokeTopology(
             hubIndex: 2,
             includeSelf: true);
@@ -51,11 +51,11 @@ public sealed class PsoStaticTopologyTests
         Assert.Equal(6, graph.GetNeighborCount(2));
         Assert.Equal(2, graph.GetNeighborCount(0));
         Assert.True(graph.ContainsEdge(0, 2));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void VonNeumannFourByFive_HasFourStructuralNeighbors()
-    {
+    { // Set up the input and exercise the contract under test.
         var topology = new ToroidalVonNeumannTopology(
             rows: 4,
             columns: 5,
@@ -69,11 +69,11 @@ public sealed class PsoStaticTopologyTests
         {
             Assert.Equal(5, graph.GetNeighborCount(i));
         }
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void RandomConnected_IsAlwaysConnected()
-    {
+    { // Set up the input and exercise the contract under test.
         var topology = new RandomConnectedTopology(
             extraEdgeProbability: 0.0,
             includeSelf: false);
@@ -86,11 +86,11 @@ public sealed class PsoStaticTopologyTests
 
         Assert.Equal(1, metrics.ConnectedComponents);
         Assert.Equal(29, graph.EdgeCount);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void ScaleFree_IsConnected()
-    {
+    { // Set up the input and exercise the contract under test.
         var topology = new BarabasiAlbertScaleFreeTopology(
             initialCliqueSize: 3,
             edgesPerNewNode: 2,
@@ -103,11 +103,11 @@ public sealed class PsoStaticTopologyTests
         GraphMetrics metrics = GraphMetricsCalculator.Compute(graph);
 
         Assert.Equal(1, metrics.ConnectedComponents);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void SmallWorld_PreservesNodeCountAndSelfNeighborhood()
-    {
+    { // Set up the input and exercise the contract under test.
         var topology = new WattsStrogatzSmallWorldTopology(
             neighborhoodSize: 4,
             rewiringProbability: 0.25,
@@ -123,11 +123,11 @@ public sealed class PsoStaticTopologyTests
         {
             Assert.True(graph.ContainsEdge(i, i));
         }
-    }
+    } // End the scenario after all assertions have been evaluated.
 
     private static PsoTopologyContext Context(int swarmSize) =>
         new(
             swarmSize,
             iteration: 0,
             OptimizationSense.Minimize);
-}
+} // End the fixture scope for PsoStaticTopologyTests.

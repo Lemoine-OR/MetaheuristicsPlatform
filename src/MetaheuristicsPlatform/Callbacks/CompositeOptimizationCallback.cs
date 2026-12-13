@@ -10,7 +10,7 @@ public sealed class CompositeOptimizationCallback<TSolution> : IOptimizationCall
 
     /// <summary>Initializes the composite callback.</summary>
     public CompositeOptimizationCallback(params IOptimizationCallback<TSolution>[] callbacks)
-    {
+    { // Establish the initial state of CompositeOptimizationCallback.
         ArgumentNullException.ThrowIfNull(callbacks);
         if (callbacks.Any(static callback => callback is null))
         {
@@ -21,12 +21,12 @@ public sealed class CompositeOptimizationCallback<TSolution> : IOptimizationCall
 
         OptimizationCallbackEvents events = OptimizationCallbackEvents.None;
         foreach (IOptimizationCallback<TSolution> callback in callbacks)
-        {
+        { // Handle the current callback from the input sequence.
             events |= callback.Events;
-        }
+        } // Finish the current callback before advancing the sequence.
 
         Events = events;
-    }
+    } // Complete CompositeOptimizationCallback construction after its initialization steps.
 
     /// <inheritdoc />
     public OptimizationCallbackEvents Events { get; }
@@ -37,11 +37,11 @@ public sealed class CompositeOptimizationCallback<TSolution> : IOptimizationCall
         OptimizationCallbackEvents eventFlag = optimizationEvent.Kind.ToCallbackFlag();
 
         foreach (IOptimizationCallback<TSolution> callback in _callbacks)
-        {
+        { // Handle the current callback from the input sequence.
             if ((callback.Events & eventFlag) != 0)
             {
                 callback.OnEvent(in optimizationEvent);
             }
-        }
+        } // Finish the current callback before advancing the sequence.
     }
 }

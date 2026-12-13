@@ -1,13 +1,13 @@
-using MetaheuristicsPlatform.Algorithms.PSO.Execution;
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Algorithms.PSO.Execution; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class PsoParallelDeterminismTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for PsoParallelDeterminismTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void ParticleOwnedRandomStreams_MakeSchedulingIrrelevant()
-    {
+    { // Set up the input and exercise the contract under test.
         const int swarmSize = 256;
         const int dimension = 32;
 
@@ -24,7 +24,7 @@ public sealed class PsoParallelDeterminismTests
                 dimension);
 
         Assert.Equal(sequential, parallel);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
     private static double[] Run(
         PsoExecutionMode mode,
@@ -69,8 +69,8 @@ public sealed class PsoParallelDeterminismTests
                     result[particle] = sum;
                 }
             },
-            TestContext.Current.CancellationToken);
+            TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         return result;
     }
-}
+} // End the fixture scope for PsoParallelDeterminismTests.

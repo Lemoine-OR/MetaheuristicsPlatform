@@ -20,7 +20,7 @@ public sealed class IngberVeryFastCoolingSchedule :
     public IngberVeryFastCoolingSchedule(
         int dimension,
         double c)
-    {
+    { // Establish the initial state of IngberVeryFastCoolingSchedule.
         if (dimension <= 0)
         {
             throw new ArgumentOutOfRangeException(
@@ -36,7 +36,7 @@ public sealed class IngberVeryFastCoolingSchedule :
 
         Dimension = dimension;
         C = c;
-    }
+    } // Complete IngberVeryFastCoolingSchedule construction after its initialization steps.
 
     /// <summary>Number of coordinates per solution.</summary>
     public int Dimension { get; }

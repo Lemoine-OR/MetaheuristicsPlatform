@@ -1,19 +1,19 @@
-using MetaheuristicsPlatform.Algorithms.Acceptance;
-using MetaheuristicsPlatform.Catalog;
-using MetaheuristicsPlatform.Core;
+using MetaheuristicsPlatform.Algorithms.Acceptance; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Neighborhoods;
-using MetaheuristicsPlatform.Random;
-using MetaheuristicsPlatform.Stopping;
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 using MetaheuristicsPlatform.Trajectory.Acceptance;
 using MetaheuristicsPlatform.Trajectory.Moves;
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class LateAcceptanceHillClimbingTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for LateAcceptanceHillClimbingTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void MinimizationAcceptsWorseningCandidateThatImprovesHistoryReference()
-    {
+    { // Set up the input and exercise the contract under test.
         var policy = new LateAcceptancePolicy(2, 10.0);
         var random = new FixedRandomSource();
         var context = new TrajectoryAcceptanceContext(
@@ -21,11 +21,11 @@ public sealed class LateAcceptanceHillClimbingTests
 
         Assert.True(policy.ShouldAccept(in context, random));
         Assert.Equal(0, random.NextDoubleCalls);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void FinalFormAlsoAcceptsCandidateThatIsNotWorseThanCurrent()
-    {
+    { // Set up the input and exercise the contract under test.
         var policy = new LateAcceptancePolicy(1, 5.0);
         policy.CompleteTransition(OptimizationSense.Minimize, 5.0);
 
@@ -33,21 +33,21 @@ public sealed class LateAcceptanceHillClimbingTests
             OptimizationSense.Minimize, 2, 10.0, 9.0, 5.0);
 
         Assert.True(policy.ShouldAccept(in context, new FixedRandomSource()));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void CandidateWorseThanCurrentAndHistoryIsRejected()
-    {
+    { // Set up the input and exercise the contract under test.
         var policy = new LateAcceptancePolicy(3, 10.0);
         var context = new TrajectoryAcceptanceContext(
             OptimizationSense.Minimize, 1, 9.0, 11.0, 8.0);
 
         Assert.False(policy.ShouldAccept(in context, new FixedRandomSource()));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void HistoryEntriesImproveMonotonically()
-    {
+    { // Set up the input and exercise the contract under test.
         var policy = new LateAcceptancePolicy(1, 10.0);
 
         policy.CompleteTransition(OptimizationSense.Minimize, 12.0);
@@ -55,11 +55,11 @@ public sealed class LateAcceptanceHillClimbingTests
 
         policy.CompleteTransition(OptimizationSense.Minimize, 8.0);
         Assert.Equal(8.0, policy.CurrentReference);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void MaximizationMirrorsLateAcceptanceRule()
-    {
+    { // Set up the input and exercise the contract under test.
         var policy = new LateAcceptancePolicy(2, 10.0);
         var context = new TrajectoryAcceptanceContext(
             OptimizationSense.Maximize, 1, 12.0, 11.0, 14.0);
@@ -70,11 +70,11 @@ public sealed class LateAcceptanceHillClimbingTests
             OptimizationSense.Maximize, 2, 12.0, 9.0, 14.0);
 
         Assert.False(policy.ShouldAccept(in rejected, new FixedRandomSource()));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void HistoryLengthOneReducesAcceptanceToHillClimbing()
-    {
+    { // Set up the input and exercise the contract under test.
         var policy = new LateAcceptancePolicy(1, 10.0);
 
         var improving = new TrajectoryAcceptanceContext(
@@ -84,11 +84,11 @@ public sealed class LateAcceptanceHillClimbingTests
 
         Assert.True(policy.ShouldAccept(in improving, new FixedRandomSource()));
         Assert.False(policy.ShouldAccept(in worsening, new FixedRandomSource()));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void ExactDeltaRejectionDoesNotApplyMove()
-    {
+    { // Set up the input and exercise the contract under test.
         var op = new CountingIntMoveOperator();
         var algorithm = new LateAcceptanceHillClimbingOptimizer<int,int,int>(
             new ConstantInitial(0),
@@ -99,18 +99,18 @@ public sealed class LateAcceptanceHillClimbingTests
         var result = algorithm.Optimize(
             new MinProblem(),
             new LateAcceptanceParameters { HistoryLength = 4 },
-            new ImmutableSolutionCloner<int>(),
+            new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
             new MaxEvaluationsStoppingCriterion(2),
-            cancellationToken: TestContext.Current.CancellationToken);
+            cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.Equal(0, result.BestSolution);
         Assert.Equal(0, op.ApplyCalls);
         Assert.Equal(0, op.UndoCalls);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void StableIdAndCatalogExposeLateAcceptance()
-    {
+    { // Set up the input and exercise the contract under test.
         Assert.Equal(
             "late-acceptance-hill-climbing-burke-bykov-2017",
             MetaheuristicAlgorithmIds.LateAcceptanceHillClimbing);
@@ -120,33 +120,33 @@ public sealed class LateAcceptanceHillClimbingTests
 
         Assert.True(entry.RequiresComposition);
         Assert.Equal("10.1016/j.ejor.2016.07.012", entry.Doi);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void InvalidHistoryLengthIsRejected()
-    {
-        Assert.Throws<ArgumentOutOfRangeException>(() =>
+    { // Set up the input and exercise the contract under test.
+        Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new LateAcceptanceParameters { HistoryLength = 0 }.Validate());
 
-        Assert.Throws<ArgumentOutOfRangeException>(() =>
+        Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new LateAcceptancePolicy(0, 1.0));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
     private sealed class MinProblem : IOptimizationProblem<int>
-    {
+    { // Keep scenario setup and checks for MinProblem together.
         public OptimizationSense Sense => OptimizationSense.Minimize;
         public double Evaluate(int solution) => solution;
-    }
+    } // End the fixture scope for MinProblem.
 
     private sealed class ConstantInitial : IAcceptanceTrajectoryInitialSolutionGenerator<int>
-    {
+    { // Keep scenario setup and checks for ConstantInitial together.
         private readonly int _value;
         public ConstantInitial(int value) => _value = value;
         public int Create(IOptimizationProblem<int> problem, IRandomSource random) => _value;
-    }
+    } // End the fixture scope for ConstantInitial.
 
     private sealed class ConstantMove : IStochasticNeighborhood<int,int>
-    {
+    { // Keep scenario setup and checks for ConstantMove together.
         private readonly int _move;
         public ConstantMove(int move) => _move = move;
 
@@ -155,10 +155,10 @@ public sealed class LateAcceptanceHillClimbingTests
             move = _move;
             return true;
         }
-    }
+    } // End the fixture scope for ConstantMove.
 
     private sealed class CountingIntMoveOperator : IReversibleMoveOperator<int,int,int>
-    {
+    { // Keep scenario setup and checks for CountingIntMoveOperator together.
         public int ApplyCalls { get; private set; }
         public int UndoCalls { get; private set; }
 
@@ -175,10 +175,10 @@ public sealed class LateAcceptanceHillClimbingTests
             UndoCalls++;
             solution = undo;
         }
-    }
+    } // End the fixture scope for CountingIntMoveOperator.
 
     private sealed class IntDelta : IMoveObjectiveDeltaEvaluator<int,int>
-    {
+    { // Keep scenario setup and checks for IntDelta together.
         public bool TryEvaluateCandidateObjective(
             in int solution,
             double currentObjective,
@@ -188,10 +188,10 @@ public sealed class LateAcceptanceHillClimbingTests
             candidateObjective = solution + move;
             return true;
         }
-    }
+    } // End the fixture scope for IntDelta.
 
     private sealed class FixedRandomSource : IRandomSource
-    {
+    { // Keep scenario setup and checks for FixedRandomSource together.
         public ulong Seed => 1UL;
         public int NextDoubleCalls { get; private set; }
 
@@ -205,5 +205,5 @@ public sealed class LateAcceptanceHillClimbingTests
         public int NextInt32(int exclusiveMax) => 0;
         public int NextInt32(int inclusiveMin, int exclusiveMax) => inclusiveMin;
         public void Fill(Span<byte> buffer) => buffer.Clear();
-    }
-}
+    } // End the fixture scope for FixedRandomSource.
+} // End the fixture scope for LateAcceptanceHillClimbingTests.

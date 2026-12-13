@@ -1,5 +1,5 @@
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
 namespace MetaheuristicsPlatform.Algorithms.AntColony;
 
@@ -28,9 +28,9 @@ internal sealed class AntSystemConstructionEngine<
             TComponent,
             TPheromoneKey,
             TEnumerator> model)
-    {
+    { // Establish the initial state of AntSystemConstructionEngine.
         _model = model ?? throw new ArgumentNullException(nameof(model));
-    }
+    } // Complete AntSystemConstructionEngine construction after its initialization steps.
 
     public AntColonyConstructionResult<TSolution, TPheromoneKey> Construct(
         IOptimizationProblem<TSolution> problem,
@@ -61,7 +61,7 @@ internal sealed class AntSystemConstructionEngine<
 
         while (!_model.IsComplete(in solution, problem))
         {
-            cancellationToken.ThrowIfCancellationRequested();
+            cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             if (steps >= maximumConstructionSteps)
             {
@@ -78,7 +78,7 @@ internal sealed class AntSystemConstructionEngine<
 
             while (enumerator.MoveNext(out TComponent component))
             {
-                cancellationToken.ThrowIfCancellationRequested();
+                cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
                 TPheromoneKey key =
                     _model.GetPheromoneKey(
@@ -146,7 +146,7 @@ internal sealed class AntSystemConstructionEngine<
                 }
             }
             else
-            {
+            { // Handle the complementary case after the preceding condition failed.
                 // Gumbel-max is exactly equivalent to proportional categorical
                 // sampling while remaining numerically stable in log space.
                 selectedIndex = 0;

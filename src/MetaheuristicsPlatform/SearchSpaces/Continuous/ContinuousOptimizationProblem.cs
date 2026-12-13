@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Core;
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Execution;
 
 namespace MetaheuristicsPlatform.SearchSpaces.Continuous;
@@ -28,7 +28,7 @@ public sealed class ContinuousOptimizationProblem :
             EvaluationCostHint.Light,
         EvaluationVariabilityHint evaluationVariabilityHint =
             EvaluationVariabilityHint.Uniform)
-    {
+    { // Establish the initial state of ContinuousOptimizationProblem.
         SearchSpace =
             searchSpace ??
             throw new ArgumentNullException(
@@ -46,7 +46,7 @@ public sealed class ContinuousOptimizationProblem :
                 supportsParallelEvaluation,
                 evaluationCostHint,
                 evaluationVariabilityHint);
-    }
+    } // Complete ContinuousOptimizationProblem construction after its initialization steps.
 
     /// <summary>Gets the domain and required candidate dimension.</summary>
     public IBoundedContinuousSearchSpace SearchSpace { get; }

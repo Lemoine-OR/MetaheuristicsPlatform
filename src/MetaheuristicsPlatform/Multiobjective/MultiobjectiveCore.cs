@@ -1,7 +1,7 @@
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Parameters;
-using MetaheuristicsPlatform.Random;
-using MetaheuristicsPlatform.SearchSpaces.Continuous;
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
+using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
 
 namespace MetaheuristicsPlatform.Multiobjective;
 
@@ -43,7 +43,7 @@ public sealed class ContinuousMultiobjectiveOptimizationProblem :
         IBoundedContinuousSearchSpace searchSpace,
         IReadOnlyList<OptimizationSense> objectiveSenses,
         ContinuousMultiobjectiveEvaluator evaluator)
-    {
+    { // Establish the initial state of ContinuousMultiobjectiveOptimizationProblem.
         ArgumentNullException.ThrowIfNull(searchSpace);
         ArgumentNullException.ThrowIfNull(objectiveSenses);
         ArgumentNullException.ThrowIfNull(evaluator);
@@ -56,7 +56,7 @@ public sealed class ContinuousMultiobjectiveOptimizationProblem :
         SearchSpace = searchSpace;
         _senses = objectiveSenses.ToArray();
         _evaluator = evaluator;
-    }
+    } // Complete ContinuousMultiobjectiveOptimizationProblem construction after its initialization steps.
 
     /// <summary>Domain and coordinate dimensions of the problem.</summary>
     public IBoundedContinuousSearchSpace SearchSpace { get; }
@@ -97,12 +97,12 @@ public sealed class MultiobjectivePoint
     /// <param name="objectives">Objective values associated with the candidate.</param>
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public MultiobjectivePoint(double[] solution, double[] objectives)
-    {
+    { // Establish the initial state of MultiobjectivePoint.
         ArgumentNullException.ThrowIfNull(solution);
         ArgumentNullException.ThrowIfNull(objectives);
         Solution = (double[])solution.Clone();
         Objectives = (double[])objectives.Clone();
-    }
+    } // Complete MultiobjectivePoint construction after its initialization steps.
 
     /// <summary>Solution represented by this entry.</summary>
     public double[] Solution { get; }
@@ -124,13 +124,13 @@ public sealed class MultiobjectiveOptimizationResult
         int evaluations,
         int iterations,
         ulong seed)
-    {
+    { // Establish the initial state of MultiobjectiveOptimizationResult.
         ArgumentNullException.ThrowIfNull(paretoFront);
         ParetoFront = paretoFront;
         Evaluations = evaluations;
         Iterations = iterations;
         Seed = seed;
-    }
+    } // Complete MultiobjectiveOptimizationResult construction after its initialization steps.
 
     /// <summary>Set of objective vectors or solutions reported on the resulting Pareto front.</summary>
     public IReadOnlyList<MultiobjectivePoint> ParetoFront { get; }
@@ -156,7 +156,7 @@ public interface IMultiobjectiveOptimizer<in TParameters>
     MultiobjectiveOptimizationResult Optimize(
         IContinuousMultiobjectiveOptimizationProblem problem,
         TParameters parameters,
-        OptimizationOptions? options = null,
+        OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         CancellationToken cancellationToken = default);
 }
 
@@ -191,7 +191,7 @@ public static class ParetoDominance
                 else if (right[i] < left[i]) rightBetter = true;
             }
             else
-            {
+            { // Handle the complementary case after the preceding condition failed.
                 if (left[i] > right[i]) leftBetter = true;
                 else if (right[i] > left[i]) rightBetter = true;
             }
@@ -208,10 +208,10 @@ public static class ParetoDominance
 internal sealed class MoCandidate
 {
     public MoCandidate(double[] position, double[] objectives)
-    {
+    { // Establish the initial state of MoCandidate.
         Position = position;
         Objectives = objectives;
-    }
+    } // Complete MoCandidate construction after its initialization steps.
 
     public double[] Position { get; }
     public double[] Objectives { get; }
@@ -311,17 +311,17 @@ internal static class MultiobjectiveToolkit
             List<int> next = new();
 
             foreach (int index in current)
-            {
+            { // Handle the current index from the input sequence.
                 population[index].Rank = rank;
                 front.Add(population[index]);
 
                 foreach (int dominated in dominates[index])
-                {
+                { // Handle the current dominated from the input sequence.
                     dominatedBy[dominated]--;
                     if (dominatedBy[dominated] == 0)
                         next.Add(dominated);
-                }
-            }
+                } // Finish the current dominated before advancing the sequence.
+            } // Finish the current index before advancing the sequence.
 
             AssignCrowding(front, senses);
             fronts.Add(front);
@@ -402,7 +402,7 @@ internal static class MultiobjectiveToolkit
         List<MoCandidate> selected = new(size);
 
         foreach (List<MoCandidate> front in SortFronts(candidates, senses))
-        {
+        { // Handle the current front from the input sequence.
             if (selected.Count + front.Count <= size)
             {
                 selected.AddRange(front);
@@ -414,7 +414,7 @@ internal static class MultiobjectiveToolkit
                     .Take(size - selected.Count));
 
             break;
-        }
+        } // Finish the current front before advancing the sequence.
 
         SortFronts(selected, senses);
         return selected;
@@ -606,7 +606,7 @@ internal static class MultiobjectiveToolkit
                     1.0;
             }
             else
-            {
+            { // Handle the complementary case after the preceding condition failed.
                 double xy = 1.0 - delta2;
                 double value =
                     2.0 * (1.0 - draw) +

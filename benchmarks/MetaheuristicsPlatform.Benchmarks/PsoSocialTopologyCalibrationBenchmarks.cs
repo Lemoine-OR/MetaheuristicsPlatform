@@ -1,30 +1,30 @@
-using BenchmarkDotNet.Attributes;
-using MetaheuristicsPlatform.Algorithms.PSO;
-using MetaheuristicsPlatform.Algorithms.PSO.Dynamics;
-using MetaheuristicsPlatform.Algorithms.PSO.Execution;
-using MetaheuristicsPlatform.Algorithms.PSO.Social;
-using MetaheuristicsPlatform.Algorithms.PSO.Topologies;
-using MetaheuristicsPlatform.Callbacks;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.SearchSpaces.Continuous;
-using MetaheuristicsPlatform.Stopping;
+using BenchmarkDotNet.Attributes; // Expose benchmark lifecycle and measurement metadata to the runner.
+using MetaheuristicsPlatform.Algorithms.PSO; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Algorithms.PSO.Dynamics; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Algorithms.PSO.Execution; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Algorithms.PSO.Social; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Algorithms.PSO.Topologies; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Callbacks; // Use the shared hooks for recording optimization progress.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
-namespace MetaheuristicsPlatform.Benchmarks;
+namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate from the library's API.
 
 /// <summary>
 /// Measures the performance cost of representative topology/influence combinations.
 /// </summary>
-[MemoryDiagnoser]
+[MemoryDiagnoser] // Record allocations alongside elapsed time to characterize the workload.
 public class PsoSocialTopologyCalibrationBenchmarks
-{
+{ // Keep scenario setup and checks for PsoSocialTopologyCalibrationBenchmarks together.
     private ParticleSwarmOptimizer _optimizer = null!;
     private ContinuousOptimizationProblem _problem = null!;
     private OptimizationOptions _runtime = null!;
     private IStoppingCriterion _stopping = null!;
 
-    [GlobalSetup]
+    [GlobalSetup] // Prepare fixture state outside the timed benchmark iterations.
     public void Setup()
-    {
+    { // Prepare reusable inputs outside the timed benchmark iterations.
         const int dimension = 64;
 
         _optimizer = new ParticleSwarmOptimizer();
@@ -34,7 +34,7 @@ public class PsoSocialTopologyCalibrationBenchmarks
                 dimension,
                 -5.12,
                 5.12),
-            OptimizationSense.Minimize,
+            OptimizationSense.Minimize, // Treat lower objective values as preferable.
             static position =>
             {
                 double sum = 0.0;
@@ -55,7 +55,7 @@ public class PsoSocialTopologyCalibrationBenchmarks
         };
 
         _stopping = new MaxIterationsStoppingCriterion(25);
-    }
+    } // Leave the timed benchmark with its prepared inputs.
 
     [Benchmark(Baseline = true)]
     public OptimizationResult<double[]> CanonicalFullyConnected() =>
@@ -66,7 +66,7 @@ public class PsoSocialTopologyCalibrationBenchmarks
                 2.05,
                 2.05));
 
-    [Benchmark]
+    [Benchmark] // Include this operation in the benchmark workload.
     public OptimizationResult<double[]> CanonicalRing() =>
         Run(
             128,
@@ -75,21 +75,21 @@ public class PsoSocialTopologyCalibrationBenchmarks
                 2.05,
                 2.05));
 
-    [Benchmark]
+    [Benchmark] // Include this operation in the benchmark workload.
     public OptimizationResult<double[]> FipsFullyConnected() =>
         Run(
             128,
             new FullyConnectedTopology(),
             new FullyInformedInfluencePolicy(4.10));
 
-    [Benchmark]
+    [Benchmark] // Include this operation in the benchmark workload.
     public OptimizationResult<double[]> FipsRing() =>
         Run(
             128,
             new RingTopology(),
             new FullyInformedInfluencePolicy(4.10));
 
-    [Benchmark]
+    [Benchmark] // Include this operation in the benchmark workload.
     public OptimizationResult<double[]> DClusterFips() =>
         Run(
             110,
@@ -119,8 +119,8 @@ public class PsoSocialTopologyCalibrationBenchmarks
         return _optimizer.Optimize(
             _problem,
             parameters,
-            new ArraySolutionCloner<double>(),
+            new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
             _stopping,
             _runtime);
     }
-}
+} // End the fixture scope for PsoSocialTopologyCalibrationBenchmarks.

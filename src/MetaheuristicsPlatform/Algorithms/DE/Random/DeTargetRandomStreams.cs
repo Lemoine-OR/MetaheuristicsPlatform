@@ -1,5 +1,5 @@
 using System.Runtime.CompilerServices;
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
 namespace MetaheuristicsPlatform.Algorithms.DE.Random;
 
@@ -21,7 +21,7 @@ public sealed class DeTargetRandomStreams
         int populationSize,
         ulong rootSeed,
         IRandomSourceFactory factory)
-    {
+    { // Establish the initial state of DeTargetRandomStreams.
         if (populationSize <= 0)
         {
             throw new ArgumentOutOfRangeException(
@@ -50,7 +50,7 @@ public sealed class DeTargetRandomStreams
                 throw new InvalidOperationException(
                     "Random-source factory returned null.");
         }
-    }
+    } // Complete DeTargetRandomStreams construction after its initialization steps.
 
     /// <summary>Retrieves the random stream reserved for a target.</summary>
     /// <param name="target">The zero-based target index in the population.</param>

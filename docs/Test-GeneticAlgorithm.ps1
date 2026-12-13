@@ -1,21 +1,21 @@
-﻿[CmdletBinding()]
-param(
-    [string]$Root = (Split-Path -Parent $PSScriptRoot)
+﻿[CmdletBinding()] # Enable standard PowerShell advanced-script binding.
+param( # Allow callers to select the inputs used by the documentation script.
+    [string]$Root = (Split-Path -Parent $PSScriptRoot) # Default to the repository containing this script.
 )
 
-$ErrorActionPreference = "Stop"
-Set-StrictMode -Version Latest
+$ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
+Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
-function Read-Utf8([string]$Relative) {
+function Read-Utf8([string]$Relative) { # Resolve an input relative to the configured root and read it as UTF-8.
     $path = Join-Path $Root $Relative
 
     if(-not (Test-Path -LiteralPath $path)) {
         throw "Genetic Algorithm validation: missing '$Relative'."
     }
 
-    return [System.IO.File]::ReadAllText(
+    return [System.IO.File]::ReadAllText( # Return the complete decoded text to the caller.
         $path,
-        [System.Text.Encoding]::UTF8)
+        [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 }
 
 function Require-Contains(
@@ -33,7 +33,7 @@ function Require-Contains(
 
 $version =
     (Read-Utf8 "version.json") |
-    ConvertFrom-Json
+    ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 if([version]([string]$version.version) -lt [version]"0.41.0") {
     throw "Genetic Algorithm validation: expected version 0.41.0 or later."
@@ -106,7 +106,7 @@ Require-Contains `
 
 $catalog =
     (Read-Utf8 "docs\algorithm-catalog.json") |
-    ConvertFrom-Json
+    ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 $ga =
     @(
@@ -129,20 +129,20 @@ if([string]$ga[0].doi -ne "10.1007/978-3-662-05094-1_3") {
 Require-Contains `
     "docs\pages\algorithms\genetic-algorithm-generational.md" @(
         "@page genetic_algorithm_generational",
-        "## General description",
-        "## Technical specifications",
-        "## Complexity",
-        "## Applicability",
-        "## Detailed operation",
-        "## Parameters",
-        "## API example",
-        "## Stable factory ID",
-        "## Mathematical details",
-        "### Problem formulation",
-        "### Update equations / iterations",
-        "### Assumptions",
-        "### Convergence conditions",
-        "### Scientific references",
+        "## General description", # Require an overview of the algorithm.
+        "## Technical specifications", # Require the implementation's technical details as a distinct section.
+        "## Complexity", # Require an account of computational cost.
+        "## Applicability", # Require a section that explains where the method applies.
+        "## Detailed operation", # Require a section that explains the algorithm's main steps.
+        "## Parameters", # Require the method's settings to be described.
+        "## API example", # Require a usage example in the checked material.
+        "## Stable factory ID", # Require the stable key used for catalog lookup.
+        "## Mathematical details", # Require a section for the method's mathematical formulation.
+        "### Problem formulation", # Require the problem formulation that defines the method's inputs and objective.
+        "### Update equations / iterations", # Require the update rules or a description of the iteration.
+        "### Assumptions", # Require explicit assumptions for applying the method.
+        "### Convergence conditions", # Require a section covering convergence conditions and their limits.
+        "### Scientific references", # Require a section that identifies the supporting scientific sources.
         "genetic-algorithm-generational",
         "10.1007/978-3-662-05094-1_3",
         "10.1007/BF00175354",
@@ -151,4 +151,4 @@ Require-Contains `
 
 Write-Host `
     "Genetic Algorithm validation passed: generic fixed-size generational GA + tournament selection + representation-specific crossover/mutation + optional elitism + stable registration ID." `
-    -ForegroundColor Green
+    -ForegroundColor Green # Make the success message easy to distinguish in console output.

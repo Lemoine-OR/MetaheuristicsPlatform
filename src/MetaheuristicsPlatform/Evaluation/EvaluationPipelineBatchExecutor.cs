@@ -22,7 +22,7 @@ public static class EvaluationPipelineBatchExecutor
         int representationDimension,
         IEvaluationPipeline<TCandidate, TSolution> pipeline,
         EvaluationExecutionOptions executionOptions,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {
         ArgumentNullException.ThrowIfNull(candidates);
         ArgumentNullException.ThrowIfNull(fitness);

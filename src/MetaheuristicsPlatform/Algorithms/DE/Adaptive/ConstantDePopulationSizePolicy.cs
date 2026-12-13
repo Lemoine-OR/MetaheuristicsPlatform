@@ -22,7 +22,7 @@ public sealed class ConstantDePopulationSizePolicy :
 
     private static void Validate(
         in DePopulationSizeContext context)
-    {
+    { // Check the preconditions handled by Validate.
         if (context.InitialPopulationSize <= 0)
         {
             throw new ArgumentOutOfRangeException(
@@ -36,5 +36,5 @@ public sealed class ConstantDePopulationSizePolicy :
             throw new ArgumentOutOfRangeException(
                 nameof(context));
         }
-    }
+    } // Return normally once the applicable validation checks have passed.
 }

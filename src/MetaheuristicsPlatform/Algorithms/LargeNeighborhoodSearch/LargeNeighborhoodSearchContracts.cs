@@ -1,5 +1,5 @@
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
 namespace MetaheuristicsPlatform.Algorithms.LargeNeighborhoodSearch;
 
@@ -57,11 +57,11 @@ public sealed class DelegateLargeNeighborhoodDestroyOperator<TSolution,TRemoved>
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public DelegateLargeNeighborhoodDestroyOperator(
         LargeNeighborhoodDestroyDelegate<TSolution,TRemoved> destroy)
-    {
+    { // Establish the initial state of DelegateLargeNeighborhoodDestroyOperator.
         _destroy =
             destroy ??
             throw new ArgumentNullException(nameof(destroy));
-    }
+    } // Complete DelegateLargeNeighborhoodDestroyOperator construction after its initialization steps.
 
     /// <summary>Removes selected components as part of the destruction phase.</summary>
     /// <param name="partialSolution">Partial solution passed to the operation.</param>
@@ -99,11 +99,11 @@ public sealed class DelegateLargeNeighborhoodRepairOperator<TSolution,TRemoved> 
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public DelegateLargeNeighborhoodRepairOperator(
         LargeNeighborhoodRepairDelegate<TSolution,TRemoved> repair)
-    {
+    { // Establish the initial state of DelegateLargeNeighborhoodRepairOperator.
         _repair =
             repair ??
             throw new ArgumentNullException(nameof(repair));
-    }
+    } // Complete DelegateLargeNeighborhoodRepairOperator construction after its initialization steps.
 
     /// <summary>Repairs the candidate after its destruction step.</summary>
     /// <param name="partialSolution">Partial solution passed to the operation.</param>
@@ -156,8 +156,8 @@ public sealed class ImprovingOnlyLargeNeighborhoodAcceptancePolicy :
         new();
 
     private ImprovingOnlyLargeNeighborhoodAcceptancePolicy()
-    {
-    }
+    { // Establish the initial state of ImprovingOnlyLargeNeighborhoodAcceptancePolicy.
+    } // Complete ImprovingOnlyLargeNeighborhoodAcceptancePolicy construction after its initialization steps.
 
     /// <summary>Decides whether to retain the proposed transition.</summary>
     /// <param name="context">Search state used by this operation.</param>
@@ -167,7 +167,7 @@ public sealed class ImprovingOnlyLargeNeighborhoodAcceptancePolicy :
         in LargeNeighborhoodAcceptanceContext context,
         IRandomSource random)
     {
-        ArgumentNullException.ThrowIfNull(random);
+        ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         return context.Sense.IsBetter(
             context.CandidateObjective,

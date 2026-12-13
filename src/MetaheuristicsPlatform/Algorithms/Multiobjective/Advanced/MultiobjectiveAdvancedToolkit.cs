@@ -1,6 +1,6 @@
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Multiobjective;
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Multiobjective; // Share the Pareto result and comparison contracts.
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
 namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Advanced;
 
@@ -173,7 +173,7 @@ internal static class MultiobjectiveAdvancedToolkit
             new(size);
 
         foreach (List<MoCandidate> cluster in clusters)
-        {
+        { // Handle the current cluster from the input sequence.
             MoCandidate representative =
                 cluster
                     .OrderBy(
@@ -190,7 +190,7 @@ internal static class MultiobjectiveAdvancedToolkit
             representatives.Add(
                 MultiobjectiveToolkit.Clone(
                     representative));
-        }
+        } // Finish the current cluster before advancing the sequence.
 
         return representatives;
     }
@@ -577,7 +577,7 @@ internal static class MultiobjectiveAdvancedToolkit
 
         foreach (MoCandidate a in first)
             foreach (MoCandidate b in second)
-            {
+            { // Handle the current b from the input sequence.
                 total +=
                     ObjectiveDistance(
                         a,
@@ -586,7 +586,7 @@ internal static class MultiobjectiveAdvancedToolkit
                         senses);
 
                 count++;
-            }
+            } // Finish the current b before advancing the sequence.
 
         return total /
             Math.Max(

@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Algorithms.PSO.Execution;
 using MetaheuristicsPlatform.Algorithms.PSO.Topologies;
-using MetaheuristicsPlatform.Core;
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 
 namespace MetaheuristicsPlatform.Algorithms.PSO.Social;
 

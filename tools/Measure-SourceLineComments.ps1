@@ -1,8 +1,8 @@
-[CmdletBinding()]
+[CmdletBinding()] # Enable standard PowerShell advanced-script binding.
 param()
 
 $ErrorActionPreference = 'Stop'
-Set-StrictMode -Version Latest
+Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
 $root = Split-Path -Parent $PSScriptRoot
 Push-Location $root

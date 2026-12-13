@@ -1,18 +1,18 @@
-using MetaheuristicsPlatform.Classification;
+using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class ClassificationTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for ClassificationTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void Descriptor_AllowsMultidimensionalClassification()
-    {
+    { // Set up the input and exercise the contract under test.
         var descriptor = new MetaheuristicDescriptor
         {
             Id = "pso",
             Name = "Particle Swarm Optimization",
             Acronym = "PSO",
-            SolutionModel = MetaheuristicSolutionModel.Population,
+            SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
             Families = MetaheuristicFamily.SwarmIntelligence,
             Mechanisms = MetaheuristicMechanism.Swarm | MetaheuristicMechanism.Adaptive,
             SearchSpaces = SearchSpaceKind.Continuous | SearchSpaceKind.Binary,
@@ -22,5 +22,5 @@ public sealed class ClassificationTests
         Assert.True(descriptor.Mechanisms.HasFlag(MetaheuristicMechanism.Swarm));
         Assert.True(descriptor.SearchSpaces.HasFlag(SearchSpaceKind.Continuous));
         Assert.Equal(MetaheuristicSolutionModel.Population, descriptor.SolutionModel);
-    }
-}
+    } // End the scenario after all assertions have been evaluated.
+} // End the fixture scope for ClassificationTests.

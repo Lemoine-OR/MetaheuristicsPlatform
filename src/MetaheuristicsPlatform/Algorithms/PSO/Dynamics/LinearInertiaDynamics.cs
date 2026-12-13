@@ -15,7 +15,7 @@ public sealed class LinearInertiaDynamics :
         double initialWeight,
         double finalWeight,
         long transitionIterations)
-    {
+    { // Establish the initial state of LinearInertiaDynamics.
         if (!double.IsFinite(initialWeight) ||
             initialWeight < 0.0)
         {
@@ -40,7 +40,7 @@ public sealed class LinearInertiaDynamics :
         FinalWeight = finalWeight;
         TransitionIterations =
             transitionIterations;
-    }
+    } // Complete LinearInertiaDynamics construction after its initialization steps.
 
     /// <summary>The inertia weight at the beginning of the linear schedule.</summary>
     public double InitialWeight { get; }

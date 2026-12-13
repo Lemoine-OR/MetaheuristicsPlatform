@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Parameters;
+using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
 namespace MetaheuristicsPlatform.Algorithms.HarmonySearch;
 
@@ -41,7 +41,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectParameters :
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
-    {
+    { // Check the preconditions handled by Validate.
         if (HarmonyMemorySize <= 0)
         {
             throw new ArgumentOutOfRangeException(
@@ -75,7 +75,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectParameters :
             throw new ArgumentOutOfRangeException(
                 nameof(InitialPitchAdjustmentBandwidthFractionOfRange));
         }
-    }
+    } // Return normally once the applicable validation checks have passed.
 
     /// <summary>Resolves the object-based memory consideration rate from rehearsal loss and dimension.</summary>
     /// <param name="lossMean">The aggregate rehearsal loss supplied to the rate formula.</param>
@@ -204,7 +204,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectParameters :
     private static void ValidateProbability(
         double value,
         string parameterName)
-    {
+    { // Check the preconditions handled by ValidateProbability.
         if (!double.IsFinite(value) ||
             value < 0.0 ||
             value > 1.0)
@@ -212,7 +212,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectParameters :
             throw new ArgumentOutOfRangeException(
                 parameterName);
         }
-    }
+    } // Return normally once the applicable validation checks have passed.
 
     private static double Sigmoid(
         double value) =>

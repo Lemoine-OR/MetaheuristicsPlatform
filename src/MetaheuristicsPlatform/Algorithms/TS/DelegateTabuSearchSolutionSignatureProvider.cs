@@ -20,9 +20,9 @@ public sealed class DelegateTabuSearchSolutionSignatureProvider<TSolution> :
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public DelegateTabuSearchSolutionSignatureProvider(
         TabuSearchSolutionSignatureFactory<TSolution> factory)
-    {
+    { // Establish the initial state of DelegateTabuSearchSolutionSignatureProvider.
         _factory = factory ?? throw new ArgumentNullException(nameof(factory));
-    }
+    } // Complete DelegateTabuSearchSolutionSignatureProvider construction after its initialization steps.
 
     /// <summary>Computes the domain-owned repetition key for a solution.</summary>
     /// <param name="solution">Visited solution whose configuration is represented.</param>

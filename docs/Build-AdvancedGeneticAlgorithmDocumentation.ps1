@@ -1,11 +1,11 @@
-﻿[CmdletBinding()]
-param(
+﻿[CmdletBinding()] # Enable standard PowerShell advanced-script binding.
+param( # Allow callers to select the inputs used by the documentation script.
     [string]$Root = (Split-Path -Parent $PSScriptRoot),
     [string]$Site = (Join-Path (Split-Path -Parent $PSScriptRoot) "Documentation\site")
 )
 
-$ErrorActionPreference = "Stop"
-Set-StrictMode -Version Latest
+$ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
+Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
 function Html([string]$Value) {
     return [System.Net.WebUtility]::HtmlEncode($Value)
@@ -32,10 +32,10 @@ if(-not (Test-Path -LiteralPath $catalogPath)) {
 }
 
 $catalog =
-    [System.IO.File]::ReadAllText(
+    [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
         $catalogPath,
         [System.Text.Encoding]::UTF8) |
-    ConvertFrom-Json
+    ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 $componentDirectory =
     Join-Path $Site "components"
@@ -141,9 +141,9 @@ if(-not (Test-Path -LiteralPath $homePath)) {
 }
 
 $homeContent =
-    [System.IO.File]::ReadAllText(
+    [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
         $homePath,
-        [System.Text.Encoding]::UTF8)
+        [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 
 $homeCard = @"
 <div class="card">
@@ -192,9 +192,9 @@ if(-not (Test-Path -LiteralPath $algorithmPath)) {
 }
 
 $algorithmHtml =
-    [System.IO.File]::ReadAllText(
+    [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
         $algorithmPath,
-        [System.Text.Encoding]::UTF8)
+        [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 
 if(-not $algorithmHtml.Contains(
     "../components/advanced-genetic-algorithm-operators.html")) {
@@ -236,4 +236,4 @@ Write-Utf8 $algorithmPath $algorithmHtml
 
 Write-Host `
     "Advanced Genetic Algorithm documentation generated: 18 implemented, 1 reviewed/deferred." `
-    -ForegroundColor Green
+    -ForegroundColor Green # Make the success message easy to distinguish in console output.

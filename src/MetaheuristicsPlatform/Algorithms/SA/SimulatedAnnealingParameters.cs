@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Parameters;
+using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
 namespace MetaheuristicsPlatform.Algorithms.SA;
 
@@ -86,7 +86,7 @@ public sealed class SimulatedAnnealingParameters :
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
-    {
+    { // Check the preconditions handled by Validate.
         if (!double.IsFinite(
                 InitialTemperature) ||
             InitialTemperature <= 0.0)
@@ -133,7 +133,7 @@ public sealed class SimulatedAnnealingParameters :
                 nameof(TransitionsPerTemperatureLevel),
                 "Statistical cooling schedules require at least two transitions per temperature level.");
         }
-    }
+    } // Return normally once the applicable validation checks have passed.
 
     internal ISimulatedAnnealingCoolingSchedule
         CreateCoolingSchedule()

@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Core;
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Execution;
 
 namespace MetaheuristicsPlatform.Evaluation;
@@ -19,7 +19,7 @@ public sealed class EvaluationPipelineProblemAdapter<TCandidate, TSolution> :
     public EvaluationPipelineProblemAdapter(
         OptimizationSense sense,
         IEvaluationPipeline<TCandidate, TSolution> pipeline)
-    {
+    { // Establish the initial state of EvaluationPipelineProblemAdapter.
         _pipeline =
             pipeline ??
             throw new ArgumentNullException(
@@ -36,7 +36,7 @@ public sealed class EvaluationPipelineProblemAdapter<TCandidate, TSolution> :
         }
 
         Sense = sense;
-    }
+    } // Complete EvaluationPipelineProblemAdapter construction after its initialization steps.
 
     /// <summary>Gets the optimization sense.</summary>
     public OptimizationSense Sense { get; }

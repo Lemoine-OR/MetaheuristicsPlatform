@@ -1,12 +1,12 @@
 using MetaheuristicsPlatform.Trajectory;
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class TrajectoryStatisticsAccumulatorTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for TrajectoryStatisticsAccumulatorTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void StatisticsSeparateEvaluationAndTransitionKinds()
-    {
+    { // Set up the input and exercise the contract under test.
         var statistics =
             new TrajectoryStatisticsAccumulator();
 
@@ -79,5 +79,5 @@ public sealed class TrajectoryStatisticsAccumulatorTests
         Assert.Equal(
             0.5,
             statistics.AcceptanceRatio);
-    }
-}
+    } // End the scenario after all assertions have been evaluated.
+} // End the fixture scope for TrajectoryStatisticsAccumulatorTests.

@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Parameters;
+using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
 namespace MetaheuristicsPlatform.Algorithms.Neighborhood;
 
@@ -10,12 +10,12 @@ public sealed class LocalSearchParameters : IMetaheuristicParameters
 
     /// <inheritdoc />
     public void Validate()
-    {
+    { // Check the preconditions handled by Validate.
         if (MaximumAcceptedMoves <= 0)
         {
             throw new ArgumentOutOfRangeException(nameof(MaximumAcceptedMoves));
         }
-    }
+    } // Return normally once the applicable validation checks have passed.
 }
 
 /// <summary>Parameters for sequential multi-start local search.</summary>
@@ -29,12 +29,12 @@ public sealed class MultiStartLocalSearchParameters : IMetaheuristicParameters
 
     /// <inheritdoc />
     public void Validate()
-    {
+    { // Check the preconditions handled by Validate.
         if (MaximumStarts <= 0)
         {
             throw new ArgumentOutOfRangeException(nameof(MaximumStarts));
         }
-    }
+    } // Return normally once the applicable validation checks have passed.
 }
 
 /// <summary>Parameters for the Lourenço-Martin-Stützle iterated-local-search framework.</summary>
@@ -51,7 +51,7 @@ public sealed class IteratedLocalSearchParameters : IMetaheuristicParameters
 
     /// <inheritdoc />
     public void Validate()
-    {
+    { // Check the preconditions handled by Validate.
         if (MaximumIterations <= 0)
         {
             throw new ArgumentOutOfRangeException(nameof(MaximumIterations));
@@ -61,5 +61,5 @@ public sealed class IteratedLocalSearchParameters : IMetaheuristicParameters
         {
             throw new ArgumentOutOfRangeException(nameof(Acceptance));
         }
-    }
+    } // Return normally once the applicable validation checks have passed.
 }

@@ -24,7 +24,7 @@ public sealed class TsallisStarioloGeneralizedCoolingSchedule :
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public TsallisStarioloGeneralizedCoolingSchedule(
         double visitingQ)
-    {
+    { // Establish the initial state of TsallisStarioloGeneralizedCoolingSchedule.
         if (!double.IsFinite(visitingQ) ||
             visitingQ < 1.0 ||
             visitingQ >= 3.0)
@@ -36,7 +36,7 @@ public sealed class TsallisStarioloGeneralizedCoolingSchedule :
 
         VisitingQ =
             visitingQ;
-    }
+    } // Complete TsallisStarioloGeneralizedCoolingSchedule construction after its initialization steps.
 
     /// <summary>Generalized visiting coefficient used by the cooling law.</summary>
     public double VisitingQ { get; }

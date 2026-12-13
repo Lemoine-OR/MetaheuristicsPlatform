@@ -1,8 +1,8 @@
-using MetaheuristicsPlatform.Callbacks;
-using MetaheuristicsPlatform.Classification;
-using MetaheuristicsPlatform.Core;
+using MetaheuristicsPlatform.Callbacks; // Use the shared hooks for recording optimization progress.
+using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Neighborhoods;
-using MetaheuristicsPlatform.Stopping;
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 using MetaheuristicsPlatform.Trajectory.Moves;
 
 namespace MetaheuristicsPlatform.Algorithms.Neighborhood;
@@ -56,7 +56,7 @@ public sealed class GuidedLocalSearchOptimizer<
             TFeature>? penaltyDeltaEvaluator = null,
         IMoveApplicability<TSolution, TMove>? moveApplicability = null,
         IEqualityComparer<TFeature>? featureComparer = null)
-    {
+    { // Establish the initial state of GuidedLocalSearchOptimizer.
         _initialGenerator =
             initialGenerator ?? throw new ArgumentNullException(nameof(initialGenerator));
         _neighborhood =
@@ -69,7 +69,7 @@ public sealed class GuidedLocalSearchOptimizer<
         _penaltyDeltaEvaluator = penaltyDeltaEvaluator;
         _moveApplicability = moveApplicability;
         _featureComparer = featureComparer;
-    }
+    } // Complete GuidedLocalSearchOptimizer construction after its initialization steps.
 
     /// <inheritdoc />
     public MetaheuristicDescriptor Descriptor { get; } = new()
@@ -88,7 +88,7 @@ public sealed class GuidedLocalSearchOptimizer<
                        SearchSpaceKind.Permutation |
                        SearchSpaceKind.Combinatorial |
                        SearchSpaceKind.Mixed,
-        IsStochastic = true,
+        IsStochastic = true, // Indicate that the algorithm consumes a random stream.
         References = new[]
         {
             GuidedLocalSearchReferences.TsangVoudouris1997,
@@ -104,16 +104,16 @@ public sealed class GuidedLocalSearchOptimizer<
         IOptimizationProblem<TSolution> problem,
         GuidedLocalSearchParameters parameters,
         ISolutionCloner<TSolution> solutionCloner,
-        IStoppingCriterion stoppingCriterion,
-        OptimizationOptions? options = null,
+        IStoppingCriterion stoppingCriterion, // Receive the policy that decides when to stop at a checkpoint.
+        OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         IOptimizationCallback<TSolution>? callback = null,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {
-        ArgumentNullException.ThrowIfNull(problem);
-        ArgumentNullException.ThrowIfNull(parameters);
-        ArgumentNullException.ThrowIfNull(solutionCloner);
-        ArgumentNullException.ThrowIfNull(stoppingCriterion);
-        parameters.Validate();
+        ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
+        ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
+        ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
+        ArgumentNullException.ThrowIfNull(stoppingCriterion); // Require the policy that controls termination at search checkpoints.
+        parameters.Validate(); // Reject inconsistent search settings before using them.
 
         var context = new OptimizationContext<TSolution>(
             Descriptor,
@@ -150,7 +150,7 @@ public sealed class GuidedLocalSearchOptimizer<
                 problem.Sense,
                 parameters.PenaltyWeight));
 
-        if (stop.ShouldStop)
+        if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
         {
             return context.Complete(stop);
         }
@@ -181,7 +181,7 @@ public sealed class GuidedLocalSearchOptimizer<
              penaltyUpdate <= parameters.MaximumPenaltyUpdates;
              penaltyUpdate++)
         {
-            cancellationToken.ThrowIfCancellationRequested();
+            cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             maximumUtilityFeatures.Clear();
             double maximumUtility = FindMaximumUtilityFeatures(
@@ -201,7 +201,7 @@ public sealed class GuidedLocalSearchOptimizer<
                     problem.Sense,
                     parameters.PenaltyWeight);
 
-                return context.Complete(
+                return context.Complete( // Finalize the run using the stop decision and state supplied below.
                     StoppingDecision.Stop(
                         "NoPenalizableFeatures",
                         "No active feature with strictly positive GLS utility remains."),
@@ -209,10 +209,10 @@ public sealed class GuidedLocalSearchOptimizer<
             }
 
             foreach (TFeature feature in maximumUtilityFeatures)
-            {
+            { // Handle the current feature from the input sequence.
                 penalties.TryGetValue(feature, out int existingPenalty);
                 penalties[feature] = checked(existingPenalty + 1);
-            }
+            } // Finish the current feature before advancing the sequence.
 
             currentPenaltySum = checked(
                 currentPenaltySum + maximumUtilityFeatures.Count);
@@ -234,7 +234,7 @@ public sealed class GuidedLocalSearchOptimizer<
                 penaltyState);
 
             stop = context.EvaluateStopping(penaltyState);
-            if (stop.ShouldStop)
+            if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
             {
                 return context.Complete(stop, penaltyState);
             }
@@ -272,7 +272,7 @@ public sealed class GuidedLocalSearchOptimizer<
             problem.Sense,
             parameters.PenaltyWeight);
 
-        return context.Complete(
+        return context.Complete( // Finalize the run using the stop decision and state supplied below.
             StoppingDecision.Stop(
                 "MaximumGuidedPenaltyUpdates",
                 "The configured Guided Local Search penalty-update limit was reached."),
@@ -296,7 +296,7 @@ public sealed class GuidedLocalSearchOptimizer<
 
         while (acceptedInPhase < parameters.MaximumAcceptedMovesPerPenaltyPhase)
         {
-            cancellationToken.ThrowIfCancellationRequested();
+            cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             double currentAugmented = Augment(
                 currentObjective,
@@ -314,7 +314,7 @@ public sealed class GuidedLocalSearchOptimizer<
 
             while (enumerator.MoveNext(out TMove move))
             {
-                cancellationToken.ThrowIfCancellationRequested();
+                cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
                 if (_moveApplicability is not null &&
                     !_moveApplicability.IsApplicable(in solution, in move))
@@ -364,12 +364,12 @@ public sealed class GuidedLocalSearchOptimizer<
                         snapshot = solutionCloner.Clone(solution);
                     }
                     finally
-                    {
+                    { // Enter the cleanup path on both normal and exceptional exit.
                         _moveOperator.Undo(
                             ref solution,
                             in move,
                             in snapshotUndo);
-                    }
+                    } // Complete cleanup before control leaves the protected operation.
 
                     context.PromoteOwnedExternalProbeSnapshot(
                         snapshot,
@@ -536,12 +536,12 @@ public sealed class GuidedLocalSearchOptimizer<
             return (candidateObjective, candidatePenaltySum);
         }
         finally
-        {
+        { // Enter the cleanup path on both normal and exceptional exit.
             _moveOperator.Undo(
                 ref solution,
                 in move,
                 in undo);
-        }
+        } // Complete cleanup before control leaves the protected operation.
     }
 
     private long ComputePenaltySum(
@@ -643,13 +643,13 @@ public sealed class GuidedLocalSearchOptimizer<
             long acceptedMoves,
             bool localOptimum,
             StoppingDecision stoppingDecision)
-        {
+        { // Establish the initial state of GuidedDescentResult.
             Objective = objective;
             PenaltySum = penaltySum;
             AcceptedMoves = acceptedMoves;
             IsLocalOptimum = localOptimum;
             StoppingDecision = stoppingDecision;
-        }
+        } // Complete GuidedDescentResult construction after its initialization steps.
 
         public double Objective { get; }
 

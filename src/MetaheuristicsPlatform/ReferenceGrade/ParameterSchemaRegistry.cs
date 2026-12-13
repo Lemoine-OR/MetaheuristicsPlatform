@@ -17,7 +17,7 @@ public sealed record ReferenceParameterDescriptor(
 {
     /// <summary>Checks the declared parameter metadata for consistency.</summary>
     public void Validate()
-    {
+    { // Check the preconditions handled by Validate.
         if (string.IsNullOrWhiteSpace(Name) ||
             string.IsNullOrWhiteSpace(TypeName) ||
             string.IsNullOrWhiteSpace(Description))
@@ -29,7 +29,7 @@ public sealed record ReferenceParameterDescriptor(
             Minimum > Maximum)
             throw new ArgumentException(
                 "Parameter minimum must not exceed maximum.");
-    }
+    } // Return normally once the applicable validation checks have passed.
 }
 
 /// <summary>Stores parameter schemas keyed by stable algorithm identifiers.</summary>

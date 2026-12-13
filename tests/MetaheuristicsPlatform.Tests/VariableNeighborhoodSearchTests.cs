@@ -1,15 +1,15 @@
-using MetaheuristicsPlatform.Algorithms.Neighborhood;
-using MetaheuristicsPlatform.Catalog;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Stopping;
+using MetaheuristicsPlatform.Algorithms.Neighborhood; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class VariableNeighborhoodSearchTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for VariableNeighborhoodSearchTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void VndRestartsAtFirstNeighborhoodAfterImprovement()
-    {
+    { // Set up the input and exercise the contract under test.
         var first = new ConditionalLocalSearch(from: 5, to: 10);
         var second = new ConditionalLocalSearch(from: 0, to: 5);
 
@@ -23,20 +23,20 @@ public sealed class VariableNeighborhoodSearchTests
             {
                 MaximumNeighborhoodRestarts = 10
             },
-            new ImmutableSolutionCloner<int>(),
+            new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
             new MaxEvaluationsStoppingCriterion(100),
-            cancellationToken: TestContext.Current.CancellationToken);
+            cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.Equal(10, result.BestSolution);
         Assert.Equal(0.0, result.BestFitness, 12);
         Assert.Equal("VariableNeighborhoodLocalOptimum", result.StopDecision.Criterion);
         Assert.Equal(3, first.Calls);
         Assert.Equal(2, second.Calls);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void ReusableVndProcedureCanBeComposedInsideVns()
-    {
+    { // Set up the input and exercise the contract under test.
         var vnd = new VariableNeighborhoodDescentProcedure<int>(
             new ILocalSearchProcedure<int>[]
             {
@@ -55,17 +55,17 @@ public sealed class VariableNeighborhoodSearchTests
         OptimizationResult<int> result = optimizer.Optimize(
             new QuadraticProblem(10),
             new VariableNeighborhoodSearchParameters { MaximumCycles = 1 },
-            new ImmutableSolutionCloner<int>(),
+            new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
             new MaxEvaluationsStoppingCriterion(100),
-            cancellationToken: TestContext.Current.CancellationToken);
+            cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.Equal(10, result.BestSolution);
         Assert.Equal(0.0, result.BestFitness, 12);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void VnsResetsShakingNeighborhoodAfterStrictImprovement()
-    {
+    { // Set up the input and exercise the contract under test.
         var first = new CountingPerturbation(static (ref int _) => { });
         var second = new CountingPerturbation(static (ref int x) => x = 6);
 
@@ -77,20 +77,20 @@ public sealed class VariableNeighborhoodSearchTests
         OptimizationResult<int> result = optimizer.Optimize(
             new QuadraticProblem(10),
             new VariableNeighborhoodSearchParameters { MaximumCycles = 1 },
-            new ImmutableSolutionCloner<int>(),
+            new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
             new MaxEvaluationsStoppingCriterion(100),
-            cancellationToken: TestContext.Current.CancellationToken);
+            cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.Equal(10, result.BestSolution);
         Assert.Equal(0.0, result.BestFitness, 12);
         Assert.Equal("MaximumVnsCycles", result.StopDecision.Criterion);
         Assert.Equal(2, first.Calls);
         Assert.Equal(2, second.Calls);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void VnsNeverLosesBestSoFarWhenLaterShakesAreWorse()
-    {
+    { // Set up the input and exercise the contract under test.
         var optimizer = new VariableNeighborhoodSearchOptimizer<int>(
             Initial(10),
             new ISolutionPerturbation<int>[]
@@ -102,33 +102,33 @@ public sealed class VariableNeighborhoodSearchTests
         OptimizationResult<int> result = optimizer.Optimize(
             new QuadraticProblem(10),
             new VariableNeighborhoodSearchParameters { MaximumCycles = 2 },
-            new ImmutableSolutionCloner<int>(),
+            new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
             new MaxEvaluationsStoppingCriterion(100),
-            cancellationToken: TestContext.Current.CancellationToken);
+            cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.Equal(10, result.BestSolution);
         Assert.Equal(0.0, result.BestFitness, 12);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void VariableNeighborhoodParametersRejectInvalidCaps()
-    {
-        Assert.Throws<ArgumentOutOfRangeException>(() =>
+    { // Set up the input and exercise the contract under test.
+        Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new VariableNeighborhoodDescentParameters
             {
                 MaximumNeighborhoodRestarts = 0
             }.Validate());
 
-        Assert.Throws<ArgumentOutOfRangeException>(() =>
+        Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new VariableNeighborhoodSearchParameters
             {
                 MaximumCycles = 0
             }.Validate());
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void VndAndVnsRequireAtLeastOneNeighborhood()
-    {
+    { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentException>(() =>
             new VariableNeighborhoodDescentOptimizer<int>(
                 Initial(0),
@@ -139,26 +139,26 @@ public sealed class VariableNeighborhoodSearchTests
                 Initial(0),
                 Array.Empty<ISolutionPerturbation<int>>(),
                 new IdentityLocalSearch()));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void CatalogContainsVariableNeighborhoodStableIds()
-    {
+    { // Set up the input and exercise the contract under test.
         foreach (string id in new[]
                  {
                      "variable-neighborhood-descent",
                      "variable-neighborhood-search-mladenovic-hansen"
                  })
-        {
+        { // Handle the current id from the input sequence.
             MetaheuristicCatalogEntry entry = MetaheuristicCatalog.GetRequired(id);
             Assert.Equal(id, entry.Id);
             Assert.True(entry.RequiresComposition);
-        }
-    }
+        } // Finish the current id before advancing the sequence.
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void PublicAlgorithmIdsExposeVariableNeighborhoodMethods()
-    {
+    { // Set up the input and exercise the contract under test.
         Assert.Equal(
             "variable-neighborhood-descent",
             MetaheuristicAlgorithmIds.VariableNeighborhoodDescent);
@@ -166,11 +166,11 @@ public sealed class VariableNeighborhoodSearchTests
         Assert.Equal(
             "variable-neighborhood-search-mladenovic-hansen",
             MetaheuristicAlgorithmIds.VariableNeighborhoodSearch);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void VnsDescriptorCarriesOriginalScientificReference()
-    {
+    { // Set up the input and exercise the contract under test.
         var optimizer = new VariableNeighborhoodSearchOptimizer<int>(
             Initial(0),
             new ISolutionPerturbation<int>[]
@@ -180,13 +180,13 @@ public sealed class VariableNeighborhoodSearchTests
             new IdentityLocalSearch());
 
         Assert.Contains(
-            optimizer.Descriptor.References,
+            optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference => reference.Doi == "10.1016/S0305-0548(97)00031-2");
 
         Assert.Contains(
-            optimizer.Descriptor.References,
+            optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference => reference.Doi == "10.1016/S0377-2217(00)00100-4");
-    }
+    } // End the scenario after all assertions have been evaluated.
 
     private static INeighborhoodSearchInitialSolutionGenerator<int> Initial(int value) =>
         new DelegateNeighborhoodSearchInitialSolutionGenerator<int>((_, _) => value);
@@ -199,7 +199,7 @@ public sealed class VariableNeighborhoodSearchTests
                 action(ref solution));
 
     private sealed class CountingPerturbation : ISolutionPerturbation<int>
-    {
+    { // Keep scenario setup and checks for CountingPerturbation together.
         private readonly RefIntAction _action;
 
         public CountingPerturbation(RefIntAction action) => _action = action;
@@ -208,24 +208,24 @@ public sealed class VariableNeighborhoodSearchTests
 
         public void Perturb(
             ref int solution,
-            IOptimizationProblem<int> problem,
+            IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             MetaheuristicsPlatform.Random.IRandomSource random)
         {
             Calls++;
             _action(ref solution);
         }
-    }
+    } // End the fixture scope for CountingPerturbation.
 
     private sealed class ConditionalLocalSearch : ILocalSearchProcedure<int>
-    {
+    { // Keep scenario setup and checks for ConditionalLocalSearch together.
         private readonly int _from;
         private readonly int _to;
 
         public ConditionalLocalSearch(int from, int to)
-        {
+        { // Establish the initial state of ConditionalLocalSearch.
             _from = from;
             _to = to;
-        }
+        } // Complete ConditionalLocalSearch construction after its initialization steps.
 
         public int Calls { get; private set; }
 
@@ -265,10 +265,10 @@ public sealed class VariableNeighborhoodSearchTests
                 localOptimum: true,
                 StoppingDecision.Continue("LocalOptimum"));
         }
-    }
+    } // End the fixture scope for ConditionalLocalSearch.
 
     private sealed class IdentityLocalSearch : ILocalSearchProcedure<int>
-    {
+    { // Keep scenario setup and checks for IdentityLocalSearch together.
         public LocalSearchProcedureResult Improve(
             ref int solution,
             double currentFitness,
@@ -280,10 +280,10 @@ public sealed class VariableNeighborhoodSearchTests
                 acceptedMoves: 0,
                 localOptimum: true,
                 StoppingDecision.Continue("LocalOptimum"));
-    }
+    } // End the fixture scope for IdentityLocalSearch.
 
     private sealed class TwoBasinLocalSearch : ILocalSearchProcedure<int>
-    {
+    { // Keep scenario setup and checks for TwoBasinLocalSearch together.
         public LocalSearchProcedureResult Improve(
             ref int solution,
             double currentFitness,
@@ -310,10 +310,10 @@ public sealed class VariableNeighborhoodSearchTests
                 localOptimum: true,
                 StoppingDecision.Continue("LocalOptimum"));
         }
-    }
+    } // End the fixture scope for TwoBasinLocalSearch.
 
     private sealed class QuadraticProblem : IOptimizationProblem<int>
-    {
+    { // Keep scenario setup and checks for QuadraticProblem together.
         private readonly int _target;
 
         public QuadraticProblem(int target) => _target = target;
@@ -322,5 +322,5 @@ public sealed class VariableNeighborhoodSearchTests
 
         public double Evaluate(int solution) =>
             (solution - _target) * (double)(solution - _target);
-    }
-}
+    } // End the fixture scope for QuadraticProblem.
+} // End the fixture scope for VariableNeighborhoodSearchTests.

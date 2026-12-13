@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Algorithms.DE.Execution;
 using MetaheuristicsPlatform.Execution;
-using MetaheuristicsPlatform.Parameters;
+using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
 namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive;
 
@@ -77,7 +77,7 @@ public sealed class LShadeParameters :
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
-    {
+    { // Check the preconditions handled by Validate.
         if (InitialPopulationSize < 0)
         {
             throw new ArgumentOutOfRangeException(
@@ -146,7 +146,7 @@ public sealed class LShadeParameters :
                 MemorySize,
                 InitialMemoryValue,
                 DistributionScale);
-    }
+    } // Return normally once the applicable validation checks have passed.
 
     /// <summary>Resolves the initial population size for the search dimension.</summary>
     /// <param name="dimension">The number of coordinates in each candidate.</param>

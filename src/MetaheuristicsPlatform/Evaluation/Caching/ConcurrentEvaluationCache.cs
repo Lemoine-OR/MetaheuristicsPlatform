@@ -18,12 +18,12 @@ public sealed class ConcurrentEvaluationCache<TKey, TValue> :
     /// <param name="comparer">Optional equality comparer for lookup keys. The default comparer is used when omitted.</param>
     public ConcurrentEvaluationCache(
         IEqualityComparer<TKey>? comparer = null)
-    {
+    { // Establish the initial state of ConcurrentEvaluationCache.
         _entries =
             new ConcurrentDictionary<TKey, Lazy<TValue>>(
                 comparer ??
                 EqualityComparer<TKey>.Default);
-    }
+    } // Complete ConcurrentEvaluationCache construction after its initialization steps.
 
     /// <summary>Gets the dictionary entry count, including pending evaluations.</summary>
     public int Count =>
@@ -49,13 +49,13 @@ public sealed class ConcurrentEvaluationCache<TKey, TValue> :
                 return true;
             }
             catch
-            {
+            { // Enter the recovery path for the handled failure.
                 RemoveIfCurrent(
                     key,
                     lazy);
 
                 throw;
-            }
+            } // Finish handling the failure before leaving this recovery path.
         }
 
         value = default!;
@@ -126,13 +126,13 @@ public sealed class ConcurrentEvaluationCache<TKey, TValue> :
             return lazy.Value;
         }
         catch
-        {
+        { // Enter the recovery path for the handled failure.
             RemoveIfCurrent(
                 key,
                 lazy);
 
             throw;
-        }
+        } // Finish handling the failure before leaving this recovery path.
     }
 
     // Compare the stored wrapper before attempting key-based removal.

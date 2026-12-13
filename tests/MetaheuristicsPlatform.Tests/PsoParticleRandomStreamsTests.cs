@@ -1,13 +1,13 @@
-using MetaheuristicsPlatform.Algorithms.PSO.Execution;
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Algorithms.PSO.Execution; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class PsoParticleRandomStreamsTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for PsoParticleRandomStreamsTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void SameRootSeed_ProducesSameParticleStreams()
-    {
+    { // Set up the input and exercise the contract under test.
         var first =
             new PsoParticleRandomStreams(
                 10,
@@ -33,11 +33,11 @@ public sealed class PsoParticleRandomStreamsTests
                     second.Get(particle).NextUInt64());
             }
         }
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void DifferentParticles_HaveDifferentStreams()
-    {
+    { // Set up the input and exercise the contract under test.
         var streams =
             new PsoParticleRandomStreams(
                 2,
@@ -47,5 +47,5 @@ public sealed class PsoParticleRandomStreamsTests
         Assert.NotEqual(
             streams.Get(0).NextUInt64(),
             streams.Get(1).NextUInt64());
-    }
-}
+    } // End the scenario after all assertions have been evaluated.
+} // End the fixture scope for PsoParticleRandomStreamsTests.

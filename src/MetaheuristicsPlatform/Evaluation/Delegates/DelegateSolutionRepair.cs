@@ -13,7 +13,7 @@ public sealed class DelegateSolutionRepair<TSolution> :
     /// </summary>
     public DelegateSolutionRepair(
         SolutionMutationDelegate<TSolution> repair)
-    {
+    { // Establish the initial state of DelegateSolutionRepair.
         ArgumentNullException.ThrowIfNull(repair);
 
         if (typeof(TSolution).IsValueType)
@@ -25,19 +25,19 @@ public sealed class DelegateSolutionRepair<TSolution> :
         }
 
         _byValueRepair = repair;
-    }
+    } // Complete DelegateSolutionRepair construction after its initialization steps.
 
     /// <summary>
     /// Preferred constructor. Correct for both reference and value types.
     /// </summary>
     public DelegateSolutionRepair(
         RefSolutionMutationDelegate<TSolution> repair)
-    {
+    { // Establish the initial state of DelegateSolutionRepair.
         _byRefRepair =
             repair ??
             throw new ArgumentNullException(
                 nameof(repair));
-    }
+    } // Complete DelegateSolutionRepair construction after its initialization steps.
 
     /// <summary>Invokes the supplied repair callback.</summary>
     /// <param name="solution">Solution passed to the operation.</param>
@@ -45,7 +45,7 @@ public sealed class DelegateSolutionRepair<TSolution> :
     /// <returns>Whether the callback reports a change.</returns>
     public bool Repair(
         ref TSolution solution,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {
         if (_byRefRepair is not null)
         {

@@ -1,10 +1,10 @@
-[CmdletBinding()]
-param(
-    [string]$Root = (Split-Path -Parent $PSScriptRoot)
+[CmdletBinding()] # Enable standard PowerShell advanced-script binding.
+param( # Allow callers to select the inputs used by the documentation script.
+    [string]$Root = (Split-Path -Parent $PSScriptRoot) # Default to the repository containing this script.
 )
 
-$ErrorActionPreference = "Stop"
-Set-StrictMode -Version Latest
+$ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
+Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
 $required = @(
     "src\MetaheuristicsPlatform\Algorithms\TS\ReactiveTabuSearchOptimizer.cs",
@@ -37,7 +37,7 @@ foreach ($relative in $required) {
 
 $version =
     Get-Content -LiteralPath (Join-Path $Root "version.json") -Raw -Encoding UTF8 |
-    ConvertFrom-Json
+    ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 $versionText = [string]$version.version
 $versionMatch =
@@ -61,7 +61,7 @@ if ($repositoryVersion -lt [System.Version]::new(0, 22, 0)) {
 
 $catalog =
     Get-Content -LiteralPath (Join-Path $Root "docs\ts-memory-control-catalog.json") -Raw -Encoding UTF8 |
-    ConvertFrom-Json
+    ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 $entries = @($catalog.entries)
 
@@ -236,7 +236,7 @@ if (-not $metaCatalog.Contains('"' + $rtsId + '"')) {
 
 $docsCatalog =
     Get-Content -LiteralPath (Join-Path $Root "docs\algorithm-catalog.json") -Raw -Encoding UTF8 |
-    ConvertFrom-Json
+    ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 $rtsEntries =
     @(
@@ -257,7 +257,7 @@ $rtsOptimizer =
         Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\TS\ReactiveTabuSearchOptimizer.cs"
     ) -Raw -Encoding UTF8
 
-foreach ($marker in @(
+foreach ($marker in @( # Check the required documentation markers one at a time.
     "ConfigurationRepetitionMemory",
     "ReactiveTabuTenurePolicy",
     "AttributeFrequencyMemory",
@@ -302,7 +302,7 @@ $reactivePolicy =
         Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\TS\ReactiveTabuTenurePolicy.cs"
     ) -Raw -Encoding UTF8
 
-foreach ($marker in @(
+foreach ($marker in @( # Check the required documentation markers one at a time.
     "MovingAverageCycleLength",
     "AcknowledgeDiversification",
     "_increaseFactor",
@@ -318,7 +318,7 @@ $reactiveReaction =
         Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\TS\ReactiveTabuReaction.cs"
     ) -Raw -Encoding UTF8
 
-foreach ($marker in @(
+foreach ($marker in @( # Check the required documentation markers one at a time.
     "TabuTenure",
     "TenureChanged",
     "DiversificationRequested",
@@ -343,21 +343,21 @@ $rtsPage =
         Join-Path $Root "docs\pages\algorithms\reactive-tabu-search-battiti-tecchiolli-1994.md"
     ) -Raw -Encoding UTF8
 
-foreach ($marker in @(
-    "## General description",
-    "## Technical specifications",
-    "## Complexity",
-    "## Applicability",
-    "## Detailed operation",
-    "## Parameters",
-    "## API example",
-    "## Stable factory ID",
-    "## Mathematical details",
-    "### Problem formulation",
-    "### Update equations / iterations",
-    "### Assumptions",
-    "### Convergence conditions",
-    "### Scientific references",
+foreach ($marker in @( # Check the required documentation markers one at a time.
+    "## General description", # Require an overview of the algorithm.
+    "## Technical specifications", # Require the implementation's technical details as a distinct section.
+    "## Complexity", # Require an account of computational cost.
+    "## Applicability", # Require a section that explains where the method applies.
+    "## Detailed operation", # Require a section that explains the algorithm's main steps.
+    "## Parameters", # Require the method's settings to be described.
+    "## API example", # Require a usage example in the checked material.
+    "## Stable factory ID", # Require the stable key used for catalog lookup.
+    "## Mathematical details", # Require a section for the method's mathematical formulation.
+    "### Problem formulation", # Require the problem formulation that defines the method's inputs and objective.
+    "### Update equations / iterations", # Require the update rules or a description of the iteration.
+    "### Assumptions", # Require explicit assumptions for applying the method.
+    "### Convergence conditions", # Require a section covering convergence conditions and their limits.
+    "### Scientific references", # Require a section that identifies the supporting scientific sources.
     "10.1287/ijoc.6.2.126",
     $rtsId
 )) {

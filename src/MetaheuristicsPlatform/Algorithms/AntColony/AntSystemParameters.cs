@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Parameters;
+using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
 namespace MetaheuristicsPlatform.Algorithms.AntColony;
 
@@ -28,7 +28,7 @@ public sealed class AntSystemParameters : IMetaheuristicParameters
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
-    {
+    { // Check the preconditions handled by Validate.
         if (AntCount <= 0)
         {
             throw new ArgumentOutOfRangeException(nameof(AntCount));
@@ -68,5 +68,5 @@ public sealed class AntSystemParameters : IMetaheuristicParameters
         {
             throw new ArgumentOutOfRangeException(nameof(MaximumConstructionSteps));
         }
-    }
+    } // Return normally once the applicable validation checks have passed.
 }

@@ -1,5 +1,5 @@
 using System.Runtime.CompilerServices;
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
 namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive;
 
@@ -19,7 +19,7 @@ public static class DeRandomDistributions
         double mean,
         double standardDeviation)
     {
-        ArgumentNullException.ThrowIfNull(random);
+        ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         if (!double.IsFinite(mean))
         {
@@ -70,7 +70,7 @@ public static class DeRandomDistributions
         double location,
         double scale)
     {
-        ArgumentNullException.ThrowIfNull(random);
+        ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         if (!double.IsFinite(location))
         {

@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Parameters;
+using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 namespace MetaheuristicsPlatform.Algorithms.MultiVerseOptimizer;
 /// <summary>Defines the settings passed to the Multi Verse Optimizer implementation.</summary>
 public sealed class MultiVerseOptimizerParameters : IMetaheuristicParameters {

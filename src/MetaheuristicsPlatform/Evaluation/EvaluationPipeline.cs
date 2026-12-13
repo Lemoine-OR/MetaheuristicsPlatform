@@ -36,7 +36,7 @@ public sealed class EvaluationPipeline<TCandidate, TSolution> :
             ImprovementFeedbackMode.None,
         ILamarckianFeedback<TCandidate, TSolution>? feedback = null,
         IEvaluationPipelineMetricsSink? metricsSink = null)
-    {
+    { // Establish the initial state of EvaluationPipeline.
         _decoder =
             decoder ??
             throw new ArgumentNullException(
@@ -70,7 +70,7 @@ public sealed class EvaluationPipeline<TCandidate, TSolution> :
 
         FeedbackMode = feedbackMode;
         EvaluationCharacteristics = evaluationCharacteristics;
-    }
+    } // Complete EvaluationPipeline construction after its initialization steps.
 
     /// <summary>Gets whether and how the pipeline propagates improvements back to the search representation.</summary>
     public ImprovementFeedbackMode FeedbackMode { get; }
@@ -90,7 +90,7 @@ public sealed class EvaluationPipeline<TCandidate, TSolution> :
     /// <returns>The evaluated solution and objective together with the pipeline outcome.</returns>
     public EvaluationPipelineResult<TSolution> Evaluate(
         ref TCandidate candidate,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {
         if (_metricsSink is null)
         {
@@ -109,7 +109,7 @@ public sealed class EvaluationPipeline<TCandidate, TSolution> :
             ref TCandidate candidate,
             CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
         TSolution solution =
             _decoder.Decode(
@@ -168,7 +168,7 @@ public sealed class EvaluationPipeline<TCandidate, TSolution> :
             ref TCandidate candidate,
             CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
         long totalStart =
             System.Diagnostics.Stopwatch.GetTimestamp();

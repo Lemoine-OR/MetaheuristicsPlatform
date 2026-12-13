@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
 namespace MetaheuristicsPlatform.Algorithms.PSO.Social;
 
@@ -24,7 +24,7 @@ public sealed class FullyInformedInfluencePolicy : IPsoInfluencePolicy
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public FullyInformedInfluencePolicy(
         double totalAccelerationCoefficient)
-    {
+    { // Establish the initial state of FullyInformedInfluencePolicy.
         if (!double.IsFinite(totalAccelerationCoefficient) ||
             totalAccelerationCoefficient < 0.0)
         {
@@ -34,7 +34,7 @@ public sealed class FullyInformedInfluencePolicy : IPsoInfluencePolicy
 
         TotalAccelerationCoefficient =
             totalAccelerationCoefficient;
-    }
+    } // Complete FullyInformedInfluencePolicy construction after its initialization steps.
 
     /// <summary>Total acceleration distributed across informers.</summary>
     public double TotalAccelerationCoefficient { get; }
@@ -67,7 +67,7 @@ public sealed class FullyInformedInfluencePolicy : IPsoInfluencePolicy
         Span<double> destination)
     {
         ArgumentNullException.ThrowIfNull(context);
-        ArgumentNullException.ThrowIfNull(random);
+        ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         if (destination.Length != context.Dimension)
         {
@@ -95,7 +95,7 @@ public sealed class FullyInformedInfluencePolicy : IPsoInfluencePolicy
             context.GetPosition(particle);
 
         foreach (int informer in informers)
-        {
+        { // Handle the current informer from the input sequence.
             ReadOnlySpan<double> informerBest =
                 context.GetPersonalBestPosition(informer);
 
@@ -106,6 +106,6 @@ public sealed class FullyInformedInfluencePolicy : IPsoInfluencePolicy
                     random.NextDouble() *
                     (informerBest[d] - current[d]);
             }
-        }
+        } // Finish the current informer before advancing the sequence.
     }
 }

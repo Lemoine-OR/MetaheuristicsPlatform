@@ -16,14 +16,14 @@ public sealed class FixedDeParameterAdaptationPolicy :
     public FixedDeParameterAdaptationPolicy(
         double differentialWeight,
         double crossoverProbability)
-    {
+    { // Establish the initial state of FixedDeParameterAdaptationPolicy.
         _parameters =
             new DeControlParameters(
                 differentialWeight,
                 crossoverProbability);
 
         _parameters.Validate();
-    }
+    } // Complete FixedDeParameterAdaptationPolicy construction after its initialization steps.
 
     /// <summary>Gets the stable identifier of the adaptation policy.</summary>
     public string Id =>
@@ -115,12 +115,12 @@ public sealed class FixedDeParameterAdaptationPolicy :
     private static void ValidateActivePopulation(
         DeParameterBuffers buffers,
         int activePopulationSize)
-    {
+    { // Check the preconditions handled by ValidateActivePopulation.
         if (activePopulationSize <= 0 ||
             activePopulationSize > buffers.Capacity)
         {
             throw new ArgumentOutOfRangeException(
                 nameof(activePopulationSize));
         }
-    }
+    } // Return normally once the applicable validation checks have passed.
 }

@@ -1,5 +1,5 @@
 using System.Runtime.CompilerServices;
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 using MetaheuristicsPlatform.Trajectory;
 using MetaheuristicsPlatform.Trajectory.Acceptance;
 
@@ -12,12 +12,12 @@ public sealed class RecordToRecordTravelAcceptancePolicy : ITrajectoryAcceptance
     /// <param name="deviation">Permitted objective deviation from the current record.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public RecordToRecordTravelAcceptancePolicy(double deviation)
-    {
+    { // Establish the initial state of RecordToRecordTravelAcceptancePolicy.
         if (!double.IsFinite(deviation) || deviation < 0.0)
             throw new ArgumentOutOfRangeException(nameof(deviation));
 
         Deviation = deviation;
-    }
+    } // Complete RecordToRecordTravelAcceptancePolicy construction after its initialization steps.
 
     /// <summary>The allowed deterioration from the best recorded objective.</summary>
     public double Deviation { get; }
@@ -31,7 +31,7 @@ public sealed class RecordToRecordTravelAcceptancePolicy : ITrajectoryAcceptance
         in TrajectoryAcceptanceContext context,
         IRandomSource random)
     {
-        ArgumentNullException.ThrowIfNull(random);
+        ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         double d = TrajectoryObjectiveComparison.ComputeDegradation(
             context.Sense,

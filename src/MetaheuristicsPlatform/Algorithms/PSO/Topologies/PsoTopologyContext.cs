@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Core;
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 
 namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies;
 
@@ -20,7 +20,7 @@ public sealed class PsoTopologyContext
         double[]? currentFitness = null,
         double[]? personalBestFitness = null,
         IReadOnlyList<double[]>? positions = null)
-    {
+    { // Establish the initial state of PsoTopologyContext.
         if (swarmSize <= 0)
         {
             throw new ArgumentOutOfRangeException(nameof(swarmSize));
@@ -55,7 +55,7 @@ public sealed class PsoTopologyContext
                 "Position count must equal swarm size.",
                 nameof(positions));
         }
-    }
+    } // Complete PsoTopologyContext construction after its initialization steps.
 
     /// <summary>Number of particles represented by the swarm.</summary>
     public int SwarmSize { get; }
@@ -117,10 +117,10 @@ public sealed class PsoTopologyContext
     }
 
     private void ValidateParticle(int particle)
-    {
+    { // Check the preconditions handled by ValidateParticle.
         if ((uint)particle >= (uint)SwarmSize)
         {
             throw new ArgumentOutOfRangeException(nameof(particle));
         }
-    }
+    } // Return normally once the applicable validation checks have passed.
 }

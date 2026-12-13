@@ -1,9 +1,9 @@
 using MetaheuristicsPlatform.Algorithms.PSO.Dynamics;
-using MetaheuristicsPlatform.Callbacks;
-using MetaheuristicsPlatform.Classification;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.SearchSpaces.Continuous;
-using MetaheuristicsPlatform.Stopping;
+using MetaheuristicsPlatform.Callbacks; // Use the shared hooks for recording optimization progress.
+using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
 namespace MetaheuristicsPlatform.Algorithms.PSO.Scientific;
 
@@ -20,16 +20,16 @@ internal static class ScientificCanonicalPsoRunner
         double initialVelocityRangeFraction,
         IPsoVelocityDynamics dynamics,
         ISolutionCloner<double[]> solutionCloner,
-        IStoppingCriterion stoppingCriterion,
+        IStoppingCriterion stoppingCriterion, // Receive the policy that decides when to stop at a checkpoint.
         OptimizationOptions? options,
         IOptimizationCallback<double[]>? callback,
         CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(descriptor);
-        ArgumentNullException.ThrowIfNull(problem);
+        ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
         ArgumentNullException.ThrowIfNull(dynamics);
-        ArgumentNullException.ThrowIfNull(solutionCloner);
-        ArgumentNullException.ThrowIfNull(stoppingCriterion);
+        ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
+        ArgumentNullException.ThrowIfNull(stoppingCriterion); // Require the policy that controls termination at search checkpoints.
 
         if (problem is not ISpanContinuousOptimizationProblem continuousProblem)
             throw new NotSupportedException("Scientific PSO variants require ISpanContinuousOptimizationProblem.");
@@ -77,15 +77,15 @@ internal static class ScientificCanonicalPsoRunner
             Array.Copy(positions[particle], personalBest[particle], dimension);
 
             StoppingDecision stop = context.EvaluateStopping(state);
-            if (stop.ShouldStop)
-                return context.Complete(stop, state);
+            if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
+                return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
         }
 
         double[] globalBest = new double[dimension];
 
         for (int iteration = 1; iteration <= maximumIterations; iteration++)
         {
-            cancellationToken.ThrowIfCancellationRequested();
+            cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             int bestIndex = BestIndex(personalBestFitness, problem.Sense);
             Array.Copy(personalBest[bestIndex], globalBest, dimension);
@@ -132,8 +132,8 @@ internal static class ScientificCanonicalPsoRunner
                 }
 
                 StoppingDecision stop = context.EvaluateStopping(state);
-                if (stop.ShouldStop)
-                    return context.Complete(stop, state);
+                if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
+                    return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
             }
 
             bestIndex = BestIndex(personalBestFitness, problem.Sense);
@@ -150,7 +150,7 @@ internal static class ScientificCanonicalPsoRunner
                 return context.Complete(iterationStop, state);
         }
 
-        return context.Complete(
+        return context.Complete( // Finalize the run using the stop decision and state supplied below.
             StoppingDecision.Stop(
                 "MaximumScientificPsoIterations",
                 "The configured scientific PSO iteration limit was reached."),

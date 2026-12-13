@@ -1,43 +1,43 @@
-[CmdletBinding()]
-param([string]$Root = (Split-Path -Parent $PSScriptRoot))
+[CmdletBinding()] # Enable standard PowerShell advanced-script binding.
+param([string]$Root = (Split-Path -Parent $PSScriptRoot)) # Default to the repository containing this script while allowing an explicit checkout.
 
-$ErrorActionPreference = "Stop"
-Set-StrictMode -Version Latest
+$ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
+Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
 $pagePath =
     Join-Path $Root `
         "docs\pages\algorithms\bandit-aos-fialho-da-costa-schoenauer-sebag-2010.md"
 
-if (-not (Test-Path -LiteralPath $pagePath -PathType Leaf)) {
+if (-not (Test-Path -LiteralPath $pagePath -PathType Leaf)) { # Require the expected rendered page before inspecting its contents.
     throw "Hyper-heuristic page missing for bandit-aos-fialho-da-costa-schoenauer-sebag-2010."
 }
 
 $page =
-    [System.IO.File]::ReadAllText(
+    [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
         $pagePath,
-        [System.Text.Encoding]::UTF8)
+        [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 
-foreach ($marker in @(
-        "## General description",
-        "## Technical specifications",
-        "## Complexity",
-        "## Applicability",
-        "## Detailed operation",
-        "## Parameters",
-        "## API example",
-        "## Stable factory ID",
-        "## Mathematical details",
-        "### Problem formulation",
-        "### Update equations / iterations",
-        "### Assumptions",
-        "### Convergence conditions",
-        "### Scientific references",
+foreach ($marker in @( # Check the required documentation markers one at a time.
+        "## General description", # Require an overview of the algorithm.
+        "## Technical specifications", # Require the implementation's technical details as a distinct section.
+        "## Complexity", # Require an account of computational cost.
+        "## Applicability", # Require a section that explains where the method applies.
+        "## Detailed operation", # Require a section that explains the algorithm's main steps.
+        "## Parameters", # Require the method's settings to be described.
+        "## API example", # Require a usage example in the checked material.
+        "## Stable factory ID", # Require the stable key used for catalog lookup.
+        "## Mathematical details", # Require a section for the method's mathematical formulation.
+        "### Problem formulation", # Require the problem formulation that defines the method's inputs and objective.
+        "### Update equations / iterations", # Require the update rules or a description of the iteration.
+        "### Assumptions", # Require explicit assumptions for applying the method.
+        "### Convergence conditions", # Require a section covering convergence conditions and their limits.
+        "### Scientific references", # Require a section that identifies the supporting scientific sources.
         "bandit-aos-fialho-da-costa-schoenauer-sebag-2010",
         "10.1007/s10472-010-9213-y",
         "## Reproduction mode",
         "mechanism-preserving-platform-adaptation"
 )) {
-    if (-not $page.Contains($marker)) {
+    if (-not $page.Contains($marker)) { # Treat a missing required marker as a validation failure.
         throw (
             "Hyper-heuristic page marker missing for bandit-aos-fialho-da-costa-schoenauer-sebag-2010: {0}" -f
             $marker)

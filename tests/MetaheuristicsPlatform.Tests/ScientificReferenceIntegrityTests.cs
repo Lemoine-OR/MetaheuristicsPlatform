@@ -1,12 +1,12 @@
 using MetaheuristicsPlatform.ReferenceGrade;
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class ScientificReferenceIntegrityTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for ScientificReferenceIntegrityTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void NormalizeDoi_ProducesCanonicalIdentity_AndFingerprintIsStable()
-    {
+    { // Set up the input and exercise the contract under test.
         Assert.Equal(
             "10.1007/s10107-003-0395-5",
             ScientificReferenceIntegrity.NormalizeDoi("https://doi.org/10.1007/s10107-003-0395-5"));
@@ -20,5 +20,5 @@ public sealed class ScientificReferenceIntegrityTests
         string second = ScientificReferenceIntegrity.ComputeReferenceSetFingerprint(refs);
         Assert.Equal(first, second);
         Assert.Equal(64, first.Length);
-    }
-}
+    } // End the scenario after all assertions have been evaluated.
+} // End the fixture scope for ScientificReferenceIntegrityTests.

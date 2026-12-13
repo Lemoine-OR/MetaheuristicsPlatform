@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
 namespace MetaheuristicsPlatform.Algorithms.TS;
 
@@ -19,7 +19,7 @@ public sealed class UniformRandomTabuTenurePolicy : ITabuTenurePolicy
     public UniformRandomTabuTenurePolicy(
         int minimumTenure,
         int maximumTenure)
-    {
+    { // Establish the initial state of UniformRandomTabuTenurePolicy.
         if (minimumTenure <= 0)
         {
             throw new ArgumentOutOfRangeException(nameof(minimumTenure));
@@ -33,7 +33,7 @@ public sealed class UniformRandomTabuTenurePolicy : ITabuTenurePolicy
 
         MinimumTenure = minimumTenure;
         MaximumTenure = maximumTenure;
-    }
+    } // Complete UniformRandomTabuTenurePolicy construction after its initialization steps.
 
     /// <summary>Lower bound on the tabu tenure.</summary>
     public int MinimumTenure { get; }
@@ -48,7 +48,7 @@ public sealed class UniformRandomTabuTenurePolicy : ITabuTenurePolicy
         in TabuTenureContext context,
         IRandomSource random)
     {
-        ArgumentNullException.ThrowIfNull(random);
+        ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         return random.NextInt32(
             MinimumTenure,

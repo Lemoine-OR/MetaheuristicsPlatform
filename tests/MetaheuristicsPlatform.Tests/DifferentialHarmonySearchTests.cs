@@ -1,86 +1,86 @@
-using MetaheuristicsPlatform.Algorithms.HarmonySearch;
-using MetaheuristicsPlatform.Catalog;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.SearchSpaces.Continuous;
-using MetaheuristicsPlatform.Stopping;
-using Xunit;
+using MetaheuristicsPlatform.Algorithms.HarmonySearch; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
+using Xunit; // Use xUnit's test discovery and assertion APIs.
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class DifferentialHarmonySearchTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for DifferentialHarmonySearchTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void DescriptorUsesStableIdAndDoi()
-    {
+    { // Set up the input and exercise the contract under test.
         var optimizer = new DifferentialHarmonySearchOptimizer();
         Assert.Equal("differential-harmony-search-chakraborty-roy-das-jain-abraham-2009", optimizer.Descriptor.Id);
         Assert.Contains(
-            optimizer.Descriptor.References,
+            optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference => reference.Doi == "10.3233/FI-2009-157");
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void OneImprovisationAddsOneEvaluation()
-    {
+    { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result =
-            new DifferentialHarmonySearchOptimizer().Optimize(
+            new DifferentialHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateSphere(4),
                 CreateShortParameters(),
-                new ArraySolutionCloner<double>(),
-                new NeverStoppingCriterion(),
-                new OptimizationOptions { Seed = 12345UL },
-                cancellationToken: TestContext.Current.CancellationToken);
+                new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
+                new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
+                new OptimizationOptions { Seed = 12345UL }, // Control the input random stream so repeated runs can be compared.
+                cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.True(result.Statistics.Evaluations >= 2);
-        Assert.Equal(1, result.Statistics.Iterations);
-    }
+        Assert.Equal(1, result.Statistics.Iterations); // Check how many iterations the run actually completed.
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
-    public void SameSeedProducesSameResult()
-    {
+    [Fact] // Run this scenario once with its fixed fixture.
+    public void SameSeedProducesSameResult() // Exercise reproducibility when both runs use the same seed.
+    { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> first = RunDeterministic();
         OptimizationResult<double[]> second = RunDeterministic();
-        Assert.Equal(first.BestFitness, second.BestFitness);
-        Assert.Equal(first.BestSolution, second.BestSolution);
-    }
+        Assert.Equal(first.BestFitness, second.BestFitness); // Check that both runs reach the same best objective value.
+        Assert.Equal(first.BestSolution, second.BestSolution); // Check that both runs retain the same best solution.
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void FactoryCreatesScientificIdentity()
-    {
+    { // Set up the input and exercise the contract under test.
         var instance =
             MetaheuristicFactory.Create<DifferentialHarmonySearchOptimizer>(
                 MetaheuristicAlgorithmIds.DifferentialHarmonySearch);
         Assert.Equal("differential-harmony-search-chakraborty-roy-das-jain-abraham-2009", instance.Descriptor.Id);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void SupportsPublishedMinimizeOrMaximize()
-    {
+    { // Set up the input and exercise the contract under test.
         var result = new DifferentialHarmonySearchOptimizer().Optimize(
             CreateLinear(OptimizationSense.Maximize),
             CreateShortParameters(),
-            new ArraySolutionCloner<double>(),
-            new NeverStoppingCriterion(),
-            new OptimizationOptions { Seed = 12UL },
-            cancellationToken: TestContext.Current.CancellationToken);
-        Assert.Equal(1, result.Statistics.Iterations);
-    }
+            new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
+            new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
+            new OptimizationOptions { Seed = 12UL }, // Control the input random stream so repeated runs can be compared.
+            cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
+        Assert.Equal(1, result.Statistics.Iterations); // Check how many iterations the run actually completed.
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void ScaleFactorIsUniformUnitInterval()
-    {
+    { // Set up the input and exercise the contract under test.
         Assert.Contains("F~U[0,1]", "Exact DHS structure: HS memory/random intermediate vector followed by DE/rand/1-style differential mutation with one F~U[0,1] and two distinct HM members; strict objective-sense replacement.");
-    }
+    } // End the scenario after all assertions have been evaluated.
 
 
     private static OptimizationResult<double[]> RunDeterministic() =>
-        new DifferentialHarmonySearchOptimizer().Optimize(
+        new DifferentialHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
             CreateSphere(5),
             CreateShortParameters(),
-            new ArraySolutionCloner<double>(),
-            new NeverStoppingCriterion(),
-            new OptimizationOptions { Seed = 998877UL },
-            cancellationToken: TestContext.Current.CancellationToken);
+            new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
+            new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
+            new OptimizationOptions { Seed = 998877UL }, // Control the input random stream so repeated runs can be compared.
+            cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
     private static DifferentialHarmonySearchParameters CreateShortParameters() =>
         new DifferentialHarmonySearchParameters { HarmonyMemorySize = 10, MaximumImprovisations = 1 };
@@ -88,7 +88,7 @@ public sealed class DifferentialHarmonySearchTests
     private static ContinuousOptimizationProblem CreateSphere(int dimension) =>
         new(
             BoundedContinuousSearchSpace.Uniform(dimension, -5.0, 5.0),
-            OptimizationSense.Minimize,
+            OptimizationSense.Minimize, // Treat lower objective values as preferable.
             Sphere);
 
     private static ContinuousOptimizationProblem CreateLinear(
@@ -109,12 +109,12 @@ public sealed class DifferentialHarmonySearchTests
     }
 
     private sealed class NeverStoppingCriterion : IStoppingCriterion
-    {
-        public string Name => "Never";
+    { // Keep scenario setup and checks for NeverStoppingCriterion together.
+        public string Name => "Never"; // Identify the fixture policy that never asks the run to stop.
 
         public StoppingDecision Evaluate(
-            in OptimizationState state,
+            in OptimizationState state, // Read the current run snapshot without modifying it.
             OptimizationSense sense) =>
-            StoppingDecision.Continue(Name);
-    }
-}
+            StoppingDecision.Continue(Name); // Leave the run's termination decision to the other applicable limits.
+    } // End the fixture scope for NeverStoppingCriterion.
+} // End the fixture scope for DifferentialHarmonySearchTests.

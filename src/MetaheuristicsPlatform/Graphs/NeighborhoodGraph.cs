@@ -15,13 +15,13 @@ public sealed class NeighborhoodGraph
         int[] neighbors,
         int edgeCount,
         int selfLoopCount)
-    {
+    { // Establish the initial state of NeighborhoodGraph.
         NodeCount = nodeCount;
         _offsets = offsets;
         _neighbors = neighbors;
         EdgeCount = edgeCount;
         SelfLoopCount = selfLoopCount;
-    }
+    } // Complete NeighborhoodGraph construction after its initialization steps.
 
     /// <summary>Gets the number of vertices.</summary>
     public int NodeCount { get; }
@@ -78,7 +78,7 @@ public sealed class NeighborhoodGraph
                 low = mid + 1;
             }
             else
-            {
+            { // Handle the complementary case after the preceding condition failed.
                 high = mid - 1;
             }
         }
@@ -87,10 +87,10 @@ public sealed class NeighborhoodGraph
     }
 
     private void ValidateNode(int node)
-    {
+    { // Check the preconditions handled by ValidateNode.
         if ((uint)node >= (uint)NodeCount)
         {
             throw new ArgumentOutOfRangeException(nameof(node));
         }
-    }
+    } // Return normally once the applicable validation checks have passed.
 }

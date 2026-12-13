@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
 namespace MetaheuristicsPlatform.Trajectory.Acceptance;
 
@@ -12,9 +12,9 @@ public sealed class GreedyAcceptancePolicy :
     /// <param name="acceptEqual">Whether objective ties are accepted by the greedy policy.</param>
     public GreedyAcceptancePolicy(
         bool acceptEqual = false)
-    {
+    { // Establish the initial state of GreedyAcceptancePolicy.
         AcceptEqual = acceptEqual;
-    }
+    } // Complete GreedyAcceptancePolicy construction after its initialization steps.
 
     /// <summary>Whether greedy acceptance admits candidates with an equal objective.</summary>
     public bool AcceptEqual { get; }
@@ -27,7 +27,7 @@ public sealed class GreedyAcceptancePolicy :
         in TrajectoryAcceptanceContext context,
         IRandomSource random)
     {
-        ArgumentNullException.ThrowIfNull(random);
+        ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         return context.Quality switch
         {

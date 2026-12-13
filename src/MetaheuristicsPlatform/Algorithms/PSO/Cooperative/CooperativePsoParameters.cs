@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Parameters;
+using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
 namespace MetaheuristicsPlatform.Algorithms.PSO.Cooperative;
 
@@ -24,7 +24,7 @@ public sealed class CooperativePsoParameters : IMetaheuristicParameters
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
-    {
+    { // Check the preconditions handled by Validate.
         if (SubswarmCount <= 0) throw new ArgumentOutOfRangeException(nameof(SubswarmCount));
         if (SubswarmSize <= 1) throw new ArgumentOutOfRangeException(nameof(SubswarmSize));
         if (MaximumIterations <= 0) throw new ArgumentOutOfRangeException(nameof(MaximumIterations));
@@ -32,7 +32,7 @@ public sealed class CooperativePsoParameters : IMetaheuristicParameters
         RequireFiniteNonNegative(CognitiveCoefficient, nameof(CognitiveCoefficient));
         RequireFiniteNonNegative(SocialCoefficient, nameof(SocialCoefficient));
         RequireFiniteNonNegative(InitialVelocityRangeFraction, nameof(InitialVelocityRangeFraction));
-    }
+    } // Return normally once the applicable validation checks have passed.
 
     private static void RequireFiniteNonNegative(double value, string name)
     {

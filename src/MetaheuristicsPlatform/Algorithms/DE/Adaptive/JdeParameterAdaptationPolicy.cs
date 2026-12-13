@@ -42,7 +42,7 @@ public sealed class JdeParameterAdaptationPolicy :
         double differentialWeightRange = 0.9,
         double differentialWeightAdaptationProbability = 0.1,
         double crossoverAdaptationProbability = 0.1)
-    {
+    { // Establish the initial state of JdeParameterAdaptationPolicy.
         _initialParameters =
             new DeControlParameters(
                 initialDifferentialWeight,
@@ -96,7 +96,7 @@ public sealed class JdeParameterAdaptationPolicy :
 
         CrossoverAdaptationProbability =
             crossoverAdaptationProbability;
-    }
+    } // Complete JdeParameterAdaptationPolicy construction after its initialization steps.
 
     /// <summary>Gets the stable identifier of the adaptation policy.</summary>
     public string Id =>
@@ -263,7 +263,7 @@ public sealed class JdeParameterAdaptationPolicy :
     private static void ValidateProbability(
         double value,
         string parameterName)
-    {
+    { // Check the preconditions handled by ValidateProbability.
         if (!double.IsFinite(value) ||
             value < 0.0 ||
             value > 1.0)
@@ -271,17 +271,17 @@ public sealed class JdeParameterAdaptationPolicy :
             throw new ArgumentOutOfRangeException(
                 parameterName);
         }
-    }
+    } // Return normally once the applicable validation checks have passed.
 
     private static void ValidateActivePopulation(
         DeParameterBuffers buffers,
         int activePopulationSize)
-    {
+    { // Check the preconditions handled by ValidateActivePopulation.
         if (activePopulationSize <= 0 ||
             activePopulationSize > buffers.Capacity)
         {
             throw new ArgumentOutOfRangeException(
                 nameof(activePopulationSize));
         }
-    }
+    } // Return normally once the applicable validation checks have passed.
 }

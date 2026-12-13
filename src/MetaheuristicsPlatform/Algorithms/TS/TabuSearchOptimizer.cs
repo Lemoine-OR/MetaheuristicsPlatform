@@ -1,8 +1,8 @@
-using MetaheuristicsPlatform.Callbacks;
-using MetaheuristicsPlatform.Classification;
-using MetaheuristicsPlatform.Core;
+using MetaheuristicsPlatform.Callbacks; // Use the shared hooks for recording optimization progress.
+using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Neighborhoods;
-using MetaheuristicsPlatform.Stopping;
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 using MetaheuristicsPlatform.Trajectory.Moves;
 
 namespace MetaheuristicsPlatform.Algorithms.TS;
@@ -58,7 +58,7 @@ public sealed class TabuSearchOptimizer<
         IMoveObjectiveDeltaEvaluator<TSolution, TMove>? deltaEvaluator = null,
         IMoveApplicability<TSolution, TMove>? moveApplicability = null,
         Func<int, ITabuMemory<TAttribute>>? memoryFactory = null)
-    {
+    { // Establish the initial state of TabuSearchOptimizer.
         _initialSolutionGenerator = initialSolutionGenerator ??
             throw new ArgumentNullException(nameof(initialSolutionGenerator));
         _neighborhood = neighborhood ??
@@ -71,7 +71,7 @@ public sealed class TabuSearchOptimizer<
         _moveApplicability = moveApplicability;
         _memoryFactory = memoryFactory ??
             (static capacity => new ExpirationTabuMemory<TAttribute>(capacity));
-    }
+    } // Complete TabuSearchOptimizer construction after its initialization steps.
 
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
@@ -118,17 +118,17 @@ public sealed class TabuSearchOptimizer<
         IOptimizationProblem<TSolution> problem,
         TabuSearchParameters parameters,
         ISolutionCloner<TSolution> solutionCloner,
-        IStoppingCriterion stoppingCriterion,
-        OptimizationOptions? options = null,
+        IStoppingCriterion stoppingCriterion, // Receive the policy that decides when to stop at a checkpoint.
+        OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         IOptimizationCallback<TSolution>? callback = null,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {
-        ArgumentNullException.ThrowIfNull(problem);
-        ArgumentNullException.ThrowIfNull(parameters);
-        ArgumentNullException.ThrowIfNull(solutionCloner);
-        ArgumentNullException.ThrowIfNull(stoppingCriterion);
+        ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
+        ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
+        ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
+        ArgumentNullException.ThrowIfNull(stoppingCriterion); // Require the policy that controls termination at search checkpoints.
 
-        parameters.Validate();
+        parameters.Validate(); // Reject inconsistent search settings before using them.
 
         var context = new OptimizationContext<TSolution>(
             Descriptor,
@@ -198,14 +198,14 @@ public sealed class TabuSearchOptimizer<
             lastTabuTenure);
 
         StoppingDecision stop = context.EvaluateStopping(state);
-        if (stop.ShouldStop)
+        if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
         {
-            return context.Complete(stop, state);
+            return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
         }
 
         while (true)
         {
-            cancellationToken.ThrowIfCancellationRequested();
+            cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             long iteration = context.State.Iteration + 1;
             tabuMemory.Advance(iteration);
@@ -222,7 +222,7 @@ public sealed class TabuSearchOptimizer<
 
             while (enumerator.MoveNext(out TMove move))
             {
-                cancellationToken.ThrowIfCancellationRequested();
+                cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
                 movesExamined++;
 
                 if (_moveApplicability is not null &&
@@ -273,7 +273,7 @@ public sealed class TabuSearchOptimizer<
                     deltaEvaluations++;
                 }
                 else
-                {
+                { // Handle the complementary case after the preceding condition failed.
                     fullEvaluations++;
                 }
 
@@ -299,9 +299,9 @@ public sealed class TabuSearchOptimizer<
                     lastTabuTenure);
 
                 stop = context.EvaluateStopping(state);
-                if (stop.ShouldStop)
+                if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
                 {
-                    return context.Complete(stop, state);
+                    return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
                 }
 
                 if (isTabu && !aspirationGrantedBeforeEvaluation)
@@ -389,7 +389,7 @@ public sealed class TabuSearchOptimizer<
                 worseningMoves++;
             }
             else
-            {
+            { // Handle the complementary case after the preceding condition failed.
                 equalMoves++;
             }
 
@@ -442,9 +442,9 @@ public sealed class TabuSearchOptimizer<
             context.CompleteIteration(currentObjective, state);
 
             stop = context.EvaluateStopping(state);
-            if (stop.ShouldStop)
+            if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
             {
-                return context.Complete(stop, state);
+                return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
             }
         }
     }
@@ -476,9 +476,9 @@ public sealed class TabuSearchOptimizer<
             return problem.Evaluate(solution);
         }
         finally
-        {
+        { // Enter the cleanup path on both normal and exceptional exit.
             _moveOperator.Undo(ref solution, in move, in undo);
-        }
+        } // Complete cleanup before control leaves the protected operation.
     }
 
     private static TabuSearchState CreateState(

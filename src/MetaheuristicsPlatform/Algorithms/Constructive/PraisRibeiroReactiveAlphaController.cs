@@ -1,5 +1,5 @@
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
 namespace MetaheuristicsPlatform.Algorithms.Constructive;
 
@@ -29,7 +29,7 @@ public sealed class PraisRibeiroReactiveAlphaController
         IReadOnlyList<double> alphaValues,
         int probabilityUpdatePeriod,
         OptimizationSense sense)
-    {
+    { // Establish the initial state of PraisRibeiroReactiveAlphaController.
         ArgumentNullException.ThrowIfNull(alphaValues);
 
         if (alphaValues.Count == 0)
@@ -80,7 +80,7 @@ public sealed class PraisRibeiroReactiveAlphaController
         }
 
         _bestObjective = sense.WorstValue();
-    }
+    } // Complete PraisRibeiroReactiveAlphaController construction after its initialization steps.
 
     /// <summary>Number of configured discrete alpha values.</summary>
     public int Count => _alphas.Length;
@@ -100,7 +100,7 @@ public sealed class PraisRibeiroReactiveAlphaController
     /// <summary>Selects an alpha index from the current discrete probability distribution.</summary>
     public int SelectAlphaIndex(IRandomSource random)
     {
-        ArgumentNullException.ThrowIfNull(random);
+        ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         double u = random.NextDouble();
         double cumulative = 0.0;
@@ -147,7 +147,7 @@ public sealed class PraisRibeiroReactiveAlphaController
             _means[alphaIndex] = objective;
         }
         else
-        {
+        { // Handle the complementary case after the preceding condition failed.
             _means[alphaIndex] +=
                 (objective - _means[alphaIndex]) / count;
         }

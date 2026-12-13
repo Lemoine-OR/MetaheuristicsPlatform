@@ -32,7 +32,7 @@ public sealed class ShadeParameterAdaptationPolicy :
         int memorySize = 100,
         double initialMemoryValue = 0.5,
         double distributionScale = 0.1)
-    {
+    { // Establish the initial state of ShadeParameterAdaptationPolicy.
         if (!double.IsFinite(distributionScale) ||
             distributionScale <= 0.0)
         {
@@ -47,7 +47,7 @@ public sealed class ShadeParameterAdaptationPolicy :
 
         DistributionScale =
             distributionScale;
-    }
+    } // Complete ShadeParameterAdaptationPolicy construction after its initialization steps.
 
     /// <summary>Gets the stable identifier of the adaptation policy.</summary>
     public string Id =>
@@ -307,12 +307,12 @@ public sealed class ShadeParameterAdaptationPolicy :
     private static void ValidateActivePopulation(
         DeParameterBuffers buffers,
         int activePopulationSize)
-    {
+    { // Check the preconditions handled by ValidateActivePopulation.
         if (activePopulationSize <= 0 ||
             activePopulationSize > buffers.Capacity)
         {
             throw new ArgumentOutOfRangeException(
                 nameof(activePopulationSize));
         }
-    }
+    } // Return normally once the applicable validation checks have passed.
 }

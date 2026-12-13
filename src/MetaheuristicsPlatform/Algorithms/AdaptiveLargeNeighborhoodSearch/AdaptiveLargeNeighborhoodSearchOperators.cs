@@ -14,13 +14,13 @@ public sealed class AdaptiveLargeNeighborhoodDestroyOperator<TSolution,TRemoved>
     public AdaptiveLargeNeighborhoodDestroyOperator(
         string id,
         ILargeNeighborhoodDestroyOperator<TSolution,TRemoved> @operator)
-    {
+    { // Establish the initial state of AdaptiveLargeNeighborhoodDestroyOperator.
         if (string.IsNullOrWhiteSpace(id))
             throw new ArgumentException("Adaptive LNS destroy-operator ID must be non-empty.", nameof(id));
 
         Id = id;
         Operator = @operator ?? throw new ArgumentNullException(nameof(@operator));
-    }
+    } // Complete AdaptiveLargeNeighborhoodDestroyOperator construction after its initialization steps.
 
     /// <summary>Identifier exposed by the component for lookup and reporting.</summary>
     public string Id { get; }
@@ -40,13 +40,13 @@ public sealed class AdaptiveLargeNeighborhoodRepairOperator<TSolution,TRemoved>
     public AdaptiveLargeNeighborhoodRepairOperator(
         string id,
         ILargeNeighborhoodRepairOperator<TSolution,TRemoved> @operator)
-    {
+    { // Establish the initial state of AdaptiveLargeNeighborhoodRepairOperator.
         if (string.IsNullOrWhiteSpace(id))
             throw new ArgumentException("Adaptive LNS repair-operator ID must be non-empty.", nameof(id));
 
         Id = id;
         Operator = @operator ?? throw new ArgumentNullException(nameof(@operator));
-    }
+    } // Complete AdaptiveLargeNeighborhoodRepairOperator construction after its initialization steps.
 
     /// <summary>Identifier exposed by the component for lookup and reporting.</summary>
     public string Id { get; }

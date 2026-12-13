@@ -1,5 +1,5 @@
 using MetaheuristicsPlatform.Graphs;
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
 namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies;
 
@@ -18,12 +18,12 @@ internal static class PsoTopologyUtilities
     internal static void ValidateSwarm(
         PsoTopologyContext context,
         IRandomSource? random = null)
-    {
+    { // Check the preconditions handled by ValidateSwarm.
         ArgumentNullException.ThrowIfNull(context);
 
         if (random is null)
         {
             return;
         }
-    }
+    } // Return normally once the applicable validation checks have passed.
 }

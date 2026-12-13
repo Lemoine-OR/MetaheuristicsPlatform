@@ -1,5 +1,5 @@
 using System.Runtime.CompilerServices;
-using MetaheuristicsPlatform.Core;
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Graphs;
 
 namespace MetaheuristicsPlatform.Algorithms.PSO.Social;
@@ -25,7 +25,7 @@ public sealed class PsoSocialContext
         int dimension,
         NeighborhoodGraph graph,
         OptimizationSense sense)
-    {
+    { // Establish the initial state of PsoSocialContext.
         _positions = positions ??
             throw new ArgumentNullException(nameof(positions));
 
@@ -70,7 +70,7 @@ public sealed class PsoSocialContext
         SwarmSize = swarmSize;
         Dimension = dimension;
         Sense = sense;
-    }
+    } // Complete PsoSocialContext construction after its initialization steps.
 
     /// <summary>
     /// Initializes a no-copy social view whose informer structure is implicit in
@@ -83,7 +83,7 @@ public sealed class PsoSocialContext
         int swarmSize,
         int dimension,
         OptimizationSense sense)
-    {
+    { // Establish the initial state of PsoSocialContext.
         _positions = positions ??
             throw new ArgumentNullException(nameof(positions));
 
@@ -124,7 +124,7 @@ public sealed class PsoSocialContext
         Dimension = dimension;
         Sense = sense;
         _graph = null;
-    }
+    } // Complete PsoSocialContext construction after its initialization steps.
     /// <summary>
     /// Compatibility constructor for tests and callers using jagged arrays.
     /// Arrays are flattened once. Production PSO execution should use the flat constructor.
@@ -135,7 +135,7 @@ public sealed class PsoSocialContext
         double[] personalBestFitness,
         NeighborhoodGraph graph,
         OptimizationSense sense)
-    {
+    { // Establish the initial state of PsoSocialContext.
         ArgumentNullException.ThrowIfNull(positions);
         ArgumentNullException.ThrowIfNull(
             personalBestPositions);
@@ -225,7 +225,7 @@ public sealed class PsoSocialContext
                 _personalBestPositions,
                 particle * Dimension);
         }
-    }
+    } // Complete PsoSocialContext construction after its initialization steps.
 
     /// <summary>Number of particles represented by the swarm.</summary>
     public int SwarmSize { get; }
@@ -291,11 +291,11 @@ public sealed class PsoSocialContext
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private void ValidateParticle(int particle)
-    {
+    { // Check the preconditions handled by ValidateParticle.
         if ((uint)particle >= (uint)SwarmSize)
         {
             throw new ArgumentOutOfRangeException(
                 nameof(particle));
         }
-    }
+    } // Return normally once the applicable validation checks have passed.
 }

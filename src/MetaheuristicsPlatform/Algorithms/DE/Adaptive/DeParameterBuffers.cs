@@ -18,7 +18,7 @@ public sealed class DeParameterBuffers
     /// <param name="capacity">Number of entries that the storage can hold.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public DeParameterBuffers(int capacity)
-    {
+    { // Establish the initial state of DeParameterBuffers.
         if (capacity <= 0)
         {
             throw new ArgumentOutOfRangeException(
@@ -42,7 +42,7 @@ public sealed class DeParameterBuffers
         _trialCr =
             GC.AllocateUninitializedArray<double>(
                 capacity);
-    }
+    } // Complete DeParameterBuffers construction after its initialization steps.
 
     /// <summary>Number of entries the storage can hold.</summary>
     public int Capacity { get; }
@@ -138,12 +138,12 @@ public sealed class DeParameterBuffers
     }
 
     private void ValidateTarget(int target)
-    {
+    { // Check the preconditions handled by ValidateTarget.
         if ((uint)target >=
             (uint)Capacity)
         {
             throw new ArgumentOutOfRangeException(
                 nameof(target));
         }
-    }
+    } // Return normally once the applicable validation checks have passed.
 }

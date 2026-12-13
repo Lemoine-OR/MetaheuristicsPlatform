@@ -16,7 +16,7 @@ public sealed class AartsVanLaarhovenStatisticalCoolingSchedule :
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public AartsVanLaarhovenStatisticalCoolingSchedule(
         double delta = 0.1)
-    {
+    { // Establish the initial state of AartsVanLaarhovenStatisticalCoolingSchedule.
         if (!double.IsFinite(delta) ||
             delta <= 0.0)
         {
@@ -25,7 +25,7 @@ public sealed class AartsVanLaarhovenStatisticalCoolingSchedule :
         }
 
         Delta = delta;
-    }
+    } // Complete AartsVanLaarhovenStatisticalCoolingSchedule construction after its initialization steps.
 
     /// <summary>The statistical-distance parameter controlling the cooling step.</summary>
     public double Delta { get; }

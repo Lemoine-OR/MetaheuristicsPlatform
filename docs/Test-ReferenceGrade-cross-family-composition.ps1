@@ -1,8 +1,8 @@
-[CmdletBinding()]
-param([string]$Root = (Split-Path -Parent $PSScriptRoot))
+[CmdletBinding()] # Enable standard PowerShell advanced-script binding.
+param([string]$Root = (Split-Path -Parent $PSScriptRoot)) # Default to the repository containing this script while allowing an explicit checkout.
 
-$ErrorActionPreference = "Stop"
-Set-StrictMode -Version Latest
+$ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
+Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
 $pagePath = Join-Path $Root "docs\pages\reference-grade\cross-family-composition.md"
 $sourcePath = Join-Path $Root "src\MetaheuristicsPlatform\ReferenceGrade\CrossFamilyCompositionContract.cs"
@@ -16,23 +16,23 @@ foreach ($path in @($pagePath,$sourcePath)) {
 $page = [System.IO.File]::ReadAllText($pagePath,[System.Text.Encoding]::UTF8)
 $source = [System.IO.File]::ReadAllText($sourcePath,[System.Text.Encoding]::UTF8)
 
-foreach ($marker in @(
+foreach ($marker in @( # Check the required documentation markers one at a time.
         "## Purpose",
         "## Contract",
         "## Invariants",
-        "## API example",
+        "## API example", # Require a usage example in the checked material.
         "## Failure modes",
         "## Stability guarantee",
         "## Versioning rule",
         "## Validation",        "reference-grade-cross-family-composition",
         "v0.170.0"
 )) {
-    if (-not $page.Contains($marker)) {
+    if (-not $page.Contains($marker)) { # Treat a missing required marker as a validation failure.
         throw "Reference-grade page marker missing: $marker"
     }
 }
 
-foreach ($marker in @(
+foreach ($marker in @( # Check the required documentation markers one at a time.
         "public sealed class CrossFamilyCompositionContract",
         "ValidateAcyclic"
 )) {

@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Algorithms.PSO.Execution;
 using MetaheuristicsPlatform.Algorithms.PSO.Social;
 using MetaheuristicsPlatform.Algorithms.PSO.Topologies;
 using MetaheuristicsPlatform.Execution;
-using MetaheuristicsPlatform.Parameters;
+using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
 namespace MetaheuristicsPlatform.Algorithms.PSO;
 
@@ -87,7 +87,7 @@ public sealed class PsoParameters :
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
-    {
+    { // Check the preconditions handled by Validate.
         if (SwarmSize <= 0)
         {
             throw new ArgumentOutOfRangeException(
@@ -119,5 +119,5 @@ public sealed class PsoParameters :
 
         MovementExecution.Validate();
         EvaluationExecution.Validate();
-    }
+    } // Return normally once the applicable validation checks have passed.
 }

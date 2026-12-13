@@ -1,19 +1,19 @@
-using BenchmarkDotNet.Attributes;
-using MetaheuristicsPlatform.Algorithms.PSO;
-using MetaheuristicsPlatform.Algorithms.PSO.Dynamics;
-using MetaheuristicsPlatform.Algorithms.PSO.Execution;
-using MetaheuristicsPlatform.Algorithms.PSO.Social;
-using MetaheuristicsPlatform.Algorithms.PSO.Topologies;
-using MetaheuristicsPlatform.Callbacks;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.SearchSpaces.Continuous;
-using MetaheuristicsPlatform.Stopping;
+using BenchmarkDotNet.Attributes; // Expose benchmark lifecycle and measurement metadata to the runner.
+using MetaheuristicsPlatform.Algorithms.PSO; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Algorithms.PSO.Dynamics; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Algorithms.PSO.Execution; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Algorithms.PSO.Social; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Algorithms.PSO.Topologies; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Callbacks; // Use the shared hooks for recording optimization progress.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
-namespace MetaheuristicsPlatform.Benchmarks;
+namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate from the library's API.
 
-[MemoryDiagnoser]
+[MemoryDiagnoser] // Record allocations alongside elapsed time to characterize the workload.
 public class PsoParallelShapeSensitivityBenchmarks
-{
+{ // Keep scenario setup and checks for PsoParallelShapeSensitivityBenchmarks together.
     private ParticleSwarmOptimizer _optimizer = null!;
     private ContinuousOptimizationProblem _problem = null!;
     private OptimizationOptions _runtime = null!;
@@ -30,9 +30,9 @@ public class PsoParallelShapeSensitivityBenchmarks
         "256x16")]
     public string Shape { get; set; } = null!;
 
-    [GlobalSetup]
+    [GlobalSetup] // Prepare fixture state outside the timed benchmark iterations.
     public void Setup()
-    {
+    { // Prepare reusable inputs outside the timed benchmark iterations.
         string[] parts = Shape.Split('x');
         _swarmSize = int.Parse(parts[0]);
         _dimension = int.Parse(parts[1]);
@@ -45,7 +45,7 @@ public class PsoParallelShapeSensitivityBenchmarks
                     _dimension,
                     -5.12,
                     5.12),
-                OptimizationSense.Minimize,
+                OptimizationSense.Minimize, // Treat lower objective values as preferable.
                 static position =>
                 {
                     double sum = 0.0;
@@ -69,13 +69,13 @@ public class PsoParallelShapeSensitivityBenchmarks
         };
 
         _stopping = new MaxIterationsStoppingCriterion(30);
-    }
+    } // Leave the timed benchmark with its prepared inputs.
 
     [Benchmark(Baseline = true)]
     public OptimizationResult<double[]> Sequential() =>
         Run(_sequential);
 
-    [Benchmark]
+    [Benchmark] // Include this operation in the benchmark workload.
     public OptimizationResult<double[]> Parallel() =>
         Run(_parallel);
 
@@ -102,7 +102,7 @@ public class PsoParallelShapeSensitivityBenchmarks
         _optimizer.Optimize(
             _problem,
             parameters,
-            new ArraySolutionCloner<double>(),
+            new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
             _stopping,
             _runtime);
-}
+} // End the fixture scope for PsoParallelShapeSensitivityBenchmarks.

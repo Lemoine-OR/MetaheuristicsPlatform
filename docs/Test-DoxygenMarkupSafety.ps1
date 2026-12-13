@@ -1,18 +1,18 @@
-﻿[CmdletBinding()]
-param(
-    [string]$Root = (Split-Path -Parent $PSScriptRoot)
+﻿[CmdletBinding()] # Enable standard PowerShell advanced-script binding.
+param( # Allow callers to select the inputs used by the documentation script.
+    [string]$Root = (Split-Path -Parent $PSScriptRoot) # Default to the repository containing this script.
 )
 
-$ErrorActionPreference = "Stop"
-Set-StrictMode -Version Latest
+$ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
+Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
 function Get-DocumentationTextWithoutCodeFences(
     [string]$Path) {
 
     $text =
-        [System.IO.File]::ReadAllText(
+        [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
             $Path,
-            [System.Text.Encoding]::UTF8)
+            [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 
     return [regex]::Replace(
         $text,
@@ -110,4 +110,4 @@ foreach ($path in $files) {
 
 Write-Host `
     "Doxygen markup safety passed: command backslashes are canonical and TeX line breaks remain valid." `
-    -ForegroundColor Green
+    -ForegroundColor Green # Make the success message easy to distinguish in console output.

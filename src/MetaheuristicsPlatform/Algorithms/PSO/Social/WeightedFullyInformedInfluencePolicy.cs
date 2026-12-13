@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
 namespace MetaheuristicsPlatform.Algorithms.PSO.Social;
 
@@ -22,7 +22,7 @@ public sealed class WeightedFullyInformedInfluencePolicy : IPsoInfluencePolicy
     public WeightedFullyInformedInfluencePolicy(
         double totalAccelerationCoefficient,
         IInformerWeightProvider weightProvider)
-    {
+    { // Establish the initial state of WeightedFullyInformedInfluencePolicy.
         if (!double.IsFinite(totalAccelerationCoefficient) ||
             totalAccelerationCoefficient < 0.0)
         {
@@ -36,7 +36,7 @@ public sealed class WeightedFullyInformedInfluencePolicy : IPsoInfluencePolicy
         _weightProvider = weightProvider ??
             throw new ArgumentNullException(
                 nameof(weightProvider));
-    }
+    } // Complete WeightedFullyInformedInfluencePolicy construction after its initialization steps.
 
     /// <summary>Total acceleration distributed across informers.</summary>
     public double TotalAccelerationCoefficient { get; }
@@ -70,7 +70,7 @@ public sealed class WeightedFullyInformedInfluencePolicy : IPsoInfluencePolicy
         Span<double> destination)
     {
         ArgumentNullException.ThrowIfNull(context);
-        ArgumentNullException.ThrowIfNull(random);
+        ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         if (destination.Length != context.Dimension)
         {

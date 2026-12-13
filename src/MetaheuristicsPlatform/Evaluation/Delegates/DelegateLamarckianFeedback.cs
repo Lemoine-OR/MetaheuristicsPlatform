@@ -13,12 +13,12 @@ public sealed class DelegateLamarckianFeedback<TCandidate, TSolution> :
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public DelegateLamarckianFeedback(
         LamarckianFeedbackDelegate<TCandidate, TSolution> apply)
-    {
+    { // Establish the initial state of DelegateLamarckianFeedback.
         _apply =
             apply ??
             throw new ArgumentNullException(
                 nameof(apply));
-    }
+    } // Complete DelegateLamarckianFeedback construction after its initialization steps.
 
     /// <summary>Writes an improvement back into the candidate representation.</summary>
     /// <param name="improvedSolution">Improved decoded solution to project.</param>

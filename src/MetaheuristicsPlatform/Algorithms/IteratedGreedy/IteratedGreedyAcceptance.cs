@@ -1,6 +1,6 @@
 using System.Runtime.CompilerServices;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 using MetaheuristicsPlatform.Trajectory;
 
 namespace MetaheuristicsPlatform.Algorithms.IteratedGreedy;
@@ -41,8 +41,8 @@ public sealed class ImprovingOnlyIteratedGreedyAcceptancePolicy :
     public static ImprovingOnlyIteratedGreedyAcceptancePolicy Instance { get; } = new();
 
     private ImprovingOnlyIteratedGreedyAcceptancePolicy()
-    {
-    }
+    { // Establish the initial state of ImprovingOnlyIteratedGreedyAcceptancePolicy.
+    } // Complete ImprovingOnlyIteratedGreedyAcceptancePolicy construction after its initialization steps.
 
     /// <summary>Decides whether to retain the proposed transition.</summary>
     /// <param name="context">Search state used by this operation.</param>
@@ -53,7 +53,7 @@ public sealed class ImprovingOnlyIteratedGreedyAcceptancePolicy :
         in IteratedGreedyAcceptanceContext context,
         IRandomSource random)
     {
-        ArgumentNullException.ThrowIfNull(random);
+        ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         return
             double.IsFinite(context.CandidateObjective) &&
@@ -75,12 +75,12 @@ public sealed class ConstantTemperatureIteratedGreedyAcceptancePolicy :
     /// <param name="temperature">Temperature used by the acceptance rule.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public ConstantTemperatureIteratedGreedyAcceptancePolicy(double temperature)
-    {
+    { // Establish the initial state of ConstantTemperatureIteratedGreedyAcceptancePolicy.
         if (!double.IsFinite(temperature) || temperature <= 0.0)
             throw new ArgumentOutOfRangeException(nameof(temperature));
 
         Temperature = temperature;
-    }
+    } // Complete ConstantTemperatureIteratedGreedyAcceptancePolicy construction after its initialization steps.
 
     /// <summary>Effective temperature used by the acceptance policy.</summary>
     public double Temperature { get; }
@@ -94,7 +94,7 @@ public sealed class ConstantTemperatureIteratedGreedyAcceptancePolicy :
         in IteratedGreedyAcceptanceContext context,
         IRandomSource random)
     {
-        ArgumentNullException.ThrowIfNull(random);
+        ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         if (!double.IsFinite(context.CandidateObjective) ||
             !double.IsFinite(context.CurrentObjective))

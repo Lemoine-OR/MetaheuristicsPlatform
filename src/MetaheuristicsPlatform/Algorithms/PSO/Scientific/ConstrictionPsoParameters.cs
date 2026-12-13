@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Parameters;
+using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
 namespace MetaheuristicsPlatform.Algorithms.PSO.Scientific;
 
@@ -23,7 +23,7 @@ public sealed class ConstrictionPsoParameters : IMetaheuristicParameters
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
-    {
+    { // Check the preconditions handled by Validate.
         if (SwarmSize <= 0) throw new ArgumentOutOfRangeException(nameof(SwarmSize));
         if (MaximumIterations <= 0) throw new ArgumentOutOfRangeException(nameof(MaximumIterations));
         RequirePositive(CognitiveCoefficient, nameof(CognitiveCoefficient));
@@ -32,7 +32,7 @@ public sealed class ConstrictionPsoParameters : IMetaheuristicParameters
         if (!(Phi > 4.0)) throw new ArgumentOutOfRangeException(nameof(Phi));
         if (!double.IsFinite(InitialVelocityRangeFraction) || InitialVelocityRangeFraction < 0.0)
             throw new ArgumentOutOfRangeException(nameof(InitialVelocityRangeFraction));
-    }
+    } // Return normally once the applicable validation checks have passed.
 
     private static void RequirePositive(double value, string name)
     {

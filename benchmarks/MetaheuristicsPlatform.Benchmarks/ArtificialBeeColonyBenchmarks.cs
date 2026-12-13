@@ -1,21 +1,21 @@
-using BenchmarkDotNet.Attributes;
-using MetaheuristicsPlatform.Algorithms.ArtificialBeeColony;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.SearchSpaces.Continuous;
-using MetaheuristicsPlatform.Stopping;
+using BenchmarkDotNet.Attributes; // Expose benchmark lifecycle and measurement metadata to the runner.
+using MetaheuristicsPlatform.Algorithms.ArtificialBeeColony; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
-namespace MetaheuristicsPlatform.Benchmarks;
+namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate from the library's API.
 
-[MemoryDiagnoser]
+[MemoryDiagnoser] // Record allocations alongside elapsed time to characterize the workload.
 public class ArtificialBeeColonyBenchmarks
-{
+{ // Keep scenario setup and checks for ArtificialBeeColonyBenchmarks together.
     private readonly ContinuousOptimizationProblem _problem =
         new(
             BoundedContinuousSearchSpace.Uniform(
                 30,
                 -5.0,
                 5.0),
-            OptimizationSense.Minimize,
+            OptimizationSense.Minimize, // Treat lower objective values as preferable.
             Sphere);
 
     private readonly ArraySolutionCloner<double> _cloner =
@@ -29,9 +29,9 @@ public class ArtificialBeeColonyBenchmarks
             AbandonmentLimit = 600
         };
 
-    [Benchmark]
+    [Benchmark] // Include this operation in the benchmark workload.
     public double ArtificialBeeColony() =>
-        new ArtificialBeeColonyOptimizer().Optimize(
+        new ArtificialBeeColonyOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
             _problem,
             _parameters,
             _cloner,
@@ -52,4 +52,4 @@ public class ArtificialBeeColonyBenchmarks
 
         return sum;
     }
-}
+} // End the fixture scope for ArtificialBeeColonyBenchmarks.

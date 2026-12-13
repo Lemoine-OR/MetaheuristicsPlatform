@@ -146,12 +146,12 @@ public static class SimulatedAnnealingCoolingScheduleCatalog
     {
         foreach (SimulatedAnnealingCoolingScheduleDescriptor entry in
                  Entries)
-        {
+        { // Handle the current entry from the input sequence.
             if (entry.Kind == kind)
             {
                 return entry;
             }
-        }
+        } // Finish the current entry before advancing the sequence.
 
         throw new ArgumentOutOfRangeException(
             nameof(kind));
@@ -172,7 +172,7 @@ public static class SimulatedAnnealingCoolingScheduleCatalog
 
         foreach (SimulatedAnnealingCoolingScheduleDescriptor entry in
                  Entries)
-        {
+        { // Handle the current entry from the input sequence.
             if (string.Equals(
                     entry.Id,
                     id,
@@ -180,7 +180,7 @@ public static class SimulatedAnnealingCoolingScheduleCatalog
             {
                 return entry;
             }
-        }
+        } // Finish the current entry before advancing the sequence.
 
         throw new KeyNotFoundException(
             $"Unknown simulated-annealing cooling-schedule ID '{id}'.");

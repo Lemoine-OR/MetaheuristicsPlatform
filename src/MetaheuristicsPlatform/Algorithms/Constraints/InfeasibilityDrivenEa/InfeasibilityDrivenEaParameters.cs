@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Parameters;
+using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 namespace MetaheuristicsPlatform.Algorithms.Constraints.InfeasibilityDrivenEa;
 /// <summary>Defines the settings passed to the Infeasibility Driven Ea implementation.</summary>
 public sealed class InfeasibilityDrivenEaParameters : IMetaheuristicParameters

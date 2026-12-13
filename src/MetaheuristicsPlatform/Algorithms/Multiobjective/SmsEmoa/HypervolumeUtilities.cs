@@ -1,5 +1,5 @@
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Multiobjective;
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Multiobjective; // Share the Pareto result and comparison contracts.
 namespace MetaheuristicsPlatform.Algorithms.Multiobjective.SmsEmoa;
 internal static class HypervolumeUtilities
 {

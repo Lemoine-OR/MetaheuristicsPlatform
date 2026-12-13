@@ -1,12 +1,12 @@
-[CmdletBinding()]
-param(
+[CmdletBinding()] # Enable standard PowerShell advanced-script binding.
+param( # Allow callers to select the inputs used by the documentation script.
     [string]$Root = (Split-Path -Parent $PSScriptRoot),
 
     [string]$CommitId = ""
 )
 
-$ErrorActionPreference = "Stop"
-Set-StrictMode -Version Latest
+$ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
+Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
 function Resolve-NativeExecutable(
     [Parameter(Mandatory = $true)]
@@ -144,7 +144,7 @@ $rootFull =
 
 $versionJson =
     Get-Content (Join-Path $rootFull "version.json") -Raw |
-    ConvertFrom-Json
+    ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 $releaseVersion =
     [string]$versionJson.version

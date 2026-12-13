@@ -1,12 +1,12 @@
-using MetaheuristicsPlatform.Algorithms.DE.Adaptive;
+using MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Bring the algorithm family under evaluation into scope.
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class LShadeSuccessHistoryTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for LShadeSuccessHistoryTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void MemoryInitializesToHalf()
-    {
+    { // Set up the input and exercise the contract under test.
         var memory =
             new LShadeSuccessHistoryMemory(
                 capacity: 6);
@@ -26,11 +26,11 @@ public sealed class LShadeSuccessHistoryTests
             Assert.False(
                 memory.IsCrossoverTerminal(i));
         }
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void TerminalCrossoverStaysTerminalWhenItsSlotReturns()
-    {
+    { // Set up the input and exercise the contract under test.
         var memory =
             new LShadeSuccessHistoryMemory(
                 capacity: 1);
@@ -54,11 +54,11 @@ public sealed class LShadeSuccessHistoryTests
         Assert.Equal(
             0.0,
             memory.GetCrossoverProbability(0));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void SuccessfulCrAndFUseWeightedLehmerMeans()
-    {
+    { // Set up the input and exercise the contract under test.
         var buffers =
             new DeParameterBuffers(2);
 
@@ -142,11 +142,11 @@ public sealed class LShadeSuccessHistoryTests
         Assert.Equal(
             1,
             policy.MemoryPosition);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void AllZeroSuccessfulCrCreatesTerminalMemory()
-    {
+    { // Set up the input and exercise the contract under test.
         var buffers =
             new DeParameterBuffers(1);
 
@@ -192,5 +192,5 @@ public sealed class LShadeSuccessHistoryTests
 
         Assert.True(
             policy.Memory.IsCrossoverTerminal(0));
-    }
-}
+    } // End the scenario after all assertions have been evaluated.
+} // End the fixture scope for LShadeSuccessHistoryTests.

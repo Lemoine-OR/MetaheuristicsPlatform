@@ -25,7 +25,7 @@ public sealed class LShadeSuccessHistoryMemory
     public LShadeSuccessHistoryMemory(
         int capacity,
         double initialValue = 0.5)
-    {
+    { // Establish the initial state of LShadeSuccessHistoryMemory.
         if (capacity <= 0)
         {
             throw new ArgumentOutOfRangeException(
@@ -60,7 +60,7 @@ public sealed class LShadeSuccessHistoryMemory
         Array.Fill(
             _crossoverProbabilities,
             initialValue);
-    }
+    } // Complete LShadeSuccessHistoryMemory construction after its initialization steps.
 
     /// <summary>Number of entries the storage can hold.</summary>
     public int Capacity { get; }
@@ -165,12 +165,12 @@ public sealed class LShadeSuccessHistoryMemory
     }
 
     private void ValidateIndex(int index)
-    {
+    { // Check the preconditions handled by ValidateIndex.
         if ((uint)index >=
             (uint)Capacity)
         {
             throw new ArgumentOutOfRangeException(
                 nameof(index));
         }
-    }
+    } // Return normally once the applicable validation checks have passed.
 }

@@ -20,7 +20,7 @@ public sealed class TrikiAdaptiveCoolingSchedule :
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public TrikiAdaptiveCoolingSchedule(
         double targetMeanObjectiveDecrease)
-    {
+    { // Establish the initial state of TrikiAdaptiveCoolingSchedule.
         if (!double.IsFinite(
                 targetMeanObjectiveDecrease) ||
             targetMeanObjectiveDecrease <= 0.0)
@@ -31,7 +31,7 @@ public sealed class TrikiAdaptiveCoolingSchedule :
 
         TargetMeanObjectiveDecrease =
             targetMeanObjectiveDecrease;
-    }
+    } // Complete TrikiAdaptiveCoolingSchedule construction after its initialization steps.
 
     /// <summary>Target mean objective decrease used by the cooling law.</summary>
     public double TargetMeanObjectiveDecrease { get; }

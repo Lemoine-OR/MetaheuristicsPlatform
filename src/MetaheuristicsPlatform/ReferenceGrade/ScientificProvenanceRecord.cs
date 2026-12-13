@@ -18,7 +18,7 @@ public sealed record ScientificProvenanceRecord(
 {
     /// <summary>Checks the scientific provenance record for consistency.</summary>
     public void Validate()
-    {
+    { // Check the preconditions handled by Validate.
         Require(StableId, nameof(StableId));
         Require(LibraryVersion, nameof(LibraryVersion));
         Require(PrimaryIdentifier, nameof(PrimaryIdentifier));
@@ -29,7 +29,7 @@ public sealed record ScientificProvenanceRecord(
             throw new ArgumentException(
                 "Adaptation boundary is underspecified.",
                 nameof(AdaptationBoundary));
-    }
+    } // Return normally once the applicable validation checks have passed.
 
     /// <summary>Derives a fingerprint from the scientific provenance fields.</summary>
     /// <returns>The fingerprint of the provenance record.</returns>

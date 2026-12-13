@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
 namespace MetaheuristicsPlatform.Algorithms.AdaptiveLargeNeighborhoodSearch;
 
@@ -22,7 +22,7 @@ public sealed class PairCoupledSegmentedRouletteOperatorSelectionStrategy :
         int repairOperatorCount,
         AdaptiveLargeNeighborhoodSearchParameters parameters)
     {
-        ArgumentNullException.ThrowIfNull(parameters);
+        ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
 
         if (destroyOperatorCount <= 0)
             throw new ArgumentOutOfRangeException(nameof(destroyOperatorCount));
@@ -49,7 +49,7 @@ public sealed class PairCoupledSegmentedRouletteOperatorSelectionStrategy :
             int destroyOperatorCount,
             int repairOperatorCount,
             AdaptiveLargeNeighborhoodSearchParameters parameters)
-        {
+        { // Establish the initial state of Session.
             _repairOperatorCount =
                 repairOperatorCount;
 
@@ -73,7 +73,7 @@ public sealed class PairCoupledSegmentedRouletteOperatorSelectionStrategy :
 
             _pairUsage =
                 new int[pairCount];
-        }
+        } // Complete Session construction after its initialization steps.
 
         public string StrategyId =>
             "alns.advanced.selection.pair-coupled-segmented-roulette";
@@ -84,7 +84,7 @@ public sealed class PairCoupledSegmentedRouletteOperatorSelectionStrategy :
             IRandomSource random,
             int iteration)
         {
-            ArgumentNullException.ThrowIfNull(random);
+            ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
             if (iteration <= 0)
                 throw new ArgumentOutOfRangeException(nameof(iteration));
@@ -195,7 +195,7 @@ public sealed class AlphaUcbOperatorPairSelectionStrategy :
     public AlphaUcbOperatorPairSelectionStrategy(
         double alpha = 0.05,
         double initialAverageReward = 1.0)
-    {
+    { // Establish the initial state of AlphaUcbOperatorPairSelectionStrategy.
         if (!double.IsFinite(alpha) ||
             alpha < 0.0 ||
             alpha > 1.0)
@@ -214,7 +214,7 @@ public sealed class AlphaUcbOperatorPairSelectionStrategy :
 
         InitialAverageReward =
             initialAverageReward;
-    }
+    } // Complete AlphaUcbOperatorPairSelectionStrategy construction after its initialization steps.
 
     /// <summary>Gets the component identifier reported as <c>alns.advanced.selection.alpha-ucb-hendel-2022</c>.</summary>
     public string Id =>
@@ -236,7 +236,7 @@ public sealed class AlphaUcbOperatorPairSelectionStrategy :
         int repairOperatorCount,
         AdaptiveLargeNeighborhoodSearchParameters parameters)
     {
-        ArgumentNullException.ThrowIfNull(parameters);
+        ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
 
         if (destroyOperatorCount <= 0)
             throw new ArgumentOutOfRangeException(nameof(destroyOperatorCount));
@@ -264,7 +264,7 @@ public sealed class AlphaUcbOperatorPairSelectionStrategy :
             int repairOperatorCount,
             double alpha,
             double initialAverageReward)
-        {
+        { // Establish the initial state of Session.
             _repairOperatorCount =
                 repairOperatorCount;
 
@@ -285,7 +285,7 @@ public sealed class AlphaUcbOperatorPairSelectionStrategy :
 
             _plays =
                 new int[pairCount];
-        }
+        } // Complete Session construction after its initialization steps.
 
         public string StrategyId =>
             "alns.advanced.selection.alpha-ucb-hendel-2022";
@@ -297,7 +297,7 @@ public sealed class AlphaUcbOperatorPairSelectionStrategy :
             IRandomSource random,
             int iteration)
         {
-            ArgumentNullException.ThrowIfNull(random);
+            ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
             if (iteration <= 0)
                 throw new ArgumentOutOfRangeException(nameof(iteration));

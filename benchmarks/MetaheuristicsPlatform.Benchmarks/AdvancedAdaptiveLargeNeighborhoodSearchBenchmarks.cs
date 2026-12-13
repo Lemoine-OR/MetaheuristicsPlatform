@@ -1,12 +1,12 @@
-using BenchmarkDotNet.Attributes;
-using MetaheuristicsPlatform.Algorithms.AdaptiveLargeNeighborhoodSearch;
-using MetaheuristicsPlatform.Random;
+using BenchmarkDotNet.Attributes; // Expose benchmark lifecycle and measurement metadata to the runner.
+using MetaheuristicsPlatform.Algorithms.AdaptiveLargeNeighborhoodSearch; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Benchmarks;
+namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate from the library's API.
 
-[MemoryDiagnoser]
+[MemoryDiagnoser] // Record allocations alongside elapsed time to characterize the workload.
 public class AdvancedAdaptiveLargeNeighborhoodSearchBenchmarks
-{
+{ // Keep scenario setup and checks for AdvancedAdaptiveLargeNeighborhoodSearchBenchmarks together.
     private readonly AdaptiveLargeNeighborhoodSearchParameters _parameters =
         new()
         {
@@ -15,7 +15,7 @@ public class AdvancedAdaptiveLargeNeighborhoodSearchBenchmarks
             InitialOperatorWeight = 1.0
         };
 
-    [Benchmark]
+    [Benchmark] // Include this operation in the benchmark workload.
     public int AlphaUcbPairSelection()
     {
         IAdaptiveLargeNeighborhoodOperatorSelectionSession session =
@@ -55,7 +55,7 @@ public class AdvancedAdaptiveLargeNeighborhoodSearchBenchmarks
         return checksum;
     }
 
-    [Benchmark]
+    [Benchmark] // Include this operation in the benchmark workload.
     public int PairCoupledSegmentedRouletteSelection()
     {
         IAdaptiveLargeNeighborhoodOperatorSelectionSession session =
@@ -93,4 +93,4 @@ public class AdvancedAdaptiveLargeNeighborhoodSearchBenchmarks
 
         return checksum;
     }
-}
+} // End the fixture scope for AdvancedAdaptiveLargeNeighborhoodSearchBenchmarks.

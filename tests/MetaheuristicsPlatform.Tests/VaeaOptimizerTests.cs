@@ -1,37 +1,37 @@
-using MetaheuristicsPlatform.Algorithms.Multiobjective.Vaea;
-using MetaheuristicsPlatform.Catalog;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Multiobjective;
-using MetaheuristicsPlatform.SearchSpaces.Continuous;
+using MetaheuristicsPlatform.Algorithms.Multiobjective.Vaea; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Multiobjective; // Share the Pareto result and comparison contracts.
+using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class VaeaOptimizerTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for VaeaOptimizerTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void Optimize_ReturnsNondominatedFront_AndFactoryCreatesCanonicalType()
-    {
+    { // Set up the input and exercise the contract under test.
         ContinuousMultiobjectiveOptimizationProblem problem =
             CreateProblem();
 
         MultiobjectiveOptimizationResult result =
-            new VaeaOptimizer().Optimize(
+            new VaeaOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 problem,
-                new VaeaParameters { MaximumGenerations = 3 },
-                new OptimizationOptions { Seed = 88776655UL },
-                cancellationToken: TestContext.Current.CancellationToken);
+                new VaeaParameters { MaximumGenerations = 3 }, // Bound the search effort so the fixture exercises a small, known run.
+                new OptimizationOptions { Seed = 88776655UL }, // Control the input random stream so repeated runs can be compared.
+                cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
-        Assert.NotEmpty(result.ParetoFront);
-        Assert.True(result.Evaluations > 0);
+        Assert.NotEmpty(result.ParetoFront); // Require the run to retain at least one reported trade-off.
+        Assert.True(result.Evaluations > 0); // Check that the run performed objective evaluations.
 
         Assert.IsType<VaeaOptimizer>(
             MetaheuristicFactory.Create<VaeaOptimizer>(
                 MetaheuristicAlgorithmIds.Vaea));
 
-        foreach (MultiobjectivePoint first in result.ParetoFront)
-        foreach (MultiobjectivePoint second in result.ParetoFront)
-        {
-            if (ReferenceEquals(first, second))
+        foreach (MultiobjectivePoint first in result.ParetoFront) // Select the front member whose nondominance is checked.
+        foreach (MultiobjectivePoint second in result.ParetoFront) // Compare it with every other reported front member.
+        { // Handle the current second from the input sequence.
+            if (ReferenceEquals(first, second)) // Recognize comparisons of a front member with itself.
                 continue;
 
             Assert.NotEqual(
@@ -40,17 +40,17 @@ public sealed class VaeaOptimizerTests
                     second.Objectives,
                     first.Objectives,
                     problem.ObjectiveSenses));
-        }
-    }
+        } // Finish the current second before advancing the sequence.
+    } // End the scenario after all assertions have been evaluated.
 
     private static ContinuousMultiobjectiveOptimizationProblem CreateProblem()
-    {
+    { // Assemble the fixture supplied by CreateProblem.
         return new ContinuousMultiobjectiveOptimizationProblem(
             BoundedContinuousSearchSpace.Uniform(4, 0.0, 1.0),
             new[]
             {
-                OptimizationSense.Minimize,
-                OptimizationSense.Minimize
+                OptimizationSense.Minimize, // Treat lower objective values as preferable.
+                OptimizationSense.Minimize // Treat lower objective values as preferable.
             },
             static (ReadOnlySpan<double> x, Span<double> f) =>
             {
@@ -65,5 +65,5 @@ public sealed class VaeaOptimizerTests
                     g *
                     (1.0 - Math.Sqrt(x[0] / g));
             });
-    }
-}
+    } // Keep fixture construction outside the assertions so the test can focus on the outcome.
+} // End the fixture scope for VaeaOptimizerTests.

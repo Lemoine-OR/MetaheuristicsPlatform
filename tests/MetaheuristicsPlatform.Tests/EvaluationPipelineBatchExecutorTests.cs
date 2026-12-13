@@ -2,13 +2,13 @@ using MetaheuristicsPlatform.Evaluation;
 using MetaheuristicsPlatform.Evaluation.Delegates;
 using MetaheuristicsPlatform.Execution;
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class EvaluationPipelineBatchExecutorTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for EvaluationPipelineBatchExecutorTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void ParallelLamarckianBatch_UpdatesCandidatesAndFitness()
-    {
+    { // Set up the input and exercise the contract under test.
         int[] candidates =
             Enumerable.Range(1, 64)
                 .Select(static value => value * 2)
@@ -60,7 +60,7 @@ public sealed class EvaluationPipelineBatchExecutorTests
                     EvaluationExecutionMode.Parallel,
                 MaxDegreeOfParallelism = 4
             },
-            TestContext.Current.CancellationToken);
+            TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         for (int i = 0;
              i < candidates.Length;
@@ -76,15 +76,15 @@ public sealed class EvaluationPipelineBatchExecutorTests
                 expected * expected,
                 fitness[i]);
         }
-    }
+    } // End the scenario after all assertions have been evaluated.
 
     private sealed class MutableSolution
-    {
+    { // Keep scenario setup and checks for MutableSolution together.
         internal MutableSolution(int value)
-        {
+        { // Establish the initial state of MutableSolution.
             Value = value;
-        }
+        } // Complete MutableSolution construction after its initialization steps.
 
         internal int Value { get; set; }
-    }
-}
+    } // End the fixture scope for MutableSolution.
+} // End the fixture scope for EvaluationPipelineBatchExecutorTests.

@@ -1,52 +1,52 @@
-using MetaheuristicsPlatform.Algorithms.CMAES;
-using MetaheuristicsPlatform.Catalog;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.SearchSpaces.Continuous;
-using MetaheuristicsPlatform.Stopping;
-using Xunit;
+using MetaheuristicsPlatform.Algorithms.CMAES; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
+using Xunit; // Use xUnit's test discovery and assertion APIs.
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class AdvancedCmaEsTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for AdvancedCmaEsTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void ActiveDescriptorUsesWeightedNegativeReference()
-    {
+    { // Set up the input and exercise the contract under test.
         var optimizer = new ActiveCmaEsOptimizer();
 
         Assert.Equal(
             "active-cma-es-hansen-ros-2010",
-            optimizer.Descriptor.Id);
+            optimizer.Descriptor.Id); // Read the stable identifier advertised by the implementation.
 
         Assert.Contains(
-            optimizer.Descriptor.References,
+            optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference =>
                 reference.Doi ==
                 "10.1145/1830761.1830788");
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void SeparableDescriptorUsesRosHansenReference()
-    {
+    { // Set up the input and exercise the contract under test.
         var optimizer = new SeparableCmaEsOptimizer();
 
         Assert.Equal(
             "separable-cma-es-ros-hansen-2008",
-            optimizer.Descriptor.Id);
+            optimizer.Descriptor.Id); // Read the stable identifier advertised by the implementation.
 
         Assert.Contains(
-            optimizer.Descriptor.References,
+            optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference =>
                 reference.Doi ==
                 "10.1007/978-3-540-87700-4_30");
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Theory]
+    [Theory] // Run the scenario for each supplied input case.
     [InlineData(true)]
     [InlineData(false)]
     public void EvaluationBudgetStopsInsideGenerationWithoutOvershoot(
         bool active)
-    {
+    { // Set up the input and exercise the contract under test.
         var parameters =
             new CmaEsParameters
             {
@@ -61,81 +61,81 @@ public sealed class AdvancedCmaEsTests
                 ? new ActiveCmaEsOptimizer().Optimize(
                     CreateSphere(4),
                     parameters,
-                    new ArraySolutionCloner<double>(),
+                    new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                     new MaxEvaluationsStoppingCriterion(7),
-                    new OptimizationOptions { Seed = 17UL },
-                    cancellationToken:
+                    new OptimizationOptions { Seed = 17UL }, // Control the input random stream so repeated runs can be compared.
+                    cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                         TestContext.Current.CancellationToken)
                 : new SeparableCmaEsOptimizer().Optimize(
                     CreateSphere(4),
                     parameters,
-                    new ArraySolutionCloner<double>(),
+                    new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                     new MaxEvaluationsStoppingCriterion(7),
-                    new OptimizationOptions { Seed = 17UL },
-                    cancellationToken:
-                        TestContext.Current.CancellationToken);
+                    new OptimizationOptions { Seed = 17UL }, // Control the input random stream so repeated runs can be compared.
+                    cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
+                        TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
-        Assert.Equal(7, result.Statistics.Evaluations);
-        Assert.Equal(0, result.Statistics.Iterations);
+        Assert.Equal(7, result.Statistics.Evaluations); // Check the exact objective-call budget consumed by this scenario.
+        Assert.Equal(0, result.Statistics.Iterations); // Check how many iterations the run actually completed.
         Assert.Equal(
             "MaxEvaluations",
             result.StopDecision.Criterion);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void ActiveDefaultOddPopulationCompletesOneGeneration()
-    {
+    { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result =
-            new ActiveCmaEsOptimizer().Optimize(
+            new ActiveCmaEsOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateSphere(3),
                 new CmaEsParameters
                 {
                     MaximumGenerations = 1,
                     InitialStepSize = 1.0
                 },
-                new ArraySolutionCloner<double>(),
-                new NeverStoppingCriterion(),
-                new OptimizationOptions { Seed = 77UL },
-                cancellationToken:
-                    TestContext.Current.CancellationToken);
+                new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
+                new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
+                new OptimizationOptions { Seed = 77UL }, // Control the input random stream so repeated runs can be compared.
+                cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
+                    TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         // lambda = 4 + floor(3 ln(3)) = 7.
-        Assert.Equal(7, result.Statistics.Evaluations);
-        Assert.Equal(1, result.Statistics.Iterations);
+        Assert.Equal(7, result.Statistics.Evaluations); // Check the exact objective-call budget consumed by this scenario.
+        Assert.Equal(1, result.Statistics.Iterations); // Check how many iterations the run actually completed.
         Assert.Equal(
             "MaximumActiveCmaEsGenerations",
             result.StopDecision.Criterion);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void ActiveSameSeedProducesSameResult()
-    {
+    { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> first =
             RunActive();
 
         OptimizationResult<double[]> second =
             RunActive();
 
-        Assert.Equal(first.BestFitness, second.BestFitness);
-        Assert.Equal(first.BestSolution, second.BestSolution);
-    }
+        Assert.Equal(first.BestFitness, second.BestFitness); // Check that both runs reach the same best objective value.
+        Assert.Equal(first.BestSolution, second.BestSolution); // Check that both runs retain the same best solution.
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void SeparableSameSeedProducesSameResult()
-    {
+    { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> first =
             RunSeparable();
 
         OptimizationResult<double[]> second =
             RunSeparable();
 
-        Assert.Equal(first.BestFitness, second.BestFitness);
-        Assert.Equal(first.BestSolution, second.BestSolution);
-    }
+        Assert.Equal(first.BestFitness, second.BestFitness); // Check that both runs reach the same best objective value.
+        Assert.Equal(first.BestSolution, second.BestSolution); // Check that both runs retain the same best solution.
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void AdvancedIdsAreRegisteredByFactory()
-    {
+    { // Set up the input and exercise the contract under test.
         ActiveCmaEsOptimizer active =
             MetaheuristicFactory.Create<ActiveCmaEsOptimizer>(
                 MetaheuristicAlgorithmIds.ActiveCmaEs);
@@ -146,12 +146,12 @@ public sealed class AdvancedCmaEsTests
 
         Assert.NotNull(active);
         Assert.NotNull(separable);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void ActiveRequiresAtLeastOneNonParentOffspring()
-    {
-        Assert.Throws<ArgumentOutOfRangeException>(
+    { // Set up the input and exercise the contract under test.
+        Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () => new ActiveCmaEsOptimizer().Optimize(
                 CreateSphere(3),
                 new CmaEsParameters
@@ -161,15 +161,15 @@ public sealed class AdvancedCmaEsTests
                     MaximumGenerations = 1,
                     InitialStepSize = 1.0
                 },
-                new ArraySolutionCloner<double>(),
-                new NeverStoppingCriterion(),
-                new OptimizationOptions { Seed = 1UL },
-                cancellationToken:
+                new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
+                new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
+                new OptimizationOptions { Seed = 1UL }, // Control the input random stream so repeated runs can be compared.
+                cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                     TestContext.Current.CancellationToken));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
     private static OptimizationResult<double[]> RunActive() =>
-        new ActiveCmaEsOptimizer().Optimize(
+        new ActiveCmaEsOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
             CreateRotatedLikeQuadratic(5),
             new CmaEsParameters
             {
@@ -178,14 +178,14 @@ public sealed class AdvancedCmaEsTests
                 MaximumGenerations = 6,
                 InitialStepSize = 1.0
             },
-            new ArraySolutionCloner<double>(),
-            new NeverStoppingCriterion(),
-            new OptimizationOptions { Seed = 1234UL },
-            cancellationToken:
-                TestContext.Current.CancellationToken);
+            new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
+            new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
+            new OptimizationOptions { Seed = 1234UL }, // Control the input random stream so repeated runs can be compared.
+            cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
+                TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
     private static OptimizationResult<double[]> RunSeparable() =>
-        new SeparableCmaEsOptimizer().Optimize(
+        new SeparableCmaEsOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
             CreateSphere(5),
             new CmaEsParameters
             {
@@ -194,11 +194,11 @@ public sealed class AdvancedCmaEsTests
                 MaximumGenerations = 6,
                 InitialStepSize = 1.0
             },
-            new ArraySolutionCloner<double>(),
-            new NeverStoppingCriterion(),
-            new OptimizationOptions { Seed = 1234UL },
-            cancellationToken:
-                TestContext.Current.CancellationToken);
+            new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
+            new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
+            new OptimizationOptions { Seed = 1234UL }, // Control the input random stream so repeated runs can be compared.
+            cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
+                TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
     private static ContinuousOptimizationProblem
         CreateSphere(int dimension) =>
@@ -207,7 +207,7 @@ public sealed class AdvancedCmaEsTests
                 dimension,
                 -10.0,
                 10.0),
-            OptimizationSense.Minimize,
+            OptimizationSense.Minimize, // Treat lower objective values as preferable.
             Sphere);
 
     private static ContinuousOptimizationProblem
@@ -217,7 +217,7 @@ public sealed class AdvancedCmaEsTests
                 dimension,
                 -10.0,
                 10.0),
-            OptimizationSense.Minimize,
+            OptimizationSense.Minimize, // Treat lower objective values as preferable.
             RotatedLikeQuadratic);
 
     private static double Sphere(
@@ -257,12 +257,12 @@ public sealed class AdvancedCmaEsTests
 
     private sealed class NeverStoppingCriterion :
         IStoppingCriterion
-    {
-        public string Name => "Never";
+    { // Keep scenario setup and checks for NeverStoppingCriterion together.
+        public string Name => "Never"; // Identify the fixture policy that never asks the run to stop.
 
         public StoppingDecision Evaluate(
-            in OptimizationState state,
+            in OptimizationState state, // Read the current run snapshot without modifying it.
             OptimizationSense sense) =>
-            StoppingDecision.Continue(Name);
-    }
-}
+            StoppingDecision.Continue(Name); // Leave the run's termination decision to the other applicable limits.
+    } // End the fixture scope for NeverStoppingCriterion.
+} // End the fixture scope for AdvancedCmaEsTests.

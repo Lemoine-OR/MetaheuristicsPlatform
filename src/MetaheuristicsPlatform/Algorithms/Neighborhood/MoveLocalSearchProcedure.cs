@@ -1,6 +1,6 @@
-using MetaheuristicsPlatform.Core;
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Neighborhoods;
-using MetaheuristicsPlatform.Stopping;
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 using MetaheuristicsPlatform.Trajectory.Moves;
 
 namespace MetaheuristicsPlatform.Algorithms.Neighborhood;
@@ -39,7 +39,7 @@ public sealed class MoveLocalSearchProcedure<
         IMoveObjectiveDeltaEvaluator<TSolution, TMove>? deltaEvaluator = null,
         IMoveApplicability<TSolution, TMove>? moveApplicability = null,
         int maximumAcceptedMoves = int.MaxValue)
-    {
+    { // Establish the initial state of MoveLocalSearchProcedure.
         _neighborhood = neighborhood ?? throw new ArgumentNullException(nameof(neighborhood));
         _moveOperator = moveOperator ?? throw new ArgumentNullException(nameof(moveOperator));
 
@@ -57,7 +57,7 @@ public sealed class MoveLocalSearchProcedure<
         _deltaEvaluator = deltaEvaluator;
         _moveApplicability = moveApplicability;
         _maximumAcceptedMoves = maximumAcceptedMoves;
-    }
+    } // Complete MoveLocalSearchProcedure construction after its initialization steps.
 
     /// <summary>Applies the configured local improvement to the candidate.</summary>
     /// <param name="solution">Solution passed to the operation.</param>
@@ -74,13 +74,13 @@ public sealed class MoveLocalSearchProcedure<
         CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(context);
-        ArgumentNullException.ThrowIfNull(solutionCloner);
+        ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
 
         long acceptedMoves = 0;
 
         while (acceptedMoves < _maximumAcceptedMoves)
         {
-            cancellationToken.ThrowIfCancellationRequested();
+            cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             TEnumerator enumerator = _neighborhood.GetEnumerator(in solution);
             bool selected = false;
@@ -90,7 +90,7 @@ public sealed class MoveLocalSearchProcedure<
 
             while (enumerator.MoveNext(out TMove move))
             {
-                cancellationToken.ThrowIfCancellationRequested();
+                cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
                 if (_moveApplicability is not null &&
                     !_moveApplicability.IsApplicable(in solution, in move))
@@ -207,8 +207,8 @@ public sealed class MoveLocalSearchProcedure<
             return problem.Evaluate(solution);
         }
         finally
-        {
+        { // Enter the cleanup path on both normal and exceptional exit.
             _moveOperator.Undo(ref solution, in move, in undo);
-        }
+        } // Complete cleanup before control leaves the protected operation.
     }
 }

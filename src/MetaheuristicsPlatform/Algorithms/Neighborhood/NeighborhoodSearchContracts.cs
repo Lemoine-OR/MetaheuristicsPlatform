@@ -1,6 +1,6 @@
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Random;
-using MetaheuristicsPlatform.Stopping;
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
 namespace MetaheuristicsPlatform.Algorithms.Neighborhood;
 
@@ -20,9 +20,9 @@ public sealed class DelegateNeighborhoodSearchInitialSolutionGenerator<TSolution
     /// <summary>Creates a delegate-backed generator.</summary>
     public DelegateNeighborhoodSearchInitialSolutionGenerator(
         Func<IOptimizationProblem<TSolution>, IRandomSource, TSolution> factory)
-    {
+    { // Establish the initial state of DelegateNeighborhoodSearchInitialSolutionGenerator.
         _factory = factory ?? throw new ArgumentNullException(nameof(factory));
-    }
+    } // Complete DelegateNeighborhoodSearchInitialSolutionGenerator construction after its initialization steps.
 
     /// <inheritdoc />
     public TSolution Create(IOptimizationProblem<TSolution> problem, IRandomSource random) =>
@@ -81,9 +81,9 @@ public sealed class DelegateSolutionPerturbation<TSolution> : ISolutionPerturbat
 
     /// <summary>Creates a delegate-backed perturbation.</summary>
     public DelegateSolutionPerturbation(SolutionPerturbationDelegate<TSolution> perturbation)
-    {
+    { // Establish the initial state of DelegateSolutionPerturbation.
         _perturbation = perturbation ?? throw new ArgumentNullException(nameof(perturbation));
-    }
+    } // Complete DelegateSolutionPerturbation construction after its initialization steps.
 
     /// <inheritdoc />
     public void Perturb(
@@ -102,12 +102,12 @@ public readonly struct LocalSearchProcedureResult
         long acceptedMoves,
         bool localOptimum,
         StoppingDecision stoppingDecision)
-    {
+    { // Establish the initial state of LocalSearchProcedureResult.
         Fitness = fitness;
         AcceptedMoves = acceptedMoves;
         IsLocalOptimum = localOptimum;
         StoppingDecision = stoppingDecision;
-    }
+    } // Complete LocalSearchProcedureResult construction after its initialization steps.
 
     /// <summary>Objective value of the returned solution.</summary>
     public double Fitness { get; }

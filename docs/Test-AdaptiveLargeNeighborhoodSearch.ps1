@@ -1,12 +1,12 @@
-﻿[CmdletBinding()]
-param(
-    [string]$Root = (Split-Path -Parent $PSScriptRoot)
+﻿[CmdletBinding()] # Enable standard PowerShell advanced-script binding.
+param( # Allow callers to select the inputs used by the documentation script.
+    [string]$Root = (Split-Path -Parent $PSScriptRoot) # Default to the repository containing this script.
 )
 
-$ErrorActionPreference = "Stop"
-Set-StrictMode -Version Latest
+$ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
+Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
-function Read-Utf8([string]$Relative) {
+function Read-Utf8([string]$Relative) { # Resolve an input relative to the configured root and read it as UTF-8.
     $path =
         Join-Path $Root $Relative
 
@@ -14,14 +14,14 @@ function Read-Utf8([string]$Relative) {
         throw "Adaptive Large Neighborhood Search validation: missing '$Relative'."
     }
 
-    return [System.IO.File]::ReadAllText(
+    return [System.IO.File]::ReadAllText( # Return the complete decoded text to the caller.
         $path,
-        [System.Text.Encoding]::UTF8)
+        [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 }
 
 $version =
     (Read-Utf8 "version.json") |
-    ConvertFrom-Json
+    ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 if ([version]([string]$version.version) -lt [version]"0.53.0") {
     throw "Adaptive Large Neighborhood Search validation: expected repository version 0.53.0 or later."
@@ -51,7 +51,7 @@ foreach ($relative in @(
 $source =
     Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\AdaptiveLargeNeighborhoodSearch\AdaptiveLargeNeighborhoodSearchOptimizer.cs"
 
-foreach ($marker in @(
+foreach ($marker in @( # Check the required documentation markers one at a time.
     "IAdaptiveLargeNeighborhoodOperatorSelectionSession selectionSession",
     "selectionSession.Select(",
     "_destroyOperators[destroyIndex]",
@@ -74,7 +74,7 @@ foreach ($marker in @(
 $selection =
     Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\AdaptiveLargeNeighborhoodSearch\AdaptiveLargeNeighborhoodOperatorSelection.cs"
 
-foreach ($marker in @(
+foreach ($marker in @( # Check the required documentation markers one at a time.
     "IndependentSegmentedRouletteOperatorSelectionStrategy",
     "AdaptiveLargeNeighborhoodAdaptation.SelectIndex(",
     "AdaptiveLargeNeighborhoodAdaptation.UpdateWeight(",
@@ -89,7 +89,7 @@ foreach ($marker in @(
 $adaptation =
     Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\AdaptiveLargeNeighborhoodSearch\AdaptiveLargeNeighborhoodAdaptation.cs"
 
-foreach ($marker in @(
+foreach ($marker in @( # Check the required documentation markers one at a time.
     "random.NextDouble()",
     "accumulatedScore /",
     "(1.0 - reactionFactor) * currentWeight",
@@ -105,7 +105,7 @@ foreach ($marker in @(
 $acceptance =
     Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\AdaptiveLargeNeighborhoodSearch\AdaptiveLargeNeighborhoodSearchAcceptance.cs"
 
-foreach ($marker in @(
+foreach ($marker in @( # Check the required documentation markers one at a time.
     "TrajectoryObjectiveComparison.ComputeDegradation",
     "Math.Pow(",
     "Math.Exp(",
@@ -131,7 +131,7 @@ foreach ($doi in @(
 $tests =
     Read-Utf8 "tests\MetaheuristicsPlatform.Tests\AdaptiveLargeNeighborhoodSearchTests.cs"
 
-foreach ($marker in @(
+foreach ($marker in @( # Check the required documentation markers one at a time.
     "RouletteSelectionUsesPublishedWeightProportions",
     "SegmentWeightUpdateMatchesRopkePisingerFormula",
     "NovelOutcomeRewardTiersAreCanonical",
@@ -155,7 +155,7 @@ if ($tests.Contains("FixedRandomSource")) {
 
 $catalog =
     (Read-Utf8 "docs\algorithm-catalog.json") |
-    ConvertFrom-Json
+    ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 $entry =
     @(
@@ -166,7 +166,7 @@ $entry =
         }
     )
 
-if ($entry.Count -ne 1) {
+if ($entry.Count -ne 1) { # Require exactly one matching catalog entry to avoid an ambiguous association.
     throw "Adaptive Large Neighborhood Search validation: public catalog identity is missing or duplicated."
 }
 
@@ -184,7 +184,7 @@ if (-not ([string]$entry[0].update).Contains('\begin{aligned}')) {
 
 $components =
     (Read-Utf8 "docs\adaptive-large-neighborhood-search-component-catalog.json") |
-    ConvertFrom-Json
+    ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 if ([int]$components.implementedCount -ne 4 -or
     [int]$components.reviewedDeferredCount -ne 3) {
@@ -193,4 +193,4 @@ if ([int]$components.implementedCount -ne 4 -or
 
 Write-Host `
     "Adaptive Large Neighborhood Search validation passed: independent roulette pools + novelty-aware sigma rewards + segmented reaction-factor learning + geometric Metropolis acceptance." `
-    -ForegroundColor Green
+    -ForegroundColor Green # Make the success message easy to distinguish in console output.

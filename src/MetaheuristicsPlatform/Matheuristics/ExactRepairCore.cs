@@ -1,6 +1,6 @@
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Parameters;
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
 namespace MetaheuristicsPlatform.Matheuristics;
 
@@ -48,7 +48,7 @@ public sealed class MatheuristicPoint
         double objective,
         bool isIntegerFeasible,
         IReadOnlyList<double>? reducedCosts = null)
-    {
+    { // Establish the initial state of MatheuristicPoint.
         ArgumentNullException.ThrowIfNull(values);
 
         if (!double.IsFinite(objective))
@@ -61,7 +61,7 @@ public sealed class MatheuristicPoint
             reducedCosts is null
                 ? Array.Empty<double>()
                 : reducedCosts.ToArray();
-    }
+    } // Complete MatheuristicPoint construction after its initialization steps.
 
     /// <summary>Coordinate values carried by the point or subproblem record.</summary>
     public IReadOnlyList<double> Values { get; }
@@ -104,11 +104,11 @@ public sealed class ExactRepairRequest
 public sealed class MatheuristicSolveResult
 {
     private MatheuristicSolveResult(bool hasSolution, MatheuristicPoint? point, int exploredNodes)
-    {
+    { // Establish the initial state of MatheuristicSolveResult.
         HasSolution = hasSolution;
         Point = point;
         ExploredNodes = exploredNodes;
-    }
+    } // Complete MatheuristicSolveResult construction after its initialization steps.
 
     /// <summary>Whether the solve returned a feasible point.</summary>
     public bool HasSolution { get; }
@@ -192,7 +192,7 @@ public sealed class MatheuristicOptimizationResult
         int relaxationSolves,
         int iterations,
         ulong seed)
-    {
+    { // Establish the initial state of MatheuristicOptimizationResult.
         ArgumentNullException.ThrowIfNull(best);
         ArgumentNullException.ThrowIfNull(exactRepairTrace);
 
@@ -208,7 +208,7 @@ public sealed class MatheuristicOptimizationResult
         RelaxationSolves = relaxationSolves;
         Iterations = iterations;
         Seed = seed;
-    }
+    } // Complete MatheuristicOptimizationResult construction after its initialization steps.
 
     /// <summary>Best point recorded for the run.</summary>
     public MatheuristicPoint Best { get; }
@@ -240,7 +240,7 @@ public interface IExactRepairMatheuristicOptimizer<in TParameters>
     MatheuristicOptimizationResult Optimize(
         IExactRepairMatheuristicDomain domain,
         TParameters parameters,
-        OptimizationOptions? options = null,
+        OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         CancellationToken cancellationToken = default);
 }
 
@@ -255,7 +255,7 @@ internal static class ExactRepairToolkit
     }
 
     public static void ValidateDomain(IExactRepairMatheuristicDomain domain)
-    {
+    { // Check the preconditions handled by ValidateDomain.
         ArgumentNullException.ThrowIfNull(domain);
         ArgumentNullException.ThrowIfNull(domain.VariableKinds);
 
@@ -263,7 +263,7 @@ internal static class ExactRepairToolkit
             throw new ArgumentException(
                 "An exact-repair matheuristic domain requires at least one variable.",
                 nameof(domain));
-    }
+    } // Return normally once the applicable validation checks have passed.
 
     public static MatheuristicPoint Initialize(
         IExactRepairMatheuristicDomain domain,
@@ -280,7 +280,7 @@ internal static class ExactRepairToolkit
         CancellationToken cancellationToken,
         ref int relaxationSolves)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
         ValidateRequest(domain, request);
 
         MatheuristicSolveResult result =
@@ -311,7 +311,7 @@ internal static class ExactRepairToolkit
         CancellationToken cancellationToken,
         ref int exactSolves)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
         ValidateRequest(domain, request);
 
         MatheuristicSolveResult result =
@@ -451,7 +451,7 @@ internal static class ExactRepairToolkit
         IExactRepairMatheuristicDomain domain,
         MatheuristicPoint point,
         bool requireIntegerFeasible)
-    {
+    { // Check the preconditions handled by ValidatePoint.
         ArgumentNullException.ThrowIfNull(point);
 
         if (point.Values.Count != domain.VariableKinds.Count)
@@ -467,12 +467,12 @@ internal static class ExactRepairToolkit
              !domain.IsIntegerFeasible(point.Values)))
             throw new InvalidOperationException(
                 "Exact-repair point must be integer feasible.");
-    }
+    } // Return normally once the applicable validation checks have passed.
 
     private static void ValidateRequest(
         IExactRepairMatheuristicDomain domain,
         ExactRepairRequest request)
-    {
+    { // Check the preconditions handled by ValidateRequest.
         ArgumentNullException.ThrowIfNull(request);
 
         if (request.NodeLimit <= 0)
@@ -497,17 +497,17 @@ internal static class ExactRepairToolkit
                 nameof(request));
 
         foreach (KeyValuePair<int, double> fixedValue in request.FixedValues)
-        {
+        { // Handle the current fixedValue from the input sequence.
             if (fixedValue.Key < 0 ||
                 fixedValue.Key >= domain.VariableKinds.Count ||
                 !double.IsFinite(fixedValue.Value))
                 throw new ArgumentException(
                     "Invalid exact-repair fixing.",
                     nameof(request));
-        }
+        } // Finish the current fixedValue before advancing the sequence.
 
         foreach (KeyValuePair<int, MatheuristicVariableBound> bound in request.Bounds)
-        {
+        { // Handle the current bound from the input sequence.
             if (bound.Key < 0 ||
                 bound.Key >= domain.VariableKinds.Count ||
                 !double.IsFinite(bound.Value.Lower) ||
@@ -516,17 +516,17 @@ internal static class ExactRepairToolkit
                 throw new ArgumentException(
                     "Invalid exact-repair variable bound.",
                     nameof(request));
-        }
+        } // Finish the current bound before advancing the sequence.
 
         if (request.AllowedActiveIndices is not null)
         {
             foreach (int index in request.AllowedActiveIndices)
-            {
+            { // Handle the current index from the input sequence.
                 if (index < 0 || index >= domain.VariableKinds.Count)
                     throw new ArgumentException(
                         "Invalid allowed-active variable index.",
                         nameof(request));
-            }
+            } // Finish the current index before advancing the sequence.
         }
-    }
+    } // Return normally once the applicable validation checks have passed.
 }

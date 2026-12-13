@@ -1,12 +1,12 @@
-﻿[CmdletBinding()]
-param(
-    [string]$Root = (Split-Path -Parent $PSScriptRoot)
+﻿[CmdletBinding()] # Enable standard PowerShell advanced-script binding.
+param( # Allow callers to select the inputs used by the documentation script.
+    [string]$Root = (Split-Path -Parent $PSScriptRoot) # Default to the repository containing this script.
 )
 
-$ErrorActionPreference = "Stop"
-Set-StrictMode -Version Latest
+$ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
+Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
-function Read-Utf8([string]$Relative) {
+function Read-Utf8([string]$Relative) { # Resolve an input relative to the configured root and read it as UTF-8.
     $path =
         Join-Path $Root $Relative
 
@@ -14,14 +14,14 @@ function Read-Utf8([string]$Relative) {
         throw "Artificial Bee Colony validation: missing '$Relative'."
     }
 
-    return [System.IO.File]::ReadAllText(
+    return [System.IO.File]::ReadAllText( # Return the complete decoded text to the caller.
         $path,
-        [System.Text.Encoding]::UTF8)
+        [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 }
 
 $version =
     (Read-Utf8 "version.json") |
-    ConvertFrom-Json
+    ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 if ([version]([string]$version.version) -lt [version]"0.49.0") {
     throw "Artificial Bee Colony validation: expected repository version 0.49.0 or later."
@@ -44,7 +44,7 @@ foreach ($relative in @(
 $source =
     Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\ArtificialBeeColony\ArtificialBeeColonyOptimizer.cs"
 
-foreach ($marker in @(
+foreach ($marker in @( # Check the required documentation markers one at a time.
     "ArtificialBeeColonyPhase.EmployedBees",
     "ArtificialBeeColonyPhase.OnlookerBees",
     "ArtificialBeeColonyPhase.Scout",
@@ -76,7 +76,7 @@ foreach ($doi in @(
 $tests =
     Read-Utf8 "tests\MetaheuristicsPlatform.Tests\ArtificialBeeColonyTests.cs"
 
-foreach ($marker in @(
+foreach ($marker in @( # Check the required documentation markers one at a time.
     "OneCycleUsesInitializationEmployedAndOnlookerEvaluations",
     "EvaluationBudgetStopsInsideCycleWithoutOvershoot",
     "ConstantObjectiveTriggersOneScoutAtLimit",
@@ -101,4 +101,4 @@ if ([regex]::IsMatch($page, '(?m)^[ \t]*\\(?:\[|\])[ \t]*$')) {
 
 Write-Host `
     "Artificial Bee Colony validation passed: canonical employed/onlooker/scout lifecycle, exact evaluation accounting and peer-reviewed provenance." `
-    -ForegroundColor Green
+    -ForegroundColor Green # Make the success message easy to distinguish in console output.

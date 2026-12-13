@@ -1,7 +1,7 @@
-﻿[CmdletBinding()]
-param([string]$Root = (Split-Path -Parent $PSScriptRoot))
-$ErrorActionPreference = "Stop"
-Set-StrictMode -Version Latest
+﻿[CmdletBinding()] # Enable standard PowerShell advanced-script binding.
+param([string]$Root = (Split-Path -Parent $PSScriptRoot)) # Default to the repository containing this script while allowing an explicit checkout.
+$ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
+Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
 function Read-Utf8File([string]$Relative) {
     $p=Join-Path $Root $Relative

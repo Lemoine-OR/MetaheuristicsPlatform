@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Parameters;
+using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
 namespace MetaheuristicsPlatform.Algorithms.Neighborhood;
 
@@ -11,12 +11,12 @@ public sealed class ReducedVariableNeighborhoodSearchParameters :
 
     /// <inheritdoc />
     public void Validate()
-    {
+    { // Check the preconditions handled by Validate.
         if (MaximumCycles <= 0)
         {
             throw new ArgumentOutOfRangeException(nameof(MaximumCycles));
         }
-    }
+    } // Return normally once the applicable validation checks have passed.
 }
 
 /// <summary>Parameters for General Variable Neighborhood Search (GVNS).</summary>
@@ -31,7 +31,7 @@ public sealed class GeneralVariableNeighborhoodSearchParameters :
 
     /// <inheritdoc />
     public void Validate()
-    {
+    { // Check the preconditions handled by Validate.
         if (MaximumCycles <= 0)
         {
             throw new ArgumentOutOfRangeException(nameof(MaximumCycles));
@@ -41,7 +41,7 @@ public sealed class GeneralVariableNeighborhoodSearchParameters :
         {
             throw new ArgumentOutOfRangeException(nameof(MaximumNeighborhoodRestarts));
         }
-    }
+    } // Return normally once the applicable validation checks have passed.
 }
 
 /// <summary>Parameters for Skewed Variable Neighborhood Search (SVNS).</summary>
@@ -59,7 +59,7 @@ public sealed class SkewedVariableNeighborhoodSearchParameters :
 
     /// <inheritdoc />
     public void Validate()
-    {
+    { // Check the preconditions handled by Validate.
         if (MaximumCycles <= 0)
         {
             throw new ArgumentOutOfRangeException(nameof(MaximumCycles));
@@ -69,5 +69,5 @@ public sealed class SkewedVariableNeighborhoodSearchParameters :
         {
             throw new ArgumentOutOfRangeException(nameof(Alpha));
         }
-    }
+    } // Return normally once the applicable validation checks have passed.
 }

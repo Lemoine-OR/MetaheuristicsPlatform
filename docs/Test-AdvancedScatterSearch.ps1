@@ -1,21 +1,21 @@
-[CmdletBinding()]
-param(
-    [string]$Root = (Split-Path -Parent $PSScriptRoot)
+[CmdletBinding()] # Enable standard PowerShell advanced-script binding.
+param( # Allow callers to select the inputs used by the documentation script.
+    [string]$Root = (Split-Path -Parent $PSScriptRoot) # Default to the repository containing this script.
 )
 
-$ErrorActionPreference = "Stop"
-Set-StrictMode -Version Latest
+$ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
+Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
-function Read-Utf8([string]$Relative) {
+function Read-Utf8([string]$Relative) { # Resolve an input relative to the configured root and read it as UTF-8.
     $path = Join-Path $Root $Relative
 
     if(-not (Test-Path -LiteralPath $path)) {
         throw "Advanced Scatter Search validation: missing '$Relative'."
     }
 
-    return [System.IO.File]::ReadAllText(
+    return [System.IO.File]::ReadAllText( # Return the complete decoded text to the caller.
         $path,
-        [System.Text.Encoding]::UTF8)
+        [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 }
 
 function Require-Contains([string]$Relative,[string[]]$Markers) {
@@ -30,7 +30,7 @@ function Require-Contains([string]$Relative,[string[]]$Markers) {
 
 $version =
     (Read-Utf8 "version.json") |
-    ConvertFrom-Json
+    ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 if([version]([string]$version.version) -lt [version]"0.40.0") {
     throw "Advanced Scatter Search validation: expected version 0.40.0 or later."
@@ -93,7 +93,7 @@ Require-Contains `
 
 $catalog =
     (Read-Utf8 "docs\advanced-scatter-search-catalog.json") |
-    ConvertFrom-Json
+    ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 $entries = @($catalog.entries)
 $implemented = @($entries | Where-Object status -eq "implemented")
@@ -136,4 +136,4 @@ Require-Contains `
 
 Write-Host `
     "Advanced Scatter Search validation passed: 5 executable generic ss.* components + 6 scientifically reviewed/deferred advanced designs; canonical public algorithm count unchanged." `
-    -ForegroundColor Green
+    -ForegroundColor Green # Make the success message easy to distinguish in console output.

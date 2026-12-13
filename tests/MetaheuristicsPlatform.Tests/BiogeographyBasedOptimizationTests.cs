@@ -1,26 +1,26 @@
-using MetaheuristicsPlatform.Algorithms.BiogeographyBasedOptimization;
-using MetaheuristicsPlatform.Catalog;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.SearchSpaces.Continuous;
-using MetaheuristicsPlatform.Stopping;
-using Xunit;
+using MetaheuristicsPlatform.Algorithms.BiogeographyBasedOptimization; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
+using Xunit; // Use xUnit's test discovery and assertion APIs.
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class BBOScientificTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for BBOScientificTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void DescriptorAndFactoryUseCanonicalScientificIdentity()
-    {
+    { // Set up the input and exercise the contract under test.
         var optimizer =
             new BiogeographyBasedOptimizationOptimizer();
 
         Assert.Equal(
             MetaheuristicAlgorithmIds.BiogeographyBasedOptimization,
-            optimizer.Descriptor.Id);
+            optimizer.Descriptor.Id); // Read the stable identifier advertised by the implementation.
 
         Assert.Contains(
-            optimizer.Descriptor.References,
+            optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference =>
                 reference.Doi ==
                 "10.1109/TEVC.2008.919004");
@@ -28,11 +28,11 @@ public sealed class BBOScientificTests
         Assert.NotNull(
             MetaheuristicFactory.Create<BiogeographyBasedOptimizationOptimizer>(
                 MetaheuristicAlgorithmIds.BiogeographyBasedOptimization));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
-    public void SameSeedProducesSameResult()
-    {
+    [Fact] // Run this scenario once with its fixed fixture.
+    public void SameSeedProducesSameResult() // Exercise reproducibility when both runs use the same seed.
+    { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> first =
             Run(12345UL);
 
@@ -54,13 +54,13 @@ public sealed class BBOScientificTests
         Assert.Equal(
             first.Statistics.Iterations,
             second.Statistics.Iterations);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void OneCompleteIterationHasExactEvaluationAccounting()
-    {
+    { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result =
-            new BiogeographyBasedOptimizationOptimizer().Optimize(
+            new BiogeographyBasedOptimizationOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateSphere(4),
                 new BiogeographyBasedOptimizationParameters
                 {
@@ -69,11 +69,11 @@ public sealed class BBOScientificTests
                     MaximumIterations = 1,
                     MaximumMutationRate = 0.0
                 },
-                new ArraySolutionCloner<double>(),
-                new NeverStoppingCriterion(),
-                new OptimizationOptions { Seed = 77UL },
-                cancellationToken:
-                    TestContext.Current.CancellationToken);
+                new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
+                new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
+                new OptimizationOptions { Seed = 77UL }, // Control the input random stream so repeated runs can be compared.
+                cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
+                    TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         Assert.Equal(
             10,
@@ -82,13 +82,13 @@ public sealed class BBOScientificTests
         Assert.Equal(
             1,
             result.Statistics.Iterations);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void MaximizationUsesObjectiveSenseWithoutFailure()
-    {
+    { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result =
-            new BiogeographyBasedOptimizationOptimizer().Optimize(
+            new BiogeographyBasedOptimizationOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateLinearMaximizationProblem(4),
                 new BiogeographyBasedOptimizationParameters
                 {
@@ -97,26 +97,26 @@ public sealed class BBOScientificTests
                     MaximumIterations = 1,
                     MaximumMutationRate = 0.0
                 },
-                new ArraySolutionCloner<double>(),
-                new NeverStoppingCriterion(),
-                new OptimizationOptions { Seed = 91UL },
-                cancellationToken:
-                    TestContext.Current.CancellationToken);
+                new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
+                new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
+                new OptimizationOptions { Seed = 91UL }, // Control the input random stream so repeated runs can be compared.
+                cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
+                    TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         Assert.True(double.IsFinite(result.BestFitness));
-        Assert.Equal(1, result.Statistics.Iterations);
-    }
+        Assert.Equal(1, result.Statistics.Iterations); // Check how many iterations the run actually completed.
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void InvalidScientificControlsAreRejected()
-    {
-        Assert.Throws<ArgumentOutOfRangeException>(
+    { // Set up the input and exercise the contract under test.
+        Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () =>
                 new BiogeographyBasedOptimizationParameters { PopulationSize = 2 }.Validate());
-    }
+    } // End the scenario after all assertions have been evaluated.
 
     private static OptimizationResult<double[]> Run(ulong seed) =>
-        new BiogeographyBasedOptimizationOptimizer().Optimize(
+        new BiogeographyBasedOptimizationOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
             CreateSphere(5),
             new BiogeographyBasedOptimizationParameters
                 {
@@ -125,11 +125,11 @@ public sealed class BBOScientificTests
                     MaximumIterations = 2,
                     MaximumMutationRate = 0.0
                 },
-            new ArraySolutionCloner<double>(),
-            new NeverStoppingCriterion(),
-            new OptimizationOptions { Seed = seed },
-            cancellationToken:
-                TestContext.Current.CancellationToken);
+            new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
+            new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
+            new OptimizationOptions { Seed = seed }, // Control the input random stream so repeated runs can be compared.
+            cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
+                TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
     private static ContinuousOptimizationProblem CreateLinearMaximizationProblem(
         int dimension) =>
@@ -138,7 +138,7 @@ public sealed class BBOScientificTests
                 dimension,
                 -5.0,
                 5.0),
-            OptimizationSense.Maximize,
+            OptimizationSense.Maximize, // Treat higher objective values as preferable.
             static x => x[0]);
 
     private static ContinuousOptimizationProblem CreateSphere(
@@ -148,7 +148,7 @@ public sealed class BBOScientificTests
                 dimension,
                 -5.0,
                 5.0),
-            OptimizationSense.Minimize,
+            OptimizationSense.Minimize, // Treat lower objective values as preferable.
             Sphere);
 
     private static double Sphere(
@@ -164,13 +164,13 @@ public sealed class BBOScientificTests
 
     private sealed class NeverStoppingCriterion :
         IStoppingCriterion
-    {
+    { // Keep scenario setup and checks for NeverStoppingCriterion together.
         public string Name =>
             "Never";
 
         public StoppingDecision Evaluate(
-            in OptimizationState state,
+            in OptimizationState state, // Read the current run snapshot without modifying it.
             OptimizationSense sense) =>
-            StoppingDecision.Continue(Name);
-    }
-}
+            StoppingDecision.Continue(Name); // Leave the run's termination decision to the other applicable limits.
+    } // End the fixture scope for NeverStoppingCriterion.
+} // End the fixture scope for BBOScientificTests.

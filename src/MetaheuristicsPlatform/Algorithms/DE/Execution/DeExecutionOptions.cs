@@ -29,7 +29,7 @@ public sealed class DeExecutionOptions
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
-    {
+    { // Check the preconditions handled by Validate.
         if (MaxDegreeOfParallelism == 0 ||
             MaxDegreeOfParallelism < -1)
         {
@@ -48,7 +48,7 @@ public sealed class DeExecutionOptions
             throw new ArgumentOutOfRangeException(
                 nameof(MinimumParallelWork));
         }
-    }
+    } // Return normally once the applicable validation checks have passed.
 
     /// <summary>Decides whether to dispatch the iteration concurrently under the execution policy.</summary>
     /// <param name="populationSize">The number of candidates in the population.</param>

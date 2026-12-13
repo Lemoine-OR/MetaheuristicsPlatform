@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
 namespace MetaheuristicsPlatform.Algorithms.AdaptiveLargeNeighborhoodSearch;
 
@@ -79,8 +79,8 @@ public sealed class IndependentSegmentedRouletteOperatorSelectionStrategy :
         new();
 
     private IndependentSegmentedRouletteOperatorSelectionStrategy()
-    {
-    }
+    { // Establish the initial state of IndependentSegmentedRouletteOperatorSelectionStrategy.
+    } // Complete IndependentSegmentedRouletteOperatorSelectionStrategy construction after its initialization steps.
 
     /// <summary>Gets the component identifier reported as <c>alns.selection.roulette-independent</c>.</summary>
     public string Id =>
@@ -96,7 +96,7 @@ public sealed class IndependentSegmentedRouletteOperatorSelectionStrategy :
         int repairOperatorCount,
         AdaptiveLargeNeighborhoodSearchParameters parameters)
     {
-        ArgumentNullException.ThrowIfNull(parameters);
+        ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
 
         if (destroyOperatorCount <= 0)
             throw new ArgumentOutOfRangeException(nameof(destroyOperatorCount));
@@ -125,7 +125,7 @@ public sealed class IndependentSegmentedRouletteOperatorSelectionStrategy :
             int destroyOperatorCount,
             int repairOperatorCount,
             AdaptiveLargeNeighborhoodSearchParameters parameters)
-        {
+        { // Establish the initial state of Session.
             _parameters =
                 parameters;
 
@@ -150,7 +150,7 @@ public sealed class IndependentSegmentedRouletteOperatorSelectionStrategy :
 
             _repairUsage =
                 new int[repairOperatorCount];
-        }
+        } // Complete Session construction after its initialization steps.
 
         public string StrategyId =>
             IndependentSegmentedRouletteOperatorSelectionStrategy.Instance.Id;
@@ -161,7 +161,7 @@ public sealed class IndependentSegmentedRouletteOperatorSelectionStrategy :
             IRandomSource random,
             int iteration)
         {
-            ArgumentNullException.ThrowIfNull(random);
+            ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
             if (iteration <= 0)
                 throw new ArgumentOutOfRangeException(nameof(iteration));

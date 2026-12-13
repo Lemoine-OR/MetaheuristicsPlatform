@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Parameters;
+using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
 namespace MetaheuristicsPlatform.Algorithms.Constructive;
 
@@ -105,7 +105,7 @@ public sealed class GraspPathRelinkingParameters : IMetaheuristicParameters
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
-    {
+    { // Check the preconditions handled by Validate.
         if (MaximumIterations <= 0)
         {
             throw new ArgumentOutOfRangeException(nameof(MaximumIterations));
@@ -148,5 +148,5 @@ public sealed class GraspPathRelinkingParameters : IMetaheuristicParameters
 
         CreatePathRelinkingExecutionOptions().Validate();
         CreateEvolutionaryPathRelinkingExecutionOptions().Validate();
-    }
+    } // Return normally once the applicable validation checks have passed.
 }

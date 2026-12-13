@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Parameters;
+using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
 namespace MetaheuristicsPlatform.Algorithms.GravitationalSearch;
 
@@ -20,11 +20,11 @@ public sealed class GravitationalSearchParameters : IMetaheuristicParameters
     public double DistanceEpsilon { get; init; } = 1e-12;
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
-    {
+    { // Check the preconditions handled by Validate.
         if (PopulationSize < 2) throw new ArgumentOutOfRangeException(nameof(PopulationSize));
         if (MaximumIterations <= 0) throw new ArgumentOutOfRangeException(nameof(MaximumIterations));
         if (!double.IsFinite(InitialGravitationalConstant) || InitialGravitationalConstant <= 0.0) throw new ArgumentOutOfRangeException(nameof(InitialGravitationalConstant));
         if (!double.IsFinite(GravityDecay) || GravityDecay <= 0.0) throw new ArgumentOutOfRangeException(nameof(GravityDecay));
         if (!double.IsFinite(DistanceEpsilon) || DistanceEpsilon <= 0.0) throw new ArgumentOutOfRangeException(nameof(DistanceEpsilon));
-    }
+    } // Return normally once the applicable validation checks have passed.
 }

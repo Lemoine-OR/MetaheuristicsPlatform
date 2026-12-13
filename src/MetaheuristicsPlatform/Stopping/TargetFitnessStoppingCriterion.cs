@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Core;
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 
 namespace MetaheuristicsPlatform.Stopping;
 
@@ -9,14 +9,14 @@ public sealed class TargetFitnessStoppingCriterion : IStoppingCriterion
     /// <param name="targetFitness">Inclusive objective threshold. Infinity is accepted and NaN is rejected.</param>
     /// <exception cref="ArgumentOutOfRangeException">The threshold is NaN.</exception>
     public TargetFitnessStoppingCriterion(double targetFitness)
-    {
+    { // Establish the initial state of TargetFitnessStoppingCriterion.
         if (double.IsNaN(targetFitness))
         {
             throw new ArgumentOutOfRangeException(nameof(targetFitness));
         }
 
         TargetFitness = targetFitness;
-    }
+    } // Complete TargetFitnessStoppingCriterion construction after its initialization steps.
 
     /// <summary>Gets the inclusive target objective.</summary>
     public double TargetFitness { get; }

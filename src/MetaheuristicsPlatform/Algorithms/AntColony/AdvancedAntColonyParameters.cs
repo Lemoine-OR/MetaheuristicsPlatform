@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Parameters;
+using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
 namespace MetaheuristicsPlatform.Algorithms.AntColony;
 
@@ -28,7 +28,7 @@ public sealed class AntColonySystemParameters : IMetaheuristicParameters
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
-    {
+    { // Check the preconditions handled by Validate.
         if (AntCount <= 0) throw new ArgumentOutOfRangeException(nameof(AntCount));
         if (MaximumIterations <= 0) throw new ArgumentOutOfRangeException(nameof(MaximumIterations));
         if (!double.IsFinite(Beta) || Beta < 0.0) throw new ArgumentOutOfRangeException(nameof(Beta));
@@ -48,7 +48,7 @@ public sealed class AntColonySystemParameters : IMetaheuristicParameters
             throw new ArgumentOutOfRangeException(nameof(InitialPheromone));
         if (MaximumConstructionSteps <= 0)
             throw new ArgumentOutOfRangeException(nameof(MaximumConstructionSteps));
-    }
+    } // Return normally once the applicable validation checks have passed.
 }
 
 /// <summary>Best source used by the MMAS selective global update.</summary>
@@ -96,7 +96,7 @@ public sealed class MaxMinAntSystemParameters : IMetaheuristicParameters
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
-    {
+    { // Check the preconditions handled by Validate.
         if (AntCount <= 0) throw new ArgumentOutOfRangeException(nameof(AntCount));
         if (MaximumIterations <= 0) throw new ArgumentOutOfRangeException(nameof(MaximumIterations));
         if (!double.IsFinite(Alpha) || Alpha < 0.0) throw new ArgumentOutOfRangeException(nameof(Alpha));
@@ -120,5 +120,5 @@ public sealed class MaxMinAntSystemParameters : IMetaheuristicParameters
             throw new ArgumentOutOfRangeException(nameof(RestartAfterNonImprovingIterations));
         if (MaximumConstructionSteps <= 0)
             throw new ArgumentOutOfRangeException(nameof(MaximumConstructionSteps));
-    }
+    } // Return normally once the applicable validation checks have passed.
 }

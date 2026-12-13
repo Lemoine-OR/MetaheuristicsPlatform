@@ -45,14 +45,14 @@ public sealed class CrossFamilyCompositionContract
     public CrossFamilyCompositionContract(
         IEnumerable<ReferenceCompositionNode> nodes,
         IEnumerable<ReferenceCompositionEdge> edges)
-    {
+    { // Establish the initial state of CrossFamilyCompositionContract.
         ArgumentNullException.ThrowIfNull(nodes);
         ArgumentNullException.ThrowIfNull(edges);
 
         Nodes = nodes.ToArray();
         Edges = edges.ToArray();
         ValidateAcyclic();
-    }
+    } // Complete CrossFamilyCompositionContract construction after its initialization steps.
 
     /// <summary>Nodes recorded in the composition.</summary>
     public IReadOnlyList<ReferenceCompositionNode> Nodes { get; }
@@ -61,7 +61,7 @@ public sealed class CrossFamilyCompositionContract
 
     /// <summary>Checks composition dependencies for cycles.</summary>
     public void ValidateAcyclic()
-    {
+    { // Check the preconditions handled by ValidateAcyclic.
         if (Nodes.Count == 0)
             throw new ArgumentException(
                 "A reference composition requires at least one node.");
@@ -91,7 +91,7 @@ public sealed class CrossFamilyCompositionContract
 
         foreach (string id in ids)
             Visit(id, graph, visiting, visited);
-    }
+    } // Return normally once the applicable validation checks have passed.
 
     private static void Visit(
         string id,

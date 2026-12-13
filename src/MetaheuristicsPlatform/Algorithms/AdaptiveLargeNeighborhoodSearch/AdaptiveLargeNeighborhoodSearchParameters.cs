@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Parameters;
+using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
 namespace MetaheuristicsPlatform.Algorithms.AdaptiveLargeNeighborhoodSearch;
 
@@ -36,7 +36,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchParameters : IMetaheuristicPa
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
-    {
+    { // Check the preconditions handled by Validate.
         if (DestructionSize <= 0) throw new ArgumentOutOfRangeException(nameof(DestructionSize));
         if (MaximumIterations <= 0) throw new ArgumentOutOfRangeException(nameof(MaximumIterations));
         if (SegmentLength <= 0) throw new ArgumentOutOfRangeException(nameof(SegmentLength));
@@ -51,11 +51,11 @@ public sealed class AdaptiveLargeNeighborhoodSearchParameters : IMetaheuristicPa
             throw new ArgumentOutOfRangeException(nameof(InitialTemperature));
         if (!double.IsFinite(CoolingRate) || CoolingRate <= 0.0 || CoolingRate > 1.0)
             throw new ArgumentOutOfRangeException(nameof(CoolingRate));
-    }
+    } // Return normally once the applicable validation checks have passed.
 
     private static void ValidateReward(double reward, string name)
-    {
+    { // Check the preconditions handled by ValidateReward.
         if (!double.IsFinite(reward) || reward < 0.0)
             throw new ArgumentOutOfRangeException(name);
-    }
+    } // Return normally once the applicable validation checks have passed.
 }

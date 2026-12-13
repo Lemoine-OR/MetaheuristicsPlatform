@@ -1,19 +1,19 @@
-using MetaheuristicsPlatform.Algorithms.Acceptance;
-using MetaheuristicsPlatform.Catalog;
-using MetaheuristicsPlatform.Core;
+using MetaheuristicsPlatform.Algorithms.Acceptance; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Neighborhoods;
-using MetaheuristicsPlatform.Random;
-using MetaheuristicsPlatform.Stopping;
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 using MetaheuristicsPlatform.Trajectory.Acceptance;
 using MetaheuristicsPlatform.Trajectory.Moves;
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class DueckAcceptanceTrajectoryTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for DueckAcceptanceTrajectoryTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void GreatDelugeMinimizationUsesAbsoluteWaterLevel()
-    {
+    { // Set up the input and exercise the contract under test.
         var p = new GreatDelugeAcceptancePolicy(10.0);
         var r = new FixedRandomSource();
         var a = new TrajectoryAcceptanceContext(OptimizationSense.Minimize,1,8.0,10.0,7.0);
@@ -22,30 +22,30 @@ public sealed class DueckAcceptanceTrajectoryTests
         Assert.True(p.ShouldAccept(in a,r));
         Assert.False(p.ShouldAccept(in b,r));
         Assert.Equal(0,r.NextDoubleCalls);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void GreatDelugeMaximizationMirrorsWaterLevel()
-    {
+    { // Set up the input and exercise the contract under test.
         var p = new GreatDelugeAcceptancePolicy(10.0);
         var a = new TrajectoryAcceptanceContext(OptimizationSense.Maximize,1,12.0,10.0,14.0);
         var b = new TrajectoryAcceptanceContext(OptimizationSense.Maximize,2,12.0,9.9999,14.0);
 
         Assert.True(p.ShouldAccept(in a,new FixedRandomSource()));
         Assert.False(p.ShouldAccept(in b,new FixedRandomSource()));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void ClassicalGreatDelugeCanRejectCurrentImprovementAboveAdvancedLevel()
-    {
+    { // Set up the input and exercise the contract under test.
         var p = new GreatDelugeAcceptancePolicy(5.0);
         var c = new TrajectoryAcceptanceContext(OptimizationSense.Minimize,1,10.0,7.0,6.0);
         Assert.False(p.ShouldAccept(in c,new FixedRandomSource()));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void GreatDelugeLevelAdvancesLinearlyInBothSenses()
-    {
+    { // Set up the input and exercise the contract under test.
         var min = new GreatDelugeAcceptancePolicy(10.0);
         min.AdvanceLevel(OptimizationSense.Minimize,0.25);
         Assert.Equal(9.75,min.WaterLevel,12);
@@ -53,44 +53,44 @@ public sealed class DueckAcceptanceTrajectoryTests
         var max = new GreatDelugeAcceptancePolicy(10.0);
         max.AdvanceLevel(OptimizationSense.Maximize,0.25);
         Assert.Equal(10.25,max.WaterLevel,12);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void RecordToRecordTravelUsesBestRecordNotCurrentSolution()
-    {
+    { // Set up the input and exercise the contract under test.
         var p = new RecordToRecordTravelAcceptancePolicy(2.0);
         var a = new TrajectoryAcceptanceContext(OptimizationSense.Minimize,1,20.0,12.0,10.0);
         var b = new TrajectoryAcceptanceContext(OptimizationSense.Minimize,2,20.0,12.0001,10.0);
 
         Assert.True(p.ShouldAccept(in a,new FixedRandomSource()));
         Assert.False(p.ShouldAccept(in b,new FixedRandomSource()));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void RecordToRecordTravelMirrorsMaximizationSense()
-    {
+    { // Set up the input and exercise the contract under test.
         var p = new RecordToRecordTravelAcceptancePolicy(2.0);
         var a = new TrajectoryAcceptanceContext(OptimizationSense.Maximize,1,5.0,8.0,10.0);
         var b = new TrajectoryAcceptanceContext(OptimizationSense.Maximize,2,5.0,7.9999,10.0);
 
         Assert.True(p.ShouldAccept(in a,new FixedRandomSource()));
         Assert.False(p.ShouldAccept(in b,new FixedRandomSource()));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void ZeroRecordDeviationAcceptsOnlyRecordOrBetter()
-    {
+    { // Set up the input and exercise the contract under test.
         var p = new RecordToRecordTravelAcceptancePolicy(0.0);
         var a = new TrajectoryAcceptanceContext(OptimizationSense.Minimize,1,10.0,8.0,8.0);
         var b = new TrajectoryAcceptanceContext(OptimizationSense.Minimize,2,8.0,8.000001,8.0);
 
         Assert.True(p.ShouldAccept(in a,new FixedRandomSource()));
         Assert.False(p.ShouldAccept(in b,new FixedRandomSource()));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void GreatDelugeExactDeltaRejectsWithoutApplyingMove()
-    {
+    { // Set up the input and exercise the contract under test.
         var op = new CountingIntMoveOperator();
         var a = new GreatDelugeOptimizer<int,int,int>(
             new ConstantInitial(0),new ConstantMove(+10),op,new IntDelta());
@@ -98,18 +98,18 @@ public sealed class DueckAcceptanceTrajectoryTests
         var result = a.Optimize(
             new MinProblem(),
             new GreatDelugeParameters { RainSpeed = 0.1 },
-            new ImmutableSolutionCloner<int>(),
+            new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
             new MaxEvaluationsStoppingCriterion(2),
-            cancellationToken: TestContext.Current.CancellationToken);
+            cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.Equal(0,result.BestSolution);
         Assert.Equal(0,op.ApplyCalls);
         Assert.Equal(0,op.UndoCalls);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void RecordToRecordTravelExactDeltaRejectsOutsideRecordBand()
-    {
+    { // Set up the input and exercise the contract under test.
         var op = new CountingIntMoveOperator();
         var a = new RecordToRecordTravelOptimizer<int,int,int>(
             new ConstantInitial(0),new ConstantMove(+10),op,new IntDelta());
@@ -117,17 +117,17 @@ public sealed class DueckAcceptanceTrajectoryTests
         var result = a.Optimize(
             new MinProblem(),
             new RecordToRecordTravelParameters { Deviation = 1.0 },
-            new ImmutableSolutionCloner<int>(),
+            new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
             new MaxEvaluationsStoppingCriterion(2),
-            cancellationToken: TestContext.Current.CancellationToken);
+            cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.Equal(0,result.BestSolution);
         Assert.Equal(0,op.ApplyCalls);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void RecordToRecordTravelAcceptsWorseningMoveInsideRecordBand()
-    {
+    { // Set up the input and exercise the contract under test.
         var op = new CountingIntMoveOperator();
         var a = new RecordToRecordTravelOptimizer<int,int,int>(
             new ConstantInitial(0),new ConstantMove(+1),op,new IntDelta());
@@ -135,17 +135,17 @@ public sealed class DueckAcceptanceTrajectoryTests
         var result = a.Optimize(
             new MinProblem(),
             new RecordToRecordTravelParameters { Deviation = 2.0 },
-            new ImmutableSolutionCloner<int>(),
+            new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
             new MaxEvaluationsStoppingCriterion(2),
-            cancellationToken: TestContext.Current.CancellationToken);
+            cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.Equal(0,result.BestSolution);
         Assert.Equal(1,op.ApplyCalls);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void GreatDelugeDoesNotPromoteRejectedImprovingProbe()
-    {
+    { // Set up the input and exercise the contract under test.
         var a = new GreatDelugeOptimizer<int,int,int>(
             new ConstantInitial(10),
             new SequenceMoves(-1,-1),
@@ -155,16 +155,16 @@ public sealed class DueckAcceptanceTrajectoryTests
         var result = a.Optimize(
             new MinProblem(),
             new GreatDelugeParameters { RainSpeed = 100.0 },
-            new ImmutableSolutionCloner<int>(),
+            new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
             new MaxEvaluationsStoppingCriterion(3),
-            cancellationToken: TestContext.Current.CancellationToken);
+            cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.Equal(9,result.BestSolution);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void StableIdsAndCatalogExposeDueckMethods()
-    {
+    { // Set up the input and exercise the contract under test.
         Assert.Equal("great-deluge-dueck-1993",MetaheuristicAlgorithmIds.GreatDeluge);
         Assert.Equal("record-to-record-travel-dueck-1993",MetaheuristicAlgorithmIds.RecordToRecordTravel);
 
@@ -175,33 +175,33 @@ public sealed class DueckAcceptanceTrajectoryTests
         Assert.True(r.RequiresComposition);
         Assert.Equal("10.1006/jcph.1993.1010",g.Doi);
         Assert.Equal("10.1006/jcph.1993.1010",r.Doi);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void InvalidMethodParametersAreRejected()
-    {
-        Assert.Throws<ArgumentOutOfRangeException>(() =>
+    { // Set up the input and exercise the contract under test.
+        Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new GreatDelugeParameters { RainSpeed = 0.0 }.Validate());
 
-        Assert.Throws<ArgumentOutOfRangeException>(() =>
+        Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new RecordToRecordTravelParameters { Deviation = -1.0 }.Validate());
-    }
+    } // End the scenario after all assertions have been evaluated.
 
     private sealed class MinProblem : IOptimizationProblem<int>
-    {
+    { // Keep scenario setup and checks for MinProblem together.
         public OptimizationSense Sense => OptimizationSense.Minimize;
         public double Evaluate(int solution) => solution;
-    }
+    } // End the fixture scope for MinProblem.
 
     private sealed class ConstantInitial : IAcceptanceTrajectoryInitialSolutionGenerator<int>
-    {
+    { // Keep scenario setup and checks for ConstantInitial together.
         private readonly int _value;
         public ConstantInitial(int value) => _value = value;
         public int Create(IOptimizationProblem<int> problem,IRandomSource random) => _value;
-    }
+    } // End the fixture scope for ConstantInitial.
 
     private sealed class ConstantMove : IStochasticNeighborhood<int,int>
-    {
+    { // Keep scenario setup and checks for ConstantMove together.
         private readonly int _move;
         public ConstantMove(int move) => _move = move;
         public bool TrySampleMove(in int solution,IRandomSource random,out int move)
@@ -209,10 +209,10 @@ public sealed class DueckAcceptanceTrajectoryTests
             move = _move;
             return true;
         }
-    }
+    } // End the fixture scope for ConstantMove.
 
     private sealed class SequenceMoves : IStochasticNeighborhood<int,int>
-    {
+    { // Keep scenario setup and checks for SequenceMoves together.
         private readonly int[] _moves;
         private int _index;
         public SequenceMoves(params int[] moves) => _moves = moves;
@@ -222,29 +222,29 @@ public sealed class DueckAcceptanceTrajectoryTests
             move = _moves[_index++];
             return true;
         }
-    }
+    } // End the fixture scope for SequenceMoves.
 
     private sealed class CountingIntMoveOperator : IReversibleMoveOperator<int,int,int>
-    {
+    { // Keep scenario setup and checks for CountingIntMoveOperator together.
         public int ApplyCalls { get; private set; }
         public int UndoCalls { get; private set; }
         public int CaptureUndo(in int solution,in int move) => solution;
         public void Apply(ref int solution,in int move) { ApplyCalls++; solution += move; }
         public void Undo(ref int solution,in int move,in int undo) { UndoCalls++; solution = undo; }
-    }
+    } // End the fixture scope for CountingIntMoveOperator.
 
     private sealed class IntDelta : IMoveObjectiveDeltaEvaluator<int,int>
-    {
+    { // Keep scenario setup and checks for IntDelta together.
         public bool TryEvaluateCandidateObjective(
             in int solution,double currentObjective,in int move,out double candidateObjective)
         {
             candidateObjective = solution + move;
             return true;
         }
-    }
+    } // End the fixture scope for IntDelta.
 
     private sealed class FixedRandomSource : IRandomSource
-    {
+    { // Keep scenario setup and checks for FixedRandomSource together.
         public ulong Seed => 1UL;
         public int NextDoubleCalls { get; private set; }
         public ulong NextUInt64() => 0UL;
@@ -252,5 +252,5 @@ public sealed class DueckAcceptanceTrajectoryTests
         public int NextInt32(int exclusiveMax) => 0;
         public int NextInt32(int inclusiveMin,int exclusiveMax) => inclusiveMin;
         public void Fill(Span<byte> buffer) => buffer.Clear();
-    }
-}
+    } // End the fixture scope for FixedRandomSource.
+} // End the fixture scope for DueckAcceptanceTrajectoryTests.

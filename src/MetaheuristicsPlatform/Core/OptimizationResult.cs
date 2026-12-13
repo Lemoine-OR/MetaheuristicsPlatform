@@ -1,5 +1,5 @@
-using MetaheuristicsPlatform.Classification;
-using MetaheuristicsPlatform.Stopping;
+using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
 namespace MetaheuristicsPlatform.Core;
 

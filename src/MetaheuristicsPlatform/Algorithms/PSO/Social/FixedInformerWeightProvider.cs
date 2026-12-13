@@ -13,10 +13,10 @@ public sealed class FixedInformerWeightProvider : IInformerWeightProvider
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public FixedInformerWeightProvider(
         Func<int, int, double> weight)
-    {
+    { // Establish the initial state of FixedInformerWeightProvider.
         _weight = weight ??
             throw new ArgumentNullException(nameof(weight));
-    }
+    } // Complete FixedInformerWeightProvider construction after its initialization steps.
 
     /// <summary>Writes weights for the selected informers into caller-supplied storage.</summary>
     /// <param name="particle">Index of the particle being processed.</param>

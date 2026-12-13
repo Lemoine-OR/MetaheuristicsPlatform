@@ -1,5 +1,5 @@
 using MetaheuristicsPlatform.Graphs;
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
 namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies;
 
@@ -14,7 +14,7 @@ public sealed class RingTopology : IPsoTopology
     /// <param name="includeSelf">Whether particles can appear in their own neighborhoods.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public RingTopology(int radius = 1, bool includeSelf = true)
-    {
+    { // Establish the initial state of RingTopology.
         if (radius <= 0)
         {
             throw new ArgumentOutOfRangeException(nameof(radius));
@@ -22,7 +22,7 @@ public sealed class RingTopology : IPsoTopology
 
         Radius = radius;
         IncludeSelf = includeSelf;
-    }
+    } // Complete RingTopology construction after its initialization steps.
 
     /// <summary>The number of neighbors reached in each direction along the ring.</summary>
     public int Radius { get; }
@@ -50,7 +50,7 @@ public sealed class RingTopology : IPsoTopology
         IRandomSource random)
     {
         ArgumentNullException.ThrowIfNull(context);
-        ArgumentNullException.ThrowIfNull(random);
+        ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         int n = context.SwarmSize;
         var builder = new UndirectedGraphBuilder(n);

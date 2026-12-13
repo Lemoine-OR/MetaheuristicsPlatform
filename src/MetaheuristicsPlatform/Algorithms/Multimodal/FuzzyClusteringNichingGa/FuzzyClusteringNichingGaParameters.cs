@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Parameters;
+using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
 namespace MetaheuristicsPlatform.Algorithms.Multimodal.FuzzyClusteringNichingGa;
 
@@ -27,7 +27,7 @@ public sealed class FuzzyClusteringNichingGaParameters : IMetaheuristicParameter
     public double Fuzziness { get; init; } = 2.0;
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
-    {
+    { // Check the preconditions handled by Validate.
         if (PopulationSize < 4)
             throw new ArgumentOutOfRangeException(nameof(PopulationSize));
         if (MaximumGenerations <= 0)
@@ -50,5 +50,5 @@ public sealed class FuzzyClusteringNichingGaParameters : IMetaheuristicParameter
             throw new ArgumentOutOfRangeException(nameof(ClusterCount));
         if (!double.IsFinite(Fuzziness) || Fuzziness <= 1.0)
             throw new ArgumentOutOfRangeException(nameof(Fuzziness));
-    }
+    } // Return normally once the applicable validation checks have passed.
 }

@@ -7,9 +7,9 @@ namespace MetaheuristicsPlatform.Evaluation.Instrumentation;
 public sealed class EvaluationLatencyHistogramSnapshot
 {
     internal EvaluationLatencyHistogramSnapshot(long[] buckets)
-    {
+    { // Establish the initial state of EvaluationLatencyHistogramSnapshot.
         Buckets = buckets;
-    }
+    } // Complete EvaluationLatencyHistogramSnapshot construction after its initialization steps.
 
     /// <summary>The observation counts indexed by latency bucket.</summary>
     public IReadOnlyList<long> Buckets { get; }

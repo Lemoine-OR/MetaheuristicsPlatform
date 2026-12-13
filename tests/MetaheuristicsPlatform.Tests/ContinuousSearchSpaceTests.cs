@@ -1,13 +1,13 @@
-using MetaheuristicsPlatform.Random;
-using MetaheuristicsPlatform.SearchSpaces.Continuous;
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
+using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class ContinuousSearchSpaceTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for ContinuousSearchSpaceTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void Sample_IsReproducibleAndInsideBounds()
-    {
+    { // Set up the input and exercise the contract under test.
         var space = new BoundedContinuousSearchSpace(
             new[] { -1.0, 10.0, 100.0 },
             new[] { 1.0, 20.0, 200.0 });
@@ -23,33 +23,33 @@ public sealed class ContinuousSearchSpaceTests
 
         Assert.Equal(first, second);
         Assert.True(space.Contains(first));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void Clamp_ClampsEveryCoordinate()
-    {
+    { // Set up the input and exercise the contract under test.
         var space = BoundedContinuousSearchSpace.Uniform(3, -5.0, 5.0);
         double[] point = { -10.0, 2.0, 8.0 };
 
         space.Clamp(point);
 
         Assert.Equal(new[] { -5.0, 2.0, 5.0 }, point);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void Contains_ReturnsFalseForWrongDimension()
-    {
+    { // Set up the input and exercise the contract under test.
         var space = BoundedContinuousSearchSpace.Uniform(3, -5.0, 5.0);
 
         Assert.False(space.Contains(new double[] { 0.0, 1.0 }));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void Constructor_RejectsInvalidBounds()
-    {
+    { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentException>(() =>
             new BoundedContinuousSearchSpace(
                 new[] { 0.0 },
                 new[] { 0.0 }));
-    }
-}
+    } // End the scenario after all assertions have been evaluated.
+} // End the fixture scope for ContinuousSearchSpaceTests.

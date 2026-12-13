@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Parameters;
+using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
 namespace MetaheuristicsPlatform.Algorithms.Multimodal.SpeciesBasedPso;
 
@@ -22,7 +22,7 @@ public sealed class SpeciesBasedPsoParameters : IMetaheuristicParameters
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
-    {
+    { // Check the preconditions handled by Validate.
         if (SwarmSize < 4)
             throw new ArgumentOutOfRangeException(nameof(SwarmSize));
         if (MaximumIterations <= 0)
@@ -38,5 +38,5 @@ public sealed class SpeciesBasedPsoParameters : IMetaheuristicParameters
         if (MaximumOptima <= 0)
             throw new ArgumentOutOfRangeException(nameof(MaximumOptima));
 
-    }
+    } // Return normally once the applicable validation checks have passed.
 }

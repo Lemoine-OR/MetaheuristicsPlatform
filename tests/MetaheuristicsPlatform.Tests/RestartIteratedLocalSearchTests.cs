@@ -1,15 +1,15 @@
-using MetaheuristicsPlatform.Algorithms.Neighborhood;
-using MetaheuristicsPlatform.Catalog;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Stopping;
+using MetaheuristicsPlatform.Algorithms.Neighborhood; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class RestartIteratedLocalSearchTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for RestartIteratedLocalSearchTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void MultiStartRetainsBestSolutionAcrossIndependentStarts()
-    {
+    { // Set up the input and exercise the contract under test.
         var generator = new SequenceGenerator(0, 4, 5);
         var optimizer = new MultiStartLocalSearchOptimizer<int>(
             generator,
@@ -18,19 +18,19 @@ public sealed class RestartIteratedLocalSearchTests
         OptimizationResult<int> result = optimizer.Optimize(
             new QuadraticProblem(5),
             new MultiStartLocalSearchParameters { MaximumStarts = 3 },
-            new ImmutableSolutionCloner<int>(),
+            new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
             new MaxEvaluationsStoppingCriterion(100),
-            cancellationToken: TestContext.Current.CancellationToken);
+            cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.Equal(5, result.BestSolution);
         Assert.Equal(0.0, result.BestFitness, 12);
         Assert.Equal("MaximumStarts", result.StopDecision.Criterion);
-        Assert.Equal(3, result.Statistics.Evaluations);
-    }
+        Assert.Equal(3, result.Statistics.Evaluations); // Check the exact objective-call budget consumed by this scenario.
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void IlsPerturbationCanEscapeInitialBasin()
-    {
+    { // Set up the input and exercise the contract under test.
         var optimizer = new IteratedLocalSearchOptimizer<int>(
             Initial(0),
             new TwoBasinLocalSearch(),
@@ -45,18 +45,18 @@ public sealed class RestartIteratedLocalSearchTests
                 MaximumIterations = 1,
                 Acceptance = NeighborhoodAcceptanceKind.ImprovingOnly
             },
-            new ImmutableSolutionCloner<int>(),
+            new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
             new MaxEvaluationsStoppingCriterion(100),
-            cancellationToken: TestContext.Current.CancellationToken);
+            cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.Equal(10, result.BestSolution);
         Assert.Equal(0.0, result.BestFitness, 12);
         Assert.Equal("MaximumIlsIterations", result.StopDecision.Criterion);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void IlsAlwaysAcceptanceNeverLosesBestSoFar()
-    {
+    { // Set up the input and exercise the contract under test.
         var optimizer = new IteratedLocalSearchOptimizer<int>(
             Initial(10),
             new IdentityLocalSearch(),
@@ -71,33 +71,33 @@ public sealed class RestartIteratedLocalSearchTests
                 MaximumIterations = 1,
                 Acceptance = NeighborhoodAcceptanceKind.Always
             },
-            new ImmutableSolutionCloner<int>(),
+            new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
             new MaxEvaluationsStoppingCriterion(100),
-            cancellationToken: TestContext.Current.CancellationToken);
+            cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.Equal(10, result.BestSolution);
         Assert.Equal(0.0, result.BestFitness, 12);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void RestartAndIlsParametersRejectInvalidValues()
-    {
-        Assert.Throws<ArgumentOutOfRangeException>(() =>
+    { // Set up the input and exercise the contract under test.
+        Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new MultiStartLocalSearchParameters { MaximumStarts = 0 }.Validate());
 
-        Assert.Throws<ArgumentOutOfRangeException>(() =>
+        Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new IteratedLocalSearchParameters { MaximumIterations = 0 }.Validate());
 
-        Assert.Throws<ArgumentOutOfRangeException>(() =>
+        Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new IteratedLocalSearchParameters
             {
                 Acceptance = (NeighborhoodAcceptanceKind)999
             }.Validate());
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void CatalogContainsRestartAndIlsStableIds()
-    {
+    { // Set up the input and exercise the contract under test.
         string[] ids =
         [
             "multi-start-local-search",
@@ -105,27 +105,27 @@ public sealed class RestartIteratedLocalSearchTests
         ];
 
         foreach (string id in ids)
-        {
+        { // Handle the current id from the input sequence.
             MetaheuristicCatalogEntry entry = MetaheuristicCatalog.GetRequired(id);
             Assert.Equal(id, entry.Id);
             Assert.True(entry.RequiresComposition);
-        }
-    }
+        } // Finish the current id before advancing the sequence.
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void PublicAlgorithmIdsExposeRestartAndIls()
-    {
+    { // Set up the input and exercise the contract under test.
         Assert.Equal(
             "multi-start-local-search",
             MetaheuristicAlgorithmIds.MultiStartLocalSearch);
         Assert.Equal(
             "iterated-local-search-lourenco-martin-stutzle",
             MetaheuristicAlgorithmIds.IteratedLocalSearch);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void IlsDescriptorCarriesCanonicalScientificReference()
-    {
+    { // Set up the input and exercise the contract under test.
         var optimizer = new IteratedLocalSearchOptimizer<int>(
             Initial(0),
             new IdentityLocalSearch(),
@@ -134,32 +134,32 @@ public sealed class RestartIteratedLocalSearchTests
                     solution++));
 
         Assert.Contains(
-            optimizer.Descriptor.References,
+            optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference => reference.Doi == "10.1007/0-306-48056-5_11");
-    }
+    } // End the scenario after all assertions have been evaluated.
 
     private static INeighborhoodSearchInitialSolutionGenerator<int> Initial(int value) =>
         new DelegateNeighborhoodSearchInitialSolutionGenerator<int>((_, _) => value);
 
     private sealed class SequenceGenerator : INeighborhoodSearchInitialSolutionGenerator<int>
-    {
+    { // Keep scenario setup and checks for SequenceGenerator together.
         private readonly int[] _values;
         private int _index;
 
         public SequenceGenerator(params int[] values) => _values = values;
 
         public int Create(
-            IOptimizationProblem<int> problem,
+            IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             MetaheuristicsPlatform.Random.IRandomSource random)
-        {
+        { // Assemble the fixture supplied by Create.
             int index = Math.Min(_index, _values.Length - 1);
             _index++;
             return _values[index];
-        }
-    }
+        } // Keep fixture construction outside the assertions so the test can focus on the outcome.
+    } // End the fixture scope for SequenceGenerator.
 
     private sealed class IdentityLocalSearch : ILocalSearchProcedure<int>
-    {
+    { // Keep scenario setup and checks for IdentityLocalSearch together.
         public LocalSearchProcedureResult Improve(
             ref int solution,
             double currentFitness,
@@ -171,10 +171,10 @@ public sealed class RestartIteratedLocalSearchTests
                 acceptedMoves: 0,
                 localOptimum: true,
                 StoppingDecision.Continue("LocalOptimum"));
-    }
+    } // End the fixture scope for IdentityLocalSearch.
 
     private sealed class TwoBasinLocalSearch : ILocalSearchProcedure<int>
-    {
+    { // Keep scenario setup and checks for TwoBasinLocalSearch together.
         public LocalSearchProcedureResult Improve(
             ref int solution,
             double currentFitness,
@@ -200,10 +200,10 @@ public sealed class RestartIteratedLocalSearchTests
                 localOptimum: true,
                 StoppingDecision.Continue("LocalOptimum"));
         }
-    }
+    } // End the fixture scope for TwoBasinLocalSearch.
 
     private sealed class QuadraticProblem : IOptimizationProblem<int>
-    {
+    { // Keep scenario setup and checks for QuadraticProblem together.
         private readonly int _target;
 
         public QuadraticProblem(int target) => _target = target;
@@ -212,5 +212,5 @@ public sealed class RestartIteratedLocalSearchTests
 
         public double Evaluate(int solution) =>
             (solution - _target) * (double)(solution - _target);
-    }
-}
+    } // End the fixture scope for QuadraticProblem.
+} // End the fixture scope for RestartIteratedLocalSearchTests.

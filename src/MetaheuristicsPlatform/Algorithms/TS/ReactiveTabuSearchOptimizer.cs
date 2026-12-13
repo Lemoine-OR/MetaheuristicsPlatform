@@ -1,8 +1,8 @@
-using MetaheuristicsPlatform.Callbacks;
-using MetaheuristicsPlatform.Classification;
-using MetaheuristicsPlatform.Core;
+using MetaheuristicsPlatform.Callbacks; // Use the shared hooks for recording optimization progress.
+using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Neighborhoods;
-using MetaheuristicsPlatform.Stopping;
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 using MetaheuristicsPlatform.Trajectory.Moves;
 
 namespace MetaheuristicsPlatform.Algorithms.TS;
@@ -77,7 +77,7 @@ public sealed class ReactiveTabuSearchOptimizer<
         IMoveObjectiveDeltaEvaluator<TSolution, TMove>? deltaEvaluator = null,
         IMoveApplicability<TSolution, TMove>? moveApplicability = null,
         Func<int, ITabuMemory<TAttribute>>? memoryFactory = null)
-    {
+    { // Establish the initial state of ReactiveTabuSearchOptimizer.
         _initialSolutionGenerator = initialSolutionGenerator ??
             throw new ArgumentNullException(nameof(initialSolutionGenerator));
         _neighborhood = neighborhood ??
@@ -92,7 +92,7 @@ public sealed class ReactiveTabuSearchOptimizer<
         _moveApplicability = moveApplicability;
         _memoryFactory = memoryFactory ??
             (static capacity => new ExpirationTabuMemory<TAttribute>(capacity));
-    }
+    } // Complete ReactiveTabuSearchOptimizer construction after its initialization steps.
 
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
@@ -117,7 +117,7 @@ public sealed class ReactiveTabuSearchOptimizer<
                 SearchSpaceKind.Permutation |
                 SearchSpaceKind.Combinatorial |
                 SearchSpaceKind.Mixed,
-            IsStochastic = true,
+            IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References =
                 new[]
                 {
@@ -146,17 +146,17 @@ public sealed class ReactiveTabuSearchOptimizer<
         IOptimizationProblem<TSolution> problem,
         ReactiveTabuSearchParameters parameters,
         ISolutionCloner<TSolution> solutionCloner,
-        IStoppingCriterion stoppingCriterion,
-        OptimizationOptions? options = null,
+        IStoppingCriterion stoppingCriterion, // Receive the policy that decides when to stop at a checkpoint.
+        OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         IOptimizationCallback<TSolution>? callback = null,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {
-        ArgumentNullException.ThrowIfNull(problem);
-        ArgumentNullException.ThrowIfNull(parameters);
-        ArgumentNullException.ThrowIfNull(solutionCloner);
-        ArgumentNullException.ThrowIfNull(stoppingCriterion);
+        ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
+        ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
+        ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
+        ArgumentNullException.ThrowIfNull(stoppingCriterion); // Require the policy that controls termination at search checkpoints.
 
-        parameters.Validate();
+        parameters.Validate(); // Reject inconsistent search settings before using them.
 
         var context = new OptimizationContext<TSolution>(
             Descriptor,
@@ -278,14 +278,14 @@ public sealed class ReactiveTabuSearchOptimizer<
         StoppingDecision stop =
             context.EvaluateStopping(state);
 
-        if (stop.ShouldStop)
+        if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
         {
-            return context.Complete(stop, state);
+            return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
         }
 
         while (true)
         {
-            cancellationToken.ThrowIfCancellationRequested();
+            cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             long iteration =
                 context.State.Iteration + 1;
@@ -350,7 +350,7 @@ public sealed class ReactiveTabuSearchOptimizer<
                         diversificationMovesRemaining,
                         iterationsSinceBestImprovement);
 
-                    return context.Complete(
+                    return context.Complete( // Finalize the run using the stop decision and state supplied below.
                         StoppingDecision.Stop(
                             "NeighborhoodExhausted",
                             "The diversification neighborhood contained no applicable move."),
@@ -389,9 +389,9 @@ public sealed class ReactiveTabuSearchOptimizer<
                 stop =
                     context.EvaluateStopping(state);
 
-                if (stop.ShouldStop)
+                if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
                 {
-                    return context.Complete(stop, state);
+                    return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
                 }
 
                 continue;
@@ -414,7 +414,7 @@ public sealed class ReactiveTabuSearchOptimizer<
 
             while (enumerator.MoveNext(out TMove move))
             {
-                cancellationToken.ThrowIfCancellationRequested();
+                cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
                 movesExamined++;
 
                 if (_moveApplicability is not null &&
@@ -476,7 +476,7 @@ public sealed class ReactiveTabuSearchOptimizer<
                     deltaEvaluations++;
                 }
                 else
-                {
+                { // Handle the complementary case after the preceding condition failed.
                     fullEvaluations++;
                 }
 
@@ -514,9 +514,9 @@ public sealed class ReactiveTabuSearchOptimizer<
                 stop =
                     context.EvaluateStopping(state);
 
-                if (stop.ShouldStop)
+                if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
                 {
-                    return context.Complete(stop, state);
+                    return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
                 }
 
                 if (isTabu &&
@@ -619,7 +619,7 @@ public sealed class ReactiveTabuSearchOptimizer<
                         ? "The enumerated neighborhood contained no applicable move."
                         : "Every applicable move was tabu and no aspiration criterion released a candidate.";
 
-                return context.Complete(
+                return context.Complete( // Finalize the run using the stop decision and state supplied below.
                     StoppingDecision.Stop(
                         code,
                         message),
@@ -663,7 +663,7 @@ public sealed class ReactiveTabuSearchOptimizer<
                 iterationsSinceBestImprovement = 0;
             }
             else
-            {
+            { // Handle the complementary case after the preceding condition failed.
                 iterationsSinceBestImprovement++;
             }
 
@@ -754,9 +754,9 @@ public sealed class ReactiveTabuSearchOptimizer<
             stop =
                 context.EvaluateStopping(state);
 
-            if (stop.ShouldStop)
+            if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
             {
-                return context.Complete(
+                return context.Complete( // Finalize the run using the stop decision and state supplied below.
                     stop,
                     state);
             }
@@ -803,7 +803,7 @@ public sealed class ReactiveTabuSearchOptimizer<
 
         while (enumerator.MoveNext(out TMove move))
         {
-            cancellationToken.ThrowIfCancellationRequested();
+            cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
             movesExamined++;
 
             if (_moveApplicability is not null &&
@@ -856,7 +856,7 @@ public sealed class ReactiveTabuSearchOptimizer<
                 in selectedMove);
         }
         else
-        {
+        { // Handle the complementary case after the preceding condition failed.
             _moveOperator.Apply(
                 ref solution,
                 in selectedMove);
@@ -889,7 +889,7 @@ public sealed class ReactiveTabuSearchOptimizer<
             iterationsSinceBestImprovement = 0;
         }
         else
-        {
+        { // Handle the complementary case after the preceding condition failed.
             iterationsSinceBestImprovement++;
         }
 
@@ -1051,12 +1051,12 @@ public sealed class ReactiveTabuSearchOptimizer<
             return problem.Evaluate(solution);
         }
         finally
-        {
+        { // Enter the cleanup path on both normal and exceptional exit.
             _moveOperator.Undo(
                 ref solution,
                 in move,
                 in undo);
-        }
+        } // Complete cleanup before control leaves the protected operation.
     }
 
     private ITabuMemory<TAttribute> CreateMemory(

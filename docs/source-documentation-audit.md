@@ -25,12 +25,12 @@ Run `pwsh -NoProfile -File tools/Measure-SourceLineComments.ps1` from the reposi
 
 | Source group | Files measured | Code lines | With an inline comment |
 | --- | ---: | ---: | ---: |
-| Library C# | 809 | 66,672 | 4,053 |
-| Test C# | 224 | 30,341 | 40 |
-| Benchmark C# | 145 | 10,418 | 21 |
+| Library C# | 809 | 66,672 | 8,214 |
+| Test C# | 224 | 30,341 | 7,406 |
+| Benchmark C# | 145 | 10,418 | 1,888 |
 | Tool C# | 2 | 149 | 0 |
-| PowerShell | 196 | 19,470 | 63 |
-| **Total** | **1,376** | **127,050** | **4,177** |
+| PowerShell | 196 | 19,470 | 2,881 |
+| **Total** | **1,376** | **127,050** | **20,389** |
 
 ### Cross-cutting contracts
 
@@ -72,6 +72,10 @@ This batch resolves 611 CS1591 diagnostics across 168 library files without addi
 
 This batch documents the remaining 265 compiler-reported declarations in 119 library files. It covers differential evolution buffers and sampling, particle swarm policies, tabu feedback, evaluation instrumentation, hybrid search, and reproducibility. Seven files have complete same-line English comments, adding 95 annotated code lines. A temporary undocumented public type verified that the default library build fails with CS1591. The probe was removed after the check.
 
+### Source, test, benchmark, and script line comments
+
+This batch adds 16,212 English inline comments in 1,044 files. It explains shared optimization contracts, validation and cancellation checkpoints, reproducible test and benchmark setup, and the inputs and checks used by the documentation scripts. Five matched multiobjective fixtures now have an English comment on every code line, including their objective equations and pairwise dominance assertions. C# and PowerShell coverage is 20,389 of 127,050 physical code lines. The remaining 106,661 lines lack a same-line comment under this measure. GitHub Actions workflows are tracked separately.
+
 ## Source equivalence
 
 From the repository root, run `dotnet run --project tools/VerifySourceSyntax -- 6357e30010febf3eefc3f799f1b3d519c46d6c83`. This compares tracked library, test, and benchmark C# trees with Roslyn, ignoring comments and whitespace. It checks preprocessor directives and disabled source text separately. The check does not measure throughput, allocations, or scheduling, and does not compare caller-line metadata, PDBs, or generated version metadata. PowerShell and build configuration also fall outside this C# check.
@@ -82,7 +86,7 @@ The Release solution build succeeded with zero errors and zero warnings. All 887
 
 ## Remaining work
 
-This draft adds English documentation to 697 library C# files and three test files. It records the Metropolis probability and its effective-temperature notation against the primary publications (Metropolis et al., DOI 10.1063/1.1699114, and Kirkpatrick et al., DOI 10.1126/science.220.4598.671). Every code line in the geometric and linear cooling schedules, the delegate initializer adapter, the cooling and initialization interfaces, the temperature calibration helper, and the cooling metadata descriptor has an English comment. The same line-by-line pass now covers the annealing state, cooling context and kind, statistical cooling marker and accumulator, and shared trajectory step result, quality, and counters. The two sets account for 398 source lines across 15 files. Repository-wide line coverage, detailed API contract review, test and script intent, and the literature and implementation review for the catalog remain open.
+This draft adds English documentation to 753 library C# files and selected test, benchmark, and PowerShell files. It records the Metropolis probability and its effective-temperature notation against the primary publications (Metropolis et al., DOI 10.1063/1.1699114, and Kirkpatrick et al., DOI 10.1126/science.220.4598.671). Every code line in the geometric and linear cooling schedules, the delegate initializer adapter, the cooling and initialization interfaces, the temperature calibration helper, and the cooling metadata descriptor has an English comment. The same line-by-line pass now covers the annealing state, cooling context and kind, statistical cooling marker and accumulator, and shared trajectory step result, quality, and counters. The two sets account for 398 source lines across 15 files. Repository-wide line coverage, detailed API contract review, test and script intent, and the literature and implementation review for the catalog remain open.
 
 ### Public options, callbacks, and algorithm state
 

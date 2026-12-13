@@ -1,12 +1,12 @@
 using MetaheuristicsPlatform.ReferenceGrade;
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class ScientificProvenanceRecordTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for ScientificProvenanceRecordTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void Fingerprint_IsDeterministic_AndSensitiveToBoundary()
-    {
+    { // Set up the input and exercise the contract under test.
         var first = new ScientificProvenanceRecord(
             "algorithm-id",
             "0.166.0",
@@ -19,5 +19,5 @@ public sealed class ScientificProvenanceRecordTests
         Assert.Equal(first.ComputeFingerprint(), second.ComputeFingerprint());
         Assert.NotEqual(first.ComputeFingerprint(), changed.ComputeFingerprint());
         Assert.Equal(64, first.ComputeFingerprint().Length);
-    }
-}
+    } // End the scenario after all assertions have been evaluated.
+} // End the fixture scope for ScientificProvenanceRecordTests.

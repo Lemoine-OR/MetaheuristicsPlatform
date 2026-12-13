@@ -12,12 +12,12 @@ public sealed class DelegateSolutionEvaluator<TSolution> :
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public DelegateSolutionEvaluator(
         SolutionEvaluatorDelegate<TSolution> evaluate)
-    {
+    { // Establish the initial state of DelegateSolutionEvaluator.
         _evaluate =
             evaluate ??
             throw new ArgumentNullException(
                 nameof(evaluate));
-    }
+    } // Complete DelegateSolutionEvaluator construction after its initialization steps.
 
     /// <summary>Obtains the objective value for one decoded solution.</summary>
     /// <param name="solution">Problem solution to evaluate.</param>

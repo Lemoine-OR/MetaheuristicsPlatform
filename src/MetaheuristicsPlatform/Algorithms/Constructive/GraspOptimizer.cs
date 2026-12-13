@@ -1,8 +1,8 @@
 using MetaheuristicsPlatform.Algorithms.Neighborhood;
-using MetaheuristicsPlatform.Callbacks;
-using MetaheuristicsPlatform.Classification;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Stopping;
+using MetaheuristicsPlatform.Callbacks; // Use the shared hooks for recording optimization progress.
+using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
 namespace MetaheuristicsPlatform.Algorithms.Constructive;
 
@@ -21,12 +21,12 @@ public sealed class GraspOptimizer<TSolution> :
     public GraspOptimizer(
         IGraspConstructionProcedure<TSolution> construction,
         ILocalSearchProcedure<TSolution> localSearch)
-    {
+    { // Establish the initial state of GraspOptimizer.
         _construction =
             construction ?? throw new ArgumentNullException(nameof(construction));
         _localSearch =
             localSearch ?? throw new ArgumentNullException(nameof(localSearch));
-    }
+    } // Complete GraspOptimizer construction after its initialization steps.
 
     /// <inheritdoc />
     public MetaheuristicDescriptor Descriptor { get; } = new()
@@ -48,7 +48,7 @@ public sealed class GraspOptimizer<TSolution> :
             SearchSpaceKind.Combinatorial |
             SearchSpaceKind.Mixed |
             SearchSpaceKind.Continuous,
-        IsStochastic = true,
+        IsStochastic = true, // Indicate that the algorithm consumes a random stream.
         References =
         [
             GraspReferences.FeoResende1989,
@@ -64,17 +64,17 @@ public sealed class GraspOptimizer<TSolution> :
         IOptimizationProblem<TSolution> problem,
         GraspParameters parameters,
         ISolutionCloner<TSolution> solutionCloner,
-        IStoppingCriterion stoppingCriterion,
-        OptimizationOptions? options = null,
+        IStoppingCriterion stoppingCriterion, // Receive the policy that decides when to stop at a checkpoint.
+        OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         IOptimizationCallback<TSolution>? callback = null,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {
-        ArgumentNullException.ThrowIfNull(problem);
-        ArgumentNullException.ThrowIfNull(parameters);
-        ArgumentNullException.ThrowIfNull(solutionCloner);
-        ArgumentNullException.ThrowIfNull(stoppingCriterion);
+        ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
+        ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
+        ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
+        ArgumentNullException.ThrowIfNull(stoppingCriterion); // Require the policy that controls termination at search checkpoints.
 
-        parameters.Validate();
+        parameters.Validate(); // Reject inconsistent search settings before using them.
 
         var context = new OptimizationContext<TSolution>(
             Descriptor,
@@ -102,7 +102,7 @@ public sealed class GraspOptimizer<TSolution> :
              outerIteration <= parameters.MaximumIterations;
              outerIteration++)
         {
-            cancellationToken.ThrowIfCancellationRequested();
+            cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             GraspConstructionResult<TSolution> constructionResult =
                 _construction.Construct(
@@ -135,9 +135,9 @@ public sealed class GraspOptimizer<TSolution> :
             StoppingDecision stop =
                 context.EvaluateStopping(state);
 
-            if (stop.ShouldStop)
+            if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
             {
-                return context.Complete(stop, state);
+                return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
             }
 
             LocalSearchProcedureResult localResult =
@@ -160,7 +160,7 @@ public sealed class GraspOptimizer<TSolution> :
 
             if (localResult.StoppingDecision.ShouldStop)
             {
-                return context.Complete(
+                return context.Complete( // Finalize the run using the stop decision and state supplied below.
                     localResult.StoppingDecision,
                     state);
             }
@@ -172,13 +172,13 @@ public sealed class GraspOptimizer<TSolution> :
             stop =
                 context.EvaluateStopping(state);
 
-            if (stop.ShouldStop)
+            if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
             {
-                return context.Complete(stop, state);
+                return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
             }
         }
 
-        return context.Complete(
+        return context.Complete( // Finalize the run using the stop decision and state supplied below.
             StoppingDecision.Stop(
                 "MaximumGraspIterations",
                 "The configured GRASP outer-iteration limit was reached."),

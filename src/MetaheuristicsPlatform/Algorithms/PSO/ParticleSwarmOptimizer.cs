@@ -3,14 +3,14 @@ using MetaheuristicsPlatform.Algorithms.PSO.Execution;
 using MetaheuristicsPlatform.Algorithms.PSO.Social;
 using MetaheuristicsPlatform.Algorithms.PSO.State;
 using MetaheuristicsPlatform.Algorithms.PSO.Topologies;
-using MetaheuristicsPlatform.Callbacks;
-using MetaheuristicsPlatform.Classification;
-using MetaheuristicsPlatform.Core;
+using MetaheuristicsPlatform.Callbacks; // Use the shared hooks for recording optimization progress.
+using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Execution;
-using MetaheuristicsPlatform.Parameters;
-using MetaheuristicsPlatform.Random;
-using MetaheuristicsPlatform.SearchSpaces.Continuous;
-using MetaheuristicsPlatform.Stopping;
+using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
+using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
 namespace MetaheuristicsPlatform.Algorithms.PSO;
 
@@ -36,7 +36,7 @@ public sealed class ParticleSwarmOptimizer :
                 MetaheuristicMechanism.Adaptive,
             SearchSpaces =
                 SearchSpaceKind.Continuous,
-            IsStochastic = true,
+            IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References = new[]
             {
                 PsoSocialReferences.KennedyEberhart1995,
@@ -63,17 +63,17 @@ public sealed class ParticleSwarmOptimizer :
         IOptimizationProblem<double[]> problem,
         PsoParameters parameters,
         ISolutionCloner<double[]> solutionCloner,
-        IStoppingCriterion stoppingCriterion,
-        OptimizationOptions? options = null,
+        IStoppingCriterion stoppingCriterion, // Receive the policy that decides when to stop at a checkpoint.
+        OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         IOptimizationCallback<double[]>? callback = null,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {
-        ArgumentNullException.ThrowIfNull(problem);
-        ArgumentNullException.ThrowIfNull(parameters);
-        ArgumentNullException.ThrowIfNull(solutionCloner);
-        ArgumentNullException.ThrowIfNull(stoppingCriterion);
+        ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
+        ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
+        ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
+        ArgumentNullException.ThrowIfNull(stoppingCriterion); // Require the policy that controls termination at search checkpoints.
 
-        parameters.Validate();
+        parameters.Validate(); // Reject inconsistent search settings before using them.
 
         if (problem is not
             ISpanContinuousOptimizationProblem continuousProblem)
@@ -168,9 +168,9 @@ public sealed class ParticleSwarmOptimizer :
             context.EvaluateStopping(
                 algorithmState);
 
-        if (stop.ShouldStop)
+        if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
         {
-            return context.Complete(
+            return context.Complete( // Finalize the run using the stop decision and state supplied below.
                 stop,
                 algorithmState);
         }
@@ -180,7 +180,7 @@ public sealed class ParticleSwarmOptimizer :
 
         while (true)
         {
-            cancellationToken.ThrowIfCancellationRequested();
+            cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             bool implicitFullyConnectedCanonical =
                 parameters.Topology is FullyConnectedTopology &&
@@ -200,7 +200,7 @@ public sealed class ParticleSwarmOptimizer :
                         problem.Sense);
             }
             else
-            {
+            { // Handle the complementary case after the preceding condition failed.
                 EnsureGraph(
                     graphHolder,
                     parameters.Topology,
@@ -271,9 +271,9 @@ public sealed class ParticleSwarmOptimizer :
                 context.EvaluateStopping(
                     algorithmState);
 
-            if (stop.ShouldStop)
+            if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
             {
-                return context.Complete(
+                return context.Complete( // Finalize the run using the stop decision and state supplied below.
                     stop,
                     algorithmState);
             }
@@ -512,7 +512,7 @@ public sealed class ParticleSwarmOptimizer :
                     fitness);
             }
             else
-            {
+            { // Handle the complementary case after the preceding condition failed.
                 context.RegisterExternalEvaluation(
                     fitness);
             }

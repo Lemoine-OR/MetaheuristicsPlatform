@@ -1,23 +1,23 @@
-using MetaheuristicsPlatform.Algorithms.Multimodal.BiobjectiveMultimodalEa;
-using MetaheuristicsPlatform.Catalog;
-using MetaheuristicsPlatform.Core;
+using MetaheuristicsPlatform.Algorithms.Multimodal.BiobjectiveMultimodalEa; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Multimodal;
-using MetaheuristicsPlatform.SearchSpaces.Continuous;
+using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class BiobjectiveMultimodalEaOptimizerTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for BiobjectiveMultimodalEaOptimizerTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void Optimize_ReturnsDistinctOptima_AndFactoryCreatesCanonicalType()
-    {
+    { // Set up the input and exercise the contract under test.
         ContinuousMultimodalOptimizationProblem problem =
             new(
                 BoundedContinuousSearchSpace.Uniform(
                     2,
                     -1.0,
                     1.0),
-                OptimizationSense.Minimize,
+                OptimizationSense.Minimize, // Treat lower objective values as preferable.
                 static x =>
                     Math.Sin(3.0 * Math.PI * x[0]) *
                     Math.Sin(3.0 * Math.PI * x[0]) +
@@ -25,17 +25,17 @@ public sealed class BiobjectiveMultimodalEaOptimizerTests
                     Math.Sin(3.0 * Math.PI * x[1]));
 
         MultimodalOptimizationResult result =
-            new BiobjectiveMultimodalEaOptimizer().Optimize(
+            new BiobjectiveMultimodalEaOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 problem,
-                new BiobjectiveMultimodalEaParameters { MaximumGenerations = 4, PopulationSize = 24 },
+                new BiobjectiveMultimodalEaParameters { MaximumGenerations = 4, PopulationSize = 24 }, // Bound the search effort so the fixture exercises a small, known run.
                 new OptimizationOptions
                 {
                     Seed = 55667788UL
                 },
-                cancellationToken: TestContext.Current.CancellationToken);
+                cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.NotEmpty(result.Optima);
-        Assert.True(result.Evaluations > 0);
+        Assert.True(result.Evaluations > 0); // Check that the run performed objective evaluations.
         Assert.All(
             result.Optima,
             point => Assert.True(double.IsFinite(point.Objective)));
@@ -50,7 +50,7 @@ public sealed class BiobjectiveMultimodalEaOptimizerTests
                 MultimodalDistance(
                     result.Optima[i].Solution,
                     result.Optima[j].Solution) > 0.0);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
     private static double MultimodalDistance(
         IReadOnlyList<double> first,
@@ -66,4 +66,4 @@ public sealed class BiobjectiveMultimodalEaOptimizerTests
 
         return Math.Sqrt(sum);
     }
-}
+} // End the fixture scope for BiobjectiveMultimodalEaOptimizerTests.

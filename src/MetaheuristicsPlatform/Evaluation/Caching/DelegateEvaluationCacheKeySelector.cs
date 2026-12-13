@@ -14,12 +14,12 @@ public sealed class DelegateEvaluationCacheKeySelector<TCandidate, TKey> :
     /// <exception cref="ArgumentNullException">The selector is null.</exception>
     public DelegateEvaluationCacheKeySelector(
         Func<TCandidate, TKey> selector)
-    {
+    { // Establish the initial state of DelegateEvaluationCacheKeySelector.
         _selector =
             selector ??
             throw new ArgumentNullException(
                 nameof(selector));
-    }
+    } // Complete DelegateEvaluationCacheKeySelector construction after its initialization steps.
 
     /// <summary>Invokes the configured key function.</summary>
     /// <param name="candidate">Candidate passed to the function.</param>

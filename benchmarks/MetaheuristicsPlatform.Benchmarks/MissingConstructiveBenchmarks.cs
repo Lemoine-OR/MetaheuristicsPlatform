@@ -1,21 +1,21 @@
 using System.Numerics;
-using BenchmarkDotNet.Attributes;
-using MetaheuristicsPlatform.Algorithms.Constructive;
-using MetaheuristicsPlatform.Algorithms.IteratedGreedy;
-using MetaheuristicsPlatform.Algorithms.Neighborhood;
-using MetaheuristicsPlatform.Algorithms.ScatterSearch;
-using MetaheuristicsPlatform.Core;
+using BenchmarkDotNet.Attributes; // Expose benchmark lifecycle and measurement metadata to the runner.
+using MetaheuristicsPlatform.Algorithms.Constructive; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Algorithms.IteratedGreedy; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Algorithms.Neighborhood; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Algorithms.ScatterSearch; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Neighborhoods;
-using MetaheuristicsPlatform.Random;
-using MetaheuristicsPlatform.Stopping;
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 using MetaheuristicsPlatform.Trajectory.Moves;
 
-namespace MetaheuristicsPlatform.Benchmarks;
+namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate from the library's API.
 
 /// <summary>End-to-end constructive and population searches on a fixed weighted subset problem.</summary>
-[MemoryDiagnoser]
+[MemoryDiagnoser] // Record allocations alongside elapsed time to characterize the workload.
 public class MissingConstructiveBenchmarks
-{
+{ // Keep scenario setup and checks for MissingConstructiveBenchmarks together.
     private const int ItemCount = 16;
     private const int SelectionSize = 8;
     private const int ItemMask = (1 << ItemCount) - 1;
@@ -177,7 +177,7 @@ public class MissingConstructiveBenchmarks
         subset = GreedyComplete(subset);
 
     private sealed class SubsetProblem : IOptimizationProblem<int>
-    {
+    { // Keep scenario setup and checks for SubsetProblem together.
         public OptimizationSense Sense => OptimizationSense.Minimize;
 
         public double Evaluate(int subset)
@@ -203,10 +203,10 @@ public class MissingConstructiveBenchmarks
 
             return cost;
         }
-    }
+    } // End the fixture scope for SubsetProblem.
 
     private sealed class SubsetConstruction : IGraspConstructionModel<int, int, BitEnumerator>
-    {
+    { // Keep scenario setup and checks for SubsetConstruction together.
         public GraspGreedyScoreSense GreedyScoreSense => GraspGreedyScoreSense.Minimize;
 
         public int CreateInitialSolution(IOptimizationProblem<int> problem, IRandomSource random) => 0;
@@ -222,10 +222,10 @@ public class MissingConstructiveBenchmarks
 
         public void ApplyCandidate(ref int solution, in int candidate, IOptimizationProblem<int> problem) =>
             solution |= candidate;
-    }
+    } // End the fixture scope for SubsetConstruction.
 
     private struct BitEnumerator(int available) : IGraspCandidateEnumerator<int>
-    {
+    { // Keep scenario setup and checks for BitEnumerator together.
         private int _available = available;
 
         public bool MoveNext(out int bit)
@@ -234,10 +234,10 @@ public class MissingConstructiveBenchmarks
             _available ^= bit;
             return bit != 0;
         }
-    }
+    } // End the fixture scope for BitEnumerator.
 
     private struct ExchangeEnumerator(int removals, int additions) : INeighborhoodEnumerator<int>
-    {
+    { // Keep scenario setup and checks for ExchangeEnumerator together.
         private BitEnumerator _removals = new(removals);
         private BitEnumerator _additions;
         private int _removed;
@@ -259,13 +259,13 @@ public class MissingConstructiveBenchmarks
             move = _removed | added;
             return true;
         }
-    }
+    } // End the fixture scope for ExchangeEnumerator.
 
     private sealed class ExchangeNeighborhood :
         IEnumeratedNeighborhood<int, int, ExchangeEnumerator>,
         IPathRelinkingNeighborhood<int, int, ExchangeEnumerator>,
         IPathRelinkingDistance<int>
-    {
+    { // Keep scenario setup and checks for ExchangeNeighborhood together.
         public ExchangeEnumerator GetEnumerator(in int solution) =>
             new(solution, ItemMask ^ solution);
 
@@ -274,14 +274,14 @@ public class MissingConstructiveBenchmarks
 
         public int GetDistance(in int first, in int second, IOptimizationProblem<int> problem) =>
             Hamming(first, second);
-    }
+    } // End the fixture scope for ExchangeNeighborhood.
 
     private sealed class ExchangeOperator : IReversibleMoveOperator<int, int, int>
-    {
+    { // Keep scenario setup and checks for ExchangeOperator together.
         public int CaptureUndo(in int solution, in int move) => solution;
 
         public void Apply(ref int solution, in int move) => solution ^= move;
 
         public void Undo(ref int solution, in int move, in int undo) => solution = undo;
-    }
-}
+    } // End the fixture scope for ExchangeOperator.
+} // End the fixture scope for MissingConstructiveBenchmarks.

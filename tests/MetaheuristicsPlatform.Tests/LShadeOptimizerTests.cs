@@ -1,17 +1,17 @@
-using MetaheuristicsPlatform.Algorithms.DE.Adaptive;
-using MetaheuristicsPlatform.Algorithms.DE.Execution;
-using MetaheuristicsPlatform.Core;
+using MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Algorithms.DE.Execution; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Execution;
-using MetaheuristicsPlatform.SearchSpaces.Continuous;
-using MetaheuristicsPlatform.Stopping;
+using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class LShadeOptimizerTests
-{
-    [Fact]
-    public void SameSeedProducesSameResult()
-    {
+{ // Keep scenario setup and checks for LShadeOptimizerTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
+    public void SameSeedProducesSameResult() // Exercise reproducibility when both runs use the same seed.
+    { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> first =
             Run(
                 seed: 20260814UL,
@@ -31,11 +31,11 @@ public sealed class LShadeOptimizerTests
         Assert.Equal(
             first.BestSolution,
             second.BestSolution);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void SequentialAndParallelAreDeterministicallyEquivalent()
-    {
+    { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> sequential =
             Run(
                 seed: 987654321UL,
@@ -55,11 +55,11 @@ public sealed class LShadeOptimizerTests
         Assert.Equal(
             sequential.BestSolution,
             parallel.BestSolution);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void LShadeImprovesSphereInDeterministicRun()
-    {
+    { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result =
             new LShadeOptimizer()
                 .Optimize(
@@ -81,24 +81,24 @@ public sealed class LShadeOptimizerTests
                                     EvaluationExecutionMode.Sequential
                             }
                     },
-                    new ArraySolutionCloner<double>(),
+                    new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                     new MaxIterationsStoppingCriterion(50),
                     new OptimizationOptions
                     {
                         Seed = 20260814UL
                     },
-                    cancellationToken:
-                        TestContext.Current.CancellationToken);
+                    cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
+                        TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         Assert.True(
             result.BestFitness < 1.0,
             $"Expected L-SHADE to make substantial progress on Sphere; " +
             $"final={result.BestFitness:R}.");
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void DescriptorContainsCanonicalReferenceAndVariablePopulationModel()
-    {
+    { // Set up the input and exercise the contract under test.
         var descriptor =
             new LShadeOptimizer()
                 .Descriptor;
@@ -116,7 +116,7 @@ public sealed class LShadeOptimizerTests
             reference =>
                 reference.Doi ==
                 "10.1109/CEC.2014.6900380");
-    }
+    } // End the scenario after all assertions have been evaluated.
 
     private static OptimizationResult<double[]> Run(
         ulong seed,
@@ -143,14 +143,14 @@ public sealed class LShadeOptimizerTests
                             MaxDegreeOfParallelism = 4
                         }
                 },
-                new ArraySolutionCloner<double>(),
+                new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new MaxIterationsStoppingCriterion(30),
                 new OptimizationOptions
                 {
                     Seed = seed
                 },
-                cancellationToken:
-                    TestContext.Current.CancellationToken);
+                cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
+                    TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
     }
 
     private static ContinuousOptimizationProblem
@@ -160,7 +160,7 @@ public sealed class LShadeOptimizerTests
                 16,
                 -5.12,
                 5.12),
-            OptimizationSense.Minimize,
+            OptimizationSense.Minimize, // Treat lower objective values as preferable.
             static position =>
             {
                 double sum = 0.0;
@@ -181,4 +181,4 @@ public sealed class LShadeOptimizerTests
                 EvaluationCostHint.Light,
             evaluationVariabilityHint:
                 EvaluationVariabilityHint.Uniform);
-}
+} // End the fixture scope for LShadeOptimizerTests.

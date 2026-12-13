@@ -1,6 +1,6 @@
 using System.Runtime.CompilerServices;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 using MetaheuristicsPlatform.Trajectory;
 using MetaheuristicsPlatform.Trajectory.Acceptance;
 
@@ -39,10 +39,10 @@ public sealed class MetropolisAcceptancePolicy :
     /// <exception cref="ArgumentOutOfRangeException">The temperature is nonfinite or nonpositive.</exception>
     public MetropolisAcceptancePolicy(
         double temperature)
-    {
+    { // Establish the initial state of MetropolisAcceptancePolicy.
         SetTemperature(
             temperature);
-    }
+    } // Complete MetropolisAcceptancePolicy construction after its initialization steps.
 
     /// <summary>Gets the effective temperature used for the next acceptance decision.</summary>
     public double Temperature { get; private set; }
@@ -75,7 +75,7 @@ public sealed class MetropolisAcceptancePolicy :
         in TrajectoryAcceptanceContext context,
         IRandomSource random)
     {
-        ArgumentNullException.ThrowIfNull(random);
+        ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         // Skipping the draw here keeps the stream aligned with the worsening decisions.
         if (context.Quality !=

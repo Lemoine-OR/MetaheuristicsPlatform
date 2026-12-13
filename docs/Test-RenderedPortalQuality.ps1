@@ -1,20 +1,20 @@
-[CmdletBinding()]
-param(
+[CmdletBinding()] # Enable standard PowerShell advanced-script binding.
+param( # Allow callers to select the inputs used by the documentation script.
     [string]$Root = (Split-Path -Parent $PSScriptRoot),
     [string]$Site = (Join-Path (Split-Path -Parent $PSScriptRoot) "Documentation\site")
 )
 
-$ErrorActionPreference = "Stop"
-Set-StrictMode -Version Latest
+$ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
+Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
 function Read-Utf8Path([string]$Path) {
     if (-not (Test-Path -LiteralPath $Path)) {
         throw "Rendered portal quality: missing '$Path'."
     }
 
-    return [System.IO.File]::ReadAllText(
+    return [System.IO.File]::ReadAllText( # Return the complete decoded text to the caller.
         $Path,
-        [System.Text.Encoding]::UTF8)
+        [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 }
 
 function Get-MarkdownApiExample([string]$RelativePage) {
@@ -70,7 +70,7 @@ function Get-DoxygenPageFile([string]$RelativePage) {
 $catalogPath = Join-Path $Root "docs\algorithm-catalog.json"
 $catalog =
     (Read-Utf8Path $catalogPath) |
-    ConvertFrom-Json
+    ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 $checkedFormulaBlocks = 0
 $checkedApiExamples = 0
@@ -210,7 +210,7 @@ $componentProseModels = 0
 foreach ($check in $componentChecks) {
     $componentCatalog =
         (Read-Utf8Path (Join-Path $Root $check.catalog)) |
-        ConvertFrom-Json
+        ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
     $componentHtml =
         Read-Utf8Path (Join-Path $Site $check.page)
@@ -299,7 +299,7 @@ if (-not (Test-Path -LiteralPath $acceptanceDoxygen)) {
 }
 $pathRelinkingCatalog =
     (Read-Utf8Path (Join-Path $Root "docs\path-relinking-strategy-catalog.json")) |
-    ConvertFrom-Json
+    ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 $pathRelinkingHtml =
     Read-Utf8Path (Join-Path $Site "components\path-relinking-strategies.html")
@@ -401,9 +401,9 @@ $mathJaxApiPages = 0
 
 foreach ($apiPage in $apiHtmlFiles) {
     $apiHtml =
-        [System.IO.File]::ReadAllText(
+        [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
             $apiPage.FullName,
-            [System.Text.Encoding]::UTF8)
+            [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 
     $mathJaxScriptMatches =
         [regex]::Matches(

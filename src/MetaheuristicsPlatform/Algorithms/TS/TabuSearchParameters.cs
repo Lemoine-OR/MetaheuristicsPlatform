@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Parameters;
+using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
 namespace MetaheuristicsPlatform.Algorithms.TS;
 
@@ -57,7 +57,7 @@ public sealed class TabuSearchParameters : IMetaheuristicParameters
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
-    {
+    { // Check the preconditions handled by Validate.
         if (FixedTabuTenure <= 0)
         {
             throw new ArgumentOutOfRangeException(nameof(FixedTabuTenure));
@@ -88,7 +88,7 @@ public sealed class TabuSearchParameters : IMetaheuristicParameters
         {
             throw new ArgumentOutOfRangeException(nameof(AspirationCriterionKind));
         }
-    }
+    } // Return normally once the applicable validation checks have passed.
 
     /// <summary>Resolves the policy used to determine how long a tabu registration lasts.</summary>
     /// <returns>The tenure policy for the search.</returns>

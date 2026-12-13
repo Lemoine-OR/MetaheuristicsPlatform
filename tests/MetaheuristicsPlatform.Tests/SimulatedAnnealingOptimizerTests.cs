@@ -1,17 +1,17 @@
-using MetaheuristicsPlatform.Algorithms.SA;
-using MetaheuristicsPlatform.Core;
+using MetaheuristicsPlatform.Algorithms.SA; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Neighborhoods;
-using MetaheuristicsPlatform.Random;
-using MetaheuristicsPlatform.Stopping;
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 using MetaheuristicsPlatform.Trajectory.Moves;
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class SimulatedAnnealingOptimizerTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for SimulatedAnnealingOptimizerTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void GenericValueTypeSaFindsZeroOnSimpleQuadratic()
-    {
+    { // Set up the input and exercise the contract under test.
         var optimizer =
             CreateOptimizer();
 
@@ -31,8 +31,8 @@ public sealed class SimulatedAnnealingOptimizerTests
                 {
                     Seed = 20260814UL
                 },
-                cancellationToken:
-                    TestContext.Current.CancellationToken);
+                cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
+                    TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         Assert.Equal(
             0.0,
@@ -41,11 +41,11 @@ public sealed class SimulatedAnnealingOptimizerTests
         Assert.Equal(
             0,
             result.BestSolution.Value);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
-    public void SameSeedProducesSameResult()
-    {
+    [Fact] // Run this scenario once with its fixed fixture.
+    public void SameSeedProducesSameResult() // Exercise reproducibility when both runs use the same seed.
+    { // Set up the input and exercise the contract under test.
         OptimizationResult<IntSolution> first =
             Run(123456UL);
 
@@ -67,11 +67,11 @@ public sealed class SimulatedAnnealingOptimizerTests
         Assert.Equal(
             first.Statistics.Evaluations,
             second.Statistics.Evaluations);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void DescriptorIsGenericSingleSolutionTrajectoryAlgorithm()
-    {
+    { // Set up the input and exercise the contract under test.
         var descriptor =
             CreateOptimizer()
                 .Descriptor;
@@ -97,7 +97,7 @@ public sealed class SimulatedAnnealingOptimizerTests
             reference =>
                 reference.Doi ==
                 "10.1126/science.220.4598.671");
-    }
+    } // End the scenario after all assertions have been evaluated.
 
     private static OptimizationResult<IntSolution>
         Run(ulong seed) =>
@@ -117,8 +117,8 @@ public sealed class SimulatedAnnealingOptimizerTests
                 {
                     Seed = seed
                 },
-                cancellationToken:
-                    TestContext.Current.CancellationToken);
+                cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
+                    TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
     private static SimulatedAnnealingOptimizer<
         IntSolution,
@@ -140,7 +140,7 @@ public sealed class SimulatedAnnealingOptimizerTests
 
     private sealed class QuadraticProblem :
         IOptimizationProblem<IntSolution>
-    {
+    { // Keep scenario setup and checks for QuadraticProblem together.
         public OptimizationSense Sense =>
             OptimizationSense.Minimize;
 
@@ -148,19 +148,19 @@ public sealed class SimulatedAnnealingOptimizerTests
             IntSolution solution) =>
             (double)solution.Value *
             solution.Value;
-    }
+    } // End the fixture scope for QuadraticProblem.
 
     private sealed class TowardZeroNeighborhood :
         IStochasticNeighborhood<
             IntSolution,
             AddMove>
-    {
+    { // Keep scenario setup and checks for TowardZeroNeighborhood together.
         public bool TrySampleMove(
             in IntSolution solution,
             IRandomSource random,
             out AddMove move)
         {
-            ArgumentNullException.ThrowIfNull(random);
+            ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
             move =
                 solution.Value > 0
@@ -169,14 +169,14 @@ public sealed class SimulatedAnnealingOptimizerTests
 
             return true;
         }
-    }
+    } // End the fixture scope for TowardZeroNeighborhood.
 
     private sealed class AddMoveOperator :
         IReversibleMoveOperator<
             IntSolution,
             AddMove,
             int>
-    {
+    { // Keep scenario setup and checks for AddMoveOperator together.
         public int CaptureUndo(
             in IntSolution solution,
             in AddMove move) =>
@@ -201,13 +201,13 @@ public sealed class SimulatedAnnealingOptimizerTests
                 new IntSolution(
                     undo);
         }
-    }
+    } // End the fixture scope for AddMoveOperator.
 
     private sealed class QuadraticDeltaEvaluator :
         IMoveObjectiveDeltaEvaluator<
             IntSolution,
             AddMove>
-    {
+    { // Keep scenario setup and checks for QuadraticDeltaEvaluator together.
         public bool TryEvaluateCandidateObjective(
             in IntSolution solution,
             double currentObjective,
@@ -224,5 +224,5 @@ public sealed class SimulatedAnnealingOptimizerTests
 
             return true;
         }
-    }
-}
+    } // End the fixture scope for QuadraticDeltaEvaluator.
+} // End the fixture scope for SimulatedAnnealingOptimizerTests.

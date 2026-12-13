@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
 namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive;
 
@@ -23,7 +23,7 @@ public sealed class DeExternalArchive :
     public DeExternalArchive(
         int capacity,
         int dimension)
-    {
+    { // Establish the initial state of DeExternalArchive.
         if (capacity <= 0)
         {
             throw new ArgumentOutOfRangeException(
@@ -44,7 +44,7 @@ public sealed class DeExternalArchive :
                 checked(
                     capacity *
                     dimension));
-    }
+    } // Complete DeExternalArchive construction after its initialization steps.
 
     /// <summary>Gets the current number of vectors in the archive.</summary>
     public int Count =>
@@ -67,7 +67,7 @@ public sealed class DeExternalArchive :
         ReadOnlySpan<double> vector,
         IRandomSource random)
     {
-        ArgumentNullException.ThrowIfNull(random);
+        ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         if (vector.Length != Dimension)
         {
@@ -122,7 +122,7 @@ public sealed class DeExternalArchive :
         int maxCount,
         IRandomSource random)
     {
-        ArgumentNullException.ThrowIfNull(random);
+        ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         if (maxCount < 0 ||
             maxCount > Capacity)
@@ -158,7 +158,7 @@ public sealed class DeExternalArchive :
         IRandomSource random,
         Span<double> destination)
     {
-        ArgumentNullException.ThrowIfNull(random);
+        ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         if (_count == 0)
         {

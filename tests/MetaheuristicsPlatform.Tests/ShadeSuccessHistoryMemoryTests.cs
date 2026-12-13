@@ -1,12 +1,12 @@
-using MetaheuristicsPlatform.Algorithms.DE.Adaptive;
+using MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Bring the algorithm family under evaluation into scope.
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class ShadeSuccessHistoryMemoryTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for ShadeSuccessHistoryMemoryTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void MemoryInitializesEveryEntryToHalf()
-    {
+    { // Set up the input and exercise the contract under test.
         var memory =
             new ShadeSuccessHistoryMemory(
                 capacity: 100);
@@ -28,11 +28,11 @@ public sealed class ShadeSuccessHistoryMemoryTests
         Assert.Equal(
             0,
             memory.Position);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void UpdateWritesCurrentSlotAndWrapsCircularly()
-    {
+    { // Set up the input and exercise the contract under test.
         var memory =
             new ShadeSuccessHistoryMemory(
                 capacity: 2);
@@ -72,5 +72,5 @@ public sealed class ShadeSuccessHistoryMemoryTests
         Assert.Equal(
             0.9,
             memory.GetDifferentialWeight(0));
-    }
-}
+    } // End the scenario after all assertions have been evaluated.
+} // End the fixture scope for ShadeSuccessHistoryMemoryTests.

@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
 namespace MetaheuristicsPlatform.Algorithms.PSO.Social;
 
@@ -14,7 +14,7 @@ public sealed class CanonicalBestInfluencePolicy : IPsoInfluencePolicy
     public CanonicalBestInfluencePolicy(
         double cognitiveCoefficient,
         double socialCoefficient)
-    {
+    { // Establish the initial state of CanonicalBestInfluencePolicy.
         if (!double.IsFinite(cognitiveCoefficient) ||
             cognitiveCoefficient < 0.0)
         {
@@ -31,7 +31,7 @@ public sealed class CanonicalBestInfluencePolicy : IPsoInfluencePolicy
 
         CognitiveCoefficient = cognitiveCoefficient;
         SocialCoefficient = socialCoefficient;
-    }
+    } // Complete CanonicalBestInfluencePolicy construction after its initialization steps.
 
     /// <summary>The weight of a particle&apos;s attraction to its own best position.</summary>
     public double CognitiveCoefficient { get; }
@@ -66,7 +66,7 @@ public sealed class CanonicalBestInfluencePolicy : IPsoInfluencePolicy
         Span<double> destination)
     {
         ArgumentNullException.ThrowIfNull(context);
-        ArgumentNullException.ThrowIfNull(random);
+        ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         if (destination.Length != context.Dimension)
         {

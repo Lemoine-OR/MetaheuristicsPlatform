@@ -1,10 +1,10 @@
-using MetaheuristicsPlatform.Algorithms.DE;
+using MetaheuristicsPlatform.Algorithms.DE; // Bring the algorithm family under evaluation into scope.
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class DifferentialEvolutionParametersTests
-{
-    [Theory]
+{ // Keep scenario setup and checks for DifferentialEvolutionParametersTests together.
+    [Theory] // Run the scenario for each supplied input case.
     [InlineData(DeMutationStrategy.Rand1, 4)]
     [InlineData(DeMutationStrategy.Best1, 4)]
     [InlineData(DeMutationStrategy.CurrentToBest1, 4)]
@@ -12,17 +12,17 @@ public sealed class DifferentialEvolutionParametersTests
     public void MutationStrategy_HasExpectedMinimumPopulation(
         DeMutationStrategy strategy,
         int expected)
-    {
+    { // Set up the input and exercise the contract under test.
         Assert.Equal(
             expected,
             DifferentialEvolutionParameters
                 .MinimumPopulationSizeFor(
                     strategy));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void Rand2RejectsPopulationBelowSix()
-    {
+    { // Set up the input and exercise the contract under test.
         var parameters =
             new DifferentialEvolutionParameters
             {
@@ -31,7 +31,7 @@ public sealed class DifferentialEvolutionParametersTests
                     DeMutationStrategy.Rand2
             };
 
-        Assert.Throws<ArgumentOutOfRangeException>(
+        Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             parameters.Validate);
-    }
-}
+    } // End the scenario after all assertions have been evaluated.
+} // End the fixture scope for DifferentialEvolutionParametersTests.

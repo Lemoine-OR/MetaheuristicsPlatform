@@ -1,5 +1,5 @@
 using MetaheuristicsPlatform.Graphs;
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
 namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies;
 
@@ -16,7 +16,7 @@ public sealed class RandomConnectedTopology : IPsoTopology
     public RandomConnectedTopology(
         double extraEdgeProbability = 0.15,
         bool includeSelf = true)
-    {
+    { // Establish the initial state of RandomConnectedTopology.
         if (extraEdgeProbability is < 0.0 or > 1.0)
         {
             throw new ArgumentOutOfRangeException(nameof(extraEdgeProbability));
@@ -24,7 +24,7 @@ public sealed class RandomConnectedTopology : IPsoTopology
 
         ExtraEdgeProbability = extraEdgeProbability;
         IncludeSelf = includeSelf;
-    }
+    } // Complete RandomConnectedTopology construction after its initialization steps.
 
     /// <summary>The probability of adding a supplementary edge to the connected graph.</summary>
     public double ExtraEdgeProbability { get; }
@@ -48,7 +48,7 @@ public sealed class RandomConnectedTopology : IPsoTopology
         IRandomSource random)
     {
         ArgumentNullException.ThrowIfNull(context);
-        ArgumentNullException.ThrowIfNull(random);
+        ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         int n = context.SwarmSize;
         var builder = new UndirectedGraphBuilder(n);

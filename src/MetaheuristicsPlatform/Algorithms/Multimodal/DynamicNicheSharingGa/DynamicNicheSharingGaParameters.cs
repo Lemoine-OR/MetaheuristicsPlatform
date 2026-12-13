@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Parameters;
+using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
 namespace MetaheuristicsPlatform.Algorithms.Multimodal.DynamicNicheSharingGa;
 
@@ -24,7 +24,7 @@ public sealed class DynamicNicheSharingGaParameters : IMetaheuristicParameters
     public double SharingAlpha { get; init; } = 1.0;
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
-    {
+    { // Check the preconditions handled by Validate.
         if (PopulationSize < 4)
             throw new ArgumentOutOfRangeException(nameof(PopulationSize));
         if (MaximumGenerations <= 0)
@@ -45,5 +45,5 @@ public sealed class DynamicNicheSharingGaParameters : IMetaheuristicParameters
             throw new ArgumentOutOfRangeException(nameof(MaximumOptima));
         if (!double.IsFinite(SharingAlpha) || SharingAlpha <= 0.0)
             throw new ArgumentOutOfRangeException(nameof(SharingAlpha));
-    }
+    } // Return normally once the applicable validation checks have passed.
 }

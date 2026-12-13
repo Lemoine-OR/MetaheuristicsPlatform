@@ -2,13 +2,13 @@ using MetaheuristicsPlatform.Evaluation;
 using MetaheuristicsPlatform.Evaluation.Delegates;
 using MetaheuristicsPlatform.Execution;
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class EvaluationPipelineValueTypeTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for EvaluationPipelineValueTypeTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void RefRepairAndImprove_PropagateForStructSolution()
-    {
+    { // Set up the input and exercise the contract under test.
         var pipeline =
             new EvaluationPipeline<int, ValueSolution>(
                 new DelegateSolutionDecoder<int, ValueSolution>(
@@ -50,18 +50,18 @@ public sealed class EvaluationPipelineValueTypeTests
         EvaluationPipelineResult<ValueSolution> result =
             pipeline.Evaluate(
                 ref candidate,
-                TestContext.Current.CancellationToken);
+                TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         Assert.True(result.WasRepaired);
         Assert.True(result.WasImproved);
         Assert.Equal(18.0, result.Fitness);
         Assert.Equal(18, result.Solution.Value);
         Assert.Equal(4, candidate);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void ByValueDelegateAdapter_RejectsValueTypeRepair()
-    {
+    { // Set up the input and exercise the contract under test.
         SolutionMutationDelegate<ValueSolution> repair =
             static (solution, _) =>
             {
@@ -76,11 +76,11 @@ public sealed class EvaluationPipelineValueTypeTests
             () =>
                 new DelegateSolutionRepair<ValueSolution>(
                     repair));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void RefImprover_CanReplaceReferenceTypeSolution()
-    {
+    { // Set up the input and exercise the contract under test.
         var pipeline =
             new EvaluationPipeline<int, ReferenceSolution>(
                 new DelegateSolutionDecoder<int, ReferenceSolution>(
@@ -110,13 +110,13 @@ public sealed class EvaluationPipelineValueTypeTests
         EvaluationPipelineResult<ReferenceSolution> result =
             pipeline.Evaluate(
                 ref candidate,
-                TestContext.Current.CancellationToken);
+                TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         Assert.Equal(15.0, result.Fitness);
         Assert.Equal(15, result.Solution.Value);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
     private readonly record struct ValueSolution(int Value);
 
     private sealed record ReferenceSolution(int Value);
-}
+} // End the fixture scope for EvaluationPipelineValueTypeTests.

@@ -1,11 +1,11 @@
-using BenchmarkDotNet.Attributes;
-using MetaheuristicsPlatform.Algorithms.Constraints.EpsilonConstrainedDe;
+using BenchmarkDotNet.Attributes; // Expose benchmark lifecycle and measurement metadata to the runner.
+using MetaheuristicsPlatform.Algorithms.Constraints.EpsilonConstrainedDe; // Bring the algorithm family under evaluation into scope.
 using MetaheuristicsPlatform.Constraints;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.SearchSpaces.Continuous;
-namespace MetaheuristicsPlatform.Benchmarks;
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
+namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate from the library's API.
 [MemoryDiagnoser] public class EpsilonConstrainedDeOptimizerBenchmarks
-{
+{ // Keep scenario setup and checks for EpsilonConstrainedDeOptimizerBenchmarks together.
  private readonly ContinuousConstrainedOptimizationProblem _problem=new(BoundedContinuousSearchSpace.Uniform(4,0.0,1.0),OptimizationSense.Minimize,1,0,static x=>x[0]*x[0]+x[1]*x[1]+x[2]*x[2]+x[3]*x[3],static(ReadOnlySpan<double> x,Span<double> inequalities,Span<double> equalities)=>{inequalities[0]=1.0-x[0]-x[1];});
  [Benchmark] public double Optimize()=>new EpsilonConstrainedDeOptimizer().Optimize(_problem,new EpsilonConstrainedDeParameters { MaximumGenerations = 2, PopulationSize = 24, EpsilonControlGenerations = 1 },new OptimizationOptions{Seed=123456UL}).Best.Objective;
-}
+} // End the fixture scope for EpsilonConstrainedDeOptimizerBenchmarks.

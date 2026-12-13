@@ -41,7 +41,7 @@ public sealed class CachedEvaluationPipeline<TCandidate, TSolution, TKey> :
         IEvaluationSnapshotCloner<TSolution> solutionCloner,
         IEvaluationSnapshotCloner<TCandidate>? candidateCloner = null,
         IEvaluationPipelineMetricsSink? metricsSink = null)
-    {
+    { // Establish the initial state of CachedEvaluationPipeline.
         _inner =
             inner ??
             throw new ArgumentNullException(
@@ -73,7 +73,7 @@ public sealed class CachedEvaluationPipeline<TCandidate, TSolution, TKey> :
                 "Lamarckian caching requires an independent candidate snapshot cloner.",
                 nameof(candidateCloner));
         }
-    }
+    } // Complete CachedEvaluationPipeline construction after its initialization steps.
 
     /// <summary>Gets the feedback policy of the underlying evaluation pipeline.</summary>
     public ImprovementFeedbackMode FeedbackMode =>
@@ -95,9 +95,9 @@ public sealed class CachedEvaluationPipeline<TCandidate, TSolution, TKey> :
     /// <exception cref="OperationCanceledException">Cancellation is observed during lookup or evaluation.</exception>
     public EvaluationPipelineResult<TSolution> Evaluate(
         ref TCandidate candidate,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
         // Select the key before feedback can replace or modify the candidate.
         TKey key =
@@ -121,7 +121,7 @@ public sealed class CachedEvaluationPipeline<TCandidate, TSolution, TKey> :
             _metricsSink?.RecordCacheHit();
         }
         else
-        {
+        { // Handle the complementary case after the preceding condition failed.
             _metricsSink?.RecordCacheMiss();
         }
 

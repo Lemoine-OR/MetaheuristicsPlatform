@@ -9,7 +9,7 @@ public readonly record struct DeControlParameters(
 {
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
-    {
+    { // Check the preconditions handled by Validate.
         if (!double.IsFinite(DifferentialWeight) ||
             DifferentialWeight <= 0.0 ||
             DifferentialWeight > 2.0)
@@ -25,5 +25,5 @@ public readonly record struct DeControlParameters(
             throw new ArgumentOutOfRangeException(
                 nameof(CrossoverProbability));
         }
-    }
+    } // Return normally once the applicable validation checks have passed.
 }

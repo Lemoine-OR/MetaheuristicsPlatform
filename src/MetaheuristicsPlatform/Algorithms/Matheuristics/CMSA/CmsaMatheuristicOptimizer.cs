@@ -1,8 +1,8 @@
-using MetaheuristicsPlatform.Catalog;
-using MetaheuristicsPlatform.Classification;
-using MetaheuristicsPlatform.Core;
+using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
+using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Matheuristics;
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
 namespace MetaheuristicsPlatform.Algorithms.Matheuristics.CMSA;
 
@@ -32,7 +32,7 @@ public sealed class CmsaMatheuristicOptimizer :
                 SearchSpaceKind.Integer |
                 SearchSpaceKind.Combinatorial |
                 SearchSpaceKind.Mixed,
-            IsStochastic = true,
+            IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References =
                 new[]
                 {
@@ -49,12 +49,12 @@ public sealed class CmsaMatheuristicOptimizer :
     public MatheuristicOptimizationResult Optimize(
         IExactRepairMatheuristicDomain domain,
         CmsaMatheuristicParameters parameters,
-        OptimizationOptions? options = null,
-        CancellationToken cancellationToken = default)
+        OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
+        CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {
         ArgumentNullException.ThrowIfNull(domain);
-        ArgumentNullException.ThrowIfNull(parameters);
-        parameters.Validate();
+        ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
+        parameters.Validate(); // Reject inconsistent search settings before using them.
         ExactRepairToolkit.ValidateDomain(domain);
 
         IRandomSource random =
@@ -147,7 +147,7 @@ public sealed class CmsaMatheuristicOptimizer :
         int maximumAge)
     {
         foreach (int component in components)
-        {
+        { // Handle the current component from the input sequence.
             if (used.Contains(component))
                 ages[component] = 0;
             else
@@ -157,7 +157,7 @@ public sealed class CmsaMatheuristicOptimizer :
                         out int age)
                         ? age + 1
                         : 1;
-        }
+        } // Finish the current component before advancing the sequence.
 
         int[] expired =
             ages.Where(

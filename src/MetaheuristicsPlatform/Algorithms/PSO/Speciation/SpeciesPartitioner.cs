@@ -1,5 +1,5 @@
 using System.Linq;
-using MetaheuristicsPlatform.Core;
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 
 namespace MetaheuristicsPlatform.Algorithms.PSO.Speciation;
 
@@ -47,7 +47,7 @@ public static class SpeciesPartitioner
         double squaredRadius = speciesRadius * speciesRadius;
 
         foreach (int candidateSeed in order)
-        {
+        { // Handle the current candidateSeed from the input sequence.
             if (seedForParticle[candidateSeed] >= 0)
                 continue;
 
@@ -55,14 +55,14 @@ public static class SpeciesPartitioner
             double[] seedPosition = personalBestPositions[candidateSeed];
 
             foreach (int particle in order)
-            {
+            { // Handle the current particle from the input sequence.
                 if (seedForParticle[particle] >= 0)
                     continue;
 
                 if (SquaredDistance(seedPosition, personalBestPositions[particle]) <= squaredRadius)
                     seedForParticle[particle] = candidateSeed;
-            }
-        }
+            } // Finish the current particle before advancing the sequence.
+        } // Finish the current candidateSeed before advancing the sequence.
 
         return seedForParticle;
     }

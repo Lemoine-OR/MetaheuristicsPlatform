@@ -1,8 +1,8 @@
-using MetaheuristicsPlatform.Callbacks;
-using MetaheuristicsPlatform.Classification;
-using MetaheuristicsPlatform.Core;
+using MetaheuristicsPlatform.Callbacks; // Use the shared hooks for recording optimization progress.
+using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Neighborhoods;
-using MetaheuristicsPlatform.Stopping;
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 using MetaheuristicsPlatform.Trajectory.Moves;
 
 namespace MetaheuristicsPlatform.Algorithms.Neighborhood;
@@ -40,14 +40,14 @@ public abstract class LocalSearchOptimizerBase<
         LocalSearchSelectionPolicy selectionPolicy,
         IMoveObjectiveDeltaEvaluator<TSolution, TMove>? deltaEvaluator = null,
         IMoveApplicability<TSolution, TMove>? moveApplicability = null)
-    {
+    { // Establish the initial state of LocalSearchOptimizerBase.
         _initialGenerator = initialGenerator ?? throw new ArgumentNullException(nameof(initialGenerator));
         _neighborhood = neighborhood ?? throw new ArgumentNullException(nameof(neighborhood));
         _moveOperator = moveOperator ?? throw new ArgumentNullException(nameof(moveOperator));
         _selectionPolicy = selectionPolicy;
         _deltaEvaluator = deltaEvaluator;
         _moveApplicability = moveApplicability;
-    }
+    } // Complete LocalSearchOptimizerBase construction after its initialization steps.
 
     /// <summary>Gets metadata and scientific classification for this algorithm implementation.</summary>
     public abstract MetaheuristicDescriptor Descriptor { get; }
@@ -68,16 +68,16 @@ public abstract class LocalSearchOptimizerBase<
         IOptimizationProblem<TSolution> problem,
         LocalSearchParameters parameters,
         ISolutionCloner<TSolution> solutionCloner,
-        IStoppingCriterion stoppingCriterion,
-        OptimizationOptions? options = null,
+        IStoppingCriterion stoppingCriterion, // Receive the policy that decides when to stop at a checkpoint.
+        OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         IOptimizationCallback<TSolution>? callback = null,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {
-        ArgumentNullException.ThrowIfNull(problem);
-        ArgumentNullException.ThrowIfNull(parameters);
-        ArgumentNullException.ThrowIfNull(solutionCloner);
-        ArgumentNullException.ThrowIfNull(stoppingCriterion);
-        parameters.Validate();
+        ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
+        ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
+        ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
+        ArgumentNullException.ThrowIfNull(stoppingCriterion); // Require the policy that controls termination at search checkpoints.
+        parameters.Validate(); // Reject inconsistent search settings before using them.
 
         var context = new OptimizationContext<TSolution>(
             Descriptor, problem, solutionCloner, stoppingCriterion,
@@ -88,7 +88,7 @@ public abstract class LocalSearchOptimizerBase<
         double fitness = context.Evaluate(solution);
 
         StoppingDecision stop = context.EvaluateStopping();
-        if (stop.ShouldStop)
+        if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
             return context.Complete(stop);
 
         var procedure = new MoveLocalSearchProcedure<TSolution, TMove, TUndo, TEnumerator>(

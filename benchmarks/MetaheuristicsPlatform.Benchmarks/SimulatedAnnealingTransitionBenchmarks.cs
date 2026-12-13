@@ -1,15 +1,15 @@
-using BenchmarkDotNet.Attributes;
-using MetaheuristicsPlatform.Algorithms.SA;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Random;
+using BenchmarkDotNet.Attributes; // Expose benchmark lifecycle and measurement metadata to the runner.
+using MetaheuristicsPlatform.Algorithms.SA; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 using MetaheuristicsPlatform.Trajectory;
 using MetaheuristicsPlatform.Trajectory.Moves;
 
-namespace MetaheuristicsPlatform.Benchmarks;
+namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate from the library's API.
 
-[MemoryDiagnoser]
+[MemoryDiagnoser] // Record allocations alongside elapsed time to characterize the workload.
 public class SimulatedAnnealingTransitionBenchmarks
-{
+{ // Keep scenario setup and checks for SimulatedAnnealingTransitionBenchmarks together.
     private double[] _deltaSolution = null!;
     private double[] _fullSolution = null!;
     private IRandomSource _deltaRandom = null!;
@@ -30,9 +30,9 @@ public class SimulatedAnnealingTransitionBenchmarks
     [Params(128, 1024, 8192)]
     public int Dimension { get; set; }
 
-    [GlobalSetup]
+    [GlobalSetup] // Prepare fixture state outside the timed benchmark iterations.
     public void Setup()
-    {
+    { // Prepare reusable inputs outside the timed benchmark iterations.
         _deltaSolution =
             new double[Dimension];
 
@@ -77,7 +77,7 @@ public class SimulatedAnnealingTransitionBenchmarks
             Xoshiro256StarStarRandomSourceFactory
                 .Instance
                 .Create(456UL);
-    }
+    } // Leave the timed benchmark with its prepared inputs.
 
     [Benchmark(Baseline = true)]
     public TrajectoryStepResult FullEvaluationReject()
@@ -92,11 +92,11 @@ public class SimulatedAnnealingTransitionBenchmarks
                 bestObjective: 0.0,
                 in move,
                 iteration: 1,
-                OptimizationSense.Minimize,
+                OptimizationSense.Minimize, // Treat lower objective values as preferable.
                 _fullRandom);
     }
 
-    [Benchmark]
+    [Benchmark] // Include this operation in the benchmark workload.
     public TrajectoryStepResult DeltaEvaluationReject()
     {
         SetComponentMove move =
@@ -109,7 +109,7 @@ public class SimulatedAnnealingTransitionBenchmarks
                 bestObjective: 0.0,
                 in move,
                 iteration: 1,
-                OptimizationSense.Minimize,
+                OptimizationSense.Minimize, // Treat lower objective values as preferable.
                 _deltaRandom);
     }
 
@@ -139,7 +139,7 @@ public class SimulatedAnnealingTransitionBenchmarks
             double[],
             SetComponentMove,
             double>
-    {
+    { // Keep scenario setup and checks for SetComponentMoveOperator together.
         public double CaptureUndo(
             in double[] solution,
             in SetComponentMove move) =>
@@ -161,13 +161,13 @@ public class SimulatedAnnealingTransitionBenchmarks
             solution[move.Index] =
                 undo;
         }
-    }
+    } // End the fixture scope for SetComponentMoveOperator.
 
     private sealed class SphereSetDeltaEvaluator :
         IMoveObjectiveDeltaEvaluator<
             double[],
             SetComponentMove>
-    {
+    { // Keep scenario setup and checks for SphereSetDeltaEvaluator together.
         public bool TryEvaluateCandidateObjective(
             in double[] solution,
             double currentObjective,
@@ -185,5 +185,5 @@ public class SimulatedAnnealingTransitionBenchmarks
 
             return true;
         }
-    }
-}
+    } // End the fixture scope for SphereSetDeltaEvaluator.
+} // End the fixture scope for SimulatedAnnealingTransitionBenchmarks.

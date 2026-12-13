@@ -1,10 +1,10 @@
-[CmdletBinding()]
-param(
+[CmdletBinding()] # Enable standard PowerShell advanced-script binding.
+param( # Allow callers to select the inputs used by the documentation script.
     [string]$Root = ""
 )
 
-$ErrorActionPreference = "Stop"
-Set-StrictMode -Version Latest
+$ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
+Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
 if ([string]::IsNullOrWhiteSpace($Root)) {
     if ([string]::IsNullOrWhiteSpace($PSScriptRoot)) {
@@ -64,9 +64,9 @@ function Get-CanonicalTextSha256FromText([string]$Text) {
 
 function Get-CanonicalTextSha256([string]$Path) {
     $text =
-        [System.IO.File]::ReadAllText(
+        [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
             $Path,
-            [System.Text.Encoding]::UTF8)
+            [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 
     return Get-CanonicalTextSha256FromText `
         -Text $text
@@ -105,10 +105,10 @@ function Read-Json([string]$Path) {
     }
 
     return (
-        [System.IO.File]::ReadAllText(
+        [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
             $Path,
             [System.Text.Encoding]::UTF8) |
-        ConvertFrom-Json
+        ConvertFrom-Json # Decode the serialized input into objects for field-based access.
     )
 }
 
@@ -322,14 +322,14 @@ if ([int]$manifest.publicApiSignatureCount -ne
 }
 
 $apiStability =
-    [System.IO.File]::ReadAllText(
+    [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
         (Join-Path $Root "API-STABILITY.md"),
-        [System.Text.Encoding]::UTF8)
+        [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 
 $readme =
-    [System.IO.File]::ReadAllText(
+    [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
         (Join-Path $Root "README.md"),
-        [System.Text.Encoding]::UTF8)
+        [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 
 foreach ($markerText in @(
     "## v1.0.0 - stable compatibility baseline",
@@ -354,9 +354,9 @@ if ($readme.IndexOf(
 }
 
 $documentationParity =
-    [System.IO.File]::ReadAllText(
+    [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
         (Join-Path $Root "docs\Test-DocumentationParity.ps1"),
-        [System.Text.Encoding]::UTF8)
+        [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 
 if ($documentationParity.IndexOf(
         "# CURRENT-RELEASE-VERSION-CONTRACT",

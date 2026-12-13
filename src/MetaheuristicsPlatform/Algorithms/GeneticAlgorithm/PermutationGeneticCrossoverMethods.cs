@@ -1,5 +1,5 @@
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
 namespace MetaheuristicsPlatform.Algorithms.GeneticAlgorithm;
 
@@ -14,10 +14,10 @@ public sealed class PartiallyMappedGeneticCrossoverMethod<T> :
     /// <param name="comparer">Equality comparer used by the component.</param>
     public PartiallyMappedGeneticCrossoverMethod(
         IEqualityComparer<T>? comparer = null)
-    {
+    { // Establish the initial state of PartiallyMappedGeneticCrossoverMethod.
         _comparer =
             comparer ?? EqualityComparer<T>.Default;
-    }
+    } // Complete PartiallyMappedGeneticCrossoverMethod construction after its initialization steps.
 
     /// <summary>Combines two parent representations using the configured crossover.</summary>
     /// <param name="firstParent">First parent supplied to crossover.</param>
@@ -137,10 +137,10 @@ public sealed class OrderGeneticCrossoverMethod<T> :
     /// <param name="comparer">Equality comparer used by the component.</param>
     public OrderGeneticCrossoverMethod(
         IEqualityComparer<T>? comparer = null)
-    {
+    { // Establish the initial state of OrderGeneticCrossoverMethod.
         _comparer =
             comparer ?? EqualityComparer<T>.Default;
-    }
+    } // Complete OrderGeneticCrossoverMethod construction after its initialization steps.
 
     /// <summary>Combines two parent representations using the configured crossover.</summary>
     /// <param name="firstParent">First parent supplied to crossover.</param>
@@ -247,10 +247,10 @@ internal static class PermutationGeneticCrossoverUtilities
         IRandomSource random,
         IEqualityComparer<T> comparer)
         where T : notnull
-    {
+    { // Check the preconditions handled by ValidateParents.
         ArgumentNullException.ThrowIfNull(firstParent);
         ArgumentNullException.ThrowIfNull(secondParent);
-        ArgumentNullException.ThrowIfNull(random);
+        ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
         ArgumentNullException.ThrowIfNull(comparer);
 
         if (firstParent.Length != secondParent.Length)
@@ -277,5 +277,5 @@ internal static class PermutationGeneticCrossoverUtilities
             throw new ArgumentException(
                 "Permutation crossover requires parents containing the same allele set.");
         }
-    }
+    } // Return normally once the applicable validation checks have passed.
 }

@@ -1,15 +1,15 @@
-using MetaheuristicsPlatform.Algorithms.ScatterSearch;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Random;
-using MetaheuristicsPlatform.Stopping;
+using MetaheuristicsPlatform.Algorithms.ScatterSearch; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class AdvancedScatterSearchTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for AdvancedScatterSearchTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void AdvancedComponentIdsAreStable()
-    {
+    { // Set up the input and exercise the contract under test.
         Assert.Equal(
             "ss.refset.update.dynamic-refresh",
             ScatterSearchComponentIds.DynamicRefSetRefresh);
@@ -29,11 +29,11 @@ public sealed class AdvancedScatterSearchTests
         Assert.Equal(
             "ss.subsets.glover-types-1-4",
             ScatterSearchComponentIds.GloverSubsetTypesOneToFour);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void TwoTierUpdateImprovesQualityTier()
-    {
+    { // Set up the input and exercise the contract under test.
         var updater =
             new TwoTierScatterSearchReferenceSetUpdateMethod<int>(
                 qualityTierSize: 2);
@@ -48,17 +48,17 @@ public sealed class AdvancedScatterSearchTests
                 referenceSet,
                 Point(5),
                 new AbsoluteDistance(),
-                OptimizationSense.Minimize,
+                OptimizationSense.Minimize, // Treat lower objective values as preferable.
                 new ImmutableSolutionCloner<int>());
 
         Assert.True(accepted);
         Assert.Contains(referenceSet.Take(2), point => point.Solution == 0);
         Assert.Contains(referenceSet.Take(2), point => point.Solution == 5);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void TwoTierUpdateCanImproveDiversityTierWithoutImprovingQuality()
-    {
+    { // Set up the input and exercise the contract under test.
         var updater =
             new TwoTierScatterSearchReferenceSetUpdateMethod<int>(
                 qualityTierSize: 2);
@@ -73,18 +73,18 @@ public sealed class AdvancedScatterSearchTests
                 referenceSet,
                 Point(500),
                 new AbsoluteDistance(),
-                OptimizationSense.Minimize,
+                OptimizationSense.Minimize, // Treat lower objective values as preferable.
                 new ImmutableSolutionCloner<int>());
 
         Assert.True(accepted);
         Assert.Contains(
             referenceSet.Skip(2),
             point => point.Solution == 500);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void MinimumDiversityThresholdFiltersQualityTier()
-    {
+    { // Set up the input and exercise the contract under test.
         var updater =
             new TwoTierScatterSearchReferenceSetUpdateMethod<int>(
                 qualityTierSize: 2,
@@ -105,16 +105,16 @@ public sealed class AdvancedScatterSearchTests
             referenceSetSize: 3,
             qualityReferenceSetSize: 2,
             new AbsoluteDistance(),
-            OptimizationSense.Minimize,
+            OptimizationSense.Minimize, // Treat lower objective values as preferable.
             new ImmutableSolutionCloner<int>());
 
         Assert.Equal(0, referenceSet[0].Solution);
         Assert.Equal(10, referenceSet[1].Solution);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void GloverSubsetFamiliesGenerateRepresentativeTypesOneToFour()
-    {
+    { // Set up the input and exercise the contract under test.
         var generator =
             new GloverScatterSearchSubsetGenerationMethod<int>(
                 OptimizationSense.Minimize);
@@ -134,11 +134,11 @@ public sealed class AdvancedScatterSearchTests
         Assert.Contains(subsets, subset => subset.Members.Count == 4);
         Assert.Contains(subsets, subset => subset.Members.Count == 5);
         Assert.Contains(subsets, subset => subset.Members.Count == 6);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void MaxMinRebuildPreservesQualityTierAndRefreshesDiversityTier()
-    {
+    { // Set up the input and exercise the contract under test.
         var rebuilder =
             new MaxMinScatterSearchReferenceSetRebuildingMethod<int>();
 
@@ -162,7 +162,7 @@ public sealed class AdvancedScatterSearchTests
                 },
                 qualityReferenceSetSize: 2,
                 new AbsoluteDistance(),
-                OptimizationSense.Minimize,
+                OptimizationSense.Minimize, // Treat lower objective values as preferable.
                 new ImmutableSolutionCloner<int>());
 
         Assert.True(rebuilt);
@@ -171,11 +171,11 @@ public sealed class AdvancedScatterSearchTests
         Assert.Contains(referenceSet.Skip(2), point => point.Solution == 200);
         Assert.All(referenceSet.Skip(2), point => Assert.True(point.IsNew));
         Assert.All(referenceSet.Take(2), point => Assert.False(point.IsNew));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void DynamicRefreshCombinesNewReferenceSolutionBeforeStaleScheduleContinues()
-    {
+    { // Set up the input and exercise the contract under test.
         var combinationCalls =
             new List<int[]>();
 
@@ -218,17 +218,17 @@ public sealed class AdvancedScatterSearchTests
                 ReferenceSetRefreshMode =
                     ScatterSearchReferenceSetRefreshMode.DynamicImmediate
             },
-            new ImmutableSolutionCloner<int>(),
+            new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
             new MaxEvaluationsStoppingCriterion(100),
-            cancellationToken: TestContext.Current.CancellationToken);
+            cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.True(combinationCalls.Count >= 2);
         Assert.Contains(-1, combinationCalls[1]);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void DiversityReplacementExcludesTheMemberBeingReplaced()
-    {
+    { // Set up the input and exercise the contract under test.
         var updater =
             new TwoTierScatterSearchReferenceSetUpdateMethod<int>(
                 qualityTierSize: 2);
@@ -243,7 +243,7 @@ public sealed class AdvancedScatterSearchTests
                 referenceSet,
                 Point(105),
                 new AbsoluteDistance(),
-                OptimizationSense.Minimize,
+                OptimizationSense.Minimize, // Treat lower objective values as preferable.
                 new ImmutableSolutionCloner<int>());
 
         Assert.True(accepted);
@@ -253,11 +253,11 @@ public sealed class AdvancedScatterSearchTests
         Assert.Contains(
             referenceSet.Skip(2),
             point => point.Solution == 105);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void RebuildPreservesBestQualityMembersRegardlessOfStorageOrder()
-    {
+    { // Set up the input and exercise the contract under test.
         var rebuilder =
             new MaxMinScatterSearchReferenceSetRebuildingMethod<int>();
 
@@ -281,7 +281,7 @@ public sealed class AdvancedScatterSearchTests
                 },
                 qualityReferenceSetSize: 2,
                 new AbsoluteDistance(),
-                OptimizationSense.Minimize,
+                OptimizationSense.Minimize, // Treat lower objective values as preferable.
                 new ImmutableSolutionCloner<int>());
 
         Assert.True(rebuilt);
@@ -290,7 +290,7 @@ public sealed class AdvancedScatterSearchTests
         Assert.All(
             referenceSet.Take(2),
             point => Assert.False(point.IsNew));
-    }
+    } // End the scenario after all assertions have been evaluated.
     private static List<ScatterSearchReferencePoint<int>> BuildReferenceSet(
         IScatterSearchReferenceSetUpdateMethod<int> updater,
         params int[] values)
@@ -304,7 +304,7 @@ public sealed class AdvancedScatterSearchTests
             referenceSetSize: values.Length,
             qualityReferenceSetSize: 2,
             new AbsoluteDistance(),
-            OptimizationSense.Minimize,
+            OptimizationSense.Minimize, // Treat lower objective values as preferable.
             new ImmutableSolutionCloner<int>());
 
         return referenceSet;
@@ -319,27 +319,27 @@ public sealed class AdvancedScatterSearchTests
 
     private sealed class AbsoluteDistance :
         IScatterSearchDistance<int>
-    {
+    { // Keep scenario setup and checks for AbsoluteDistance together.
         public double Distance(
             in int left,
             in int right) =>
             Math.Abs(left - right);
-    }
+    } // End the fixture scope for AbsoluteDistance.
 
     private sealed class MinProblem :
         IOptimizationProblem<int>
-    {
+    { // Keep scenario setup and checks for MinProblem together.
         public OptimizationSense Sense =>
             OptimizationSense.Minimize;
 
         public double Evaluate(
             int solution) =>
             solution;
-    }
+    } // End the fixture scope for MinProblem.
 
     private sealed class QueueDiversification :
         IScatterSearchDiversificationGenerationMethod<int>
-    {
+    { // Keep scenario setup and checks for QueueDiversification together.
         private readonly Queue<int> _values;
 
         public QueueDiversification(
@@ -348,8 +348,8 @@ public sealed class AdvancedScatterSearchTests
                 new Queue<int>(values);
 
         public int Generate(
-            IOptimizationProblem<int> problem,
+            IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) =>
             _values.Dequeue();
-    }
-}
+    } // End the fixture scope for QueueDiversification.
+} // End the fixture scope for AdvancedScatterSearchTests.

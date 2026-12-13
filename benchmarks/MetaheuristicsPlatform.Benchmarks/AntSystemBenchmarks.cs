@@ -1,14 +1,14 @@
-using BenchmarkDotNet.Attributes;
-using MetaheuristicsPlatform.Algorithms.AntColony;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Random;
-using MetaheuristicsPlatform.Stopping;
+using BenchmarkDotNet.Attributes; // Expose benchmark lifecycle and measurement metadata to the runner.
+using MetaheuristicsPlatform.Algorithms.AntColony; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
-namespace MetaheuristicsPlatform.Benchmarks;
+namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate from the library's API.
 
-[MemoryDiagnoser]
+[MemoryDiagnoser] // Record allocations alongside elapsed time to characterize the workload.
 public class AntSystemBenchmarks
-{
+{ // Keep scenario setup and checks for AntSystemBenchmarks together.
     private readonly AntSystemOptimizer<int, int, int, CandidateEnumerator>
         _optimizer =
         new(
@@ -18,7 +18,7 @@ public class AntSystemBenchmarks
     private readonly Problem _problem = new();
     private readonly ImmutableSolutionCloner<int> _cloner = new();
 
-    [Benchmark]
+    [Benchmark] // Include this operation in the benchmark workload.
     public double CanonicalAntSystem()
     {
         return _optimizer.Optimize(
@@ -37,16 +37,16 @@ public class AntSystemBenchmarks
     }
 
     private sealed class Problem : IOptimizationProblem<int>
-    {
+    { // Keep scenario setup and checks for Problem together.
         public OptimizationSense Sense => OptimizationSense.Minimize;
 
         public double Evaluate(int solution) =>
             Math.Abs(100 - solution) + 1.0;
-    }
+    } // End the fixture scope for Problem.
 
     private struct CandidateEnumerator :
         IAntColonyCandidateEnumerator<int>
-    {
+    { // Keep scenario setup and checks for CandidateEnumerator together.
         private int _index;
 
         public bool MoveNext(out int component)
@@ -62,13 +62,13 @@ public class AntSystemBenchmarks
             component = default;
             return false;
         }
-    }
+    } // End the fixture scope for CandidateEnumerator.
 
     private sealed class ConstructionModel :
         IAntColonyConstructionModel<int, int, int, CandidateEnumerator>
-    {
+    { // Keep scenario setup and checks for ConstructionModel together.
         public int CreateInitialSolution(
-            IOptimizationProblem<int> problem,
+            IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) => 0;
 
         public bool IsComplete(
@@ -98,5 +98,5 @@ public class AntSystemBenchmarks
             in int component,
             IOptimizationProblem<int> problem) =>
             solution += component;
-    }
-}
+    } // End the fixture scope for ConstructionModel.
+} // End the fixture scope for AntSystemBenchmarks.

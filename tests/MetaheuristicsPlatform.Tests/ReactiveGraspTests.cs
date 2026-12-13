@@ -1,18 +1,18 @@
-using MetaheuristicsPlatform.Algorithms.Constructive;
-using MetaheuristicsPlatform.Algorithms.Neighborhood;
-using MetaheuristicsPlatform.Catalog;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Random;
-using MetaheuristicsPlatform.Stopping;
-using Xunit;
+using MetaheuristicsPlatform.Algorithms.Constructive; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Algorithms.Neighborhood; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
+using Xunit; // Use xUnit's test discovery and assertion APIs.
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class ReactiveGraspTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for ReactiveGraspTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void InitialReactiveProbabilitiesAreUniform()
-    {
+    { // Set up the input and exercise the contract under test.
         var controller =
             new PraisRibeiroReactiveAlphaController(
                 new[] { 0.1, 0.5, 0.9 },
@@ -23,11 +23,11 @@ public sealed class ReactiveGraspTests
         Assert.Equal(1.0 / 3.0, controller.GetProbability(1), 12);
         Assert.Equal(1.0 / 3.0, controller.GetProbability(2), 12);
         Assert.Equal(0, controller.ProbabilityUpdates);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void MinimizationRatioUpdateFavorsLowerAverageObjective()
-    {
+    { // Set up the input and exercise the contract under test.
         var controller =
             new PraisRibeiroReactiveAlphaController(
                 new[] { 0.1, 0.9 },
@@ -40,11 +40,11 @@ public sealed class ReactiveGraspTests
         Assert.Equal(2.0 / 3.0, controller.GetProbability(0), 12);
         Assert.Equal(1.0 / 3.0, controller.GetProbability(1), 12);
         Assert.Equal(1, controller.ProbabilityUpdates);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void MaximizationMirrorRatioFavorsHigherAverageObjective()
-    {
+    { // Set up the input and exercise the contract under test.
         var controller =
             new PraisRibeiroReactiveAlphaController(
                 new[] { 0.1, 0.9 },
@@ -57,11 +57,11 @@ public sealed class ReactiveGraspTests
         Assert.Equal(2.0 / 3.0, controller.GetProbability(0), 12);
         Assert.Equal(1.0 / 3.0, controller.GetProbability(1), 12);
         Assert.Equal(1, controller.ProbabilityUpdates);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void ProbabilityUpdateWaitsUntilEveryAlphaHasBeenObserved()
-    {
+    { // Set up the input and exercise the contract under test.
         var controller =
             new PraisRibeiroReactiveAlphaController(
                 new[] { 0.1, 0.9 },
@@ -77,11 +77,11 @@ public sealed class ReactiveGraspTests
 
         Assert.Equal(1, controller.ProbabilityUpdates);
         Assert.Equal(2, controller.DistinctObserved);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void CanonicalRatioUpdateRejectsZeroOrNegativeObjectives()
-    {
+    { // Set up the input and exercise the contract under test.
         var controller =
             new PraisRibeiroReactiveAlphaController(
                 new[] { 0.1, 0.9 },
@@ -98,11 +98,11 @@ public sealed class ReactiveGraspTests
             exception.Message.Contains(
                 "strictly positive",
                 StringComparison.OrdinalIgnoreCase));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void RouletteSelectionUsesCurrentReactiveProbabilities()
-    {
+    { // Set up the input and exercise the contract under test.
         var controller =
             new PraisRibeiroReactiveAlphaController(
                 new[] { 0.1, 0.9 },
@@ -118,11 +118,11 @@ public sealed class ReactiveGraspTests
 
         Assert.Equal(1, selected);
         Assert.Equal(0.9, controller.GetAlpha(selected), 12);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void ReactiveParametersRejectInvalidAlphaSets()
-    {
+    { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentException>(() =>
             new ReactiveGraspParameters
             {
@@ -135,22 +135,22 @@ public sealed class ReactiveGraspTests
                 AlphaValues = new[] { 0.2, 0.2 }
             }.Validate());
 
-        Assert.Throws<ArgumentOutOfRangeException>(() =>
+        Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new ReactiveGraspParameters
             {
                 AlphaValues = new[] { -0.1, 0.5 }
             }.Validate());
 
-        Assert.Throws<ArgumentOutOfRangeException>(() =>
+        Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new ReactiveGraspParameters
             {
                 ProbabilityUpdatePeriod = 0
             }.Validate());
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void ReactiveOptimizerUsesCommonIterationStoppingLifecycle()
-    {
+    { // Set up the input and exercise the contract under test.
         var optimizer =
             new ReactiveGraspOptimizer<int>(
                 new PositiveFixedConstructionProcedure(),
@@ -165,17 +165,17 @@ public sealed class ReactiveGraspTests
                     AlphaValues = new[] { 0.2 },
                     ProbabilityUpdatePeriod = 1
                 },
-                new ImmutableSolutionCloner<int>(),
+                new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
                 new MaxIterationsStoppingCriterion(3),
-                cancellationToken: TestContext.Current.CancellationToken);
+                cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.Equal("MaxIterations", result.StopDecision.Criterion);
         Assert.Equal("reactive-grasp-prais-ribeiro-2000", result.Algorithm.Id);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void CanonicalGraspNowUsesCommonIterationStoppingLifecycle()
-    {
+    { // Set up the input and exercise the contract under test.
         var optimizer =
             new GraspOptimizer<int>(
                 new PositiveFixedConstructionProcedure(),
@@ -189,16 +189,16 @@ public sealed class ReactiveGraspTests
                     MaximumIterations = 20,
                     Alpha = 0.2
                 },
-                new ImmutableSolutionCloner<int>(),
+                new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
                 new MaxIterationsStoppingCriterion(2),
-                cancellationToken: TestContext.Current.CancellationToken);
+                cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.Equal("MaxIterations", result.StopDecision.Criterion);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void StableIdAndRuntimeCatalogExposeReactiveGrasp()
-    {
+    { // Set up the input and exercise the contract under test.
         Assert.Equal(
             "reactive-grasp-prais-ribeiro-2000",
             MetaheuristicAlgorithmIds.ReactiveGrasp);
@@ -209,54 +209,54 @@ public sealed class ReactiveGraspTests
 
         Assert.Equal("constructive-methods", entry.Category);
         Assert.True(entry.RequiresComposition);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void ReactiveDescriptorCarriesPraisRibeiroReference()
-    {
+    { // Set up the input and exercise the contract under test.
         var optimizer =
             new ReactiveGraspOptimizer<int>(
                 new PositiveFixedConstructionProcedure(),
                 new NoOpLocalSearchProcedure());
 
         Assert.Contains(
-            optimizer.Descriptor.References,
+            optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference =>
                 reference.Doi == "10.1287/ijoc.12.3.164.12639");
-    }
+    } // End the scenario after all assertions have been evaluated.
 
     private sealed class PositiveMinimizationProblem :
         IOptimizationProblem<int>
-    {
+    { // Keep scenario setup and checks for PositiveMinimizationProblem together.
         public OptimizationSense Sense =>
             OptimizationSense.Minimize;
 
         public double Evaluate(int solution) =>
             Math.Max(1.0, solution);
-    }
+    } // End the fixture scope for PositiveMinimizationProblem.
 
     private sealed class PositiveFixedConstructionProcedure :
         IGraspConstructionProcedure<int>
-    {
+    { // Keep scenario setup and checks for PositiveFixedConstructionProcedure together.
         public GraspConstructionResult<int> Construct(
-            IOptimizationProblem<int> problem,
+            IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random,
             double alpha,
             int maximumConstructionSteps,
             CancellationToken cancellationToken)
         {
-            cancellationToken.ThrowIfCancellationRequested();
+            cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             return new GraspConstructionResult<int>(
                 Solution: 10,
                 ConstructionSteps: 1,
                 GreedyScoreEvaluations: 1);
         }
-    }
+    } // End the fixture scope for PositiveFixedConstructionProcedure.
 
     private sealed class NoOpLocalSearchProcedure :
         ILocalSearchProcedure<int>
-    {
+    { // Keep scenario setup and checks for NoOpLocalSearchProcedure together.
         public LocalSearchProcedureResult Improve(
             ref int solution,
             double currentFitness,
@@ -264,7 +264,7 @@ public sealed class ReactiveGraspTests
             ISolutionCloner<int> solutionCloner,
             CancellationToken cancellationToken)
         {
-            cancellationToken.ThrowIfCancellationRequested();
+            cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             return new LocalSearchProcedureResult(
                 currentFitness,
@@ -272,17 +272,17 @@ public sealed class ReactiveGraspTests
                 localOptimum: true,
                 StoppingDecision.Continue("NoOpLocalSearch"));
         }
-    }
+    } // End the fixture scope for NoOpLocalSearchProcedure.
 
     private sealed class FixedDoubleRandomSource :
         IRandomSource
-    {
+    { // Keep scenario setup and checks for FixedDoubleRandomSource together.
         private readonly double _value;
 
         public FixedDoubleRandomSource(double value)
-        {
+        { // Establish the initial state of FixedDoubleRandomSource.
             _value = value;
-        }
+        } // Complete FixedDoubleRandomSource construction after its initialization steps.
 
         public ulong Seed => 1UL;
 
@@ -299,5 +299,5 @@ public sealed class ReactiveGraspTests
 
         public void Fill(Span<byte> buffer) =>
             buffer.Clear();
-    }
-}
+    } // End the fixture scope for FixedDoubleRandomSource.
+} // End the fixture scope for ReactiveGraspTests.

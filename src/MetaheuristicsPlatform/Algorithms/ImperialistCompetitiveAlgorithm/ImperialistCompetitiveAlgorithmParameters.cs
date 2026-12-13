@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Parameters;
+using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 namespace MetaheuristicsPlatform.Algorithms.ImperialistCompetitiveAlgorithm;
 /// <summary>Defines the settings passed to the Imperialist Competitive Algorithm implementation.</summary>
 public sealed class ImperialistCompetitiveAlgorithmParameters : IMetaheuristicParameters

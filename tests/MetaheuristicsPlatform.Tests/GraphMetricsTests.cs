@@ -1,15 +1,15 @@
-using MetaheuristicsPlatform.Algorithms.PSO.Topologies;
+using MetaheuristicsPlatform.Algorithms.PSO.Topologies; // Bring the algorithm family under evaluation into scope.
 using MetaheuristicsPlatform.Graphs;
-using MetaheuristicsPlatform.Random;
-using MetaheuristicsPlatform.Core;
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class GraphMetricsTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for GraphMetricsTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void FullyConnectedGraph_HasExpectedMetrics()
-    {
+    { // Set up the input and exercise the contract under test.
         var topology = new FullyConnectedTopology(includeSelf: true);
         var context = new PsoTopologyContext(
             5,
@@ -29,5 +29,5 @@ public sealed class GraphMetricsTests
         Assert.Equal(1, metrics.Diameter);
         Assert.Equal(1.0, metrics.AveragePathLength, 12);
         Assert.Equal(1.0, metrics.AverageClusteringCoefficient, 12);
-    }
-}
+    } // End the scenario after all assertions have been evaluated.
+} // End the fixture scope for GraphMetricsTests.

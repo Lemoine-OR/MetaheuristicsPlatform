@@ -1,6 +1,6 @@
 using System.Runtime.CompilerServices;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 using MetaheuristicsPlatform.Trajectory;
 using MetaheuristicsPlatform.Trajectory.Acceptance;
 
@@ -21,13 +21,13 @@ public sealed class DemonAcceptancePolicy : ITrajectoryAcceptancePolicy
     /// <param name="initialCredit">Credit available to the acceptance policy before the first proposal.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public DemonAcceptancePolicy(double initialCredit)
-    {
+    { // Establish the initial state of DemonAcceptancePolicy.
         if (!double.IsFinite(initialCredit) || initialCredit < 0.0)
             throw new ArgumentOutOfRangeException(nameof(initialCredit));
 
         InitialCredit = initialCredit;
         Credit = initialCredit;
-    }
+    } // Complete DemonAcceptancePolicy construction after its initialization steps.
 
     /// <summary>The credit available to the demon at the start of the search.</summary>
     public double InitialCredit { get; }
@@ -44,7 +44,7 @@ public sealed class DemonAcceptancePolicy : ITrajectoryAcceptancePolicy
         in TrajectoryAcceptanceContext context,
         IRandomSource random)
     {
-        ArgumentNullException.ThrowIfNull(random);
+        ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
         double energyChange = ComputeEnergyChange(
             context.Sense,
             context.CurrentObjective,

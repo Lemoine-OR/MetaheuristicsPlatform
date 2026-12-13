@@ -1,5 +1,5 @@
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
 namespace MetaheuristicsPlatform.Algorithms.GeneticAlgorithm;
 
@@ -14,10 +14,10 @@ public sealed class GeneticPopulationMember<TSolution>
     public GeneticPopulationMember(
         TSolution solution,
         double objective)
-    {
+    { // Establish the initial state of GeneticPopulationMember.
         Solution = solution;
         Objective = objective;
-    }
+    } // Complete GeneticPopulationMember construction after its initialization steps.
 
     /// <summary>Solution represented by this entry.</summary>
     public TSolution Solution { get; }
@@ -154,11 +154,11 @@ public sealed class DelegateGeneticPopulationInitializer<TSolution> :
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public DelegateGeneticPopulationInitializer(
         GeneticPopulationInitializerDelegate<TSolution> initializer)
-    {
+    { // Establish the initial state of DelegateGeneticPopulationInitializer.
         _initializer =
             initializer ??
             throw new ArgumentNullException(nameof(initializer));
-    }
+    } // Complete DelegateGeneticPopulationInitializer construction after its initialization steps.
 
     /// <summary>Produces a starting solution for the supplied problem.</summary>
     /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
@@ -182,11 +182,11 @@ public sealed class DelegateGeneticParentSelectionMethod<TSolution> :
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public DelegateGeneticParentSelectionMethod(
         GeneticParentSelectionDelegate<TSolution> selection)
-    {
+    { // Establish the initial state of DelegateGeneticParentSelectionMethod.
         _selection =
             selection ??
             throw new ArgumentNullException(nameof(selection));
-    }
+    } // Complete DelegateGeneticParentSelectionMethod construction after its initialization steps.
 
     /// <summary>Selects a parent from the current genetic population.</summary>
     /// <param name="population">Population from which candidates may be selected.</param>
@@ -212,11 +212,11 @@ public sealed class DelegateGeneticCrossoverMethod<TSolution> :
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public DelegateGeneticCrossoverMethod(
         GeneticCrossoverDelegate<TSolution> crossover)
-    {
+    { // Establish the initial state of DelegateGeneticCrossoverMethod.
         _crossover =
             crossover ??
             throw new ArgumentNullException(nameof(crossover));
-    }
+    } // Complete DelegateGeneticCrossoverMethod construction after its initialization steps.
 
     /// <summary>Combines two parent representations using the configured crossover.</summary>
     /// <param name="firstParent">First parent supplied to crossover.</param>
@@ -248,11 +248,11 @@ public sealed class DelegateGeneticMutationMethod<TSolution> :
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public DelegateGeneticMutationMethod(
         GeneticMutationDelegate<TSolution> mutation)
-    {
+    { // Establish the initial state of DelegateGeneticMutationMethod.
         _mutation =
             mutation ??
             throw new ArgumentNullException(nameof(mutation));
-    }
+    } // Complete DelegateGeneticMutationMethod construction after its initialization steps.
 
     /// <summary>Applies the candidate mutation used by the genetic search.</summary>
     /// <param name="solution">Solution passed to the operation.</param>

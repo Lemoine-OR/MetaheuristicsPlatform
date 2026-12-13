@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
 namespace MetaheuristicsPlatform.Algorithms.AdaptiveLargeNeighborhoodSearch;
 
@@ -12,7 +12,7 @@ public static class AdaptiveLargeNeighborhoodAdaptation
     public static int SelectIndex(IReadOnlyList<double> weights, IRandomSource random)
     {
         ArgumentNullException.ThrowIfNull(weights);
-        ArgumentNullException.ThrowIfNull(random);
+        ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         if (weights.Count == 0)
             throw new ArgumentException("Adaptive LNS operator pool must be non-empty.", nameof(weights));
@@ -89,7 +89,7 @@ public static class AdaptiveLargeNeighborhoodAdaptation
         bool accepted,
         AdaptiveLargeNeighborhoodSearchParameters parameters)
     {
-        ArgumentNullException.ThrowIfNull(parameters);
+        ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
 
         if (!isNovel) return 0.0;
         if (isNewGlobalBest) return parameters.GlobalBestReward;

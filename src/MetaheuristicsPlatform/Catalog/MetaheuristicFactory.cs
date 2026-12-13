@@ -18,499 +18,499 @@ public static class MetaheuristicFactory
         new(StringComparer.Ordinal);
 
     static MetaheuristicFactory()
-    {
-        RegisterAssemblyType(
+    { // Establish the initial state of MetaheuristicFactory.
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.ParticleSwarm,
             "MetaheuristicsPlatform.Algorithms.PSO.ParticleSwarmOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.ArtificialBeeColony,
             "MetaheuristicsPlatform.Algorithms.ArtificialBeeColony.ArtificialBeeColonyOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.Firefly,
             "MetaheuristicsPlatform.Algorithms.Firefly.FireflyOptimizer");
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.HarmonySearch,
             "MetaheuristicsPlatform.Algorithms.HarmonySearch.HarmonySearchOptimizer");
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.ImprovedHarmonySearch,
             "MetaheuristicsPlatform.Algorithms.HarmonySearch.ImprovedHarmonySearchOptimizer");
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.GlobalBestHarmonySearch,
             "MetaheuristicsPlatform.Algorithms.HarmonySearch.GlobalBestHarmonySearchOptimizer");
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.SelfAdaptiveGlobalBestHarmonySearch,
             "MetaheuristicsPlatform.Algorithms.HarmonySearch.SelfAdaptiveGlobalBestHarmonySearchOptimizer");
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.NovelGlobalHarmonySearch,
             "MetaheuristicsPlatform.Algorithms.HarmonySearch.NovelGlobalHarmonySearchOptimizer");
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.ParameterSettingFreeHarmonySearch,
             "MetaheuristicsPlatform.Algorithms.HarmonySearch.ParameterSettingFreeHarmonySearchOptimizer");
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.AdvancedParameterSettingFreeHarmonySearchIteration,
             "MetaheuristicsPlatform.Algorithms.HarmonySearch.AdvancedParameterSettingFreeHarmonySearchIterationOptimizer");
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.AdvancedParameterSettingFreeHarmonySearchObject,
             "MetaheuristicsPlatform.Algorithms.HarmonySearch.AdvancedParameterSettingFreeHarmonySearchObjectOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.DifferentialHarmonySearch,
             "MetaheuristicsPlatform.Algorithms.HarmonySearch.DifferentialHarmonySearchOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.ExploratoryHarmonySearch,
             "MetaheuristicsPlatform.Algorithms.HarmonySearch.ExploratoryHarmonySearchOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.ImprovedHarmonySearchDifferentialMutation,
             "MetaheuristicsPlatform.Algorithms.HarmonySearch.ImprovedHarmonySearchDifferentialMutationOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.NovelSelfAdaptiveHarmonySearch,
             "MetaheuristicsPlatform.Algorithms.HarmonySearch.NovelSelfAdaptiveHarmonySearchOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.AdaptiveHarmonySearchDifferentialEvolution,
             "MetaheuristicsPlatform.Algorithms.HarmonySearch.AdaptiveHarmonySearchDifferentialEvolutionOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.CmaEs,
             "MetaheuristicsPlatform.Algorithms.CMAES.CmaEsOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.ActiveCmaEs,
             "MetaheuristicsPlatform.Algorithms.CMAES.ActiveCmaEsOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.SeparableCmaEs,
             "MetaheuristicsPlatform.Algorithms.CMAES.SeparableCmaEsOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.IpopCmaEs,
             "MetaheuristicsPlatform.Algorithms.CMAES.IpopCmaEsOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.BipopCmaEs,
             "MetaheuristicsPlatform.Algorithms.CMAES.BipopCmaEsOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.ContinuousCrossEntropy,
             "MetaheuristicsPlatform.Algorithms.CrossEntropy.ContinuousCrossEntropyOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.DifferentialEvolution,
             "MetaheuristicsPlatform.Algorithms.DE.DifferentialEvolutionOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.Jde,
             "MetaheuristicsPlatform.Algorithms.DE.Adaptive.SelfAdaptiveDifferentialEvolutionOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.Jade,
             "MetaheuristicsPlatform.Algorithms.DE.Adaptive.JadeOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.Shade,
             "MetaheuristicsPlatform.Algorithms.DE.Adaptive.ShadeOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.LShade,
             "MetaheuristicsPlatform.Algorithms.DE.Adaptive.LShadeOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.BiogeographyBasedOptimization,
             "MetaheuristicsPlatform.Algorithms.BiogeographyBasedOptimization.BiogeographyBasedOptimizationOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.CuckooSearch,
             "MetaheuristicsPlatform.Algorithms.CuckooSearch.CuckooSearchOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.BatAlgorithm,
             "MetaheuristicsPlatform.Algorithms.BatAlgorithm.BatAlgorithmOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.FlowerPollinationAlgorithm,
             "MetaheuristicsPlatform.Algorithms.FlowerPollination.FlowerPollinationOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.GreyWolfOptimizer,
             "MetaheuristicsPlatform.Algorithms.GreyWolf.GreyWolfOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.MothFlameOptimization,
             "MetaheuristicsPlatform.Algorithms.MothFlame.MothFlameOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.WhaleOptimizationAlgorithm,
             "MetaheuristicsPlatform.Algorithms.WhaleOptimization.WhaleOptimizationAlgorithmOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.SineCosineAlgorithm,
             "MetaheuristicsPlatform.Algorithms.SineCosine.SineCosineAlgorithmOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.SalpSwarmAlgorithm,
             "MetaheuristicsPlatform.Algorithms.SalpSwarm.SalpSwarmAlgorithmOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.HarrisHawksOptimization,
             "MetaheuristicsPlatform.Algorithms.HarrisHawks.HarrisHawksOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.BigBangBigCrunch,
             "MetaheuristicsPlatform.Algorithms.BigBangBigCrunch.BigBangBigCrunchOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.GravitationalSearch,
             "MetaheuristicsPlatform.Algorithms.GravitationalSearch.GravitationalSearchOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.TeachingLearningBasedOptimization,
             "MetaheuristicsPlatform.Algorithms.TeachingLearningBasedOptimization.TeachingLearningBasedOptimizationOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.CrowSearch,
             "MetaheuristicsPlatform.Algorithms.CrowSearch.CrowSearchOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.Jaya,
             "MetaheuristicsPlatform.Algorithms.Jaya.JayaOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.ImperialistCompetitiveAlgorithm,
             "MetaheuristicsPlatform.Algorithms.ImperialistCompetitiveAlgorithm.ImperialistCompetitiveAlgorithmOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.BlackHoleAlgorithm,
             "MetaheuristicsPlatform.Algorithms.BlackHole.BlackHoleOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.SymbioticOrganismsSearch,
             "MetaheuristicsPlatform.Algorithms.SymbioticOrganismsSearch.SymbioticOrganismsSearchOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.MultiVerseOptimizer,
             "MetaheuristicsPlatform.Algorithms.MultiVerseOptimizer.MultiVerseOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.EquilibriumOptimizer,
             "MetaheuristicsPlatform.Algorithms.EquilibriumOptimizer.EquilibriumOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.InertiaWeightParticleSwarm,
             "MetaheuristicsPlatform.Algorithms.PSO.Scientific.InertiaWeightParticleSwarmOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.ConstrictionParticleSwarm,
             "MetaheuristicsPlatform.Algorithms.PSO.Scientific.ConstrictionParticleSwarmOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.BareBonesParticleSwarm,
             "MetaheuristicsPlatform.Algorithms.PSO.BareBones.BareBonesParticleSwarmOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.FullyInformedParticleSwarm,
             "MetaheuristicsPlatform.Algorithms.PSO.Scientific.FullyInformedParticleSwarmOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.ComprehensiveLearningParticleSwarm,
             "MetaheuristicsPlatform.Algorithms.PSO.ComprehensiveLearning.ComprehensiveLearningParticleSwarmOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.CooperativeParticleSwarm,
             "MetaheuristicsPlatform.Algorithms.PSO.Cooperative.CooperativeParticleSwarmOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.StandardParticleSwarm2007,
             "MetaheuristicsPlatform.Algorithms.PSO.Standard2007.StandardPso2007Optimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.SpeciesBasedParticleSwarm,
             "MetaheuristicsPlatform.Algorithms.PSO.Speciation.SpeciesBasedParticleSwarmOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.NsgaII,
             "MetaheuristicsPlatform.Algorithms.Multiobjective.NsgaII.NsgaIIOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.Paes,
             "MetaheuristicsPlatform.Algorithms.Multiobjective.Paes.PaesOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.PesaII,
             "MetaheuristicsPlatform.Algorithms.Multiobjective.PesaII.PesaIIOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.Ibea,
             "MetaheuristicsPlatform.Algorithms.Multiobjective.Ibea.IbeaOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.Moead,
             "MetaheuristicsPlatform.Algorithms.Multiobjective.Moead.MoeadOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.Mopso,
             "MetaheuristicsPlatform.Algorithms.Multiobjective.Mopso.MopsoOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.Smpso,
             "MetaheuristicsPlatform.Algorithms.Multiobjective.Smpso.SmpsoOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.NsgaIII,
             "MetaheuristicsPlatform.Algorithms.Multiobjective.NsgaIII.NsgaIIIOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.SmsEmoa,
             "MetaheuristicsPlatform.Algorithms.Multiobjective.SmsEmoa.SmsEmoaOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.Rvea,
             "MetaheuristicsPlatform.Algorithms.Multiobjective.Rvea.RveaOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.Spea,
             "MetaheuristicsPlatform.Algorithms.Multiobjective.Spea.SpeaOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.Spea2,
             "MetaheuristicsPlatform.Algorithms.Multiobjective.Spea2.Spea2Optimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.Nsga,
             "MetaheuristicsPlatform.Algorithms.Multiobjective.Nsga.NsgaOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.Grea,
             "MetaheuristicsPlatform.Algorithms.Multiobjective.Grea.GreaOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.MoCmaEs,
             "MetaheuristicsPlatform.Algorithms.Multiobjective.MoCmaEs.MoCmaEsOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.MoeadDe,
             "MetaheuristicsPlatform.Algorithms.Multiobjective.MoeadDe.MoeadDeOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.Hype,
             "MetaheuristicsPlatform.Algorithms.Multiobjective.Hype.HypeOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.TwoArch2,
             "MetaheuristicsPlatform.Algorithms.Multiobjective.TwoArch2.TwoArch2Optimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.Moeadd,
             "MetaheuristicsPlatform.Algorithms.Multiobjective.Moeadd.MoeaddOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.ThetaDea,
             "MetaheuristicsPlatform.Algorithms.Multiobjective.ThetaDea.ThetaDeaOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.Knea,
             "MetaheuristicsPlatform.Algorithms.Multiobjective.Knea.KneaOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.Vaea,
             "MetaheuristicsPlatform.Algorithms.Multiobjective.Vaea.VaeaOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.DebConstraintGa,
             "MetaheuristicsPlatform.Algorithms.Constraints.DebConstraintGa.DebConstraintGaOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.StochasticRankingEs,
             "MetaheuristicsPlatform.Algorithms.Constraints.StochasticRankingEs.StochasticRankingEsOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.DominanceTournamentGa,
             "MetaheuristicsPlatform.Algorithms.Constraints.DominanceTournamentGa.DominanceTournamentGaOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.JoinesHouckPenaltyGa,
             "MetaheuristicsPlatform.Algorithms.Constraints.JoinesHouckPenaltyGa.JoinesHouckPenaltyGaOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.HomaifarPenaltyGa,
             "MetaheuristicsPlatform.Algorithms.Constraints.HomaifarPenaltyGa.HomaifarPenaltyGaOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.AdaptivePenaltyGa,
             "MetaheuristicsPlatform.Algorithms.Constraints.AdaptivePenaltyGa.AdaptivePenaltyGaOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.TessemaYenPenaltyGa,
             "MetaheuristicsPlatform.Algorithms.Constraints.TessemaYenPenaltyGa.TessemaYenPenaltyGaOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.EpsilonConstrainedDe,
             "MetaheuristicsPlatform.Algorithms.Constraints.EpsilonConstrainedDe.EpsilonConstrainedDeOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.GenocopIII,
             "MetaheuristicsPlatform.Algorithms.Constraints.GenocopIII.GenocopIIIOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.HomomorphousMappingEa,
             "MetaheuristicsPlatform.Algorithms.Constraints.HomomorphousMappingEa.HomomorphousMappingEaOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.EnsembleConstraintHandling,
             "MetaheuristicsPlatform.Algorithms.Constraints.EnsembleConstraintHandling.EnsembleConstraintHandlingOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.InfeasibilityDrivenEa,
             "MetaheuristicsPlatform.Algorithms.Constraints.InfeasibilityDrivenEa.InfeasibilityDrivenEaOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.ClearingGa,
             "MetaheuristicsPlatform.Algorithms.Multimodal.ClearingGa.ClearingGaOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.SpeciesConservingGa,
             "MetaheuristicsPlatform.Algorithms.Multimodal.SpeciesConservingGa.SpeciesConservingGaOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.CrowdingDe,
             "MetaheuristicsPlatform.Algorithms.Multimodal.CrowdingDe.CrowdingDeOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.SpeciesBasedPso,
             "MetaheuristicsPlatform.Algorithms.Multimodal.SpeciesBasedPso.SpeciesBasedPsoOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.VectorNichePso,
             "MetaheuristicsPlatform.Algorithms.Multimodal.VectorNichePso.VectorNichePsoOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.AdaptiveNichingPso,
             "MetaheuristicsPlatform.Algorithms.Multimodal.AdaptiveNichingPso.AdaptiveNichingPsoOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.NeighborhoodMutationDe,
             "MetaheuristicsPlatform.Algorithms.Multimodal.NeighborhoodMutationDe.NeighborhoodMutationDeOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.LocallyInformedPso,
             "MetaheuristicsPlatform.Algorithms.Multimodal.LocallyInformedPso.LocallyInformedPsoOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.BiobjectiveMultimodalEa,
             "MetaheuristicsPlatform.Algorithms.Multimodal.BiobjectiveMultimodalEa.BiobjectiveMultimodalEaOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.DynamicNicheSharingGa,
             "MetaheuristicsPlatform.Algorithms.Multimodal.DynamicNicheSharingGa.DynamicNicheSharingGaOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.FuzzyClusteringNichingGa,
             "MetaheuristicsPlatform.Algorithms.Multimodal.FuzzyClusteringNichingGa.FuzzyClusteringNichingGaOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.AdaptiveRestrictedTournamentGa,
             "MetaheuristicsPlatform.Algorithms.Multimodal.AdaptiveRestrictedTournamentGa.AdaptiveRestrictedTournamentGaOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.TabuSearchHyperHeuristic,
             "MetaheuristicsPlatform.Algorithms.HyperHeuristics.TabuSearchHyperHeuristic.TabuSearchHyperHeuristicOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.CaseBasedHyperHeuristic,
             "MetaheuristicsPlatform.Algorithms.HyperHeuristics.CaseBasedHyperHeuristic.CaseBasedHyperHeuristicOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.GraphBasedHyperHeuristic,
             "MetaheuristicsPlatform.Algorithms.HyperHeuristics.GraphBasedHyperHeuristic.GraphBasedHyperHeuristicOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.LateAcceptanceHyperHeuristic,
             "MetaheuristicsPlatform.Algorithms.HyperHeuristics.LateAcceptanceHyperHeuristic.LateAcceptanceHyperHeuristicOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.DynamicMabHyperHeuristic,
             "MetaheuristicsPlatform.Algorithms.HyperHeuristics.DynamicMabHyperHeuristic.DynamicMabHyperHeuristicOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.ExtremeValueMabHyperHeuristic,
             "MetaheuristicsPlatform.Algorithms.HyperHeuristics.ExtremeValueMabHyperHeuristic.ExtremeValueMabHyperHeuristicOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.BanditAosHyperHeuristic,
             "MetaheuristicsPlatform.Algorithms.HyperHeuristics.BanditAosHyperHeuristic.BanditAosHyperHeuristicOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.FrrmabHyperHeuristic,
             "MetaheuristicsPlatform.Algorithms.HyperHeuristics.FrrmabHyperHeuristic.FrrmabHyperHeuristicOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.ReinforcementLearningGreatDelugeHyperHeuristic,
             "MetaheuristicsPlatform.Algorithms.HyperHeuristics.ReinforcementLearningGreatDelugeHyperHeuristic.ReinforcementLearningGreatDelugeHyperHeuristicOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.IlsBanditHyperHeuristic,
             "MetaheuristicsPlatform.Algorithms.HyperHeuristics.IlsBanditHyperHeuristic.IlsBanditHyperHeuristicOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.LateAcceptanceCrossDomainHyperHeuristic,
             "MetaheuristicsPlatform.Algorithms.HyperHeuristics.LateAcceptanceCrossDomainHyperHeuristic.LateAcceptanceCrossDomainHyperHeuristicOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.FuzzyAdaptiveLateAcceptanceHyperHeuristic,
             "MetaheuristicsPlatform.Algorithms.HyperHeuristics.FuzzyAdaptiveLateAcceptanceHyperHeuristic.FuzzyAdaptiveLateAcceptanceHyperHeuristicOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.LocalBranchingMatheuristic,
             "MetaheuristicsPlatform.Algorithms.Matheuristics.LocalBranching.LocalBranchingMatheuristicOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.RinsMatheuristic,
             "MetaheuristicsPlatform.Algorithms.Matheuristics.RINS.RinsMatheuristicOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.FeasibilityPumpMatheuristic,
             "MetaheuristicsPlatform.Algorithms.Matheuristics.FeasibilityPump.FeasibilityPumpMatheuristicOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.GeneralMipFeasibilityPump,
             "MetaheuristicsPlatform.Algorithms.Matheuristics.GeneralFeasibilityPump.GeneralMipFeasibilityPumpOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.ImprovedFeasibilityPump,
             "MetaheuristicsPlatform.Algorithms.Matheuristics.ImprovedFeasibilityPump.ImprovedFeasibilityPumpOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.DinsMatheuristic,
             "MetaheuristicsPlatform.Algorithms.Matheuristics.DINS.DinsMatheuristicOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.KernelSearchMatheuristic,
             "MetaheuristicsPlatform.Algorithms.Matheuristics.KernelSearch.KernelSearchMatheuristicOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.MipAdaptiveLargeNeighborhoodSearch,
             "MetaheuristicsPlatform.Algorithms.Matheuristics.MipAdaptiveLns.MipAdaptiveLargeNeighborhoodSearchOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.RensMatheuristic,
             "MetaheuristicsPlatform.Algorithms.Matheuristics.RENS.RensMatheuristicOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.ProximitySearchMatheuristic,
             "MetaheuristicsPlatform.Algorithms.Matheuristics.ProximitySearch.ProximitySearchMatheuristicOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.CmsaMatheuristic,
             "MetaheuristicsPlatform.Algorithms.Matheuristics.CMSA.CmsaMatheuristicOptimizer");
 
-        RegisterAssemblyType(
+        RegisterAssemblyType( // Bind the catalog entry to an implementation identity.
             MetaheuristicAlgorithmIds.KernelPumpMatheuristic,
             "MetaheuristicsPlatform.Algorithms.Matheuristics.KernelPump.KernelPumpMatheuristicOptimizer");
-    }
+    } // Complete MetaheuristicFactory construction after its initialization steps.
 
     /// <summary>Identifiers currently registered in the factory.</summary>
     public static IReadOnlyCollection<string> RegisteredIds =>

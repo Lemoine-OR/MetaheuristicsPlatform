@@ -1,13 +1,13 @@
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Stopping;
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class StoppingCriterionTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for StoppingCriterionTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void MaxIterations_StopsAtLimit()
-    {
+    { // Set up the input and exercise the contract under test.
         var criterion = new MaxIterationsStoppingCriterion(10);
         var state = new OptimizationState(10, 50, TimeSpan.Zero, true, 1.0, 8, 40, 4);
 
@@ -15,22 +15,22 @@ public sealed class StoppingCriterionTests
 
         Assert.True(decision.ShouldStop);
         Assert.Equal("MaxIterations", decision.Criterion);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void TargetFitness_RespectsMinimization()
-    {
+    { // Set up the input and exercise the contract under test.
         var criterion = new TargetFitnessStoppingCriterion(10.0);
         var state = new OptimizationState(1, 1, TimeSpan.Zero, true, 9.5, 0, 1, 1);
 
         StoppingDecision decision = criterion.Evaluate(in state, OptimizationSense.Minimize);
 
         Assert.True(decision.ShouldStop);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void Any_StopsWhenOneChildStops()
-    {
+    { // Set up the input and exercise the contract under test.
         var criterion = new AnyStoppingCriterion(
             new MaxIterationsStoppingCriterion(100),
             new MaxEvaluationsStoppingCriterion(10));
@@ -41,5 +41,5 @@ public sealed class StoppingCriterionTests
 
         Assert.True(decision.ShouldStop);
         Assert.Equal("MaxEvaluations", decision.Criterion);
-    }
-}
+    } // End the scenario after all assertions have been evaluated.
+} // End the fixture scope for StoppingCriterionTests.

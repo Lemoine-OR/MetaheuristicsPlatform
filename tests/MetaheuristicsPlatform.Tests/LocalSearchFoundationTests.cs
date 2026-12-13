@@ -1,82 +1,82 @@
-using MetaheuristicsPlatform.Algorithms.Neighborhood;
-using MetaheuristicsPlatform.Catalog;
-using MetaheuristicsPlatform.Core;
+using MetaheuristicsPlatform.Algorithms.Neighborhood; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Neighborhoods;
-using MetaheuristicsPlatform.Stopping;
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 using MetaheuristicsPlatform.Trajectory.Moves;
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class LocalSearchFoundationTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for LocalSearchFoundationTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void BestImprovementLocalSearchReachesLineOptimum()
-    {
+    { // Set up the input and exercise the contract under test.
         var optimizer = new BestImprovementLocalSearchOptimizer<int, StepMove, int, LineEnumerator>(
             Initial(0), new LineNeighborhood(), new StepMoveOperator(), new QuadraticDelta(3));
 
         OptimizationResult<int> result = optimizer.Optimize(
             new QuadraticProblem(3),
             new LocalSearchParameters(),
-            new ImmutableSolutionCloner<int>(),
+            new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
             new MaxIterationsStoppingCriterion(100),
-            cancellationToken: TestContext.Current.CancellationToken);
+            cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.Equal(3, result.BestSolution);
         Assert.Equal(0.0, result.BestFitness, 12);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void FirstImprovementLocalSearchReachesLineOptimum()
-    {
+    { // Set up the input and exercise the contract under test.
         var optimizer = new FirstImprovementLocalSearchOptimizer<int, StepMove, int, LineEnumerator>(
             Initial(0), new LineNeighborhood(), new StepMoveOperator(), new QuadraticDelta(3));
 
         OptimizationResult<int> result = optimizer.Optimize(
             new QuadraticProblem(3),
             new LocalSearchParameters(),
-            new ImmutableSolutionCloner<int>(),
+            new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
             new MaxIterationsStoppingCriterion(100),
-            cancellationToken: TestContext.Current.CancellationToken);
+            cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.Equal(3, result.BestSolution);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void BestImprovementChoosesSteepestCandidateOnFirstStep()
-    {
+    { // Set up the input and exercise the contract under test.
         var optimizer = new BestImprovementLocalSearchOptimizer<int, StepMove, int, TwoStepEnumerator>(
             Initial(0), new TwoStepNeighborhood(), new StepMoveOperator(), new QuadraticDelta(2));
 
         OptimizationResult<int> result = optimizer.Optimize(
             new QuadraticProblem(2),
             new LocalSearchParameters { MaximumAcceptedMoves = 1 },
-            new ImmutableSolutionCloner<int>(),
+            new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
             new MaxIterationsStoppingCriterion(100),
-            cancellationToken: TestContext.Current.CancellationToken);
+            cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.Equal(2, result.BestSolution);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void FirstImprovementRespectsEnumerationOrder()
-    {
+    { // Set up the input and exercise the contract under test.
         var optimizer = new FirstImprovementLocalSearchOptimizer<int, StepMove, int, TwoStepEnumerator>(
             Initial(0), new TwoStepNeighborhood(), new StepMoveOperator(), new QuadraticDelta(2));
 
         OptimizationResult<int> result = optimizer.Optimize(
             new QuadraticProblem(2),
             new LocalSearchParameters { MaximumAcceptedMoves = 1 },
-            new ImmutableSolutionCloner<int>(),
+            new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
             new MaxIterationsStoppingCriterion(100),
-            cancellationToken: TestContext.Current.CancellationToken);
+            cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.Equal(1, result.BestSolution);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void DeltaPathAppliesOnlySelectedMove()
-    {
+    { // Set up the input and exercise the contract under test.
         var moveOperator = new StepMoveOperator();
         var optimizer = new BestImprovementLocalSearchOptimizer<int, StepMove, int, LineEnumerator>(
             Initial(0), new LineNeighborhood(), moveOperator, new QuadraticDelta(1));
@@ -84,17 +84,17 @@ public sealed class LocalSearchFoundationTests
         _ = optimizer.Optimize(
             new QuadraticProblem(1),
             new LocalSearchParameters { MaximumAcceptedMoves = 1 },
-            new ImmutableSolutionCloner<int>(),
+            new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
             new MaxIterationsStoppingCriterion(100),
-            cancellationToken: TestContext.Current.CancellationToken);
+            cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.Equal(1, moveOperator.ApplyCount);
         Assert.Equal(0, moveOperator.UndoCount);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void FullEvaluationFallbackRestoresCandidates()
-    {
+    { // Set up the input and exercise the contract under test.
         var moveOperator = new StepMoveOperator();
         var optimizer = new BestImprovementLocalSearchOptimizer<int, StepMove, int, LineEnumerator>(
             Initial(0), new LineNeighborhood(), moveOperator);
@@ -102,17 +102,17 @@ public sealed class LocalSearchFoundationTests
         _ = optimizer.Optimize(
             new QuadraticProblem(1),
             new LocalSearchParameters { MaximumAcceptedMoves = 1 },
-            new ImmutableSolutionCloner<int>(),
+            new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
             new MaxIterationsStoppingCriterion(100),
-            cancellationToken: TestContext.Current.CancellationToken);
+            cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.True(moveOperator.ApplyCount >= 3);
         Assert.True(moveOperator.UndoCount >= 2);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void EvaluationBudgetStopsInsideScanWithoutOvershoot()
-    {
+    { // Set up the input and exercise the contract under test.
         var moveOperator = new StepMoveOperator();
         var optimizer = new BestImprovementLocalSearchOptimizer<int, StepMove, int, LineEnumerator>(
             Initial(0), new LineNeighborhood(), moveOperator, new QuadraticDelta(2));
@@ -120,53 +120,53 @@ public sealed class LocalSearchFoundationTests
         OptimizationResult<int> result = optimizer.Optimize(
             new QuadraticProblem(2),
             new LocalSearchParameters(),
-            new ImmutableSolutionCloner<int>(),
+            new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
             new MaxEvaluationsStoppingCriterion(2),
-            cancellationToken: TestContext.Current.CancellationToken);
+            cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.Equal("MaxEvaluations", result.StopDecision.Criterion);
-        Assert.Equal(2, result.Statistics.Evaluations);
+        Assert.Equal(2, result.Statistics.Evaluations); // Check the exact objective-call budget consumed by this scenario.
         Assert.Equal(0, moveOperator.ApplyCount);
         Assert.Equal(0, result.BestSolution);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void BestImprovementSupportsMaximization()
-    {
+    { // Set up the input and exercise the contract under test.
         var optimizer = new BestImprovementLocalSearchOptimizer<int, StepMove, int, LineEnumerator>(
             Initial(0), new LineNeighborhood(), new StepMoveOperator(), new PeakDelta(2));
 
         OptimizationResult<int> result = optimizer.Optimize(
             new PeakProblem(2),
             new LocalSearchParameters(),
-            new ImmutableSolutionCloner<int>(),
+            new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
             new MaxIterationsStoppingCriterion(100),
-            cancellationToken: TestContext.Current.CancellationToken);
+            cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.Equal(2, result.BestSolution);
         Assert.Equal(0.0, result.BestFitness, 12);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void LocalSearchParametersRejectNonPositiveLimit()
-    {
-        Assert.Throws<ArgumentOutOfRangeException>(() =>
+    { // Set up the input and exercise the contract under test.
+        Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new LocalSearchParameters { MaximumAcceptedMoves = 0 }.Validate());
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void MoveProcedureRejectsUnknownSelectionPolicy()
-    {
-        Assert.Throws<ArgumentOutOfRangeException>(() =>
+    { // Set up the input and exercise the contract under test.
+        Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new MoveLocalSearchProcedure<int, StepMove, int, LineEnumerator>(
                 new LineNeighborhood(),
                 new StepMoveOperator(),
                 (LocalSearchSelectionPolicy)999));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void CatalogContainsBothLocalSearchCoreIds()
-    {
+    { // Set up the input and exercise the contract under test.
         string[] ids =
         [
             "local-search-best-improvement",
@@ -174,16 +174,16 @@ public sealed class LocalSearchFoundationTests
         ];
 
         foreach (string id in ids)
-        {
+        { // Handle the current id from the input sequence.
             MetaheuristicCatalogEntry entry = MetaheuristicCatalog.GetRequired(id);
             Assert.Equal(id, entry.Id);
             Assert.True(entry.RequiresComposition);
-        }
-    }
+        } // Finish the current id before advancing the sequence.
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void LocalSearchDescriptorsRemainDistinct()
-    {
+    { // Set up the input and exercise the contract under test.
         var best = new BestImprovementLocalSearchOptimizer<int, StepMove, int, LineEnumerator>(
             Initial(0), new LineNeighborhood(), new StepMoveOperator(), new QuadraticDelta(1));
         var first = new FirstImprovementLocalSearchOptimizer<int, StepMove, int, LineEnumerator>(
@@ -192,30 +192,30 @@ public sealed class LocalSearchFoundationTests
         Assert.NotEqual(best.Descriptor.Id, first.Descriptor.Id);
         Assert.Equal("LS-BI", best.Descriptor.Acronym);
         Assert.Equal("LS-FI", first.Descriptor.Acronym);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void PublicAlgorithmIdsExposeLocalSearchCore()
-    {
+    { // Set up the input and exercise the contract under test.
         Assert.Equal(
             "local-search-best-improvement",
             MetaheuristicAlgorithmIds.LocalSearchBestImprovement);
         Assert.Equal(
             "local-search-first-improvement",
             MetaheuristicAlgorithmIds.LocalSearchFirstImprovement);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
     private static INeighborhoodSearchInitialSolutionGenerator<int> Initial(int value) =>
         new DelegateNeighborhoodSearchInitialSolutionGenerator<int>((_, _) => value);
 
     private readonly struct StepMove
-    {
+    { // Keep scenario setup and checks for StepMove together.
         public StepMove(int delta) => Delta = delta;
         public int Delta { get; }
-    }
+    } // End the fixture scope for StepMove.
 
     private struct LineEnumerator : INeighborhoodEnumerator<StepMove>
-    {
+    { // Keep scenario setup and checks for LineEnumerator together.
         private int _index;
 
         public bool MoveNext(out StepMove move)
@@ -234,15 +234,15 @@ public sealed class LocalSearchFoundationTests
             move = default;
             return false;
         }
-    }
+    } // End the fixture scope for LineEnumerator.
 
     private sealed class LineNeighborhood : IEnumeratedNeighborhood<int, StepMove, LineEnumerator>
-    {
+    { // Keep scenario setup and checks for LineNeighborhood together.
         public LineEnumerator GetEnumerator(in int solution) => new();
-    }
+    } // End the fixture scope for LineNeighborhood.
 
     private struct TwoStepEnumerator : INeighborhoodEnumerator<StepMove>
-    {
+    { // Keep scenario setup and checks for TwoStepEnumerator together.
         private int _index;
 
         public bool MoveNext(out StepMove move)
@@ -261,15 +261,15 @@ public sealed class LocalSearchFoundationTests
             move = default;
             return false;
         }
-    }
+    } // End the fixture scope for TwoStepEnumerator.
 
     private sealed class TwoStepNeighborhood : IEnumeratedNeighborhood<int, StepMove, TwoStepEnumerator>
-    {
+    { // Keep scenario setup and checks for TwoStepNeighborhood together.
         public TwoStepEnumerator GetEnumerator(in int solution) => new();
-    }
+    } // End the fixture scope for TwoStepNeighborhood.
 
     private sealed class StepMoveOperator : IReversibleMoveOperator<int, StepMove, int>
-    {
+    { // Keep scenario setup and checks for StepMoveOperator together.
         public int ApplyCount { get; private set; }
         public int UndoCount { get; private set; }
 
@@ -286,10 +286,10 @@ public sealed class LocalSearchFoundationTests
             UndoCount++;
             solution = undo;
         }
-    }
+    } // End the fixture scope for StepMoveOperator.
 
     private sealed class QuadraticDelta : IMoveObjectiveDeltaEvaluator<int, StepMove>
-    {
+    { // Keep scenario setup and checks for QuadraticDelta together.
         private readonly int _target;
         public QuadraticDelta(int target) => _target = target;
 
@@ -303,28 +303,28 @@ public sealed class LocalSearchFoundationTests
             candidateObjective = (x - _target) * (double)(x - _target);
             return true;
         }
-    }
+    } // End the fixture scope for QuadraticDelta.
 
     private sealed class QuadraticProblem : IOptimizationProblem<int>
-    {
+    { // Keep scenario setup and checks for QuadraticProblem together.
         private readonly int _target;
         public QuadraticProblem(int target) => _target = target;
         public OptimizationSense Sense => OptimizationSense.Minimize;
         public double Evaluate(int solution) =>
             (solution - _target) * (double)(solution - _target);
-    }
+    } // End the fixture scope for QuadraticProblem.
 
     private sealed class PeakProblem : IOptimizationProblem<int>
-    {
+    { // Keep scenario setup and checks for PeakProblem together.
         private readonly int _target;
         public PeakProblem(int target) => _target = target;
         public OptimizationSense Sense => OptimizationSense.Maximize;
         public double Evaluate(int solution) =>
             -(solution - _target) * (double)(solution - _target);
-    }
+    } // End the fixture scope for PeakProblem.
 
     private sealed class PeakDelta : IMoveObjectiveDeltaEvaluator<int, StepMove>
-    {
+    { // Keep scenario setup and checks for PeakDelta together.
         private readonly int _target;
         public PeakDelta(int target) => _target = target;
 
@@ -338,5 +338,5 @@ public sealed class LocalSearchFoundationTests
             candidateObjective = -(x - _target) * (double)(x - _target);
             return true;
         }
-    }
-}
+    } // End the fixture scope for PeakDelta.
+} // End the fixture scope for LocalSearchFoundationTests.

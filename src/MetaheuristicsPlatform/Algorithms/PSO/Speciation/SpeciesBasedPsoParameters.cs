@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Parameters;
+using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
 namespace MetaheuristicsPlatform.Algorithms.PSO.Speciation;
 
@@ -23,7 +23,7 @@ public sealed class SpeciesBasedPsoParameters : IMetaheuristicParameters
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
-    {
+    { // Check the preconditions handled by Validate.
         if (SwarmSize <= 1) throw new ArgumentOutOfRangeException(nameof(SwarmSize));
         if (MaximumIterations <= 0) throw new ArgumentOutOfRangeException(nameof(MaximumIterations));
         if (!double.IsFinite(SpeciesRadiusFraction) ||
@@ -35,7 +35,7 @@ public sealed class SpeciesBasedPsoParameters : IMetaheuristicParameters
         RequireFiniteNonNegative(CognitiveCoefficient, nameof(CognitiveCoefficient));
         RequireFiniteNonNegative(SocialCoefficient, nameof(SocialCoefficient));
         RequireFiniteNonNegative(InitialVelocityRangeFraction, nameof(InitialVelocityRangeFraction));
-    }
+    } // Return normally once the applicable validation checks have passed.
 
     private static void RequireFiniteNonNegative(double value, string name)
     {

@@ -1,10 +1,10 @@
-using MetaheuristicsPlatform.Callbacks;
-using MetaheuristicsPlatform.Catalog;
-using MetaheuristicsPlatform.Classification;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Random;
-using MetaheuristicsPlatform.SearchSpaces.Continuous;
-using MetaheuristicsPlatform.Stopping;
+using MetaheuristicsPlatform.Callbacks; // Use the shared hooks for recording optimization progress.
+using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
+using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
+using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
 namespace MetaheuristicsPlatform.Algorithms.ArtificialBeeColony;
 
@@ -21,11 +21,11 @@ public sealed class ArtificialBeeColonyOptimizer :
             Id = MetaheuristicAlgorithmIds.ArtificialBeeColony,
             Name = "Artificial Bee Colony",
             Acronym = "ABC",
-            SolutionModel = MetaheuristicSolutionModel.Population,
+            SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
             Families = MetaheuristicFamily.SwarmIntelligence,
             Mechanisms = MetaheuristicMechanism.Swarm,
-            SearchSpaces = SearchSpaceKind.Continuous,
-            IsStochastic = true,
+            SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
+            IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References =
             [
                 ArtificialBeeColonyReferences.KarabogaBasturk2007,
@@ -51,17 +51,17 @@ public sealed class ArtificialBeeColonyOptimizer :
         IOptimizationProblem<double[]> problem,
         ArtificialBeeColonyParameters parameters,
         ISolutionCloner<double[]> solutionCloner,
-        IStoppingCriterion stoppingCriterion,
-        OptimizationOptions? options = null,
+        IStoppingCriterion stoppingCriterion, // Receive the policy that decides when to stop at a checkpoint.
+        OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         IOptimizationCallback<double[]>? callback = null,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {
-        ArgumentNullException.ThrowIfNull(problem);
-        ArgumentNullException.ThrowIfNull(parameters);
-        ArgumentNullException.ThrowIfNull(solutionCloner);
-        ArgumentNullException.ThrowIfNull(stoppingCriterion);
+        ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
+        ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
+        ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
+        ArgumentNullException.ThrowIfNull(stoppingCriterion); // Require the policy that controls termination at search checkpoints.
 
-        parameters.Validate();
+        parameters.Validate(); // Reject inconsistent search settings before using them.
 
         if (problem is not ISpanContinuousOptimizationProblem continuousProblem)
         {
@@ -147,9 +147,9 @@ public sealed class ArtificialBeeColonyOptimizer :
                 context.EvaluateStopping(
                     state);
 
-            if (stop.ShouldStop)
+            if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
             {
-                return context.Complete(
+                return context.Complete( // Finalize the run using the stop decision and state supplied below.
                     stop,
                     state);
             }
@@ -161,7 +161,7 @@ public sealed class ArtificialBeeColonyOptimizer :
              cycle <= parameters.MaximumCycles;
              cycle++)
         {
-            cancellationToken.ThrowIfCancellationRequested();
+            cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             double? cycleBest = null;
 
@@ -211,9 +211,9 @@ public sealed class ArtificialBeeColonyOptimizer :
                     context.EvaluateStopping(
                         state);
 
-                if (stop.ShouldStop)
+                if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
                 {
-                    return context.Complete(
+                    return context.Complete( // Finalize the run using the stop decision and state supplied below.
                         stop,
                         state);
                 }
@@ -275,9 +275,9 @@ public sealed class ArtificialBeeColonyOptimizer :
                     context.EvaluateStopping(
                         state);
 
-                if (stop.ShouldStop)
+                if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
                 {
-                    return context.Complete(
+                    return context.Complete( // Finalize the run using the stop decision and state supplied below.
                         stop,
                         state);
                 }
@@ -324,9 +324,9 @@ public sealed class ArtificialBeeColonyOptimizer :
                     context.EvaluateStopping(
                         state);
 
-                if (stop.ShouldStop)
+                if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
                 {
-                    return context.Complete(
+                    return context.Complete( // Finalize the run using the stop decision and state supplied below.
                         stop,
                         state);
                 }
@@ -351,13 +351,13 @@ public sealed class ArtificialBeeColonyOptimizer :
 
             if (cycleStop.ShouldStop)
             {
-                return context.Complete(
+                return context.Complete( // Finalize the run using the stop decision and state supplied below.
                     cycleStop,
                     state);
             }
         }
 
-        return context.Complete(
+        return context.Complete( // Finalize the run using the stop decision and state supplied below.
             StoppingDecision.Stop(
                 "MaximumArtificialBeeColonyCycles",
                 "The configured Artificial Bee Colony cycle limit was reached."),
@@ -456,7 +456,7 @@ public sealed class ArtificialBeeColonyOptimizer :
             trialCount = 0;
         }
         else
-        {
+        { // Handle the complementary case after the preceding condition failed.
             if (trialCount < int.MaxValue)
             {
                 trialCount++;

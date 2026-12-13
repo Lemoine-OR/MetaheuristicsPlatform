@@ -25,7 +25,7 @@ public sealed class LShadeParameterAdaptationPolicy :
         int memorySize = 6,
         double initialMemoryValue = 0.5,
         double distributionScale = 0.1)
-    {
+    { // Establish the initial state of LShadeParameterAdaptationPolicy.
         if (!double.IsFinite(distributionScale) ||
             distributionScale <= 0.0)
         {
@@ -40,7 +40,7 @@ public sealed class LShadeParameterAdaptationPolicy :
 
         DistributionScale =
             distributionScale;
-    }
+    } // Complete LShadeParameterAdaptationPolicy construction after its initialization steps.
 
     /// <summary>Gets the stable identifier of the adaptation policy.</summary>
     public string Id =>
@@ -132,7 +132,7 @@ public sealed class LShadeParameterAdaptationPolicy :
                 cr = 0.0;
             }
             else
-            {
+            { // Handle the complementary case after the preceding condition failed.
                 cr =
                     Math.Clamp(
                         DeRandomDistributions.SampleNormal(
@@ -323,12 +323,12 @@ public sealed class LShadeParameterAdaptationPolicy :
     private static void ValidateActivePopulation(
         DeParameterBuffers buffers,
         int activePopulationSize)
-    {
+    { // Check the preconditions handled by ValidateActivePopulation.
         if (activePopulationSize <= 0 ||
             activePopulationSize > buffers.Capacity)
         {
             throw new ArgumentOutOfRangeException(
                 nameof(activePopulationSize));
         }
-    }
+    } // Return normally once the applicable validation checks have passed.
 }

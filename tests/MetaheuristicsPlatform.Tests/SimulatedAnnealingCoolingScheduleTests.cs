@@ -1,12 +1,12 @@
-using MetaheuristicsPlatform.Algorithms.SA;
+using MetaheuristicsPlatform.Algorithms.SA; // Bring the algorithm family under evaluation into scope.
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class SimulatedAnnealingCoolingScheduleTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for SimulatedAnnealingCoolingScheduleTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void GeometricScheduleMultipliesTemperature()
-    {
+    { // Set up the input and exercise the contract under test.
         var schedule =
             new GeometricCoolingSchedule(
                 alpha: 0.9);
@@ -24,11 +24,11 @@ public sealed class SimulatedAnnealingCoolingScheduleTests
             schedule.GetNextTemperature(
                 in context),
             precision: 12);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void LundyMeesUsesPublishedRecurrence()
-    {
+    { // Set up the input and exercise the contract under test.
         var schedule =
             new LundyMeesCoolingSchedule(
                 beta: 0.01);
@@ -46,5 +46,5 @@ public sealed class SimulatedAnnealingCoolingScheduleTests
             schedule.GetNextTemperature(
                 in context),
             precision: 12);
-    }
-}
+    } // End the scenario after all assertions have been evaluated.
+} // End the fixture scope for SimulatedAnnealingCoolingScheduleTests.

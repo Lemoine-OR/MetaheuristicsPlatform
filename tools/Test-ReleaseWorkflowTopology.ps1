@@ -1,12 +1,12 @@
-[CmdletBinding()]
-param(
-    [string]$Root = (Split-Path -Parent $PSScriptRoot)
+[CmdletBinding()] # Enable standard PowerShell advanced-script binding.
+param( # Allow callers to select the inputs used by the documentation script.
+    [string]$Root = (Split-Path -Parent $PSScriptRoot) # Default to the repository containing this script.
 )
 
-$ErrorActionPreference = "Stop"
-Set-StrictMode -Version Latest
+$ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
+Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
-function Read-Utf8([string]$Relative) {
+function Read-Utf8([string]$Relative) { # Resolve an input relative to the configured root and read it as UTF-8.
     $path =
         Join-Path $Root $Relative
 
@@ -14,9 +14,9 @@ function Read-Utf8([string]$Relative) {
         throw "Release workflow topology: missing '$Relative'."
     }
 
-    return [System.IO.File]::ReadAllText(
+    return [System.IO.File]::ReadAllText( # Return the complete decoded text to the caller.
         $path,
-        [System.Text.Encoding]::UTF8)
+        [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 }
 
 $build =
@@ -35,7 +35,7 @@ if (-not $githubExpressionLiteral.Contains('${{')) {
     throw "Release workflow topology self-test: GitHub expression literal was not preserved."
 }
 
-foreach ($marker in @(
+foreach ($marker in @( # Check the required documentation markers one at a time.
     "workflow_run:",
     "- Build and Test",
     "branches:",
@@ -56,7 +56,7 @@ if ([regex]::IsMatch(
     throw "Release workflow topology: documentation must follow Build and Test."
 }
 
-foreach ($marker in @(
+foreach ($marker in @( # Check the required documentation markers one at a time.
     "MetaheuristicsPlatform-Binaries",
     "src/MetaheuristicsPlatform/bin/Release/net10.0",
     "actions/upload-artifact@v7"
@@ -66,7 +66,7 @@ foreach ($marker in @(
     }
 }
 
-foreach ($marker in @(
+foreach ($marker in @( # Check the required documentation markers one at a time.
     "workflow_run:",
     "- Build Documentation",
     "branches:",
@@ -99,7 +99,7 @@ if ($release.Contains("- Build and Test")) {
     throw "Release workflow topology: Create Release must not listen directly to Build and Test."
 }
 
-foreach ($marker in @(
+foreach ($marker in @( # Check the required documentation markers one at a time.
     'select(.path==".github/workflows/build.yml")',
     'select(.path==".github/workflows/documentation.yml")',
     'docs_conclusion="$WORKFLOW_CONCLUSION"'
@@ -128,4 +128,4 @@ if ($automaticPrerequisiteMatches.Count -ne 1) {
 
 Write-Host `
     "Release workflow topology passed: Build -> Documentation -> artifact-only Release; no release-stage rebuild/retest/Doxygen." `
-    -ForegroundColor Green
+    -ForegroundColor Green # Make the success message easy to distinguish in console output.

@@ -1,11 +1,11 @@
-[CmdletBinding()]
-param(
+[CmdletBinding()] # Enable standard PowerShell advanced-script binding.
+param( # Allow callers to select the inputs used by the documentation script.
     [string]$Root = "",
     [switch]$Check
 )
 
-$ErrorActionPreference = "Stop"
-Set-StrictMode -Version Latest
+$ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
+Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
 if ([string]::IsNullOrWhiteSpace($Root)) {
     if ([string]::IsNullOrWhiteSpace($PSScriptRoot)) {
@@ -23,9 +23,9 @@ $Root =
         $Root)
 
 function Read-Utf8([string]$Path) {
-    return [System.IO.File]::ReadAllText(
+    return [System.IO.File]::ReadAllText( # Return the complete decoded text to the caller.
         $Path,
-        [System.Text.Encoding]::UTF8)
+        [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 }
 
 function Write-Utf8NoBomLf(
@@ -558,7 +558,7 @@ $catalogPath =
 $catalog =
     Read-Utf8 `
         -Path $catalogPath |
-    ConvertFrom-Json
+    ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 $algorithms =
     @(

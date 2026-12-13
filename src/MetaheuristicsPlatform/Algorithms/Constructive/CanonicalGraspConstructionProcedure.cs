@@ -1,5 +1,5 @@
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
 namespace MetaheuristicsPlatform.Algorithms.Constructive;
 
@@ -19,7 +19,7 @@ public sealed class CanonicalGraspConstructionProcedure<
     /// <summary>Creates the canonical construction engine.</summary>
     public CanonicalGraspConstructionProcedure(
         IGraspConstructionModel<TSolution, TCandidate, TEnumerator> model)
-    {
+    { // Establish the initial state of CanonicalGraspConstructionProcedure.
         _model = model ?? throw new ArgumentNullException(nameof(model));
 
         if (!Enum.IsDefined(_model.GreedyScoreSense))
@@ -28,7 +28,7 @@ public sealed class CanonicalGraspConstructionProcedure<
                 nameof(model),
                 "The construction model exposes an invalid greedy-score sense.");
         }
-    }
+    } // Complete CanonicalGraspConstructionProcedure construction after its initialization steps.
 
     /// <inheritdoc />
     public GraspConstructionResult<TSolution> Construct(
@@ -38,8 +38,8 @@ public sealed class CanonicalGraspConstructionProcedure<
         int maximumConstructionSteps,
         CancellationToken cancellationToken)
     {
-        ArgumentNullException.ThrowIfNull(problem);
-        ArgumentNullException.ThrowIfNull(random);
+        ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
+        ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         if (!double.IsFinite(alpha) || alpha < 0.0 || alpha > 1.0)
         {
@@ -59,7 +59,7 @@ public sealed class CanonicalGraspConstructionProcedure<
 
         while (!_model.IsComplete(in solution, problem))
         {
-            cancellationToken.ThrowIfCancellationRequested();
+            cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             if (constructionSteps >= maximumConstructionSteps)
             {
@@ -76,7 +76,7 @@ public sealed class CanonicalGraspConstructionProcedure<
 
             while (rangeEnumerator.MoveNext(out TCandidate candidate))
             {
-                cancellationToken.ThrowIfCancellationRequested();
+                cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
                 double score =
                     _model.EvaluateGreedyScore(
@@ -133,7 +133,7 @@ public sealed class CanonicalGraspConstructionProcedure<
 
             while (selectionEnumerator.MoveNext(out TCandidate candidate))
             {
-                cancellationToken.ThrowIfCancellationRequested();
+                cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
                 double score =
                     _model.EvaluateGreedyScore(

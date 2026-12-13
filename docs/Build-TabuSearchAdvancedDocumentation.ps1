@@ -1,11 +1,11 @@
-[CmdletBinding()]
-param(
+[CmdletBinding()] # Enable standard PowerShell advanced-script binding.
+param( # Allow callers to select the inputs used by the documentation script.
     [string]$Root = (Split-Path -Parent $PSScriptRoot),
     [string]$Site = (Join-Path (Split-Path -Parent $PSScriptRoot) "Documentation\site")
 )
 
-$ErrorActionPreference = "Stop"
-Set-StrictMode -Version Latest
+$ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
+Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
 function Html([string]$value) {
     return [System.Net.WebUtility]::HtmlEncode($value)
@@ -42,7 +42,7 @@ $catalogPath =
 
 $catalog =
     Get-Content -LiteralPath $catalogPath -Raw -Encoding UTF8 |
-    ConvertFrom-Json
+    ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 $entries = @($catalog.entries)
 

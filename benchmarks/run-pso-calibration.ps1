@@ -1,11 +1,11 @@
-[CmdletBinding()]
-param(
+[CmdletBinding()] # Enable standard PowerShell advanced-script binding.
+param( # Allow callers to select the inputs used by the documentation script.
     [ValidateSet("Parallel", "Crossover", "Shape", "Objective", "Social", "All")]
     [string]$Suite = "Parallel"
 )
 
-$ErrorActionPreference = "Stop"
-Set-StrictMode -Version Latest
+$ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
+Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
 $root = Resolve-Path (Join-Path $PSScriptRoot "..")
 $project = Join-Path $PSScriptRoot "MetaheuristicsPlatform.Benchmarks\MetaheuristicsPlatform.Benchmarks.csproj"

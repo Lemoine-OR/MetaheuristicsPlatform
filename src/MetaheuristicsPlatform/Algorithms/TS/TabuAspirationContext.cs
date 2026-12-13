@@ -17,13 +17,13 @@ public readonly struct TabuAspirationContext
         double currentObjective,
         double bestObjective,
         double candidateObjective)
-    {
+    { // Establish the initial state of TabuAspirationContext.
         Iteration = iteration;
         EvaluationIndex = evaluationIndex;
         CurrentObjective = currentObjective;
         BestObjective = bestObjective;
         CandidateObjective = candidateObjective;
-    }
+    } // Complete TabuAspirationContext construction after its initialization steps.
 
     /// <summary>Iteration index recorded at the checkpoint.</summary>
     public long Iteration { get; }

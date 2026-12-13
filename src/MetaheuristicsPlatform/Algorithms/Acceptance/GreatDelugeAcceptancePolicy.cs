@@ -1,6 +1,6 @@
 using System.Runtime.CompilerServices;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 using MetaheuristicsPlatform.Trajectory.Acceptance;
 
 namespace MetaheuristicsPlatform.Algorithms.Acceptance;
@@ -15,12 +15,12 @@ public sealed class GreatDelugeAcceptancePolicy : ITrajectoryAcceptancePolicy
     /// <param name="initialWaterLevel">Acceptance level used before the first update.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public GreatDelugeAcceptancePolicy(double initialWaterLevel)
-    {
+    { // Establish the initial state of GreatDelugeAcceptancePolicy.
         if (!double.IsFinite(initialWaterLevel))
             throw new ArgumentOutOfRangeException(nameof(initialWaterLevel));
 
         WaterLevel = initialWaterLevel;
-    }
+    } // Complete GreatDelugeAcceptancePolicy construction after its initialization steps.
 
     /// <summary>The current objective threshold for move acceptance.</summary>
     public double WaterLevel { get; private set; }
@@ -55,7 +55,7 @@ public sealed class GreatDelugeAcceptancePolicy : ITrajectoryAcceptancePolicy
         in TrajectoryAcceptanceContext context,
         IRandomSource random)
     {
-        ArgumentNullException.ThrowIfNull(random);
+        ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         return context.Sense switch
         {

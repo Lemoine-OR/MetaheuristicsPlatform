@@ -1,15 +1,15 @@
-using BenchmarkDotNet.Attributes;
-using MetaheuristicsPlatform.Algorithms.LargeNeighborhoodSearch;
-using MetaheuristicsPlatform.Algorithms.Neighborhood;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Random;
-using MetaheuristicsPlatform.Stopping;
+using BenchmarkDotNet.Attributes; // Expose benchmark lifecycle and measurement metadata to the runner.
+using MetaheuristicsPlatform.Algorithms.LargeNeighborhoodSearch; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Algorithms.Neighborhood; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
-namespace MetaheuristicsPlatform.Benchmarks;
+namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate from the library's API.
 
-[MemoryDiagnoser]
+[MemoryDiagnoser] // Record allocations alongside elapsed time to characterize the workload.
 public class LargeNeighborhoodSearchBenchmarks
-{
+{ // Keep scenario setup and checks for LargeNeighborhoodSearchBenchmarks together.
     private readonly LargeNeighborhoodSearchOptimizer<int,int> _optimizer =
         new(
             new ConstantInitial(),
@@ -23,17 +23,17 @@ public class LargeNeighborhoodSearchBenchmarks
             MaximumIterations = 500
         };
 
-    [Benchmark]
+    [Benchmark] // Include this operation in the benchmark workload.
     public double LargeNeighborhoodSearch() =>
         _optimizer.Optimize(
             new SyntheticProblem(),
             _parameters,
-            new ImmutableSolutionCloner<int>(),
+            new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
             new MaxEvaluationsStoppingCriterion(501),
             new OptimizationOptions { Seed = 123456UL }).BestFitness;
 
     private sealed class SyntheticProblem : IOptimizationProblem<int>
-    {
+    { // Keep scenario setup and checks for SyntheticProblem together.
         public OptimizationSense Sense =>
             OptimizationSense.Minimize;
 
@@ -41,24 +41,24 @@ public class LargeNeighborhoodSearchBenchmarks
             int solution) =>
             Math.Abs(
                 solution);
-    }
+    } // End the fixture scope for SyntheticProblem.
 
     private sealed class ConstantInitial :
         INeighborhoodSearchInitialSolutionGenerator<int>
-    {
+    { // Keep scenario setup and checks for ConstantInitial together.
         public int Create(
-            IOptimizationProblem<int> problem,
+            IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) =>
             1000;
-    }
+    } // End the fixture scope for ConstantInitial.
 
     private sealed class SyntheticDestroy :
         ILargeNeighborhoodDestroyOperator<int,int>
-    {
+    { // Keep scenario setup and checks for SyntheticDestroy together.
         public int Destroy(
             ref int partialSolution,
             int destructionSize,
-            IOptimizationProblem<int> problem,
+            IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random)
         {
             int removed =
@@ -70,15 +70,15 @@ public class LargeNeighborhoodSearchBenchmarks
 
             return removed;
         }
-    }
+    } // End the fixture scope for SyntheticDestroy.
 
     private sealed class SyntheticRepair :
         ILargeNeighborhoodRepairOperator<int,int>
-    {
+    { // Keep scenario setup and checks for SyntheticRepair together.
         public void Repair(
             ref int partialSolution,
             in int removedComponents,
-            IOptimizationProblem<int> problem,
+            IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random)
         {
             partialSolution +=
@@ -86,5 +86,5 @@ public class LargeNeighborhoodSearchBenchmarks
                 1 -
                 random.NextInt32(0, 2);
         }
-    }
-}
+    } // End the fixture scope for SyntheticRepair.
+} // End the fixture scope for LargeNeighborhoodSearchBenchmarks.

@@ -21,7 +21,7 @@ internal sealed class AntSystemPheromoneMemory<TKey>
         IEqualityComparer<TKey>? comparer = null,
         double minimum = double.Epsilon,
         double maximum = double.PositiveInfinity)
-    {
+    { // Establish the initial state of AntSystemPheromoneMemory.
         if (!double.IsFinite(initialPheromone) ||
             initialPheromone <= 0.0)
         {
@@ -52,7 +52,7 @@ internal sealed class AntSystemPheromoneMemory<TKey>
         _minimum = minimum;
         _maximum = maximum;
         _entries = new Dictionary<TKey, Entry>(comparer);
-    }
+    } // Complete AntSystemPheromoneMemory construction after its initialization steps.
 
     public int Count => _entries.Count;
 

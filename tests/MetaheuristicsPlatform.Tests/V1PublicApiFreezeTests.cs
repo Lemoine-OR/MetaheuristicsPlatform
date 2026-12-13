@@ -3,19 +3,19 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Text.Json;
-using MetaheuristicsPlatform.Core;
-using Xunit;
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using Xunit; // Use xUnit's test discovery and assertion APIs.
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class V1PublicApiFreezeTests
-{
+{ // Keep scenario setup and checks for V1PublicApiFreezeTests together.
     private const string GenerateVariable =
         "METAHEURISTICSPLATFORM_GENERATE_V1_API_BASELINE";
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void V1_public_api_baseline_is_preserved()
-    {
+    { // Set up the input and exercise the contract under test.
         var root = FindRepositoryRoot();
         var baselinePath =
             Path.Combine(root, "docs", "v1-public-api-baseline.json");
@@ -99,7 +99,7 @@ public sealed class V1PublicApiFreezeTests
             "Breaking v1 public API change detected. Missing baseline signature(s):" +
             Environment.NewLine +
             string.Join(Environment.NewLine, missing));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
     private static string FindRepositoryRoot()
     {
@@ -120,4 +120,4 @@ public sealed class V1PublicApiFreezeTests
         throw new InvalidOperationException(
             "Unable to locate the MetaheuristicsPlatform repository root.");
     }
-}
+} // End the fixture scope for V1PublicApiFreezeTests.

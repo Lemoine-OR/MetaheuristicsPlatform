@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Parameters;
+using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
 namespace MetaheuristicsPlatform.Algorithms.Acceptance;
 
@@ -16,11 +16,11 @@ public sealed class DemonAcceptanceParameters : IMetaheuristicParameters
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
-    {
+    { // Check the preconditions handled by Validate.
         if (!double.IsFinite(InitialCredit) || InitialCredit < 0.0)
             throw new ArgumentOutOfRangeException(nameof(InitialCredit));
 
         if (MaximumConsecutiveSamplingFailures <= 0)
             throw new ArgumentOutOfRangeException(nameof(MaximumConsecutiveSamplingFailures));
-    }
+    } // Return normally once the applicable validation checks have passed.
 }

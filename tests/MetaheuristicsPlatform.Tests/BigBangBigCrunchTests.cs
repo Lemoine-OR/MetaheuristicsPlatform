@@ -1,78 +1,78 @@
-using MetaheuristicsPlatform.Algorithms.BigBangBigCrunch;
-using MetaheuristicsPlatform.Catalog;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.SearchSpaces.Continuous;
-using MetaheuristicsPlatform.Stopping;
-using Xunit;
+using MetaheuristicsPlatform.Algorithms.BigBangBigCrunch; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
+using Xunit; // Use xUnit's test discovery and assertion APIs.
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class BBBCScientificTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for BBBCScientificTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void DescriptorAndFactoryUseCanonicalScientificIdentity()
-    {
+    { // Set up the input and exercise the contract under test.
         var optimizer = new BigBangBigCrunchOptimizer();
         Assert.Equal(MetaheuristicAlgorithmIds.BigBangBigCrunch, optimizer.Descriptor.Id);
         Assert.Contains(optimizer.Descriptor.References, reference => reference.Doi == "10.1016/j.advengsoft.2005.04.005");
         Assert.NotNull(MetaheuristicFactory.Create<BigBangBigCrunchOptimizer>(MetaheuristicAlgorithmIds.BigBangBigCrunch));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
-    public void SameSeedProducesSameResult()
-    {
+    [Fact] // Run this scenario once with its fixed fixture.
+    public void SameSeedProducesSameResult() // Exercise reproducibility when both runs use the same seed.
+    { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> first = Run(12345UL);
         OptimizationResult<double[]> second = Run(12345UL);
-        Assert.Equal(first.BestFitness, second.BestFitness);
-        Assert.Equal(first.BestSolution, second.BestSolution);
-        Assert.Equal(first.Statistics.Evaluations, second.Statistics.Evaluations);
-        Assert.Equal(first.Statistics.Iterations, second.Statistics.Iterations);
-    }
+        Assert.Equal(first.BestFitness, second.BestFitness); // Check that both runs reach the same best objective value.
+        Assert.Equal(first.BestSolution, second.BestSolution); // Check that both runs retain the same best solution.
+        Assert.Equal(first.Statistics.Evaluations, second.Statistics.Evaluations); // Check that both runs spend the same objective-call budget.
+        Assert.Equal(first.Statistics.Iterations, second.Statistics.Iterations); // Check that both runs complete the same number of iterations.
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void OneCompleteIterationHasValidatedEvaluationAccounting()
-    {
+    { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result =
-            new BigBangBigCrunchOptimizer().Optimize(
+            new BigBangBigCrunchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateSphere(4),
-                new BigBangBigCrunchParameters { PopulationSize = 6, MaximumIterations = 1 },
-                new ArraySolutionCloner<double>(),
-                new NeverStoppingCriterion(),
-                new OptimizationOptions { Seed = 77UL },
-                cancellationToken: TestContext.Current.CancellationToken);
-        Assert.Equal(12, result.Statistics.Evaluations);
-        Assert.Equal(1, result.Statistics.Iterations);
-    }
+                new BigBangBigCrunchParameters { PopulationSize = 6, MaximumIterations = 1 }, // Bound the search effort so the fixture exercises a small, known run.
+                new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
+                new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
+                new OptimizationOptions { Seed = 77UL }, // Control the input random stream so repeated runs can be compared.
+                cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
+        Assert.Equal(12, result.Statistics.Evaluations); // Check the exact objective-call budget consumed by this scenario.
+        Assert.Equal(1, result.Statistics.Iterations); // Check how many iterations the run actually completed.
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void MaximizationUsesObjectiveSenseWithoutFailure()
-    {
+    { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result =
-            new BigBangBigCrunchOptimizer().Optimize(
+            new BigBangBigCrunchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateLinearMaximizationProblem(4),
-                new BigBangBigCrunchParameters { PopulationSize = 6, MaximumIterations = 1 },
-                new ArraySolutionCloner<double>(),
-                new NeverStoppingCriterion(),
-                new OptimizationOptions { Seed = 91UL },
-                cancellationToken: TestContext.Current.CancellationToken);
+                new BigBangBigCrunchParameters { PopulationSize = 6, MaximumIterations = 1 }, // Bound the search effort so the fixture exercises a small, known run.
+                new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
+                new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
+                new OptimizationOptions { Seed = 91UL }, // Control the input random stream so repeated runs can be compared.
+                cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
         Assert.True(double.IsFinite(result.BestFitness));
-        Assert.Equal(1, result.Statistics.Iterations);
-    }
+        Assert.Equal(1, result.Statistics.Iterations); // Check how many iterations the run actually completed.
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void InvalidScientificControlsAreRejected()
-    {
-        Assert.Throws<ArgumentOutOfRangeException>(() => new BigBangBigCrunchParameters { Alpha = 0.0 }.Validate());
-    }
+    { // Set up the input and exercise the contract under test.
+        Assert.Throws<ArgumentOutOfRangeException>(() => new BigBangBigCrunchParameters { Alpha = 0.0 }.Validate()); // Require the API to reject the out-of-range configuration.
+    } // End the scenario after all assertions have been evaluated.
 
     private static OptimizationResult<double[]> Run(ulong seed) =>
-        new BigBangBigCrunchOptimizer().Optimize(
+        new BigBangBigCrunchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
             CreateSphere(5),
-            new BigBangBigCrunchParameters { PopulationSize = 6, MaximumIterations = 2 },
-            new ArraySolutionCloner<double>(),
-            new NeverStoppingCriterion(),
-            new OptimizationOptions { Seed = seed },
-            cancellationToken: TestContext.Current.CancellationToken);
+            new BigBangBigCrunchParameters { PopulationSize = 6, MaximumIterations = 2 }, // Bound the search effort so the fixture exercises a small, known run.
+            new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
+            new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
+            new OptimizationOptions { Seed = seed }, // Control the input random stream so repeated runs can be compared.
+            cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
     private static ContinuousOptimizationProblem CreateLinearMaximizationProblem(int dimension) =>
         new(BoundedContinuousSearchSpace.Uniform(dimension, -5.0, 5.0), OptimizationSense.Maximize, static x => x[0]);
@@ -88,9 +88,9 @@ public sealed class BBBCScientificTests
     }
 
     private sealed class NeverStoppingCriterion : IStoppingCriterion
-    {
-        public string Name => "Never";
+    { // Keep scenario setup and checks for NeverStoppingCriterion together.
+        public string Name => "Never"; // Identify the fixture policy that never asks the run to stop.
         public StoppingDecision Evaluate(in OptimizationState state, OptimizationSense sense) =>
-            StoppingDecision.Continue(Name);
-    }
-}
+            StoppingDecision.Continue(Name); // Leave the run's termination decision to the other applicable limits.
+    } // End the fixture scope for NeverStoppingCriterion.
+} // End the fixture scope for BBBCScientificTests.

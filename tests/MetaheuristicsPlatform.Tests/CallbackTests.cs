@@ -1,15 +1,15 @@
-using MetaheuristicsPlatform.Callbacks;
-using MetaheuristicsPlatform.Classification;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Stopping;
+using MetaheuristicsPlatform.Callbacks; // Use the shared hooks for recording optimization progress.
+using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class CallbackTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for CallbackTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void ConvergenceTrace_RecordsOnlySelectedEvents()
-    {
+    { // Set up the input and exercise the contract under test.
         var descriptor = new MetaheuristicDescriptor
         {
             Id = "test",
@@ -45,11 +45,11 @@ public sealed class CallbackTests
         Assert.Equal(OptimizationEventKind.BestImproved, points[1].EventKind);
         Assert.Equal(OptimizationEventKind.Completed, points[2].EventKind);
         Assert.Equal(3.0, points[2].BestFitness);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
     private sealed class ScalarProblem : IOptimizationProblem<double>
-    {
+    { // Keep scenario setup and checks for ScalarProblem together.
         public OptimizationSense Sense => OptimizationSense.Minimize;
         public double Evaluate(double solution) => solution;
-    }
-}
+    } // End the fixture scope for ScalarProblem.
+} // End the fixture scope for CallbackTests.

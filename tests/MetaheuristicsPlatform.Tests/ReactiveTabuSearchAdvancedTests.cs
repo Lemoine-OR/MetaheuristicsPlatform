@@ -1,18 +1,18 @@
-using MetaheuristicsPlatform.Algorithms.TS;
-using MetaheuristicsPlatform.Callbacks;
-using MetaheuristicsPlatform.Catalog;
-using MetaheuristicsPlatform.Core;
+using MetaheuristicsPlatform.Algorithms.TS; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Callbacks; // Use the shared hooks for recording optimization progress.
+using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Neighborhoods;
-using MetaheuristicsPlatform.Stopping;
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 using MetaheuristicsPlatform.Trajectory.Moves;
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class ReactiveTabuSearchAdvancedTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for ReactiveTabuSearchAdvancedTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void RepetitionMemoryTreatsFirstVisitAsNew()
-    {
+    { // Set up the input and exercise the contract under test.
         var memory = new ConfigurationRepetitionMemory();
         TabuSearchRepetitionObservation observation =
             memory.Observe(42UL, iteration: 0);
@@ -21,11 +21,11 @@ public sealed class ReactiveTabuSearchAdvancedTests
         Assert.Equal(1, observation.VisitCount);
         Assert.Equal(0, observation.CycleLength);
         Assert.Equal(1, memory.Count);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void RepetitionMemoryReportsCycleLengthAndVisitCount()
-    {
+    { // Set up the input and exercise the contract under test.
         var memory = new ConfigurationRepetitionMemory();
         memory.Observe(7UL, iteration: 2);
 
@@ -36,11 +36,11 @@ public sealed class ReactiveTabuSearchAdvancedTests
         Assert.Equal(2, observation.PreviousIteration);
         Assert.Equal(7, observation.CycleLength);
         Assert.Equal(2, observation.VisitCount);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void AttributeFrequencyMemoryCountsSelections()
-    {
+    { // Set up the input and exercise the contract under test.
         var memory = new AttributeFrequencyMemory<int>();
         int attribute = 5;
 
@@ -49,22 +49,22 @@ public sealed class ReactiveTabuSearchAdvancedTests
         Assert.Equal(2, memory.Record(in attribute));
         Assert.Equal(2, memory.GetFrequency(in attribute));
         Assert.Equal(1, memory.Count);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void ReactiveTenureStartsAtConfiguredInitialValue()
-    {
+    { // Set up the input and exercise the contract under test.
         var policy = new ReactiveTabuTenurePolicy(
             initialTenure: 3,
             minimumTenure: 1,
             maximumTenure: 20);
 
         Assert.Equal(3, policy.CurrentTenure);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void ReactiveTenureIncreasesWhenConfigurationRepeats()
-    {
+    { // Set up the input and exercise the contract under test.
         var policy = new ReactiveTabuTenurePolicy(
             initialTenure: 2,
             minimumTenure: 1,
@@ -90,11 +90,11 @@ public sealed class ReactiveTabuSearchAdvancedTests
         Assert.True(reaction.TenureChanged);
         Assert.Equal(3, reaction.TabuTenure);
         Assert.Equal(1, policy.RepetitionsObserved);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void ReactiveTenureDecreasesAfterRepetitionEvidenceDisappears()
-    {
+    { // Set up the input and exercise the contract under test.
         var policy = new ReactiveTabuTenurePolicy(
             initialTenure: 4,
             minimumTenure: 1,
@@ -129,11 +129,11 @@ public sealed class ReactiveTabuSearchAdvancedTests
 
         Assert.True(reaction.TenureChanged);
         Assert.Equal(3, reaction.TabuTenure);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void ReactiveTenureMaintainsMovingAverageCycleLength()
-    {
+    { // Set up the input and exercise the contract under test.
         var policy = new ReactiveTabuTenurePolicy(
             cycleMovingAverageAlpha: 0.5,
             diversificationRepetitionThreshold: 100);
@@ -162,11 +162,11 @@ public sealed class ReactiveTabuSearchAdvancedTests
             6.0,
             policy.MovingAverageCycleLength,
             precision: 12);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void ReactiveTenureRequestsEscapeProportionalToCycleAverage()
-    {
+    { // Set up the input and exercise the contract under test.
         var policy = new ReactiveTabuTenurePolicy(
             diversificationRepetitionThreshold: 2,
             diversificationCycleMultiplier: 1.5,
@@ -198,11 +198,11 @@ public sealed class ReactiveTabuSearchAdvancedTests
 
         Assert.True(reaction.DiversificationRequested);
         Assert.Equal(9, reaction.DiversificationMoves);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void ReactiveTenureSaturatesSafelyAtConfiguredMaximum()
-    {
+    { // Set up the input and exercise the contract under test.
         var policy = new ReactiveTabuTenurePolicy(
             initialTenure: 2,
             minimumTenure: 1,
@@ -223,11 +223,11 @@ public sealed class ReactiveTabuSearchAdvancedTests
             policy.Observe(in context);
 
         Assert.Equal(7, reaction.TabuTenure);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void ReactiveDiversificationLengthSaturatesSafelyAtConfiguredMaximum()
-    {
+    { // Set up the input and exercise the contract under test.
         var policy = new ReactiveTabuTenurePolicy(
             diversificationRepetitionThreshold: 1,
             diversificationCycleMultiplier: double.MaxValue,
@@ -247,11 +247,11 @@ public sealed class ReactiveTabuSearchAdvancedTests
 
         Assert.True(reaction.DiversificationRequested);
         Assert.Equal(9, reaction.DiversificationMoves);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void AcknowledgingDiversificationResetsReactiveTriggerCount()
-    {
+    { // Set up the input and exercise the contract under test.
         var policy = new ReactiveTabuTenurePolicy(
             diversificationRepetitionThreshold: 1);
 
@@ -282,39 +282,39 @@ public sealed class ReactiveTabuSearchAdvancedTests
         Assert.False(
             policy.Observe(in freshContext)
                 .DiversificationRequested);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void ReactiveParametersRejectInvalidTenureBounds()
-    {
-        Assert.Throws<ArgumentOutOfRangeException>(
+    { // Set up the input and exercise the contract under test.
+        Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () => new ReactiveTabuSearchParameters
             {
                 InitialTabuTenure = 5,
                 MinimumTabuTenure = 1,
                 MaximumTabuTenure = 4
             }.Validate());
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void ReactiveParametersRejectInvalidFeedbackFactors()
-    {
-        Assert.Throws<ArgumentOutOfRangeException>(
+    { // Set up the input and exercise the contract under test.
+        Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () => new ReactiveTabuSearchParameters
             {
                 TenureIncreaseFactor = 1.0
             }.Validate());
 
-        Assert.Throws<ArgumentOutOfRangeException>(
+        Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () => new ReactiveTabuSearchParameters
             {
                 TenureDecreaseFactor = 1.0
             }.Validate());
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void TabuComponentCatalogHasAtLeastTenUniqueExecutableIds()
-    {
+    { // Set up the input and exercise the contract under test.
         Assert.True(
             TabuSearchComponentCatalog.All.Count >= 10);
 
@@ -324,11 +324,11 @@ public sealed class ReactiveTabuSearchAdvancedTests
                 .Select(static entry => entry.Id)
                 .Distinct(StringComparer.Ordinal)
                 .Count());
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void ReactiveComponentCatalogResolvesCanonicalTenureId()
-    {
+    { // Set up the input and exercise the contract under test.
         TabuSearchComponentDescriptor descriptor =
             TabuSearchComponentCatalog.GetRequired(
                 TabuSearchComponentIds.ReactiveTenure);
@@ -336,11 +336,11 @@ public sealed class ReactiveTabuSearchAdvancedTests
         Assert.Equal(
             "ReactiveTabuTenurePolicy",
             descriptor.ImplementationType);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void ReactiveAlgorithmCatalogExposesStablePublicId()
-    {
+    { // Set up the input and exercise the contract under test.
         var entry =
             MetaheuristicCatalog.GetRequired(
                 MetaheuristicAlgorithmIds.ReactiveTabuSearch);
@@ -352,11 +352,11 @@ public sealed class ReactiveTabuSearchAdvancedTests
         Assert.Equal(
             "10.1287/ijoc.6.2.126",
             entry.Doi);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void ReactiveDescriptorIsAdaptiveMemoryBasedTrajectoryMethod()
-    {
+    { // Set up the input and exercise the contract under test.
         var optimizer =
             CreateOptimizer(
                 new CountingMoveOperator(),
@@ -364,7 +364,7 @@ public sealed class ReactiveTabuSearchAdvancedTests
 
         Assert.Equal(
             MetaheuristicAlgorithmIds.ReactiveTabuSearch,
-            optimizer.Descriptor.Id);
+            optimizer.Descriptor.Id); // Read the stable identifier advertised by the implementation.
 
         Assert.True(
             (optimizer.Descriptor.Mechanisms &
@@ -373,11 +373,11 @@ public sealed class ReactiveTabuSearchAdvancedTests
         Assert.True(
             (optimizer.Descriptor.Mechanisms &
              MetaheuristicsPlatform.Classification.MetaheuristicMechanism.MemoryBased) != 0);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void ReactiveExactDeltaPathAppliesOnlySelectedMoveInNormalIteration()
-    {
+    { // Set up the input and exercise the contract under test.
         var moveOperator =
             new CountingMoveOperator();
 
@@ -393,20 +393,20 @@ public sealed class ReactiveTabuSearchAdvancedTests
                 {
                     DiversificationRepetitionThreshold = 100
                 },
-                new ImmutableSolutionCloner<int>(),
+                new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
                 new MaxIterationsStoppingCriterion(1),
-                cancellationToken:
-                    TestContext.Current.CancellationToken);
+                cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
+                    TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         Assert.Equal(1, moveOperator.ApplyCount);
         Assert.Equal(0, moveOperator.UndoCount);
-        Assert.Equal(1, result.Statistics.Iterations);
-        Assert.Equal(3, result.Statistics.Evaluations);
-    }
+        Assert.Equal(1, result.Statistics.Iterations); // Check how many iterations the run actually completed.
+        Assert.Equal(3, result.Statistics.Evaluations); // Check the exact objective-call budget consumed by this scenario.
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void ReactiveEvaluationBudgetStopsInsideNormalNeighborhoodScanWithoutOvershoot()
-    {
+    { // Set up the input and exercise the contract under test.
         var moveOperator =
             new CountingMoveOperator();
 
@@ -422,20 +422,20 @@ public sealed class ReactiveTabuSearchAdvancedTests
                 {
                     DiversificationRepetitionThreshold = 100
                 },
-                new ImmutableSolutionCloner<int>(),
+                new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
                 new MaxEvaluationsStoppingCriterion(2),
-                cancellationToken:
-                    TestContext.Current.CancellationToken);
+                cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
+                    TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         Assert.Equal("MaxEvaluations", result.StopDecision.Criterion);
-        Assert.Equal(2, result.Statistics.Evaluations);
-        Assert.Equal(0, result.Statistics.Iterations);
+        Assert.Equal(2, result.Statistics.Evaluations); // Check the exact objective-call budget consumed by this scenario.
+        Assert.Equal(0, result.Statistics.Iterations); // Check how many iterations the run actually completed.
         Assert.Equal(0, moveOperator.ApplyCount);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void DefaultOptionalLongTermControlsStayOff()
-    {
+    { // Set up the input and exercise the contract under test.
         ReactiveTabuSearchState? finalState = null;
 
         var callback =
@@ -459,20 +459,20 @@ public sealed class ReactiveTabuSearchAdvancedTests
             {
                 DiversificationRepetitionThreshold = 100
             },
-            new ImmutableSolutionCloner<int>(),
+            new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
             new MaxIterationsStoppingCriterion(1),
             callback: callback,
-            cancellationToken:
-                TestContext.Current.CancellationToken);
+            cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
+                TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         Assert.True(finalState.HasValue);
         Assert.Equal(0, finalState.Value.FrequencyTrackedAttributes);
         Assert.Equal(0, finalState.Value.IntensificationRestarts);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void ReactiveFullEvaluationFallbackUsesApplyEvaluateUndoThenAppliesWinner()
-    {
+    { // Set up the input and exercise the contract under test.
         var moveOperator =
             new CountingMoveOperator();
 
@@ -500,19 +500,19 @@ public sealed class ReactiveTabuSearchAdvancedTests
                 {
                     DiversificationRepetitionThreshold = 100
                 },
-                new ImmutableSolutionCloner<int>(),
+                new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
                 new MaxIterationsStoppingCriterion(1),
-                cancellationToken:
-                    TestContext.Current.CancellationToken);
+                cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
+                    TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         Assert.Equal(3, moveOperator.ApplyCount);
         Assert.Equal(2, moveOperator.UndoCount);
-        Assert.Equal(3, result.Statistics.Evaluations);
-    }
+        Assert.Equal(3, result.Statistics.Evaluations); // Check the exact objective-call budget consumed by this scenario.
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void ReactiveSearchDetectsRepeatedConfigurationAndRaisesTenure()
-    {
+    { // Set up the input and exercise the contract under test.
         ReactiveTabuSearchState? finalState = null;
 
         var callback =
@@ -539,22 +539,22 @@ public sealed class ReactiveTabuSearchAdvancedTests
                 InitialTabuTenure = 1,
                 DiversificationRepetitionThreshold = 100
             },
-            new ImmutableSolutionCloner<int>(),
+            new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
             new MaxIterationsStoppingCriterion(2),
             callback: callback,
-            cancellationToken:
-                TestContext.Current.CancellationToken);
+            cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
+                TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         Assert.True(finalState.HasValue);
         Assert.True(
             finalState.Value.RepeatedConfigurations >= 1);
         Assert.True(
             finalState.Value.CurrentTabuTenure > 1);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void PersistentRepetitionActivatesRandomWalkDiversification()
-    {
+    { // Set up the input and exercise the contract under test.
         ReactiveTabuSearchState? finalState = null;
 
         var callback =
@@ -582,23 +582,23 @@ public sealed class ReactiveTabuSearchAdvancedTests
                 DiversificationCycleMultiplier = 1.0,
                 MaximumDiversificationMoves = 10
             },
-            new ImmutableSolutionCloner<int>(),
+            new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
             new MaxIterationsStoppingCriterion(3),
             options: new OptimizationOptions { Seed = 123UL },
             callback: callback,
-            cancellationToken:
-                TestContext.Current.CancellationToken);
+            cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
+                TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         Assert.True(finalState.HasValue);
         Assert.True(
             finalState.Value.DiversificationPhases >= 1);
         Assert.True(
             finalState.Value.DiversificationMoves >= 1);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void EliteIntensificationRestartsAfterConfiguredStagnation()
-    {
+    { // Set up the input and exercise the contract under test.
         ReactiveTabuSearchState? finalState = null;
 
         var callback =
@@ -625,11 +625,11 @@ public sealed class ReactiveTabuSearchAdvancedTests
                 IntensificationAfterIterationsWithoutImprovement = 1,
                 DiversificationRepetitionThreshold = 100
             },
-            new ImmutableSolutionCloner<int>(),
+            new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
             new MaxIterationsStoppingCriterion(1),
             callback: callback,
-            cancellationToken:
-                TestContext.Current.CancellationToken);
+            cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
+                TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         Assert.True(finalState.HasValue);
         Assert.Equal(
@@ -639,11 +639,11 @@ public sealed class ReactiveTabuSearchAdvancedTests
             0.0,
             finalState.Value.CurrentObjective,
             precision: 12);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void FrequencyPenaltyBreaksEqualObjectiveTieTowardLessVisitedAttribute()
-    {
+    { // Set up the input and exercise the contract under test.
         var moveOperator =
             new CountingMoveOperator();
 
@@ -661,15 +661,15 @@ public sealed class ReactiveTabuSearchAdvancedTests
                 FrequencyPenaltyWeight = 10.0,
                 DiversificationRepetitionThreshold = 100
             },
-            new ImmutableSolutionCloner<int>(),
+            new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
             new MaxIterationsStoppingCriterion(3),
-            cancellationToken:
-                TestContext.Current.CancellationToken);
+            cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
+                TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         Assert.Equal(
             1,
             moveOperator.LastAppliedDelta);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
     private static ReactiveTabuSearchOptimizer<
         int,
@@ -694,18 +694,18 @@ public sealed class ReactiveTabuSearchAdvancedTests
             memoryFactory: _ => memory);
 
     private readonly struct StepMove
-    {
+    { // Keep scenario setup and checks for StepMove together.
         public StepMove(int delta)
-        {
+        { // Establish the initial state of StepMove.
             Delta = delta;
-        }
+        } // Complete StepMove construction after its initialization steps.
 
         public int Delta { get; }
-    }
+    } // End the fixture scope for StepMove.
 
     private struct LineEnumerator :
         INeighborhoodEnumerator<StepMove>
-    {
+    { // Keep scenario setup and checks for LineEnumerator together.
         private int _index;
 
         public bool MoveNext(out StepMove move)
@@ -727,25 +727,25 @@ public sealed class ReactiveTabuSearchAdvancedTests
             move = default;
             return false;
         }
-    }
+    } // End the fixture scope for LineEnumerator.
 
     private sealed class LineNeighborhood :
         IEnumeratedNeighborhood<
             int,
             StepMove,
             LineEnumerator>
-    {
+    { // Keep scenario setup and checks for LineNeighborhood together.
         public LineEnumerator GetEnumerator(
             in int solution) =>
             new();
-    }
+    } // End the fixture scope for LineNeighborhood.
 
     private sealed class CountingMoveOperator :
         IReversibleMoveOperator<
             int,
             StepMove,
             int>
-    {
+    { // Keep scenario setup and checks for CountingMoveOperator together.
         public int ApplyCount { get; private set; }
         public int UndoCount { get; private set; }
         public int LastAppliedDelta { get; private set; }
@@ -772,14 +772,14 @@ public sealed class ReactiveTabuSearchAdvancedTests
             UndoCount++;
             solution = undo;
         }
-    }
+    } // End the fixture scope for CountingMoveOperator.
 
     private sealed class LineAttributeProvider :
         ITabuAttributeProvider<
             int,
             StepMove,
             int>
-    {
+    { // Keep scenario setup and checks for LineAttributeProvider together.
         public int GetCandidateAttribute(
             in int solution,
             in StepMove move) =>
@@ -789,17 +789,17 @@ public sealed class ReactiveTabuSearchAdvancedTests
             in int solution,
             in StepMove move) =>
             solution;
-    }
+    } // End the fixture scope for LineAttributeProvider.
 
     private sealed class QuadraticProblem :
         IOptimizationProblem<int>
-    {
+    { // Keep scenario setup and checks for QuadraticProblem together.
         private readonly int _target;
 
         public QuadraticProblem(int target)
-        {
+        { // Establish the initial state of QuadraticProblem.
             _target = target;
-        }
+        } // Complete QuadraticProblem construction after its initialization steps.
 
         public OptimizationSense Sense =>
             OptimizationSense.Minimize;
@@ -807,29 +807,29 @@ public sealed class ReactiveTabuSearchAdvancedTests
         public double Evaluate(int solution) =>
             (solution - _target) *
             (double)(solution - _target);
-    }
+    } // End the fixture scope for QuadraticProblem.
 
     private sealed class AbsoluteValueProblem :
         IOptimizationProblem<int>
-    {
+    { // Keep scenario setup and checks for AbsoluteValueProblem together.
         public OptimizationSense Sense =>
             OptimizationSense.Minimize;
 
         public double Evaluate(int solution) =>
             Math.Abs(solution);
-    }
+    } // End the fixture scope for AbsoluteValueProblem.
 
     private sealed class QuadraticDeltaEvaluator :
         IMoveObjectiveDeltaEvaluator<
             int,
             StepMove>
-    {
+    { // Keep scenario setup and checks for QuadraticDeltaEvaluator together.
         private readonly int _target;
 
         public QuadraticDeltaEvaluator(int target)
-        {
+        { // Establish the initial state of QuadraticDeltaEvaluator.
             _target = target;
-        }
+        } // Complete QuadraticDeltaEvaluator construction after its initialization steps.
 
         public bool TryEvaluateCandidateObjective(
             in int solution,
@@ -846,13 +846,13 @@ public sealed class ReactiveTabuSearchAdvancedTests
 
             return true;
         }
-    }
+    } // End the fixture scope for QuadraticDeltaEvaluator.
 
     private sealed class AbsoluteValueDeltaEvaluator :
         IMoveObjectiveDeltaEvaluator<
             int,
             StepMove>
-    {
+    { // Keep scenario setup and checks for AbsoluteValueDeltaEvaluator together.
         public bool TryEvaluateCandidateObjective(
             in int solution,
             double currentObjective,
@@ -864,12 +864,12 @@ public sealed class ReactiveTabuSearchAdvancedTests
 
             return true;
         }
-    }
+    } // End the fixture scope for AbsoluteValueDeltaEvaluator.
 
     private sealed class NeverTabuMemory<T> :
         ITabuMemory<T>
         where T : notnull
-    {
+    { // Keep scenario setup and checks for NeverTabuMemory together.
         public int Count => 0;
 
         public void Advance(long iteration)
@@ -886,5 +886,5 @@ public sealed class ReactiveTabuSearchAdvancedTests
             long tabuUntilIteration)
         {
         }
-    }
-}
+    } // End the fixture scope for NeverTabuMemory.
+} // End the fixture scope for ReactiveTabuSearchAdvancedTests.

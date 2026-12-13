@@ -1,8 +1,8 @@
-using MetaheuristicsPlatform.Catalog;
-using MetaheuristicsPlatform.Classification;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Multiobjective;
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
+using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Multiobjective; // Share the Pareto result and comparison contracts.
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Smpso;
 /// <summary>Implements SMPSO for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous native multiobjective Pareto optimization</remarks>
@@ -14,11 +14,11 @@ public sealed class SmpsoOptimizer : IMultiobjectiveOptimizer<SmpsoParameters>
         Id = MetaheuristicAlgorithmIds.Smpso,
         Name = "Speed-Constrained Multiobjective PSO",
         Acronym = "SMPSO",
-        SolutionModel = MetaheuristicSolutionModel.Population,
+        SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
         Families = MetaheuristicFamily.SwarmIntelligence,
         Mechanisms = MetaheuristicMechanism.Adaptive,
-        SearchSpaces = SearchSpaceKind.Continuous,
-        IsStochastic = true,
+        SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
+        IsStochastic = true, // Indicate that the algorithm consumes a random stream.
         References = new[] { SmpsoReferences.NebroEtAl2009 }
     };
     /// <summary>Runs this optimizer for the supplied problem and algorithm configuration.</summary>
@@ -30,12 +30,12 @@ public sealed class SmpsoOptimizer : IMultiobjectiveOptimizer<SmpsoParameters>
     public MultiobjectiveOptimizationResult Optimize(
         IContinuousMultiobjectiveOptimizationProblem problem,
         SmpsoParameters parameters,
-        OptimizationOptions? options = null,
-        CancellationToken cancellationToken = default)
+        OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
+        CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {
-        ArgumentNullException.ThrowIfNull(problem);
-        ArgumentNullException.ThrowIfNull(parameters);
-        parameters.Validate();
+        ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
+        ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
+        parameters.Validate(); // Reject inconsistent search settings before using them.
         IRandomSource random = MultiobjectiveToolkit.CreateRandom(options, out ulong seed);
         int evaluations = 0;
         int dimension = problem.SearchSpace.Dimension;
@@ -49,7 +49,7 @@ public sealed class SmpsoOptimizer : IMultiobjectiveOptimizer<SmpsoParameters>
         ReadOnlySpan<double> upper = problem.SearchSpace.UpperBounds;
         for (int iteration = 0; iteration < parameters.MaximumIterations; iteration++)
         {
-            cancellationToken.ThrowIfCancellationRequested();
+            cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
             MultiobjectiveToolkit.AssignCrowding(archive, problem.ObjectiveSenses);
             for (int i = 0; i < swarm.Count; i++)
             {

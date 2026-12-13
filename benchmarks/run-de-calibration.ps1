@@ -1,5 +1,5 @@
-[CmdletBinding()]
-param(
+[CmdletBinding()] # Enable standard PowerShell advanced-script binding.
+param( # Allow callers to select the inputs used by the documentation script.
     [ValidateSet(
         "VariationCrossover",
         "VariationShape",
@@ -8,7 +8,7 @@ param(
     [string]$Suite = "VariationCrossover"
 )
 
-$ErrorActionPreference = "Stop"
+$ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
 
 $root =
     Split-Path `

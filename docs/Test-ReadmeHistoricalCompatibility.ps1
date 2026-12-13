@@ -1,10 +1,10 @@
-[CmdletBinding()]
-param(
-    [string]$Root = (Split-Path -Parent $PSScriptRoot)
+[CmdletBinding()] # Enable standard PowerShell advanced-script binding.
+param( # Allow callers to select the inputs used by the documentation script.
+    [string]$Root = (Split-Path -Parent $PSScriptRoot) # Default to the repository containing this script.
 )
 
-$ErrorActionPreference = "Stop"
-Set-StrictMode -Version Latest
+$ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
+Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
 $readmePath =
     Join-Path $Root "README.md"
@@ -14,9 +14,9 @@ if (-not (Test-Path -LiteralPath $readmePath)) {
 }
 
 $readme =
-    [System.IO.File]::ReadAllText(
+    [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
         $readmePath,
-        [System.Text.Encoding]::UTF8)
+        [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 
 # Aggregate algorithm counts intentionally belong to Test-ReadmeQuality.ps1 and are not historical markers.
 $requiredMarkers = @(
@@ -144,9 +144,9 @@ foreach ($validator in $algorithmValidators) {
     }
 
     $validatorText =
-        [System.IO.File]::ReadAllText(
+        [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
             $validator.FullName,
-            [System.Text.Encoding]::UTF8)
+            [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 
     $frozenCounts =
         @(Get-FrozenReadmeAggregateCounts $validatorText)
@@ -202,9 +202,9 @@ foreach ($validator in $algorithmValidators) {
     }
 
     $validatorText =
-        [System.IO.File]::ReadAllText(
+        [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
             $validator.FullName,
-            [System.Text.Encoding]::UTF8)
+            [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 
     $frozenPublicCounts =
         @(Get-FrozenPublicCatalogExactCounts $validatorText)
@@ -220,11 +220,11 @@ foreach ($validator in $algorithmValidators) {
 
 Write-Host `
     "Historical-validator public-catalog forward compatibility passed: exact historical global counts are forbidden outside current-product parity/quality validators." `
-    -ForegroundColor Green
+    -ForegroundColor Green # Make the success message easy to distinguish in console output.
 Write-Host `
     "Historical-validator README aggregate-count isolation passed: catalog lower bounds are allowed; frozen README counts are forbidden." `
-    -ForegroundColor Green
+    -ForegroundColor Green # Make the success message easy to distinguish in console output.
 
 Write-Host `
     "README historical compatibility passed: legacy validator markers preserved inside the redesigned public README." `
-    -ForegroundColor Green
+    -ForegroundColor Green # Make the success message easy to distinguish in console output.

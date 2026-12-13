@@ -6,8 +6,8 @@ namespace MetaheuristicsPlatform.Random;
 public sealed class Xoshiro256StarStarRandomSourceFactory : IRandomSourceFactory
 {
     private Xoshiro256StarStarRandomSourceFactory()
-    {
-    }
+    { // Establish the initial state of Xoshiro256StarStarRandomSourceFactory.
+    } // Complete Xoshiro256StarStarRandomSourceFactory construction after its initialization steps.
 
     /// <summary>Gets the shared stateless factory.</summary>
     public static Xoshiro256StarStarRandomSourceFactory Instance { get; } = new();

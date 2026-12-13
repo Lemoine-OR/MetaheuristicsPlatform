@@ -1,16 +1,16 @@
-using MetaheuristicsPlatform.Algorithms.ScatterSearch;
-using MetaheuristicsPlatform.Catalog;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Random;
-using MetaheuristicsPlatform.Stopping;
+using MetaheuristicsPlatform.Algorithms.ScatterSearch; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class ScatterSearchTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for ScatterSearchTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void StableIdIsCanonicalAndCatalogReady()
-    {
+    { // Set up the input and exercise the contract under test.
         var optimizer =
             CreateOptimizer(
                 new QueueDiversification(0, 1, 5, 10),
@@ -19,7 +19,7 @@ public sealed class ScatterSearchTests
 
         Assert.Equal(
             "scatter-search-marti-laguna-glover-2006",
-            optimizer.Descriptor.Id);
+            optimizer.Descriptor.Id); // Read the stable identifier advertised by the implementation.
 
         Assert.Equal(
             "10.1016/j.ejor.2004.08.004",
@@ -27,14 +27,14 @@ public sealed class ScatterSearchTests
 
         MetaheuristicCatalogEntry metadata =
             MetaheuristicCatalog.GetRequired(
-                optimizer.Descriptor.Id);
+                optimizer.Descriptor.Id); // Read the stable identifier advertised by the implementation.
 
         Assert.True(metadata.RequiresComposition);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void InitialReferenceSetBlendsQualityAndMaxMinDiversity()
-    {
+    { // Set up the input and exercise the contract under test.
         var updater =
             new ClassicalScatterSearchReferenceSetUpdateMethod<int>();
 
@@ -57,18 +57,18 @@ public sealed class ScatterSearchTests
             referenceSetSize: 3,
             qualityReferenceSetSize: 2,
             new AbsoluteDistance(),
-            OptimizationSense.Minimize,
+            OptimizationSense.Minimize, // Treat lower objective values as preferable.
             new ImmutableSolutionCloner<int>());
 
         Assert.Equal(3, referenceSet.Count);
         Assert.Contains(referenceSet, point => point.Solution == 0);
         Assert.Contains(referenceSet, point => point.Solution == 1);
         Assert.Contains(referenceSet, point => point.Solution == 11);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void PairwiseSubsetGenerationUsesAtLeastOneNewReferencePoint()
-    {
+    { // Set up the input and exercise the contract under test.
         var generator =
             new PairwiseNewScatterSearchSubsetGenerationMethod<int>();
 
@@ -90,11 +90,11 @@ public sealed class ScatterSearchTests
                 Assert.Contains(
                     subset.Members,
                     member => member.Solution == 2));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void StrictlyBetterDistinctCandidateReplacesWorstReferencePoint()
-    {
+    { // Set up the input and exercise the contract under test.
         var updater =
             new ClassicalScatterSearchReferenceSetUpdateMethod<int>();
 
@@ -111,17 +111,17 @@ public sealed class ScatterSearchTests
                 referenceSet,
                 Point(3),
                 new AbsoluteDistance(),
-                OptimizationSense.Minimize,
+                OptimizationSense.Minimize, // Treat lower objective values as preferable.
                 new ImmutableSolutionCloner<int>());
 
         Assert.True(accepted);
         Assert.DoesNotContain(referenceSet, point => point.Solution == 9);
         Assert.Contains(referenceSet, point => point.Solution == 3);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void DuplicateCandidateIsRejectedEvenWhenObjectiveMatches()
-    {
+    { // Set up the input and exercise the contract under test.
         var updater =
             new ClassicalScatterSearchReferenceSetUpdateMethod<int>();
 
@@ -138,15 +138,15 @@ public sealed class ScatterSearchTests
                 referenceSet,
                 Point(1),
                 new AbsoluteDistance(),
-                OptimizationSense.Minimize,
+                OptimizationSense.Minimize, // Treat lower objective values as preferable.
                 new ImmutableSolutionCloner<int>());
 
         Assert.False(accepted);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void ReferenceSetUpdateMirrorsMaximization()
-    {
+    { // Set up the input and exercise the contract under test.
         var updater =
             new ClassicalScatterSearchReferenceSetUpdateMethod<int>();
 
@@ -163,17 +163,17 @@ public sealed class ScatterSearchTests
                 referenceSet,
                 Point(7),
                 new AbsoluteDistance(),
-                OptimizationSense.Maximize,
+                OptimizationSense.Maximize, // Treat higher objective values as preferable.
                 new ImmutableSolutionCloner<int>());
 
         Assert.True(accepted);
         Assert.DoesNotContain(referenceSet, point => point.Solution == 1);
         Assert.Contains(referenceSet, point => point.Solution == 7);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void OptimizerRunsDiversifyCombineImproveUpdateLifecycle()
-    {
+    { // Set up the input and exercise the contract under test.
         var trace =
             new List<string>();
 
@@ -212,19 +212,19 @@ public sealed class ScatterSearchTests
                     QualityReferenceSetSize = 2,
                     MaximumIterations = 3
                 },
-                new ImmutableSolutionCloner<int>(),
+                new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
                 new MaxEvaluationsStoppingCriterion(100),
-                cancellationToken: TestContext.Current.CancellationToken);
+                cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.Contains("diversify", trace);
         Assert.Contains("improve", trace);
         Assert.Contains("combine", trace);
         Assert.True(result.Statistics.Evaluations >= 4);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void StableReferenceSetTerminatesWithoutBurningMaximumIterations()
-    {
+    { // Set up the input and exercise the contract under test.
         var optimizer =
             CreateOptimizer(
                 new QueueDiversification(0, 2, 8, 10),
@@ -241,20 +241,20 @@ public sealed class ScatterSearchTests
                     QualityReferenceSetSize = 2,
                     MaximumIterations = 50
                 },
-                new ImmutableSolutionCloner<int>(),
+                new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
                 new MaxEvaluationsStoppingCriterion(100),
-                cancellationToken: TestContext.Current.CancellationToken);
+                cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.Equal(
             "ReferenceSetStable",
             result.StopDecision.Criterion);
 
         Assert.True(result.Statistics.Iterations < 50);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void CombinationAliasingCannotMutateReferenceSetThroughImprovement()
-    {
+    { // Set up the input and exercise the contract under test.
         var shared =
             new MutableBox(10);
 
@@ -278,7 +278,7 @@ public sealed class ScatterSearchTests
                  IRandomSource random,
                  CancellationToken cancellationToken) =>
                 {
-                    cancellationToken.ThrowIfCancellationRequested();
+                    cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
                     improvementCallCount++;
 
                     // The first three calls improve the diversified population.
@@ -308,16 +308,16 @@ public sealed class ScatterSearchTests
             },
             new BoxCloner(),
             new MaxEvaluationsStoppingCriterion(100),
-            cancellationToken: TestContext.Current.CancellationToken);
+            cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         // The original object handed to diversification must never become a RefSet alias.
         Assert.Equal(10, shared.Value);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void InvalidParametersAreRejected()
-    {
-        Assert.Throws<ArgumentOutOfRangeException>(() =>
+    { // Set up the input and exercise the contract under test.
+        Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new ScatterSearchParameters
             {
                 DiversificationPopulationSize = 1,
@@ -325,7 +325,7 @@ public sealed class ScatterSearchTests
                 QualityReferenceSetSize = 1
             }.Validate());
 
-        Assert.Throws<ArgumentOutOfRangeException>(() =>
+        Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new ScatterSearchParameters
             {
                 DiversificationPopulationSize = 10,
@@ -333,7 +333,7 @@ public sealed class ScatterSearchTests
                 QualityReferenceSetSize = 4
             }.Validate());
 
-        Assert.Throws<ArgumentOutOfRangeException>(() =>
+        Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new ScatterSearchParameters
             {
                 DiversificationPopulationSize = 10,
@@ -341,11 +341,11 @@ public sealed class ScatterSearchTests
                 QualityReferenceSetSize = 2,
                 MaximumIterations = 0
             }.Validate());
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void NonFiniteDistanceIsRejected()
-    {
+    { // Set up the input and exercise the contract under test.
         var updater =
             new ClassicalScatterSearchReferenceSetUpdateMethod<int>();
 
@@ -364,9 +364,9 @@ public sealed class ScatterSearchTests
                 2,
                 1,
                 new NonFiniteDistance(),
-                OptimizationSense.Minimize,
+                OptimizationSense.Minimize, // Treat lower objective values as preferable.
                 new ImmutableSolutionCloner<int>()));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
     private static ScatterSearchOptimizer<int> CreateOptimizer(
         IScatterSearchDiversificationGenerationMethod<int> diversification,
@@ -394,18 +394,18 @@ public sealed class ScatterSearchTests
 
     private sealed class MinProblem :
         IOptimizationProblem<int>
-    {
+    { // Keep scenario setup and checks for MinProblem together.
         public OptimizationSense Sense =>
             OptimizationSense.Minimize;
 
         public double Evaluate(
             int solution) =>
             solution;
-    }
+    } // End the fixture scope for MinProblem.
 
     private sealed class QueueDiversification :
         IScatterSearchDiversificationGenerationMethod<int>
-    {
+    { // Keep scenario setup and checks for QueueDiversification together.
         private readonly Queue<int> _values;
 
         public QueueDiversification(
@@ -414,38 +414,38 @@ public sealed class ScatterSearchTests
                 new Queue<int>(values);
 
         public int Generate(
-            IOptimizationProblem<int> problem,
+            IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) =>
             _values.Dequeue();
-    }
+    } // End the fixture scope for QueueDiversification.
 
     private sealed class TraceDiversification :
         IScatterSearchDiversificationGenerationMethod<int>
-    {
+    { // Keep scenario setup and checks for TraceDiversification together.
         private readonly List<string> _trace;
         private readonly Queue<int> _values;
 
         public TraceDiversification(
             List<string> trace,
             params int[] values)
-        {
+        { // Establish the initial state of TraceDiversification.
             _trace = trace;
             _values =
                 new Queue<int>(values);
-        }
+        } // Complete TraceDiversification construction after its initialization steps.
 
         public int Generate(
-            IOptimizationProblem<int> problem,
+            IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random)
         {
             _trace.Add("diversify");
             return _values.Dequeue();
         }
-    }
+    } // End the fixture scope for TraceDiversification.
 
     private sealed class TraceImprovement :
         IScatterSearchImprovementMethod<int>
-    {
+    { // Keep scenario setup and checks for TraceImprovement together.
         private readonly List<string> _trace;
 
         public TraceImprovement(
@@ -454,63 +454,63 @@ public sealed class ScatterSearchTests
 
         public void Improve(
             ref int solution,
-            IOptimizationProblem<int> problem,
+            IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random,
             CancellationToken cancellationToken)
         {
-            cancellationToken.ThrowIfCancellationRequested();
+            cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
             _trace.Add("improve");
         }
-    }
+    } // End the fixture scope for TraceImprovement.
 
     private sealed class AbsoluteDistance :
         IScatterSearchDistance<int>
-    {
+    { // Keep scenario setup and checks for AbsoluteDistance together.
         public double Distance(
             in int left,
             in int right) =>
             Math.Abs(left - right);
-    }
+    } // End the fixture scope for AbsoluteDistance.
 
     private sealed class NonFiniteDistance :
         IScatterSearchDistance<int>
-    {
+    { // Keep scenario setup and checks for NonFiniteDistance together.
         public double Distance(
             in int left,
             in int right) =>
             double.NaN;
-    }
+    } // End the fixture scope for NonFiniteDistance.
 
     private sealed class MutableBox
-    {
+    { // Keep scenario setup and checks for MutableBox together.
         public MutableBox(int value) =>
             Value = value;
 
         public int Value { get; set; }
-    }
+    } // End the fixture scope for MutableBox.
 
     private sealed class BoxMinProblem :
         IOptimizationProblem<MutableBox>
-    {
+    { // Keep scenario setup and checks for BoxMinProblem together.
         public OptimizationSense Sense =>
             OptimizationSense.Minimize;
 
         public double Evaluate(
             MutableBox solution) =>
             solution.Value;
-    }
+    } // End the fixture scope for BoxMinProblem.
 
     private sealed class BoxCloner :
         ISolutionCloner<MutableBox>
-    {
+    { // Keep scenario setup and checks for BoxCloner together.
         public MutableBox Clone(
             MutableBox solution) =>
             new(solution.Value);
-    }
+    } // End the fixture scope for BoxCloner.
 
     private sealed class BoxDiversification :
         IScatterSearchDiversificationGenerationMethod<MutableBox>
-    {
+    { // Keep scenario setup and checks for BoxDiversification together.
         private readonly Queue<MutableBox> _values;
 
         public BoxDiversification(
@@ -522,14 +522,14 @@ public sealed class ScatterSearchTests
             IOptimizationProblem<MutableBox> problem,
             IRandomSource random) =>
             _values.Dequeue();
-    }
+    } // End the fixture scope for BoxDiversification.
 
     private sealed class BoxDistance :
         IScatterSearchDistance<MutableBox>
-    {
+    { // Keep scenario setup and checks for BoxDistance together.
         public double Distance(
             in MutableBox left,
             in MutableBox right) =>
             Math.Abs(left.Value - right.Value);
-    }
-}
+    } // End the fixture scope for BoxDistance.
+} // End the fixture scope for ScatterSearchTests.

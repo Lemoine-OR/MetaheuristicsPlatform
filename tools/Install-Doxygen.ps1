@@ -1,4 +1,4 @@
-$ErrorActionPreference = "Stop"
+$ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
 
 if (Get-Command doxygen -ErrorAction SilentlyContinue) {
     & doxygen --version

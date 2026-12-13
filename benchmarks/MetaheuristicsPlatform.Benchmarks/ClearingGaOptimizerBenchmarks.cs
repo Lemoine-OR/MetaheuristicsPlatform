@@ -1,21 +1,21 @@
-using BenchmarkDotNet.Attributes;
-using MetaheuristicsPlatform.Algorithms.Multimodal.ClearingGa;
-using MetaheuristicsPlatform.Core;
+using BenchmarkDotNet.Attributes; // Expose benchmark lifecycle and measurement metadata to the runner.
+using MetaheuristicsPlatform.Algorithms.Multimodal.ClearingGa; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Multimodal;
-using MetaheuristicsPlatform.SearchSpaces.Continuous;
+using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
 
-namespace MetaheuristicsPlatform.Benchmarks;
+namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate from the library's API.
 
-[MemoryDiagnoser]
+[MemoryDiagnoser] // Record allocations alongside elapsed time to characterize the workload.
 public class ClearingGaOptimizerBenchmarks
-{
+{ // Keep scenario setup and checks for ClearingGaOptimizerBenchmarks together.
     private readonly ContinuousMultimodalOptimizationProblem _problem =
         new(
             BoundedContinuousSearchSpace.Uniform(
                 4,
                 -1.0,
                 1.0),
-            OptimizationSense.Minimize,
+            OptimizationSense.Minimize, // Treat lower objective values as preferable.
             static x =>
                 Math.Sin(3.0 * Math.PI * x[0]) *
                 Math.Sin(3.0 * Math.PI * x[0]) +
@@ -24,17 +24,17 @@ public class ClearingGaOptimizerBenchmarks
                 x[2] * x[2] +
                 x[3] * x[3]);
 
-    [Benchmark]
+    [Benchmark] // Include this operation in the benchmark workload.
     public double Optimize()
     {
         return new ClearingGaOptimizer()
             .Optimize(
                 _problem,
-                new ClearingGaParameters { MaximumGenerations = 2, PopulationSize = 24 },
+                new ClearingGaParameters { MaximumGenerations = 2, PopulationSize = 24 }, // Bound the search effort so the fixture exercises a small, known run.
                 new OptimizationOptions
                 {
                     Seed = 123456UL
                 })
             .Optima[0].Objective;
     }
-}
+} // End the fixture scope for ClearingGaOptimizerBenchmarks.

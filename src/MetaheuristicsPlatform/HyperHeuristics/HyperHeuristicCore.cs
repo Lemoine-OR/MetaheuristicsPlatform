@@ -1,6 +1,6 @@
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Parameters;
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
 namespace MetaheuristicsPlatform.HyperHeuristics;
 
@@ -72,7 +72,7 @@ public sealed class HyperHeuristicOptimizationResult
         int evaluations,
         int iterations,
         ulong seed)
-    {
+    { // Establish the initial state of HyperHeuristicOptimizationResult.
         ArgumentNullException.ThrowIfNull(bestSolution);
         ArgumentNullException.ThrowIfNull(heuristicTrace);
 
@@ -82,7 +82,7 @@ public sealed class HyperHeuristicOptimizationResult
         Evaluations = evaluations;
         Iterations = iterations;
         Seed = seed;
-    }
+    } // Complete HyperHeuristicOptimizationResult construction after its initialization steps.
 
     /// <summary>The best solution retained by the hyper-heuristic.</summary>
     public IHyperHeuristicSolution BestSolution { get; }
@@ -112,7 +112,7 @@ public interface IHyperHeuristicOptimizer<in TParameters>
     HyperHeuristicOptimizationResult Optimize(
         IHyperHeuristicDomain domain,
         TParameters parameters,
-        OptimizationOptions? options = null,
+        OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         CancellationToken cancellationToken = default);
 }
 
@@ -121,10 +121,10 @@ internal sealed class HyperHeuristicCandidate
     public HyperHeuristicCandidate(
         IHyperHeuristicSolution solution,
         double objective)
-    {
+    { // Establish the initial state of HyperHeuristicCandidate.
         Solution = solution;
         Objective = objective;
-    }
+    } // Complete HyperHeuristicCandidate construction after its initialization steps.
 
     public IHyperHeuristicSolution Solution { get; }
     public double Objective { get; }
@@ -144,7 +144,7 @@ internal static class HyperHeuristicToolkit
 
     public static void ValidateDomain(
         IHyperHeuristicDomain domain)
-    {
+    { // Check the preconditions handled by ValidateDomain.
         ArgumentNullException.ThrowIfNull(domain);
         ArgumentNullException.ThrowIfNull(domain.Heuristics);
 
@@ -157,7 +157,7 @@ internal static class HyperHeuristicToolkit
             new(StringComparer.Ordinal);
 
         foreach (ILowLevelHeuristic heuristic in domain.Heuristics)
-        {
+        { // Handle the current heuristic from the input sequence.
             ArgumentNullException.ThrowIfNull(heuristic);
 
             if (string.IsNullOrWhiteSpace(heuristic.Id))
@@ -169,8 +169,8 @@ internal static class HyperHeuristicToolkit
                 throw new ArgumentException(
                     "Low-level heuristic IDs must be unique.",
                     nameof(domain));
-        }
-    }
+        } // Finish the current heuristic before advancing the sequence.
+    } // Return normally once the applicable validation checks have passed.
 
     public static HyperHeuristicCandidate Initialize(
         IHyperHeuristicDomain domain,

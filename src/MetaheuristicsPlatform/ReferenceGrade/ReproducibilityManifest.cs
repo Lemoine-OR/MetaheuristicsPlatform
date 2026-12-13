@@ -23,14 +23,14 @@ public sealed record ReproducibilityManifest(
 {
     /// <summary>Checks that the reproducibility manifest contains consistent run metadata.</summary>
     public void Validate()
-    {
+    { // Check the preconditions handled by Validate.
         Require(AlgorithmId, nameof(AlgorithmId));
         Require(LibraryVersion, nameof(LibraryVersion));
         Require(ParameterFingerprint, nameof(ParameterFingerprint));
         Require(DatasetFingerprint, nameof(DatasetFingerprint));
         Require(ProvenanceFingerprint, nameof(ProvenanceFingerprint));
         Require(RuntimeId, nameof(RuntimeId));
-    }
+    } // Return normally once the applicable validation checks have passed.
 
     /// <summary>Derives a fingerprint from the manifest&apos;s canonical representation.</summary>
     /// <returns>The fingerprint of the reproducibility manifest.</returns>

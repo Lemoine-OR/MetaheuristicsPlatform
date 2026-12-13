@@ -55,7 +55,7 @@ public readonly record struct PathRelinkingExecutionOptions(
 
     /// <summary>Validates the execution policy.</summary>
     public void Validate()
-    {
+    { // Check the preconditions handled by Validate.
         if (!Enum.IsDefined(Direction))
         {
             throw new ArgumentOutOfRangeException(nameof(Direction));
@@ -79,5 +79,5 @@ public readonly record struct PathRelinkingExecutionOptions(
         {
             throw new ArgumentOutOfRangeException(nameof(GreedyRandomizedAlpha));
         }
-    }
+    } // Return normally once the applicable validation checks have passed.
 }

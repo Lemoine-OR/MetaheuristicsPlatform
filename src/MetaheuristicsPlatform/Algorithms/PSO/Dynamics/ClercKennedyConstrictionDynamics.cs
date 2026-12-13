@@ -12,14 +12,14 @@ public sealed class ClercKennedyConstrictionDynamics :
     public ClercKennedyConstrictionDynamics(
         double phi = 4.10,
         double kappa = 1.0)
-    {
+    { // Establish the initial state of ClercKennedyConstrictionDynamics.
         Phi = phi;
         Kappa = kappa;
         Chi =
             PsoConstrictionFactor.Compute(
                 phi,
                 kappa);
-    }
+    } // Complete ClercKennedyConstrictionDynamics construction after its initialization steps.
 
     /// <summary>The sum of the cognitive and social acceleration coefficients.</summary>
     public double Phi { get; }

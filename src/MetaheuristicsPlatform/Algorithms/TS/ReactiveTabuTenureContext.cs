@@ -16,12 +16,12 @@ public readonly struct ReactiveTabuTenureContext
         in TabuSearchRepetitionObservation repetition,
         double currentObjective,
         double bestObjective)
-    {
+    { // Establish the initial state of ReactiveTabuTenureContext.
         Iteration = iteration;
         Repetition = repetition;
         CurrentObjective = currentObjective;
         BestObjective = bestObjective;
-    }
+    } // Complete ReactiveTabuTenureContext construction after its initialization steps.
 
     /// <summary>Iteration index recorded at the checkpoint.</summary>
     public long Iteration { get; }

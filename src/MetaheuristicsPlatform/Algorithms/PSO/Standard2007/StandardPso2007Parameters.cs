@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Parameters;
+using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
 namespace MetaheuristicsPlatform.Algorithms.PSO.Standard2007;
 
@@ -25,7 +25,7 @@ public sealed class StandardPso2007Parameters : IMetaheuristicParameters
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
-    {
+    { // Check the preconditions handled by Validate.
         if (SwarmSize.HasValue && SwarmSize.Value <= 1)
             throw new ArgumentOutOfRangeException(nameof(SwarmSize));
         if (ExpectedInformerCount <= 0)
@@ -34,7 +34,7 @@ public sealed class StandardPso2007Parameters : IMetaheuristicParameters
             throw new ArgumentOutOfRangeException(nameof(MaximumIterations));
         RequirePositive(InertiaWeight, nameof(InertiaWeight));
         RequirePositive(AccelerationCoefficient, nameof(AccelerationCoefficient));
-    }
+    } // Return normally once the applicable validation checks have passed.
 
     private static void RequirePositive(double value, string name)
     {

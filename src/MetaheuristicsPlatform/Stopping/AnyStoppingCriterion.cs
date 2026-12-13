@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Core;
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 
 namespace MetaheuristicsPlatform.Stopping;
 
@@ -13,7 +13,7 @@ public sealed class AnyStoppingCriterion : IStoppingCriterion
     /// <exception cref="ArgumentException">The array is empty or contains a null entry.</exception>
     /// <remarks>The array is retained directly. Keep its membership valid while this criterion is in use.</remarks>
     public AnyStoppingCriterion(params IStoppingCriterion[] criteria)
-    {
+    { // Establish the initial state of AnyStoppingCriterion.
         ArgumentNullException.ThrowIfNull(criteria);
         if (criteria.Length == 0)
         {
@@ -26,7 +26,7 @@ public sealed class AnyStoppingCriterion : IStoppingCriterion
         }
 
         _criteria = criteria;
-    }
+    } // Complete AnyStoppingCriterion construction after its initialization steps.
 
     /// <summary>Gets the name of the composite criterion.</summary>
     public string Name => "Any";
@@ -38,13 +38,13 @@ public sealed class AnyStoppingCriterion : IStoppingCriterion
     public StoppingDecision Evaluate(in OptimizationState state, OptimizationSense sense)
     {
         foreach (IStoppingCriterion criterion in _criteria)
-        {
+        { // Handle the current criterion from the input sequence.
             StoppingDecision decision = criterion.Evaluate(in state, sense);
             if (decision.ShouldStop)
             {
                 return decision;
             }
-        }
+        } // Finish the current criterion before advancing the sequence.
 
         return StoppingDecision.Continue(Name);
     }

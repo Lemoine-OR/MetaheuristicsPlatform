@@ -1,5 +1,5 @@
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Stopping;
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
 namespace MetaheuristicsPlatform.Algorithms.Neighborhood;
 
@@ -18,7 +18,7 @@ public sealed class VariableNeighborhoodDescentProcedure<TSolution> :
     public VariableNeighborhoodDescentProcedure(
         IReadOnlyList<ILocalSearchProcedure<TSolution>> neighborhoods,
         int maximumNeighborhoodRestarts = 10_000)
-    {
+    { // Establish the initial state of VariableNeighborhoodDescentProcedure.
         ArgumentNullException.ThrowIfNull(neighborhoods);
 
         if (neighborhoods.Count == 0)
@@ -43,7 +43,7 @@ public sealed class VariableNeighborhoodDescentProcedure<TSolution> :
         }
 
         _maximumNeighborhoodRestarts = maximumNeighborhoodRestarts;
-    }
+    } // Complete VariableNeighborhoodDescentProcedure construction after its initialization steps.
 
     /// <summary>Number of ordered local-search neighborhoods.</summary>
     public int NeighborhoodCount => _neighborhoods.Length;
@@ -57,7 +57,7 @@ public sealed class VariableNeighborhoodDescentProcedure<TSolution> :
         CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(context);
-        ArgumentNullException.ThrowIfNull(solutionCloner);
+        ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
 
         int neighborhoodIndex = 0;
         int restarts = 0;
@@ -65,7 +65,7 @@ public sealed class VariableNeighborhoodDescentProcedure<TSolution> :
 
         while (neighborhoodIndex < _neighborhoods.Length)
         {
-            cancellationToken.ThrowIfCancellationRequested();
+            cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             double beforeFitness = currentFitness;
 
@@ -105,7 +105,7 @@ public sealed class VariableNeighborhoodDescentProcedure<TSolution> :
                 neighborhoodIndex = 0;
             }
             else
-            {
+            { // Handle the complementary case after the preceding condition failed.
                 neighborhoodIndex++;
             }
 
@@ -117,7 +117,7 @@ public sealed class VariableNeighborhoodDescentProcedure<TSolution> :
                 AcceptedLocalMoves: acceptedMoves);
 
             StoppingDecision stop = context.EvaluateStopping(state);
-            if (stop.ShouldStop)
+            if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
             {
                 return new LocalSearchProcedureResult(
                     currentFitness,

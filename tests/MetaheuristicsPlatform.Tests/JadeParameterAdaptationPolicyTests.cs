@@ -1,14 +1,14 @@
-using MetaheuristicsPlatform.Algorithms.DE.Adaptive;
-using MetaheuristicsPlatform.Algorithms.DE.Random;
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Algorithms.DE.Random; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class JadeParameterAdaptationPolicyTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for JadeParameterAdaptationPolicyTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void DefaultsMatchCanonicalJadeValues()
-    {
+    { // Set up the input and exercise the contract under test.
         var policy =
             new JadeParameterAdaptationPolicy();
 
@@ -27,11 +27,11 @@ public sealed class JadeParameterAdaptationPolicyTests
         Assert.Equal(
             0.1,
             policy.DistributionScale);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void GeneratedParametersRespectJadeRanges()
-    {
+    { // Set up the input and exercise the contract under test.
         const int populationSize = 256;
 
         var buffers =
@@ -81,11 +81,11 @@ public sealed class JadeParameterAdaptationPolicyTests
                 0.0,
                 1.0);
         }
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void SuccessfulParametersUpdateArithmeticAndLehmerMeans()
-    {
+    { // Set up the input and exercise the contract under test.
         var buffers =
             new DeParameterBuffers(2);
 
@@ -160,11 +160,11 @@ public sealed class JadeParameterAdaptationPolicyTests
             0.518,
             policy.MeanDifferentialWeight,
             precision: 12);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void NoSuccessLeavesMeansUnchanged()
-    {
+    { // Set up the input and exercise the contract under test.
         var buffers =
             new DeParameterBuffers(1);
 
@@ -205,5 +205,5 @@ public sealed class JadeParameterAdaptationPolicyTests
         Assert.Equal(
             0.5,
             policy.MeanCrossoverProbability);
-    }
-}
+    } // End the scenario after all assertions have been evaluated.
+} // End the fixture scope for JadeParameterAdaptationPolicyTests.

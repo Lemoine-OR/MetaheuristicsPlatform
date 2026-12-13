@@ -16,14 +16,14 @@ public sealed class ConfigurationRepetitionMemory
     /// <param name="initialCapacity">Initial storage capacity requested for the component.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public ConfigurationRepetitionMemory(int initialCapacity = 256)
-    {
+    { // Establish the initial state of ConfigurationRepetitionMemory.
         if (initialCapacity < 0)
         {
             throw new ArgumentOutOfRangeException(nameof(initialCapacity));
         }
 
         _entries = new Dictionary<ulong, Entry>(initialCapacity);
-    }
+    } // Complete ConfigurationRepetitionMemory construction after its initialization steps.
 
     /// <summary>Number of entries currently represented by the component.</summary>
     public int Count => _entries.Count;
@@ -75,10 +75,10 @@ public sealed class ConfigurationRepetitionMemory
     private readonly struct Entry
     {
         public Entry(long lastIteration, long visitCount)
-        {
+        { // Establish the initial state of Entry.
             LastIteration = lastIteration;
             VisitCount = visitCount;
-        }
+        } // Complete Entry construction after its initialization steps.
 
         public long LastIteration { get; }
         public long VisitCount { get; }

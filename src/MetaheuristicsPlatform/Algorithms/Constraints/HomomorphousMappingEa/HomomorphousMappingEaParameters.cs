@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Parameters;
+using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
 namespace MetaheuristicsPlatform.Algorithms.Constraints.HomomorphousMappingEa;
 
@@ -21,7 +21,7 @@ public sealed class HomomorphousMappingEaParameters : IMetaheuristicParameters
     public int BisectionSteps { get; init; } = 30;
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
-    {
+    { // Check the preconditions handled by Validate.
         if (PopulationSize < 4) throw new ArgumentOutOfRangeException(nameof(PopulationSize));
         if (MaximumGenerations <= 0) throw new ArgumentOutOfRangeException(nameof(MaximumGenerations));
         if (!double.IsFinite(CrossoverProbability) || CrossoverProbability < 0.0 || CrossoverProbability > 1.0) throw new ArgumentOutOfRangeException(nameof(CrossoverProbability));
@@ -29,5 +29,5 @@ public sealed class HomomorphousMappingEaParameters : IMetaheuristicParameters
         if (!double.IsFinite(DistributionIndex) || DistributionIndex <= 0.0) throw new ArgumentOutOfRangeException(nameof(DistributionIndex));
         if (MaximumReferenceAttempts <= 0) throw new ArgumentOutOfRangeException(nameof(MaximumReferenceAttempts));
         if (BisectionSteps <= 0) throw new ArgumentOutOfRangeException(nameof(BisectionSteps));
-    }
+    } // Return normally once the applicable validation checks have passed.
 }

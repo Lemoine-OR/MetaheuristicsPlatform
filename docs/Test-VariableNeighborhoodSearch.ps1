@@ -1,12 +1,12 @@
-[CmdletBinding()]
-param(
-    [string]$Root = (Split-Path -Parent $PSScriptRoot)
+[CmdletBinding()] # Enable standard PowerShell advanced-script binding.
+param( # Allow callers to select the inputs used by the documentation script.
+    [string]$Root = (Split-Path -Parent $PSScriptRoot) # Default to the repository containing this script.
 )
 
-$ErrorActionPreference = "Stop"
-Set-StrictMode -Version Latest
+$ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
+Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
-function Read-Utf8([string]$Relative) {
+function Read-Utf8([string]$Relative) { # Resolve an input relative to the configured root and read it as UTF-8.
     $path = Join-Path $Root $Relative
     if (-not (Test-Path -LiteralPath $path)) {
         throw "v0.25 VNS validation: missing '$Relative'."
@@ -67,12 +67,12 @@ Require-Contains "tests\MetaheuristicsPlatform.Tests\VariableNeighborhoodSearchT
 )
 
 Require-Contains "docs\pages\algorithms\variable-neighborhood-descent.md" @(
-    "## Mathematical details",
+    "## Mathematical details", # Require a section for the method's mathematical formulation.
     "10.1016/S0377-2217(00)00100-4"
 )
 
 Require-Contains "docs\pages\algorithms\variable-neighborhood-search-mladenovic-hansen.md" @(
-    "## Mathematical details",
+    "## Mathematical details", # Require a section for the method's mathematical formulation.
     "10.1016/S0305-0548(97)00031-2"
 )
 
@@ -107,7 +107,7 @@ if (@($catalog.algorithms).Count -lt 15) {
 }
 
 $readme = Read-Utf8 "README.md"
-foreach ($marker in @(
+foreach ($marker in @( # Check the required documentation markers one at a time.
     "variable-neighborhood-descent",
     "variable-neighborhood-search-mladenovic-hansen"
 )) {

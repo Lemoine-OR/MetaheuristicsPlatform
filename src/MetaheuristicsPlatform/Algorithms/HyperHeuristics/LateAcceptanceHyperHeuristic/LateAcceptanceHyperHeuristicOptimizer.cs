@@ -1,8 +1,8 @@
-using MetaheuristicsPlatform.Catalog;
-using MetaheuristicsPlatform.Classification;
-using MetaheuristicsPlatform.Core;
+using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
+using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.HyperHeuristics;
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
 namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.LateAcceptanceHyperHeuristic;
 
@@ -33,7 +33,7 @@ public sealed class LateAcceptanceHyperHeuristicOptimizer :
                 SearchSpaceKind.Permutation |
                 SearchSpaceKind.Combinatorial |
                 SearchSpaceKind.Mixed,
-            IsStochastic = true,
+            IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References =
                 new[]
                 {
@@ -50,12 +50,12 @@ public sealed class LateAcceptanceHyperHeuristicOptimizer :
 public HyperHeuristicOptimizationResult Optimize(
         IHyperHeuristicDomain domain,
         LateAcceptanceHyperHeuristicParameters parameters,
-        OptimizationOptions? options = null,
-        CancellationToken cancellationToken = default)
+        OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
+        CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {
         ArgumentNullException.ThrowIfNull(domain);
-        ArgumentNullException.ThrowIfNull(parameters);
-        parameters.Validate();
+        ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
+        parameters.Validate(); // Reject inconsistent search settings before using them.
         HyperHeuristicToolkit.ValidateDomain(domain);
 
         IRandomSource random =
@@ -75,7 +75,7 @@ public HyperHeuristicOptimizationResult Optimize(
 
         for (int iteration = 0; iteration < parameters.MaximumIterations; iteration++)
         {
-            cancellationToken.ThrowIfCancellationRequested();
+            cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             int selected = HyperHeuristicToolkit.RandomHeuristic(domain, random);
 

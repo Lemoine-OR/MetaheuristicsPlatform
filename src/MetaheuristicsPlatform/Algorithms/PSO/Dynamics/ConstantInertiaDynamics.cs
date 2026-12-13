@@ -10,7 +10,7 @@ public sealed class ConstantInertiaDynamics :
     /// <param name="inertiaWeight">Multiplier applied to the previous velocity.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public ConstantInertiaDynamics(double inertiaWeight)
-    {
+    { // Establish the initial state of ConstantInertiaDynamics.
         if (!double.IsFinite(inertiaWeight) ||
             inertiaWeight < 0.0)
         {
@@ -19,7 +19,7 @@ public sealed class ConstantInertiaDynamics :
         }
 
         InertiaWeight = inertiaWeight;
-    }
+    } // Complete ConstantInertiaDynamics construction after its initialization steps.
 
     /// <summary>The fixed multiplier on the previous velocity.</summary>
     public double InertiaWeight { get; }

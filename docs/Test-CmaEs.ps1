@@ -1,26 +1,26 @@
-[CmdletBinding()]
-param(
-    [string]$Root = (Split-Path -Parent $PSScriptRoot)
+[CmdletBinding()] # Enable standard PowerShell advanced-script binding.
+param( # Allow callers to select the inputs used by the documentation script.
+    [string]$Root = (Split-Path -Parent $PSScriptRoot) # Default to the repository containing this script.
 )
 
-$ErrorActionPreference = "Stop"
-Set-StrictMode -Version Latest
+$ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
+Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
-function Read-Utf8([string]$Relative) {
+function Read-Utf8([string]$Relative) { # Resolve an input relative to the configured root and read it as UTF-8.
     $path = Join-Path $Root $Relative
 
     if (-not (Test-Path -LiteralPath $path)) {
         throw "CMA-ES validation: missing '$Relative'."
     }
 
-    return [System.IO.File]::ReadAllText(
+    return [System.IO.File]::ReadAllText( # Return the complete decoded text to the caller.
         $path,
-        [System.Text.Encoding]::UTF8)
+        [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 }
 
 $version =
     (Read-Utf8 "version.json") |
-    ConvertFrom-Json
+    ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 if ([version]([string]$version.version) -lt [version]"0.46.0") {
     throw "CMA-ES validation: expected repository version 0.46.0 or later."
@@ -51,7 +51,7 @@ foreach ($relative in $required) {
 $optimizer =
     Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\CMAES\CmaEsOptimizer.cs"
 
-foreach ($marker in @(
+foreach ($marker in @( # Check the required documentation markers one at a time.
     "MetaheuristicAlgorithmIds.CmaEs",
     "ISpanContinuousOptimizationProblem",
     "BuildPositiveWeights",
@@ -75,7 +75,7 @@ foreach ($marker in @(
 $eigen =
     Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\CMAES\CmaEsSymmetricEigenSolver.cs"
 
-foreach ($marker in @(
+foreach ($marker in @( # Check the required documentation markers one at a time.
     "Jacobi",
     "ApplyInverseSquareRoot",
     "minimumEigenvalue",
@@ -89,7 +89,7 @@ foreach ($marker in @(
 $tests =
     Read-Utf8 "tests\MetaheuristicsPlatform.Tests\CmaEsTests.cs"
 
-foreach ($marker in @(
+foreach ($marker in @( # Check the required documentation markers one at a time.
     "CompleteGenerationsUseExactlyLambdaEvaluations",
     "EvaluationBudgetStopsInsideGenerationWithoutOvershoot",
     "SameSeedProducesSameResult",
@@ -103,7 +103,7 @@ foreach ($marker in @(
 
 $catalog =
     (Read-Utf8 "docs\cma-es-component-catalog.json") |
-    ConvertFrom-Json
+    ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 $entries = @($catalog.entries)
 
@@ -144,26 +144,26 @@ foreach ($id in @(
 $page =
     Read-Utf8 "docs\pages\algorithms\cma-es-hansen-ostermeier-2001.md"
 
-foreach ($marker in @(
+foreach ($marker in @( # Check the required documentation markers one at a time.
     "@page cma_es_hansen_ostermeier_2001",
-    "## General description",
-    "## Technical specifications",
-    "## Complexity",
-    "## Applicability",
-    "## Detailed operation",
-    "## Parameters",
-    "## API example",
-    "## Stable factory ID",
-    "## Mathematical details",
-    "### Problem formulation",
-    "### Update equations / iterations",
-    "### Assumptions",
-    "### Convergence conditions",
-    "### Scientific references",
+    "## General description", # Require an overview of the algorithm.
+    "## Technical specifications", # Require the implementation's technical details as a distinct section.
+    "## Complexity", # Require an account of computational cost.
+    "## Applicability", # Require a section that explains where the method applies.
+    "## Detailed operation", # Require a section that explains the algorithm's main steps.
+    "## Parameters", # Require the method's settings to be described.
+    "## API example", # Require a usage example in the checked material.
+    "## Stable factory ID", # Require the stable key used for catalog lookup.
+    "## Mathematical details", # Require a section for the method's mathematical formulation.
+    "### Problem formulation", # Require the problem formulation that defines the method's inputs and objective.
+    "### Update equations / iterations", # Require the update rules or a description of the iteration.
+    "### Assumptions", # Require explicit assumptions for applying the method.
+    "### Convergence conditions", # Require a section covering convergence conditions and their limits.
+    "### Scientific references", # Require a section that identifies the supporting scientific sources.
     "10.1162/106365601750190398",
     "10.1162/106365603321828970"
 )) {
-    if (-not $page.Contains($marker)) {
+    if (-not $page.Contains($marker)) { # Treat a missing required marker as a validation failure.
         throw "CMA-ES validation: scientific page is missing '$marker'."
     }
 }
@@ -185,4 +185,4 @@ foreach ($pageRelative in @(
 
 Write-Host `
     "CMA-ES validation passed: canonical full covariance + positive logarithmic recombination + CSA + rank-one/rank-mu adaptation + stable v0.46 foundation identities." `
-    -ForegroundColor Green
+    -ForegroundColor Green # Make the success message easy to distinguish in console output.

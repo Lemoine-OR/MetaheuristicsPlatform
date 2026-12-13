@@ -1,14 +1,14 @@
-using MetaheuristicsPlatform.Algorithms.GeneticAlgorithm;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Algorithms.GeneticAlgorithm; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class AdvancedGeneticAlgorithmTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for AdvancedGeneticAlgorithmTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void ComponentIdsAreStableAndDistinct()
-    {
+    { // Set up the input and exercise the contract under test.
         string[] ids =
         [
             GeneticAlgorithmComponentIds.TournamentSelection,
@@ -36,86 +36,86 @@ public sealed class AdvancedGeneticAlgorithmTests
         Assert.All(ids, id => Assert.StartsWith("ga.", id));
         Assert.Equal("ga.crossover.pmx", GeneticAlgorithmComponentIds.PartiallyMappedCrossover);
         Assert.Equal("ga.crossover.ox1", GeneticAlgorithmComponentIds.OrderCrossover);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void TruncationSelectionHonorsMinimization()
-    {
+    { // Set up the input and exercise the contract under test.
         var selector =
             new TruncationGeneticParentSelectionMethod<int>(0.5);
 
         int selected =
             selector.SelectParent(
                 Population(9.0, 1.0, 5.0, 2.0),
-                OptimizationSense.Minimize,
+                OptimizationSense.Minimize, // Treat lower objective values as preferable.
                 new ScriptedRandomSource(ints: [1]));
 
         Assert.Equal(3, selected);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void TruncationSelectionHonorsMaximization()
-    {
+    { // Set up the input and exercise the contract under test.
         var selector =
             new TruncationGeneticParentSelectionMethod<int>(0.5);
 
         int selected =
             selector.SelectParent(
                 Population(9.0, 1.0, 5.0, 2.0),
-                OptimizationSense.Maximize,
+                OptimizationSense.Maximize, // Treat higher objective values as preferable.
                 new ScriptedRandomSource(ints: [0]));
 
         Assert.Equal(0, selected);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void LinearRankingPrefersBestAtLowThreshold()
-    {
+    { // Set up the input and exercise the contract under test.
         var selector =
             new LinearRankingGeneticParentSelectionMethod<int>(2.0);
 
         int selected =
             selector.SelectParent(
                 Population(10.0, 1.0, 5.0),
-                OptimizationSense.Minimize,
+                OptimizationSense.Minimize, // Treat lower objective values as preferable.
                 new ScriptedRandomSource(doubles: [0.0]));
 
         Assert.Equal(1, selected);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void LinearRankingSupportsMaximization()
-    {
+    { // Set up the input and exercise the contract under test.
         var selector =
             new LinearRankingGeneticParentSelectionMethod<int>(2.0);
 
         int selected =
             selector.SelectParent(
                 Population(10.0, 1.0, 5.0),
-                OptimizationSense.Maximize,
+                OptimizationSense.Maximize, // Treat higher objective values as preferable.
                 new ScriptedRandomSource(doubles: [0.0]));
 
         Assert.Equal(0, selected);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void ExponentialRankingUsesObjectiveRankNotRawMagnitude()
-    {
+    { // Set up the input and exercise the contract under test.
         var selector =
             new ExponentialRankingGeneticParentSelectionMethod<int>(1.0);
 
         int selected =
             selector.SelectParent(
                 Population(-1000000.0, -2.0, -1.0),
-                OptimizationSense.Maximize,
+                OptimizationSense.Maximize, // Treat higher objective values as preferable.
                 new ScriptedRandomSource(doubles: [0.0]));
 
         Assert.Equal(2, selected);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void ExplicitFitnessProportionateUsesSuppliedWeights()
-    {
+    { // Set up the input and exercise the contract under test.
         var selector =
             new ExplicitFitnessProportionateGeneticParentSelectionMethod<int>(
                 (member, sense) => member.Solution == 2 ? 10.0 : 0.0);
@@ -123,15 +123,15 @@ public sealed class AdvancedGeneticAlgorithmTests
         int selected =
             selector.SelectParent(
                 Population(100.0, -100.0, 0.0),
-                OptimizationSense.Minimize,
+                OptimizationSense.Minimize, // Treat lower objective values as preferable.
                 new ScriptedRandomSource(doubles: [0.9]));
 
         Assert.Equal(2, selected);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void ExplicitFitnessProportionateRejectsInvalidWeights()
-    {
+    { // Set up the input and exercise the contract under test.
         var selector =
             new ExplicitFitnessProportionateGeneticParentSelectionMethod<int>(
                 (member, sense) => -1.0);
@@ -139,13 +139,13 @@ public sealed class AdvancedGeneticAlgorithmTests
         Assert.Throws<InvalidOperationException>(() =>
             selector.SelectParent(
                 Population(1.0, 2.0),
-                OptimizationSense.Minimize,
+                OptimizationSense.Minimize, // Treat lower objective values as preferable.
                 new ScriptedRandomSource()));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void OnePointCrossoverExchangesSuffix()
-    {
+    { // Set up the input and exercise the contract under test.
         var method = new OnePointGeneticCrossoverMethod<int>();
 
         GeneticOffspringPair<int[]> pair =
@@ -157,11 +157,11 @@ public sealed class AdvancedGeneticAlgorithmTests
 
         Assert.Equal(new[] {1, 2, 7, 6}, pair.First);
         Assert.Equal(new[] {9, 8, 3, 4}, pair.Second);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void TwoPointCrossoverExchangesSelectedSegment()
-    {
+    { // Set up the input and exercise the contract under test.
         var method = new TwoPointGeneticCrossoverMethod<int>();
 
         GeneticOffspringPair<int[]> pair =
@@ -173,11 +173,11 @@ public sealed class AdvancedGeneticAlgorithmTests
 
         Assert.Equal(new[] {1, 8, 7, 6, 5}, pair.First);
         Assert.Equal(new[] {9, 2, 3, 4, 0}, pair.Second);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void UniformCrossoverWithUnitProbabilitySwapsEveryLocus()
-    {
+    { // Set up the input and exercise the contract under test.
         var method =
             new UniformGeneticCrossoverMethod<int>(1.0);
 
@@ -190,11 +190,11 @@ public sealed class AdvancedGeneticAlgorithmTests
 
         Assert.Equal(new[] {4, 5, 6}, pair.First);
         Assert.Equal(new[] {1, 2, 3}, pair.Second);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void UniformCrossoverWithZeroProbabilityCopiesParents()
-    {
+    { // Set up the input and exercise the contract under test.
         var method =
             new UniformGeneticCrossoverMethod<int>(0.0);
 
@@ -207,11 +207,11 @@ public sealed class AdvancedGeneticAlgorithmTests
 
         Assert.Equal(new[] {1, 2}, pair.First);
         Assert.Equal(new[] {3, 4}, pair.Second);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void SequenceCrossoverRejectsLengthMismatch()
-    {
+    { // Set up the input and exercise the contract under test.
         var method = new OnePointGeneticCrossoverMethod<int>();
 
         Assert.Throws<ArgumentException>(() =>
@@ -220,11 +220,11 @@ public sealed class AdvancedGeneticAlgorithmTests
                 [1],
                 new ArrayProblem<int>(),
                 new ScriptedRandomSource()));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void PmxPreservesPermutationAndCopiedSegment()
-    {
+    { // Set up the input and exercise the contract under test.
         var method =
             new PartiallyMappedGeneticCrossoverMethod<int>();
 
@@ -241,11 +241,11 @@ public sealed class AdvancedGeneticAlgorithmTests
         Assert.Equal(first.OrderBy(value => value).ToArray(), pair.First.OrderBy(value => value).ToArray());
         Assert.Equal(second.OrderBy(value => value).ToArray(), pair.Second.OrderBy(value => value).ToArray());
         Assert.Equal(first[1], pair.First[1]);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void PmxRejectsDuplicateAlleles()
-    {
+    { // Set up the input and exercise the contract under test.
         var method =
             new PartiallyMappedGeneticCrossoverMethod<int>();
 
@@ -255,11 +255,11 @@ public sealed class AdvancedGeneticAlgorithmTests
                 [1, 2, 3],
                 new ArrayProblem<int>(),
                 new ScriptedRandomSource()));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void PmxRejectsDifferentAlleleSets()
-    {
+    { // Set up the input and exercise the contract under test.
         var method =
             new PartiallyMappedGeneticCrossoverMethod<int>();
 
@@ -269,11 +269,11 @@ public sealed class AdvancedGeneticAlgorithmTests
                 [1, 2, 4],
                 new ArrayProblem<int>(),
                 new ScriptedRandomSource()));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void OrderCrossoverPreservesPermutationAndSegment()
-    {
+    { // Set up the input and exercise the contract under test.
         var method =
             new OrderGeneticCrossoverMethod<int>();
 
@@ -290,11 +290,11 @@ public sealed class AdvancedGeneticAlgorithmTests
         Assert.Equal(first.OrderBy(value => value).ToArray(), pair.First.OrderBy(value => value).ToArray());
         Assert.Equal(first[1], pair.First[1]);
         Assert.Equal(first[2], pair.First[2]);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void BoundedSbxKeepsChildrenInsideBounds()
-    {
+    { // Set up the input and exercise the contract under test.
         var method =
             new BoundedSimulatedBinaryGeneticCrossoverMethod(
                 [-1.0, -1.0],
@@ -312,11 +312,11 @@ public sealed class AdvancedGeneticAlgorithmTests
 
         Assert.All(pair.First, value => Assert.InRange(value, -1.0, 1.0));
         Assert.All(pair.Second, value => Assert.InRange(value, -1.0, 1.0));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void BoundedSbxLeavesEqualParentsEqual()
-    {
+    { // Set up the input and exercise the contract under test.
         var method =
             new BoundedSimulatedBinaryGeneticCrossoverMethod(
                 [0.0],
@@ -332,27 +332,27 @@ public sealed class AdvancedGeneticAlgorithmTests
 
         Assert.Equal(0.25, pair.First[0]);
         Assert.Equal(0.25, pair.Second[0]);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void BoundedSbxRejectsParentOutsideBounds()
-    {
+    { // Set up the input and exercise the contract under test.
         var method =
             new BoundedSimulatedBinaryGeneticCrossoverMethod(
                 [0.0],
                 [1.0]);
 
-        Assert.Throws<ArgumentOutOfRangeException>(() =>
+        Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             method.Crossover(
                 [-0.1],
                 [0.5],
                 new DoubleArrayProblem(),
                 new ScriptedRandomSource()));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void BitFlipMutationUsesPerBitProbability()
-    {
+    { // Set up the input and exercise the contract under test.
         var method =
             new BitFlipGeneticMutationMethod(0.5);
 
@@ -365,11 +365,11 @@ public sealed class AdvancedGeneticAlgorithmTests
                 doubles: [0.1, 0.9, 0.2, 0.8]));
 
         Assert.Equal(new[] {true, false, false, true}, solution);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void IntegerRandomResetStaysInsideBoundsAndChangesSelectedGene()
-    {
+    { // Set up the input and exercise the contract under test.
         var method =
             new IntegerRandomResetGeneticMutationMethod(
                 [0, 10],
@@ -389,21 +389,21 @@ public sealed class AdvancedGeneticAlgorithmTests
         Assert.InRange(solution[1], 10, 12);
         Assert.NotEqual(1, solution[0]);
         Assert.NotEqual(11, solution[1]);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void IntegerRandomResetRejectsIntervalWiderThanRandomContract()
-    {
+    { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentException>(() =>
             new IntegerRandomResetGeneticMutationMethod(
                 [int.MinValue],
                 [int.MaxValue],
                 perGeneProbability: 1.0));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void SwapMutationExchangesTwoDistinctPositions()
-    {
+    { // Set up the input and exercise the contract under test.
         var method =
             new SwapGeneticMutationMethod<int>();
 
@@ -415,11 +415,11 @@ public sealed class AdvancedGeneticAlgorithmTests
             new ScriptedRandomSource(ints: [1, 1]));
 
         Assert.Equal(new[] {1, 3, 2, 4}, solution);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void InversionMutationReversesSelectedSegment()
-    {
+    { // Set up the input and exercise the contract under test.
         var method =
             new InversionGeneticMutationMethod<int>();
 
@@ -432,11 +432,11 @@ public sealed class AdvancedGeneticAlgorithmTests
 
         Assert.Equal(5, solution.Length);
         Assert.Equal(new[] {1, 4, 3, 2, 5}, solution);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void BoundedGaussianMutationProjectsToBounds()
-    {
+    { // Set up the input and exercise the contract under test.
         var method =
             new BoundedGaussianGeneticMutationMethod(
                 [0.0],
@@ -453,11 +453,11 @@ public sealed class AdvancedGeneticAlgorithmTests
                 doubles: [0.0, 0.5, 0.0]));
 
         Assert.InRange(solution[0], 0.0, 1.0);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void BoundedPolynomialMutationStaysInsideBounds()
-    {
+    { // Set up the input and exercise the contract under test.
         var method =
             new BoundedPolynomialGeneticMutationMethod(
                 [0.0, -2.0],
@@ -475,11 +475,11 @@ public sealed class AdvancedGeneticAlgorithmTests
 
         Assert.InRange(solution[0], 0.0, 1.0);
         Assert.InRange(solution[1], -2.0, 2.0);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void BoundedPolynomialMutationWithZeroProbabilityIsNoOp()
-    {
+    { // Set up the input and exercise the contract under test.
         var method =
             new BoundedPolynomialGeneticMutationMethod(
                 [0.0],
@@ -494,11 +494,11 @@ public sealed class AdvancedGeneticAlgorithmTests
             new ScriptedRandomSource(doubles: [0.0]));
 
         Assert.Equal(0.25, solution[0]);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void RealMutationsRejectSolutionOutsideBounds()
-    {
+    { // Set up the input and exercise the contract under test.
         var gaussian =
             new BoundedGaussianGeneticMutationMethod(
                 [0.0],
@@ -506,16 +506,16 @@ public sealed class AdvancedGeneticAlgorithmTests
                 standardDeviation: 1.0,
                 perGeneProbability: 1.0);
 
-        Assert.Throws<ArgumentOutOfRangeException>(() =>
+        Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             gaussian.Mutate(
                 [2.0],
                 new DoubleArrayProblem(),
                 new ScriptedRandomSource()));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void AdvancedReferencesKeepVerifiedDoisAndExplicitNulls()
-    {
+    { // Set up the input and exercise the contract under test.
         Assert.Equal(
             "10.1016/B978-0-08-050684-5.50008-2",
             AdvancedGeneticAlgorithmReferences.GoldbergDeb1991.Doi);
@@ -546,7 +546,7 @@ public sealed class AdvancedGeneticAlgorithmTests
         Assert.Equal(
             "10.1504/IJAISC.2014.059280",
             AdvancedGeneticAlgorithmReferences.DebDeb2014.Doi);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
     private static GeneticPopulationMember<int>[] Population(
         params double[] objectives) =>
@@ -560,37 +560,37 @@ public sealed class AdvancedGeneticAlgorithmTests
 
     private sealed class ArrayProblem<T> :
         IOptimizationProblem<T[]>
-    {
+    { // Keep scenario setup and checks for ArrayProblem together.
         public OptimizationSense Sense =>
             OptimizationSense.Minimize;
 
         public double Evaluate(T[] solution) => 0.0;
-    }
+    } // End the fixture scope for ArrayProblem.
 
     private sealed class IntArrayProblem :
         IOptimizationProblem<int[]>
-    {
+    { // Keep scenario setup and checks for IntArrayProblem together.
         public OptimizationSense Sense => OptimizationSense.Minimize;
         public double Evaluate(int[] solution) => solution.Sum();
-    }
+    } // End the fixture scope for IntArrayProblem.
 
     private sealed class BoolArrayProblem :
         IOptimizationProblem<bool[]>
-    {
+    { // Keep scenario setup and checks for BoolArrayProblem together.
         public OptimizationSense Sense => OptimizationSense.Minimize;
         public double Evaluate(bool[] solution) => solution.Count(value => value);
-    }
+    } // End the fixture scope for BoolArrayProblem.
 
     private sealed class DoubleArrayProblem :
         IOptimizationProblem<double[]>
-    {
+    { // Keep scenario setup and checks for DoubleArrayProblem together.
         public OptimizationSense Sense => OptimizationSense.Minimize;
         public double Evaluate(double[] solution) => solution.Sum();
-    }
+    } // End the fixture scope for DoubleArrayProblem.
 
     private sealed class ScriptedRandomSource :
         IRandomSource
-    {
+    { // Keep scenario setup and checks for ScriptedRandomSource together.
         private readonly int[] _ints;
         private readonly double[] _doubles;
         private int _intIndex;
@@ -599,10 +599,10 @@ public sealed class AdvancedGeneticAlgorithmTests
         public ScriptedRandomSource(
             int[]? ints = null,
             double[]? doubles = null)
-        {
+        { // Establish the initial state of ScriptedRandomSource.
             _ints = ints ?? [0];
             _doubles = doubles ?? [0.0];
-        }
+        } // Complete ScriptedRandomSource construction after its initialization steps.
 
         public ulong Seed => 0UL;
 
@@ -653,5 +653,5 @@ public sealed class AdvancedGeneticAlgorithmTests
 
         public void Fill(Span<byte> buffer) =>
             buffer.Clear();
-    }
-}
+    } // End the fixture scope for ScriptedRandomSource.
+} // End the fixture scope for AdvancedGeneticAlgorithmTests.

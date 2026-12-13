@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Parameters;
+using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
 namespace MetaheuristicsPlatform.Algorithms.Multimodal.AdaptiveRestrictedTournamentGa;
 
@@ -24,7 +24,7 @@ public sealed class AdaptiveRestrictedTournamentGaParameters : IMetaheuristicPar
     public int MinimumTournamentWindow { get; init; } = 3;
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
-    {
+    { // Check the preconditions handled by Validate.
         if (PopulationSize < 4)
             throw new ArgumentOutOfRangeException(nameof(PopulationSize));
         if (MaximumGenerations <= 0)
@@ -45,5 +45,5 @@ public sealed class AdaptiveRestrictedTournamentGaParameters : IMetaheuristicPar
             throw new ArgumentOutOfRangeException(nameof(MaximumOptima));
         if (MinimumTournamentWindow < 2)
             throw new ArgumentOutOfRangeException(nameof(MinimumTournamentWindow));
-    }
+    } // Return normally once the applicable validation checks have passed.
 }

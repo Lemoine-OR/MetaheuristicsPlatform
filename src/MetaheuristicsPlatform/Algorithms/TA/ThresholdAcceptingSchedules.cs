@@ -40,7 +40,7 @@ public sealed class LinearThresholdSchedule :
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public LinearThresholdSchedule(
         double decrement)
-    {
+    { // Establish the initial state of LinearThresholdSchedule.
         if (!double.IsFinite(decrement) ||
             decrement <= 0.0)
         {
@@ -50,7 +50,7 @@ public sealed class LinearThresholdSchedule :
 
         Decrement =
             decrement;
-    }
+    } // Complete LinearThresholdSchedule construction after its initialization steps.
 
     /// <summary>The amount subtracted from the acceptance threshold per cooling step.</summary>
     public double Decrement { get; }
@@ -77,7 +77,7 @@ public sealed class GeometricThresholdSchedule :
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public GeometricThresholdSchedule(
         double alpha)
-    {
+    { // Establish the initial state of GeometricThresholdSchedule.
         if (!double.IsFinite(alpha) ||
             alpha <= 0.0 ||
             alpha >= 1.0)
@@ -88,7 +88,7 @@ public sealed class GeometricThresholdSchedule :
 
         Alpha =
             alpha;
-    }
+    } // Complete GeometricThresholdSchedule construction after its initialization steps.
 
     /// <summary>The factor that multiplies the threshold at each cooling step.</summary>
     public double Alpha { get; }
@@ -121,7 +121,7 @@ public sealed class ExplicitThresholdSchedule :
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public ExplicitThresholdSchedule(
         IEnumerable<double> thresholds)
-    {
+    { // Establish the initial state of ExplicitThresholdSchedule.
         ArgumentNullException.ThrowIfNull(thresholds);
 
         _thresholds =
@@ -162,7 +162,7 @@ public sealed class ExplicitThresholdSchedule :
             previous =
                 threshold;
         }
-    }
+    } // Complete ExplicitThresholdSchedule construction after its initialization steps.
 
     /// <summary>Proposes the acceptance threshold for the next search stage.</summary>
     /// <param name="context">Search state used by this operation.</param>

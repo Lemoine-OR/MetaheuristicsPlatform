@@ -1,5 +1,5 @@
 using MetaheuristicsPlatform.Graphs;
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
 namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies;
 
@@ -22,7 +22,7 @@ public sealed class ClusteredTopology : IPsoTopology
         int clusterCount,
         int gatewaysPerAdjacentPair = 1,
         bool includeSelf = true)
-    {
+    { // Establish the initial state of ClusteredTopology.
         if (clusterCount <= 0)
         {
             throw new ArgumentOutOfRangeException(nameof(clusterCount));
@@ -36,7 +36,7 @@ public sealed class ClusteredTopology : IPsoTopology
         ClusterCount = clusterCount;
         GatewaysPerAdjacentPair = gatewaysPerAdjacentPair;
         IncludeSelf = includeSelf;
-    }
+    } // Complete ClusteredTopology construction after its initialization steps.
 
     /// <summary>The number of groups into which particles are partitioned.</summary>
     public int ClusterCount { get; }
@@ -63,7 +63,7 @@ public sealed class ClusteredTopology : IPsoTopology
         IRandomSource random)
     {
         ArgumentNullException.ThrowIfNull(context);
-        ArgumentNullException.ThrowIfNull(random);
+        ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         if (ClusterCount > context.SwarmSize)
         {
@@ -75,9 +75,9 @@ public sealed class ClusteredTopology : IPsoTopology
         List<int[]> clusters = BuildClusters(context.SwarmSize);
 
         foreach (int[] cluster in clusters)
-        {
+        { // Handle the current cluster from the input sequence.
             builder.AddClique(cluster);
-        }
+        } // Finish the current cluster before advancing the sequence.
 
         if (clusters.Count > 1)
         {

@@ -1,12 +1,12 @@
-using BenchmarkDotNet.Attributes;
-using MetaheuristicsPlatform.Algorithms.PSO.Execution;
-using MetaheuristicsPlatform.Algorithms.PSO.State;
+using BenchmarkDotNet.Attributes; // Expose benchmark lifecycle and measurement metadata to the runner.
+using MetaheuristicsPlatform.Algorithms.PSO.Execution; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Algorithms.PSO.State; // Bring the algorithm family under evaluation into scope.
 
-namespace MetaheuristicsPlatform.Benchmarks;
+namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate from the library's API.
 
-[MemoryDiagnoser]
+[MemoryDiagnoser] // Record allocations alongside elapsed time to characterize the workload.
 public class PsoRuntimeBenchmarks
-{
+{ // Keep scenario setup and checks for PsoRuntimeBenchmarks together.
     private PsoSwarmBuffers _buffers = null!;
     private double[] _result = null!;
 
@@ -16,9 +16,9 @@ public class PsoRuntimeBenchmarks
     [Params(32, 256, 1024)]
     public int SwarmSize { get; set; }
 
-    [GlobalSetup]
+    [GlobalSetup] // Prepare fixture state outside the timed benchmark iterations.
     public void Setup()
-    {
+    { // Prepare reusable inputs outside the timed benchmark iterations.
         _buffers =
             new PsoSwarmBuffers(
                 SwarmSize,
@@ -42,7 +42,7 @@ public class PsoRuntimeBenchmarks
                     particle + d * 0.001;
             }
         }
-    }
+    } // Leave the timed benchmark with its prepared inputs.
 
     [Benchmark(Baseline = true)]
     public void SequentialFlatTraversal()
@@ -69,7 +69,7 @@ public class PsoRuntimeBenchmarks
         }
     }
 
-    [Benchmark]
+    [Benchmark] // Include this operation in the benchmark workload.
     public void ParallelRangeTraversal()
     {
         PsoRangeExecutor.ForParticles(
@@ -103,4 +103,4 @@ public class PsoRuntimeBenchmarks
                 }
             });
     }
-}
+} // End the fixture scope for PsoRuntimeBenchmarks.

@@ -1,12 +1,12 @@
 using MetaheuristicsPlatform.Execution;
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class EvaluationExecutionPolicyTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for EvaluationExecutionPolicyTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void UnsupportedParallelEvaluation_IsAlwaysSequential()
-    {
+    { // Set up the input and exercise the contract under test.
         var characteristics =
             new EvaluationCharacteristics(
                 SupportsParallelEvaluation: false,
@@ -19,11 +19,11 @@ public sealed class EvaluationExecutionPolicyTests
                 128,
                 characteristics,
                 16));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void MediumEvaluation_ParallelizesEarlierThanCheapEvaluation()
-    {
+    { // Set up the input and exercise the contract under test.
         var cheap =
             new EvaluationCharacteristics(
                 true,
@@ -49,11 +49,11 @@ public sealed class EvaluationExecutionPolicyTests
                 32,
                 medium,
                 16));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void HeavyEvaluation_CanParallelizeSmallCandidateSets()
-    {
+    { // Set up the input and exercise the contract under test.
         var heavy =
             new EvaluationCharacteristics(
                 true,
@@ -66,5 +66,5 @@ public sealed class EvaluationExecutionPolicyTests
                 1,
                 heavy,
                 16));
-    }
-}
+    } // End the scenario after all assertions have been evaluated.
+} // End the fixture scope for EvaluationExecutionPolicyTests.

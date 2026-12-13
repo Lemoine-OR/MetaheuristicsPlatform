@@ -1,10 +1,10 @@
-[CmdletBinding()]
-param(
-    [string]$Root = (Split-Path -Parent $PSScriptRoot)
+[CmdletBinding()] # Enable standard PowerShell advanced-script binding.
+param( # Allow callers to select the inputs used by the documentation script.
+    [string]$Root = (Split-Path -Parent $PSScriptRoot) # Default to the repository containing this script.
 )
 
-$ErrorActionPreference = "Stop"
-Set-StrictMode -Version Latest
+$ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
+Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
 $catalogPath = Join-Path $Root "docs\algorithm-catalog.json"
 $pagePath = Join-Path $Root "docs\pages\algorithms\inertia-weight-particle-swarm-shi-eberhart-1998.md"
@@ -17,10 +17,10 @@ foreach ($requiredPath in @($catalogPath, $pagePath, $sourcePath)) {
 }
 
 $catalog =
-    [System.IO.File]::ReadAllText(
+    [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
         $catalogPath,
         [System.Text.Encoding]::UTF8) |
-    ConvertFrom-Json
+    ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 $entry =
     @(
@@ -30,7 +30,7 @@ $entry =
         }
     )
 
-if ($entry.Count -ne 1) {
+if ($entry.Count -ne 1) { # Require exactly one matching catalog entry to avoid an ambiguous association.
     throw "Scientific contract expected exactly one catalog entry for inertia-weight-particle-swarm-shi-eberhart-1998."
 }
 
@@ -47,14 +47,14 @@ if ([string]$entry[0].factoryMode -ne "direct") {
 }
 
 $page =
-    [System.IO.File]::ReadAllText(
+    [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
         $pagePath,
-        [System.Text.Encoding]::UTF8)
+        [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 
 foreach ($requiredText in @(
     "10.1109/ICEC.1998.699146",
     "inertia-weight-particle-swarm-shi-eberhart-1998",
-    "## API example",
+    "## API example", # Require a usage example in the checked material.
     "### Update equations / iterations"
 )) {
     if (-not $page.Contains($requiredText)) {
@@ -63,9 +63,9 @@ foreach ($requiredText in @(
 }
 
 $source =
-    [System.IO.File]::ReadAllText(
+    [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
         $sourcePath,
-        [System.Text.Encoding]::UTF8)
+        [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 
 if (-not $source.Contains("MetaheuristicAlgorithmIds.InertiaWeightParticleSwarm") -or
     -not $source.Contains("InertiaWeightPsoReferences")) {

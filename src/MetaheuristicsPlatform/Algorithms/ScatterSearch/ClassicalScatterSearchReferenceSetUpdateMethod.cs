@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Core;
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 
 namespace MetaheuristicsPlatform.Algorithms.ScatterSearch;
 
@@ -15,7 +15,7 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public ClassicalScatterSearchReferenceSetUpdateMethod(
         double duplicateDistanceTolerance = 0.0)
-    {
+    { // Establish the initial state of ClassicalScatterSearchReferenceSetUpdateMethod.
         if (!double.IsFinite(duplicateDistanceTolerance) ||
             duplicateDistanceTolerance < 0.0)
         {
@@ -25,7 +25,7 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
 
         DuplicateDistanceTolerance =
             duplicateDistanceTolerance;
-    }
+    } // Complete ClassicalScatterSearchReferenceSetUpdateMethod construction after its initialization steps.
 
     /// <summary>Distance tolerance used to detect duplicate solutions.</summary>
     public double DuplicateDistanceTolerance { get; }
@@ -50,7 +50,7 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
         ArgumentNullException.ThrowIfNull(referenceSet);
         ArgumentNullException.ThrowIfNull(population);
         ArgumentNullException.ThrowIfNull(distance);
-        ArgumentNullException.ThrowIfNull(solutionCloner);
+        ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
 
         if (referenceSetSize < 2)
             throw new ArgumentOutOfRangeException(nameof(referenceSetSize));
@@ -87,7 +87,7 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
             new List<ScatterSearchReferencePoint<TSolution>>(ordered);
 
         foreach (ScatterSearchReferencePoint<TSolution> candidate in ordered)
-        {
+        { // Handle the current candidate from the input sequence.
             if (referenceSet.Count >= qualityReferenceSetSize)
                 break;
 
@@ -105,7 +105,7 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
                     solutionCloner));
 
             remaining.Remove(candidate);
-        }
+        } // Finish the current candidate before advancing the sequence.
 
         if (referenceSet.Count < qualityReferenceSetSize)
         {
@@ -122,7 +122,7 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
                 double.NegativeInfinity;
 
             foreach (ScatterSearchReferencePoint<TSolution> candidate in remaining)
-            {
+            { // Handle the current candidate from the input sequence.
                 if (IsDuplicate(
                         referenceSet,
                         candidate.Solution,
@@ -154,7 +154,7 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
                     selected =
                         candidate;
                 }
-            }
+            } // Finish the current candidate before advancing the sequence.
 
             if (selected is null)
             {
@@ -188,7 +188,7 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
         ArgumentNullException.ThrowIfNull(referenceSet);
         ArgumentNullException.ThrowIfNull(candidate);
         ArgumentNullException.ThrowIfNull(distance);
-        ArgumentNullException.ThrowIfNull(solutionCloner);
+        ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
 
         if (referenceSet.Count == 0)
             throw new ArgumentException("The RefSet cannot be empty.", nameof(referenceSet));
@@ -242,7 +242,7 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
         IScatterSearchDistance<TSolution> distance)
     {
         foreach (ScatterSearchReferencePoint<TSolution> member in referenceSet)
-        {
+        { // Handle the current member from the input sequence.
             double value =
                 CheckedDistance(
                     member.Solution,
@@ -251,7 +251,7 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
 
             if (value <= DuplicateDistanceTolerance)
                 return true;
-        }
+        } // Finish the current member before advancing the sequence.
 
         return false;
     }
@@ -265,7 +265,7 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
             double.PositiveInfinity;
 
         foreach (ScatterSearchReferencePoint<TSolution> member in referenceSet)
-        {
+        { // Handle the current member from the input sequence.
             double value =
                 CheckedDistance(
                     member.Solution,
@@ -274,7 +274,7 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
 
             if (value < minimum)
                 minimum = value;
-        }
+        } // Finish the current member before advancing the sequence.
 
         return minimum;
     }

@@ -1,5 +1,5 @@
 using MetaheuristicsPlatform.Graphs;
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
 namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies;
 
@@ -19,7 +19,7 @@ public sealed class CustomGraphTopology : IPsoTopology
         NeighborhoodGraph graph,
         string id = "custom-graph",
         string name = "Custom Graph")
-    {
+    { // Establish the initial state of CustomGraphTopology.
         _graph = graph ?? throw new ArgumentNullException(nameof(graph));
 
         Descriptor = new PsoTopologyDescriptor
@@ -30,7 +30,7 @@ public sealed class CustomGraphTopology : IPsoTopology
             IsPublishedExactVariant = false,
             Notes = "User-supplied graph."
         };
-    }
+    } // Complete CustomGraphTopology construction after its initialization steps.
 
     /// <summary>Gets scientific and structural topology metadata.</summary>
     public PsoTopologyDescriptor Descriptor { get; }
@@ -41,7 +41,7 @@ public sealed class CustomGraphTopology : IPsoTopology
         IRandomSource random)
     {
         ArgumentNullException.ThrowIfNull(context);
-        ArgumentNullException.ThrowIfNull(random);
+        ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         if (_graph.NodeCount != context.SwarmSize)
         {

@@ -1,25 +1,25 @@
-using MetaheuristicsPlatform.Algorithms.PSO;
-using MetaheuristicsPlatform.Algorithms.PSO.Dynamics;
-using MetaheuristicsPlatform.Algorithms.PSO.Execution;
-using MetaheuristicsPlatform.Algorithms.PSO.Social;
-using MetaheuristicsPlatform.Algorithms.PSO.Topologies;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.SearchSpaces.Continuous;
-using MetaheuristicsPlatform.Stopping;
+using MetaheuristicsPlatform.Algorithms.PSO; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Algorithms.PSO.Dynamics; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Algorithms.PSO.Execution; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Algorithms.PSO.Social; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Algorithms.PSO.Topologies; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class PsoFullyConnectedFastPathTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for PsoFullyConnectedFastPathTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void FullyConnectedCanonicalFastPath_IsDeterministic()
-    {
+    { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> first = Run();
         OptimizationResult<double[]> second = Run();
 
-        Assert.Equal(first.BestFitness, second.BestFitness);
-        Assert.Equal(first.BestSolution, second.BestSolution);
-    }
+        Assert.Equal(first.BestFitness, second.BestFitness); // Check that both runs reach the same best objective value.
+        Assert.Equal(first.BestSolution, second.BestSolution); // Check that both runs retain the same best solution.
+    } // End the scenario after all assertions have been evaluated.
 
     private static OptimizationResult<double[]> Run()
     {
@@ -29,7 +29,7 @@ public sealed class PsoFullyConnectedFastPathTests
                     4,
                     -5.0,
                     5.0),
-                OptimizationSense.Minimize,
+                OptimizationSense.Minimize, // Treat lower objective values as preferable.
                 static position =>
                 {
                     double sum = 0.0;
@@ -73,13 +73,13 @@ public sealed class PsoFullyConnectedFastPathTests
                         MinimumParallelWork = 0
                     }
             },
-            new ArraySolutionCloner<double>(),
+            new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
             new MaxIterationsStoppingCriterion(10),
             new OptimizationOptions
             {
                 Seed = 987654321UL
             },
-            cancellationToken:
-                TestContext.Current.CancellationToken);
+            cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
+                TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
     }
-}
+} // End the fixture scope for PsoFullyConnectedFastPathTests.

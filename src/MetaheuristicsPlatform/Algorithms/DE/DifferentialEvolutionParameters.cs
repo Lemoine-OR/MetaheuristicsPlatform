@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Algorithms.DE.Execution;
 using MetaheuristicsPlatform.Execution;
-using MetaheuristicsPlatform.Parameters;
+using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
 namespace MetaheuristicsPlatform.Algorithms.DE;
 
@@ -46,7 +46,7 @@ public sealed class DifferentialEvolutionParameters :
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
-    {
+    { // Check the preconditions handled by Validate.
         if (PopulationSize <= 0)
         {
             throw new ArgumentOutOfRangeException(
@@ -90,7 +90,7 @@ public sealed class DifferentialEvolutionParameters :
 
         VariationExecution.Validate();
         EvaluationExecution.Validate();
-    }
+    } // Return normally once the applicable validation checks have passed.
 
     /// <summary>Identifies the population required to supply a target and the strategy&apos;s distinct donors.</summary>
     /// <param name="strategy">The donor strategy for differential mutation.</param>

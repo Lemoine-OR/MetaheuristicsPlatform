@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Core;
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 
 namespace MetaheuristicsPlatform.Stopping;
 
@@ -9,14 +9,14 @@ public sealed class MaxEvaluationsStoppingCriterion : IStoppingCriterion
     /// <param name="maxEvaluations">Positive number of objective evaluations to allow.</param>
     /// <exception cref="ArgumentOutOfRangeException">The evaluation limit is zero or negative.</exception>
     public MaxEvaluationsStoppingCriterion(long maxEvaluations)
-    {
+    { // Establish the initial state of MaxEvaluationsStoppingCriterion.
         if (maxEvaluations <= 0)
         {
             throw new ArgumentOutOfRangeException(nameof(maxEvaluations));
         }
 
         MaxEvaluations = maxEvaluations;
-    }
+    } // Complete MaxEvaluationsStoppingCriterion construction after its initialization steps.
 
     /// <summary>Gets the inclusive evaluation limit.</summary>
     public long MaxEvaluations { get; }

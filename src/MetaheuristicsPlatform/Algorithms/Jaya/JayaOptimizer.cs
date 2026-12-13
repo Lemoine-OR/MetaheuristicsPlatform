@@ -1,9 +1,9 @@
-using MetaheuristicsPlatform.Callbacks;
-using MetaheuristicsPlatform.Catalog;
-using MetaheuristicsPlatform.Classification;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.SearchSpaces.Continuous;
-using MetaheuristicsPlatform.Stopping;
+using MetaheuristicsPlatform.Callbacks; // Use the shared hooks for recording optimization progress.
+using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
+using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
 namespace MetaheuristicsPlatform.Algorithms.Jaya;
 
@@ -19,11 +19,11 @@ public sealed class JayaOptimizer :
             Id = MetaheuristicAlgorithmIds.Jaya,
             Name = "Jaya Algorithm",
             Acronym = "Jaya",
-            SolutionModel = MetaheuristicSolutionModel.Population,
+            SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
             Families = MetaheuristicFamily.Other,
             Mechanisms = MetaheuristicMechanism.Swarm,
-            SearchSpaces = SearchSpaceKind.Continuous,
-            IsStochastic = true,
+            SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
+            IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References = [JayaReferences.Rao2016]
         };
 
@@ -44,16 +44,16 @@ public sealed class JayaOptimizer :
         IOptimizationProblem<double[]> problem,
         JayaParameters parameters,
         ISolutionCloner<double[]> solutionCloner,
-        IStoppingCriterion stoppingCriterion,
-        OptimizationOptions? options = null,
+        IStoppingCriterion stoppingCriterion, // Receive the policy that decides when to stop at a checkpoint.
+        OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         IOptimizationCallback<double[]>? callback = null,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {
-        ArgumentNullException.ThrowIfNull(problem);
-        ArgumentNullException.ThrowIfNull(parameters);
-        ArgumentNullException.ThrowIfNull(solutionCloner);
-        ArgumentNullException.ThrowIfNull(stoppingCriterion);
-        parameters.Validate();
+        ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
+        ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
+        ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
+        ArgumentNullException.ThrowIfNull(stoppingCriterion); // Require the policy that controls termination at search checkpoints.
+        parameters.Validate(); // Reject inconsistent search settings before using them.
 
         if (problem is not ISpanContinuousOptimizationProblem continuousProblem)
             throw new NotSupportedException("Jaya requires ISpanContinuousOptimizationProblem.");
@@ -83,13 +83,13 @@ public sealed class JayaOptimizer :
             objectives[i] = context.Evaluate(population[i], state);
             RequireFinite(objectives[i]);
             StoppingDecision stop = context.EvaluateStopping(state);
-            if (stop.ShouldStop)
-                return context.Complete(stop, state);
+            if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
+                return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
         }
 
         for (int iteration = 1; iteration <= parameters.MaximumIterations; iteration++)
         {
-            cancellationToken.ThrowIfCancellationRequested();
+            cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             int bestIndex = BestIndex(objectives, problem.Sense);
             int worstIndex = WorstIndex(objectives, problem.Sense);
@@ -127,8 +127,8 @@ public sealed class JayaOptimizer :
                 }
 
                 StoppingDecision stop = context.EvaluateStopping(state);
-                if (stop.ShouldStop)
-                    return context.Complete(stop, state);
+                if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
+                    return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
             }
 
             bestIndex = BestIndex(objectives, problem.Sense);
@@ -146,7 +146,7 @@ public sealed class JayaOptimizer :
                 return context.Complete(iterationStop, state);
         }
 
-        return context.Complete(
+        return context.Complete( // Finalize the run using the stop decision and state supplied below.
             StoppingDecision.Stop(
                 "MaximumJayaIterations",
                 "The configured Jaya iteration limit was reached."),

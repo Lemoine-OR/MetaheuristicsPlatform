@@ -1,12 +1,12 @@
 using MetaheuristicsPlatform.ReferenceGrade;
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class ReferenceGradeStabilityGateTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for ReferenceGradeStabilityGateTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void Evaluate_ReturnsGreen_WhenAllReferenceContractsAreSatisfied()
-    {
+    { // Set up the input and exercise the contract under test.
         var provenance = new ScientificProvenanceRecord(
             "algorithm-id", "0.173.0", "10.1000/example",
             "mechanism-preserving-platform-adaptation",
@@ -40,5 +40,5 @@ public sealed class ReferenceGradeStabilityGateTests
         Assert.Equal(64, report.ProvenanceFingerprint.Length);
         Assert.Equal(64, report.ReproducibilityFingerprint.Length);
         Assert.Equal(64, report.ReferenceFingerprint.Length);
-    }
-}
+    } // End the scenario after all assertions have been evaluated.
+} // End the fixture scope for ReferenceGradeStabilityGateTests.

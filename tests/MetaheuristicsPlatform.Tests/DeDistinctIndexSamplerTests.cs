@@ -1,13 +1,13 @@
-using MetaheuristicsPlatform.Algorithms.DE;
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Algorithms.DE; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class DeDistinctIndexSamplerTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for DeDistinctIndexSamplerTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void Sample5_ReturnsFiveDistinctIndicesExcludingTarget()
-    {
+    { // Set up the input and exercise the contract under test.
         IRandomSource random =
             Xoshiro256StarStarRandomSourceFactory
                 .Instance
@@ -45,5 +45,5 @@ public sealed class DeDistinctIndexSamplerTests
                 5,
                 values.Distinct().Count());
         }
-    }
-}
+    } // End the scenario after all assertions have been evaluated.
+} // End the fixture scope for DeDistinctIndexSamplerTests.

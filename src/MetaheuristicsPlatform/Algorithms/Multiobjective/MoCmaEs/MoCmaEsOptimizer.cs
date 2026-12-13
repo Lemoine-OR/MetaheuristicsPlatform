@@ -1,9 +1,9 @@
 using MetaheuristicsPlatform.Algorithms.Multiobjective.Advanced;
-using MetaheuristicsPlatform.Catalog;
-using MetaheuristicsPlatform.Classification;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Multiobjective;
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
+using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Multiobjective; // Share the Pareto result and comparison contracts.
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
 namespace MetaheuristicsPlatform.Algorithms.Multiobjective.MoCmaEs;
 
@@ -19,12 +19,12 @@ public sealed class MoCmaEsOptimizer :
             double[,] covariance,
             double sigma,
             double successProbability)
-        {
+        { // Establish the initial state of StrategyState.
             Candidate = candidate;
             Covariance = covariance;
             Sigma = sigma;
             SuccessProbability = successProbability;
-        }
+        } // Complete StrategyState construction after its initialization steps.
 
         public MoCandidate Candidate { get; }
         public double[,] Covariance { get; }
@@ -39,11 +39,11 @@ public sealed class MoCmaEsOptimizer :
             Id = MetaheuristicAlgorithmIds.MoCmaEs,
             Name = "Multi-objective CMA-ES",
             Acronym = "MO-CMA-ES",
-            SolutionModel = MetaheuristicSolutionModel.Population,
+            SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
             Families = MetaheuristicFamily.Evolutionary,
             Mechanisms = MetaheuristicMechanism.Adaptive,
-            SearchSpaces = SearchSpaceKind.Continuous,
-            IsStochastic = true,
+            SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
+            IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References = new[] { MoCmaEsReferences.IgelHansenRoth2007 }
         };
 
@@ -56,12 +56,12 @@ public sealed class MoCmaEsOptimizer :
     public MultiobjectiveOptimizationResult Optimize(
         IContinuousMultiobjectiveOptimizationProblem problem,
         MoCmaEsParameters parameters,
-        OptimizationOptions? options = null,
-        CancellationToken cancellationToken = default)
+        OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
+        CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {
-        ArgumentNullException.ThrowIfNull(problem);
-        ArgumentNullException.ThrowIfNull(parameters);
-        parameters.Validate();
+        ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
+        ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
+        parameters.Validate(); // Reject inconsistent search settings before using them.
 
         IRandomSource random =
             MultiobjectiveToolkit.CreateRandom(
@@ -111,13 +111,13 @@ public sealed class MoCmaEsOptimizer :
              generation < parameters.MaximumGenerations;
              generation++)
         {
-            cancellationToken.ThrowIfCancellationRequested();
+            cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             List<StrategyState> offspring =
                 new(states.Count);
 
             foreach (StrategyState parent in states)
-            {
+            { // Handle the current parent from the input sequence.
                 double[,] factor =
                     MultiobjectiveAdvancedToolkit.Cholesky(
                         parent.Covariance);
@@ -202,7 +202,7 @@ public sealed class MoCmaEsOptimizer :
                         covariance,
                         sigma,
                         successProbability));
-            }
+            } // Finish the current parent before advancing the sequence.
 
             List<StrategyState> union =
                 new(states.Count + offspring.Count);

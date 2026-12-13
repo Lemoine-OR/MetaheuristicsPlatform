@@ -1,6 +1,6 @@
-using MetaheuristicsPlatform.Core;
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Neighborhoods;
-using MetaheuristicsPlatform.Stopping;
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 using MetaheuristicsPlatform.Trajectory.Moves;
 
 namespace MetaheuristicsPlatform.Algorithms.Constructive;
@@ -29,7 +29,7 @@ public sealed class GreedyForwardPathRelinkingProcedure<
         IPathRelinkingDistance<TSolution> distance,
         IReversibleMoveOperator<TSolution, TMove, TUndo> moveOperator,
         IMoveObjectiveDeltaEvaluator<TSolution, TMove>? deltaEvaluator = null)
-    {
+    { // Establish the initial state of GreedyForwardPathRelinkingProcedure.
         _neighborhood =
             neighborhood ?? throw new ArgumentNullException(nameof(neighborhood));
         _distance =
@@ -37,7 +37,7 @@ public sealed class GreedyForwardPathRelinkingProcedure<
         _moveOperator =
             moveOperator ?? throw new ArgumentNullException(nameof(moveOperator));
         _deltaEvaluator = deltaEvaluator;
-    }
+    } // Complete GreedyForwardPathRelinkingProcedure construction after its initialization steps.
 
     /// <inheritdoc />
     public PathRelinkingProcedureResult<TSolution> Relink(
@@ -50,7 +50,7 @@ public sealed class GreedyForwardPathRelinkingProcedure<
         CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(context);
-        ArgumentNullException.ThrowIfNull(solutionCloner);
+        ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
 
         if (double.IsNaN(initiatingFitness))
         {
@@ -86,7 +86,7 @@ public sealed class GreedyForwardPathRelinkingProcedure<
         while (currentDistance > 0 &&
                pathSteps < maximumPathSteps)
         {
-            cancellationToken.ThrowIfCancellationRequested();
+            cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             TEnumerator enumerator =
                 _neighborhood.GetEnumerator(
@@ -101,7 +101,7 @@ public sealed class GreedyForwardPathRelinkingProcedure<
 
             while (enumerator.MoveNext(out TMove move))
             {
-                cancellationToken.ThrowIfCancellationRequested();
+                cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
                 double candidateFitness =
                     EvaluateCandidate(
@@ -283,11 +283,11 @@ public sealed class GreedyForwardPathRelinkingProcedure<
             return evaluatedFitness;
         }
         finally
-        {
+        { // Enter the cleanup path on both normal and exceptional exit.
             _moveOperator.Undo(
                 ref solution,
                 in move,
                 in undo);
-        }
+        } // Complete cleanup before control leaves the protected operation.
     }
 }

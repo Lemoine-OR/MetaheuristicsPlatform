@@ -1,8 +1,8 @@
-using MetaheuristicsPlatform.Callbacks;
-using MetaheuristicsPlatform.Classification;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.SearchSpaces.Continuous;
-using MetaheuristicsPlatform.Stopping;
+using MetaheuristicsPlatform.Callbacks; // Use the shared hooks for recording optimization progress.
+using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
 namespace MetaheuristicsPlatform.Algorithms.CMAES;
 
@@ -35,18 +35,18 @@ internal static class RestartCmaEsKernel
         IOptimizationProblem<double[]> problem,
         RestartCmaEsParameters parameters,
         ISolutionCloner<double[]> solutionCloner,
-        IStoppingCriterion stoppingCriterion,
+        IStoppingCriterion stoppingCriterion, // Receive the policy that decides when to stop at a checkpoint.
         OptimizationOptions? options,
         IOptimizationCallback<double[]>? callback,
         CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(descriptor);
-        ArgumentNullException.ThrowIfNull(problem);
-        ArgumentNullException.ThrowIfNull(parameters);
-        ArgumentNullException.ThrowIfNull(solutionCloner);
-        ArgumentNullException.ThrowIfNull(stoppingCriterion);
+        ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
+        ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
+        ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
+        ArgumentNullException.ThrowIfNull(stoppingCriterion); // Require the policy that controls termination at search checkpoints.
 
-        parameters.Validate();
+        parameters.Validate(); // Reject inconsistent search settings before using them.
 
         if (problem is not ISpanContinuousOptimizationProblem continuousProblem)
         {
@@ -138,7 +138,7 @@ internal static class RestartCmaEsKernel
 
         for (int run = 0; run < totalRuns; run++)
         {
-            cancellationToken.ThrowIfCancellationRequested();
+            cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             RunPlan plan;
 
@@ -172,7 +172,7 @@ internal static class RestartCmaEsKernel
                                 context.Random));
             }
             else
-            {
+            { // Handle the complementary case after the preceding condition failed.
                 bool chooseLarge =
                     largeBudget <= smallBudget;
 
@@ -196,7 +196,7 @@ internal static class RestartCmaEsKernel
                                     context.Random));
                 }
                 else
-                {
+                { // Handle the complementary case after the preceding condition failed.
                     int currentLargePopulation =
                         ResolveLargePopulation(
                             lambda0,
@@ -254,7 +254,7 @@ internal static class RestartCmaEsKernel
                 largeBudget += evaluationsUsed;
             }
             else
-            {
+            { // Handle the complementary case after the preceding condition failed.
                 // In BIPOP, the initial run is accounted on the small-budget
                 // side. This guarantees that the first actual restart enters
                 // the large/IPOP regime and follows common BIPOP practice.
@@ -280,7 +280,7 @@ internal static class RestartCmaEsKernel
                         SmallPopulationEvaluationBudget: smallBudget,
                         GenerationBestFitness: null);
 
-                return context.Complete(
+                return context.Complete( // Finalize the run using the stop decision and state supplied below.
                     outcome.StopDecision,
                     finalState);
             }
@@ -313,7 +313,7 @@ internal static class RestartCmaEsKernel
                 SmallPopulationEvaluationBudget: smallBudget,
                 GenerationBestFitness: null);
 
-        return context.Complete(
+        return context.Complete( // Finalize the run using the stop decision and state supplied below.
             StoppingDecision.Stop(
                 criterion,
                 message),
@@ -475,7 +475,7 @@ internal static class RestartCmaEsKernel
              generation <= parameters.MaximumGenerationsPerRestart;
              generation++)
         {
-            cancellationToken.ThrowIfCancellationRequested();
+            cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             double[] oldMean =
                 (double[])mean.Clone();

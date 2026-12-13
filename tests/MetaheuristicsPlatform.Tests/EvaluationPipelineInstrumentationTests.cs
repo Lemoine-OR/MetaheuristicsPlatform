@@ -3,13 +3,13 @@ using MetaheuristicsPlatform.Evaluation.Delegates;
 using MetaheuristicsPlatform.Evaluation.Instrumentation;
 using MetaheuristicsPlatform.Execution;
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class EvaluationPipelineInstrumentationTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for EvaluationPipelineInstrumentationTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void InstrumentedPipeline_RecordsAllConfiguredStages()
-    {
+    { // Set up the input and exercise the contract under test.
         var metrics =
             new EvaluationPipelineMetrics();
 
@@ -56,7 +56,7 @@ public sealed class EvaluationPipelineInstrumentationTests
         EvaluationPipelineResult<MutableSolution> result =
             pipeline.Evaluate(
                 ref candidate,
-                TestContext.Current.CancellationToken);
+                TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         EvaluationPipelineMetricsSnapshot snapshot =
             metrics.Snapshot();
@@ -78,11 +78,11 @@ public sealed class EvaluationPipelineInstrumentationTests
             metrics
                 .GetTotalLatencyHistogram()
                 .TotalObservations);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void Metrics_ResetClearsCounters()
-    {
+    { // Set up the input and exercise the contract under test.
         var metrics =
             new EvaluationPipelineMetrics();
 
@@ -97,15 +97,15 @@ public sealed class EvaluationPipelineInstrumentationTests
         Assert.Equal(0, snapshot.CacheHitCount);
         Assert.Equal(0, snapshot.CacheMissCount);
         Assert.Equal(0, snapshot.EvaluationCount);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
     private sealed class MutableSolution
-    {
+    { // Keep scenario setup and checks for MutableSolution together.
         internal MutableSolution(int value)
-        {
+        { // Establish the initial state of MutableSolution.
             Value = value;
-        }
+        } // Complete MutableSolution construction after its initialization steps.
 
         internal int Value { get; set; }
-    }
-}
+    } // End the fixture scope for MutableSolution.
+} // End the fixture scope for EvaluationPipelineInstrumentationTests.

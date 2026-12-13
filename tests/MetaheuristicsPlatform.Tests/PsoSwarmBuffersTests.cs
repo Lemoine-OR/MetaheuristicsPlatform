@@ -1,12 +1,12 @@
-using MetaheuristicsPlatform.Algorithms.PSO.State;
+using MetaheuristicsPlatform.Algorithms.PSO.State; // Bring the algorithm family under evaluation into scope.
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class PsoSwarmBuffersTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for PsoSwarmBuffersTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void ParticleViews_AreIndependentAndContiguous()
-    {
+    { // Set up the input and exercise the contract under test.
         var buffers =
             new PsoSwarmBuffers(
                 swarmSize: 3,
@@ -28,11 +28,11 @@ public sealed class PsoSwarmBuffersTests
                 2.0, 2.0, 2.0, 2.0
             },
             buffers.Positions[..8]);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void PersonalBestView_DoesNotAllocateSeparateParticleArray()
-    {
+    { // Set up the input and exercise the contract under test.
         var buffers =
             new PsoSwarmBuffers(2, 3);
 
@@ -44,5 +44,5 @@ public sealed class PsoSwarmBuffersTests
         Assert.Equal(
             7.0,
             buffers.PersonalBestPositions[3]);
-    }
-}
+    } // End the scenario after all assertions have been evaluated.
+} // End the fixture scope for PsoSwarmBuffersTests.

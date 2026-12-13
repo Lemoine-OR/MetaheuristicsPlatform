@@ -1,5 +1,5 @@
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
 namespace MetaheuristicsPlatform.Algorithms.TS;
 
@@ -24,9 +24,9 @@ public sealed class DelegateTabuSearchInitialSolutionGenerator<TSolution> :
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public DelegateTabuSearchInitialSolutionGenerator(
         TabuSearchInitialSolutionFactory<TSolution> factory)
-    {
+    { // Establish the initial state of DelegateTabuSearchInitialSolutionGenerator.
         _factory = factory ?? throw new ArgumentNullException(nameof(factory));
-    }
+    } // Complete DelegateTabuSearchInitialSolutionGenerator construction after its initialization steps.
 
     /// <summary>Produces the solution used to start the tabu trajectory.</summary>
     /// <param name="problem">Problem whose domain and objective define the search.</param>
@@ -36,8 +36,8 @@ public sealed class DelegateTabuSearchInitialSolutionGenerator<TSolution> :
         IOptimizationProblem<TSolution> problem,
         IRandomSource random)
     {
-        ArgumentNullException.ThrowIfNull(problem);
-        ArgumentNullException.ThrowIfNull(random);
+        ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
+        ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
         return _factory(problem, random);
     }
 }

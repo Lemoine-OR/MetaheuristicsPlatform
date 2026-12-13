@@ -49,7 +49,7 @@ public sealed class ReactiveTabuTenurePolicy : IReactiveTabuTenurePolicy
         int diversificationRepetitionThreshold = 3,
         double diversificationCycleMultiplier = 1.0,
         int maximumDiversificationMoves = 10_000)
-    {
+    { // Establish the initial state of ReactiveTabuTenurePolicy.
         if (minimumTenure <= 0)
         {
             throw new ArgumentOutOfRangeException(nameof(minimumTenure));
@@ -123,7 +123,7 @@ public sealed class ReactiveTabuTenurePolicy : IReactiveTabuTenurePolicy
             diversificationCycleMultiplier;
         _maximumDiversificationMoves =
             maximumDiversificationMoves;
-    }
+    } // Complete ReactiveTabuTenurePolicy construction after its initialization steps.
 
     /// <summary>Tabu tenure currently used by the policy.</summary>
     public int CurrentTenure { get; private set; }

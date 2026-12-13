@@ -1,17 +1,17 @@
-using MetaheuristicsPlatform.Algorithms.PSO.Social;
-using MetaheuristicsPlatform.Algorithms.PSO.State;
-using MetaheuristicsPlatform.Algorithms.PSO.Topologies;
-using MetaheuristicsPlatform.Core;
+using MetaheuristicsPlatform.Algorithms.PSO.Social; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Algorithms.PSO.State; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Algorithms.PSO.Topologies; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Graphs;
-using MetaheuristicsPlatform.Random;
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class PsoFlatSocialContextTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for PsoFlatSocialContextTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void FlatContext_ReadsParticleMajorBuffersWithoutCopy()
-    {
+    { // Set up the input and exercise the contract under test.
         var buffers =
             new PsoSwarmBuffers(3, 2);
 
@@ -53,13 +53,13 @@ public sealed class PsoFlatSocialContextTests
         Assert.Equal(
             new[] { 8.0, 9.0 },
             context.GetPersonalBestPosition(2).ToArray());
-    }
-}
+    } // End the scenario after all assertions have been evaluated.
+} // End the fixture scope for PsoFlatSocialContextTests.
 
 internal static class SpanTestExtensions
-{
+{ // Keep scenario setup and checks for SpanTestExtensions together.
     public static void CopyFrom(
         this Span<double> destination,
         ReadOnlySpan<double> source) =>
         source.CopyTo(destination);
-}
+} // End the fixture scope for SpanTestExtensions.

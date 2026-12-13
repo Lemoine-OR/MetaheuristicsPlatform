@@ -1,64 +1,64 @@
-using MetaheuristicsPlatform.Algorithms.PSO.Cooperative;
-using MetaheuristicsPlatform.Catalog;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.SearchSpaces.Continuous;
-using MetaheuristicsPlatform.Stopping;
-using Xunit;
+using MetaheuristicsPlatform.Algorithms.PSO.Cooperative; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
+using Xunit; // Use xUnit's test discovery and assertion APIs.
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class CooperativePsoScientificTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for CooperativePsoScientificTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void DescriptorFactoryAndDoiUseCanonicalIdentity()
-    {
+    { // Set up the input and exercise the contract under test.
         var optimizer = new CooperativeParticleSwarmOptimizer();
         Assert.Equal(MetaheuristicAlgorithmIds.CooperativeParticleSwarm, optimizer.Descriptor.Id);
         Assert.Contains(optimizer.Descriptor.References, reference => reference.Doi == "10.1109/TEVC.2004.826069");
         Assert.NotNull(MetaheuristicFactory.Create<CooperativeParticleSwarmOptimizer>(MetaheuristicAlgorithmIds.CooperativeParticleSwarm));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
-    public void SameSeedProducesSameResult()
-    {
+    [Fact] // Run this scenario once with its fixed fixture.
+    public void SameSeedProducesSameResult() // Exercise reproducibility when both runs use the same seed.
+    { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> first = Run(12345UL);
         OptimizationResult<double[]> second = Run(12345UL);
 
-        Assert.Equal(first.BestFitness, second.BestFitness);
-        Assert.Equal(first.BestSolution, second.BestSolution);
-        Assert.Equal(first.Statistics.Evaluations, second.Statistics.Evaluations);
-        Assert.Equal(first.Statistics.Iterations, second.Statistics.Iterations);
-    }
+        Assert.Equal(first.BestFitness, second.BestFitness); // Check that both runs reach the same best objective value.
+        Assert.Equal(first.BestSolution, second.BestSolution); // Check that both runs retain the same best solution.
+        Assert.Equal(first.Statistics.Evaluations, second.Statistics.Evaluations); // Check that both runs spend the same objective-call budget.
+        Assert.Equal(first.Statistics.Iterations, second.Statistics.Iterations); // Check that both runs complete the same number of iterations.
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void CooperativeDecompositionRunsWithMoreThanOneSubswarm()
-    {
+    { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result =
-            new CooperativeParticleSwarmOptimizer().Optimize(
+            new CooperativeParticleSwarmOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateSphere(6),
-                new CooperativePsoParameters { SubswarmCount = 3, SubswarmSize = 3, MaximumIterations = 1 },
-                new ArraySolutionCloner<double>(),
-                new NeverStoppingCriterion(),
-                new OptimizationOptions { Seed = 77UL },
-                cancellationToken: TestContext.Current.CancellationToken);
+                new CooperativePsoParameters { SubswarmCount = 3, SubswarmSize = 3, MaximumIterations = 1 }, // Bound the search effort so the fixture exercises a small, known run.
+                new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
+                new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
+                new OptimizationOptions { Seed = 77UL }, // Control the input random stream so repeated runs can be compared.
+                cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.True(double.IsFinite(result.BestFitness));
-        Assert.Equal(1, result.Statistics.Iterations);
-    }
+        Assert.Equal(1, result.Statistics.Iterations); // Check how many iterations the run actually completed.
+    } // End the scenario after all assertions have been evaluated.
 
     private static OptimizationResult<double[]> Run(ulong seed) =>
-        new CooperativeParticleSwarmOptimizer().Optimize(
+        new CooperativeParticleSwarmOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
             CreateSphere(6),
-            new CooperativePsoParameters { SubswarmCount = 2, SubswarmSize = 3, MaximumIterations = 2 },
-            new ArraySolutionCloner<double>(),
-            new NeverStoppingCriterion(),
-            new OptimizationOptions { Seed = seed },
-            cancellationToken: TestContext.Current.CancellationToken);
+            new CooperativePsoParameters { SubswarmCount = 2, SubswarmSize = 3, MaximumIterations = 2 }, // Bound the search effort so the fixture exercises a small, known run.
+            new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
+            new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
+            new OptimizationOptions { Seed = seed }, // Control the input random stream so repeated runs can be compared.
+            cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
     private static ContinuousOptimizationProblem CreateSphere(int dimension) =>
         new(
             BoundedContinuousSearchSpace.Uniform(dimension, -5.0, 5.0),
-            OptimizationSense.Minimize,
+            OptimizationSense.Minimize, // Treat lower objective values as preferable.
             Sphere);
 
     private static double Sphere(ReadOnlySpan<double> x)
@@ -69,12 +69,12 @@ public sealed class CooperativePsoScientificTests
     }
 
     private sealed class NeverStoppingCriterion : IStoppingCriterion
-    {
-        public string Name => "Never";
+    { // Keep scenario setup and checks for NeverStoppingCriterion together.
+        public string Name => "Never"; // Identify the fixture policy that never asks the run to stop.
 
         public StoppingDecision Evaluate(
-            in OptimizationState state,
+            in OptimizationState state, // Read the current run snapshot without modifying it.
             OptimizationSense sense) =>
-            StoppingDecision.Continue(Name);
-    }
-}
+            StoppingDecision.Continue(Name); // Leave the run's termination decision to the other applicable limits.
+    } // End the fixture scope for NeverStoppingCriterion.
+} // End the fixture scope for CooperativePsoScientificTests.

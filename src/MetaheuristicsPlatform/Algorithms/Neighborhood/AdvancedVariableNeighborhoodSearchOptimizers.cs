@@ -1,7 +1,7 @@
-using MetaheuristicsPlatform.Callbacks;
-using MetaheuristicsPlatform.Classification;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.Stopping;
+using MetaheuristicsPlatform.Callbacks; // Use the shared hooks for recording optimization progress.
+using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
 namespace MetaheuristicsPlatform.Algorithms.Neighborhood;
 
@@ -22,11 +22,11 @@ public sealed class ReducedVariableNeighborhoodSearchOptimizer<TSolution> :
     public ReducedVariableNeighborhoodSearchOptimizer(
         INeighborhoodSearchInitialSolutionGenerator<TSolution> initialGenerator,
         IReadOnlyList<ISolutionPerturbation<TSolution>> shakingNeighborhoods)
-    {
+    { // Establish the initial state of ReducedVariableNeighborhoodSearchOptimizer.
         _initialGenerator =
             initialGenerator ?? throw new ArgumentNullException(nameof(initialGenerator));
         _shakingNeighborhoods = CopyShakingNeighborhoods(shakingNeighborhoods);
-    }
+    } // Complete ReducedVariableNeighborhoodSearchOptimizer construction after its initialization steps.
 
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
@@ -40,7 +40,7 @@ public sealed class ReducedVariableNeighborhoodSearchOptimizer<TSolution> :
         SearchSpaces = SearchSpaceKind.Continuous | SearchSpaceKind.Binary |
                        SearchSpaceKind.Integer | SearchSpaceKind.Permutation |
                        SearchSpaceKind.Combinatorial | SearchSpaceKind.Mixed,
-        IsStochastic = true,
+        IsStochastic = true, // Indicate that the algorithm consumes a random stream.
         References = new[]
         {
             VariableNeighborhoodSearchReferences.MladenovicHansen1997,
@@ -66,16 +66,16 @@ public sealed class ReducedVariableNeighborhoodSearchOptimizer<TSolution> :
         IOptimizationProblem<TSolution> problem,
         ReducedVariableNeighborhoodSearchParameters parameters,
         ISolutionCloner<TSolution> solutionCloner,
-        IStoppingCriterion stoppingCriterion,
-        OptimizationOptions? options = null,
+        IStoppingCriterion stoppingCriterion, // Receive the policy that decides when to stop at a checkpoint.
+        OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         IOptimizationCallback<TSolution>? callback = null,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {
-        ArgumentNullException.ThrowIfNull(problem);
-        ArgumentNullException.ThrowIfNull(parameters);
-        ArgumentNullException.ThrowIfNull(solutionCloner);
-        ArgumentNullException.ThrowIfNull(stoppingCriterion);
-        parameters.Validate();
+        ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
+        ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
+        ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
+        ArgumentNullException.ThrowIfNull(stoppingCriterion); // Require the policy that controls termination at search checkpoints.
+        parameters.Validate(); // Reject inconsistent search settings before using them.
 
         var context = new OptimizationContext<TSolution>(
             Descriptor, problem, solutionCloner, stoppingCriterion,
@@ -87,7 +87,7 @@ public sealed class ReducedVariableNeighborhoodSearchOptimizer<TSolution> :
         double currentFitness = context.Evaluate(current);
 
         StoppingDecision stop = context.EvaluateStopping();
-        if (stop.ShouldStop)
+        if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
         {
             return context.Complete(stop);
         }
@@ -100,7 +100,7 @@ public sealed class ReducedVariableNeighborhoodSearchOptimizer<TSolution> :
 
             while (neighborhoodIndex < _shakingNeighborhoods.Length)
             {
-                cancellationToken.ThrowIfCancellationRequested();
+                cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
                 AdvancedVariableNeighborhoodSearchState state = CreateState(
                     "RVNS", cycle - 1, neighborhoodIndex,
@@ -120,7 +120,7 @@ public sealed class ReducedVariableNeighborhoodSearchOptimizer<TSolution> :
                     neighborhoodIndex = 0;
                 }
                 else
-                {
+                { // Handle the complementary case after the preceding condition failed.
                     neighborhoodIndex++;
                 }
 
@@ -133,14 +133,14 @@ public sealed class ReducedVariableNeighborhoodSearchOptimizer<TSolution> :
                 context.CompleteIteration(currentFitness, state);
 
                 stop = context.EvaluateStopping(state);
-                if (stop.ShouldStop)
+                if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
                 {
-                    return context.Complete(stop, state);
+                    return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
                 }
             }
         }
 
-        return context.Complete(
+        return context.Complete( // Finalize the run using the stop decision and state supplied below.
             StoppingDecision.Stop(
                 "MaximumReducedVnsCycles",
                 "The configured Reduced VNS cycle limit was reached."),
@@ -212,7 +212,7 @@ public sealed class GeneralVariableNeighborhoodSearchOptimizer<TSolution> :
         INeighborhoodSearchInitialSolutionGenerator<TSolution> initialGenerator,
         IReadOnlyList<ISolutionPerturbation<TSolution>> shakingNeighborhoods,
         IReadOnlyList<ILocalSearchProcedure<TSolution>> localSearchNeighborhoods)
-    {
+    { // Establish the initial state of GeneralVariableNeighborhoodSearchOptimizer.
         _initialGenerator =
             initialGenerator ?? throw new ArgumentNullException(nameof(initialGenerator));
         _shakingNeighborhoods = CopyShakingNeighborhoods(shakingNeighborhoods);
@@ -236,7 +236,7 @@ public sealed class GeneralVariableNeighborhoodSearchOptimizer<TSolution> :
                     "VND local-search neighborhoods must not contain null entries.",
                     nameof(localSearchNeighborhoods));
         }
-    }
+    } // Complete GeneralVariableNeighborhoodSearchOptimizer construction after its initialization steps.
 
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
@@ -250,7 +250,7 @@ public sealed class GeneralVariableNeighborhoodSearchOptimizer<TSolution> :
         SearchSpaces = SearchSpaceKind.Continuous | SearchSpaceKind.Binary |
                        SearchSpaceKind.Integer | SearchSpaceKind.Permutation |
                        SearchSpaceKind.Combinatorial | SearchSpaceKind.Mixed,
-        IsStochastic = true,
+        IsStochastic = true, // Indicate that the algorithm consumes a random stream.
         References = new[]
         {
             VariableNeighborhoodSearchReferences.HansenMladenovic2001,
@@ -275,16 +275,16 @@ public sealed class GeneralVariableNeighborhoodSearchOptimizer<TSolution> :
         IOptimizationProblem<TSolution> problem,
         GeneralVariableNeighborhoodSearchParameters parameters,
         ISolutionCloner<TSolution> solutionCloner,
-        IStoppingCriterion stoppingCriterion,
-        OptimizationOptions? options = null,
+        IStoppingCriterion stoppingCriterion, // Receive the policy that decides when to stop at a checkpoint.
+        OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         IOptimizationCallback<TSolution>? callback = null,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {
-        ArgumentNullException.ThrowIfNull(problem);
-        ArgumentNullException.ThrowIfNull(parameters);
-        ArgumentNullException.ThrowIfNull(solutionCloner);
-        ArgumentNullException.ThrowIfNull(stoppingCriterion);
-        parameters.Validate();
+        ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
+        ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
+        ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
+        ArgumentNullException.ThrowIfNull(stoppingCriterion); // Require the policy that controls termination at search checkpoints.
+        parameters.Validate(); // Reject inconsistent search settings before using them.
 
         var context = new OptimizationContext<TSolution>(
             Descriptor, problem, solutionCloner, stoppingCriterion,
@@ -296,7 +296,7 @@ public sealed class GeneralVariableNeighborhoodSearchOptimizer<TSolution> :
         double currentFitness = context.Evaluate(current);
 
         StoppingDecision stop = context.EvaluateStopping();
-        if (stop.ShouldStop)
+        if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
         {
             return context.Complete(stop);
         }
@@ -314,7 +314,7 @@ public sealed class GeneralVariableNeighborhoodSearchOptimizer<TSolution> :
 
             while (neighborhoodIndex < _shakingNeighborhoods.Length)
             {
-                cancellationToken.ThrowIfCancellationRequested();
+                cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
                 AdvancedVariableNeighborhoodSearchState state = CreateState(
                     "GVNS", cycle - 1, neighborhoodIndex,
@@ -328,9 +328,9 @@ public sealed class GeneralVariableNeighborhoodSearchOptimizer<TSolution> :
                 double candidateFitness = context.Evaluate(candidate, state);
 
                 stop = context.EvaluateStopping(state);
-                if (stop.ShouldStop)
+                if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
                 {
-                    return context.Complete(stop, state);
+                    return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
                 }
 
                 LocalSearchProcedureResult localResult = vnd.Improve(
@@ -356,7 +356,7 @@ public sealed class GeneralVariableNeighborhoodSearchOptimizer<TSolution> :
                     neighborhoodIndex = 0;
                 }
                 else
-                {
+                { // Handle the complementary case after the preceding condition failed.
                     neighborhoodIndex++;
                 }
 
@@ -366,14 +366,14 @@ public sealed class GeneralVariableNeighborhoodSearchOptimizer<TSolution> :
                     acceptedCandidates, acceptedLocalMoves, 0);
 
                 stop = context.EvaluateStopping(state);
-                if (stop.ShouldStop)
+                if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
                 {
-                    return context.Complete(stop, state);
+                    return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
                 }
             }
         }
 
-        return context.Complete(
+        return context.Complete( // Finalize the run using the stop decision and state supplied below.
             StoppingDecision.Stop(
                 "MaximumGeneralVnsCycles",
                 "The configured General VNS cycle limit was reached."),
@@ -450,7 +450,7 @@ public sealed class SkewedVariableNeighborhoodSearchOptimizer<TSolution> :
         IReadOnlyList<ISolutionPerturbation<TSolution>> shakingNeighborhoods,
         ILocalSearchProcedure<TSolution> localSearch,
         ISolutionDistance<TSolution> distance)
-    {
+    { // Establish the initial state of SkewedVariableNeighborhoodSearchOptimizer.
         _initialGenerator =
             initialGenerator ?? throw new ArgumentNullException(nameof(initialGenerator));
         _localSearch =
@@ -458,7 +458,7 @@ public sealed class SkewedVariableNeighborhoodSearchOptimizer<TSolution> :
         _distance =
             distance ?? throw new ArgumentNullException(nameof(distance));
         _shakingNeighborhoods = CopyShakingNeighborhoods(shakingNeighborhoods);
-    }
+    } // Complete SkewedVariableNeighborhoodSearchOptimizer construction after its initialization steps.
 
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
@@ -472,7 +472,7 @@ public sealed class SkewedVariableNeighborhoodSearchOptimizer<TSolution> :
         SearchSpaces = SearchSpaceKind.Continuous | SearchSpaceKind.Binary |
                        SearchSpaceKind.Integer | SearchSpaceKind.Permutation |
                        SearchSpaceKind.Combinatorial | SearchSpaceKind.Mixed,
-        IsStochastic = true,
+        IsStochastic = true, // Indicate that the algorithm consumes a random stream.
         References = new[]
         {
             VariableNeighborhoodSearchReferences.HansenMladenovic2001,
@@ -497,16 +497,16 @@ public sealed class SkewedVariableNeighborhoodSearchOptimizer<TSolution> :
         IOptimizationProblem<TSolution> problem,
         SkewedVariableNeighborhoodSearchParameters parameters,
         ISolutionCloner<TSolution> solutionCloner,
-        IStoppingCriterion stoppingCriterion,
-        OptimizationOptions? options = null,
+        IStoppingCriterion stoppingCriterion, // Receive the policy that decides when to stop at a checkpoint.
+        OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         IOptimizationCallback<TSolution>? callback = null,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {
-        ArgumentNullException.ThrowIfNull(problem);
-        ArgumentNullException.ThrowIfNull(parameters);
-        ArgumentNullException.ThrowIfNull(solutionCloner);
-        ArgumentNullException.ThrowIfNull(stoppingCriterion);
-        parameters.Validate();
+        ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
+        ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
+        ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
+        ArgumentNullException.ThrowIfNull(stoppingCriterion); // Require the policy that controls termination at search checkpoints.
+        parameters.Validate(); // Reject inconsistent search settings before using them.
 
         var context = new OptimizationContext<TSolution>(
             Descriptor, problem, solutionCloner, stoppingCriterion,
@@ -518,7 +518,7 @@ public sealed class SkewedVariableNeighborhoodSearchOptimizer<TSolution> :
         double currentFitness = context.Evaluate(current);
 
         StoppingDecision stop = context.EvaluateStopping();
-        if (stop.ShouldStop)
+        if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
         {
             return context.Complete(stop);
         }
@@ -533,7 +533,7 @@ public sealed class SkewedVariableNeighborhoodSearchOptimizer<TSolution> :
 
             while (neighborhoodIndex < _shakingNeighborhoods.Length)
             {
-                cancellationToken.ThrowIfCancellationRequested();
+                cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
                 AdvancedVariableNeighborhoodSearchState state = CreateState(
                     "SVNS", cycle - 1, neighborhoodIndex,
@@ -547,9 +547,9 @@ public sealed class SkewedVariableNeighborhoodSearchOptimizer<TSolution> :
                 double candidateFitness = context.Evaluate(candidate, state);
 
                 stop = context.EvaluateStopping(state);
-                if (stop.ShouldStop)
+                if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
                 {
-                    return context.Complete(stop, state);
+                    return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
                 }
 
                 LocalSearchProcedureResult localResult = _localSearch.Improve(
@@ -603,7 +603,7 @@ public sealed class SkewedVariableNeighborhoodSearchOptimizer<TSolution> :
                     neighborhoodIndex = 0;
                 }
                 else
-                {
+                { // Handle the complementary case after the preceding condition failed.
                     neighborhoodIndex++;
                 }
 
@@ -613,14 +613,14 @@ public sealed class SkewedVariableNeighborhoodSearchOptimizer<TSolution> :
                     acceptedCandidates, acceptedLocalMoves, skewedAcceptances);
 
                 stop = context.EvaluateStopping(state);
-                if (stop.ShouldStop)
+                if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
                 {
-                    return context.Complete(stop, state);
+                    return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
                 }
             }
         }
 
-        return context.Complete(
+        return context.Complete( // Finalize the run using the stop decision and state supplied below.
             StoppingDecision.Stop(
                 "MaximumSkewedVnsCycles",
                 "The configured Skewed VNS cycle limit was reached."),

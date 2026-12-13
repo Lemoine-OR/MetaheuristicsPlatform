@@ -11,10 +11,10 @@ public sealed class DelegateOptimizationCallback<TSolution> : IOptimizationCallb
     public DelegateOptimizationCallback(
         OptimizationEventHandler<TSolution> handler,
         OptimizationCallbackEvents events = OptimizationCallbackEvents.All)
-    {
+    { // Establish the initial state of DelegateOptimizationCallback.
         _handler = handler ?? throw new ArgumentNullException(nameof(handler));
         Events = events;
-    }
+    } // Complete DelegateOptimizationCallback construction after its initialization steps.
 
     /// <inheritdoc />
     public OptimizationCallbackEvents Events { get; }

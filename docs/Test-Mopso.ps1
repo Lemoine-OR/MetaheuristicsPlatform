@@ -1,13 +1,13 @@
-[CmdletBinding()]
-param([string]$Root = (Split-Path -Parent $PSScriptRoot))
-$ErrorActionPreference = "Stop"
-Set-StrictMode -Version Latest
+[CmdletBinding()] # Enable standard PowerShell advanced-script binding.
+param([string]$Root = (Split-Path -Parent $PSScriptRoot)) # Default to the repository containing this script while allowing an explicit checkout.
+$ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
+Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
 $catalogPath = Join-Path $Root "docs\algorithm-catalog.json"
 $catalog = [System.IO.File]::ReadAllText($catalogPath,[System.Text.Encoding]::UTF8) | ConvertFrom-Json
 $entry = @($catalog.algorithms | Where-Object { [string]$_.id -eq "mopso-coello-pulido-lechuga-2004" })
 
-if ($entry.Count -ne 1) {
+if ($entry.Count -ne 1) { # Require exactly one matching catalog entry to avoid an ambiguous association.
     throw "Scientific contract: expected exactly one mopso-coello-pulido-lechuga-2004 catalog entry."
 }
 
@@ -20,7 +20,7 @@ if (-not ([string]$entry[0].update).Contains('\begin{aligned}')) {
 }
 
 $pagePath = Join-Path $Root "docs\\pages\\algorithms\\mopso-coello-pulido-lechuga-2004.md"
-if (-not (Test-Path -LiteralPath $pagePath -PathType Leaf)) {
+if (-not (Test-Path -LiteralPath $pagePath -PathType Leaf)) { # Require the expected rendered page before inspecting its contents.
     throw "Scientific contract: page missing for mopso-coello-pulido-lechuga-2004."
 }
 

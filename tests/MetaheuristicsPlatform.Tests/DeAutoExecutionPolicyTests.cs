@@ -1,10 +1,10 @@
-using MetaheuristicsPlatform.Algorithms.DE.Execution;
+using MetaheuristicsPlatform.Algorithms.DE.Execution; // Bring the algorithm family under evaluation into scope.
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class DeAutoExecutionPolicyTests
-{
-    [Theory]
+{ // Keep scenario setup and checks for DeAutoExecutionPolicyTests together.
+    [Theory] // Run the scenario for each supplied input case.
     [InlineData(16, 128, false)]
     [InlineData(32, 32, false)]
     [InlineData(40, 32, false)]
@@ -18,7 +18,7 @@ public sealed class DeAutoExecutionPolicyTests
         int populationSize,
         int dimension,
         bool expected)
-    {
+    { // Set up the input and exercise the contract under test.
         bool actual =
             DeAutoExecutionPolicy.ShouldParallelize(
                 populationSize,
@@ -28,11 +28,11 @@ public sealed class DeAutoExecutionPolicyTests
         Assert.Equal(
             expected,
             actual);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void ReferenceSixteenThreadThresholds_AreExpected()
-    {
+    { // Set up the input and exercise the contract under test.
         Assert.Equal(
             32,
             DeAutoExecutionPolicy.GetMinimumPopulation(
@@ -42,25 +42,25 @@ public sealed class DeAutoExecutionPolicyTests
             1536,
             DeAutoExecutionPolicy.GetMinimumWork(
                 processorCount: 16));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Theory]
+    [Theory] // Run the scenario for each supplied input case.
     [InlineData(1)]
     [InlineData(0)]
     [InlineData(-1)]
     public void OneOrInvalidProcessorCount_DoesNotParallelize(
         int processorCount)
-    {
+    { // Set up the input and exercise the contract under test.
         Assert.False(
             DeAutoExecutionPolicy.ShouldParallelize(
                 populationSize: 256,
                 dimension: 256,
                 processorCount));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void ExplicitMinimumParallelWork_RemainsAnOverride()
-    {
+    { // Set up the input and exercise the contract under test.
         var options =
             new DeExecutionOptions
             {
@@ -76,5 +76,5 @@ public sealed class DeAutoExecutionPolicyTests
                     populationSize: 2,
                     dimension: 1));
         }
-    }
-}
+    } // End the scenario after all assertions have been evaluated.
+} // End the fixture scope for DeAutoExecutionPolicyTests.

@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Core;
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 
 namespace MetaheuristicsPlatform.Stopping;
 
@@ -9,14 +9,14 @@ public sealed class MaxIterationsStoppingCriterion : IStoppingCriterion
     /// <param name="maxIterations">Positive number of completed iterations to allow.</param>
     /// <exception cref="ArgumentOutOfRangeException">The iteration limit is zero or negative.</exception>
     public MaxIterationsStoppingCriterion(long maxIterations)
-    {
+    { // Establish the initial state of MaxIterationsStoppingCriterion.
         if (maxIterations <= 0)
         {
             throw new ArgumentOutOfRangeException(nameof(maxIterations));
         }
 
         MaxIterations = maxIterations;
-    }
+    } // Complete MaxIterationsStoppingCriterion construction after its initialization steps.
 
     /// <summary>Gets the inclusive iteration limit.</summary>
     public long MaxIterations { get; }

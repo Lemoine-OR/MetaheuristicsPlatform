@@ -17,7 +17,7 @@ public sealed class LundyMeesCoolingSchedule :
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public LundyMeesCoolingSchedule(
         double beta)
-    {
+    { // Establish the initial state of LundyMeesCoolingSchedule.
         if (!double.IsFinite(beta) ||
             beta <= 0.0)
         {
@@ -26,7 +26,7 @@ public sealed class LundyMeesCoolingSchedule :
         }
 
         Beta = beta;
-    }
+    } // Complete LundyMeesCoolingSchedule construction after its initialization steps.
 
     /// <summary>Gets the stable identifier of the cooling schedule.</summary>
     public string Id =>

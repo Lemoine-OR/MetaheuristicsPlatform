@@ -1,8 +1,8 @@
 using System.Diagnostics;
-using MetaheuristicsPlatform.Callbacks;
-using MetaheuristicsPlatform.Classification;
-using MetaheuristicsPlatform.Random;
-using MetaheuristicsPlatform.Stopping;
+using MetaheuristicsPlatform.Callbacks; // Use the shared hooks for recording optimization progress.
+using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
 namespace MetaheuristicsPlatform.Core;
 
@@ -44,11 +44,11 @@ public sealed class OptimizationContext<TSolution>
         MetaheuristicDescriptor descriptor,
         IOptimizationProblem<TSolution> problem,
         ISolutionCloner<TSolution> solutionCloner,
-        IStoppingCriterion stoppingCriterion,
-        OptimizationOptions? options = null,
+        IStoppingCriterion stoppingCriterion, // Receive the policy that decides when to stop at a checkpoint.
+        OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         IOptimizationCallback<TSolution>? callback = null,
-        CancellationToken cancellationToken = default)
-    {
+        CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
+    { // Establish the initial state of OptimizationContext.
         _descriptor = descriptor ?? throw new ArgumentNullException(nameof(descriptor));
         _problem = problem ?? throw new ArgumentNullException(nameof(problem));
         _solutionCloner = solutionCloner ?? throw new ArgumentNullException(nameof(solutionCloner));
@@ -60,7 +60,7 @@ public sealed class OptimizationContext<TSolution>
         _bestFitness = _problem.Sense.WorstValue();
         Random = _options.RandomSourceFactory.Create(_options.Seed)
             ?? throw new InvalidOperationException("The random-source factory returned null.");
-    }
+    } // Complete OptimizationContext construction after its initialization steps.
 
     /// <summary>Gets the optimization problem.</summary>
     public IOptimizationProblem<TSolution> Problem => _problem;

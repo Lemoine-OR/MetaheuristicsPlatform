@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Parameters;
+using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 namespace MetaheuristicsPlatform.Algorithms.Multiobjective.MoeadDe;
 /// <summary>Defines the settings passed to the Moead De implementation.</summary>
 public sealed class MoeadDeParameters : IMetaheuristicParameters
@@ -20,7 +20,7 @@ public sealed class MoeadDeParameters : IMetaheuristicParameters
     public int MaximumReplacements { get; init; } = 2;
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
-    {
+    { // Check the preconditions handled by Validate.
         if (PopulationSize < 5) throw new ArgumentOutOfRangeException(nameof(PopulationSize));
         if (MaximumGenerations <= 0) throw new ArgumentOutOfRangeException(nameof(MaximumGenerations));
         if (NeighborhoodSize < 3 || NeighborhoodSize > PopulationSize) throw new ArgumentOutOfRangeException(nameof(NeighborhoodSize));
@@ -28,5 +28,5 @@ public sealed class MoeadDeParameters : IMetaheuristicParameters
         if (!double.IsFinite(DifferentialWeight) || DifferentialWeight <= 0 || DifferentialWeight > 2) throw new ArgumentOutOfRangeException(nameof(DifferentialWeight));
         if (!double.IsFinite(CrossoverProbability) || CrossoverProbability < 0 || CrossoverProbability > 1) throw new ArgumentOutOfRangeException(nameof(CrossoverProbability));
         if (MaximumReplacements < 1) throw new ArgumentOutOfRangeException(nameof(MaximumReplacements));
-    }
+    } // Return normally once the applicable validation checks have passed.
 }

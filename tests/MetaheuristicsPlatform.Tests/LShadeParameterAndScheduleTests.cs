@@ -1,12 +1,12 @@
-using MetaheuristicsPlatform.Algorithms.DE.Adaptive;
+using MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Bring the algorithm family under evaluation into scope.
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class LShadeParameterAndScheduleTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for LShadeParameterAndScheduleTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void TunedPaperDefaultsResolveForTenDimensions()
-    {
+    { // Set up the input and exercise the contract under test.
         var parameters =
             new LShadeParameters();
 
@@ -36,11 +36,11 @@ public sealed class LShadeParameterAndScheduleTests
         Assert.Equal(
             6,
             parameters.MemorySize);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void LpsrHitsInitialMiddleAndMinimumSizes()
-    {
+    { // Set up the input and exercise the contract under test.
         var schedule =
             new LShadePopulationSchedule();
 
@@ -70,11 +70,11 @@ public sealed class LShadeParameterAndScheduleTests
                 minimumPopulationSize: 4,
                 functionEvaluations: 100_000,
                 maximumFunctionEvaluations: 100_000));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void ScheduleNeverIncreasesCurrentPopulation()
-    {
+    { // Set up the input and exercise the contract under test.
         var schedule =
             new LShadePopulationSchedule();
 
@@ -86,5 +86,5 @@ public sealed class LShadeParameterAndScheduleTests
                 minimumPopulationSize: 4,
                 functionEvaluations: 20_000,
                 maximumFunctionEvaluations: 100_000));
-    }
-}
+    } // End the scenario after all assertions have been evaluated.
+} // End the fixture scope for LShadeParameterAndScheduleTests.

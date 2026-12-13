@@ -17,7 +17,7 @@ public sealed record BenchmarkProtocol(
 {
     /// <summary>Checks that the benchmark protocol specifies a valid experimental design.</summary>
     public void Validate()
-    {
+    { // Check the preconditions handled by Validate.
         if (string.IsNullOrWhiteSpace(ProtocolId) ||
             string.IsNullOrWhiteSpace(DatasetId))
             throw new ArgumentException(
@@ -34,7 +34,7 @@ public sealed record BenchmarkProtocol(
             PerRunTimeout <= TimeSpan.Zero)
             throw new ArgumentOutOfRangeException(
                 nameof(MeasuredRuns));
-    }
+    } // Return normally once the applicable validation checks have passed.
 }
 
 /// <summary>Stores one named benchmark measurement and its unit.</summary>
@@ -48,13 +48,13 @@ public sealed record BenchmarkMetric(
 {
     /// <summary>Checks the benchmark metric definition for consistency.</summary>
     public void Validate()
-    {
+    { // Check the preconditions handled by Validate.
         if (string.IsNullOrWhiteSpace(Name) ||
             string.IsNullOrWhiteSpace(Unit) ||
             !double.IsFinite(Value))
             throw new ArgumentException(
                 "Benchmark metrics require a name, unit and finite value.");
-    }
+    } // Return normally once the applicable validation checks have passed.
 }
 
 /// <summary>Associates a benchmark result with its protocol and reproducibility information.</summary>
@@ -74,7 +74,7 @@ public sealed record BenchmarkResultEnvelope(
 {
     /// <summary>Checks the result envelope and its benchmark metadata for consistency.</summary>
     public void Validate()
-    {
+    { // Check the preconditions handled by Validate.
         if (string.IsNullOrWhiteSpace(ProtocolId) ||
             string.IsNullOrWhiteSpace(AlgorithmId) ||
             string.IsNullOrWhiteSpace(LibraryVersion) ||
@@ -89,5 +89,5 @@ public sealed record BenchmarkResultEnvelope(
 
         foreach (BenchmarkMetric metric in Metrics)
             metric.Validate();
-    }
+    } // Return normally once the applicable validation checks have passed.
 }

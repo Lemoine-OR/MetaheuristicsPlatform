@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Parameters;
+using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
 namespace MetaheuristicsPlatform.Algorithms.PSO.ComprehensiveLearning;
 
@@ -26,7 +26,7 @@ public sealed class ComprehensiveLearningPsoParameters : IMetaheuristicParameter
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
-    {
+    { // Check the preconditions handled by Validate.
         if (SwarmSize < 3) throw new ArgumentOutOfRangeException(nameof(SwarmSize));
         if (MaximumIterations <= 0) throw new ArgumentOutOfRangeException(nameof(MaximumIterations));
         RequirePositive(InitialInertiaWeight, nameof(InitialInertiaWeight));
@@ -34,7 +34,7 @@ public sealed class ComprehensiveLearningPsoParameters : IMetaheuristicParameter
         RequirePositive(AccelerationCoefficient, nameof(AccelerationCoefficient));
         if (RefreshingGap <= 0) throw new ArgumentOutOfRangeException(nameof(RefreshingGap));
         RequirePositive(InitialVelocityRangeFraction, nameof(InitialVelocityRangeFraction));
-    }
+    } // Return normally once the applicable validation checks have passed.
 
     private static void RequirePositive(double value, string name)
     {

@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Parameters;
+using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
 namespace MetaheuristicsPlatform.Algorithms.HarmonySearch;
 
@@ -34,7 +34,7 @@ public sealed class ParameterSettingFreeHarmonySearchParameters :
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
-    {
+    { // Check the preconditions handled by Validate.
         if (HarmonyMemorySize <= 0)
         {
             throw new ArgumentOutOfRangeException(
@@ -67,7 +67,7 @@ public sealed class ParameterSettingFreeHarmonySearchParameters :
                 PitchAdjustmentBandwidthFractionOfRange,
                 "Pitch-adjustment bandwidth fraction must be finite and nonnegative.");
         }
-    }
+    } // Return normally once the applicable validation checks have passed.
 
     /// <summary>Resolves the number of improvisations used during rehearsal.</summary>
     /// <returns>The rehearsal length.</returns>

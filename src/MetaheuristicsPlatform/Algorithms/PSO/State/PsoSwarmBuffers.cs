@@ -21,7 +21,7 @@ public sealed class PsoSwarmBuffers
     public PsoSwarmBuffers(
         int swarmSize,
         int dimension)
-    {
+    { // Establish the initial state of PsoSwarmBuffers.
         if (swarmSize <= 0)
         {
             throw new ArgumentOutOfRangeException(nameof(swarmSize));
@@ -65,7 +65,7 @@ public sealed class PsoSwarmBuffers
         Array.Fill(
             _personalBestFitness,
             double.NaN);
-    }
+    } // Complete PsoSwarmBuffers construction after its initialization steps.
 
     /// <summary>Number of particles represented by the swarm.</summary>
     public int SwarmSize { get; }

@@ -1,21 +1,21 @@
-[CmdletBinding()]
-param(
-    [string]$Root = (Split-Path -Parent $PSScriptRoot)
+[CmdletBinding()] # Enable standard PowerShell advanced-script binding.
+param( # Allow callers to select the inputs used by the documentation script.
+    [string]$Root = (Split-Path -Parent $PSScriptRoot) # Default to the repository containing this script.
 )
 
-$ErrorActionPreference = "Stop"
-Set-StrictMode -Version Latest
+$ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
+Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
-function Read-Utf8([string]$Relative) {
+function Read-Utf8([string]$Relative) { # Resolve an input relative to the configured root and read it as UTF-8.
     $path = Join-Path $Root $Relative
 
     if (-not (Test-Path -LiteralPath $path)) {
         throw "Ant System validation: missing '$Relative'."
     }
 
-    return [System.IO.File]::ReadAllText(
+    return [System.IO.File]::ReadAllText( # Return the complete decoded text to the caller.
         $path,
-        [System.Text.Encoding]::UTF8)
+        [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 }
 
 $requiredFiles = @(
@@ -43,7 +43,7 @@ foreach ($relative in $requiredFiles) {
 $optimizer =
     Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\AntColony\AntSystemOptimizer.cs"
 
-foreach ($marker in @(
+foreach ($marker in @( # Check the required documentation markers one at a time.
     "MetaheuristicAlgorithmIds.AntSystem",
     "MetaheuristicFamily.SwarmIntelligence",
     "MetaheuristicFamily.Constructive",
@@ -61,7 +61,7 @@ foreach ($marker in @(
 $engine =
     Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\AntColony\AntSystemConstructionEngine.cs"
 
-foreach ($marker in @(
+foreach ($marker in @( # Check the required documentation markers one at a time.
     "Gumbel-max",
     "Math.Log(tau)",
     "Math.Log(eta)",
@@ -77,7 +77,7 @@ foreach ($marker in @(
 $memory =
     Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\AntColony\AntSystemPheromoneMemory.cs"
 
-foreach ($marker in @(
+foreach ($marker in @( # Check the required documentation markers one at a time.
     "Evaporate()",
     "_evaporationRounds++",
     "Math.Pow(_retention, rounds)",
@@ -91,7 +91,7 @@ foreach ($marker in @(
 $deposit =
     Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\AntColony\AntSystemDepositPolicies.cs"
 
-foreach ($marker in @(
+foreach ($marker in @( # Check the required documentation markers one at a time.
     "ConstantAntSystemDepositPolicy",
     "PositiveInverseObjectiveAntSystemDepositPolicy",
     "OptimizationSense.Minimize",
@@ -105,7 +105,7 @@ foreach ($marker in @(
 $tests =
     Read-Utf8 "tests\MetaheuristicsPlatform.Tests\AntSystemTests.cs"
 
-foreach ($marker in @(
+foreach ($marker in @( # Check the required documentation markers one at a time.
     "FullIterationsUseExactlyOneObjectiveEvaluationPerAnt",
     "GlobalEvaluationBudgetStopsInsideColonyWithoutOvershoot",
     "SameSeedProducesSameResult",
@@ -119,7 +119,7 @@ foreach ($marker in @(
 
 $catalog =
     (Read-Utf8 "docs\ant-colony-optimization-catalog.json") |
-    ConvertFrom-Json
+    ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 $entries = @($catalog.entries)
 
@@ -156,27 +156,27 @@ foreach ($id in @(
 $page =
     Read-Utf8 "docs\pages\algorithms\ant-system-dorigo-maniezzo-colorni-1996.md"
 
-foreach ($marker in @(
+foreach ($marker in @( # Check the required documentation markers one at a time.
     "@page ant_system_dorigo_maniezzo_colorni_1996",
-    "## General description",
-    "## Technical specifications",
-    "## Complexity",
-    "## Applicability",
-    "## Detailed operation",
-    "## Parameters",
-    "## API example",
-    "## Stable factory ID",
-    "## Mathematical details",
-    "### Problem formulation",
-    "### Update equations / iterations",
-    "### Assumptions",
-    "### Convergence conditions",
-    "### Scientific references",
+    "## General description", # Require an overview of the algorithm.
+    "## Technical specifications", # Require the implementation's technical details as a distinct section.
+    "## Complexity", # Require an account of computational cost.
+    "## Applicability", # Require a section that explains where the method applies.
+    "## Detailed operation", # Require a section that explains the algorithm's main steps.
+    "## Parameters", # Require the method's settings to be described.
+    "## API example", # Require a usage example in the checked material.
+    "## Stable factory ID", # Require the stable key used for catalog lookup.
+    "## Mathematical details", # Require a section for the method's mathematical formulation.
+    "### Problem formulation", # Require the problem formulation that defines the method's inputs and objective.
+    "### Update equations / iterations", # Require the update rules or a description of the iteration.
+    "### Assumptions", # Require explicit assumptions for applying the method.
+    "### Convergence conditions", # Require a section covering convergence conditions and their limits.
+    "### Scientific references", # Require a section that identifies the supporting scientific sources.
     "10.1109/3477.484436",
     "10.1109/4235.585892",
     "10.1016/S0167-739X(00)00043-1"
 )) {
-    if (-not $page.Contains($marker)) {
+    if (-not $page.Contains($marker)) { # Treat a missing required marker as a validation failure.
         throw "Ant System validation: scientific page is missing '$marker'."
     }
 }
@@ -200,4 +200,4 @@ if ([regex]::IsMatch(
 
 Write-Host `
     "Ant System validation passed: generic proportional construction + lazy exact evaporation + all-ant reinforcement + stable v0.44 foundation identities." `
-    -ForegroundColor Green
+    -ForegroundColor Green # Make the success message easy to distinguish in console output.

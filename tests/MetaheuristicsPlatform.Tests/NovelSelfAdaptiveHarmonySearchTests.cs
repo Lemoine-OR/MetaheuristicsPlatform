@@ -1,99 +1,99 @@
-﻿using MetaheuristicsPlatform.Algorithms.HarmonySearch;
-using MetaheuristicsPlatform.Catalog;
-using MetaheuristicsPlatform.Core;
-using MetaheuristicsPlatform.SearchSpaces.Continuous;
-using MetaheuristicsPlatform.Stopping;
-using Xunit;
+﻿using MetaheuristicsPlatform.Algorithms.HarmonySearch; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
+using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
+using Xunit; // Use xUnit's test discovery and assertion APIs.
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class NovelSelfAdaptiveHarmonySearchTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for NovelSelfAdaptiveHarmonySearchTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void DescriptorUsesStableIdAndDoi()
-    {
+    { // Set up the input and exercise the contract under test.
         var optimizer = new NovelSelfAdaptiveHarmonySearchOptimizer();
         Assert.Equal("novel-self-adaptive-harmony-search-luo-2013", optimizer.Descriptor.Id);
         Assert.Contains(
-            optimizer.Descriptor.References,
+            optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference => reference.Doi == "10.1155/2013/653749");
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void OneImprovisationAddsOneEvaluation()
-    {
+    { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result =
-            new NovelSelfAdaptiveHarmonySearchOptimizer().Optimize(
+            new NovelSelfAdaptiveHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateSphere(4),
                 CreateShortParameters(),
-                new ArraySolutionCloner<double>(),
-                new NeverStoppingCriterion(),
-                new OptimizationOptions { Seed = 12345UL },
-                cancellationToken: TestContext.Current.CancellationToken);
+                new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
+                new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
+                new OptimizationOptions { Seed = 12345UL }, // Control the input random stream so repeated runs can be compared.
+                cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.True(result.Statistics.Evaluations >= 2);
-        Assert.Equal(1, result.Statistics.Iterations);
-    }
+        Assert.Equal(1, result.Statistics.Iterations); // Check how many iterations the run actually completed.
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
-    public void SameSeedProducesSameResult()
-    {
+    [Fact] // Run this scenario once with its fixed fixture.
+    public void SameSeedProducesSameResult() // Exercise reproducibility when both runs use the same seed.
+    { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> first = RunDeterministic();
         OptimizationResult<double[]> second = RunDeterministic();
-        Assert.Equal(first.BestFitness, second.BestFitness);
-        Assert.Equal(first.BestSolution, second.BestSolution);
-    }
+        Assert.Equal(first.BestFitness, second.BestFitness); // Check that both runs reach the same best objective value.
+        Assert.Equal(first.BestSolution, second.BestSolution); // Check that both runs retain the same best solution.
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void FactoryCreatesScientificIdentity()
-    {
+    { // Set up the input and exercise the contract under test.
         var instance =
             MetaheuristicFactory.Create<NovelSelfAdaptiveHarmonySearchOptimizer>(
                 MetaheuristicAlgorithmIds.NovelSelfAdaptiveHarmonySearch);
         Assert.Equal("novel-self-adaptive-harmony-search-luo-2013", instance.Descriptor.Id);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void HmcrIsDimensionDerived()
-    {
+    { // Set up the input and exercise the contract under test.
         Assert.Equal(
             0.8,
             NovelSelfAdaptiveHarmonySearchParameters
                 .GetHarmonyMemoryConsiderationRate(4),
             12);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void ParIsRemoved()
-    {
+    { // Set up the input and exercise the contract under test.
         Assert.Equal(
             0.0,
             new NovelSelfAdaptiveHarmonySearchParameters()
                 .ReportedPitchAdjustmentRate);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void MaximizationIsRejected()
-    {
+    { // Set up the input and exercise the contract under test.
         Assert.Throws<NotSupportedException>(() =>
-            new NovelSelfAdaptiveHarmonySearchOptimizer().Optimize(
+            new NovelSelfAdaptiveHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateLinear(OptimizationSense.Maximize),
                 CreateShortParameters(),
-                new ArraySolutionCloner<double>(),
-                new NeverStoppingCriterion(),
-                new OptimizationOptions { Seed = 3UL },
+                new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
+                new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
+                new OptimizationOptions { Seed = 3UL }, // Control the input random stream so repeated runs can be compared.
                 cancellationToken: TestContext.Current.CancellationToken));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
 
     private static OptimizationResult<double[]> RunDeterministic() =>
-        new NovelSelfAdaptiveHarmonySearchOptimizer().Optimize(
+        new NovelSelfAdaptiveHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
             CreateSphere(5),
             CreateShortParameters(),
-            new ArraySolutionCloner<double>(),
-            new NeverStoppingCriterion(),
-            new OptimizationOptions { Seed = 998877UL },
-            cancellationToken: TestContext.Current.CancellationToken);
+            new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
+            new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
+            new OptimizationOptions { Seed = 998877UL }, // Control the input random stream so repeated runs can be compared.
+            cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
     private static NovelSelfAdaptiveHarmonySearchParameters CreateShortParameters() =>
         new NovelSelfAdaptiveHarmonySearchParameters { HarmonyMemorySize = 10, MaximumImprovisations = 1 };
@@ -101,7 +101,7 @@ public sealed class NovelSelfAdaptiveHarmonySearchTests
     private static ContinuousOptimizationProblem CreateSphere(int dimension) =>
         new(
             BoundedContinuousSearchSpace.Uniform(dimension, -5.0, 5.0),
-            OptimizationSense.Minimize,
+            OptimizationSense.Minimize, // Treat lower objective values as preferable.
             Sphere);
 
     private static ContinuousOptimizationProblem CreateLinear(
@@ -122,12 +122,12 @@ public sealed class NovelSelfAdaptiveHarmonySearchTests
     }
 
     private sealed class NeverStoppingCriterion : IStoppingCriterion
-    {
-        public string Name => "Never";
+    { // Keep scenario setup and checks for NeverStoppingCriterion together.
+        public string Name => "Never"; // Identify the fixture policy that never asks the run to stop.
 
         public StoppingDecision Evaluate(
-            in OptimizationState state,
+            in OptimizationState state, // Read the current run snapshot without modifying it.
             OptimizationSense sense) =>
-            StoppingDecision.Continue(Name);
-    }
-}
+            StoppingDecision.Continue(Name); // Leave the run's termination decision to the other applicable limits.
+    } // End the fixture scope for NeverStoppingCriterion.
+} // End the fixture scope for NovelSelfAdaptiveHarmonySearchTests.

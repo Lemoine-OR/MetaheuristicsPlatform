@@ -1,12 +1,12 @@
 using MetaheuristicsPlatform.Evaluation.Caching;
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class ConcurrentEvaluationCacheTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for ConcurrentEvaluationCacheTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public async Task ConcurrentDuplicateKeys_EvaluateFactoryOnce()
-    {
+    { // Set up the input and exercise the contract under test.
         var cache =
             new ConcurrentEvaluationCache<int, int>();
 
@@ -46,11 +46,11 @@ public sealed class ConcurrentEvaluationCacheTests
         Assert.Equal(
             1,
             cache.Count);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void FaultedFactory_DoesNotPoisonCache()
-    {
+    { // Set up the input and exercise the contract under test.
         var cache =
             new ConcurrentEvaluationCache<int, int>();
 
@@ -77,11 +77,11 @@ public sealed class ConcurrentEvaluationCacheTests
         Assert.Equal(
             10,
             retry.Value);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void CanceledFactory_AllowsRetryForSameKey()
-    {
+    { // Set up the input and exercise the contract under test.
         var cache = new ConcurrentEvaluationCache<int, int>();
         var cancellationToken = new CancellationToken(canceled: true);
 
@@ -90,7 +90,7 @@ public sealed class ConcurrentEvaluationCacheTests
                 1,
                 _ =>
                 {
-                    cancellationToken.ThrowIfCancellationRequested();
+                    cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
                     return 0;
                 }));
         Assert.Equal(0, cache.Count);
@@ -99,5 +99,5 @@ public sealed class ConcurrentEvaluationCacheTests
 
         Assert.False(retry.IsHit);
         Assert.Equal(10, retry.Value);
-    }
-}
+    } // End the scenario after all assertions have been evaluated.
+} // End the fixture scope for ConcurrentEvaluationCacheTests.

@@ -1,19 +1,19 @@
-using MetaheuristicsPlatform.Algorithms.TA;
-using MetaheuristicsPlatform.Catalog;
-using MetaheuristicsPlatform.Core;
+using MetaheuristicsPlatform.Algorithms.TA; // Bring the algorithm family under evaluation into scope.
+using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
+using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Neighborhoods;
-using MetaheuristicsPlatform.Random;
-using MetaheuristicsPlatform.Stopping;
+using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
+using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 using MetaheuristicsPlatform.Trajectory.Acceptance;
 using MetaheuristicsPlatform.Trajectory.Moves;
 
-namespace MetaheuristicsPlatform.Tests;
+namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
 public sealed class ThresholdAcceptingTests
-{
-    [Fact]
+{ // Keep scenario setup and checks for ThresholdAcceptingTests together.
+    [Fact] // Run this scenario once with its fixed fixture.
     public void AcceptancePolicyAcceptsImprovingAndEqualMoves()
-    {
+    { // Set up the input and exercise the contract under test.
         var policy =
             new ThresholdAcceptancePolicy(0.0);
 
@@ -22,7 +22,7 @@ public sealed class ThresholdAcceptingTests
 
         var improving =
             new TrajectoryAcceptanceContext(
-                OptimizationSense.Minimize,
+                OptimizationSense.Minimize, // Treat lower objective values as preferable.
                 1,
                 10.0,
                 9.0,
@@ -30,7 +30,7 @@ public sealed class ThresholdAcceptingTests
 
         var equal =
             new TrajectoryAcceptanceContext(
-                OptimizationSense.Minimize,
+                OptimizationSense.Minimize, // Treat lower objective values as preferable.
                 2,
                 10.0,
                 10.0,
@@ -45,11 +45,11 @@ public sealed class ThresholdAcceptingTests
             policy.ShouldAccept(
                 in equal,
                 random));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void AcceptancePolicyUsesDeterministicWorseningThreshold()
-    {
+    { // Set up the input and exercise the contract under test.
         var policy =
             new ThresholdAcceptancePolicy(2.0);
 
@@ -58,7 +58,7 @@ public sealed class ThresholdAcceptingTests
 
         var boundary =
             new TrajectoryAcceptanceContext(
-                OptimizationSense.Minimize,
+                OptimizationSense.Minimize, // Treat lower objective values as preferable.
                 1,
                 10.0,
                 12.0,
@@ -66,7 +66,7 @@ public sealed class ThresholdAcceptingTests
 
         var outside =
             new TrajectoryAcceptanceContext(
-                OptimizationSense.Minimize,
+                OptimizationSense.Minimize, // Treat lower objective values as preferable.
                 2,
                 10.0,
                 12.0001,
@@ -85,11 +85,11 @@ public sealed class ThresholdAcceptingTests
         Assert.Equal(
             0,
             random.NextDoubleCalls);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void AcceptancePolicyMirrorsMaximizationSense()
-    {
+    { // Set up the input and exercise the contract under test.
         var policy =
             new ThresholdAcceptancePolicy(1.5);
 
@@ -98,7 +98,7 @@ public sealed class ThresholdAcceptingTests
 
         var accepted =
             new TrajectoryAcceptanceContext(
-                OptimizationSense.Maximize,
+                OptimizationSense.Maximize, // Treat higher objective values as preferable.
                 1,
                 10.0,
                 8.5,
@@ -106,7 +106,7 @@ public sealed class ThresholdAcceptingTests
 
         var rejected =
             new TrajectoryAcceptanceContext(
-                OptimizationSense.Maximize,
+                OptimizationSense.Maximize, // Treat higher objective values as preferable.
                 2,
                 10.0,
                 8.4,
@@ -121,17 +121,17 @@ public sealed class ThresholdAcceptingTests
             policy.ShouldAccept(
                 in rejected,
                 random));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void ZeroThresholdReducesAcceptanceToNonWorseningMoves()
-    {
+    { // Set up the input and exercise the contract under test.
         var policy =
             new ThresholdAcceptancePolicy(0.0);
 
         var worsening =
             new TrajectoryAcceptanceContext(
-                OptimizationSense.Minimize,
+                OptimizationSense.Minimize, // Treat lower objective values as preferable.
                 1,
                 3.0,
                 3.000001,
@@ -141,11 +141,11 @@ public sealed class ThresholdAcceptingTests
             policy.ShouldAccept(
                 in worsening,
                 new FixedRandomSource()));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void LinearScheduleReachesZeroExactly()
-    {
+    { // Set up the input and exercise the contract under test.
         var schedule =
             new LinearThresholdSchedule(0.25);
 
@@ -161,11 +161,11 @@ public sealed class ThresholdAcceptingTests
             0.0,
             schedule.GetNextThreshold(
                 in context));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void GeometricScheduleContractsThreshold()
-    {
+    { // Set up the input and exercise the contract under test.
         var schedule =
             new GeometricThresholdSchedule(0.8);
 
@@ -182,11 +182,11 @@ public sealed class ThresholdAcceptingTests
             schedule.GetNextThreshold(
                 in context),
             12);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void ExplicitScheduleRequiresMonotoneThresholdSequence()
-    {
+    { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentException>(() =>
             new ExplicitThresholdSchedule(
                 new[]
@@ -230,11 +230,11 @@ public sealed class ThresholdAcceptingTests
             0.0,
             schedule.GetNextThreshold(
                 in third));
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void OptimizerDeltaFastPathDoesNotApplyRejectedMove()
-    {
+    { // Set up the input and exercise the contract under test.
         var moveOperator =
             new CountingIntMoveOperator();
 
@@ -258,10 +258,10 @@ public sealed class ThresholdAcceptingTests
                     TransitionsPerThresholdLevel = 100,
                     StopAtMinimumThreshold = false
                 },
-                new ImmutableSolutionCloner<int>(),
+                new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
                 new MaxEvaluationsStoppingCriterion(2),
-                cancellationToken:
-                    TestContext.Current.CancellationToken);
+                cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
+                    TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         Assert.Equal(
             "MaxEvaluations",
@@ -278,11 +278,11 @@ public sealed class ThresholdAcceptingTests
         Assert.Equal(
             0,
             moveOperator.UndoCalls);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void OptimizerAdvancesThresholdLevelsAndStopsAtMinimum()
-    {
+    { // Set up the input and exercise the contract under test.
         var optimizer =
             new ThresholdAcceptingOptimizer<
                 int,
@@ -306,10 +306,10 @@ public sealed class ThresholdAcceptingTests
                     LinearDecrement = 0.5,
                     StopAtMinimumThreshold = true
                 },
-                new ImmutableSolutionCloner<int>(),
+                new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
                 new MaxEvaluationsStoppingCriterion(100),
-                cancellationToken:
-                    TestContext.Current.CancellationToken);
+                cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
+                    TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         Assert.Equal(
             "MinimumThreshold",
@@ -318,11 +318,11 @@ public sealed class ThresholdAcceptingTests
         Assert.Equal(
             3,
             result.BestSolution);
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void StableIdCatalogAndDescriptorExposeThresholdAccepting()
-    {
+    { // Set up the input and exercise the contract under test.
         Assert.Equal(
             "threshold-accepting-dueck-scheuer-1990",
             MetaheuristicAlgorithmIds.ThresholdAccepting);
@@ -346,32 +346,32 @@ public sealed class ThresholdAcceptingTests
 
         Assert.Equal(
             MetaheuristicAlgorithmIds.ThresholdAccepting,
-            optimizer.Descriptor.Id);
+            optimizer.Descriptor.Id); // Read the stable identifier advertised by the implementation.
 
         Assert.Contains(
-            optimizer.Descriptor.References,
+            optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference =>
                 reference.Doi ==
                 "10.1016/0021-9991(90)90201-B");
-    }
+    } // End the scenario after all assertions have been evaluated.
 
-    [Fact]
+    [Fact] // Run this scenario once with its fixed fixture.
     public void ParametersRejectInvalidThresholdControls()
-    {
-        Assert.Throws<ArgumentOutOfRangeException>(() =>
+    { // Set up the input and exercise the contract under test.
+        Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new ThresholdAcceptingParameters
             {
                 InitialThreshold = -1.0
             }.Validate());
 
-        Assert.Throws<ArgumentOutOfRangeException>(() =>
+        Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new ThresholdAcceptingParameters
             {
                 InitialThreshold = 1.0,
                 MinimumThreshold = 2.0
             }.Validate());
 
-        Assert.Throws<ArgumentOutOfRangeException>(() =>
+        Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new ThresholdAcceptingParameters
             {
                 TransitionsPerThresholdLevel = 0
@@ -383,46 +383,46 @@ public sealed class ThresholdAcceptingTests
                 ThresholdSchedule =
                     ThresholdAcceptingScheduleKind.Explicit
             }.Validate());
-    }
+    } // End the scenario after all assertions have been evaluated.
 
     private sealed class IdentityMinimizationProblem :
         IOptimizationProblem<int>
-    {
+    { // Keep scenario setup and checks for IdentityMinimizationProblem together.
         public OptimizationSense Sense =>
             OptimizationSense.Minimize;
 
         public double Evaluate(
             int solution) =>
             solution;
-    }
+    } // End the fixture scope for IdentityMinimizationProblem.
 
     private sealed class ConstantInitialSolutionGenerator :
         IThresholdAcceptingInitialSolutionGenerator<int>
-    {
+    { // Keep scenario setup and checks for ConstantInitialSolutionGenerator together.
         private readonly int _value;
 
         public ConstantInitialSolutionGenerator(
             int value)
-        {
+        { // Establish the initial state of ConstantInitialSolutionGenerator.
             _value = value;
-        }
+        } // Complete ConstantInitialSolutionGenerator construction after its initialization steps.
 
         public int Create(
-            IOptimizationProblem<int> problem,
+            IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) =>
             _value;
-    }
+    } // End the fixture scope for ConstantInitialSolutionGenerator.
 
     private sealed class ConstantMoveNeighborhood :
         IStochasticNeighborhood<int, int>
-    {
+    { // Keep scenario setup and checks for ConstantMoveNeighborhood together.
         private readonly int _move;
 
         public ConstantMoveNeighborhood(
             int move)
-        {
+        { // Establish the initial state of ConstantMoveNeighborhood.
             _move = move;
-        }
+        } // Complete ConstantMoveNeighborhood construction after its initialization steps.
 
         public bool TrySampleMove(
             in int solution,
@@ -434,11 +434,11 @@ public sealed class ThresholdAcceptingTests
 
             return true;
         }
-    }
+    } // End the fixture scope for ConstantMoveNeighborhood.
 
     private sealed class CountingIntMoveOperator :
         IReversibleMoveOperator<int, int, int>
-    {
+    { // Keep scenario setup and checks for CountingIntMoveOperator together.
         public int ApplyCalls { get; private set; }
 
         public int UndoCalls { get; private set; }
@@ -466,11 +466,11 @@ public sealed class ThresholdAcceptingTests
             solution =
                 undo;
         }
-    }
+    } // End the fixture scope for CountingIntMoveOperator.
 
     private sealed class IntDeltaEvaluator :
         IMoveObjectiveDeltaEvaluator<int, int>
-    {
+    { // Keep scenario setup and checks for IntDeltaEvaluator together.
         public bool TryEvaluateCandidateObjective(
             in int solution,
             double currentObjective,
@@ -483,11 +483,11 @@ public sealed class ThresholdAcceptingTests
 
             return true;
         }
-    }
+    } // End the fixture scope for IntDeltaEvaluator.
 
     private sealed class FixedRandomSource :
         IRandomSource
-    {
+    { // Keep scenario setup and checks for FixedRandomSource together.
         public ulong Seed => 1UL;
 
         public int NextDoubleCalls { get; private set; }
@@ -513,5 +513,5 @@ public sealed class ThresholdAcceptingTests
         public void Fill(
             Span<byte> buffer) =>
             buffer.Clear();
-    }
-}
+    } // End the fixture scope for FixedRandomSource.
+} // End the fixture scope for ThresholdAcceptingTests.

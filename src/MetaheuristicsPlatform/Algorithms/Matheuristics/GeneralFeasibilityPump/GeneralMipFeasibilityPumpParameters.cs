@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Parameters;
+using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
 namespace MetaheuristicsPlatform.Algorithms.Matheuristics.GeneralFeasibilityPump;
 
@@ -15,12 +15,12 @@ public sealed class GeneralMipFeasibilityPumpParameters : IMetaheuristicParamete
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
-    {
+    { // Check the preconditions handled by Validate.
         if (MaximumIterations <= 0)
             throw new ArgumentOutOfRangeException(nameof(MaximumIterations));
         if (!double.IsFinite(PerturbationFraction) || PerturbationFraction <= 0.0 || PerturbationFraction > 1.0)
             throw new ArgumentOutOfRangeException(nameof(PerturbationFraction));
         if (NodeLimit <= 0)
             throw new ArgumentOutOfRangeException(nameof(NodeLimit));
-    }
+    } // Return normally once the applicable validation checks have passed.
 }
