@@ -36,10 +36,13 @@ public sealed class LateAcceptancePolicy : ITrajectoryAcceptancePolicy
         Array.Fill(_history, initialObjective);
     }
 
+    /// <summary>The number of historical objectives retained in the circular buffer.</summary>
     public int HistoryLength => _history.Length;
 
+    /// <summary>The history slot selected for the next acceptance comparison.</summary>
     public int CurrentIndex => _index;
 
+    /// <summary>The historical objective currently used for acceptance.</summary>
     public double CurrentReference => _history[_index];
 
     /// <summary>Decides whether to retain the proposed transition.</summary>

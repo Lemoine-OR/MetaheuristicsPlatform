@@ -54,10 +54,14 @@ public sealed class PsoParticleRandomStreams
 
     /// <summary>Seed from which independent streams are derived.</summary>
     public ulong RootSeed { get; }
+    /// <summary>The identifier of the factory used to create particle random streams.</summary>
     public string FactoryId { get; }
     /// <summary>Number of entries currently represented by the component.</summary>
     public int Count => _streams.Length;
 
+    /// <summary>Retrieves the random stream reserved for a particle.</summary>
+    /// <param name="particle">The zero-based index of the particle.</param>
+    /// <returns>The particle&apos;s random source.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public IRandomSource Get(int particle)
     {

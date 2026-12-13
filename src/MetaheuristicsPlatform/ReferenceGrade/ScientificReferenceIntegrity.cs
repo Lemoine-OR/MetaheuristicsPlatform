@@ -46,6 +46,9 @@ public static class ScientificReferenceIntegrity
         return normalized;
     }
 
+    /// <summary>Derives a fingerprint from the scientific reference set.</summary>
+    /// <param name="references">The scientific references included in the fingerprint.</param>
+    /// <returns>The fingerprint of the reference set.</returns>
     public static string ComputeReferenceSetFingerprint(
         IEnumerable<LockedScientificReference> references)
     {

@@ -34,11 +34,17 @@ public sealed class AttributeFrequencyMemory<TAttribute>
     /// <summary>Number of entries currently represented by the component.</summary>
     public int Count => _frequency.Count;
 
+    /// <summary>Looks up the number of times a tabu attribute has been recorded.</summary>
+    /// <param name="attribute">The attribute tracked by the tabu memory.</param>
+    /// <returns>The stored occurrence count.</returns>
     public long GetFrequency(in TAttribute attribute) =>
         _frequency.TryGetValue(attribute, out long count)
             ? count
             : 0L;
 
+    /// <summary>Increments the occurrence count of a tabu attribute.</summary>
+    /// <param name="attribute">The attribute tracked by the tabu memory.</param>
+    /// <returns>The updated count for the recorded attribute.</returns>
     public long Record(in TAttribute attribute)
     {
         long next = checked(GetFrequency(in attribute) + 1L);
@@ -46,5 +52,6 @@ public sealed class AttributeFrequencyMemory<TAttribute>
         return next;
     }
 
+    /// <summary>Discards the stored observations and resets the memory.</summary>
     public void Clear() => _frequency.Clear();
 }

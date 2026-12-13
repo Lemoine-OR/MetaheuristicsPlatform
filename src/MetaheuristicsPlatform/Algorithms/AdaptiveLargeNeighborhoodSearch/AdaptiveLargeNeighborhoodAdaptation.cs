@@ -45,6 +45,12 @@ public static class AdaptiveLargeNeighborhoodAdaptation
         return weights.Count - 1;
     }
 
+    /// <summary>Combines the old operator weight with the mean reward over its uses.</summary>
+    /// <param name="currentWeight">The operator weight at the beginning of adaptation.</param>
+    /// <param name="accumulatedScore">The accumulated rewards for the operator during the adaptation window.</param>
+    /// <param name="usageCount">The number of operator uses during the adaptation window.</param>
+    /// <param name="reactionFactor">The weight assigned to the observed average reward.</param>
+    /// <returns>The weight for the next adaptation period.</returns>
     public static double UpdateWeight(
         double currentWeight,
         double accumulatedScore,
@@ -69,6 +75,13 @@ public static class AdaptiveLargeNeighborhoodAdaptation
                (reactionFactor * averageScore);
     }
 
+    /// <summary>Chooses a reward from the candidate outcome and novelty flags.</summary>
+    /// <param name="isNovel">Whether the candidate qualifies as a new solution.</param>
+    /// <param name="isNewGlobalBest">Whether the candidate improves the best known objective.</param>
+    /// <param name="improvesCurrent">Whether the candidate improves the incumbent objective.</param>
+    /// <param name="accepted">Whether the candidate was accepted.</param>
+    /// <param name="parameters">Settings supplied to the session.</param>
+    /// <returns>The reward credited to the selected operator pair.</returns>
     public static double DetermineReward(
         bool isNovel,
         bool isNewGlobalBest,

@@ -11,6 +11,7 @@ public sealed class EvaluationLatencyHistogramSnapshot
         Buckets = buckets;
     }
 
+    /// <summary>The observation counts indexed by latency bucket.</summary>
     public IReadOnlyList<long> Buckets { get; }
 
     /// <summary>Total number of observations recorded by the component.</summary>
@@ -29,6 +30,9 @@ public sealed class EvaluationLatencyHistogramSnapshot
         }
     }
 
+    /// <summary>Resolves the time boundary associated with a histogram bucket.</summary>
+    /// <param name="bucketIndex">The zero-based index of the latency bucket.</param>
+    /// <returns>The approximate upper bound for the bucket.</returns>
     public TimeSpan GetApproximateUpperBound(int bucketIndex)
     {
         if ((uint)bucketIndex >= (uint)Buckets.Count)

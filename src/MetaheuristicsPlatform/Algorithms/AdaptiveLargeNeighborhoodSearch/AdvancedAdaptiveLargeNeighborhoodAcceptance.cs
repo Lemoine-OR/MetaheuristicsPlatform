@@ -53,18 +53,27 @@ public sealed class TrajectoryAcceptanceLargeNeighborhoodAdapter :
 /// <summary>Convenience constructors for acceptance criteria studied in advanced ALNS.</summary>
 public static class AdvancedAdaptiveLargeNeighborhoodAcceptance
 {
+    /// <summary>Creates a policy that bounds deterioration relative to the incumbent.</summary>
+    /// <param name="threshold">The permitted deterioration relative to the incumbent objective.</param>
+    /// <returns>The threshold acceptance policy.</returns>
     public static ILargeNeighborhoodAcceptancePolicy Threshold(
         double threshold) =>
         new TrajectoryAcceptanceLargeNeighborhoodAdapter(
             new ThresholdAcceptancePolicy(
                 threshold));
 
+    /// <summary>Creates a policy that bounds deterioration relative to the record.</summary>
+    /// <param name="deviation">The permitted deterioration relative to the best recorded objective.</param>
+    /// <returns>The record-to-record acceptance policy.</returns>
     public static ILargeNeighborhoodAcceptancePolicy RecordToRecordTravel(
         double deviation) =>
         new TrajectoryAcceptanceLargeNeighborhoodAdapter(
             new RecordToRecordTravelAcceptancePolicy(
                 deviation));
 
+    /// <summary>Adapts a trajectory acceptance policy to large neighborhood search.</summary>
+    /// <param name="policy">The trajectory acceptance policy to adapt.</param>
+    /// <returns>The adapted policy.</returns>
     public static ILargeNeighborhoodAcceptancePolicy FromTrajectoryPolicy(
         ITrajectoryAcceptancePolicy policy) =>
         new TrajectoryAcceptanceLargeNeighborhoodAdapter(

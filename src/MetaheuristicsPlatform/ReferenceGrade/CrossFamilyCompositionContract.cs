@@ -56,8 +56,10 @@ public sealed class CrossFamilyCompositionContract
 
     /// <summary>Nodes recorded in the composition.</summary>
     public IReadOnlyList<ReferenceCompositionNode> Nodes { get; }
+    /// <summary>The declared dependencies among algorithm families.</summary>
     public IReadOnlyList<ReferenceCompositionEdge> Edges { get; }
 
+    /// <summary>Checks composition dependencies for cycles.</summary>
     public void ValidateAcyclic()
     {
         if (Nodes.Count == 0)

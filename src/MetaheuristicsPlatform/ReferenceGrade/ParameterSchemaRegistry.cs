@@ -15,6 +15,7 @@ public sealed record ReferenceParameterDescriptor(
     double? Minimum = null,
     double? Maximum = null)
 {
+    /// <summary>Checks the declared parameter metadata for consistency.</summary>
     public void Validate()
     {
         if (string.IsNullOrWhiteSpace(Name) ||
@@ -37,8 +38,12 @@ public sealed class ParameterSchemaRegistry
     private readonly Dictionary<string, IReadOnlyList<ReferenceParameterDescriptor>> _schemas =
         new(StringComparer.Ordinal);
 
+    /// <summary>The identifiers for which parameter schemas are registered.</summary>
     public IReadOnlyCollection<string> AlgorithmIds => _schemas.Keys;
 
+    /// <summary>Associates an algorithm identifier with its parameter descriptors.</summary>
+    /// <param name="algorithmId">The identifier associated with the algorithm.</param>
+    /// <param name="descriptors">The parameter descriptors registered for the algorithm.</param>
     public void Register(
         string algorithmId,
         IEnumerable<ReferenceParameterDescriptor> descriptors)
@@ -64,6 +69,9 @@ public sealed class ParameterSchemaRegistry
                 "A parameter schema is already registered for this stable algorithm ID.");
     }
 
+    /// <summary>Looks up the parameter schema associated with an algorithm identifier.</summary>
+    /// <param name="algorithmId">The identifier associated with the algorithm.</param>
+    /// <returns>The descriptors for the requested algorithm.</returns>
     public IReadOnlyList<ReferenceParameterDescriptor> Get(string algorithmId)
     {
         if (!_schemas.TryGetValue(algorithmId, out IReadOnlyList<ReferenceParameterDescriptor>? schema))

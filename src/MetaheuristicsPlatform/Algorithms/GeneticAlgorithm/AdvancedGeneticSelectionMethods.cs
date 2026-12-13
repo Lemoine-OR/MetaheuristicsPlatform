@@ -141,6 +141,7 @@ public sealed class ExponentialRankingGeneticParentSelectionMethod<TSolution> :
         Decay = decay;
     }
 
+    /// <summary>The decay factor applied across ranks when weighting parents.</summary>
     public double Decay { get; }
 
     /// <summary>Selects a parent from the current genetic population.</summary>

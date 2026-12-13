@@ -39,7 +39,9 @@ public sealed class BarabasiAlbertScaleFreeTopology : IPsoTopology
         IncludeSelf = includeSelf;
     }
 
+    /// <summary>The number of particles in the initial fully connected group.</summary>
     public int InitialCliqueSize { get; }
+    /// <summary>The number of preferential attachment edges added for each new node.</summary>
     public int EdgesPerNewNode { get; }
     /// <summary>Whether particles can appear in their own neighborhoods.</summary>
     public bool IncludeSelf { get; }

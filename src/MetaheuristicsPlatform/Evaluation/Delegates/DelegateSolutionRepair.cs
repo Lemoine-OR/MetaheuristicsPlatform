@@ -39,6 +39,10 @@ public sealed class DelegateSolutionRepair<TSolution> :
                 nameof(repair));
     }
 
+    /// <summary>Invokes the supplied repair callback.</summary>
+    /// <param name="solution">Solution passed to the operation.</param>
+    /// <param name="cancellationToken">Token the operation may observe for cancellation.</param>
+    /// <returns>Whether the callback reports a change.</returns>
     public bool Repair(
         ref TSolution solution,
         CancellationToken cancellationToken = default)

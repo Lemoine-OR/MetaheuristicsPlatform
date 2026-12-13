@@ -163,6 +163,11 @@ public interface IMultiobjectiveOptimizer<in TParameters>
 /// <summary>Compares objective vectors using their configured optimization directions.</summary>
 public static class ParetoDominance
 {
+    /// <summary>Compares objective vectors using the sense of each objective.</summary>
+    /// <param name="left">The first objective vector in the comparison.</param>
+    /// <param name="right">The second objective vector in the comparison.</param>
+    /// <param name="senses">The optimization direction of each objective coordinate.</param>
+    /// <returns>The Pareto dominance relationship.</returns>
     public static int Compare(
         ReadOnlySpan<double> left,
         ReadOnlySpan<double> right,

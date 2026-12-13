@@ -21,6 +21,9 @@ public sealed class NovelSelfAdaptiveHarmonySearchParameters : IMetaheuristicPar
     /// <summary>Pitch-adjustment bandwidth exposed for reporting.</summary>
     public double ReportedPitchAdjustmentBandwidth => FitnessStandardDeviationThreshold;
 
+    /// <summary>Resolves the dimension-dependent memory consideration rate.</summary>
+    /// <param name="dimension">The number of coordinates in each candidate.</param>
+    /// <returns>The rate used to consider harmony memory.</returns>
     public static double GetHarmonyMemoryConsiderationRate(int dimension)
     {
         if (dimension <= 0)

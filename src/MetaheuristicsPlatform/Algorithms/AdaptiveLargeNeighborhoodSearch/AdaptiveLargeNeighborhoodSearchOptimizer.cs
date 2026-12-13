@@ -8,6 +8,9 @@ using MetaheuristicsPlatform.Stopping;
 
 namespace MetaheuristicsPlatform.Algorithms.AdaptiveLargeNeighborhoodSearch;
 
+/// <summary>Runs adaptive large neighborhood search using selected destroy and repair operators.</summary>
+/// <typeparam name="TSolution">Solution representation used by the search.</typeparam>
+/// <typeparam name="TRemoved">Information removed during destruction and retained for repair.</typeparam>
 public sealed class AdaptiveLargeNeighborhoodSearchOptimizer<TSolution,TRemoved> :
     IMetaheuristic<TSolution,AdaptiveLargeNeighborhoodSearchParameters>
 {

@@ -59,12 +59,14 @@ public sealed class ShadeSuccessHistoryMemory
     /// <summary>Number of entries the storage can hold.</summary>
     public int Capacity { get; }
 
+    /// <summary>The circular memory slot selected for the next history update.</summary>
     public int Position { get; private set; }
 
     /// <summary>Differential weights stored for the current targets.</summary>
     public ReadOnlySpan<double> DifferentialWeights =>
         _differentialWeights;
 
+    /// <summary>A read-only view of the stored crossover history.</summary>
     public ReadOnlySpan<double> CrossoverProbabilities =>
         _crossoverProbabilities;
 
@@ -90,6 +92,9 @@ public sealed class ShadeSuccessHistoryMemory
         return _crossoverProbabilities[index];
     }
 
+    /// <summary>Stores the successful-parameter means in history and advances the write position.</summary>
+    /// <param name="weightedArithmeticMeanCr">The weighted arithmetic mean of successful crossover probabilities.</param>
+    /// <param name="weightedLehmerMeanF">The weighted Lehmer mean of successful differential weights.</param>
     public void Update(
         double weightedArithmeticMeanCr,
         double weightedLehmerMeanF)

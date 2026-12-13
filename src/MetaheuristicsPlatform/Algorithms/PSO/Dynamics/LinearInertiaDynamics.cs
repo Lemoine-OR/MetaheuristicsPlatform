@@ -42,7 +42,9 @@ public sealed class LinearInertiaDynamics :
             transitionIterations;
     }
 
+    /// <summary>The inertia weight at the beginning of the linear schedule.</summary>
     public double InitialWeight { get; }
+    /// <summary>The inertia weight at the end of the linear schedule.</summary>
     public double FinalWeight { get; }
     /// <summary>Number of iterations available for the parameter transition.</summary>
     public long TransitionIterations { get; }

@@ -518,6 +518,11 @@ public static class MetaheuristicFactory
             .OrderBy(static id => id, StringComparer.Ordinal)
             .ToArray();
 
+    /// <summary>Associates an algorithm identifier with a factory and honors the replacement flag.</summary>
+    /// <typeparam name="TAlgorithm">The type produced by the registered factory.</typeparam>
+    /// <param name="id">Stable identifier to look up.</param>
+    /// <param name="factory">The function invoked to create an algorithm instance.</param>
+    /// <param name="replace">Whether an existing factory registration may be replaced.</param>
     public static void Register<TAlgorithm>(
         string id,
         Func<TAlgorithm> factory,
@@ -549,6 +554,10 @@ public static class MetaheuristicFactory
         }
     }
 
+    /// <summary>Instantiates the optimizer associated with the catalog identifier.</summary>
+    /// <typeparam name="TAlgorithm">The type produced by the registered factory.</typeparam>
+    /// <param name="id">Stable identifier to look up.</param>
+    /// <returns>The instance produced by the registered factory.</returns>
     public static TAlgorithm Create<TAlgorithm>(
         string id)
         where TAlgorithm : class

@@ -21,8 +21,11 @@ public sealed class ClercKennedyConstrictionDynamics :
                 kappa);
     }
 
+    /// <summary>The sum of the cognitive and social acceleration coefficients.</summary>
     public double Phi { get; }
+    /// <summary>The scaling factor used in the constriction equation.</summary>
     public double Kappa { get; }
+    /// <summary>The resulting multiplier for the constricted velocity update.</summary>
     public double Chi { get; }
 
     /// <summary>Gets the component identifier reported as <c>clerc-kennedy-constriction</c>.</summary>

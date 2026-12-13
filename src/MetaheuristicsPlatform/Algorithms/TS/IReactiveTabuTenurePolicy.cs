@@ -12,8 +12,12 @@ public interface IReactiveTabuTenurePolicy
     /// <summary>Number of previously visited configurations detected by the policy.</summary>
     long RepetitionsObserved { get; }
 
+    /// <summary>Processes the current trajectory observation under the reactive policy.</summary>
+    /// <param name="context">Search state used by this operation.</param>
+    /// <returns>The tenure and any diversification request.</returns>
     ReactiveTabuReaction Observe(
         in ReactiveTabuTenureContext context);
 
+    /// <summary>Informs the tenure policy that diversification has been acknowledged.</summary>
     void AcknowledgeDiversification();
 }

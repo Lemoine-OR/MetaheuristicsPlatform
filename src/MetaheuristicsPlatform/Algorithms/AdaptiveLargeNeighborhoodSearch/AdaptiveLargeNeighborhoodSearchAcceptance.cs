@@ -25,9 +25,14 @@ public sealed class GeometricSimulatedAnnealingLargeNeighborhoodAcceptancePolicy
         CoolingRate = coolingRate;
     }
 
+    /// <summary>The temperature before applying geometric decay.</summary>
     public double InitialTemperature { get; }
+    /// <summary>The multiplier applied for each cooling step.</summary>
     public double CoolingRate { get; }
 
+    /// <summary>Applies geometric cooling to the initial temperature.</summary>
+    /// <param name="iteration">Search iteration at which this operation is invoked.</param>
+    /// <returns>The temperature for the specified iteration.</returns>
     public double GetTemperature(int iteration)
     {
         if (iteration <= 0)

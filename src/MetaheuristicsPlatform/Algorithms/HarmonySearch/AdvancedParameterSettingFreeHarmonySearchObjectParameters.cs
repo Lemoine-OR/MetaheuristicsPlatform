@@ -77,6 +77,11 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectParameters :
         }
     }
 
+    /// <summary>Resolves the object-based memory consideration rate from rehearsal loss and dimension.</summary>
+    /// <param name="lossMean">The aggregate rehearsal loss supplied to the rate formula.</param>
+    /// <param name="lossStart">The reference loss at the start of rehearsal.</param>
+    /// <param name="dimension">The number of coordinates in each candidate.</param>
+    /// <returns>The rate used to consider harmony memory.</returns>
     public double GetObjectHarmonyMemoryConsiderationRate(
         double lossMean,
         double lossStart,
@@ -122,6 +127,10 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectParameters :
             (0.5 * Sigmoid(argument));
     }
 
+    /// <summary>Resolves the pitch adjustment rate from the memory consideration rate and dimension.</summary>
+    /// <param name="harmonyMemoryConsiderationRate">The current probability of using harmony memory.</param>
+    /// <param name="dimension">The number of coordinates in each candidate.</param>
+    /// <returns>The rate used for pitch adjustment.</returns>
     public static double GetPitchAdjustmentRate(
         double harmonyMemoryConsiderationRate,
         int dimension)

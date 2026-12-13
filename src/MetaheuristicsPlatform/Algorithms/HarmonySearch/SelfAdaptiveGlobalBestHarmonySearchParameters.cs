@@ -9,11 +9,17 @@ namespace MetaheuristicsPlatform.Algorithms.HarmonySearch;
 public sealed class SelfAdaptiveGlobalBestHarmonySearchParameters :
     IMetaheuristicParameters
 {
+    /// <summary>The lower bound for the sampled memory consideration rate.</summary>
     public const double HarmonyMemoryConsiderationRateMinimum = 0.9;
+    /// <summary>The upper bound for the sampled memory consideration rate.</summary>
     public const double HarmonyMemoryConsiderationRateMaximum = 1.0;
+    /// <summary>The lower bound for the sampled pitch adjustment rate.</summary>
     public const double PitchAdjustmentRateMinimum = 0.0;
+    /// <summary>The upper bound for the sampled pitch adjustment rate.</summary>
     public const double PitchAdjustmentRateMaximum = 1.0;
+    /// <summary>The standard deviation used to sample the memory consideration rate.</summary>
     public const double HarmonyMemoryConsiderationRateStandardDeviation = 0.01;
+    /// <summary>The standard deviation used to sample the pitch adjustment rate.</summary>
     public const double PitchAdjustmentRateStandardDeviation = 0.05;
 
     /// <summary>Gets Harmony Memory Size (HMS).</summary>

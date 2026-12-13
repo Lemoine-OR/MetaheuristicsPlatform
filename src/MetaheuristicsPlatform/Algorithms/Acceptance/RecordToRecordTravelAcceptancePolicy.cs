@@ -19,6 +19,7 @@ public sealed class RecordToRecordTravelAcceptancePolicy : ITrajectoryAcceptance
         Deviation = deviation;
     }
 
+    /// <summary>The allowed deterioration from the best recorded objective.</summary>
     public double Deviation { get; }
 
     /// <summary>Decides whether to retain the proposed transition.</summary>

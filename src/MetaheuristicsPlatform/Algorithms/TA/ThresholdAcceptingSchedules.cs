@@ -52,6 +52,7 @@ public sealed class LinearThresholdSchedule :
             decrement;
     }
 
+    /// <summary>The amount subtracted from the acceptance threshold per cooling step.</summary>
     public double Decrement { get; }
 
     /// <summary>Proposes the acceptance threshold for the next search stage.</summary>
@@ -89,6 +90,7 @@ public sealed class GeometricThresholdSchedule :
             alpha;
     }
 
+    /// <summary>The factor that multiplies the threshold at each cooling step.</summary>
     public double Alpha { get; }
 
     /// <summary>Proposes the acceptance threshold for the next search stage.</summary>

@@ -13,6 +13,7 @@ public readonly record struct IteratedGreedyAcceptanceContext(
     double CandidateObjective,
     double BestObjective)
 {
+    /// <summary>The signed change in objective expressed as deterioration in the optimization direction.</summary>
     public double Degradation =>
         TrajectoryObjectiveComparison.ComputeDegradation(
             Sense,

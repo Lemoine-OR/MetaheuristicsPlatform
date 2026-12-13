@@ -29,6 +29,7 @@ public sealed class HuangStatisticalCoolingSchedule :
         Lambda = lambda;
     }
 
+    /// <summary>The cooling parameter scaling the effect of observed objective variation.</summary>
     public double Lambda { get; }
 
     /// <summary>Gets the stable identifier of the cooling schedule.</summary>

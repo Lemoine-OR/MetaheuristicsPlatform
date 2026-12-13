@@ -61,6 +61,7 @@ public sealed class LShadeParameterAdaptationPolicy :
     /// <summary>Scale of the configured sampling distribution.</summary>
     public double DistributionScale { get; }
 
+    /// <summary>The success-history memory used to sample control parameters.</summary>
     public LShadeSuccessHistoryMemory Memory =>
         _memory;
 

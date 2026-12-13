@@ -27,6 +27,7 @@ public readonly struct TabuAspirationContext
 
     /// <summary>Iteration index recorded at the checkpoint.</summary>
     public long Iteration { get; }
+    /// <summary>The evaluation counter associated with the candidate move.</summary>
     public long EvaluationIndex { get; }
     /// <summary>Objective of the current search state.</summary>
     public double CurrentObjective { get; }

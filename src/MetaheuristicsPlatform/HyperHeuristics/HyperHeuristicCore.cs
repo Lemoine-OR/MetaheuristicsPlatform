@@ -7,6 +7,8 @@ namespace MetaheuristicsPlatform.HyperHeuristics;
 /// <summary>Represents a domain-owned solution used by the hyper-heuristic.</summary>
 public interface IHyperHeuristicSolution
 {
+    /// <summary>Copies the solution for independent use by the search.</summary>
+    /// <returns>The copied solution.</returns>
     IHyperHeuristicSolution Clone();
 }
 
@@ -16,6 +18,9 @@ public interface ILowLevelHeuristic
     /// <summary>Identifier exposed by the component for lookup and reporting.</summary>
     string Id { get; }
 
+    /// <summary>Applies this low-level heuristic to the supplied solution.</summary>
+    /// <param name="solution">Solution passed to the operation.</param>
+    /// <param name="random">Run-owned random source available to the operation.</param>
     void Apply(
         IHyperHeuristicSolution solution,
         IRandomSource random);
@@ -27,6 +32,7 @@ public interface IHyperHeuristicDomain
     /// <summary>Direction in which objective values are compared.</summary>
     OptimizationSense Sense { get; }
 
+    /// <summary>The low-level heuristic operators offered by the domain.</summary>
     IReadOnlyList<ILowLevelHeuristic> Heuristics { get; }
 
     /// <summary>Creates the domain&apos;s initial candidate.</summary>
@@ -41,6 +47,9 @@ public interface IHyperHeuristicDomain
     double Evaluate(
         IHyperHeuristicSolution solution);
 
+    /// <summary>Extracts the domain&apos;s description of the supplied solution.</summary>
+    /// <param name="solution">Solution passed to the operation.</param>
+    /// <returns>The description used by the hyper-heuristic.</returns>
     double[] Describe(
         IHyperHeuristicSolution solution);
 }
@@ -75,8 +84,11 @@ public sealed class HyperHeuristicOptimizationResult
         Seed = seed;
     }
 
+    /// <summary>The best solution retained by the hyper-heuristic.</summary>
     public IHyperHeuristicSolution BestSolution { get; }
+    /// <summary>The objective of the best point retained by the run.</summary>
     public double BestObjective { get; }
+    /// <summary>The recorded sequence of heuristic identifiers.</summary>
     public IReadOnlyList<string> HeuristicTrace { get; }
     /// <summary>Number of objective evaluations recorded by the run.</summary>
     public int Evaluations { get; }

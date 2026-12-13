@@ -65,6 +65,7 @@ public sealed class LShadeSuccessHistoryMemory
     /// <summary>Number of entries the storage can hold.</summary>
     public int Capacity { get; }
 
+    /// <summary>The circular memory slot selected for the next history update.</summary>
     public int Position { get; private set; }
 
     /// <summary>Differential weights stored for the current targets.</summary>
@@ -82,6 +83,9 @@ public sealed class LShadeSuccessHistoryMemory
         return _differentialWeights[index];
     }
 
+    /// <summary>Checks whether a memory slot uses terminal crossover handling.</summary>
+    /// <param name="index">Index of the entry to read.</param>
+    /// <returns>Whether the slot is terminal.</returns>
     public bool IsCrossoverTerminal(
         int index)
     {
@@ -103,6 +107,7 @@ public sealed class LShadeSuccessHistoryMemory
             : _crossoverProbabilities[index];
     }
 
+    /// <summary>Marks the current crossover memory slot as terminal and advances the write position.</summary>
     public void UpdateTerminalCrossover()
     {
         _terminalCrossover[Position] =
@@ -111,6 +116,9 @@ public sealed class LShadeSuccessHistoryMemory
         Advance();
     }
 
+    /// <summary>Stores the successful-parameter means in history and advances the write position.</summary>
+    /// <param name="weightedLehmerMeanCr">The weighted Lehmer mean of successful crossover probabilities.</param>
+    /// <param name="weightedLehmerMeanF">The weighted Lehmer mean of successful differential weights.</param>
     public void Update(
         double weightedLehmerMeanCr,
         double weightedLehmerMeanF)

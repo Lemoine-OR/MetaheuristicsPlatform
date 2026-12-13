@@ -33,6 +33,7 @@ public sealed class CanonicalBestInfluencePolicy : IPsoInfluencePolicy
         SocialCoefficient = socialCoefficient;
     }
 
+    /// <summary>The weight of a particle&apos;s attraction to its own best position.</summary>
     public double CognitiveCoefficient { get; }
     /// <summary>Weight applied to the social contribution in a particle&apos;s update.</summary>
     public double SocialCoefficient { get; }

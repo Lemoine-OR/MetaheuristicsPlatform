@@ -92,6 +92,9 @@ public sealed class DifferentialEvolutionParameters :
         EvaluationExecution.Validate();
     }
 
+    /// <summary>Identifies the population required to supply a target and the strategy&apos;s distinct donors.</summary>
+    /// <param name="strategy">The donor strategy for differential mutation.</param>
+    /// <returns>The minimum feasible population size.</returns>
     public static int MinimumPopulationSizeFor(
         DeMutationStrategy strategy) =>
         strategy switch

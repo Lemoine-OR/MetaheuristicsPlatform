@@ -14,8 +14,12 @@ public sealed class StandardPso2007Parameters : IMetaheuristicParameters
     public int MaximumIterations { get; init; } = 1000; // Expose the iteration budget used by the search loop.
     /// <summary>Multiplier applied to the particle's previous velocity.</summary>
     public double InertiaWeight { get; init; } = 1.0 / (2.0 * Math.Log(2.0));
+    /// <summary>The acceleration constant used for the attraction terms in Standard PSO 2007.</summary>
     public double AccelerationCoefficient { get; init; } = 0.5 + Math.Log(2.0);
 
+    /// <summary>Resolves the swarm size for the representation dimension.</summary>
+    /// <param name="dimension">The number of coordinates in each candidate.</param>
+    /// <returns>The configured or default particle count.</returns>
     public int ResolveSwarmSize(int dimension) =>
         SwarmSize ?? (10 + (int)Math.Floor(2.0 * Math.Sqrt(dimension)));
 

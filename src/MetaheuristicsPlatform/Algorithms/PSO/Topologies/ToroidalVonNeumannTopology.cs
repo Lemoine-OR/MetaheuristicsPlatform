@@ -34,7 +34,9 @@ public sealed class ToroidalVonNeumannTopology : IPsoTopology
         IncludeSelf = includeSelf;
     }
 
+    /// <summary>The explicit row count for arranging particles on a toroidal grid, if supplied.</summary>
     public int? Rows { get; }
+    /// <summary>The explicit column count for arranging particles on a toroidal grid, if supplied.</summary>
     public int? Columns { get; }
     /// <summary>Whether particles can appear in their own neighborhoods.</summary>
     public bool IncludeSelf { get; }

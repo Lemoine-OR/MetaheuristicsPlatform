@@ -85,6 +85,8 @@ public sealed class GraspPathRelinkingParameters : IMetaheuristicParameters
     /// <remarks>The property initializer supplies <c>0.2</c>.</remarks>
     public double EvolutionaryPathRelinkingAlpha { get; set; } = 0.2;
 
+    /// <summary>Projects the settings onto the ordinary path-relinking phase.</summary>
+    /// <returns>The execution options for that phase.</returns>
     public PathRelinkingExecutionOptions CreatePathRelinkingExecutionOptions() =>
         new(
             PathDirection,
@@ -92,6 +94,8 @@ public sealed class GraspPathRelinkingParameters : IMetaheuristicParameters
             PathFraction,
             PathRelinkingAlpha);
 
+    /// <summary>Projects the settings onto the evolutionary path-relinking phase.</summary>
+    /// <returns>The execution options for that phase.</returns>
     public PathRelinkingExecutionOptions CreateEvolutionaryPathRelinkingExecutionOptions() =>
         new(
             EvolutionaryPathDirection,

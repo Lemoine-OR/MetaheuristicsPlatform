@@ -7,6 +7,12 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Execution;
 /// </summary>
 public static class PsoRangeExecutor
 {
+    /// <summary>Runs the iteration operation for each particle using the selected execution policy.</summary>
+    /// <param name="particleCount">The number of particles in the swarm.</param>
+    /// <param name="dimension">The number of coordinates in each candidate.</param>
+    /// <param name="options">The execution options that govern range dispatch.</param>
+    /// <param name="action">The operation to invoke for each index in the range.</param>
+    /// <param name="cancellationToken">Token the operation may observe for cancellation.</param>
     public static void ForParticles(
         int particleCount,
         int dimension,

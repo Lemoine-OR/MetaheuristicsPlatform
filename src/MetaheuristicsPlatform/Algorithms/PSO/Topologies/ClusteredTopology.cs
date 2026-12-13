@@ -38,7 +38,9 @@ public sealed class ClusteredTopology : IPsoTopology
         IncludeSelf = includeSelf;
     }
 
+    /// <summary>The number of groups into which particles are partitioned.</summary>
     public int ClusterCount { get; }
+    /// <summary>The number of gateway connections configured between neighboring clusters.</summary>
     public int GatewaysPerAdjacentPair { get; }
     /// <summary>Whether particles can appear in their own neighborhoods.</summary>
     public bool IncludeSelf { get; }

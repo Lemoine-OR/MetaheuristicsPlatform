@@ -16,6 +16,7 @@ public sealed class GreedyAcceptancePolicy :
         AcceptEqual = acceptEqual;
     }
 
+    /// <summary>Whether greedy acceptance admits candidates with an equal objective.</summary>
     public bool AcceptEqual { get; }
 
     /// <summary>Decides whether to retain the proposed transition.</summary>

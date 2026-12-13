@@ -24,6 +24,7 @@ public sealed class RingTopology : IPsoTopology
         IncludeSelf = includeSelf;
     }
 
+    /// <summary>The number of neighbors reached in each direction along the ring.</summary>
     public int Radius { get; }
     /// <summary>Whether particles can appear in their own neighborhoods.</summary>
     public bool IncludeSelf { get; }

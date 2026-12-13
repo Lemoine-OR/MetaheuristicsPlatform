@@ -3,6 +3,10 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.ComprehensiveLearning;
 /// <summary>Provides the learning schedule used to configure comprehensive-learning particle updates.</summary>
 public static class ComprehensiveLearningPsoSchedule
 {
+    /// <summary>Computes an index-dependent probability of learning from another particle.</summary>
+    /// <param name="particleIndex">The zero-based index of the particle.</param>
+    /// <param name="swarmSize">The number of particles in the swarm.</param>
+    /// <returns>The probability used during exemplar selection.</returns>
     public static double LearningProbability(int particleIndex, int swarmSize)
     {
         if (swarmSize <= 1) throw new ArgumentOutOfRangeException(nameof(swarmSize));
@@ -18,6 +22,12 @@ public static class ComprehensiveLearningPsoSchedule
             (Math.Exp(10.0) - 1.0);
     }
 
+    /// <summary>Computes the scheduled inertia at the current progress.</summary>
+    /// <param name="completedIterations">The number of iterations completed before this update.</param>
+    /// <param name="maximumIterations">The configured iteration budget.</param>
+    /// <param name="initialWeight">The inertia weight at the beginning of the schedule.</param>
+    /// <param name="finalWeight">The inertia weight at the end of the schedule.</param>
+    /// <returns>The inertia multiplier for the particle update.</returns>
     public static double InertiaWeight(
         int completedIterations,
         int maximumIterations,

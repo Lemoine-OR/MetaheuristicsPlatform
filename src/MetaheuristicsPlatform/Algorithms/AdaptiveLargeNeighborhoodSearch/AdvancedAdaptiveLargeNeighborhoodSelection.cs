@@ -220,8 +220,10 @@ public sealed class AlphaUcbOperatorPairSelectionStrategy :
     public string Id =>
         "alns.advanced.selection.alpha-ucb-hendel-2022";
 
+    /// <summary>The coefficient scaling the exploration bonus.</summary>
     public double Alpha { get; }
 
+    /// <summary>The average reward assigned before an operator pair has observations.</summary>
     public double InitialAverageReward { get; }
 
     /// <summary>Creates a run-local session for adaptive destroy and repair selection.</summary>

@@ -14,6 +14,13 @@ namespace MetaheuristicsPlatform.Trajectory;
 /// </remarks>
 public static class TrajectoryStepEvaluationAccounting
 {
+    /// <summary>Registers an evaluated step and its objective with the run accounting.</summary>
+    /// <typeparam name="TSolution">Solution representation used by the search.</typeparam>
+    /// <param name="context">Search state used by this operation.</param>
+    /// <param name="solutionCloner">The policy for copying candidate solutions.</param>
+    /// <param name="currentSolution">The incumbent solution before applying the candidate step.</param>
+    /// <param name="step">The trajectory step being registered.</param>
+    /// <returns>The evaluation index associated with this step.</returns>
     public static long RegisterVisitedStep<TSolution>(
         OptimizationContext<TSolution> context,
         ISolutionCloner<TSolution> solutionCloner,

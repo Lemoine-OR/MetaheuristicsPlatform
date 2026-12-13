@@ -106,14 +106,19 @@ public sealed class JdeParameterAdaptationPolicy :
     public DeParameterAdaptationKind Kind =>
         DeParameterAdaptationKind.SelfAdaptive;
 
+    /// <summary>The lower endpoint used when resampling the differential weight.</summary>
     public double DifferentialWeightLowerBound { get; }
 
+    /// <summary>The width of the interval used to resample the differential weight.</summary>
     public double DifferentialWeightRange { get; }
 
+    /// <summary>The probability of resampling a target&apos;s differential weight.</summary>
     public double DifferentialWeightAdaptationProbability { get; }
 
+    /// <summary>The probability of resampling a target&apos;s crossover probability.</summary>
     public double CrossoverAdaptationProbability { get; }
 
+    /// <summary>The differential weight and crossover probability used before per-target adaptation.</summary>
     public DeControlParameters InitialParameters =>
         _initialParameters;
 

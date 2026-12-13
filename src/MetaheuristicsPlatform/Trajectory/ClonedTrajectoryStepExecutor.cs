@@ -80,6 +80,16 @@ public sealed class ClonedTrajectoryStepExecutor<
             deltaEvaluator;
     }
 
+    /// <summary>Evaluates a proposed trajectory move and applies the configured acceptance logic.</summary>
+    /// <param name="solution">Solution passed to the operation.</param>
+    /// <param name="currentObjective">The objective already recorded for the incumbent.</param>
+    /// <param name="bestObjective">The best objective recorded so far.</param>
+    /// <param name="move">Move proposed for the solution.</param>
+    /// <param name="iteration">Search iteration at which this operation is invoked.</param>
+    /// <param name="sense">Direction in which objective values are compared.</param>
+    /// <param name="random">Run-owned random source available to the operation.</param>
+    /// <param name="cancellationToken">Token the operation may observe for cancellation.</param>
+    /// <returns>The decision and objective information for the proposed move.</returns>
     public TrajectoryStepResult Execute(
         ref TSolution solution,
         double currentObjective,

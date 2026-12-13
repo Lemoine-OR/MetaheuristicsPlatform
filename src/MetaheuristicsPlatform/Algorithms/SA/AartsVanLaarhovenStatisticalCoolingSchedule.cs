@@ -27,6 +27,7 @@ public sealed class AartsVanLaarhovenStatisticalCoolingSchedule :
         Delta = delta;
     }
 
+    /// <summary>The statistical-distance parameter controlling the cooling step.</summary>
     public double Delta { get; }
 
     /// <summary>Gets the stable identifier of the cooling schedule.</summary>

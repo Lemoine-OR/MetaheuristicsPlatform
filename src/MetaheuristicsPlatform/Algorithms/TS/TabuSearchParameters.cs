@@ -42,6 +42,7 @@ public sealed class TabuSearchParameters : IMetaheuristicParameters
     /// <remarks>The property initializer supplies <c>10</c>.</remarks>
     public int RandomTenureMaximum { get; init; } = 10;
 
+    /// <summary>An optional override for the standard tabu tenure policy.</summary>
     public ITabuTenurePolicy? CustomTenurePolicy { get; init; }
 
     /// <summary>Selects the default aspiration policy when a custom one is absent.</summary>
@@ -89,6 +90,8 @@ public sealed class TabuSearchParameters : IMetaheuristicParameters
         }
     }
 
+    /// <summary>Resolves the policy used to determine how long a tabu registration lasts.</summary>
+    /// <returns>The tenure policy for the search.</returns>
     public ITabuTenurePolicy CreateTenurePolicy() =>
         CustomTenurePolicy ??
         (TenurePolicyKind switch
@@ -102,6 +105,8 @@ public sealed class TabuSearchParameters : IMetaheuristicParameters
             _ => throw new ArgumentOutOfRangeException(nameof(TenurePolicyKind))
         });
 
+    /// <summary>Resolves the condition under which a tabu move can be admitted.</summary>
+    /// <returns>The aspiration criterion for the search.</returns>
     public ITabuAspirationCriterion CreateAspirationCriterion() =>
         CustomAspirationCriterion ??
         (AspirationCriterionKind switch

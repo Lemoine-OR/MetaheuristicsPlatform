@@ -87,6 +87,7 @@ public sealed class JadeParameterAdaptationPolicy :
     /// <summary>Mean crossover probability recorded for the current population or memory.</summary>
     public double MeanCrossoverProbability { get; private set; }
 
+    /// <summary>The fraction of the learned value incorporated at each adaptation.</summary>
     public double AdaptationRate { get; }
 
     /// <summary>Scale of the configured sampling distribution.</summary>

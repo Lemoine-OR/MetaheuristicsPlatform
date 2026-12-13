@@ -21,6 +21,7 @@ public sealed record ReproducibilityManifest(
     string ProvenanceFingerprint,
     string RuntimeId)
 {
+    /// <summary>Checks that the reproducibility manifest contains consistent run metadata.</summary>
     public void Validate()
     {
         Require(AlgorithmId, nameof(AlgorithmId));
@@ -31,6 +32,8 @@ public sealed record ReproducibilityManifest(
         Require(RuntimeId, nameof(RuntimeId));
     }
 
+    /// <summary>Derives a fingerprint from the manifest&apos;s canonical representation.</summary>
+    /// <returns>The fingerprint of the reproducibility manifest.</returns>
     public string CanonicalFingerprint()
     {
         Validate();

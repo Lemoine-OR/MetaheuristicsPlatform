@@ -28,6 +28,10 @@ public sealed class ConfigurationRepetitionMemory
     /// <summary>Number of entries currently represented by the component.</summary>
     public int Count => _entries.Count;
 
+    /// <summary>Records the iteration of a configuration signature and compares it with its previous occurrence.</summary>
+    /// <param name="signature">The identity of the observed configuration.</param>
+    /// <param name="iteration">Search iteration at which this operation is invoked.</param>
+    /// <returns>The repetition flag and cycle length.</returns>
     public TabuSearchRepetitionObservation Observe(
         ulong signature,
         long iteration)
@@ -65,6 +69,7 @@ public sealed class ConfigurationRepetitionMemory
             visitCount: 1);
     }
 
+    /// <summary>Discards the stored observations and resets the memory.</summary>
     public void Clear() => _entries.Clear();
 
     private readonly struct Entry

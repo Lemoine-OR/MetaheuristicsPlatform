@@ -125,6 +125,7 @@ public sealed class UniformGeneticCrossoverMethod<T> :
         ExchangeProbability = exchangeProbability;
     }
 
+    /// <summary>The probability of exchanging a gene at an eligible position.</summary>
     public double ExchangeProbability { get; }
 
     /// <summary>Combines two parent representations using the configured crossover.</summary>

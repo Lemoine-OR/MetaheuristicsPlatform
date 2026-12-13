@@ -25,6 +25,7 @@ public readonly struct ReactiveTabuTenureContext
 
     /// <summary>Iteration index recorded at the checkpoint.</summary>
     public long Iteration { get; }
+    /// <summary>The configuration repetition observed at this update.</summary>
     public TabuSearchRepetitionObservation Repetition { get; }
     /// <summary>Objective of the current search state.</summary>
     public double CurrentObjective { get; }

@@ -26,6 +26,7 @@ public sealed class RandomConnectedTopology : IPsoTopology
         IncludeSelf = includeSelf;
     }
 
+    /// <summary>The probability of adding a supplementary edge to the connected graph.</summary>
     public double ExtraEdgeProbability { get; }
     /// <summary>Whether particles can appear in their own neighborhoods.</summary>
     public bool IncludeSelf { get; }

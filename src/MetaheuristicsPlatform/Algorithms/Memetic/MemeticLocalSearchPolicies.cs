@@ -183,6 +183,7 @@ public sealed class TopFractionMemeticLocalSearchPolicy :
         Fraction = fraction;
     }
 
+    /// <summary>The fraction of the ranked population selected for local search.</summary>
     public double Fraction { get; }
 
     /// <summary>Identifier exposed by the component for lookup and reporting.</summary>

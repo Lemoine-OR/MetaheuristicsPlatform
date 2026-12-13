@@ -98,6 +98,7 @@ public sealed class StagnationEscalatingIteratedGreedyDestructionSizePolicy :
     public int MaximumDestructionSize { get; }
     /// <summary>Number of non-improving steps considered by the stagnation rule.</summary>
     public int StagnationWindow { get; }
+    /// <summary>The amount added to the destruction size during escalation.</summary>
     public int Increment { get; }
 
     /// <summary>Selects the number of components to remove at the current search step.</summary>
@@ -125,6 +126,14 @@ public sealed class StagnationEscalatingIteratedGreedyDestructionSizePolicy :
     }
 }
 
+/// <summary>Improves the partial candidate after destruction and before reconstruction.</summary>
+/// <typeparam name="TSolution">Solution representation used by the search.</typeparam>
+/// <typeparam name="TRemoved">Information removed during destruction and retained for repair.</typeparam>
+/// <param name="partialSolution">The candidate modified during destruction, improvement, or reconstruction.</param>
+/// <param name="removedComponents">The removed information available to the reconstruction phase.</param>
+/// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
+/// <param name="random">Run-owned random source available to the operation.</param>
+/// <param name="cancellationToken">Token the operation may observe for cancellation.</param>
 public delegate void IteratedGreedyPartialSolutionImprovementDelegate<TSolution,TRemoved>(
     ref TSolution partialSolution,
     in TRemoved removedComponents,

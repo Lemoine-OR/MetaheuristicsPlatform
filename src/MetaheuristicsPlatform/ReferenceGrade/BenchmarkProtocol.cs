@@ -15,6 +15,7 @@ public sealed record BenchmarkProtocol(
     int MeasuredRuns,
     TimeSpan PerRunTimeout)
 {
+    /// <summary>Checks that the benchmark protocol specifies a valid experimental design.</summary>
     public void Validate()
     {
         if (string.IsNullOrWhiteSpace(ProtocolId) ||
@@ -45,6 +46,7 @@ public sealed record BenchmarkMetric(
     double Value,
     string Unit)
 {
+    /// <summary>Checks the benchmark metric definition for consistency.</summary>
     public void Validate()
     {
         if (string.IsNullOrWhiteSpace(Name) ||
@@ -70,6 +72,7 @@ public sealed record BenchmarkResultEnvelope(
     IReadOnlyList<BenchmarkMetric> Metrics,
     string ReproducibilityFingerprint)
 {
+    /// <summary>Checks the result envelope and its benchmark metadata for consistency.</summary>
     public void Validate()
     {
         if (string.IsNullOrWhiteSpace(ProtocolId) ||

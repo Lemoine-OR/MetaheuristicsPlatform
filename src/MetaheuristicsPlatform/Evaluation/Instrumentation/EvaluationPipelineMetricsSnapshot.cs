@@ -18,6 +18,7 @@ public readonly record struct EvaluationPipelineMetricsSnapshot(
     long FeedbackTicks,
     long TotalTicks)
 {
+    /// <summary>The fraction of cache lookups that found a stored evaluation.</summary>
     public double CacheHitRatio =>
         CacheHitCount + CacheMissCount == 0
             ? 0.0
@@ -28,6 +29,7 @@ public readonly record struct EvaluationPipelineMetricsSnapshot(
     public TimeSpan TotalTime =>
         FromStopwatchTicks(TotalTicks);
 
+    /// <summary>The cumulative time spent decoding candidates.</summary>
     public TimeSpan DecodeTime =>
         FromStopwatchTicks(DecodeTicks);
 
@@ -35,12 +37,15 @@ public readonly record struct EvaluationPipelineMetricsSnapshot(
     public TimeSpan RepairTime =>
         FromStopwatchTicks(RepairTicks);
 
+    /// <summary>The cumulative time spent applying candidate improvements.</summary>
     public TimeSpan ImproveTime =>
         FromStopwatchTicks(ImproveTicks);
 
+    /// <summary>The cumulative time spent evaluating the objective.</summary>
     public TimeSpan EvaluateTime =>
         FromStopwatchTicks(EvaluateTicks);
 
+    /// <summary>The cumulative time spent retrieving or computing evaluation feedback.</summary>
     public TimeSpan FeedbackTime =>
         FromStopwatchTicks(FeedbackTicks);
 

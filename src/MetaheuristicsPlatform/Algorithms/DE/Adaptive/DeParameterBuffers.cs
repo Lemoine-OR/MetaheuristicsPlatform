@@ -63,6 +63,9 @@ public sealed class DeParameterBuffers
     public Span<double> TrialCrossoverProbabilities =>
         _trialCr;
 
+    /// <summary>Reads the control parameters currently associated with a parent.</summary>
+    /// <param name="target">The zero-based target index in the population.</param>
+    /// <returns>The parent&apos;s differential weight and crossover probability.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public DeControlParameters GetParent(int target)
     {
@@ -73,6 +76,9 @@ public sealed class DeParameterBuffers
             _parentCr[target]);
     }
 
+    /// <summary>Reads the control parameters currently associated with a trial.</summary>
+    /// <param name="target">The zero-based target index in the population.</param>
+    /// <returns>The trial&apos;s differential weight and crossover probability.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public DeControlParameters GetTrial(int target)
     {
@@ -83,6 +89,9 @@ public sealed class DeParameterBuffers
             _trialCr[target]);
     }
 
+    /// <summary>Writes the control parameters associated with a parent.</summary>
+    /// <param name="target">The zero-based target index in the population.</param>
+    /// <param name="parameters">Settings supplied to the session.</param>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SetParent(
         int target,
@@ -97,6 +106,9 @@ public sealed class DeParameterBuffers
             parameters.CrossoverProbability;
     }
 
+    /// <summary>Stores the control parameters used to generate a trial.</summary>
+    /// <param name="target">The zero-based target index in the population.</param>
+    /// <param name="parameters">Settings supplied to the session.</param>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SetTrial(
         int target,
@@ -111,6 +123,8 @@ public sealed class DeParameterBuffers
             parameters.CrossoverProbability;
     }
 
+    /// <summary>Promotes a trial&apos;s control parameters to the parent slot.</summary>
+    /// <param name="target">The zero-based target index in the population.</param>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void AcceptTrial(int target)
     {

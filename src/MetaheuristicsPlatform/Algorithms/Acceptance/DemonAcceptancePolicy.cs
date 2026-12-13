@@ -29,8 +29,10 @@ public sealed class DemonAcceptancePolicy : ITrajectoryAcceptancePolicy
         Credit = initialCredit;
     }
 
+    /// <summary>The credit available to the demon at the start of the search.</summary>
     public double InitialCredit { get; }
 
+    /// <summary>The credit currently available to pay for worsening moves.</summary>
     public double Credit { get; private set; }
 
     /// <summary>Decides whether to retain the proposed transition.</summary>

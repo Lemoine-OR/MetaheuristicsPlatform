@@ -39,17 +39,30 @@ public interface IAdaptiveLargeNeighborhoodOperatorSelectionSession
     /// <summary>Number of recorded segment-level updates.</summary>
     long SegmentUpdateCount { get; }
 
+    /// <summary>Chooses the destroy and repair operators for the current iteration.</summary>
+    /// <param name="random">Run-owned random source available to the operation.</param>
+    /// <param name="iteration">Search iteration at which this operation is invoked.</param>
+    /// <returns>The selected pair and its selection metadata.</returns>
     AdaptiveLargeNeighborhoodOperatorSelection Select(
         IRandomSource random,
         int iteration);
 
+    /// <summary>Credits an observed reward to the selected operator pair.</summary>
+    /// <param name="selection">The selected destroy and repair operator pair and its metadata.</param>
+    /// <param name="reward">The observed reward for the selected pair.</param>
     void RecordOutcome(
         in AdaptiveLargeNeighborhoodOperatorSelection selection,
         double reward);
 
+    /// <summary>Finalizes selection bookkeeping for the iteration.</summary>
+    /// <param name="iteration">Search iteration at which this operation is invoked.</param>
     void CompleteIteration(
         int iteration);
 
+    /// <summary>Collects the current metrics for the selected pair.</summary>
+    /// <param name="selection">The selected destroy and repair operator pair and its metadata.</param>
+    /// <param name="iteration">Search iteration at which this operation is invoked.</param>
+    /// <returns>The selection metrics exposed to observers.</returns>
     AdaptiveLargeNeighborhoodOperatorSelection GetCurrentSelectionMetrics(
         in AdaptiveLargeNeighborhoodOperatorSelection selection,
         int iteration);

@@ -33,6 +33,9 @@ public sealed record ReferenceGradeGateReport(
 /// <summary>Runs consistency checks over scientific provenance, reproducibility, and reference records.</summary>
 public static class ReferenceGradeStabilityGate
 {
+    /// <summary>Checks the supplied evidence against the reference-grade stability rules.</summary>
+    /// <param name="input">The evidence and criteria evaluated by the gate.</param>
+    /// <returns>The gate report with the result of the checks.</returns>
     public static ReferenceGradeGateReport Evaluate(
         ReferenceGradeGateInput input)
     {

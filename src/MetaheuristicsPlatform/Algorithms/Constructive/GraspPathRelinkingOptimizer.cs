@@ -489,15 +489,21 @@ public readonly record struct GraspPathRelinkingState(
     int ElitePoolCount,
     long ElitePoolUpdates)
 {
+    /// <summary>The completed evolutionary relinking generations.</summary>
     public int EvolutionaryGenerationsCompleted { get; init; }
 
+    /// <summary>The pair relinking operations in the evolutionary phase.</summary>
     public long EvolutionaryPairRelinkings { get; init; }
 
+    /// <summary>The path steps taken in the evolutionary phase.</summary>
     public long EvolutionaryPathSteps { get; init; }
 
+    /// <summary>The candidates evaluated in the evolutionary phase.</summary>
     public long EvolutionaryCandidateEvaluations { get; init; }
 
+    /// <summary>The local improvement moves accepted in the evolutionary phase.</summary>
     public long EvolutionaryAcceptedLocalMoves { get; init; }
 
+    /// <summary>The elite pool changes in the evolutionary phase.</summary>
     public long EvolutionaryElitePoolUpdates { get; init; }
 }

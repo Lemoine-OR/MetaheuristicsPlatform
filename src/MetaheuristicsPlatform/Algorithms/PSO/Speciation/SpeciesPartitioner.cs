@@ -6,6 +6,12 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Speciation;
 /// <summary>Groups particles into species using a distance rule and representative fitness.</summary>
 public static class SpeciesPartitioner
 {
+    /// <summary>Groups personal best positions around fitness-ranked seeds within the species radius.</summary>
+    /// <param name="personalBestPositions">The coordinates of each particle&apos;s best historical position.</param>
+    /// <param name="personalBestFitness">The objective values at the personal best positions.</param>
+    /// <param name="sense">Direction in which objective values are compared.</param>
+    /// <param name="speciesRadius">The distance limit used to assign a particle to a species seed.</param>
+    /// <returns>The assigned seed index for each particle.</returns>
     public static int[] AssignSpeciesSeeds(
         IReadOnlyList<double[]> personalBestPositions,
         ReadOnlySpan<double> personalBestFitness,

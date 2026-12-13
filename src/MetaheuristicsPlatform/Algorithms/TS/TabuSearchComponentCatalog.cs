@@ -115,6 +115,7 @@ public static class TabuSearchComponentCatalog
             static entry => entry.Id,
             StringComparer.Ordinal);
 
+    /// <summary>The registered component descriptors for tabu search.</summary>
     public static IReadOnlyList<TabuSearchComponentDescriptor> All =>
         Entries;
 

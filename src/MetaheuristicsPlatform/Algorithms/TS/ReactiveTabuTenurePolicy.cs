@@ -134,6 +134,9 @@ public sealed class ReactiveTabuTenurePolicy : IReactiveTabuTenurePolicy
     /// <summary>Number of previously visited configurations detected by the policy.</summary>
     public long RepetitionsObserved { get; private set; }
 
+    /// <summary>Processes repetition feedback and adjusts the tenure and diversification state.</summary>
+    /// <param name="context">Search state used by this operation.</param>
+    /// <returns>The tenure and any diversification request.</returns>
     public ReactiveTabuReaction Observe(
         in ReactiveTabuTenureContext context)
     {
@@ -228,6 +231,7 @@ public sealed class ReactiveTabuTenurePolicy : IReactiveTabuTenurePolicy
             diversificationMoves);
     }
 
+    /// <summary>Informs the tenure policy that diversification has been acknowledged.</summary>
     public void AcknowledgeDiversification()
     {
         _repetitionsSinceDiversification = 0;

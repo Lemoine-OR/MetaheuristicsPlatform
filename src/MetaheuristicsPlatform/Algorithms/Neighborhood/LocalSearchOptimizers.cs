@@ -26,6 +26,13 @@ public abstract class LocalSearchOptimizerBase<
     private readonly IMoveApplicability<TSolution, TMove>? _moveApplicability;
     private readonly LocalSearchSelectionPolicy _selectionPolicy;
 
+    /// <summary>Initializes the neighborhood, move, and selection services shared by local search.</summary>
+    /// <param name="initialGenerator">The factory for generating the initial candidate.</param>
+    /// <param name="neighborhood">The source of candidate moves for the current solution.</param>
+    /// <param name="moveOperator">The operation used to apply candidate moves.</param>
+    /// <param name="selectionPolicy">The policy that selects a move from the evaluated neighborhood.</param>
+    /// <param name="deltaEvaluator">The optional evaluator for incremental objective changes.</param>
+    /// <param name="moveApplicability">The optional predicate used to test whether a move can be applied.</param>
     protected LocalSearchOptimizerBase(
         INeighborhoodSearchInitialSolutionGenerator<TSolution> initialGenerator,
         IEnumeratedNeighborhood<TSolution, TMove, TEnumerator> neighborhood,

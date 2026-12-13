@@ -143,13 +143,18 @@ public sealed class ConstraintEvaluation
         TotalViolation = total;
         IsFeasible = total <= 0.0;
     }
+    /// <summary>The residuals for inequality constraints.</summary>
     public double[] Inequalities { get; }
+    /// <summary>The residuals for equality constraints.</summary>
     public double[] Equalities { get; }
     /// <summary>Tolerance used to decide equality-constraint feasibility.</summary>
     public double EqualityTolerance { get; }
     /// <summary>Aggregate magnitude of the constraint violations.</summary>
     public double TotalViolation { get; }
+    /// <summary>Whether the evaluated constraints meet the feasibility criteria.</summary>
     public bool IsFeasible { get; }
+    /// <summary>Projects the constraint residuals into their violation components.</summary>
+    /// <returns>The vector of constraint violations.</returns>
     public double[] ViolationVector()
     {
         double[] values = new double[Inequalities.Length + Equalities.Length];
@@ -177,6 +182,7 @@ public sealed class ConstrainedPoint
     public double[] Solution { get; }
     /// <summary>Objective value associated with this entry.</summary>
     public double Objective { get; }
+    /// <summary>The evaluated constraint information associated with the point.</summary>
     public ConstraintEvaluation Constraints { get; }
 }
 

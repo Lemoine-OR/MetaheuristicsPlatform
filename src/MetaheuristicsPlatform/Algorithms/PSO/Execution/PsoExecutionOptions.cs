@@ -46,6 +46,10 @@ public sealed class PsoExecutionOptions
         }
     }
 
+    /// <summary>Decides whether to dispatch the iteration concurrently under the execution policy.</summary>
+    /// <param name="particleCount">The number of particles in the swarm.</param>
+    /// <param name="dimension">The number of coordinates in each candidate.</param>
+    /// <returns>Whether concurrent execution is selected.</returns>
     public bool ShouldParallelize(
         int particleCount,
         int dimension)

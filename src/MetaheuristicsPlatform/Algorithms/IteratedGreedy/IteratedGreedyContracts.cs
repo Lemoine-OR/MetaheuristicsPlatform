@@ -40,12 +40,27 @@ public interface IIteratedGreedyConstruction<TSolution,TRemoved>
         IRandomSource random);
 }
 
+/// <summary>Removes components from the supplied candidate for later reconstruction.</summary>
+/// <typeparam name="TSolution">Solution representation used by the search.</typeparam>
+/// <typeparam name="TRemoved">Information removed during destruction and retained for repair.</typeparam>
+/// <param name="partialSolution">The candidate modified during destruction, improvement, or reconstruction.</param>
+/// <param name="destructionSize">Number of components requested for removal.</param>
+/// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
+/// <param name="random">Run-owned random source available to the operation.</param>
+/// <returns>The components removed during destruction.</returns>
 public delegate TRemoved IteratedGreedyDestructionDelegate<TSolution,TRemoved>(
     ref TSolution partialSolution,
     int destructionSize,
     IOptimizationProblem<TSolution> problem,
     IRandomSource random);
 
+/// <summary>Reconstructs a full candidate from the partial candidate and removed components.</summary>
+/// <typeparam name="TSolution">Solution representation used by the search.</typeparam>
+/// <typeparam name="TRemoved">Information removed during destruction and retained for repair.</typeparam>
+/// <param name="partialSolution">The candidate modified during destruction, improvement, or reconstruction.</param>
+/// <param name="removedComponents">The removed information available to the reconstruction phase.</param>
+/// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
+/// <param name="random">Run-owned random source available to the operation.</param>
 public delegate void IteratedGreedyConstructionDelegate<TSolution,TRemoved>(
     ref TSolution partialSolution,
     in TRemoved removedComponents,

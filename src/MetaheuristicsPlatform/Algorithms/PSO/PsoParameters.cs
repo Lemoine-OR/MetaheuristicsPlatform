@@ -23,6 +23,7 @@ public sealed class PsoParameters :
     public IPsoTopology Topology { get; init; } =
         new FullyConnectedTopology();
 
+    /// <summary>The policy that selects the particle influences used in the velocity update.</summary>
     public IPsoInfluencePolicy InfluencePolicy { get; init; } =
         new CanonicalBestInfluencePolicy(
             cognitiveCoefficient: 2.05,

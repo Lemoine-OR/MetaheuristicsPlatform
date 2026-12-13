@@ -133,10 +133,14 @@ public static class SimulatedAnnealingCoolingScheduleCatalog
                         "Variance-driven decrement with explicit target mean-objective decrease Delta.")
             });
 
+    /// <summary>All cooling schedules known to the catalog, indexed by kind.</summary>
     public static IReadOnlyList<
         SimulatedAnnealingCoolingScheduleDescriptor> All =>
         Entries;
 
+    /// <summary>Looks up a descriptor for a supported cooling schedule.</summary>
+    /// <param name="kind">The cooling schedule kind used as the catalog key.</param>
+    /// <returns>The matching cooling schedule descriptor.</returns>
     public static SimulatedAnnealingCoolingScheduleDescriptor Get(
         SimulatedAnnealingCoolingScheduleKind kind)
     {
@@ -153,6 +157,9 @@ public static class SimulatedAnnealingCoolingScheduleCatalog
             nameof(kind));
     }
 
+    /// <summary>Looks up a descriptor for a supported cooling schedule.</summary>
+    /// <param name="id">Stable identifier to look up.</param>
+    /// <returns>The matching cooling schedule descriptor.</returns>
     public static SimulatedAnnealingCoolingScheduleDescriptor Get(
         string id)
     {

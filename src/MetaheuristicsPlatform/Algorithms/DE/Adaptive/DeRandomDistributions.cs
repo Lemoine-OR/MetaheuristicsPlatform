@@ -8,6 +8,11 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive;
 /// </summary>
 public static class DeRandomDistributions
 {
+    /// <summary>Samples the normal distribution with the given mean and spread.</summary>
+    /// <param name="random">Run-owned random source available to the operation.</param>
+    /// <param name="mean">The center of the normal distribution.</param>
+    /// <param name="standardDeviation">The spread parameter of the normal distribution.</param>
+    /// <returns>The sampled scalar.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static double SampleNormal(
         IRandomSource random,
@@ -54,6 +59,11 @@ public static class DeRandomDistributions
             standardDeviation * z;
     }
 
+    /// <summary>Samples the Cauchy distribution with the given location and scale.</summary>
+    /// <param name="random">Run-owned random source available to the operation.</param>
+    /// <param name="location">The center parameter of the Cauchy distribution.</param>
+    /// <param name="scale">The scale parameter of the Cauchy distribution.</param>
+    /// <returns>The sampled scalar.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static double SampleCauchy(
         IRandomSource random,

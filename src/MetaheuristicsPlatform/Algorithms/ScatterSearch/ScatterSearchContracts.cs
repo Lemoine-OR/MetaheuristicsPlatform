@@ -24,6 +24,7 @@ public sealed class ScatterSearchReferencePoint<TSolution>
     public TSolution Solution { get; set; }
     /// <summary>Objective value associated with this entry.</summary>
     public double Objective { get; set; }
+    /// <summary>Whether the point is marked as a new member of the reference set.</summary>
     public bool IsNew { get; set; }
 }
 

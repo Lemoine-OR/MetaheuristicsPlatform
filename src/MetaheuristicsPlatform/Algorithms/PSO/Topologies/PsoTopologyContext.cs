@@ -64,10 +64,16 @@ public sealed class PsoTopologyContext
     /// <summary>Direction used to compare objective values.</summary>
     public OptimizationSense Sense { get; }
 
+    /// <summary>Whether the context carries one current fitness per particle.</summary>
     public bool HasCurrentFitness => _currentFitness.Length == SwarmSize;
+    /// <summary>Whether the context carries one historical best fitness per particle.</summary>
     public bool HasPersonalBestFitness => _personalBestFitness.Length == SwarmSize;
+    /// <summary>Whether particle coordinates are available to the topology.</summary>
     public bool HasPositions => _positions is not null;
 
+    /// <summary>Reads the objective at the current position of a particle.</summary>
+    /// <param name="particle">The zero-based index of the particle.</param>
+    /// <returns>The current fitness for the requested index.</returns>
     public double GetCurrentFitness(int particle)
     {
         ValidateParticle(particle);

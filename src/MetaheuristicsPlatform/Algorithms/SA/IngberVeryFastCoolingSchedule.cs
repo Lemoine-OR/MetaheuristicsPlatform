@@ -41,6 +41,7 @@ public sealed class IngberVeryFastCoolingSchedule :
     /// <summary>Number of coordinates per solution.</summary>
     public int Dimension { get; }
 
+    /// <summary>The coefficient in the exponent of the very-fast cooling schedule.</summary>
     public double C { get; }
 
     /// <summary>Gets the stable identifier of the cooling schedule.</summary>

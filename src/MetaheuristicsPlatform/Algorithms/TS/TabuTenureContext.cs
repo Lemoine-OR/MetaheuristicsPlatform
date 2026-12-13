@@ -41,6 +41,8 @@ public readonly struct TabuTenureContext
     public double BestObjective { get; }
     /// <summary>Number of proposed moves examined during the search.</summary>
     public long MovesExamined { get; }
+    /// <summary>The number of candidate moves rejected under tabu restrictions.</summary>
     public long TabuRejections { get; }
+    /// <summary>The number of tabu restrictions overridden by aspiration.</summary>
     public long AspirationOverrides { get; }
 }

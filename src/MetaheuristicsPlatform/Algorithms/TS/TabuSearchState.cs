@@ -75,10 +75,14 @@ public readonly struct TabuSearchState
     public long AspirationOverrides { get; }
     /// <summary>Number of moves selected to advance the search.</summary>
     public long SelectedMoves { get; }
+    /// <summary>The number of accepted moves that improved the incumbent objective.</summary>
     public long ImprovingMoves { get; }
+    /// <summary>The number of accepted moves at the same objective as the incumbent.</summary>
     public long EqualMoves { get; }
+    /// <summary>The number of accepted moves that worsened the incumbent objective.</summary>
     public long WorseningMoves { get; }
     /// <summary>Number of attributes currently restricted by tabu memory.</summary>
     public int ActiveTabuAttributes { get; }
+    /// <summary>The tenure recorded for the most recent tabu registration.</summary>
     public int LastTabuTenure { get; }
 }

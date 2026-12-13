@@ -93,6 +93,8 @@ public sealed class EvaluationPipelineMetrics :
         Interlocked.Increment(
             ref _cacheMissCount);
 
+    /// <summary>Collects the current evaluation counters and elapsed times.</summary>
+    /// <returns>The current instrumentation snapshot.</returns>
     public EvaluationPipelineMetricsSnapshot Snapshot() =>
         new(
             Interlocked.Read(
@@ -120,6 +122,8 @@ public sealed class EvaluationPipelineMetrics :
             Interlocked.Read(
                 ref _totalTicks));
 
+    /// <summary>Copies the accumulated total evaluation latency distribution.</summary>
+    /// <returns>A snapshot of the latency histogram.</returns>
     public EvaluationLatencyHistogramSnapshot
         GetTotalLatencyHistogram()
     {
@@ -139,6 +143,7 @@ public sealed class EvaluationPipelineMetrics :
             copy);
     }
 
+    /// <summary>Clears the accumulated instrumentation counters and timing data.</summary>
     public void Reset()
     {
         Interlocked.Exchange(

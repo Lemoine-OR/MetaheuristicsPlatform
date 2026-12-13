@@ -80,6 +80,7 @@ public sealed class EvaluationPipeline<TCandidate, TSolution> :
     public EvaluationCharacteristics
         EvaluationCharacteristics { get; }
 
+    /// <summary>Whether evaluation metrics collection is active.</summary>
     public bool InstrumentationEnabled =>
         _metricsSink is not null;
 

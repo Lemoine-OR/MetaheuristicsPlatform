@@ -8,6 +8,13 @@ public sealed class LShadePopulationSchedule
     private readonly LinearDePopulationSizeReductionPolicy _policy =
         new();
 
+    /// <summary>Computes the target size at the current stage of the evaluation budget.</summary>
+    /// <param name="initialPopulationSize">The size of the population at initialization.</param>
+    /// <param name="currentPopulationSize">The size of the population before reduction.</param>
+    /// <param name="minimumPopulationSize">The lower bound for the reduced population size.</param>
+    /// <param name="functionEvaluations">The number of objective evaluations already performed.</param>
+    /// <param name="maximumFunctionEvaluations">The objective-evaluation budget.</param>
+    /// <returns>The target size subject to the population limits.</returns>
     public int GetTargetPopulationSize(
         int initialPopulationSize,
         int currentPopulationSize,

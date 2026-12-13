@@ -25,9 +25,15 @@ public sealed class ReferenceRandomStreamTrace
         MasterSeed = masterSeed;
     }
 
+    /// <summary>The root seed used to derive named random streams.</summary>
     public ulong MasterSeed { get; }
+    /// <summary>The stream entries recorded in the reproducibility trace.</summary>
     public IReadOnlyList<ReferenceRandomStreamEntry> Entries => _entries;
 
+    /// <summary>Derives a reproducible seed from the master seed, stream name and ordinal.</summary>
+    /// <param name="streamName">The name of the logical random stream.</param>
+    /// <param name="ordinal">The occurrence or slot index within that stream.</param>
+    /// <returns>The seed for the identified stream.</returns>
     public ulong DeriveSeed(
         string streamName,
         int ordinal = 0)

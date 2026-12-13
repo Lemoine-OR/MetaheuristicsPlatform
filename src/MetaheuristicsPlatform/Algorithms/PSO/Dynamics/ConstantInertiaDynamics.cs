@@ -21,6 +21,7 @@ public sealed class ConstantInertiaDynamics :
         InertiaWeight = inertiaWeight;
     }
 
+    /// <summary>The fixed multiplier on the previous velocity.</summary>
     public double InertiaWeight { get; }
 
     /// <summary>Gets the component identifier reported as <c>constant-inertia</c>.</summary>

@@ -59,6 +59,13 @@ public sealed class MoveLocalSearchProcedure<
         _maximumAcceptedMoves = maximumAcceptedMoves;
     }
 
+    /// <summary>Applies the configured local improvement to the candidate.</summary>
+    /// <param name="solution">Solution passed to the operation.</param>
+    /// <param name="currentFitness">The objective already recorded for the incumbent.</param>
+    /// <param name="context">Search state used by this operation.</param>
+    /// <param name="solutionCloner">The policy for copying candidate solutions.</param>
+    /// <param name="cancellationToken">Token the operation may observe for cancellation.</param>
+    /// <returns>The result of the improvement procedure.</returns>
     public LocalSearchProcedureResult Improve(
         ref TSolution solution,
         double currentFitness,

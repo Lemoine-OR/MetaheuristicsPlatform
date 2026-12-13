@@ -16,6 +16,7 @@ public sealed record ScientificProvenanceRecord(
     string ReproductionMode,
     string AdaptationBoundary)
 {
+    /// <summary>Checks the scientific provenance record for consistency.</summary>
     public void Validate()
     {
         Require(StableId, nameof(StableId));
@@ -30,6 +31,8 @@ public sealed record ScientificProvenanceRecord(
                 nameof(AdaptationBoundary));
     }
 
+    /// <summary>Derives a fingerprint from the scientific provenance fields.</summary>
+    /// <returns>The fingerprint of the provenance record.</returns>
     public string ComputeFingerprint()
     {
         Validate();

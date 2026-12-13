@@ -15,6 +15,11 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Execution;
 /// </summary>
 public static class DeAutoExecutionPolicy
 {
+    /// <summary>Decides whether to dispatch the iteration concurrently under the execution policy.</summary>
+    /// <param name="populationSize">The number of candidates in the population.</param>
+    /// <param name="dimension">The number of coordinates in each candidate.</param>
+    /// <param name="processorCount">The processor count considered by the scheduling heuristic.</param>
+    /// <returns>Whether concurrent execution is selected.</returns>
     public static bool ShouldParallelize(
         int populationSize,
         int dimension,
@@ -47,6 +52,9 @@ public static class DeAutoExecutionPolicy
             work >= minimumWork;
     }
 
+    /// <summary>Computes the population crossover point for automatic scheduling.</summary>
+    /// <param name="processorCount">The processor count considered by the scheduling heuristic.</param>
+    /// <returns>The minimum population for parallel execution.</returns>
     public static int GetMinimumPopulation(
         int processorCount)
     {
@@ -62,6 +70,9 @@ public static class DeAutoExecutionPolicy
                 2 * processorCount));
     }
 
+    /// <summary>Computes the workload crossover point for automatic scheduling.</summary>
+    /// <param name="processorCount">The processor count considered by the scheduling heuristic.</param>
+    /// <returns>The minimum estimated work for parallel execution.</returns>
     public static long GetMinimumWork(
         int processorCount)
     {

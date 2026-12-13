@@ -57,6 +57,7 @@ public sealed class ReactiveTabuSearchParameters : IMetaheuristicParameters
     /// <summary>Optional aspiration policy supplied by the caller.</summary>
     public ITabuAspirationCriterion? CustomAspirationCriterion { get; init; }
 
+    /// <summary>An optional override for the reactive tenure policy.</summary>
     public IReactiveTabuTenurePolicy? CustomReactiveTenurePolicy { get; init; }
 
     /// <summary>Initial storage capacity requested for the search memory.</summary>
@@ -150,6 +151,8 @@ public sealed class ReactiveTabuSearchParameters : IMetaheuristicParameters
         }
     }
 
+    /// <summary>Resolves the tenure policy used to react to repeated configurations.</summary>
+    /// <returns>The selected reactive tenure policy.</returns>
     public IReactiveTabuTenurePolicy CreateReactiveTenurePolicy() =>
         CustomReactiveTenurePolicy ??
         new ReactiveTabuTenurePolicy(
@@ -164,6 +167,8 @@ public sealed class ReactiveTabuSearchParameters : IMetaheuristicParameters
             DiversificationCycleMultiplier,
             MaximumDiversificationMoves);
 
+    /// <summary>Resolves the condition under which a tabu move can be admitted.</summary>
+    /// <returns>The aspiration criterion for the search.</returns>
     public ITabuAspirationCriterion CreateAspirationCriterion() =>
         CustomAspirationCriterion ??
         (AspirationCriterionKind switch

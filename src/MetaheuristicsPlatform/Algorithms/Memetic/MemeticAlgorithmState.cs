@@ -17,6 +17,7 @@ public readonly record struct MemeticAlgorithmState(
     double LastLocalSearchProbability,
     MemeticLearningMode LearningMode)
 {
+    /// <summary>The proportion of local-search attempts that improved their candidates.</summary>
     public double LocalSearchSuccessRate =>
         LocalSearchInvocations == 0
             ? 0.0

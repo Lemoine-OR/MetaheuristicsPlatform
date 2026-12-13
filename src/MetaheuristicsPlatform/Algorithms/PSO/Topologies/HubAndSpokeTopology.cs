@@ -24,6 +24,7 @@ public sealed class HubAndSpokeTopology : IPsoTopology
         IncludeSelf = includeSelf;
     }
 
+    /// <summary>The index of the particle that acts as the hub.</summary>
     public int HubIndex { get; }
     /// <summary>Whether particles can appear in their own neighborhoods.</summary>
     public bool IncludeSelf { get; }

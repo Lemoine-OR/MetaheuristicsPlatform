@@ -42,6 +42,7 @@ public sealed class DClusterTopology : IPsoTopology
         IncludeSelf = includeSelf;
     }
 
+    /// <summary>The configured size of a D-cluster.</summary>
     public int ClusterSize { get; }
     /// <summary>Whether particles can appear in their own neighborhoods.</summary>
     public bool IncludeSelf { get; }

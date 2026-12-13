@@ -18,6 +18,7 @@ public sealed class ConstrictionPsoParameters : IMetaheuristicParameters
     public double Kappa { get; init; } = 1.0;
     /// <summary>Fraction of the coordinate range used to initialize particle velocities.</summary>
     public double InitialVelocityRangeFraction { get; init; } = 0.5;
+    /// <summary>The sum of the cognitive and social acceleration coefficients.</summary>
     public double Phi => CognitiveCoefficient + SocialCoefficient;
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>

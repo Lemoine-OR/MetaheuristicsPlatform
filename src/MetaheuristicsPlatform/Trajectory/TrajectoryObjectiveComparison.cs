@@ -6,6 +6,11 @@ namespace MetaheuristicsPlatform.Trajectory;
 /// <summary>Compares trajectory objective values and classifies proposed transitions.</summary>
 public static class TrajectoryObjectiveComparison
 {
+    /// <summary>Tests for strict improvement in the configured optimization direction.</summary>
+    /// <param name="sense">Direction in which objective values are compared.</param>
+    /// <param name="candidate">Candidate considered by the operation.</param>
+    /// <param name="reference">The reference objective in the comparison.</param>
+    /// <returns>Whether the candidate improves upon the reference.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static bool IsBetter(
         OptimizationSense sense,
@@ -24,6 +29,10 @@ public static class TrajectoryObjectiveComparison
                     nameof(sense))
         };
 
+    /// <summary>Tests whether the candidate has the same objective as the reference.</summary>
+    /// <param name="candidate">Candidate considered by the operation.</param>
+    /// <param name="reference">The reference objective in the comparison.</param>
+    /// <returns>Whether their objective values are equivalent.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static bool IsEqual(
         double candidate,
@@ -61,6 +70,11 @@ public static class TrajectoryObjectiveComparison
             degradation);
     }
 
+    /// <summary>Classifies a candidate objective relative to the incumbent.</summary>
+    /// <param name="sense">Direction in which objective values are compared.</param>
+    /// <param name="candidate">Candidate considered by the operation.</param>
+    /// <param name="current">The incumbent objective in the comparison.</param>
+    /// <returns>The move quality in the specified optimization direction.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static TrajectoryTransitionQuality Classify(
         OptimizationSense sense,

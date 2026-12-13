@@ -2170,6 +2170,7 @@ new(
             static entry => entry.Id,
             StringComparer.Ordinal);
 
+    /// <summary>The entries exposed by the metaheuristic catalog.</summary>
     public static IReadOnlyList<MetaheuristicCatalogEntry> All =>
         Entries;
 

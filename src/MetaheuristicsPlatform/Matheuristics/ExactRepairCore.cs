@@ -67,6 +67,7 @@ public sealed class MatheuristicPoint
     public IReadOnlyList<double> Values { get; }
     /// <summary>Objective value associated with this entry.</summary>
     public double Objective { get; }
+    /// <summary>Whether the point satisfies the domain&apos;s integer feasibility criterion.</summary>
     public bool IsIntegerFeasible { get; }
     /// <summary>Reduced costs reported by the solver, when available.</summary>
     public IReadOnlyList<double> ReducedCosts { get; }
@@ -77,14 +78,19 @@ public sealed class ExactRepairRequest
 {
     /// <summary>Mode selected for this component.</summary>
     public MatheuristicSolveMode Mode { get; init; } = MatheuristicSolveMode.OriginalObjective;
+    /// <summary>Values that the exact repair must keep at their specified variable indices.</summary>
     public IReadOnlyDictionary<int, double> FixedValues { get; init; } = new Dictionary<int, double>();
+    /// <summary>Variable-specific bounds applied during exact repair.</summary>
     public IReadOnlyDictionary<int, MatheuristicVariableBound> Bounds { get; init; } = new Dictionary<int, MatheuristicVariableBound>();
+    /// <summary>The optional set of variable indices permitted to be active.</summary>
     public IReadOnlyCollection<int>? AllowedActiveIndices { get; init; }
     /// <summary>Target coordinates supplied to the subproblem.</summary>
     public IReadOnlyList<double>? TargetValues { get; init; }
     /// <summary>Reference coordinates supplied to the subproblem.</summary>
     public IReadOnlyList<double>? ReferenceValues { get; init; }
+    /// <summary>The optional limit on how many coordinates may differ from the reference.</summary>
     public int? HammingRadius { get; init; }
+    /// <summary>The optional upper limit on the distance used to constrain the repair neighborhood.</summary>
     public double? DistanceLimit { get; init; }
     /// <summary>Objective threshold supplied to the subproblem.</summary>
     public double? ObjectiveCutoff { get; init; }
@@ -104,13 +110,23 @@ public sealed class MatheuristicSolveResult
         ExploredNodes = exploredNodes;
     }
 
+    /// <summary>Whether the solve returned a feasible point.</summary>
     public bool HasSolution { get; }
+    /// <summary>The point returned by the solver, if one was found.</summary>
     public MatheuristicPoint? Point { get; }
+    /// <summary>The number of search nodes explored by the exact solver.</summary>
     public int ExploredNodes { get; }
 
+    /// <summary>Builds an exact-repair outcome without a feasible point.</summary>
+    /// <param name="exploredNodes">The number of explored solver nodes associated with the outcome.</param>
+    /// <returns>The unsuccessful solve result with its search effort.</returns>
     public static MatheuristicSolveResult NoSolution(int exploredNodes = 0) =>
         new(false, null, exploredNodes);
 
+    /// <summary>Builds an exact-repair outcome with a feasible point.</summary>
+    /// <param name="point">The feasible point obtained by the solver.</param>
+    /// <param name="exploredNodes">The number of explored solver nodes associated with the outcome.</param>
+    /// <returns>The successful solve result with its search effort.</returns>
     public static MatheuristicSolveResult FromPoint(MatheuristicPoint point, int exploredNodes = 0)
     {
         ArgumentNullException.ThrowIfNull(point);
@@ -131,6 +147,9 @@ public interface IExactRepairMatheuristicDomain
     /// <returns>The initial candidate.</returns>
     MatheuristicPoint CreateInitial(IRandomSource random);
 
+    /// <summary>Evaluates the problem point at the supplied variable values.</summary>
+    /// <param name="values">The problem variables in their declared order.</param>
+    /// <returns>The evaluated point with its objective and feasibility data.</returns>
     double Evaluate(IReadOnlyList<double> values);
 
     /// <summary>Checks whether the supplied coordinates satisfy the problem&apos;s integrality requirements.</summary>
@@ -193,8 +212,11 @@ public sealed class MatheuristicOptimizationResult
 
     /// <summary>Best point recorded for the run.</summary>
     public MatheuristicPoint Best { get; }
+    /// <summary>The objective of the best point retained by the run.</summary>
     public double BestObjective => Best.Objective;
+    /// <summary>The recorded sequence of exact-repair events.</summary>
     public IReadOnlyList<string> ExactRepairTrace { get; }
+    /// <summary>The number of exact solve attempts recorded in the run.</summary>
     public int ExactSolves { get; }
     /// <summary>Number of relaxation solves recorded by the run.</summary>
     public int RelaxationSolves { get; }

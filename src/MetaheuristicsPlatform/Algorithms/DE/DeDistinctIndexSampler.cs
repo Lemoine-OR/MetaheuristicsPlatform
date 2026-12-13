@@ -8,6 +8,13 @@ namespace MetaheuristicsPlatform.Algorithms.DE;
 /// </summary>
 public static class DeDistinctIndexSampler
 {
+    /// <summary>Draws three distinct donor indices other than the excluded target.</summary>
+    /// <param name="random">Run-owned random source available to the operation.</param>
+    /// <param name="populationSize">The number of candidates in the population.</param>
+    /// <param name="excluded">The target index that must be excluded from donor selection.</param>
+    /// <param name="r1">Receives the first donor index.</param>
+    /// <param name="r2">Receives the second donor index.</param>
+    /// <param name="r3">Receives the third donor index.</param>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static void Sample3(
         IRandomSource random,
@@ -45,6 +52,15 @@ public static class DeDistinctIndexSampler
                r3 == r2);
     }
 
+    /// <summary>Draws five distinct donor indices other than the excluded target.</summary>
+    /// <param name="random">Run-owned random source available to the operation.</param>
+    /// <param name="populationSize">The number of candidates in the population.</param>
+    /// <param name="excluded">The target index that must be excluded from donor selection.</param>
+    /// <param name="r1">Receives the first donor index.</param>
+    /// <param name="r2">Receives the second donor index.</param>
+    /// <param name="r3">Receives the third donor index.</param>
+    /// <param name="r4">Receives the fourth donor index.</param>
+    /// <param name="r5">Receives the fifth donor index.</param>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static void Sample5(
         IRandomSource random,

@@ -32,6 +32,7 @@ public sealed class LundyMeesCoolingSchedule :
     public string Id =>
         "lundy-mees-1986";
 
+    /// <summary>The coefficient controlling the decrement in the Lundy–Mees schedule.</summary>
     public double Beta { get; }
 
     /// <summary>Computes the next temperature proposed by this cooling law.</summary>

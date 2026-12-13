@@ -63,6 +63,7 @@ public sealed class DePopulationBuffers
     /// <summary>Number of coordinates per solution.</summary>
     public int Dimension { get; }
 
+    /// <summary>A writable view of the fitness values for the parent generation.</summary>
     public Span<double> Fitness =>
         _fitness;
 
@@ -70,9 +71,13 @@ public sealed class DePopulationBuffers
     public Span<double> TrialFitness =>
         _trialFitness;
 
+    /// <summary>A read-only view of the fitness values for the parent generation.</summary>
     public ReadOnlySpan<double> FitnessReadOnly =>
         _fitness;
 
+    /// <summary>Reads the parent fitness at a target index.</summary>
+    /// <param name="target">The zero-based target index in the population.</param>
+    /// <returns>The stored parent objective.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public double GetFitness(
         int target)
@@ -93,6 +98,9 @@ public sealed class DePopulationBuffers
         _fitness[target] = value;
     }
 
+    /// <summary>Reads the trial fitness at a target index.</summary>
+    /// <param name="target">The zero-based target index in the population.</param>
+    /// <returns>The stored trial objective.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public double GetTrialFitness(
         int target)
@@ -113,6 +121,9 @@ public sealed class DePopulationBuffers
         _trialFitness[target] = value;
     }
 
+    /// <summary>Exposes the parent coordinates stored at a target index.</summary>
+    /// <param name="target">The zero-based target index in the population.</param>
+    /// <returns>A writable view into the parent buffer.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public Span<double> GetVector(int target)
     {
@@ -123,6 +134,9 @@ public sealed class DePopulationBuffers
             Dimension);
     }
 
+    /// <summary>Exposes the parent coordinates without granting writes.</summary>
+    /// <param name="target">The zero-based target index in the population.</param>
+    /// <returns>A read-only view into the parent buffer.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public ReadOnlySpan<double> GetVectorReadOnly(int target)
     {
@@ -133,6 +147,9 @@ public sealed class DePopulationBuffers
             Dimension);
     }
 
+    /// <summary>Exposes the trial coordinates stored at a target index.</summary>
+    /// <param name="target">The zero-based target index in the population.</param>
+    /// <returns>A writable view into the trial buffer.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public Span<double> GetTrialVector(int target)
     {
@@ -143,6 +160,9 @@ public sealed class DePopulationBuffers
             Dimension);
     }
 
+    /// <summary>Exposes the trial coordinates without granting writes.</summary>
+    /// <param name="target">The zero-based target index in the population.</param>
+    /// <returns>A read-only view into the trial buffer.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public ReadOnlySpan<double> GetTrialVectorReadOnly(int target)
     {

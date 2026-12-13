@@ -52,6 +52,9 @@ public sealed class DeTargetRandomStreams
         }
     }
 
+    /// <summary>Retrieves the random stream reserved for a target.</summary>
+    /// <param name="target">The zero-based target index in the population.</param>
+    /// <returns>The target&apos;s random source.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public IRandomSource Get(int target) =>
         _streams[target];

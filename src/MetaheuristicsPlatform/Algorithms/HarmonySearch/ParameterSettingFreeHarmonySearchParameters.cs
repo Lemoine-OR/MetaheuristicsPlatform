@@ -27,7 +27,9 @@ public sealed class ParameterSettingFreeHarmonySearchParameters :
     /// </summary>
     public double PitchAdjustmentBandwidthFractionOfRange { get; init; } = 0.001;
 
+    /// <summary>The fixed memory consideration rate used during rehearsal.</summary>
     public const double RehearsalHarmonyMemoryConsiderationRate = 0.5;
+    /// <summary>The fixed pitch adjustment rate used during rehearsal.</summary>
     public const double RehearsalPitchAdjustmentRate = 0.5;
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
@@ -67,6 +69,8 @@ public sealed class ParameterSettingFreeHarmonySearchParameters :
         }
     }
 
+    /// <summary>Resolves the number of improvisations used during rehearsal.</summary>
+    /// <returns>The rehearsal length.</returns>
     public int GetRehearsalImprovisations()
     {
         Validate();

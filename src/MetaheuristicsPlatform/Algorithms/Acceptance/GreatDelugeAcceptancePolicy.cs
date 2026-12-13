@@ -22,8 +22,12 @@ public sealed class GreatDelugeAcceptancePolicy : ITrajectoryAcceptancePolicy
         WaterLevel = initialWaterLevel;
     }
 
+    /// <summary>The current objective threshold for move acceptance.</summary>
     public double WaterLevel { get; private set; }
 
+    /// <summary>Advances the water level by the rain speed in the improving direction.</summary>
+    /// <param name="sense">Direction in which objective values are compared.</param>
+    /// <param name="rainSpeed">The water-level adjustment per step.</param>
     public void AdvanceLevel(OptimizationSense sense, double rainSpeed)
     {
         if (!double.IsFinite(rainSpeed) || rainSpeed <= 0.0)

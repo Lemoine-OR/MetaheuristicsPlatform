@@ -2,6 +2,9 @@ using MetaheuristicsPlatform.Algorithms.LargeNeighborhoodSearch;
 
 namespace MetaheuristicsPlatform.Algorithms.AdaptiveLargeNeighborhoodSearch;
 
+/// <summary>Wraps a named strategy that removes candidate components for subsequent repair.</summary>
+/// <typeparam name="TSolution">Solution representation used by the search.</typeparam>
+/// <typeparam name="TRemoved">Information removed during destruction and retained for repair.</typeparam>
 public sealed class AdaptiveLargeNeighborhoodDestroyOperator<TSolution,TRemoved>
 {
     /// <summary>Initializes the component with the supplied settings.</summary>
@@ -25,6 +28,9 @@ public sealed class AdaptiveLargeNeighborhoodDestroyOperator<TSolution,TRemoved>
     public ILargeNeighborhoodDestroyOperator<TSolution,TRemoved> Operator { get; }
 }
 
+/// <summary>Wraps a named strategy that reconstructs a destroyed candidate.</summary>
+/// <typeparam name="TSolution">Solution representation used by the search.</typeparam>
+/// <typeparam name="TRemoved">Information removed during destruction and retained for repair.</typeparam>
 public sealed class AdaptiveLargeNeighborhoodRepairOperator<TSolution,TRemoved>
 {
     /// <summary>Initializes the component with the supplied settings.</summary>

@@ -7,6 +7,15 @@ namespace MetaheuristicsPlatform.Evaluation;
 /// </summary>
 public static class EvaluationPipelineBatchExecutor
 {
+    /// <summary>Evaluates a candidate batch under the selected execution policy and writes the fitness values.</summary>
+    /// <typeparam name="TCandidate">Candidate or encoding supplied to the operation.</typeparam>
+    /// <typeparam name="TSolution">Solution representation used by the search.</typeparam>
+    /// <param name="candidates">The batch of candidate representations to evaluate.</param>
+    /// <param name="fitness">The destination for fitness values in candidate order.</param>
+    /// <param name="representationDimension">The number of coordinates in a candidate representation.</param>
+    /// <param name="pipeline">The evaluation pipeline used for each candidate.</param>
+    /// <param name="executionOptions">The settings that govern evaluation dispatch.</param>
+    /// <param name="cancellationToken">Token the operation may observe for cancellation.</param>
     public static void Evaluate<TCandidate, TSolution>(
         TCandidate[] candidates,
         double[] fitness,

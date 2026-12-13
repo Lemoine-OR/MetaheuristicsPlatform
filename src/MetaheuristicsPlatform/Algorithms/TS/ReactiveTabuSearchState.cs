@@ -101,21 +101,28 @@ public readonly struct ReactiveTabuSearchState
     public long SelectedMoves { get; }
     /// <summary>Number of attributes currently restricted by tabu memory.</summary>
     public int ActiveTabuAttributes { get; }
+    /// <summary>The tenure currently used by the reactive search.</summary>
     public int CurrentTabuTenure { get; }
     /// <summary>Number of configurations tracked by the repetition memory.</summary>
     public int TrackedConfigurations { get; }
     /// <summary>Number of repeated configurations observed.</summary>
     public long RepeatedConfigurations { get; }
+    /// <summary>The length of the most recently detected repeated cycle.</summary>
     public long LastCycleLength { get; }
     /// <summary>Moving estimate of the length of repetition cycles.</summary>
     public double MovingAverageCycleLength { get; }
     /// <summary>Number of changes recorded for the tabu tenure.</summary>
     public long TenureChanges { get; }
+    /// <summary>The number of attributes retained by frequency memory.</summary>
     public int FrequencyTrackedAttributes { get; }
+    /// <summary>The number of restarts used to intensify the search.</summary>
     public long IntensificationRestarts { get; }
+    /// <summary>The number of diversification phases entered.</summary>
     public long DiversificationPhases { get; }
     /// <summary>Number of moves associated with a diversification phase.</summary>
     public long DiversificationMoves { get; }
+    /// <summary>The remaining move budget of the current diversification phase.</summary>
     public int DiversificationMovesRemaining { get; }
+    /// <summary>The iterations elapsed since the best objective last improved.</summary>
     public long IterationsSinceBestImprovement { get; }
 }
