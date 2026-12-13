@@ -120,7 +120,9 @@ This batch adds 5,431 qualifying same-line English annotations in 650 C# and Pow
 
 ### Declaration boundaries and literal HTML templates
 
-This batch adds 5,170 English same-line annotations in 938 C# and PowerShell files. It documents remaining declaration headers, nested calls, guard boundaries, and script inputs. It also adds adjacent notes for 538 literal HTML lines in 14 PowerShell scripts while keeping the generated markup text intact. These notes are reported separately from the same-line metric. The audit reports 125,039 of 127,050 code lines with same-line comments, leaving 2,011 without them. The 538 adjacent notes cover part of that remainder.
+This batch adds 5,170 English same-line annotations in 938 C# and PowerShell files. It documents remaining declaration headers, nested calls, guard boundaries, and script inputs. Adjacent notes cover 538 literal HTML lines in 14 scripts while preserving the generated markup. Of 2,011 lines without a same-line comment, 538 have adjacent notes, leaving 1,473 lines without either form of annotation in this audit. The 71 C# lines without same-line comments include candidate insertions rejected by the Roslyn equivalence check.
+
+The Doxygen compatibility filter now accepts a trailing comment on the private GuidedDescentResult declaration as well as on its closing braces. This retains the workaround for the containing Guided Local Search type without changing compiled optimizer code.
 
 ## Source equivalence
 

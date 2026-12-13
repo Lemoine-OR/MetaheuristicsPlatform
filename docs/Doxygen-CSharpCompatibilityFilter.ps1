@@ -43,7 +43,7 @@ if ($InputFile.EndsWith( # Apply the following work only when this condition is 
     [System.StringComparison]::OrdinalIgnoreCase)) { # Pass this argument to EndsWith as part of the current transformation.
 
     $nestedHelperPattern = # Set the nested helper pattern for the operations that follow.
-        '(?s)\r?\n    private readonly struct GuidedDescentResult\s*\{.*?\r?\n    \}[ \t]*(?://[^\r\n]*)?\r?\n\}[ \t]*(?://[^\r\n]*)?\s*$' # Compute the value assigned to the nested helper pattern.
+        '(?s)\r?\n    private readonly struct GuidedDescentResult(?:[ \t]*//[^\r\n]*)?\s*\{.*?\r?\n    \}[ \t]*(?://[^\r\n]*)?\r?\n\}[ \t]*(?://[^\r\n]*)?\s*$' # Compute the value assigned to the nested helper pattern.
 
     $filtered = # Set the filtered for the operations that follow.
         [regex]::Replace( # Compute the value assigned to the filtered.
