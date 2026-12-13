@@ -47,9 +47,9 @@ public sealed class LateAcceptanceCrossDomainHyperHeuristicOptimizer :
 /// <param name="options">Optional common run settings, including the seed where applicable.</param>
 /// <param name="cancellationToken">Token used to observe cancellation during the run.</param>
 /// <returns>The result, including the outcome recorded by the implementation.</returns>
-public HyperHeuristicOptimizationResult Optimize(
-        IHyperHeuristicDomain domain,
-        LateAcceptanceCrossDomainHyperHeuristicParameters parameters,
+public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the supplied problem or domain.
+        IHyperHeuristicDomain domain, // Domain that supplies objective evaluation and low-level heuristics.
+        LateAcceptanceCrossDomainHyperHeuristicParameters parameters, // Algorithm-specific settings for this run.
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {
@@ -115,7 +115,7 @@ public HyperHeuristicOptimizationResult Optimize(
     private static int ChoiceFunctionSelect(IReadOnlyList<double> scores, IReadOnlyList<int> lastUsed, int iteration, double recency, IRandomSource random)
     {
         double[] values = new double[scores.Count];
-        for (int i = 0; i < values.Length; i++)
+        for (int i = 0; i < values.Length; i++) // Visit each element of values in index order.
         {
             int age = lastUsed[i] < 0 ? iteration + 1 : iteration - lastUsed[i];
             values[i] = scores[i] + recency * age;

@@ -1,13 +1,13 @@
 namespace MetaheuristicsPlatform.Algorithms.PSO.ComprehensiveLearning;
 
 /// <summary>Provides the learning schedule used to configure comprehensive-learning particle updates.</summary>
-public static class ComprehensiveLearningPsoSchedule
+public static class ComprehensiveLearningPsoSchedule // Provides the learning schedule used to configure comprehensive-learning particle updates.
 {
     /// <summary>Computes an index-dependent probability of learning from another particle.</summary>
     /// <param name="particleIndex">The zero-based index of the particle.</param>
     /// <param name="swarmSize">The number of particles in the swarm.</param>
     /// <returns>The probability used during exemplar selection.</returns>
-    public static double LearningProbability(int particleIndex, int swarmSize)
+    public static double LearningProbability(int particleIndex, int swarmSize) // Computes an index-dependent probability of learning from another particle.
     {
         if (swarmSize <= 1) throw new ArgumentOutOfRangeException(nameof(swarmSize));
         if ((uint)particleIndex >= (uint)swarmSize) throw new ArgumentOutOfRangeException(nameof(particleIndex));
@@ -28,11 +28,11 @@ public static class ComprehensiveLearningPsoSchedule
     /// <param name="initialWeight">The inertia weight at the beginning of the schedule.</param>
     /// <param name="finalWeight">The inertia weight at the end of the schedule.</param>
     /// <returns>The inertia multiplier for the particle update.</returns>
-    public static double InertiaWeight(
-        int completedIterations,
-        int maximumIterations,
-        double initialWeight,
-        double finalWeight)
+    public static double InertiaWeight( // Computes the scheduled inertia at the current progress.
+        int completedIterations, // The number of iterations completed before this update.
+        int maximumIterations, // The configured iteration budget.
+        double initialWeight, // The inertia weight at the beginning of the schedule.
+        double finalWeight) // The inertia weight at the end of the schedule.
     {
         if (maximumIterations <= 0) throw new ArgumentOutOfRangeException(nameof(maximumIterations));
         double progress = Math.Clamp((double)completedIterations / maximumIterations, 0.0, 1.0);

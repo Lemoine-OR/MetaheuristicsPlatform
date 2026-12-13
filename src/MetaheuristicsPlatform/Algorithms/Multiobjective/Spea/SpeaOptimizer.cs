@@ -37,9 +37,9 @@ public sealed class SpeaOptimizer :
     /// <param name="options">Optional run-wide settings, including the seed where applicable.</param>
     /// <param name="cancellationToken">Token the optimizer can observe when cancellation is requested.</param>
     /// <returns>The recorded optimization outcome.</returns>
-    public MultiobjectiveOptimizationResult Optimize(
-        IContinuousMultiobjectiveOptimizationProblem problem,
-        SpeaParameters parameters,
+    public MultiobjectiveOptimizationResult Optimize( // Runs this optimizer for the supplied problem and algorithm configuration.
+        IContinuousMultiobjectiveOptimizationProblem problem, // Problem that supplies the objective and any domain-specific constraints.
+        SpeaParameters parameters, // Algorithm-specific configuration for this run.
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {

@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Algorithms.GeneticAlgorithm;
 internal interface IGeneticAlgorithmExecutionExtension<TSolution>
 {
     /// <summary>Maps canonical GA execution counters to the algorithm-specific callback state.</summary>
-    object CreateAlgorithmState(in GeneticAlgorithmState state);
+    object CreateAlgorithmState(in GeneticAlgorithmState state); // Maps canonical GA execution counters to the algorithm-specific callback state.
 
     /// <summary>
     /// Applies an optional post-generation transformation after all offspring have been
@@ -24,5 +24,5 @@ internal interface IGeneticAlgorithmExecutionExtension<TSolution>
         CancellationToken cancellationToken);
 
     /// <summary>Receives the final global-improvement outcome of a completed generation.</summary>
-    void CompleteGeneration(bool improvedGlobalBest);
+    void CompleteGeneration(bool improvedGlobalBest); // Receives the final global-improvement outcome of a completed generation.
 }

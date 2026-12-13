@@ -16,7 +16,7 @@ public sealed class VariableNeighborhoodDescentOptimizer<TSolution> :
     private readonly ILocalSearchProcedure<TSolution>[] _neighborhoods;
 
     /// <summary>Creates a standalone Variable Neighborhood Descent optimizer.</summary>
-    public VariableNeighborhoodDescentOptimizer(
+    public VariableNeighborhoodDescentOptimizer( // Creates a standalone Variable Neighborhood Descent optimizer.
         INeighborhoodSearchInitialSolutionGenerator<TSolution> initialGenerator,
         IReadOnlyList<ILocalSearchProcedure<TSolution>> neighborhoods)
     { // Establish the initial state of VariableNeighborhoodDescentOptimizer.
@@ -144,7 +144,7 @@ public sealed class VariableNeighborhoodSearchOptimizer<TSolution> :
     private readonly ILocalSearchProcedure<TSolution> _localSearch;
 
     /// <summary>Creates a canonical basic Variable Neighborhood Search composition.</summary>
-    public VariableNeighborhoodSearchOptimizer(
+    public VariableNeighborhoodSearchOptimizer( // Creates a canonical basic Variable Neighborhood Search composition.
         INeighborhoodSearchInitialSolutionGenerator<TSolution> initialGenerator,
         IReadOnlyList<ISolutionPerturbation<TSolution>> shakingNeighborhoods,
         ILocalSearchProcedure<TSolution> localSearch)

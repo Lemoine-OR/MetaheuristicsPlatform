@@ -13,11 +13,11 @@ public static class PsoRangeExecutor
     /// <param name="options">The execution options that govern range dispatch.</param>
     /// <param name="action">The operation to invoke for each index in the range.</param>
     /// <param name="cancellationToken">Token the operation may observe for cancellation.</param>
-    public static void ForParticles(
-        int particleCount,
-        int dimension,
-        PsoExecutionOptions options,
-        PsoParticleRangeAction action,
+    public static void ForParticles( // Runs the iteration operation for each particle using the selected execution policy.
+        int particleCount, // The number of particles in the swarm.
+        int dimension, // The number of coordinates in each candidate.
+        PsoExecutionOptions options, // The execution options that govern range dispatch.
+        PsoParticleRangeAction action, // The operation to invoke for each index in the range.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {
         if (particleCount <= 0)
@@ -32,7 +32,7 @@ public static class PsoRangeExecutor
                 nameof(dimension));
         }
 
-        ArgumentNullException.ThrowIfNull(options);
+        ArgumentNullException.ThrowIfNull(options); // Require explicit execution settings for this operation.
         ArgumentNullException.ThrowIfNull(action);
 
         if (!options.ShouldParallelize(
@@ -114,7 +114,7 @@ public static class PsoRangeExecutor
     /// <summary>
     /// Tight sequential range helper used by kernels and benchmarks.
     /// </summary>
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    [MethodImpl(MethodImplOptions.AggressiveInlining)] // Tight sequential range helper used by kernels and benchmarks.
     public static void Sequential(
         int startInclusive,
         int endExclusive,

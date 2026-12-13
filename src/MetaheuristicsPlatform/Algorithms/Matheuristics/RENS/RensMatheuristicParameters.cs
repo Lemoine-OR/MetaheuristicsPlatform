@@ -7,9 +7,9 @@ public sealed class RensMatheuristicParameters : IMetaheuristicParameters
 {
     /// <summary>Gets the configured integrality tolerance for the search.</summary>
     /// <remarks>The property initializer supplies <c>1e-6</c>.</remarks>
-    public double IntegralityTolerance { get; init; } = 1e-6;
+    public double IntegralityTolerance { get; init; } = 1e-6; // Gets the configured integrality tolerance for the search.
     /// <summary>Configured node limit for the delegated subproblem solve.</summary>
-    public int NodeLimit { get; init; } = 1000;
+    public int NodeLimit { get; init; } = 1000; // Configured node limit for the delegated subproblem solve.
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.

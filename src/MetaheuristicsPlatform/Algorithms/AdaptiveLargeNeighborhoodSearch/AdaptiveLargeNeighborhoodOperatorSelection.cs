@@ -15,17 +15,17 @@ public readonly record struct AdaptiveLargeNeighborhoodOperatorSelection(
 public interface IAdaptiveLargeNeighborhoodOperatorSelectionStrategy
 {
     /// <summary>Identifier exposed by the component for lookup and reporting.</summary>
-    string Id { get; }
+    string Id { get; } // Identifier exposed by the component for lookup and reporting.
 
     /// <summary>Creates a run-local session for adaptive destroy and repair selection.</summary>
     /// <param name="destroyOperatorCount">Number of destroy operators available to the session.</param>
     /// <param name="repairOperatorCount">Number of repair operators available to the session.</param>
     /// <param name="parameters">Settings supplied to the session.</param>
     /// <returns>The session used to select operator pairs during the run.</returns>
-    IAdaptiveLargeNeighborhoodOperatorSelectionSession CreateSession(
-        int destroyOperatorCount,
-        int repairOperatorCount,
-        AdaptiveLargeNeighborhoodSearchParameters parameters);
+    IAdaptiveLargeNeighborhoodOperatorSelectionSession CreateSession( // Creates a run-local session for adaptive destroy and repair selection.
+        int destroyOperatorCount, // Number of destroy operators available to the session.
+        int repairOperatorCount, // Number of repair operators available to the session.
+        AdaptiveLargeNeighborhoodSearchParameters parameters); // Settings supplied to the session.
 }
 
 /// <summary>
@@ -34,38 +34,38 @@ public interface IAdaptiveLargeNeighborhoodOperatorSelectionStrategy
 public interface IAdaptiveLargeNeighborhoodOperatorSelectionSession
 {
     /// <summary>Identifier of the selection or adaptation strategy.</summary>
-    string StrategyId { get; }
+    string StrategyId { get; } // Identifier of the selection or adaptation strategy.
 
     /// <summary>Number of recorded segment-level updates.</summary>
-    long SegmentUpdateCount { get; }
+    long SegmentUpdateCount { get; } // Number of recorded segment-level updates.
 
     /// <summary>Chooses the destroy and repair operators for the current iteration.</summary>
     /// <param name="random">Run-owned random source available to the operation.</param>
     /// <param name="iteration">Search iteration at which this operation is invoked.</param>
     /// <returns>The selected pair and its selection metadata.</returns>
-    AdaptiveLargeNeighborhoodOperatorSelection Select(
-        IRandomSource random,
-        int iteration);
+    AdaptiveLargeNeighborhoodOperatorSelection Select( // Chooses the destroy and repair operators for the current iteration.
+        IRandomSource random, // Run-owned random source available to the operation.
+        int iteration); // Search iteration at which this operation is invoked.
 
     /// <summary>Credits an observed reward to the selected operator pair.</summary>
     /// <param name="selection">The selected destroy and repair operator pair and its metadata.</param>
     /// <param name="reward">The observed reward for the selected pair.</param>
-    void RecordOutcome(
-        in AdaptiveLargeNeighborhoodOperatorSelection selection,
-        double reward);
+    void RecordOutcome( // Credits an observed reward to the selected operator pair.
+        in AdaptiveLargeNeighborhoodOperatorSelection selection, // The selected destroy and repair operator pair and its metadata.
+        double reward); // The observed reward for the selected pair.
 
     /// <summary>Finalizes selection bookkeeping for the iteration.</summary>
     /// <param name="iteration">Search iteration at which this operation is invoked.</param>
-    void CompleteIteration(
-        int iteration);
+    void CompleteIteration( // Finalizes selection bookkeeping for the iteration.
+        int iteration); // Search iteration at which this operation is invoked.
 
     /// <summary>Collects the current metrics for the selected pair.</summary>
     /// <param name="selection">The selected destroy and repair operator pair and its metadata.</param>
     /// <param name="iteration">Search iteration at which this operation is invoked.</param>
     /// <returns>The selection metrics exposed to observers.</returns>
-    AdaptiveLargeNeighborhoodOperatorSelection GetCurrentSelectionMetrics(
-        in AdaptiveLargeNeighborhoodOperatorSelection selection,
-        int iteration);
+    AdaptiveLargeNeighborhoodOperatorSelection GetCurrentSelectionMetrics( // Collects the current metrics for the selected pair.
+        in AdaptiveLargeNeighborhoodOperatorSelection selection, // The selected destroy and repair operator pair and its metadata.
+        int iteration); // Search iteration at which this operation is invoked.
 }
 
 /// <summary>
@@ -91,10 +91,10 @@ public sealed class IndependentSegmentedRouletteOperatorSelectionStrategy :
     /// <param name="repairOperatorCount">Number of repair operators available to the session.</param>
     /// <param name="parameters">Settings supplied to the session.</param>
     /// <returns>The session used to select operator pairs during the run.</returns>
-    public IAdaptiveLargeNeighborhoodOperatorSelectionSession CreateSession(
-        int destroyOperatorCount,
-        int repairOperatorCount,
-        AdaptiveLargeNeighborhoodSearchParameters parameters)
+    public IAdaptiveLargeNeighborhoodOperatorSelectionSession CreateSession( // Creates a run-local session for adaptive destroy and repair selection.
+        int destroyOperatorCount, // Number of destroy operators available to the session.
+        int repairOperatorCount, // Number of repair operators available to the session.
+        AdaptiveLargeNeighborhoodSearchParameters parameters) // Settings supplied to the session.
     {
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
 
@@ -258,7 +258,7 @@ public sealed class IndependentSegmentedRouletteOperatorSelectionStrategy :
             int[] usage,
             double reactionFactor)
         {
-            for (int i = 0; i < weights.Length; i++)
+            for (int i = 0; i < weights.Length; i++) // Visit each element of weights in index order.
             {
                 weights[i] =
                     AdaptiveLargeNeighborhoodAdaptation.UpdateWeight(

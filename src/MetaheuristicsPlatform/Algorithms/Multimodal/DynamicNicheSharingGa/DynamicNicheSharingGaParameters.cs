@@ -14,14 +14,14 @@ public sealed class DynamicNicheSharingGaParameters : IMetaheuristicParameters
     /// <summary>Gets the configured probability of attempting mutation.</summary>
     public double MutationProbability { get; init; } = -1.0; // Supply the probability used by the mutation decision.
     /// <summary>Distribution index controlling the spread of simulated-binary or polynomial variation.</summary>
-    public double DistributionIndex { get; init; } = 20.0;
+    public double DistributionIndex { get; init; } = 20.0; // Distribution index controlling the spread of simulated-binary or polynomial variation.
     /// <summary>Gets the configured radius used by the niching policy.</summary>
     public double NicheRadius { get; init; } = 0.1; // Pass the configured distance threshold to niching decisions.
     /// <summary>Configured upper bound on the number of optima retained.</summary>
-    public int MaximumOptima { get; init; } = 20;
+    public int MaximumOptima { get; init; } = 20; // Configured upper bound on the number of optima retained.
     /// <summary>Gets the configured sharing alpha for the search.</summary>
     /// <remarks>The property initializer supplies <c>1.0</c>.</remarks>
-    public double SharingAlpha { get; init; } = 1.0;
+    public double SharingAlpha { get; init; } = 1.0; // Gets the configured sharing alpha for the search.
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.

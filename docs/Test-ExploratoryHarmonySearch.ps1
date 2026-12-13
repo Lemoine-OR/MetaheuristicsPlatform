@@ -14,7 +14,7 @@ $tests=Read-Utf8File "tests\\MetaheuristicsPlatform.Tests\\ExploratoryHarmonySea
 $page=Read-Utf8File "docs\\pages\\algorithms\\exploratory-harmony-search-das-mukhopadhyay-roy-abraham-panigrahi-2011.md"
 $science=$optimizer+$parameters+$page
 
-foreach($marker in @(
+foreach($marker in @( # Check each required content marker against the generated documentation.
     "exploratory-harmony-search-das-mukhopadhyay-roy-abraham-panigrahi-2011",
     "10.1109/TSMCB.2010.2046035",
     "ExploratoryHarmonySearchOptimizer",
@@ -28,7 +28,7 @@ foreach($marker in @(
         throw "EHS validation: scientific marker '$marker' is missing."
     }
 }
-foreach($marker in @(
+foreach($marker in @( # Check each required content marker against the generated documentation.
     "PublishedDefaultKIsOnePointOneSeven",
     "FineTuningWidthUsesHarmonyMemoryStandardDeviation",
     "FactoryCreatesScientificIdentity"
@@ -37,7 +37,7 @@ foreach($marker in @(
         throw "EHS validation: focused test '$marker' is missing."
     }
 }
-foreach($marker in @(
+foreach($marker in @( # Check each required content marker against the generated documentation.
     "## API example","### Problem formulation","### Update equations / iterations",
     "### Assumptions","### Convergence conditions","### Scientific references"
 )){

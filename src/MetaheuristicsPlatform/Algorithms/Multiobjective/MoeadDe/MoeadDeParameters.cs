@@ -8,16 +8,16 @@ public sealed class MoeadDeParameters : IMetaheuristicParameters
     /// <summary>Gets the configured generation limit.</summary>
     public int MaximumGenerations { get; init; } = 200; // Expose the generation budget independently of the stopping criterion.
     /// <summary>Configured number of entries considered in the neighborhood.</summary>
-    public int NeighborhoodSize { get; init; } = 20;
+    public int NeighborhoodSize { get; init; } = 20; // Configured number of entries considered in the neighborhood.
     /// <summary>Probability of selecting parents from the local mating neighborhood.</summary>
-    public double NeighborhoodMatingProbability { get; init; } = 0.9;
+    public double NeighborhoodMatingProbability { get; init; } = 0.9; // Probability of selecting parents from the local mating neighborhood.
     /// <summary>Scale applied to the difference vector in differential mutation.</summary>
-    public double DifferentialWeight { get; init; } = 0.5;
+    public double DifferentialWeight { get; init; } = 0.5; // Scale applied to the difference vector in differential mutation.
     /// <summary>Gets the configured probability of attempting crossover.</summary>
     public double CrossoverProbability { get; init; } = 1.0; // Supply the probability used by the recombination decision.
     /// <summary>Gets the configured maximum replacements for the search.</summary>
     /// <remarks>The property initializer supplies <c>2</c>.</remarks>
-    public int MaximumReplacements { get; init; } = 2;
+    public int MaximumReplacements { get; init; } = 2; // Gets the configured maximum replacements for the search.
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.

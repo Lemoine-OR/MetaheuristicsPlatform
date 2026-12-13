@@ -7,13 +7,13 @@ $ErrorActionPreference = "Stop" # Stop the script when a command reports an erro
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
 function Read-Utf8([string]$Relative) { # Resolve an input relative to the configured root and read it as UTF-8.
-    $path = Join-Path $Root $Relative
-    if (-not (Test-Path -LiteralPath $path)) {
+    $path = Join-Path $Root $Relative # Resolve the requested file against the supplied repository root.
+    if (-not (Test-Path -LiteralPath $path)) { # Report a missing input before attempting to open it.
         throw "Scientific formula quality: missing '$Relative'."
     }
 
     return [System.IO.File]::ReadAllText( # Return the complete decoded text to the caller.
-        $path,
+        $path, # Supply the already resolved file path to the read operation.
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 }
 
@@ -108,7 +108,7 @@ function Get-MarkdownApiExample([string]$RelativePage) {
     return $code.Groups["code"].Value.Trim()
 }
 
-$catalog =
+$catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     (Read-Utf8 "docs\algorithm-catalog.json") |
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 

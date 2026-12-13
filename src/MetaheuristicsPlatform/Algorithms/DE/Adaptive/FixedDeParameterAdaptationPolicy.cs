@@ -13,9 +13,9 @@ public sealed class FixedDeParameterAdaptationPolicy :
     /// <summary>Creates the policy with the supplied configuration.</summary>
     /// <param name="differentialWeight">Scale applied to the difference vector during mutation.</param>
     /// <param name="crossoverProbability">Probability used by the crossover decision.</param>
-    public FixedDeParameterAdaptationPolicy(
-        double differentialWeight,
-        double crossoverProbability)
+    public FixedDeParameterAdaptationPolicy( // Creates the policy with the supplied configuration.
+        double differentialWeight, // Scale applied to the difference vector during mutation.
+        double crossoverProbability) // Probability used by the crossover decision.
     { // Establish the initial state of FixedDeParameterAdaptationPolicy.
         _parameters =
             new DeControlParameters(
@@ -36,9 +36,9 @@ public sealed class FixedDeParameterAdaptationPolicy :
     /// <summary>Initializes adaptation for a new run.</summary>
     /// <param name="buffers">Workspace for target-specific control parameters.</param>
     /// <param name="activePopulationSize">Number of active targets when the run starts.</param>
-    public void Initialize(
-        DeParameterBuffers buffers,
-        int activePopulationSize)
+    public void Initialize( // Initializes adaptation for a new run.
+        DeParameterBuffers buffers, // Workspace for target-specific control parameters.
+        int activePopulationSize) // Number of active targets when the run starts.
     {
         ArgumentNullException.ThrowIfNull(buffers);
 
@@ -64,10 +64,10 @@ public sealed class FixedDeParameterAdaptationPolicy :
     /// <param name="context">Generation state used by the adaptation policy.</param>
     /// <param name="buffers">Workspace receiving the control parameters.</param>
     /// <param name="randomStreams">Target-owned random streams available to the policy.</param>
-    public void PrepareGeneration(
-        in DeGenerationAdaptationContext context,
-        DeParameterBuffers buffers,
-        DeTargetRandomStreams randomStreams)
+    public void PrepareGeneration( // Prepares control parameters for the active targets of the upcoming generation.
+        in DeGenerationAdaptationContext context, // Generation state used by the adaptation policy.
+        DeParameterBuffers buffers, // Workspace receiving the control parameters.
+        DeTargetRandomStreams randomStreams) // Target-owned random streams available to the policy.
     {
         ArgumentNullException.ThrowIfNull(buffers);
         ArgumentNullException.ThrowIfNull(randomStreams);
@@ -90,10 +90,10 @@ public sealed class FixedDeParameterAdaptationPolicy :
     /// <param name="context">State of the completed generation.</param>
     /// <param name="buffers">Control-parameter workspace associated with this run.</param>
     /// <param name="feedback">Selection feedback for the processed targets.</param>
-    public void CompleteGeneration(
-        in DeGenerationAdaptationContext context,
-        DeParameterBuffers buffers,
-        ReadOnlySpan<DeSelectionFeedback> feedback)
+    public void CompleteGeneration( // Consumes selection feedback after a generation finishes.
+        in DeGenerationAdaptationContext context, // State of the completed generation.
+        DeParameterBuffers buffers, // Control-parameter workspace associated with this run.
+        ReadOnlySpan<DeSelectionFeedback> feedback) // Selection feedback for the processed targets.
     {
         ArgumentNullException.ThrowIfNull(buffers);
 

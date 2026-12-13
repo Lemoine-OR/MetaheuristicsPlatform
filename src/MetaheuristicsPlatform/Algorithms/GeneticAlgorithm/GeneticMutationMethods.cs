@@ -9,8 +9,8 @@ public sealed class BitFlipGeneticMutationMethod :
 {
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="perBitProbability">Probability of attempting to flip each bit.</param>
-    public BitFlipGeneticMutationMethod(
-        double perBitProbability)
+    public BitFlipGeneticMutationMethod( // Initializes the component with the supplied settings.
+        double perBitProbability) // Probability of attempting to flip each bit.
     { // Establish the initial state of BitFlipGeneticMutationMethod.
         ValidateProbability(
             perBitProbability,
@@ -20,17 +20,17 @@ public sealed class BitFlipGeneticMutationMethod :
     } // Complete BitFlipGeneticMutationMethod construction after its initialization steps.
 
     /// <summary>Probability of attempting mutation at each bit.</summary>
-    public double PerBitProbability { get; }
+    public double PerBitProbability { get; } // Probability of attempting mutation at each bit.
 
     /// <summary>Applies the candidate mutation used by the genetic search.</summary>
     /// <param name="solution">Solution passed to the operation.</param>
     /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
     /// <param name="random">Run-owned random source available to the operation.</param>
     /// <returns>The candidate produced by mutation.</returns>
-    public bool[] Mutate(
-        bool[] solution,
-        IOptimizationProblem<bool[]> problem,
-        IRandomSource random)
+    public bool[] Mutate( // Applies the candidate mutation used by the genetic search.
+        bool[] solution, // Solution passed to the operation.
+        IOptimizationProblem<bool[]> problem, // Problem supplying the objective and any domain-specific constraints.
+        IRandomSource random) // Run-owned random source available to the operation.
     {
         ArgumentNullException.ThrowIfNull(solution);
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
@@ -74,10 +74,10 @@ public sealed class IntegerRandomResetGeneticMutationMethod :
     /// <param name="exclusiveUpperBounds">Exclusive upper bounds for the integer coordinates.</param>
     /// <param name="perGeneProbability">Probability of attempting mutation at each gene.</param>
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
-    public IntegerRandomResetGeneticMutationMethod(
-        IReadOnlyList<int> inclusiveLowerBounds,
-        IReadOnlyList<int> exclusiveUpperBounds,
-        double perGeneProbability)
+    public IntegerRandomResetGeneticMutationMethod( // Initializes the component with the supplied settings.
+        IReadOnlyList<int> inclusiveLowerBounds, // Inclusive lower bounds for the integer coordinates.
+        IReadOnlyList<int> exclusiveUpperBounds, // Exclusive upper bounds for the integer coordinates.
+        double perGeneProbability) // Probability of attempting mutation at each gene.
     { // Establish the initial state of IntegerRandomResetGeneticMutationMethod.
         ArgumentNullException.ThrowIfNull(inclusiveLowerBounds);
         ArgumentNullException.ThrowIfNull(exclusiveUpperBounds);
@@ -121,17 +121,17 @@ public sealed class IntegerRandomResetGeneticMutationMethod :
     } // Complete IntegerRandomResetGeneticMutationMethod construction after its initialization steps.
 
     /// <summary>Probability of attempting mutation at each gene.</summary>
-    public double PerGeneProbability { get; }
+    public double PerGeneProbability { get; } // Probability of attempting mutation at each gene.
 
     /// <summary>Applies the candidate mutation used by the genetic search.</summary>
     /// <param name="solution">Solution passed to the operation.</param>
     /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
     /// <param name="random">Run-owned random source available to the operation.</param>
     /// <returns>The candidate produced by mutation.</returns>
-    public int[] Mutate(
-        int[] solution,
-        IOptimizationProblem<int[]> problem,
-        IRandomSource random)
+    public int[] Mutate( // Applies the candidate mutation used by the genetic search.
+        int[] solution, // Solution passed to the operation.
+        IOptimizationProblem<int[]> problem, // Problem supplying the objective and any domain-specific constraints.
+        IRandomSource random) // Run-owned random source available to the operation.
     {
         ArgumentNullException.ThrowIfNull(solution);
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
@@ -189,10 +189,10 @@ public sealed class SwapGeneticMutationMethod<T> :
     /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
     /// <param name="random">Run-owned random source available to the operation.</param>
     /// <returns>The candidate produced by mutation.</returns>
-    public T[] Mutate(
-        T[] solution,
-        IOptimizationProblem<T[]> problem,
-        IRandomSource random)
+    public T[] Mutate( // Applies the candidate mutation used by the genetic search.
+        T[] solution, // Solution passed to the operation.
+        IOptimizationProblem<T[]> problem, // Problem supplying the objective and any domain-specific constraints.
+        IRandomSource random) // Run-owned random source available to the operation.
     {
         ArgumentNullException.ThrowIfNull(solution);
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
@@ -222,10 +222,10 @@ public sealed class InversionGeneticMutationMethod<T> :
     /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
     /// <param name="random">Run-owned random source available to the operation.</param>
     /// <returns>The candidate produced by mutation.</returns>
-    public T[] Mutate(
-        T[] solution,
-        IOptimizationProblem<T[]> problem,
-        IRandomSource random)
+    public T[] Mutate( // Applies the candidate mutation used by the genetic search.
+        T[] solution, // Solution passed to the operation.
+        IOptimizationProblem<T[]> problem, // Problem supplying the objective and any domain-specific constraints.
+        IRandomSource random) // Run-owned random source available to the operation.
     {
         ArgumentNullException.ThrowIfNull(solution);
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
@@ -269,11 +269,11 @@ public sealed class BoundedGaussianGeneticMutationMethod :
     /// <param name="standardDeviation">Spread of the Gaussian perturbation.</param>
     /// <param name="perGeneProbability">Probability of attempting mutation at each gene.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
-    public BoundedGaussianGeneticMutationMethod(
-        IReadOnlyList<double> lowerBounds,
-        IReadOnlyList<double> upperBounds,
-        double standardDeviation,
-        double perGeneProbability)
+    public BoundedGaussianGeneticMutationMethod( // Initializes the component with the supplied settings.
+        IReadOnlyList<double> lowerBounds, // Lower bounds for the candidate coordinates.
+        IReadOnlyList<double> upperBounds, // Upper bounds for the candidate coordinates.
+        double standardDeviation, // Spread of the Gaussian perturbation.
+        double perGeneProbability) // Probability of attempting mutation at each gene.
     { // Establish the initial state of BoundedGaussianGeneticMutationMethod.
         (_lowerBounds, _upperBounds) =
             RealMutationUtilities.CopyAndValidateBounds(
@@ -292,19 +292,19 @@ public sealed class BoundedGaussianGeneticMutationMethod :
     } // Complete BoundedGaussianGeneticMutationMethod construction after its initialization steps.
 
     /// <summary>Spread of the sampling distribution.</summary>
-    public double StandardDeviation { get; }
+    public double StandardDeviation { get; } // Spread of the sampling distribution.
     /// <summary>Probability of attempting mutation at each gene.</summary>
-    public double PerGeneProbability { get; }
+    public double PerGeneProbability { get; } // Probability of attempting mutation at each gene.
 
     /// <summary>Applies the candidate mutation used by the genetic search.</summary>
     /// <param name="solution">Solution passed to the operation.</param>
     /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
     /// <param name="random">Run-owned random source available to the operation.</param>
     /// <returns>The candidate produced by mutation.</returns>
-    public double[] Mutate(
-        double[] solution,
-        IOptimizationProblem<double[]> problem,
-        IRandomSource random)
+    public double[] Mutate( // Applies the candidate mutation used by the genetic search.
+        double[] solution, // Solution passed to the operation.
+        IOptimizationProblem<double[]> problem, // Problem supplying the objective and any domain-specific constraints.
+        IRandomSource random) // Run-owned random source available to the operation.
     {
         RealMutationUtilities.ValidateSolution(
             solution,
@@ -352,11 +352,11 @@ public sealed class BoundedPolynomialGeneticMutationMethod :
     /// <param name="distributionIndex">Distribution index controlling the spread of the variation operator.</param>
     /// <param name="perGeneProbability">Probability of attempting mutation at each gene.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
-    public BoundedPolynomialGeneticMutationMethod(
-        IReadOnlyList<double> lowerBounds,
-        IReadOnlyList<double> upperBounds,
-        double distributionIndex = 20.0,
-        double perGeneProbability = 0.01)
+    public BoundedPolynomialGeneticMutationMethod( // Initializes the component with the supplied settings.
+        IReadOnlyList<double> lowerBounds, // Lower bounds for the candidate coordinates.
+        IReadOnlyList<double> upperBounds, // Upper bounds for the candidate coordinates.
+        double distributionIndex = 20.0, // Distribution index controlling the spread of the variation operator.
+        double perGeneProbability = 0.01) // Probability of attempting mutation at each gene.
     { // Establish the initial state of BoundedPolynomialGeneticMutationMethod.
         (_lowerBounds, _upperBounds) =
             RealMutationUtilities.CopyAndValidateBounds(
@@ -375,19 +375,19 @@ public sealed class BoundedPolynomialGeneticMutationMethod :
     } // Complete BoundedPolynomialGeneticMutationMethod construction after its initialization steps.
 
     /// <summary>Index governing the spread of the variation distribution.</summary>
-    public double DistributionIndex { get; }
+    public double DistributionIndex { get; } // Index governing the spread of the variation distribution.
     /// <summary>Probability of attempting mutation at each gene.</summary>
-    public double PerGeneProbability { get; }
+    public double PerGeneProbability { get; } // Probability of attempting mutation at each gene.
 
     /// <summary>Applies the candidate mutation used by the genetic search.</summary>
     /// <param name="solution">Solution passed to the operation.</param>
     /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
     /// <param name="random">Run-owned random source available to the operation.</param>
     /// <returns>The candidate produced by mutation.</returns>
-    public double[] Mutate(
-        double[] solution,
-        IOptimizationProblem<double[]> problem,
-        IRandomSource random)
+    public double[] Mutate( // Applies the candidate mutation used by the genetic search.
+        double[] solution, // Solution passed to the operation.
+        IOptimizationProblem<double[]> problem, // Problem supplying the objective and any domain-specific constraints.
+        IRandomSource random) // Run-owned random source available to the operation.
     {
         RealMutationUtilities.ValidateSolution(
             solution,

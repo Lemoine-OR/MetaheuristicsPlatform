@@ -8,7 +8,7 @@ public sealed class MaxElapsedTimeStoppingCriterion : IStoppingCriterion
     /// <summary>Creates a criterion with a fixed limit for the run.</summary>
     /// <param name="maxElapsed">Positive wall-clock duration to allow.</param>
     /// <exception cref="ArgumentOutOfRangeException">The duration is zero or negative.</exception>
-    public MaxElapsedTimeStoppingCriterion(TimeSpan maxElapsed)
+    public MaxElapsedTimeStoppingCriterion(TimeSpan maxElapsed) // Creates a criterion with a fixed limit for the run.
     { // Establish the initial state of MaxElapsedTimeStoppingCriterion.
         if (maxElapsed <= TimeSpan.Zero)
         {
@@ -19,16 +19,16 @@ public sealed class MaxElapsedTimeStoppingCriterion : IStoppingCriterion
     } // Complete MaxElapsedTimeStoppingCriterion construction after its initialization steps.
 
     /// <summary>Gets the inclusive elapsed-time limit.</summary>
-    public TimeSpan MaxElapsed { get; }
+    public TimeSpan MaxElapsed { get; } // Gets the inclusive elapsed-time limit.
 
     /// <summary>Gets the criterion name reported in stopping decisions.</summary>
-    public string Name => "MaxElapsedTime";
+    public string Name => "MaxElapsedTime"; // Gets the criterion name reported in stopping decisions.
 
     /// <summary>Stops when the recorded elapsed time reaches the configured duration.</summary>
     /// <param name="state">Run state at the current stopping checkpoint.</param>
     /// <param name="sense">Optimization direction. No objective comparison is needed.</param>
     /// <returns>A stop decision when the limit is reached, otherwise a continue decision.</returns>
-    public StoppingDecision Evaluate(in OptimizationState state, OptimizationSense sense) =>
+    public StoppingDecision Evaluate(in OptimizationState state, OptimizationSense sense) => // Stops when the recorded elapsed time reaches the configured duration.
         state.Elapsed >= MaxElapsed
             ? StoppingDecision.Stop(Name, $"Maximum elapsed time ({MaxElapsed}) reached.")
             : StoppingDecision.Continue(Name);

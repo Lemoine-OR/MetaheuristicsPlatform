@@ -3,13 +3,13 @@ using MetaheuristicsPlatform.Random; // Use the platform abstraction for control
 namespace MetaheuristicsPlatform.Algorithms.AdaptiveLargeNeighborhoodSearch;
 
 /// <summary>Tracks scores and weights for adaptive destroy and repair selection.</summary>
-public static class AdaptiveLargeNeighborhoodAdaptation
+public static class AdaptiveLargeNeighborhoodAdaptation // Tracks scores and weights for adaptive destroy and repair selection.
 {
     /// <summary>Samples an index using the supplied weights.</summary>
     /// <param name="weights">Weights used or written by the operation.</param>
     /// <param name="random">Run-owned random source available to the operation.</param>
     /// <returns>The index selected by weighted sampling.</returns>
-    public static int SelectIndex(IReadOnlyList<double> weights, IRandomSource random)
+    public static int SelectIndex(IReadOnlyList<double> weights, IRandomSource random) // Samples an index using the supplied weights.
     {
         ArgumentNullException.ThrowIfNull(weights);
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
@@ -51,11 +51,11 @@ public static class AdaptiveLargeNeighborhoodAdaptation
     /// <param name="usageCount">The number of operator uses during the adaptation window.</param>
     /// <param name="reactionFactor">The weight assigned to the observed average reward.</param>
     /// <returns>The weight for the next adaptation period.</returns>
-    public static double UpdateWeight(
-        double currentWeight,
-        double accumulatedScore,
-        int usageCount,
-        double reactionFactor)
+    public static double UpdateWeight( // Combines the old operator weight with the mean reward over its uses.
+        double currentWeight, // The operator weight at the beginning of adaptation.
+        double accumulatedScore, // The accumulated rewards for the operator during the adaptation window.
+        int usageCount, // The number of operator uses during the adaptation window.
+        double reactionFactor) // The weight assigned to the observed average reward.
     {
         if (!double.IsFinite(currentWeight) || currentWeight < 0.0)
             throw new ArgumentOutOfRangeException(nameof(currentWeight));
@@ -82,12 +82,12 @@ public static class AdaptiveLargeNeighborhoodAdaptation
     /// <param name="accepted">Whether the candidate was accepted.</param>
     /// <param name="parameters">Settings supplied to the session.</param>
     /// <returns>The reward credited to the selected operator pair.</returns>
-    public static double DetermineReward(
-        bool isNovel,
-        bool isNewGlobalBest,
-        bool improvesCurrent,
-        bool accepted,
-        AdaptiveLargeNeighborhoodSearchParameters parameters)
+    public static double DetermineReward( // Chooses a reward from the candidate outcome and novelty flags.
+        bool isNovel, // Whether the candidate qualifies as a new solution.
+        bool isNewGlobalBest, // Whether the candidate improves the best known objective.
+        bool improvesCurrent, // Whether the candidate improves the incumbent objective.
+        bool accepted, // Whether the candidate was accepted.
+        AdaptiveLargeNeighborhoodSearchParameters parameters) // Settings supplied to the session.
     {
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
 

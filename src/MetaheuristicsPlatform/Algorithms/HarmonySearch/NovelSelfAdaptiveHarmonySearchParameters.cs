@@ -8,23 +8,23 @@ public sealed class NovelSelfAdaptiveHarmonySearchParameters : IMetaheuristicPar
     /// <summary>Gets the configured number of solutions retained in harmony memory.</summary>
     public int HarmonyMemorySize { get; init; } = 10; // Expose the capacity used when harmony memory is initialized.
     /// <summary>Configured limit on newly improvised harmonies.</summary>
-    public int MaximumImprovisations { get; init; } = 50000;
+    public int MaximumImprovisations { get; init; } = 50000; // Configured limit on newly improvised harmonies.
     /// <summary>Gets the configured fitness standard deviation threshold for the search.</summary>
     /// <remarks>The property initializer supplies <c>0.0001</c>.</remarks>
-    public double FitnessStandardDeviationThreshold { get; init; } = 0.0001;
+    public double FitnessStandardDeviationThreshold { get; init; } = 0.0001; // Gets the configured fitness standard deviation threshold for the search.
 
     // HMCR is dimension-derived in NSHS; this property is a state-report fallback.
     /// <summary>Gets the configured probability of drawing a coordinate from harmony memory.</summary>
     public double HarmonyMemoryConsiderationRate { get; init; } = 0.5; // Use this rate to choose between memory and exploration.
     /// <summary>Pitch-adjustment rate exposed for reporting.</summary>
-    public double ReportedPitchAdjustmentRate => 0.0;
+    public double ReportedPitchAdjustmentRate => 0.0; // Pitch-adjustment rate exposed for reporting.
     /// <summary>Pitch-adjustment bandwidth exposed for reporting.</summary>
-    public double ReportedPitchAdjustmentBandwidth => FitnessStandardDeviationThreshold;
+    public double ReportedPitchAdjustmentBandwidth => FitnessStandardDeviationThreshold; // Pitch-adjustment bandwidth exposed for reporting.
 
     /// <summary>Resolves the dimension-dependent memory consideration rate.</summary>
     /// <param name="dimension">The number of coordinates in each candidate.</param>
     /// <returns>The rate used to consider harmony memory.</returns>
-    public static double GetHarmonyMemoryConsiderationRate(int dimension)
+    public static double GetHarmonyMemoryConsiderationRate(int dimension) // Resolves the dimension-dependent memory consideration rate.
     {
         if (dimension <= 0)
         {

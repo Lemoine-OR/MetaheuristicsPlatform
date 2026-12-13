@@ -41,7 +41,7 @@ public sealed class GuidedLocalSearchOptimizer<
     private readonly IEqualityComparer<TFeature>? _featureComparer;
 
     /// <summary>Creates a canonical generic Guided Local Search optimizer.</summary>
-    public GuidedLocalSearchOptimizer(
+    public GuidedLocalSearchOptimizer( // Creates a canonical generic Guided Local Search optimizer.
         INeighborhoodSearchInitialSolutionGenerator<TSolution> initialGenerator,
         IEnumeratedNeighborhood<TSolution, TMove, TMoveEnumerator> neighborhood,
         IReversibleMoveOperator<TSolution, TMove, TUndo> moveOperator,

@@ -10,21 +10,21 @@ public sealed class BatAlgorithmParameters : IMetaheuristicParameters
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 200; // Expose the iteration budget used by the search loop.
     /// <summary>Lower endpoint of the bat frequency range.</summary>
-    public double MinimumFrequency { get; init; } = 0.0;
+    public double MinimumFrequency { get; init; } = 0.0; // Lower endpoint of the bat frequency range.
     /// <summary>Upper endpoint of the bat frequency range.</summary>
-    public double MaximumFrequency { get; init; } = 2.0;
+    public double MaximumFrequency { get; init; } = 2.0; // Upper endpoint of the bat frequency range.
     /// <summary>Gets the configured initial loudness for the search.</summary>
     /// <remarks>The property initializer supplies <c>1.0</c>.</remarks>
-    public double InitialLoudness { get; init; } = 1.0;
+    public double InitialLoudness { get; init; } = 1.0; // Gets the configured initial loudness for the search.
     /// <summary>Gets the configured initial pulse rate for the search.</summary>
     /// <remarks>The property initializer supplies <c>0.5</c>.</remarks>
-    public double InitialPulseRate { get; init; } = 0.5;
+    public double InitialPulseRate { get; init; } = 0.5; // Gets the configured initial pulse rate for the search.
     /// <summary>Gets the configured loudness decay for the search.</summary>
     /// <remarks>The property initializer supplies <c>0.9</c>.</remarks>
-    public double LoudnessDecay { get; init; } = 0.9;
+    public double LoudnessDecay { get; init; } = 0.9; // Gets the configured loudness decay for the search.
     /// <summary>Gets the configured pulse growth for the search.</summary>
     /// <remarks>The property initializer supplies <c>0.9</c>.</remarks>
-    public double PulseGrowth { get; init; } = 0.9;
+    public double PulseGrowth { get; init; } = 0.9; // Gets the configured pulse growth for the search.
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.

@@ -1,14 +1,14 @@
 namespace MetaheuristicsPlatform.Algorithms.GreyWolf;
 
 /// <summary>Identifies the algorithm phase reported by a search checkpoint.</summary>
-public enum GreyWolfOptimizerPhase
+public enum GreyWolfOptimizerPhase // Identifies the algorithm phase reported by a search checkpoint.
 {
     /// <summary>Initializes the search state before the main search loop.</summary>
-    Initialization = 0,
+    Initialization = 0, // Initializes the search state before the main search loop.
     /// <summary>Identifies a checkpoint during the main search phase.</summary>
-    Search = 1,
+    Search = 1, // Identifies a checkpoint during the main search phase.
     /// <summary>Publishes the state after the current iteration has completed.</summary>
-    CompletedIteration = 2
+    CompletedIteration = 2 // Publishes the state after the current iteration has completed.
 }
 
 /// <summary>Captures observables reported at an algorithm checkpoint.</summary>
@@ -20,4 +20,4 @@ public enum GreyWolfOptimizerPhase
 /// <param name="BetaFitness">Fitness of the beta guide, when available.</param>
 /// <param name="DeltaFitness">Fitness of the delta guide, when available.</param>
 public readonly record struct GreyWolfOptimizerState(
-    int Iteration, GreyWolfOptimizerPhase Phase, int PopulationSize, double A, double? AlphaFitness, double? BetaFitness, double? DeltaFitness);
+    int Iteration, GreyWolfOptimizerPhase Phase, int PopulationSize, double A, double? AlphaFitness, double? BetaFitness, double? DeltaFitness); // Iteration index recorded at the checkpoint.

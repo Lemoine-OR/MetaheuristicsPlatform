@@ -6,10 +6,10 @@ namespace MetaheuristicsPlatform.Algorithms.Acceptance;
 public sealed class GreatDelugeParameters : IMetaheuristicParameters
 {
     /// <summary>Positive absolute level change after each attempted transition.</summary>
-    public double RainSpeed { get; init; } = 0.01;
+    public double RainSpeed { get; init; } = 0.01; // Positive absolute level change after each attempted transition.
 
     /// <summary>Limit on consecutive samples that produce no move.</summary>
-    public int MaximumConsecutiveSamplingFailures { get; init; } = 64;
+    public int MaximumConsecutiveSamplingFailures { get; init; } = 64; // Limit on consecutive samples that produce no move.
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.

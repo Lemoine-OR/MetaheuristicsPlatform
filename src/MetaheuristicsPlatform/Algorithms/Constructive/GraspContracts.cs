@@ -4,20 +4,20 @@ using MetaheuristicsPlatform.Random; // Use the platform abstraction for control
 namespace MetaheuristicsPlatform.Algorithms.Constructive;
 
 /// <summary>Direction in which the domain-defined GRASP greedy score is better.</summary>
-public enum GraspGreedyScoreSense
+public enum GraspGreedyScoreSense // Direction in which the domain-defined GRASP greedy score is better.
 {
     /// <summary>Lower greedy scores are preferred.</summary>
-    Minimize = 0,
+    Minimize = 0, // Lower greedy scores are preferred.
 
     /// <summary>Higher greedy scores are preferred.</summary>
-    Maximize = 1
+    Maximize = 1 // Higher greedy scores are preferred.
 }
 
 /// <summary>Allocation-free cursor over constructive GRASP candidates.</summary>
 public interface IGraspCandidateEnumerator<TCandidate>
 {
     /// <summary>Moves to the next candidate.</summary>
-    bool MoveNext(out TCandidate candidate);
+    bool MoveNext(out TCandidate candidate); // Moves to the next candidate.
 }
 
 /// <summary>
@@ -32,20 +32,20 @@ public interface IGraspConstructionModel<
     where TEnumerator : struct, IGraspCandidateEnumerator<TCandidate>
 {
     /// <summary>Gets whether lower or higher greedy scores are preferred.</summary>
-    GraspGreedyScoreSense GreedyScoreSense { get; }
+    GraspGreedyScoreSense GreedyScoreSense { get; } // Gets whether lower or higher greedy scores are preferred.
 
     /// <summary>Creates the initial partial solution for one GRASP construction.</summary>
-    TSolution CreateInitialSolution(
+    TSolution CreateInitialSolution( // Creates the initial partial solution for one GRASP construction.
         IOptimizationProblem<TSolution> problem,
         IRandomSource random);
 
     /// <summary>Returns whether the partial solution is complete and ready for objective evaluation.</summary>
-    bool IsComplete(
+    bool IsComplete( // Returns whether the partial solution is complete and ready for objective evaluation.
         in TSolution solution,
         IOptimizationProblem<TSolution> problem);
 
     /// <summary>Creates a fresh candidate cursor for the current partial solution.</summary>
-    TEnumerator GetCandidateEnumerator(
+    TEnumerator GetCandidateEnumerator( // Creates a fresh candidate cursor for the current partial solution.
         in TSolution solution,
         IOptimizationProblem<TSolution> problem);
 
@@ -59,7 +59,7 @@ public interface IGraspConstructionModel<
         IOptimizationProblem<TSolution> problem);
 
     /// <summary>Applies the selected construction component to the owned partial solution.</summary>
-    void ApplyCandidate(
+    void ApplyCandidate( // Applies the selected construction component to the owned partial solution.
         ref TSolution solution,
         in TCandidate candidate,
         IOptimizationProblem<TSolution> problem);
@@ -75,7 +75,7 @@ public readonly record struct GraspConstructionResult<TSolution>(
 public interface IGraspConstructionProcedure<TSolution>
 {
     /// <summary>Builds one complete randomized greedy solution.</summary>
-    GraspConstructionResult<TSolution> Construct(
+    GraspConstructionResult<TSolution> Construct( // Builds one complete randomized greedy solution.
         IOptimizationProblem<TSolution> problem,
         IRandomSource random,
         double alpha,

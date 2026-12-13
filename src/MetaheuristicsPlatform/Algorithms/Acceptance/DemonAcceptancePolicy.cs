@@ -20,7 +20,7 @@ public sealed class DemonAcceptancePolicy : ITrajectoryAcceptancePolicy
     /// <summary>Creates the policy with the supplied configuration.</summary>
     /// <param name="initialCredit">Credit available to the acceptance policy before the first proposal.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
-    public DemonAcceptancePolicy(double initialCredit)
+    public DemonAcceptancePolicy(double initialCredit) // Creates the policy with the supplied configuration.
     { // Establish the initial state of DemonAcceptancePolicy.
         if (!double.IsFinite(initialCredit) || initialCredit < 0.0)
             throw new ArgumentOutOfRangeException(nameof(initialCredit));
@@ -30,19 +30,19 @@ public sealed class DemonAcceptancePolicy : ITrajectoryAcceptancePolicy
     } // Complete DemonAcceptancePolicy construction after its initialization steps.
 
     /// <summary>The credit available to the demon at the start of the search.</summary>
-    public double InitialCredit { get; }
+    public double InitialCredit { get; } // The credit available to the demon at the start of the search.
 
     /// <summary>The credit currently available to pay for worsening moves.</summary>
-    public double Credit { get; private set; }
+    public double Credit { get; private set; } // The credit currently available to pay for worsening moves.
 
     /// <summary>Decides whether to retain the proposed transition.</summary>
     /// <param name="context">Current, candidate, and best objectives together with the trajectory decision context.</param>
     /// <param name="random">Run-owned random source available for stochastic acceptance.</param>
     /// <returns>True when the policy accepts the transition.</returns>
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    [MethodImpl(MethodImplOptions.AggressiveInlining)] // Decides whether to retain the proposed transition.
     public bool ShouldAccept(
-        in TrajectoryAcceptanceContext context,
-        IRandomSource random)
+        in TrajectoryAcceptanceContext context, // Current, candidate, and best objectives together with the trajectory decision context.
+        IRandomSource random) // Run-owned random source available for stochastic acceptance.
     {
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
         double energyChange = ComputeEnergyChange(

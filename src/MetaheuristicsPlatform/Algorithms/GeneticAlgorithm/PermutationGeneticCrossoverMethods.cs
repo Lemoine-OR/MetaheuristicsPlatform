@@ -12,8 +12,8 @@ public sealed class PartiallyMappedGeneticCrossoverMethod<T> :
 
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="comparer">Equality comparer used by the component.</param>
-    public PartiallyMappedGeneticCrossoverMethod(
-        IEqualityComparer<T>? comparer = null)
+    public PartiallyMappedGeneticCrossoverMethod( // Initializes the component with the supplied settings.
+        IEqualityComparer<T>? comparer = null) // Equality comparer used by the component.
     { // Establish the initial state of PartiallyMappedGeneticCrossoverMethod.
         _comparer =
             comparer ?? EqualityComparer<T>.Default;
@@ -25,11 +25,11 @@ public sealed class PartiallyMappedGeneticCrossoverMethod<T> :
     /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
     /// <param name="random">Run-owned random source available to the operation.</param>
     /// <returns>The offspring produced by crossover.</returns>
-    public GeneticOffspringPair<T[]> Crossover(
-        T[] firstParent,
-        T[] secondParent,
-        IOptimizationProblem<T[]> problem,
-        IRandomSource random)
+    public GeneticOffspringPair<T[]> Crossover( // Combines two parent representations using the configured crossover.
+        T[] firstParent, // First parent supplied to crossover.
+        T[] secondParent, // Second parent supplied to crossover.
+        IOptimizationProblem<T[]> problem, // Problem supplying the objective and any domain-specific constraints.
+        IRandomSource random) // Run-owned random source available to the operation.
     {
         PermutationGeneticCrossoverUtilities.ValidateParents(
             firstParent,
@@ -135,8 +135,8 @@ public sealed class OrderGeneticCrossoverMethod<T> :
 
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="comparer">Equality comparer used by the component.</param>
-    public OrderGeneticCrossoverMethod(
-        IEqualityComparer<T>? comparer = null)
+    public OrderGeneticCrossoverMethod( // Initializes the component with the supplied settings.
+        IEqualityComparer<T>? comparer = null) // Equality comparer used by the component.
     { // Establish the initial state of OrderGeneticCrossoverMethod.
         _comparer =
             comparer ?? EqualityComparer<T>.Default;
@@ -148,11 +148,11 @@ public sealed class OrderGeneticCrossoverMethod<T> :
     /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
     /// <param name="random">Run-owned random source available to the operation.</param>
     /// <returns>The offspring produced by crossover.</returns>
-    public GeneticOffspringPair<T[]> Crossover(
-        T[] firstParent,
-        T[] secondParent,
-        IOptimizationProblem<T[]> problem,
-        IRandomSource random)
+    public GeneticOffspringPair<T[]> Crossover( // Combines two parent representations using the configured crossover.
+        T[] firstParent, // First parent supplied to crossover.
+        T[] secondParent, // Second parent supplied to crossover.
+        IOptimizationProblem<T[]> problem, // Problem supplying the objective and any domain-specific constraints.
+        IRandomSource random) // Run-owned random source available to the operation.
     {
         PermutationGeneticCrossoverUtilities.ValidateParents(
             firstParent,

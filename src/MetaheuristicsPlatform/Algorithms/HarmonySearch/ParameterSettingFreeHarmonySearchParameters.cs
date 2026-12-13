@@ -10,10 +10,10 @@ public sealed class ParameterSettingFreeHarmonySearchParameters :
     IMetaheuristicParameters
 {
     /// <summary>Gets Harmony Memory Size (HMS).</summary>
-    public int HarmonyMemorySize { get; init; } = 30;
+    public int HarmonyMemorySize { get; init; } = 30; // Gets Harmony Memory Size (HMS).
 
     /// <summary>Gets the maximum number of completed improvisations.</summary>
-    public int MaximumImprovisations { get; init; } = 3000;
+    public int MaximumImprovisations { get; init; } = 3000; // Gets the maximum number of completed improvisations.
 
     /// <summary>
     /// Gets the number of Harmony-Memory-sized rehearsal cycles.
@@ -71,7 +71,7 @@ public sealed class ParameterSettingFreeHarmonySearchParameters :
 
     /// <summary>Resolves the number of improvisations used during rehearsal.</summary>
     /// <returns>The rehearsal length.</returns>
-    public int GetRehearsalImprovisations()
+    public int GetRehearsalImprovisations() // Resolves the number of improvisations used during rehearsal.
     {
         Validate();
 

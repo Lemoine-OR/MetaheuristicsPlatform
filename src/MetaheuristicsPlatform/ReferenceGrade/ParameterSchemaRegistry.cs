@@ -8,15 +8,15 @@ namespace MetaheuristicsPlatform.ReferenceGrade;
 /// <param name="Minimum">Optional lower bound recorded in the parameter schema.</param>
 /// <param name="Maximum">Optional upper bound recorded in the parameter schema.</param>
 public sealed record ReferenceParameterDescriptor(
-    string Name,
-    string TypeName,
-    string DefaultValue,
-    string Description,
-    double? Minimum = null,
-    double? Maximum = null)
+    string Name, // Name used to identify the entry.
+    string TypeName, // Name of the parameter type recorded in the schema.
+    string DefaultValue, // Text representation of the schema default.
+    string Description, // Description associated with the entry.
+    double? Minimum = null, // Optional lower bound recorded in the parameter schema.
+    double? Maximum = null) // Optional upper bound recorded in the parameter schema.
 {
     /// <summary>Checks the declared parameter metadata for consistency.</summary>
-    public void Validate()
+    public void Validate() // Checks the declared parameter metadata for consistency.
     { // Check the preconditions handled by Validate.
         if (string.IsNullOrWhiteSpace(Name) ||
             string.IsNullOrWhiteSpace(TypeName) ||
@@ -33,20 +33,20 @@ public sealed record ReferenceParameterDescriptor(
 }
 
 /// <summary>Stores parameter schemas keyed by stable algorithm identifiers.</summary>
-public sealed class ParameterSchemaRegistry
+public sealed class ParameterSchemaRegistry // Stores parameter schemas keyed by stable algorithm identifiers.
 {
     private readonly Dictionary<string, IReadOnlyList<ReferenceParameterDescriptor>> _schemas =
         new(StringComparer.Ordinal);
 
     /// <summary>The identifiers for which parameter schemas are registered.</summary>
-    public IReadOnlyCollection<string> AlgorithmIds => _schemas.Keys;
+    public IReadOnlyCollection<string> AlgorithmIds => _schemas.Keys; // The identifiers for which parameter schemas are registered.
 
     /// <summary>Associates an algorithm identifier with its parameter descriptors.</summary>
     /// <param name="algorithmId">The identifier associated with the algorithm.</param>
     /// <param name="descriptors">The parameter descriptors registered for the algorithm.</param>
-    public void Register(
-        string algorithmId,
-        IEnumerable<ReferenceParameterDescriptor> descriptors)
+    public void Register( // Associates an algorithm identifier with its parameter descriptors.
+        string algorithmId, // The identifier associated with the algorithm.
+        IEnumerable<ReferenceParameterDescriptor> descriptors) // The parameter descriptors registered for the algorithm.
     {
         if (string.IsNullOrWhiteSpace(algorithmId))
             throw new ArgumentException(
@@ -72,7 +72,7 @@ public sealed class ParameterSchemaRegistry
     /// <summary>Looks up the parameter schema associated with an algorithm identifier.</summary>
     /// <param name="algorithmId">The identifier associated with the algorithm.</param>
     /// <returns>The descriptors for the requested algorithm.</returns>
-    public IReadOnlyList<ReferenceParameterDescriptor> Get(string algorithmId)
+    public IReadOnlyList<ReferenceParameterDescriptor> Get(string algorithmId) // Looks up the parameter schema associated with an algorithm identifier.
     {
         if (!_schemas.TryGetValue(algorithmId, out IReadOnlyList<ReferenceParameterDescriptor>? schema))
             throw new KeyNotFoundException(

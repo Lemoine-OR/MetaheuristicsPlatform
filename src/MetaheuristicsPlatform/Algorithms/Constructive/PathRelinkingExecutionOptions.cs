@@ -1,26 +1,26 @@
 namespace MetaheuristicsPlatform.Algorithms.Constructive;
 
 /// <summary>Direction policy used to connect two elite solutions.</summary>
-public enum PathRelinkingDirectionStrategy
+public enum PathRelinkingDirectionStrategy // Direction policy used to connect two elite solutions.
 {
     /// <summary>Start at the newly generated solution and move toward the elite guide.</summary>
-    Forward = 0,
+    Forward = 0, // Start at the newly generated solution and move toward the elite guide.
 
     /// <summary>Start at the elite guide and move toward the newly generated solution.</summary>
-    Backward = 1,
+    Backward = 1, // Start at the elite guide and move toward the newly generated solution.
 
     /// <summary>Traverse a backward path and then a forward path.</summary>
-    BackAndForward = 2,
+    BackAndForward = 2, // Traverse a backward path and then a forward path.
 
     /// <summary>Alternately advance the two endpoints until the paths meet.</summary>
-    Mixed = 3
+    Mixed = 3 // Alternately advance the two endpoints until the paths meet.
 }
 
 /// <summary>Move-selection policy inside a target-directed restricted neighborhood.</summary>
-public enum PathRelinkingMoveSelectionStrategy
+public enum PathRelinkingMoveSelectionStrategy // Move-selection policy inside a target-directed restricted neighborhood.
 {
     /// <summary>Select the best objective move at each path position.</summary>
-    Greedy = 0,
+    Greedy = 0, // Select the best objective move at each path position.
 
     /// <summary>
     /// Build a GRASP-style restricted candidate list from probed move objectives and
@@ -54,7 +54,7 @@ public readonly record struct PathRelinkingExecutionOptions(
         PathFraction == 1.0;
 
     /// <summary>Validates the execution policy.</summary>
-    public void Validate()
+    public void Validate() // Validates the execution policy.
     { // Check the preconditions handled by Validate.
         if (!Enum.IsDefined(Direction))
         {

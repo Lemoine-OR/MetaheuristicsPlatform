@@ -141,8 +141,8 @@ public static class SimulatedAnnealingCoolingScheduleCatalog
     /// <summary>Looks up a descriptor for a supported cooling schedule.</summary>
     /// <param name="kind">The cooling schedule kind used as the catalog key.</param>
     /// <returns>The matching cooling schedule descriptor.</returns>
-    public static SimulatedAnnealingCoolingScheduleDescriptor Get(
-        SimulatedAnnealingCoolingScheduleKind kind)
+    public static SimulatedAnnealingCoolingScheduleDescriptor Get( // Looks up a descriptor for a supported cooling schedule.
+        SimulatedAnnealingCoolingScheduleKind kind) // The cooling schedule kind used as the catalog key.
     {
         foreach (SimulatedAnnealingCoolingScheduleDescriptor entry in
                  Entries)
@@ -160,8 +160,8 @@ public static class SimulatedAnnealingCoolingScheduleCatalog
     /// <summary>Looks up a descriptor for a supported cooling schedule.</summary>
     /// <param name="id">Stable identifier to look up.</param>
     /// <returns>The matching cooling schedule descriptor.</returns>
-    public static SimulatedAnnealingCoolingScheduleDescriptor Get(
-        string id)
+    public static SimulatedAnnealingCoolingScheduleDescriptor Get( // Looks up a descriptor for a supported cooling schedule.
+        string id) // Stable identifier to look up.
     {
         if (string.IsNullOrWhiteSpace(id))
         {

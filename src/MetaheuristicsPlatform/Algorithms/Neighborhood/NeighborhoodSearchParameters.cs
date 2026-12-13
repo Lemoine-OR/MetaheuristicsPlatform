@@ -6,7 +6,7 @@ namespace MetaheuristicsPlatform.Algorithms.Neighborhood;
 public sealed class LocalSearchParameters : IMetaheuristicParameters
 {
     /// <summary>Maximum number of improving moves accepted by the standalone descent.</summary>
-    public int MaximumAcceptedMoves { get; init; } = int.MaxValue;
+    public int MaximumAcceptedMoves { get; init; } = int.MaxValue; // Maximum number of improving moves accepted by the standalone descent.
 
     /// <inheritdoc />
     public void Validate()

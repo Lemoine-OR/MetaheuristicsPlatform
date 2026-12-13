@@ -20,9 +20,9 @@ public sealed class DeExternalArchive :
     /// <param name="capacity">Number of entries that the storage can hold.</param>
     /// <param name="dimension">Number of coordinates per solution or archived vector.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
-    public DeExternalArchive(
-        int capacity,
-        int dimension)
+    public DeExternalArchive( // Initializes the component with the supplied settings.
+        int capacity, // Number of entries that the storage can hold.
+        int dimension) // Number of coordinates per solution or archived vector.
     { // Establish the initial state of DeExternalArchive.
         if (capacity <= 0)
         {
@@ -51,21 +51,21 @@ public sealed class DeExternalArchive :
         _count;
 
     /// <summary>Gets the maximum number of vectors the archive can retain.</summary>
-    public int Capacity { get; }
+    public int Capacity { get; } // Gets the maximum number of vectors the archive can retain.
 
     /// <summary>Gets the number of coordinates in each archived vector.</summary>
-    public int Dimension { get; }
+    public int Dimension { get; } // Gets the number of coordinates in each archived vector.
 
     /// <summary>Removes the vectors retained by the archive.</summary>
-    public void Clear() =>
+    public void Clear() => // Removes the vectors retained by the archive.
         _count = 0;
 
     /// <summary>Registers a vector with the bounded archive.</summary>
     /// <param name="vector">Coordinates to retain for future mutation.</param>
     /// <param name="random">Run-owned source available for archive replacement.</param>
-    public void Add(
-        ReadOnlySpan<double> vector,
-        IRandomSource random)
+    public void Add( // Registers a vector with the bounded archive.
+        ReadOnlySpan<double> vector, // Coordinates to retain for future mutation.
+        IRandomSource random) // Run-owned source available for archive replacement.
     {
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
@@ -102,7 +102,7 @@ public sealed class DeExternalArchive :
     /// <summary>
     /// Zero-allocation indexed read access used by archive-aware DE mutation.
     /// </summary>
-    public ReadOnlySpan<double> GetVectorReadOnly(
+    public ReadOnlySpan<double> GetVectorReadOnly( // Zero-allocation indexed read access used by archive-aware DE mutation.
         int index)
     {
         if ((uint)index >= (uint)_count)
@@ -154,9 +154,9 @@ public sealed class DeExternalArchive :
     /// <summary>Copies a sampled archive vector into caller-owned storage.</summary>
     /// <param name="random">Run-owned source used to choose an archive entry.</param>
     /// <param name="destination">Storage receiving the sampled coordinates.</param>
-    public void CopyRandomTo(
-        IRandomSource random,
-        Span<double> destination)
+    public void CopyRandomTo( // Copies a sampled archive vector into caller-owned storage.
+        IRandomSource random, // Run-owned source used to choose an archive entry.
+        Span<double> destination) // Storage receiving the sampled coordinates.
     {
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 

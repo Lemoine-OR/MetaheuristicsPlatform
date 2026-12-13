@@ -151,8 +151,8 @@ public sealed class LShadeParameters :
     /// <summary>Resolves the initial population size for the search dimension.</summary>
     /// <param name="dimension">The number of coordinates in each candidate.</param>
     /// <returns>The initial size after applying configured defaults.</returns>
-    public int ResolveInitialPopulationSize(
-        int dimension)
+    public int ResolveInitialPopulationSize( // Resolves the initial population size for the search dimension.
+        int dimension) // The number of coordinates in each candidate.
     {
         if (dimension <= 0)
         {
@@ -181,8 +181,8 @@ public sealed class LShadeParameters :
     /// <summary>Resolves the objective-evaluation budget for the search dimension.</summary>
     /// <param name="dimension">The number of coordinates in each candidate.</param>
     /// <returns>The evaluation budget after applying configured defaults.</returns>
-    public long ResolveMaximumFunctionEvaluations(
-        int dimension)
+    public long ResolveMaximumFunctionEvaluations( // Resolves the objective-evaluation budget for the search dimension.
+        int dimension) // The number of coordinates in each candidate.
     {
         if (dimension <= 0)
         {
@@ -200,8 +200,8 @@ public sealed class LShadeParameters :
     /// <summary>Resolves the capacity of the external archive for the population.</summary>
     /// <param name="populationSize">The number of candidates in the population.</param>
     /// <returns>The configured archive capacity.</returns>
-    public int ResolveArchiveCapacity(
-        int populationSize)
+    public int ResolveArchiveCapacity( // Resolves the capacity of the external archive for the population.
+        int populationSize) // The number of candidates in the population.
     {
         if (populationSize <= 0)
         {

@@ -13,14 +13,14 @@ namespace MetaheuristicsPlatform.Algorithms.Acceptance;
 /// <param name="FullEvaluations">Number of evaluations attributed to the full evaluation path.</param>
 /// <param name="ConsecutiveSamplingFailures">Number of successive neighborhood samples that supplied no move.</param>
 public readonly record struct RecordToRecordTravelState(
-    double CurrentObjective,
-    double RecordObjective,
-    double Deviation,
-    long AttemptedTransitions,
-    long AcceptedTransitions,
-    long ImprovingTransitions,
-    long EqualTransitions,
-    long WorseningTransitions,
-    long DeltaEvaluations,
-    long FullEvaluations,
-    int ConsecutiveSamplingFailures);
+    double CurrentObjective, // Objective of the current search state.
+    double RecordObjective, // Objective record used by record-to-record acceptance.
+    double Deviation, // Allowed deviation from the record objective.
+    long AttemptedTransitions, // Number of processed proposals recorded so far.
+    long AcceptedTransitions, // Number of recorded proposals accepted by the policy.
+    long ImprovingTransitions, // Number of proposals classified as improving.
+    long EqualTransitions, // Number of proposals classified as equal.
+    long WorseningTransitions, // Number of proposals classified as worsening.
+    long DeltaEvaluations, // Number of evaluations attributed to the delta path.
+    long FullEvaluations, // Number of evaluations attributed to the full evaluation path.
+    int ConsecutiveSamplingFailures); // Number of successive neighborhood samples that supplied no move.

@@ -14,7 +14,7 @@ public sealed class GreatDelugeAcceptancePolicy : ITrajectoryAcceptancePolicy
     /// <summary>Creates the policy with the supplied configuration.</summary>
     /// <param name="initialWaterLevel">Acceptance level used before the first update.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
-    public GreatDelugeAcceptancePolicy(double initialWaterLevel)
+    public GreatDelugeAcceptancePolicy(double initialWaterLevel) // Creates the policy with the supplied configuration.
     { // Establish the initial state of GreatDelugeAcceptancePolicy.
         if (!double.IsFinite(initialWaterLevel))
             throw new ArgumentOutOfRangeException(nameof(initialWaterLevel));
@@ -23,12 +23,12 @@ public sealed class GreatDelugeAcceptancePolicy : ITrajectoryAcceptancePolicy
     } // Complete GreatDelugeAcceptancePolicy construction after its initialization steps.
 
     /// <summary>The current objective threshold for move acceptance.</summary>
-    public double WaterLevel { get; private set; }
+    public double WaterLevel { get; private set; } // The current objective threshold for move acceptance.
 
     /// <summary>Advances the water level by the rain speed in the improving direction.</summary>
     /// <param name="sense">Direction in which objective values are compared.</param>
     /// <param name="rainSpeed">The water-level adjustment per step.</param>
-    public void AdvanceLevel(OptimizationSense sense, double rainSpeed)
+    public void AdvanceLevel(OptimizationSense sense, double rainSpeed) // Advances the water level by the rain speed in the improving direction.
     {
         if (!double.IsFinite(rainSpeed) || rainSpeed <= 0.0)
             throw new ArgumentOutOfRangeException(nameof(rainSpeed));
@@ -50,10 +50,10 @@ public sealed class GreatDelugeAcceptancePolicy : ITrajectoryAcceptancePolicy
     /// <param name="context">Current, candidate, and best objectives together with the trajectory decision context.</param>
     /// <param name="random">Run-owned random source available for stochastic acceptance.</param>
     /// <returns>True when the policy accepts the transition.</returns>
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    [MethodImpl(MethodImplOptions.AggressiveInlining)] // Decides whether to retain the proposed transition.
     public bool ShouldAccept(
-        in TrajectoryAcceptanceContext context,
-        IRandomSource random)
+        in TrajectoryAcceptanceContext context, // Current, candidate, and best objectives together with the trajectory decision context.
+        IRandomSource random) // Run-owned random source available for stochastic acceptance.
     {
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 

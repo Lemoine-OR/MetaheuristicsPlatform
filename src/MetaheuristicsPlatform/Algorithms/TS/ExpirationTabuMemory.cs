@@ -21,9 +21,9 @@ public sealed class ExpirationTabuMemory<TAttribute> :
     /// <param name="initialCapacity">Initial storage capacity requested for the component.</param>
     /// <param name="comparer">Equality comparer used by the component.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
-    public ExpirationTabuMemory(
-        int initialCapacity = 128,
-        IEqualityComparer<TAttribute>? comparer = null)
+    public ExpirationTabuMemory( // Initializes the component with the supplied settings.
+        int initialCapacity = 128, // Initial storage capacity requested for the component.
+        IEqualityComparer<TAttribute>? comparer = null) // Equality comparer used by the component.
     { // Establish the initial state of ExpirationTabuMemory.
         if (initialCapacity < 0)
         {
@@ -35,11 +35,11 @@ public sealed class ExpirationTabuMemory<TAttribute> :
     } // Complete ExpirationTabuMemory construction after its initialization steps.
 
     /// <summary>Gets the number of attributes currently retained in memory.</summary>
-    public int Count => _tabuUntil.Count;
+    public int Count => _tabuUntil.Count; // Gets the number of attributes currently retained in memory.
 
     /// <summary>Advances memory to the supplied search iteration.</summary>
     /// <param name="iteration">Current iteration used to expire obsolete restrictions.</param>
-    public void Advance(long iteration)
+    public void Advance(long iteration) // Advances memory to the supplied search iteration.
     {
         while (_expirations.TryPeek(
                    out ExpirationEntry entry,
@@ -60,9 +60,9 @@ public sealed class ExpirationTabuMemory<TAttribute> :
     /// <param name="attribute">Domain attribute to look up.</param>
     /// <param name="iteration">Search iteration at which to test the restriction.</param>
     /// <returns>True when the attribute remains tabu.</returns>
-    public bool IsTabu(
-        in TAttribute attribute,
-        long iteration)
+    public bool IsTabu( // Checks whether an attribute is forbidden at a search iteration.
+        in TAttribute attribute, // Domain attribute to look up.
+        long iteration) // Search iteration at which to test the restriction.
     {
         if (!_tabuUntil.TryGetValue(attribute, out long tabuUntilIteration))
         {
@@ -81,9 +81,9 @@ public sealed class ExpirationTabuMemory<TAttribute> :
     /// <summary>Registers a tabu restriction for one domain attribute.</summary>
     /// <param name="attribute">Domain attribute to forbid.</param>
     /// <param name="tabuUntilIteration">Iteration boundary stored for the restriction.</param>
-    public void Register(
-        in TAttribute attribute,
-        long tabuUntilIteration)
+    public void Register( // Registers a tabu restriction for one domain attribute.
+        in TAttribute attribute, // Domain attribute to forbid.
+        long tabuUntilIteration) // Iteration boundary stored for the restriction.
     {
         if (tabuUntilIteration < 0)
         {

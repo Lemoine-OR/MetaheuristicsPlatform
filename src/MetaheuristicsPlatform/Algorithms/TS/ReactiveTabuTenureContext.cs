@@ -11,11 +11,11 @@ public readonly struct ReactiveTabuTenureContext
     /// <param name="repetition">Repetition information available for the current configuration.</param>
     /// <param name="currentObjective">Objective of the solution occupied at the checkpoint.</param>
     /// <param name="bestObjective">Best objective observed by the run at this checkpoint.</param>
-    public ReactiveTabuTenureContext(
-        long iteration,
-        in TabuSearchRepetitionObservation repetition,
-        double currentObjective,
-        double bestObjective)
+    public ReactiveTabuTenureContext( // Initializes the component with the supplied settings.
+        long iteration, // Search iteration associated with the observation.
+        in TabuSearchRepetitionObservation repetition, // Repetition information available for the current configuration.
+        double currentObjective, // Objective of the solution occupied at the checkpoint.
+        double bestObjective) // Best objective observed by the run at this checkpoint.
     { // Establish the initial state of ReactiveTabuTenureContext.
         Iteration = iteration;
         Repetition = repetition;
@@ -24,11 +24,11 @@ public readonly struct ReactiveTabuTenureContext
     } // Complete ReactiveTabuTenureContext construction after its initialization steps.
 
     /// <summary>Iteration index recorded at the checkpoint.</summary>
-    public long Iteration { get; }
+    public long Iteration { get; } // Iteration index recorded at the checkpoint.
     /// <summary>The configuration repetition observed at this update.</summary>
-    public TabuSearchRepetitionObservation Repetition { get; }
+    public TabuSearchRepetitionObservation Repetition { get; } // The configuration repetition observed at this update.
     /// <summary>Objective of the current search state.</summary>
-    public double CurrentObjective { get; }
+    public double CurrentObjective { get; } // Objective of the current search state.
     /// <summary>Best objective observed by the run at this checkpoint.</summary>
-    public double BestObjective { get; }
+    public double BestObjective { get; } // Best objective observed by the run at this checkpoint.
 }

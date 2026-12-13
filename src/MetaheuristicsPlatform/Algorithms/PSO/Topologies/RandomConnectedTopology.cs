@@ -13,9 +13,9 @@ public sealed class RandomConnectedTopology : IPsoTopology
     /// <param name="extraEdgeProbability">Probability of adding an edge beyond the required connected structure.</param>
     /// <param name="includeSelf">Whether particles can appear in their own neighborhoods.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
-    public RandomConnectedTopology(
-        double extraEdgeProbability = 0.15,
-        bool includeSelf = true)
+    public RandomConnectedTopology( // Creates the communication topology with the supplied structure.
+        double extraEdgeProbability = 0.15, // Probability of adding an edge beyond the required connected structure.
+        bool includeSelf = true) // Whether particles can appear in their own neighborhoods.
     { // Establish the initial state of RandomConnectedTopology.
         if (extraEdgeProbability is < 0.0 or > 1.0)
         {
@@ -27,9 +27,9 @@ public sealed class RandomConnectedTopology : IPsoTopology
     } // Complete RandomConnectedTopology construction after its initialization steps.
 
     /// <summary>The probability of adding a supplementary edge to the connected graph.</summary>
-    public double ExtraEdgeProbability { get; }
+    public double ExtraEdgeProbability { get; } // The probability of adding a supplementary edge to the connected graph.
     /// <summary>Whether particles can appear in their own neighborhoods.</summary>
-    public bool IncludeSelf { get; }
+    public bool IncludeSelf { get; } // Whether particles can appear in their own neighborhoods.
 
     /// <summary>Gets scientific and structural topology metadata.</summary>
     public PsoTopologyDescriptor Descriptor { get; } = new()
@@ -43,11 +43,11 @@ public sealed class RandomConnectedTopology : IPsoTopology
     };
 
     /// <summary>Constructs or rebuilds the topology for the supplied swarm state.</summary>
-    public NeighborhoodGraph CreateGraph(
+    public NeighborhoodGraph CreateGraph( // Constructs or rebuilds the topology for the supplied swarm state.
         PsoTopologyContext context,
         IRandomSource random)
     {
-        ArgumentNullException.ThrowIfNull(context);
+        ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         int n = context.SwarmSize;

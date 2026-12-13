@@ -10,22 +10,22 @@ public sealed class GraspPathRelinkingParameters : IMetaheuristicParameters
 
     /// <summary>Gets the configured alpha for the search.</summary>
     /// <remarks>The property initializer supplies <c>0.2</c>.</remarks>
-    public double Alpha { get; set; } = 0.2;
+    public double Alpha { get; set; } = 0.2; // Gets the configured alpha for the search.
 
     /// <summary>Maximum number of steps available to the construction procedure.</summary>
-    public int MaximumConstructionSteps { get; set; } = int.MaxValue;
+    public int MaximumConstructionSteps { get; set; } = int.MaxValue; // Maximum number of steps available to the construction procedure.
 
     /// <summary>Gets the configured elite pool size for the search.</summary>
     /// <remarks>The property initializer supplies <c>10</c>.</remarks>
-    public int ElitePoolSize { get; set; } = 10;
+    public int ElitePoolSize { get; set; } = 10; // Gets the configured elite pool size for the search.
 
     /// <summary>Gets the configured minimum elite distance for the search.</summary>
     /// <remarks>The property initializer supplies <c>1</c>.</remarks>
-    public int MinimumEliteDistance { get; set; } = 1;
+    public int MinimumEliteDistance { get; set; } = 1; // Gets the configured minimum elite distance for the search.
 
     /// <summary>Gets the configured maximum path steps for the search.</summary>
     /// <remarks>The property initializer supplies <c>int.MaxValue</c>.</remarks>
-    public int MaximumPathSteps { get; set; } = int.MaxValue;
+    public int MaximumPathSteps { get; set; } = int.MaxValue; // Gets the configured maximum path steps for the search.
 
     /// <summary>Gets the configured path direction for the search.</summary>
     /// <remarks>The property initializer supplies <c>PathRelinkingDirectionStrategy.Forward</c>.</remarks>
@@ -39,11 +39,11 @@ public sealed class GraspPathRelinkingParameters : IMetaheuristicParameters
 
     /// <summary>Gets the configured path fraction for the search.</summary>
     /// <remarks>The property initializer supplies <c>1.0</c>.</remarks>
-    public double PathFraction { get; set; } = 1.0;
+    public double PathFraction { get; set; } = 1.0; // Gets the configured path fraction for the search.
 
     /// <summary>Gets the configured path relinking alpha for the search.</summary>
     /// <remarks>The property initializer supplies <c>0.2</c>.</remarks>
-    public double PathRelinkingAlpha { get; set; } = 0.2;
+    public double PathRelinkingAlpha { get; set; } = 0.2; // Gets the configured path relinking alpha for the search.
 
     /// <summary>
     /// Enables the generational evolutionary path-relinking post-optimization phase.
@@ -53,15 +53,15 @@ public sealed class GraspPathRelinkingParameters : IMetaheuristicParameters
 
     /// <summary>Gets the configured maximum evolutionary generations for the search.</summary>
     /// <remarks>The property initializer supplies <c>10</c>.</remarks>
-    public int MaximumEvolutionaryGenerations { get; set; } = 10;
+    public int MaximumEvolutionaryGenerations { get; set; } = 10; // Gets the configured maximum evolutionary generations for the search.
 
     /// <summary>Gets the configured maximum evolutionary path steps for the search.</summary>
     /// <remarks>The property initializer supplies <c>int.MaxValue</c>.</remarks>
-    public int MaximumEvolutionaryPathSteps { get; set; } = int.MaxValue;
+    public int MaximumEvolutionaryPathSteps { get; set; } = int.MaxValue; // Gets the configured maximum evolutionary path steps for the search.
 
     /// <summary>Gets the configured improve evolutionary offspring for the search.</summary>
     /// <remarks>The property initializer supplies <c>true</c>.</remarks>
-    public bool ImproveEvolutionaryOffspring { get; set; } = true;
+    public bool ImproveEvolutionaryOffspring { get; set; } = true; // Gets the configured improve evolutionary offspring for the search.
 
     /// <summary>
     /// Mixed is the efficient default because it explores both endpoint regions without
@@ -79,15 +79,15 @@ public sealed class GraspPathRelinkingParameters : IMetaheuristicParameters
 
     /// <summary>Gets the configured evolutionary path fraction for the search.</summary>
     /// <remarks>The property initializer supplies <c>1.0</c>.</remarks>
-    public double EvolutionaryPathFraction { get; set; } = 1.0;
+    public double EvolutionaryPathFraction { get; set; } = 1.0; // Gets the configured evolutionary path fraction for the search.
 
     /// <summary>Gets the configured evolutionary path relinking alpha for the search.</summary>
     /// <remarks>The property initializer supplies <c>0.2</c>.</remarks>
-    public double EvolutionaryPathRelinkingAlpha { get; set; } = 0.2;
+    public double EvolutionaryPathRelinkingAlpha { get; set; } = 0.2; // Gets the configured evolutionary path relinking alpha for the search.
 
     /// <summary>Projects the settings onto the ordinary path-relinking phase.</summary>
     /// <returns>The execution options for that phase.</returns>
-    public PathRelinkingExecutionOptions CreatePathRelinkingExecutionOptions() =>
+    public PathRelinkingExecutionOptions CreatePathRelinkingExecutionOptions() => // Projects the settings onto the ordinary path-relinking phase.
         new(
             PathDirection,
             PathMoveSelection,
@@ -96,7 +96,7 @@ public sealed class GraspPathRelinkingParameters : IMetaheuristicParameters
 
     /// <summary>Projects the settings onto the evolutionary path-relinking phase.</summary>
     /// <returns>The execution options for that phase.</returns>
-    public PathRelinkingExecutionOptions CreateEvolutionaryPathRelinkingExecutionOptions() =>
+    public PathRelinkingExecutionOptions CreateEvolutionaryPathRelinkingExecutionOptions() => // Projects the settings onto the evolutionary path-relinking phase.
         new(
             EvolutionaryPathDirection,
             EvolutionaryPathMoveSelection,

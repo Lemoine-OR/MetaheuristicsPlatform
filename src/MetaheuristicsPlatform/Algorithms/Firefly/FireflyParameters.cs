@@ -6,16 +6,16 @@ namespace MetaheuristicsPlatform.Algorithms.Firefly;
 public sealed class FireflyParameters : IMetaheuristicParameters
 {
     /// <summary>Number of fireflies in the population.</summary>
-    public int PopulationSize { get; init; } = 20;
+    public int PopulationSize { get; init; } = 20; // Number of fireflies in the population.
 
     /// <summary>Maximum number of complete pairwise-attraction iterations.</summary>
-    public int MaximumIterations { get; init; } = 500;
+    public int MaximumIterations { get; init; } = 500; // Maximum number of complete pairwise-attraction iterations.
 
     /// <summary>Attractiveness beta_0 at zero distance.</summary>
-    public double BaseAttractiveness { get; init; } = 1.0;
+    public double BaseAttractiveness { get; init; } = 1.0; // Attractiveness beta_0 at zero distance.
 
     /// <summary>Light absorption coefficient gamma.</summary>
-    public double LightAbsorptionCoefficient { get; init; } = 1.0;
+    public double LightAbsorptionCoefficient { get; init; } = 1.0; // Light absorption coefficient gamma.
 
     /// <summary>
     /// Additive randomization amplitude alpha in the original movement equation.

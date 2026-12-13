@@ -12,7 +12,7 @@ public sealed class AnyStoppingCriterion : IStoppingCriterion
     /// <exception cref="ArgumentNullException">The array is null.</exception>
     /// <exception cref="ArgumentException">The array is empty or contains a null entry.</exception>
     /// <remarks>The array is retained directly. Keep its membership valid while this criterion is in use.</remarks>
-    public AnyStoppingCriterion(params IStoppingCriterion[] criteria)
+    public AnyStoppingCriterion(params IStoppingCriterion[] criteria) // Groups an ordered collection of child stopping criteria.
     { // Establish the initial state of AnyStoppingCriterion.
         ArgumentNullException.ThrowIfNull(criteria);
         if (criteria.Length == 0)
@@ -29,13 +29,13 @@ public sealed class AnyStoppingCriterion : IStoppingCriterion
     } // Complete AnyStoppingCriterion construction after its initialization steps.
 
     /// <summary>Gets the name of the composite criterion.</summary>
-    public string Name => "Any";
+    public string Name => "Any"; // Gets the name of the composite criterion.
 
     /// <summary>Stops as soon as one child asks to stop.</summary>
     /// <param name="state">Checkpoint state shared across evaluated children.</param>
     /// <param name="sense">Objective direction forwarded to each evaluated child.</param>
     /// <returns>The first stop decision from a child, or a composite continue decision.</returns>
-    public StoppingDecision Evaluate(in OptimizationState state, OptimizationSense sense)
+    public StoppingDecision Evaluate(in OptimizationState state, OptimizationSense sense) // Stops as soon as one child asks to stop.
     {
         foreach (IStoppingCriterion criterion in _criteria)
         { // Handle the current criterion from the input sequence.

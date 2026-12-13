@@ -17,13 +17,13 @@ public sealed class FitnessRankInformerWeightProvider : IInformerWeightProvider
     /// <param name="context">Search state used by this operation.</param>
     /// <param name="informers">Indices of the particles informing this update.</param>
     /// <param name="weights">Weights used or written by the operation.</param>
-    public void GetWeights(
-        int particle,
-        PsoSocialContext context,
-        ReadOnlySpan<int> informers,
-        Span<double> weights)
+    public void GetWeights( // Writes weights for the selected informers into caller-supplied storage.
+        int particle, // Index of the particle being processed.
+        PsoSocialContext context, // Search state used by this operation.
+        ReadOnlySpan<int> informers, // Indices of the particles informing this update.
+        Span<double> weights) // Weights used or written by the operation.
     {
-        ArgumentNullException.ThrowIfNull(context);
+        ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
 
         if (weights.Length != informers.Length)
         {
@@ -42,7 +42,7 @@ public sealed class FitnessRankInformerWeightProvider : IInformerWeightProvider
                 ? stackalloc int[informers.Length]
                 : new int[informers.Length];
 
-        for (int i = 0; i < order.Length; i++)
+        for (int i = 0; i < order.Length; i++) // Visit each element of order in index order.
         {
             order[i] = i;
         }
@@ -70,7 +70,7 @@ public sealed class FitnessRankInformerWeightProvider : IInformerWeightProvider
 
         weights.Clear();
 
-        for (int rank = 0; rank < order.Length; rank++)
+        for (int rank = 0; rank < order.Length; rank++) // Visit each element of order in index order.
         {
             weights[order[rank]] =
                 order.Length - rank;

@@ -33,7 +33,7 @@ public sealed class EvolutionaryPathRelinkingProcedure<TSolution>
     private readonly ILocalSearchProcedure<TSolution> _localSearch;
 
     /// <summary>Creates a generational evolutionary path-relinking procedure.</summary>
-    public EvolutionaryPathRelinkingProcedure(
+    public EvolutionaryPathRelinkingProcedure( // Creates a generational evolutionary path-relinking procedure.
         IPathRelinkingProcedure<TSolution> pathRelinking,
         ILocalSearchProcedure<TSolution> localSearch)
     { // Establish the initial state of EvolutionaryPathRelinkingProcedure.
@@ -46,7 +46,7 @@ public sealed class EvolutionaryPathRelinkingProcedure<TSolution>
     /// <summary>
     /// Evolves the supplied elite population through exhaustive unordered-pair relinking.
     /// </summary>
-    public EvolutionaryPathRelinkingResult<TSolution> Evolve(
+    public EvolutionaryPathRelinkingResult<TSolution> Evolve( // Evolves the supplied elite population through exhaustive unordered-pair relinking.
         EliteSolutionPool<TSolution> initialPopulation,
         PathRelinkingExecutionOptions pathRelinkingOptions,
         OptimizationContext<TSolution> context,
@@ -57,7 +57,7 @@ public sealed class EvolutionaryPathRelinkingProcedure<TSolution>
         CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(initialPopulation);
-        ArgumentNullException.ThrowIfNull(context);
+        ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
         ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
 
         if (maximumGenerations <= 0)

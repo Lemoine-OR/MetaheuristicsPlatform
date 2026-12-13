@@ -10,12 +10,12 @@ public sealed class MopsoParameters : IMetaheuristicParameters
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 100; // Expose the iteration budget used by the search loop.
     /// <summary>Number of intervals used to partition each objective-space grid dimension.</summary>
-    public int GridDivisions { get; init; } = 30;
+    public int GridDivisions { get; init; } = 30; // Number of intervals used to partition each objective-space grid dimension.
     /// <summary>Multiplier applied to the particle's previous velocity.</summary>
-    public double InertiaWeight { get; init; } = 0.4;
+    public double InertiaWeight { get; init; } = 0.4; // Multiplier applied to the particle's previous velocity.
     /// <summary>Gets the configured mutation rate for the search.</summary>
     /// <remarks>The property initializer supplies <c>0.5</c>.</remarks>
-    public double MutationRate { get; init; } = 0.5;
+    public double MutationRate { get; init; } = 0.5; // Gets the configured mutation rate for the search.
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.

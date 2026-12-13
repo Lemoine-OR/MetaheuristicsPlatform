@@ -24,11 +24,11 @@ public sealed class GraspPathRelinkingOptimizer<TSolution> :
     /// <param name="pathRelinking">Procedure that explores paths between selected solutions.</param>
     /// <param name="distance">Distance function or component used to compare solutions.</param>
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
-    public GraspPathRelinkingOptimizer(
-        IGraspConstructionProcedure<TSolution> construction,
-        ILocalSearchProcedure<TSolution> localSearch,
-        IPathRelinkingProcedure<TSolution> pathRelinking,
-        IPathRelinkingDistance<TSolution> distance)
+    public GraspPathRelinkingOptimizer( // Creates the optimizer with the components it will use to execute a run.
+        IGraspConstructionProcedure<TSolution> construction, // Construction method used to assemble a solution.
+        ILocalSearchProcedure<TSolution> localSearch, // Local improvement procedure used by the search.
+        IPathRelinkingProcedure<TSolution> pathRelinking, // Procedure that explores paths between selected solutions.
+        IPathRelinkingDistance<TSolution> distance) // Distance function or component used to compare solutions.
     { // Establish the initial state of GraspPathRelinkingOptimizer.
         _construction =
             construction ?? throw new ArgumentNullException(nameof(construction));
@@ -89,12 +89,12 @@ public sealed class GraspPathRelinkingOptimizer<TSolution> :
     /// <param name="cancellationToken">Token the run can observe when cancellation is requested.</param>
     /// <returns>The optimization result, including the best solution tracked by the run.</returns>
     public OptimizationResult<TSolution> Optimize( // Start the platform lifecycle with the problem and policies chosen by the caller.
-        IOptimizationProblem<TSolution> problem,
-        GraspPathRelinkingParameters parameters,
-        ISolutionCloner<TSolution> solutionCloner,
+        IOptimizationProblem<TSolution> problem, // Problem that supplies the objective and its optimization direction.
+        GraspPathRelinkingParameters parameters, // Algorithm-specific configuration for this run.
+        ISolutionCloner<TSolution> solutionCloner, // Cloner used to capture independent solution snapshots.
         IStoppingCriterion stoppingCriterion, // Receive the policy that decides when to stop at a checkpoint.
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
-        IOptimizationCallback<TSolution>? callback = null,
+        IOptimizationCallback<TSolution>? callback = null, // Optional observer of the optimization lifecycle.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
@@ -490,20 +490,20 @@ public readonly record struct GraspPathRelinkingState(
     long ElitePoolUpdates)
 {
     /// <summary>The completed evolutionary relinking generations.</summary>
-    public int EvolutionaryGenerationsCompleted { get; init; }
+    public int EvolutionaryGenerationsCompleted { get; init; } // The completed evolutionary relinking generations.
 
     /// <summary>The pair relinking operations in the evolutionary phase.</summary>
-    public long EvolutionaryPairRelinkings { get; init; }
+    public long EvolutionaryPairRelinkings { get; init; } // The pair relinking operations in the evolutionary phase.
 
     /// <summary>The path steps taken in the evolutionary phase.</summary>
-    public long EvolutionaryPathSteps { get; init; }
+    public long EvolutionaryPathSteps { get; init; } // The path steps taken in the evolutionary phase.
 
     /// <summary>The candidates evaluated in the evolutionary phase.</summary>
-    public long EvolutionaryCandidateEvaluations { get; init; }
+    public long EvolutionaryCandidateEvaluations { get; init; } // The candidates evaluated in the evolutionary phase.
 
     /// <summary>The local improvement moves accepted in the evolutionary phase.</summary>
-    public long EvolutionaryAcceptedLocalMoves { get; init; }
+    public long EvolutionaryAcceptedLocalMoves { get; init; } // The local improvement moves accepted in the evolutionary phase.
 
     /// <summary>The elite pool changes in the evolutionary phase.</summary>
-    public long EvolutionaryElitePoolUpdates { get; init; }
+    public long EvolutionaryElitePoolUpdates { get; init; } // The elite pool changes in the evolutionary phase.
 }

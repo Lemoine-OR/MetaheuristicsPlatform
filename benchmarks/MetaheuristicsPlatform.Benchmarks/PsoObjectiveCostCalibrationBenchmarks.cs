@@ -50,7 +50,7 @@ public class PsoObjectiveCostCalibrationBenchmarks
             {
                 double sum = 0.0;
 
-                for (int i = 0; i < position.Length; i++)
+                for (int i = 0; i < position.Length; i++) // Visit each element of position in index order.
                 {
                     sum += position[i] * position[i];
                 }
@@ -70,7 +70,7 @@ public class PsoObjectiveCostCalibrationBenchmarks
             {
                 double sum = 0.0;
 
-                for (int i = 0; i < position.Length; i++)
+                for (int i = 0; i < position.Length; i++) // Visit each element of position in index order.
                 {
                     double x = position[i];
 

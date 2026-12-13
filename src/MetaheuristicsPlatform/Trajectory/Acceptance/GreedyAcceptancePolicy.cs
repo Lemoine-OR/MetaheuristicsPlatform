@@ -10,22 +10,22 @@ public sealed class GreedyAcceptancePolicy :
 {
     /// <summary>Creates the policy with the supplied configuration.</summary>
     /// <param name="acceptEqual">Whether objective ties are accepted by the greedy policy.</param>
-    public GreedyAcceptancePolicy(
-        bool acceptEqual = false)
+    public GreedyAcceptancePolicy( // Creates the policy with the supplied configuration.
+        bool acceptEqual = false) // Whether objective ties are accepted by the greedy policy.
     { // Establish the initial state of GreedyAcceptancePolicy.
         AcceptEqual = acceptEqual;
     } // Complete GreedyAcceptancePolicy construction after its initialization steps.
 
     /// <summary>Whether greedy acceptance admits candidates with an equal objective.</summary>
-    public bool AcceptEqual { get; }
+    public bool AcceptEqual { get; } // Whether greedy acceptance admits candidates with an equal objective.
 
     /// <summary>Decides whether to retain the proposed transition.</summary>
     /// <param name="context">Current, candidate, and best objectives together with the trajectory decision context.</param>
     /// <param name="random">Run-owned random source available for stochastic acceptance.</param>
     /// <returns>True when the policy accepts the transition.</returns>
-    public bool ShouldAccept(
-        in TrajectoryAcceptanceContext context,
-        IRandomSource random)
+    public bool ShouldAccept( // Decides whether to retain the proposed transition.
+        in TrajectoryAcceptanceContext context, // Current, candidate, and best objectives together with the trajectory decision context.
+        IRandomSource random) // Run-owned random source available for stochastic acceptance.
     {
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 

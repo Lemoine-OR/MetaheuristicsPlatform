@@ -24,7 +24,7 @@ public sealed class GreedyForwardPathRelinkingProcedure<
     private readonly IMoveObjectiveDeltaEvaluator<TSolution, TMove>? _deltaEvaluator;
 
     /// <summary>Creates the canonical greedy forward path-relinking procedure.</summary>
-    public GreedyForwardPathRelinkingProcedure(
+    public GreedyForwardPathRelinkingProcedure( // Creates the canonical greedy forward path-relinking procedure.
         IPathRelinkingNeighborhood<TSolution, TMove, TEnumerator> neighborhood,
         IPathRelinkingDistance<TSolution> distance,
         IReversibleMoveOperator<TSolution, TMove, TUndo> moveOperator,
@@ -49,7 +49,7 @@ public sealed class GreedyForwardPathRelinkingProcedure<
         int maximumPathSteps,
         CancellationToken cancellationToken)
     {
-        ArgumentNullException.ThrowIfNull(context);
+        ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
         ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
 
         if (double.IsNaN(initiatingFitness))

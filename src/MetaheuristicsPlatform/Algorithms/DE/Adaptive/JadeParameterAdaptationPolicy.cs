@@ -25,11 +25,11 @@ public sealed class JadeParameterAdaptationPolicy :
     /// <param name="adaptationRate">Weight given to observed feedback in the adaptation update.</param>
     /// <param name="distributionScale">Scale of the sampling distribution used by the policy.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
-    public JadeParameterAdaptationPolicy(
-        double initialMeanDifferentialWeight = 0.5,
-        double initialMeanCrossoverProbability = 0.5,
-        double adaptationRate = 0.1,
-        double distributionScale = 0.1)
+    public JadeParameterAdaptationPolicy( // Creates the policy with the supplied configuration.
+        double initialMeanDifferentialWeight = 0.5, // Starting mean of the adaptive differential-weight distribution.
+        double initialMeanCrossoverProbability = 0.5, // Starting mean of the adaptive crossover distribution.
+        double adaptationRate = 0.1, // Weight given to observed feedback in the adaptation update.
+        double distributionScale = 0.1) // Scale of the sampling distribution used by the policy.
     { // Establish the initial state of JadeParameterAdaptationPolicy.
         ValidateUnitInterval(
             initialMeanDifferentialWeight,
@@ -82,23 +82,23 @@ public sealed class JadeParameterAdaptationPolicy :
         DeParameterAdaptationKind.CurrentSuccessMean;
 
     /// <summary>Mean differential weight recorded for the current population or memory.</summary>
-    public double MeanDifferentialWeight { get; private set; }
+    public double MeanDifferentialWeight { get; private set; } // Mean differential weight recorded for the current population or memory.
 
     /// <summary>Mean crossover probability recorded for the current population or memory.</summary>
-    public double MeanCrossoverProbability { get; private set; }
+    public double MeanCrossoverProbability { get; private set; } // Mean crossover probability recorded for the current population or memory.
 
     /// <summary>The fraction of the learned value incorporated at each adaptation.</summary>
-    public double AdaptationRate { get; }
+    public double AdaptationRate { get; } // The fraction of the learned value incorporated at each adaptation.
 
     /// <summary>Scale of the configured sampling distribution.</summary>
-    public double DistributionScale { get; }
+    public double DistributionScale { get; } // Scale of the configured sampling distribution.
 
     /// <summary>Initializes adaptation for a new run.</summary>
     /// <param name="buffers">Workspace for target-specific control parameters.</param>
     /// <param name="activePopulationSize">Number of active targets when the run starts.</param>
-    public void Initialize(
-        DeParameterBuffers buffers,
-        int activePopulationSize)
+    public void Initialize( // Initializes adaptation for a new run.
+        DeParameterBuffers buffers, // Workspace for target-specific control parameters.
+        int activePopulationSize) // Number of active targets when the run starts.
     {
         ArgumentNullException.ThrowIfNull(buffers);
 
@@ -129,10 +129,10 @@ public sealed class JadeParameterAdaptationPolicy :
     /// <param name="context">Generation state used by the adaptation policy.</param>
     /// <param name="buffers">Workspace receiving the control parameters.</param>
     /// <param name="randomStreams">Target-owned random streams available to the policy.</param>
-    public void PrepareGeneration(
-        in DeGenerationAdaptationContext context,
-        DeParameterBuffers buffers,
-        DeTargetRandomStreams randomStreams)
+    public void PrepareGeneration( // Prepares control parameters for the active targets of the upcoming generation.
+        in DeGenerationAdaptationContext context, // Generation state used by the adaptation policy.
+        DeParameterBuffers buffers, // Workspace receiving the control parameters.
+        DeTargetRandomStreams randomStreams) // Target-owned random streams available to the policy.
     {
         ArgumentNullException.ThrowIfNull(buffers);
         ArgumentNullException.ThrowIfNull(randomStreams);
@@ -191,10 +191,10 @@ public sealed class JadeParameterAdaptationPolicy :
     /// <param name="context">State of the completed generation.</param>
     /// <param name="buffers">Control-parameter workspace associated with this run.</param>
     /// <param name="feedback">Selection feedback for the processed targets.</param>
-    public void CompleteGeneration(
-        in DeGenerationAdaptationContext context,
-        DeParameterBuffers buffers,
-        ReadOnlySpan<DeSelectionFeedback> feedback)
+    public void CompleteGeneration( // Consumes selection feedback after a generation finishes.
+        in DeGenerationAdaptationContext context, // State of the completed generation.
+        DeParameterBuffers buffers, // Control-parameter workspace associated with this run.
+        ReadOnlySpan<DeSelectionFeedback> feedback) // Selection feedback for the processed targets.
     {
         ArgumentNullException.ThrowIfNull(buffers);
 

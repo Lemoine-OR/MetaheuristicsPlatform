@@ -13,11 +13,11 @@ public static class DeRandomDistributions
     /// <param name="mean">The center of the normal distribution.</param>
     /// <param name="standardDeviation">The spread parameter of the normal distribution.</param>
     /// <returns>The sampled scalar.</returns>
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    [MethodImpl(MethodImplOptions.AggressiveInlining)] // Samples the normal distribution with the given mean and spread.
     public static double SampleNormal(
-        IRandomSource random,
-        double mean,
-        double standardDeviation)
+        IRandomSource random, // Run-owned random source available to the operation.
+        double mean, // The center of the normal distribution.
+        double standardDeviation) // The spread parameter of the normal distribution.
     {
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
@@ -64,11 +64,11 @@ public static class DeRandomDistributions
     /// <param name="location">The center parameter of the Cauchy distribution.</param>
     /// <param name="scale">The scale parameter of the Cauchy distribution.</param>
     /// <returns>The sampled scalar.</returns>
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    [MethodImpl(MethodImplOptions.AggressiveInlining)] // Samples the Cauchy distribution with the given location and scale.
     public static double SampleCauchy(
-        IRandomSource random,
-        double location,
-        double scale)
+        IRandomSource random, // Run-owned random source available to the operation.
+        double location, // The center parameter of the Cauchy distribution.
+        double scale) // The scale parameter of the Cauchy distribution.
     {
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 

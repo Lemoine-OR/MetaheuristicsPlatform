@@ -10,16 +10,16 @@ public sealed class BiogeographyBasedOptimizationParameters : IMetaheuristicPara
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 200; // Expose the iteration budget used by the search loop.
     /// <summary>Number of leading candidates designated as elite.</summary>
-    public int EliteCount { get; init; } = 2;
+    public int EliteCount { get; init; } = 2; // Number of leading candidates designated as elite.
     /// <summary>Gets the configured maximum immigration rate for the search.</summary>
     /// <remarks>The property initializer supplies <c>1.0</c>.</remarks>
-    public double MaximumImmigrationRate { get; init; } = 1.0;
+    public double MaximumImmigrationRate { get; init; } = 1.0; // Gets the configured maximum immigration rate for the search.
     /// <summary>Gets the configured maximum emigration rate for the search.</summary>
     /// <remarks>The property initializer supplies <c>1.0</c>.</remarks>
-    public double MaximumEmigrationRate { get; init; } = 1.0;
+    public double MaximumEmigrationRate { get; init; } = 1.0; // Gets the configured maximum emigration rate for the search.
     /// <summary>Gets the configured maximum mutation rate for the search.</summary>
     /// <remarks>The property initializer supplies <c>0.01</c>.</remarks>
-    public double MaximumMutationRate { get; init; } = 0.01;
+    public double MaximumMutationRate { get; init; } = 0.01; // Gets the configured maximum mutation rate for the search.
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.

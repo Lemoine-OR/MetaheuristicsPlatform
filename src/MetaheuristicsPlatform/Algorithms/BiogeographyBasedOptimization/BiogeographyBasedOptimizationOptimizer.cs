@@ -42,12 +42,12 @@ public sealed class BiogeographyBasedOptimizationOptimizer :
     /// <param name="cancellationToken">Token the run can observe when cancellation is requested.</param>
     /// <returns>The optimization result, including the best solution tracked by the run.</returns>
     public OptimizationResult<double[]> Optimize( // Start the platform lifecycle with the problem and policies chosen by the caller.
-        IOptimizationProblem<double[]> problem,
-        BiogeographyBasedOptimizationParameters parameters,
-        ISolutionCloner<double[]> solutionCloner,
+        IOptimizationProblem<double[]> problem, // Problem that supplies the objective and its optimization direction.
+        BiogeographyBasedOptimizationParameters parameters, // Algorithm-specific configuration for this run.
+        ISolutionCloner<double[]> solutionCloner, // Cloner used to capture independent solution snapshots.
         IStoppingCriterion stoppingCriterion, // Receive the policy that decides when to stop at a checkpoint.
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
-        IOptimizationCallback<double[]>? callback = null,
+        IOptimizationCallback<double[]>? callback = null, // Optional observer of the optimization lifecycle.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
@@ -274,7 +274,7 @@ public sealed class BiogeographyBasedOptimizationOptimizer :
         var clone =
             new double[population.Length][];
 
-        for (int i = 0; i < population.Length; i++)
+        for (int i = 0; i < population.Length; i++) // Visit each element of population in index order.
             clone[i] = (double[])population[i].Clone();
 
         return clone;
@@ -287,7 +287,7 @@ public sealed class BiogeographyBasedOptimizationOptimizer :
     {
         double total = 0.0;
 
-        for (int i = 0; i < weights.Length; i++)
+        for (int i = 0; i < weights.Length; i++) // Visit each element of weights in index order.
         {
             if (i != excludedIndex)
                 total += weights[i];
@@ -312,7 +312,7 @@ public sealed class BiogeographyBasedOptimizationOptimizer :
 
         double cumulative = 0.0;
 
-        for (int i = 0; i < weights.Length; i++)
+        for (int i = 0; i < weights.Length; i++) // Visit each element of weights in index order.
         {
             if (i == excludedIndex)
                 continue;

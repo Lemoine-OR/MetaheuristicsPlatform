@@ -7,14 +7,14 @@ $ErrorActionPreference = "Stop" # Stop the script when a command reports an erro
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
 function Read-Utf8([string]$Relative) { # Resolve an input relative to the configured root and read it as UTF-8.
-    $path = Join-Path $Root $Relative
+    $path = Join-Path $Root $Relative # Resolve the requested file against the supplied repository root.
 
-    if (-not (Test-Path -LiteralPath $path -PathType Leaf)) {
+    if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { # Require the resolved input to exist as a file.
         throw "Object APSF-HS validation: missing '$Relative'."
     }
 
     return [System.IO.File]::ReadAllText( # Return the complete decoded text to the caller.
-        $path,
+        $path, # Supply the already resolved file path to the read operation.
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 }
 
@@ -32,7 +32,7 @@ $parameters =
 $tests =
     Read-Utf8 "tests\MetaheuristicsPlatform.Tests\AdvancedParameterSettingFreeHarmonySearchObjectTests.cs"
 
-$page =
+$page = # Hold the rendered page text for the checks or updates below.
     Read-Utf8 "docs\pages\algorithms\advanced-parameter-setting-free-harmony-search-object-jeong-park-geem-sim-2020.md"
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
@@ -104,7 +104,7 @@ foreach ($identity in $ids) {
     }
 }
 
-$entry =
+$entry = # Select the catalog entry associated with this documentation target.
     @($catalog.algorithms | Where-Object {
         [string]$_.id -eq
             "advanced-parameter-setting-free-harmony-search-object-jeong-park-geem-sim-2020"

@@ -4,18 +4,18 @@ using MetaheuristicsPlatform.Core; // Share the library's common optimization co
 namespace MetaheuristicsPlatform.Trajectory;
 
 /// <summary>Compares trajectory objective values and classifies proposed transitions.</summary>
-public static class TrajectoryObjectiveComparison
+public static class TrajectoryObjectiveComparison // Compares trajectory objective values and classifies proposed transitions.
 {
     /// <summary>Tests for strict improvement in the configured optimization direction.</summary>
     /// <param name="sense">Direction in which objective values are compared.</param>
     /// <param name="candidate">Candidate considered by the operation.</param>
     /// <param name="reference">The reference objective in the comparison.</param>
     /// <returns>Whether the candidate improves upon the reference.</returns>
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    [MethodImpl(MethodImplOptions.AggressiveInlining)] // Tests for strict improvement in the configured optimization direction.
     public static bool IsBetter(
-        OptimizationSense sense,
-        double candidate,
-        double reference) =>
+        OptimizationSense sense, // Direction in which objective values are compared.
+        double candidate, // Candidate considered by the operation.
+        double reference) => // The reference objective in the comparison.
         sense switch
         {
             OptimizationSense.Minimize =>
@@ -33,10 +33,10 @@ public static class TrajectoryObjectiveComparison
     /// <param name="candidate">Candidate considered by the operation.</param>
     /// <param name="reference">The reference objective in the comparison.</param>
     /// <returns>Whether their objective values are equivalent.</returns>
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    [MethodImpl(MethodImplOptions.AggressiveInlining)] // Tests whether the candidate has the same objective as the reference.
     public static bool IsEqual(
-        double candidate,
-        double reference) =>
+        double candidate, // Candidate considered by the operation.
+        double reference) => // The reference objective in the comparison.
         candidate == reference;
 
     /// <summary>
@@ -75,11 +75,11 @@ public static class TrajectoryObjectiveComparison
     /// <param name="candidate">Candidate considered by the operation.</param>
     /// <param name="current">The incumbent objective in the comparison.</param>
     /// <returns>The move quality in the specified optimization direction.</returns>
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    [MethodImpl(MethodImplOptions.AggressiveInlining)] // Classifies a candidate objective relative to the incumbent.
     public static TrajectoryTransitionQuality Classify(
-        OptimizationSense sense,
-        double candidate,
-        double current)
+        OptimizationSense sense, // Direction in which objective values are compared.
+        double candidate, // Candidate considered by the operation.
+        double current) // The incumbent objective in the comparison.
     {
         if (IsBetter(
                 sense,

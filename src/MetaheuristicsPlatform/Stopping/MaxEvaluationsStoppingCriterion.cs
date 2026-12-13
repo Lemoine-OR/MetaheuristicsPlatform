@@ -8,7 +8,7 @@ public sealed class MaxEvaluationsStoppingCriterion : IStoppingCriterion
     /// <summary>Creates a criterion with a fixed limit for the run.</summary>
     /// <param name="maxEvaluations">Positive number of objective evaluations to allow.</param>
     /// <exception cref="ArgumentOutOfRangeException">The evaluation limit is zero or negative.</exception>
-    public MaxEvaluationsStoppingCriterion(long maxEvaluations)
+    public MaxEvaluationsStoppingCriterion(long maxEvaluations) // Creates a criterion with a fixed limit for the run.
     { // Establish the initial state of MaxEvaluationsStoppingCriterion.
         if (maxEvaluations <= 0)
         {
@@ -19,16 +19,16 @@ public sealed class MaxEvaluationsStoppingCriterion : IStoppingCriterion
     } // Complete MaxEvaluationsStoppingCriterion construction after its initialization steps.
 
     /// <summary>Gets the inclusive evaluation limit.</summary>
-    public long MaxEvaluations { get; }
+    public long MaxEvaluations { get; } // Gets the inclusive evaluation limit.
 
     /// <summary>Gets the criterion name reported in stopping decisions.</summary>
-    public string Name => "MaxEvaluations";
+    public string Name => "MaxEvaluations"; // Gets the criterion name reported in stopping decisions.
 
     /// <summary>Stops when the recorded evaluation count reaches the limit.</summary>
     /// <param name="state">Run state at the current stopping checkpoint.</param>
     /// <param name="sense">Optimization direction. No objective comparison is needed.</param>
     /// <returns>A stop decision when the limit is reached, otherwise a continue decision.</returns>
-    public StoppingDecision Evaluate(in OptimizationState state, OptimizationSense sense) =>
+    public StoppingDecision Evaluate(in OptimizationState state, OptimizationSense sense) => // Stops when the recorded evaluation count reaches the limit.
         EvaluateEvaluations(state.Evaluations);
 
     internal StoppingDecision EvaluateEvaluations(long evaluations) =>

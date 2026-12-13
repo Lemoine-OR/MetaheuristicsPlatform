@@ -24,7 +24,7 @@ public sealed class DebConstraintGaOptimizer : IConstrainedOptimizer<DebConstrai
 /// <param name="options">Optional run-wide settings, including the seed where applicable.</param>
 /// <param name="cancellationToken">Token the optimizer can observe when cancellation is requested.</param>
 /// <returns>The recorded optimization outcome.</returns>
-public ConstrainedOptimizationResult Optimize(IContinuousConstrainedOptimizationProblem problem, DebConstraintGaParameters parameters, OptimizationOptions? options=null, CancellationToken cancellationToken=default)
+public ConstrainedOptimizationResult Optimize(IContinuousConstrainedOptimizationProblem problem, DebConstraintGaParameters parameters, OptimizationOptions? options=null, CancellationToken cancellationToken=default) // Runs this optimizer for the supplied problem and algorithm configuration.
 {
     ArgumentNullException.ThrowIfNull(problem);ArgumentNullException.ThrowIfNull(parameters);parameters.Validate();
     IRandomSource random=ConstraintToolkit.CreateRandom(options,out ulong seed);int evaluations=0;

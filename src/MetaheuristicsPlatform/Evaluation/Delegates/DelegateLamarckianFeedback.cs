@@ -11,8 +11,8 @@ public sealed class DelegateLamarckianFeedback<TCandidate, TSolution> :
     /// <summary>Creates an adapter around a caller-supplied callback.</summary>
     /// <param name="apply">Delegate that writes the improvement back into the candidate.</param>
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
-    public DelegateLamarckianFeedback(
-        LamarckianFeedbackDelegate<TCandidate, TSolution> apply)
+    public DelegateLamarckianFeedback( // Creates an adapter around a caller-supplied callback.
+        LamarckianFeedbackDelegate<TCandidate, TSolution> apply) // Delegate that writes the improvement back into the candidate.
     { // Establish the initial state of DelegateLamarckianFeedback.
         _apply =
             apply ??
@@ -24,10 +24,10 @@ public sealed class DelegateLamarckianFeedback<TCandidate, TSolution> :
     /// <param name="improvedSolution">Improved decoded solution to project.</param>
     /// <param name="candidate">Candidate that receives the projected state.</param>
     /// <param name="cancellationToken">Token the feedback operator can observe.</param>
-    public void Apply(
-        TSolution improvedSolution,
-        ref TCandidate candidate,
-        CancellationToken cancellationToken = default) =>
+    public void Apply( // Writes an improvement back into the candidate representation.
+        TSolution improvedSolution, // Improved decoded solution to project.
+        ref TCandidate candidate, // Candidate that receives the projected state.
+        CancellationToken cancellationToken = default) => // Token the feedback operator can observe.
         _apply(
             improvedSolution,
             ref candidate,

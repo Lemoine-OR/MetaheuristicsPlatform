@@ -9,12 +9,12 @@ public sealed class CmsaMatheuristicParameters : IMetaheuristicParameters
     public int MaximumIterations { get; init; } = 12; // Expose the iteration budget used by the search loop.
     /// <summary>Gets the configured constructions per iteration for the search.</summary>
     /// <remarks>The property initializer supplies <c>4</c>.</remarks>
-    public int ConstructionsPerIteration { get; init; } = 4;
+    public int ConstructionsPerIteration { get; init; } = 4; // Gets the configured constructions per iteration for the search.
     /// <summary>Gets the configured maximum age for the search.</summary>
     /// <remarks>The property initializer supplies <c>4</c>.</remarks>
-    public int MaximumAge { get; init; } = 4;
+    public int MaximumAge { get; init; } = 4; // Gets the configured maximum age for the search.
     /// <summary>Configured node limit for the delegated subproblem solve.</summary>
-    public int NodeLimit { get; init; } = 1000;
+    public int NodeLimit { get; init; } = 1000; // Configured node limit for the delegated subproblem solve.
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.

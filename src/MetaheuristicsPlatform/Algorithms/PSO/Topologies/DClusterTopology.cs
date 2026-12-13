@@ -29,9 +29,9 @@ public sealed class DClusterTopology : IPsoTopology
     /// <param name="clusterSize">Configured cluster size for the topology.</param>
     /// <param name="includeSelf">Whether particles can appear in their own neighborhoods.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
-    public DClusterTopology(
-        int clusterSize,
-        bool includeSelf = true)
+    public DClusterTopology( // Creates the communication topology with the supplied structure.
+        int clusterSize, // Configured cluster size for the topology.
+        bool includeSelf = true) // Whether particles can appear in their own neighborhoods.
     { // Establish the initial state of DClusterTopology.
         if (clusterSize <= 0)
         {
@@ -43,9 +43,9 @@ public sealed class DClusterTopology : IPsoTopology
     } // Complete DClusterTopology construction after its initialization steps.
 
     /// <summary>The configured size of a D-cluster.</summary>
-    public int ClusterSize { get; }
+    public int ClusterSize { get; } // The configured size of a D-cluster.
     /// <summary>Whether particles can appear in their own neighborhoods.</summary>
-    public bool IncludeSelf { get; }
+    public bool IncludeSelf { get; } // Whether particles can appear in their own neighborhoods.
 
     /// <summary>Gets scientific and structural topology metadata.</summary>
     public PsoTopologyDescriptor Descriptor { get; } = new()
@@ -61,11 +61,11 @@ public sealed class DClusterTopology : IPsoTopology
     };
 
     /// <summary>Constructs or rebuilds the topology for the supplied swarm state.</summary>
-    public NeighborhoodGraph CreateGraph(
+    public NeighborhoodGraph CreateGraph( // Constructs or rebuilds the topology for the supplied swarm state.
         PsoTopologyContext context,
         IRandomSource random)
     {
-        ArgumentNullException.ThrowIfNull(context);
+        ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         if (!context.HasCurrentFitness)

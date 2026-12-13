@@ -25,7 +25,7 @@ public sealed class PraisRibeiroReactiveAlphaController
     private double _bestObjective;
 
     /// <summary>Creates one isolated controller for an optimization run.</summary>
-    public PraisRibeiroReactiveAlphaController(
+    public PraisRibeiroReactiveAlphaController( // Creates one isolated controller for an optimization run.
         IReadOnlyList<double> alphaValues,
         int probabilityUpdatePeriod,
         OptimizationSense sense)
@@ -83,22 +83,22 @@ public sealed class PraisRibeiroReactiveAlphaController
     } // Complete PraisRibeiroReactiveAlphaController construction after its initialization steps.
 
     /// <summary>Number of configured discrete alpha values.</summary>
-    public int Count => _alphas.Length;
+    public int Count => _alphas.Length; // Number of configured discrete alpha values.
 
     /// <summary>Number of distinct alpha values observed at least once.</summary>
-    public int DistinctObserved => _distinctObserved;
+    public int DistinctObserved => _distinctObserved; // Number of distinct alpha values observed at least once.
 
     /// <summary>Number of successful probability-vector recomputations.</summary>
-    public int ProbabilityUpdates => _probabilityUpdates;
+    public int ProbabilityUpdates => _probabilityUpdates; // Number of successful probability-vector recomputations.
 
     /// <summary>Returns an alpha value by stable controller index.</summary>
-    public double GetAlpha(int index) => _alphas[index];
+    public double GetAlpha(int index) => _alphas[index]; // Returns an alpha value by stable controller index.
 
     /// <summary>Returns the current selection probability of an alpha index.</summary>
-    public double GetProbability(int index) => _probabilities[index];
+    public double GetProbability(int index) => _probabilities[index]; // Returns the current selection probability of an alpha index.
 
     /// <summary>Selects an alpha index from the current discrete probability distribution.</summary>
-    public int SelectAlphaIndex(IRandomSource random)
+    public int SelectAlphaIndex(IRandomSource random) // Selects an alpha index from the current discrete probability distribution.
     {
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
@@ -186,7 +186,7 @@ public sealed class PraisRibeiroReactiveAlphaController
 
         double qualitySum = 0.0;
 
-        for (int i = 0; i < _means.Length; i++)
+        for (int i = 0; i < _means.Length; i++) // Visit each element of _means in index order.
         {
             double average = _means[i];
 
@@ -219,7 +219,7 @@ public sealed class PraisRibeiroReactiveAlphaController
 
         double inverse = 1.0 / qualitySum;
 
-        for (int i = 0; i < _probabilities.Length; i++)
+        for (int i = 0; i < _probabilities.Length; i++) // Visit each element of _probabilities in index order.
         {
             _probabilities[i] *= inverse;
         }

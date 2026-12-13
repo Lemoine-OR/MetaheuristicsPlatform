@@ -7,14 +7,14 @@ $ErrorActionPreference = "Stop" # Stop the script when a command reports an erro
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
 function Read-Utf8([string]$Relative) { # Resolve an input relative to the configured root and read it as UTF-8.
-    $path = Join-Path $Root $Relative
+    $path = Join-Path $Root $Relative # Resolve the requested file against the supplied repository root.
 
-    if (-not (Test-Path -LiteralPath $path)) {
+    if (-not (Test-Path -LiteralPath $path)) { # Report a missing input before attempting to open it.
         throw "Scientific component documentation parity: missing '$Relative'."
     }
 
     return [System.IO.File]::ReadAllText( # Return the complete decoded text to the caller.
-        $path,
+        $path, # Supply the already resolved file path to the read operation.
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 }
 
@@ -22,7 +22,7 @@ function Require-Contains(
     [string]$Relative,
     [string[]]$Markers) {
 
-    $text = Read-Utf8 $Relative
+    $text = Read-Utf8 $Relative # Read the requested source with explicit UTF-8 decoding.
 
     foreach ($marker in $Markers) {
         if (-not $text.Contains($marker)) {
@@ -31,7 +31,7 @@ function Require-Contains(
     }
 }
 
-$version =
+$version = # Read the repository version associated with the documentation.
     (Read-Utf8 "version.json") |
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
@@ -41,7 +41,7 @@ if ($versionText -lt [version]"0.27.1") {
     throw "Scientific component documentation parity: expected repository version 0.27.1 or later."
 }
 
-$catalog =
+$catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     (Read-Utf8 "docs\pso-topology-catalog.json") |
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
@@ -181,8 +181,8 @@ Require-Contains `
         "Threshold Accepting Schedules",
         "threshold-accepting-schedules.html",
         "threshold-accepting-schedule-catalog.json",
-        "formula-note",
-        "mathjax@3.2.2/es5/tex-chtml.js"
+        "formula-note", # Require the documented markup used for prose attached to a formula.
+        "mathjax@3.2.2/es5/tex-chtml.js" # Require the expected MathJax renderer in the generated page.
     )
 
 Require-Contains `
@@ -190,8 +190,8 @@ Require-Contains `
         "Acceptance-Based Trajectory Methods",
         "acceptance-based-trajectory-methods.html",
         "acceptance-based-trajectory-catalog.json",
-        "formula-note",
-        "mathjax@3.2.2/es5/tex-chtml.js"
+        "formula-note", # Require the documented markup used for prose attached to a formula.
+        "mathjax@3.2.2/es5/tex-chtml.js" # Require the expected MathJax renderer in the generated page.
     )
 
 Require-Contains `
@@ -199,8 +199,8 @@ Require-Contains `
         "Advanced Path Relinking Strategies",
         "path-relinking-strategies.html",
         "path-relinking-strategy-catalog.json",
-        "formula-note",
-        "mathjax@3.2.2/es5/tex-chtml.js"
+        "formula-note", # Require the documented markup used for prose attached to a formula.
+        "mathjax@3.2.2/es5/tex-chtml.js" # Require the expected MathJax renderer in the generated page.
     )
 
 Require-Contains `
@@ -255,8 +255,8 @@ Require-Contains `
         "Advanced Iterated Greedy Strategies",
         "advanced-iterated-greedy-strategies.html",
         "advanced-iterated-greedy-catalog.json",
-        "formula-note",
-        "mathjax@3.2.2/es5/tex-chtml.js"
+        "formula-note", # Require the documented markup used for prose attached to a formula.
+        "mathjax@3.2.2/es5/tex-chtml.js" # Require the expected MathJax renderer in the generated page.
     )
 
 Require-Contains `
@@ -264,8 +264,8 @@ Require-Contains `
         "Large Neighborhood Search Components",
         "large-neighborhood-search-components.html",
         "large-neighborhood-search-component-catalog.json",
-        "formula-note",
-        "mathjax@3.2.2/es5/tex-chtml.js"
+        "formula-note", # Require the documented markup used for prose attached to a formula.
+        "mathjax@3.2.2/es5/tex-chtml.js" # Require the expected MathJax renderer in the generated page.
     )
 
 Require-Contains `
@@ -283,8 +283,8 @@ Require-Contains `
         "Adaptive Large Neighborhood Search Components",
         "adaptive-large-neighborhood-search-components.html",
         "adaptive-large-neighborhood-search-component-catalog.json",
-        "formula-note",
-        "mathjax@3.2.2/es5/tex-chtml.js"
+        "formula-note", # Require the documented markup used for prose attached to a formula.
+        "mathjax@3.2.2/es5/tex-chtml.js" # Require the expected MathJax renderer in the generated page.
     )
 
 Require-Contains `
@@ -303,8 +303,8 @@ Require-Contains `
         "Advanced Adaptive Large Neighborhood Search Components",
         "advanced-adaptive-large-neighborhood-search-components.html",
         "advanced-adaptive-large-neighborhood-search-catalog.json",
-        "formula-note",
-        "mathjax@3.2.2/es5/tex-chtml.js"
+        "formula-note", # Require the documented markup used for prose attached to a formula.
+        "mathjax@3.2.2/es5/tex-chtml.js" # Require the expected MathJax renderer in the generated page.
     )
 
 Require-Contains `
@@ -322,8 +322,8 @@ Require-Contains `
         "Advanced Scatter Search Strategies",
         "advanced-scatter-search-strategies.html",
         "advanced-scatter-search-catalog.json",
-        "formula-note",
-        "mathjax@3.2.2/es5/tex-chtml.js"
+        "formula-note", # Require the documented markup used for prose attached to a formula.
+        "mathjax@3.2.2/es5/tex-chtml.js" # Require the expected MathJax renderer in the generated page.
     )
 
 Require-Contains `
@@ -341,8 +341,8 @@ Require-Contains `
         "advanced-genetic-algorithm-operators.html",
         "advanced-genetic-algorithm-catalog.json",
         "formulaMode",
-        "formula-note",
-        "mathjax@3.2.2/es5/tex-chtml.js"
+        "formula-note", # Require the documented markup used for prose attached to a formula.
+        "mathjax@3.2.2/es5/tex-chtml.js" # Require the expected MathJax renderer in the generated page.
     )
 
 Require-Contains `
@@ -359,8 +359,8 @@ Require-Contains `
         "memetic-algorithm-components.html",
         "memetic-algorithm-catalog.json",
         "formulaMode",
-        "formula-note",
-        "mathjax@3.2.2/es5/tex-chtml.js"
+        "formula-note", # Require the documented markup used for prose attached to a formula.
+        "mathjax@3.2.2/es5/tex-chtml.js" # Require the expected MathJax renderer in the generated page.
     )
 
 Require-Contains `
@@ -376,8 +376,8 @@ Require-Contains `
         "Advanced Ant Colony Optimization",
         "advanced-ant-colony-optimization.html",
         "advanced-ant-colony-optimization-catalog.json",
-        "formula-note",
-        "mathjax@3.2.2/es5/tex-chtml.js"
+        "formula-note", # Require the documented markup used for prose attached to a formula.
+        "mathjax@3.2.2/es5/tex-chtml.js" # Require the expected MathJax renderer in the generated page.
     )
 
 Require-Contains `
@@ -395,8 +395,8 @@ Require-Contains `
         "cma-es-components.html",
         "cma-es-component-catalog.json",
         "formulaMode",
-        "formula-note",
-        "mathjax@3.2.2/es5/tex-chtml.js"
+        "formula-note", # Require the documented markup used for prose attached to a formula.
+        "mathjax@3.2.2/es5/tex-chtml.js" # Require the expected MathJax renderer in the generated page.
     )
 
 Require-Contains `

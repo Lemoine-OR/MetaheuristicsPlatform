@@ -9,9 +9,9 @@ public sealed class GeneralMipFeasibilityPumpParameters : IMetaheuristicParamete
     public int MaximumIterations { get; init; } = 24; // Expose the iteration budget used by the search loop.
     /// <summary>Gets the configured perturbation fraction for the search.</summary>
     /// <remarks>The property initializer supplies <c>0.2</c>.</remarks>
-    public double PerturbationFraction { get; init; } = 0.2;
+    public double PerturbationFraction { get; init; } = 0.2; // Gets the configured perturbation fraction for the search.
     /// <summary>Configured node limit for the delegated subproblem solve.</summary>
-    public int NodeLimit { get; init; } = 1000;
+    public int NodeLimit { get; init; } = 1000; // Configured node limit for the delegated subproblem solve.
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.

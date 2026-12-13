@@ -11,8 +11,8 @@ public sealed class DelegateSolutionDecoder<TCandidate, TSolution> :
     /// <summary>Creates an adapter around a caller-supplied callback.</summary>
     /// <param name="decode">Delegate that maps a candidate into a solution.</param>
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
-    public DelegateSolutionDecoder(
-        SolutionDecoderDelegate<TCandidate, TSolution> decode)
+    public DelegateSolutionDecoder( // Creates an adapter around a caller-supplied callback.
+        SolutionDecoderDelegate<TCandidate, TSolution> decode) // Delegate that maps a candidate into a solution.
     { // Establish the initial state of DelegateSolutionDecoder.
         _decode =
             decode ??
@@ -24,9 +24,9 @@ public sealed class DelegateSolutionDecoder<TCandidate, TSolution> :
     /// <param name="candidate">Search representation to decode.</param>
     /// <param name="cancellationToken">Token the decoding operation can observe.</param>
     /// <returns>The decoded solution.</returns>
-    public TSolution Decode(
-        TCandidate candidate,
-        CancellationToken cancellationToken = default) =>
+    public TSolution Decode( // Converts a candidate into a solution accepted by later evaluation stages.
+        TCandidate candidate, // Search representation to decode.
+        CancellationToken cancellationToken = default) => // Token the decoding operation can observe.
         _decode(
             candidate,
             cancellationToken);

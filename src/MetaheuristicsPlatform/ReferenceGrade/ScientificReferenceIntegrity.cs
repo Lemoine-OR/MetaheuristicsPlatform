@@ -9,12 +9,12 @@ namespace MetaheuristicsPlatform.ReferenceGrade;
 /// <param name="PrimaryIdentifier">Primary scientific identifier recorded for the entry.</param>
 /// <param name="Citation">Bibliographic citation stored in the locked entry.</param>
 public sealed record LockedScientificReference(
-    string StableId,
-    string PrimaryIdentifier,
-    string Citation);
+    string StableId, // Stable catalog identifier associated with the entry.
+    string PrimaryIdentifier, // Primary scientific identifier recorded for the entry.
+    string Citation); // Bibliographic citation stored in the locked entry.
 
 /// <summary>Normalizes and checks the identifiers used by locked scientific references.</summary>
-public static class ScientificReferenceIntegrity
+public static class ScientificReferenceIntegrity // Normalizes and checks the identifiers used by locked scientific references.
 {
     private static readonly Regex DoiPattern =
         new(
@@ -24,7 +24,7 @@ public static class ScientificReferenceIntegrity
     /// <summary>Normalizes a DOI for comparison and reference validation.</summary>
     /// <param name="value">Value supplied to the operation.</param>
     /// <returns>The normalized DOI.</returns>
-    public static string NormalizeDoi(string value)
+    public static string NormalizeDoi(string value) // Normalizes a DOI for comparison and reference validation.
     {
         if (string.IsNullOrWhiteSpace(value))
             throw new ArgumentException(
@@ -49,8 +49,8 @@ public static class ScientificReferenceIntegrity
     /// <summary>Derives a fingerprint from the scientific reference set.</summary>
     /// <param name="references">The scientific references included in the fingerprint.</param>
     /// <returns>The fingerprint of the reference set.</returns>
-    public static string ComputeReferenceSetFingerprint(
-        IEnumerable<LockedScientificReference> references)
+    public static string ComputeReferenceSetFingerprint( // Derives a fingerprint from the scientific reference set.
+        IEnumerable<LockedScientificReference> references) // The scientific references included in the fingerprint.
     {
         ArgumentNullException.ThrowIfNull(references);
         LockedScientificReference[] items = references.ToArray();

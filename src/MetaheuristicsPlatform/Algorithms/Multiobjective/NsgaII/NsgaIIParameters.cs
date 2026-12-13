@@ -14,9 +14,9 @@ public sealed class NsgaIIParameters : IMetaheuristicParameters
     /// <summary>Gets the configured probability of attempting mutation.</summary>
     public double MutationProbability { get; init; } = -1.0; // Supply the probability used by the mutation decision.
     /// <summary>Distribution index controlling the spread of simulated-binary crossover.</summary>
-    public double CrossoverDistributionIndex { get; init; } = 20.0;
+    public double CrossoverDistributionIndex { get; init; } = 20.0; // Distribution index controlling the spread of simulated-binary crossover.
     /// <summary>Distribution index controlling the spread of polynomial mutation.</summary>
-    public double MutationDistributionIndex { get; init; } = 20.0;
+    public double MutationDistributionIndex { get; init; } = 20.0; // Distribution index controlling the spread of polynomial mutation.
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.

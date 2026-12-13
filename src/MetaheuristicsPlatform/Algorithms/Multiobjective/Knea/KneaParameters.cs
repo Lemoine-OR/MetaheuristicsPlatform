@@ -9,16 +9,16 @@ public sealed class KneaParameters : IMetaheuristicParameters
     public int MaximumGenerations { get; init; } = 200; // Expose the generation budget independently of the stopping criterion.
     /// <summary>Gets the configured knee neighbors for the search.</summary>
     /// <remarks>The property initializer supplies <c>5</c>.</remarks>
-    public int KneeNeighbors { get; init; } = 5;
+    public int KneeNeighbors { get; init; } = 5; // Gets the configured knee neighbors for the search.
     /// <summary>Gets the configured knee preference for the search.</summary>
     /// <remarks>The property initializer supplies <c>0.5</c>.</remarks>
-    public double KneePreference { get; init; } = 0.5;
+    public double KneePreference { get; init; } = 0.5; // Gets the configured knee preference for the search.
     /// <summary>Gets the configured probability of attempting crossover.</summary>
     public double CrossoverProbability { get; init; } = 1.0; // Supply the probability used by the recombination decision.
     /// <summary>Gets the configured probability of attempting mutation.</summary>
     public double MutationProbability { get; init; } = -1.0; // Supply the probability used by the mutation decision.
     /// <summary>Distribution index controlling the spread of simulated-binary or polynomial variation.</summary>
-    public double DistributionIndex { get; init; } = 20.0;
+    public double DistributionIndex { get; init; } = 20.0; // Distribution index controlling the spread of simulated-binary or polynomial variation.
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.

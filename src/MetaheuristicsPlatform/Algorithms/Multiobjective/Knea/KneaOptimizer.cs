@@ -33,9 +33,9 @@ public sealed class KneaOptimizer :
     /// <param name="options">Optional run-wide settings, including the seed where applicable.</param>
     /// <param name="cancellationToken">Token the optimizer can observe when cancellation is requested.</param>
     /// <returns>The recorded optimization outcome.</returns>
-    public MultiobjectiveOptimizationResult Optimize(
-        IContinuousMultiobjectiveOptimizationProblem problem,
-        KneaParameters parameters,
+    public MultiobjectiveOptimizationResult Optimize( // Runs this optimizer for the supplied problem and algorithm configuration.
+        IContinuousMultiobjectiveOptimizationProblem problem, // Problem that supplies the objective and any domain-specific constraints.
+        KneaParameters parameters, // Algorithm-specific configuration for this run.
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {
@@ -272,7 +272,7 @@ public sealed class KneaOptimizer :
     {
         double sum = 0.0;
 
-        for (int i = 0; i < first.Length; i++)
+        for (int i = 0; i < first.Length; i++) // Visit each element of first in index order.
         {
             double delta = first[i] - second[i];
             sum += delta * delta;

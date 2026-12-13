@@ -6,15 +6,15 @@ namespace MetaheuristicsPlatform.Algorithms.CuckooSearch;
 public sealed class CuckooSearchParameters : IMetaheuristicParameters
 {
     /// <summary>Number of nests maintained by the search.</summary>
-    public int NestCount { get; init; } = 25;
+    public int NestCount { get; init; } = 25; // Number of nests maintained by the search.
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 200; // Expose the iteration budget used by the search loop.
     /// <summary>Gets the configured discovery probability for the search.</summary>
     /// <remarks>The property initializer supplies <c>0.25</c>.</remarks>
-    public double DiscoveryProbability { get; init; } = 0.25;
+    public double DiscoveryProbability { get; init; } = 0.25; // Gets the configured discovery probability for the search.
     /// <summary>Gets the configured levy scale for the search.</summary>
     /// <remarks>The property initializer supplies <c>1.0</c>.</remarks>
-    public double LevyScale { get; init; } = 1.0;
+    public double LevyScale { get; init; } = 1.0; // Gets the configured levy scale for the search.
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.

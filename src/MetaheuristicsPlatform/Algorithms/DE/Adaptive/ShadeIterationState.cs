@@ -9,13 +9,13 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive;
 /// <param name="MeanMemoryDifferentialWeight">Mean differential weight in adaptation memory.</param>
 /// <param name="MeanMemoryCrossoverProbability">Mean crossover probability in adaptation memory.</param>
 public readonly record struct ShadeIterationState(
-    int PopulationSize,
-    int Dimension,
-    int SuccessfulTrials,
-    int ArchiveCount,
-    int MemoryPosition,
-    double MeanMemoryDifferentialWeight,
-    double MeanMemoryCrossoverProbability)
+    int PopulationSize, // Number of candidates recorded in the population.
+    int Dimension, // Number of coordinates in the candidate representation.
+    int SuccessfulTrials, // Number of trials classified as successful.
+    int ArchiveCount, // Current number of entries retained in the archive.
+    int MemoryPosition, // Current index in the adaptation memory.
+    double MeanMemoryDifferentialWeight, // Mean differential weight in adaptation memory.
+    double MeanMemoryCrossoverProbability) // Mean crossover probability in adaptation memory.
 {
     /// <summary>Fraction of trials classified as successful.</summary>
     public double SuccessRatio =>

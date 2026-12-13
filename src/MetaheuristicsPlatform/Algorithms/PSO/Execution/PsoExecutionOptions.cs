@@ -21,7 +21,7 @@ public sealed class PsoExecutionOptions
     public int MinimumParallelWork { get; init; } = 0;
 
     /// <summary>Number of coarse ranges requested for each worker.</summary>
-    public int RangesPerWorker { get; init; } = 4;
+    public int RangesPerWorker { get; init; } = 4; // Number of coarse ranges requested for each worker.
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
@@ -50,9 +50,9 @@ public sealed class PsoExecutionOptions
     /// <param name="particleCount">The number of particles in the swarm.</param>
     /// <param name="dimension">The number of coordinates in each candidate.</param>
     /// <returns>Whether concurrent execution is selected.</returns>
-    public bool ShouldParallelize(
-        int particleCount,
-        int dimension)
+    public bool ShouldParallelize( // Decides whether to dispatch the iteration concurrently under the execution policy.
+        int particleCount, // The number of particles in the swarm.
+        int dimension) // The number of coordinates in each candidate.
     {
         Validate();
 

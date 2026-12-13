@@ -11,10 +11,10 @@ public sealed class FlowerPollinationParameters : IMetaheuristicParameters
     public int MaximumIterations { get; init; } = 200; // Expose the iteration budget used by the search loop.
     /// <summary>Gets the configured global pollination probability for the search.</summary>
     /// <remarks>The property initializer supplies <c>0.8</c>.</remarks>
-    public double GlobalPollinationProbability { get; init; } = 0.8;
+    public double GlobalPollinationProbability { get; init; } = 0.8; // Gets the configured global pollination probability for the search.
     /// <summary>Gets the configured levy scale for the search.</summary>
     /// <remarks>The property initializer supplies <c>0.01</c>.</remarks>
-    public double LevyScale { get; init; } = 0.01;
+    public double LevyScale { get; init; } = 0.01; // Gets the configured levy scale for the search.
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.

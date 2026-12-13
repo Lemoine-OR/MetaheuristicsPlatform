@@ -42,12 +42,12 @@ public sealed class NovelSelfAdaptiveHarmonySearchOptimizer :
     /// <param name="cancellationToken">Token the run can observe when cancellation is requested.</param>
     /// <returns>The optimization result, including the best solution tracked by the run.</returns>
     public OptimizationResult<double[]> Optimize( // Start the platform lifecycle with the problem and policies chosen by the caller.
-        IOptimizationProblem<double[]> problem,
-        NovelSelfAdaptiveHarmonySearchParameters parameters,
-        ISolutionCloner<double[]> solutionCloner,
+        IOptimizationProblem<double[]> problem, // Problem that supplies the objective and its optimization direction.
+        NovelSelfAdaptiveHarmonySearchParameters parameters, // Algorithm-specific configuration for this run.
+        ISolutionCloner<double[]> solutionCloner, // Cloner used to capture independent solution snapshots.
         IStoppingCriterion stoppingCriterion, // Receive the policy that decides when to stop at a checkpoint.
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
-        IOptimizationCallback<double[]>? callback = null,
+        IOptimizationCallback<double[]>? callback = null, // Optional observer of the optimization lifecycle.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
@@ -221,14 +221,14 @@ public sealed class NovelSelfAdaptiveHarmonySearchOptimizer :
             OptimizationSense.Minimize);
 
         double mean = 0.0;
-        for (int i = 0; i < objectiveValues.Length; i++)
+        for (int i = 0; i < objectiveValues.Length; i++) // Visit each element of objectiveValues in index order.
         {
             mean += objectiveValues[i];
         }
         mean /= objectiveValues.Length;
 
         double variance = 0.0;
-        for (int i = 0; i < objectiveValues.Length; i++)
+        for (int i = 0; i < objectiveValues.Length; i++) // Visit each element of objectiveValues in index order.
         {
             double delta = objectiveValues[i] - mean;
             variance += delta * delta;
@@ -240,7 +240,7 @@ public sealed class NovelSelfAdaptiveHarmonySearchOptimizer :
             NovelSelfAdaptiveHarmonySearchParameters
                 .GetHarmonyMemoryConsiderationRate(destination.Length);
 
-        for (int coordinate = 0; coordinate < destination.Length; coordinate++)
+        for (int coordinate = 0; coordinate < destination.Length; coordinate++) // Visit each element of destination in index order.
         {
             if (random.NextDouble() < hmcr)
             {

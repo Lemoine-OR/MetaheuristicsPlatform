@@ -11,7 +11,7 @@ public sealed class RecordToRecordTravelAcceptancePolicy : ITrajectoryAcceptance
     /// <summary>Creates the policy with the supplied configuration.</summary>
     /// <param name="deviation">Permitted objective deviation from the current record.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
-    public RecordToRecordTravelAcceptancePolicy(double deviation)
+    public RecordToRecordTravelAcceptancePolicy(double deviation) // Creates the policy with the supplied configuration.
     { // Establish the initial state of RecordToRecordTravelAcceptancePolicy.
         if (!double.IsFinite(deviation) || deviation < 0.0)
             throw new ArgumentOutOfRangeException(nameof(deviation));
@@ -20,16 +20,16 @@ public sealed class RecordToRecordTravelAcceptancePolicy : ITrajectoryAcceptance
     } // Complete RecordToRecordTravelAcceptancePolicy construction after its initialization steps.
 
     /// <summary>The allowed deterioration from the best recorded objective.</summary>
-    public double Deviation { get; }
+    public double Deviation { get; } // The allowed deterioration from the best recorded objective.
 
     /// <summary>Decides whether to retain the proposed transition.</summary>
     /// <param name="context">Current, candidate, and best objectives together with the trajectory decision context.</param>
     /// <param name="random">Run-owned random source available for stochastic acceptance.</param>
     /// <returns>True when the policy accepts the transition.</returns>
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    [MethodImpl(MethodImplOptions.AggressiveInlining)] // Decides whether to retain the proposed transition.
     public bool ShouldAccept(
-        in TrajectoryAcceptanceContext context,
-        IRandomSource random)
+        in TrajectoryAcceptanceContext context, // Current, candidate, and best objectives together with the trajectory decision context.
+        IRandomSource random) // Run-owned random source available for stochastic acceptance.
     {
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 

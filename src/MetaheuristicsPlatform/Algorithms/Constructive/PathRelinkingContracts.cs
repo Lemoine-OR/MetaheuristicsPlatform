@@ -11,7 +11,7 @@ namespace MetaheuristicsPlatform.Algorithms.Constructive;
 public interface IPathRelinkingDistance<TSolution>
 {
     /// <summary>Returns a finite non-negative integral distance between two solutions.</summary>
-    int GetDistance(
+    int GetDistance( // Returns a finite non-negative integral distance between two solutions.
         in TSolution first,
         in TSolution second,
         IOptimizationProblem<TSolution> problem);
@@ -29,7 +29,7 @@ public interface IPathRelinkingNeighborhood<
     where TEnumerator : struct, INeighborhoodEnumerator<TMove>
 {
     /// <summary>Creates an allocation-free cursor over target-directed path moves.</summary>
-    TEnumerator GetEnumerator(
+    TEnumerator GetEnumerator( // Creates an allocation-free cursor over target-directed path moves.
         in TSolution current,
         in TSolution guiding,
         IOptimizationProblem<TSolution> problem);
@@ -51,7 +51,7 @@ public readonly record struct PathRelinkingProcedureResult<TSolution>(
 public interface IPathRelinkingProcedure<TSolution>
 {
     /// <summary>Explores a path from an initiating solution toward a guiding elite solution.</summary>
-    PathRelinkingProcedureResult<TSolution> Relink(
+    PathRelinkingProcedureResult<TSolution> Relink( // Explores a path from an initiating solution toward a guiding elite solution.
         in TSolution initiatingSolution,
         double initiatingFitness,
         in TSolution guidingSolution,
@@ -71,7 +71,7 @@ public interface IAdvancedPathRelinkingProcedure<TSolution> :
     IPathRelinkingProcedure<TSolution>
 {
     /// <summary>Explores one or more paths according to the supplied execution policies.</summary>
-    PathRelinkingProcedureResult<TSolution> RelinkAdvanced(
+    PathRelinkingProcedureResult<TSolution> RelinkAdvanced( // Explores one or more paths according to the supplied execution policies.
         in TSolution initiatingSolution,
         double initiatingFitness,
         in TSolution guidingSolution,

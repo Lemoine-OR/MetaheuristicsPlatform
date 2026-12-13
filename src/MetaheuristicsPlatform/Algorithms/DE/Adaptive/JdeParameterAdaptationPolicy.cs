@@ -35,13 +35,13 @@ public sealed class JdeParameterAdaptationPolicy :
     /// <param name="differentialWeightAdaptationProbability">Probability of updating a target&apos;s differential weight.</param>
     /// <param name="crossoverAdaptationProbability">Probability of updating a target&apos;s crossover setting.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
-    public JdeParameterAdaptationPolicy(
-        double initialDifferentialWeight = 0.5,
-        double initialCrossoverProbability = 0.9,
-        double differentialWeightLowerBound = 0.1,
-        double differentialWeightRange = 0.9,
-        double differentialWeightAdaptationProbability = 0.1,
-        double crossoverAdaptationProbability = 0.1)
+    public JdeParameterAdaptationPolicy( // Creates the policy with the supplied configuration.
+        double initialDifferentialWeight = 0.5, // Initial differential weight stored for the targets.
+        double initialCrossoverProbability = 0.9, // Initial crossover probability stored for the targets.
+        double differentialWeightLowerBound = 0.1, // Lower endpoint used when resampling the differential weight.
+        double differentialWeightRange = 0.9, // Width of the interval used when resampling the differential weight.
+        double differentialWeightAdaptationProbability = 0.1, // Probability of updating a target's differential weight.
+        double crossoverAdaptationProbability = 0.1) // Probability of updating a target's crossover setting.
     { // Establish the initial state of JdeParameterAdaptationPolicy.
         _initialParameters =
             new DeControlParameters(
@@ -107,16 +107,16 @@ public sealed class JdeParameterAdaptationPolicy :
         DeParameterAdaptationKind.SelfAdaptive;
 
     /// <summary>The lower endpoint used when resampling the differential weight.</summary>
-    public double DifferentialWeightLowerBound { get; }
+    public double DifferentialWeightLowerBound { get; } // The lower endpoint used when resampling the differential weight.
 
     /// <summary>The width of the interval used to resample the differential weight.</summary>
-    public double DifferentialWeightRange { get; }
+    public double DifferentialWeightRange { get; } // The width of the interval used to resample the differential weight.
 
     /// <summary>The probability of resampling a target&apos;s differential weight.</summary>
-    public double DifferentialWeightAdaptationProbability { get; }
+    public double DifferentialWeightAdaptationProbability { get; } // The probability of resampling a target's differential weight.
 
     /// <summary>The probability of resampling a target&apos;s crossover probability.</summary>
-    public double CrossoverAdaptationProbability { get; }
+    public double CrossoverAdaptationProbability { get; } // The probability of resampling a target's crossover probability.
 
     /// <summary>The differential weight and crossover probability used before per-target adaptation.</summary>
     public DeControlParameters InitialParameters =>
@@ -125,9 +125,9 @@ public sealed class JdeParameterAdaptationPolicy :
     /// <summary>Initializes adaptation for a new run.</summary>
     /// <param name="buffers">Workspace for target-specific control parameters.</param>
     /// <param name="activePopulationSize">Number of active targets when the run starts.</param>
-    public void Initialize(
-        DeParameterBuffers buffers,
-        int activePopulationSize)
+    public void Initialize( // Initializes adaptation for a new run.
+        DeParameterBuffers buffers, // Workspace for target-specific control parameters.
+        int activePopulationSize) // Number of active targets when the run starts.
     {
         ArgumentNullException.ThrowIfNull(buffers);
 
@@ -153,10 +153,10 @@ public sealed class JdeParameterAdaptationPolicy :
     /// <param name="context">Generation state used by the adaptation policy.</param>
     /// <param name="buffers">Workspace receiving the control parameters.</param>
     /// <param name="randomStreams">Target-owned random streams available to the policy.</param>
-    public void PrepareGeneration(
-        in DeGenerationAdaptationContext context,
-        DeParameterBuffers buffers,
-        DeTargetRandomStreams randomStreams)
+    public void PrepareGeneration( // Prepares control parameters for the active targets of the upcoming generation.
+        in DeGenerationAdaptationContext context, // Generation state used by the adaptation policy.
+        DeParameterBuffers buffers, // Workspace receiving the control parameters.
+        DeTargetRandomStreams randomStreams) // Target-owned random streams available to the policy.
     {
         ArgumentNullException.ThrowIfNull(buffers);
         ArgumentNullException.ThrowIfNull(randomStreams);
@@ -219,10 +219,10 @@ public sealed class JdeParameterAdaptationPolicy :
     /// <param name="context">State of the completed generation.</param>
     /// <param name="buffers">Control-parameter workspace associated with this run.</param>
     /// <param name="feedback">Selection feedback for the processed targets.</param>
-    public void CompleteGeneration(
-        in DeGenerationAdaptationContext context,
-        DeParameterBuffers buffers,
-        ReadOnlySpan<DeSelectionFeedback> feedback)
+    public void CompleteGeneration( // Consumes selection feedback after a generation finishes.
+        in DeGenerationAdaptationContext context, // State of the completed generation.
+        DeParameterBuffers buffers, // Control-parameter workspace associated with this run.
+        ReadOnlySpan<DeSelectionFeedback> feedback) // Selection feedback for the processed targets.
     {
         ArgumentNullException.ThrowIfNull(buffers);
 

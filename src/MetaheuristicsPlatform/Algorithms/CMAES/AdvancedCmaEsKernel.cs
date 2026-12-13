@@ -25,7 +25,7 @@ internal static class AdvancedCmaEsKernel
         IOptimizationCallback<double[]>? callback,
         CancellationToken cancellationToken)
     {
-        ArgumentNullException.ThrowIfNull(descriptor);
+        ArgumentNullException.ThrowIfNull(descriptor); // Require the metadata record before resolving the catalog entry.
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
@@ -77,7 +77,7 @@ internal static class AdvancedCmaEsKernel
         double[] positiveWeights = BuildPositiveWeights(mu);
         double squaredWeightSum = 0.0;
 
-        for (int i = 0; i < positiveWeights.Length; i++)
+        for (int i = 0; i < positiveWeights.Length; i++) // Visit each element of positiveWeights in index order.
         {
             squaredWeightSum +=
                 positiveWeights[i] *
@@ -584,7 +584,7 @@ internal static class AdvancedCmaEsKernel
     {
         double weightSum = 0.0;
 
-        for (int rank = 0; rank < activeWeights.Length; rank++)
+        for (int rank = 0; rank < activeWeights.Length; rank++) // Visit each element of activeWeights in index order.
         {
             weightSum += activeWeights[rank];
             activeStepScale[rank] = 1.0;
@@ -1040,7 +1040,7 @@ internal static class AdvancedCmaEsKernel
     {
         double squared = 0.0;
 
-        for (int i = 0; i < vector.Length; i++)
+        for (int i = 0; i < vector.Length; i++) // Visit each element of vector in index order.
         {
             squared +=
                 vector[i] *

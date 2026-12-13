@@ -15,7 +15,7 @@ public sealed class VariableNeighborhoodDescentProcedure<TSolution> :
     private readonly int _maximumNeighborhoodRestarts;
 
     /// <summary>Creates an ordered VND procedure.</summary>
-    public VariableNeighborhoodDescentProcedure(
+    public VariableNeighborhoodDescentProcedure( // Creates an ordered VND procedure.
         IReadOnlyList<ILocalSearchProcedure<TSolution>> neighborhoods,
         int maximumNeighborhoodRestarts = 10_000)
     { // Establish the initial state of VariableNeighborhoodDescentProcedure.
@@ -46,7 +46,7 @@ public sealed class VariableNeighborhoodDescentProcedure<TSolution> :
     } // Complete VariableNeighborhoodDescentProcedure construction after its initialization steps.
 
     /// <summary>Number of ordered local-search neighborhoods.</summary>
-    public int NeighborhoodCount => _neighborhoods.Length;
+    public int NeighborhoodCount => _neighborhoods.Length; // Number of ordered local-search neighborhoods.
 
     /// <inheritdoc />
     public LocalSearchProcedureResult Improve(
@@ -56,7 +56,7 @@ public sealed class VariableNeighborhoodDescentProcedure<TSolution> :
         ISolutionCloner<TSolution> solutionCloner,
         CancellationToken cancellationToken)
     {
-        ArgumentNullException.ThrowIfNull(context);
+        ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
         ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
 
         int neighborhoodIndex = 0;

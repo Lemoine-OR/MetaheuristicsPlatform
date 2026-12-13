@@ -106,7 +106,7 @@ public sealed class RestartCmaEsParameters : IMetaheuristicParameters
 
         if (InitialMean is not null)
         {
-            for (int i = 0; i < InitialMean.Length; i++)
+            for (int i = 0; i < InitialMean.Length; i++) // Visit each element of InitialMean in index order.
             {
                 if (!double.IsFinite(InitialMean[i]))
                 {

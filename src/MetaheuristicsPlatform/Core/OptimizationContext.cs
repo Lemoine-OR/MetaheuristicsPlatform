@@ -40,7 +40,7 @@ public sealed class OptimizationContext<TSolution>
     private object? _algorithmState;
 
     /// <summary>Initializes a common runtime context.</summary>
-    public OptimizationContext(
+    public OptimizationContext( // Initializes a common runtime context.
         MetaheuristicDescriptor descriptor,
         IOptimizationProblem<TSolution> problem,
         ISolutionCloner<TSolution> solutionCloner,
@@ -63,13 +63,13 @@ public sealed class OptimizationContext<TSolution>
     } // Complete OptimizationContext construction after its initialization steps.
 
     /// <summary>Gets the optimization problem.</summary>
-    public IOptimizationProblem<TSolution> Problem => _problem;
+    public IOptimizationProblem<TSolution> Problem => _problem; // Gets the optimization problem.
 
     /// <summary>Gets the common options.</summary>
-    public OptimizationOptions Options => _options;
+    public OptimizationOptions Options => _options; // Gets the common options.
 
     /// <summary>Gets the deterministic random source owned by this optimization run.</summary>
-    public IRandomSource Random { get; }
+    public IRandomSource Random { get; } // Gets the deterministic random source owned by this optimization run.
 
     /// <summary>Gets the current common state.</summary>
     public OptimizationState State => new(
@@ -85,7 +85,7 @@ public sealed class OptimizationContext<TSolution>
         _lastImprovementElapsed);
 
     /// <summary>Starts the common lifecycle.</summary>
-    public void Start(object? algorithmState = null)
+    public void Start(object? algorithmState = null) // Starts the common lifecycle.
     {
         if (_started)
         {
@@ -329,7 +329,7 @@ public sealed class OptimizationContext<TSolution>
             algorithmData);
     }
     /// <summary>Marks one algorithm iteration as completed.</summary>
-    public void CompleteIteration(double? currentFitness = null, object? algorithmState = null)
+    public void CompleteIteration(double? currentFitness = null, object? algorithmState = null) // Marks one algorithm iteration as completed.
     {
         EnsureRunning();
 
@@ -374,7 +374,7 @@ public sealed class OptimizationContext<TSolution>
     }
 
     /// <summary>Completes the lifecycle and creates the common result.</summary>
-    public OptimizationResult<TSolution> Complete(StoppingDecision stopDecision, object? algorithmData = null)
+    public OptimizationResult<TSolution> Complete(StoppingDecision stopDecision, object? algorithmData = null) // Completes the lifecycle and creates the common result.
     {
         EnsureRunning();
 

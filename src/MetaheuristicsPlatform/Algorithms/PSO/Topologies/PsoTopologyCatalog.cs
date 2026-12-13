@@ -7,7 +7,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies;
 public static class PsoTopologyCatalog
 {
     /// <summary>Creates representative built-in topology instances.</summary>
-    public static IReadOnlyList<IPsoTopology> CreateDefaults() =>
+    public static IReadOnlyList<IPsoTopology> CreateDefaults() => // Creates representative built-in topology instances.
         new IPsoTopology[]
         {
             new FullyConnectedTopology(),

@@ -20,7 +20,7 @@ public sealed class Xoshiro256StarStarRandomSource : IRandomSource
     private ulong _s3;
 
     /// <summary>Initializes the generator from a deterministic 64-bit seed.</summary>
-    public Xoshiro256StarStarRandomSource(ulong seed)
+    public Xoshiro256StarStarRandomSource(ulong seed) // Initializes the generator from a deterministic 64-bit seed.
     { // Establish the initial state of Xoshiro256StarStarRandomSource.
         Seed = seed;
 

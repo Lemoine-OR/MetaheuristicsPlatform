@@ -6,13 +6,13 @@ param( # Allow callers to select the inputs used by the documentation script.
 $ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
-$catalogPath = Join-Path $Root "docs\algorithm-catalog.json"
+$catalogPath = Join-Path $Root "docs\algorithm-catalog.json" # Read catalog metadata from the checked-out repository.
 $pagePath = Join-Path $Root "docs\pages\algorithms\big-bang-big-crunch-erol-eksin-2006.md"
 $sourcePath = Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\BigBangBigCrunch\BigBangBigCrunchOptimizer.cs"
 
-foreach ($requiredPath in @($catalogPath, $pagePath, $sourcePath)) {
-    if (-not (Test-Path -LiteralPath $requiredPath -PathType Leaf)) {
-        throw "Scientific contract missing required file '$requiredPath'."
+foreach ($requiredPath in @($catalogPath, $pagePath, $sourcePath)) { # Check that the catalog, rendered page and implementation source are all available.
+    if (-not (Test-Path -LiteralPath $requiredPath -PathType Leaf)) { # Require this source artifact to exist as a file.
+        throw "Scientific contract missing required file '$requiredPath'." # Report the specific required path that was absent.
     }
 }
 

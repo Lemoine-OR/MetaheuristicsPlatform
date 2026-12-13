@@ -4,7 +4,7 @@ using MetaheuristicsPlatform.Core; // Share the library's common optimization co
 namespace MetaheuristicsPlatform.Algorithms.PSO.Speciation;
 
 /// <summary>Groups particles into species using a distance rule and representative fitness.</summary>
-public static class SpeciesPartitioner
+public static class SpeciesPartitioner // Groups particles into species using a distance rule and representative fitness.
 {
     /// <summary>Groups personal best positions around fitness-ranked seeds within the species radius.</summary>
     /// <param name="personalBestPositions">The coordinates of each particle&apos;s best historical position.</param>
@@ -12,11 +12,11 @@ public static class SpeciesPartitioner
     /// <param name="sense">Direction in which objective values are compared.</param>
     /// <param name="speciesRadius">The distance limit used to assign a particle to a species seed.</param>
     /// <returns>The assigned seed index for each particle.</returns>
-    public static int[] AssignSpeciesSeeds(
-        IReadOnlyList<double[]> personalBestPositions,
-        ReadOnlySpan<double> personalBestFitness,
-        OptimizationSense sense,
-        double speciesRadius)
+    public static int[] AssignSpeciesSeeds( // Groups personal best positions around fitness-ranked seeds within the species radius.
+        IReadOnlyList<double[]> personalBestPositions, // The coordinates of each particle's best historical position.
+        ReadOnlySpan<double> personalBestFitness, // The objective values at the personal best positions.
+        OptimizationSense sense, // Direction in which objective values are compared.
+        double speciesRadius) // The distance limit used to assign a particle to a species seed.
     {
         ArgumentNullException.ThrowIfNull(personalBestPositions);
 
@@ -74,7 +74,7 @@ public static class SpeciesPartitioner
 
         double sum = 0.0;
 
-        for (int d = 0; d < left.Length; d++)
+        for (int d = 0; d < left.Length; d++) // Visit each element of left in index order.
         {
             double delta = left[d] - right[d];
             sum += delta * delta;

@@ -9,7 +9,7 @@ public sealed class MothFlameOptimizerParameters : IMetaheuristicParameters
     public int MaximumIterations { get; init; } = 200; // Expose the iteration budget used by the search loop.
     /// <summary>Gets the configured spiral constant for the search.</summary>
     /// <remarks>The property initializer supplies <c>1.0</c>.</remarks>
-    public double SpiralConstant { get; init; } = 1.0;
+    public double SpiralConstant { get; init; } = 1.0; // Gets the configured spiral constant for the search.
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.

@@ -11,18 +11,18 @@ public sealed class GeneticPopulationMember<TSolution>
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="solution">Solution represented by this entry.</param>
     /// <param name="objective">Objective value associated with the solution.</param>
-    public GeneticPopulationMember(
-        TSolution solution,
-        double objective)
+    public GeneticPopulationMember( // Initializes the component with the supplied settings.
+        TSolution solution, // Solution represented by this entry.
+        double objective) // Objective value associated with the solution.
     { // Establish the initial state of GeneticPopulationMember.
         Solution = solution;
         Objective = objective;
     } // Complete GeneticPopulationMember construction after its initialization steps.
 
     /// <summary>Solution represented by this entry.</summary>
-    public TSolution Solution { get; }
+    public TSolution Solution { get; } // Solution represented by this entry.
     /// <summary>Objective value associated with this entry.</summary>
-    public double Objective { get; }
+    public double Objective { get; } // Objective value associated with this entry.
 }
 
 /// <summary>
@@ -42,9 +42,9 @@ public interface IGeneticPopulationInitializer<TSolution>
     /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
     /// <param name="random">Run-owned random source available to the operation.</param>
     /// <returns>The starting solution.</returns>
-    TSolution Create(
-        IOptimizationProblem<TSolution> problem,
-        IRandomSource random);
+    TSolution Create( // Produces a starting solution for the supplied problem.
+        IOptimizationProblem<TSolution> problem, // Problem supplying the objective and any domain-specific constraints.
+        IRandomSource random); // Run-owned random source available to the operation.
 }
 
 /// <summary>
@@ -57,10 +57,10 @@ public interface IGeneticParentSelectionMethod<TSolution>
     /// <param name="sense">Direction in which objective values are compared.</param>
     /// <param name="random">Run-owned random source available to the operation.</param>
     /// <returns>The selected parent.</returns>
-    int SelectParent(
-        IReadOnlyList<GeneticPopulationMember<TSolution>> population,
-        OptimizationSense sense,
-        IRandomSource random);
+    int SelectParent( // Selects a parent from the current genetic population.
+        IReadOnlyList<GeneticPopulationMember<TSolution>> population, // Population from which candidates may be selected.
+        OptimizationSense sense, // Direction in which objective values are compared.
+        IRandomSource random); // Run-owned random source available to the operation.
 }
 
 /// <summary>
@@ -74,11 +74,11 @@ public interface IGeneticCrossoverMethod<TSolution>
     /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
     /// <param name="random">Run-owned random source available to the operation.</param>
     /// <returns>The offspring produced by crossover.</returns>
-    GeneticOffspringPair<TSolution> Crossover(
-        TSolution firstParent,
-        TSolution secondParent,
-        IOptimizationProblem<TSolution> problem,
-        IRandomSource random);
+    GeneticOffspringPair<TSolution> Crossover( // Combines two parent representations using the configured crossover.
+        TSolution firstParent, // First parent supplied to crossover.
+        TSolution secondParent, // Second parent supplied to crossover.
+        IOptimizationProblem<TSolution> problem, // Problem supplying the objective and any domain-specific constraints.
+        IRandomSource random); // Run-owned random source available to the operation.
 }
 
 /// <summary>
@@ -92,10 +92,10 @@ public interface IGeneticMutationMethod<TSolution>
     /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
     /// <param name="random">Run-owned random source available to the operation.</param>
     /// <returns>The candidate produced by mutation.</returns>
-    TSolution Mutate(
-        TSolution solution,
-        IOptimizationProblem<TSolution> problem,
-        IRandomSource random);
+    TSolution Mutate( // Applies the candidate mutation used by the genetic search.
+        TSolution solution, // Solution passed to the operation.
+        IOptimizationProblem<TSolution> problem, // Problem supplying the objective and any domain-specific constraints.
+        IRandomSource random); // Run-owned random source available to the operation.
 }
 
 /// <summary>Produces the initial population for a genetic search.</summary>
@@ -104,8 +104,8 @@ public interface IGeneticMutationMethod<TSolution>
 /// <param name="random">Run-owned random source available to the operation.</param>
 /// <returns>The initial candidate population.</returns>
 public delegate TSolution GeneticPopulationInitializerDelegate<TSolution>(
-    IOptimizationProblem<TSolution> problem,
-    IRandomSource random);
+    IOptimizationProblem<TSolution> problem, // Problem supplying the objective and any domain-specific constraints.
+    IRandomSource random); // Run-owned random source available to the operation.
 
 /// <summary>Chooses a parent for a genetic operation.</summary>
 /// <typeparam name="TSolution">Solution representation used by the search.</typeparam>
@@ -114,9 +114,9 @@ public delegate TSolution GeneticPopulationInitializerDelegate<TSolution>(
 /// <param name="random">Run-owned random source available to the operation.</param>
 /// <returns>The selected parent.</returns>
 public delegate int GeneticParentSelectionDelegate<TSolution>(
-    IReadOnlyList<GeneticPopulationMember<TSolution>> population,
-    OptimizationSense sense,
-    IRandomSource random);
+    IReadOnlyList<GeneticPopulationMember<TSolution>> population, // Population from which candidates may be selected.
+    OptimizationSense sense, // Direction in which objective values are compared.
+    IRandomSource random); // Run-owned random source available to the operation.
 
 /// <summary>Combines two parent solutions to produce offspring.</summary>
 /// <typeparam name="TSolution">Solution representation used by the search.</typeparam>
@@ -126,10 +126,10 @@ public delegate int GeneticParentSelectionDelegate<TSolution>(
 /// <param name="random">Run-owned random source available to the operation.</param>
 /// <returns>The offspring created from the two parents.</returns>
 public delegate GeneticOffspringPair<TSolution> GeneticCrossoverDelegate<TSolution>(
-    TSolution firstParent,
-    TSolution secondParent,
-    IOptimizationProblem<TSolution> problem,
-    IRandomSource random);
+    TSolution firstParent, // First parent supplied to crossover.
+    TSolution secondParent, // Second parent supplied to crossover.
+    IOptimizationProblem<TSolution> problem, // Problem supplying the objective and any domain-specific constraints.
+    IRandomSource random); // Run-owned random source available to the operation.
 
 /// <summary>Defines the mutation of one genetic candidate.</summary>
 /// <typeparam name="TSolution">Solution representation used by the search.</typeparam>
@@ -138,9 +138,9 @@ public delegate GeneticOffspringPair<TSolution> GeneticCrossoverDelegate<TSoluti
 /// <param name="random">Run-owned random source available to the operation.</param>
 /// <returns>The result of mutating the supplied solution.</returns>
 public delegate TSolution GeneticMutationDelegate<TSolution>(
-    TSolution solution,
-    IOptimizationProblem<TSolution> problem,
-    IRandomSource random);
+    TSolution solution, // Solution passed to the operation.
+    IOptimizationProblem<TSolution> problem, // Problem supplying the objective and any domain-specific constraints.
+    IRandomSource random); // Run-owned random source available to the operation.
 
 /// <summary>Adapts a caller&apos;s initialization delegate to the genetic population interface.</summary>
 /// <typeparam name="TSolution">Solution representation used by the search.</typeparam>
@@ -152,8 +152,8 @@ public sealed class DelegateGeneticPopulationInitializer<TSolution> :
     /// <summary>Creates an adapter around a caller-supplied callback.</summary>
     /// <param name="initializer">Component or callback that supplies the initial population.</param>
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
-    public DelegateGeneticPopulationInitializer(
-        GeneticPopulationInitializerDelegate<TSolution> initializer)
+    public DelegateGeneticPopulationInitializer( // Creates an adapter around a caller-supplied callback.
+        GeneticPopulationInitializerDelegate<TSolution> initializer) // Component or callback that supplies the initial population.
     { // Establish the initial state of DelegateGeneticPopulationInitializer.
         _initializer =
             initializer ??
@@ -164,9 +164,9 @@ public sealed class DelegateGeneticPopulationInitializer<TSolution> :
     /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
     /// <param name="random">Run-owned random source available to the operation.</param>
     /// <returns>The starting solution.</returns>
-    public TSolution Create(
-        IOptimizationProblem<TSolution> problem,
-        IRandomSource random) =>
+    public TSolution Create( // Produces a starting solution for the supplied problem.
+        IOptimizationProblem<TSolution> problem, // Problem supplying the objective and any domain-specific constraints.
+        IRandomSource random) => // Run-owned random source available to the operation.
         _initializer(problem, random);
 }
 
@@ -180,8 +180,8 @@ public sealed class DelegateGeneticParentSelectionMethod<TSolution> :
     /// <summary>Creates an adapter around a caller-supplied callback.</summary>
     /// <param name="selection">Callback used to select a parent.</param>
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
-    public DelegateGeneticParentSelectionMethod(
-        GeneticParentSelectionDelegate<TSolution> selection)
+    public DelegateGeneticParentSelectionMethod( // Creates an adapter around a caller-supplied callback.
+        GeneticParentSelectionDelegate<TSolution> selection) // Callback used to select a parent.
     { // Establish the initial state of DelegateGeneticParentSelectionMethod.
         _selection =
             selection ??
@@ -193,10 +193,10 @@ public sealed class DelegateGeneticParentSelectionMethod<TSolution> :
     /// <param name="sense">Direction in which objective values are compared.</param>
     /// <param name="random">Run-owned random source available to the operation.</param>
     /// <returns>The selected parent.</returns>
-    public int SelectParent(
-        IReadOnlyList<GeneticPopulationMember<TSolution>> population,
-        OptimizationSense sense,
-        IRandomSource random) =>
+    public int SelectParent( // Selects a parent from the current genetic population.
+        IReadOnlyList<GeneticPopulationMember<TSolution>> population, // Population from which candidates may be selected.
+        OptimizationSense sense, // Direction in which objective values are compared.
+        IRandomSource random) => // Run-owned random source available to the operation.
         _selection(population, sense, random);
 }
 
@@ -210,8 +210,8 @@ public sealed class DelegateGeneticCrossoverMethod<TSolution> :
     /// <summary>Creates an adapter around a caller-supplied callback.</summary>
     /// <param name="crossover">Component or callback that combines parent solutions.</param>
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
-    public DelegateGeneticCrossoverMethod(
-        GeneticCrossoverDelegate<TSolution> crossover)
+    public DelegateGeneticCrossoverMethod( // Creates an adapter around a caller-supplied callback.
+        GeneticCrossoverDelegate<TSolution> crossover) // Component or callback that combines parent solutions.
     { // Establish the initial state of DelegateGeneticCrossoverMethod.
         _crossover =
             crossover ??
@@ -224,11 +224,11 @@ public sealed class DelegateGeneticCrossoverMethod<TSolution> :
     /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
     /// <param name="random">Run-owned random source available to the operation.</param>
     /// <returns>The offspring produced by crossover.</returns>
-    public GeneticOffspringPair<TSolution> Crossover(
-        TSolution firstParent,
-        TSolution secondParent,
-        IOptimizationProblem<TSolution> problem,
-        IRandomSource random) =>
+    public GeneticOffspringPair<TSolution> Crossover( // Combines two parent representations using the configured crossover.
+        TSolution firstParent, // First parent supplied to crossover.
+        TSolution secondParent, // Second parent supplied to crossover.
+        IOptimizationProblem<TSolution> problem, // Problem supplying the objective and any domain-specific constraints.
+        IRandomSource random) => // Run-owned random source available to the operation.
         _crossover(
             firstParent,
             secondParent,
@@ -246,8 +246,8 @@ public sealed class DelegateGeneticMutationMethod<TSolution> :
     /// <summary>Creates an adapter around a caller-supplied callback.</summary>
     /// <param name="mutation">Component or callback that generates a variation of a solution.</param>
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
-    public DelegateGeneticMutationMethod(
-        GeneticMutationDelegate<TSolution> mutation)
+    public DelegateGeneticMutationMethod( // Creates an adapter around a caller-supplied callback.
+        GeneticMutationDelegate<TSolution> mutation) // Component or callback that generates a variation of a solution.
     { // Establish the initial state of DelegateGeneticMutationMethod.
         _mutation =
             mutation ??
@@ -259,10 +259,10 @@ public sealed class DelegateGeneticMutationMethod<TSolution> :
     /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
     /// <param name="random">Run-owned random source available to the operation.</param>
     /// <returns>The candidate produced by mutation.</returns>
-    public TSolution Mutate(
-        TSolution solution,
-        IOptimizationProblem<TSolution> problem,
-        IRandomSource random) =>
+    public TSolution Mutate( // Applies the candidate mutation used by the genetic search.
+        TSolution solution, // Solution passed to the operation.
+        IOptimizationProblem<TSolution> problem, // Problem supplying the objective and any domain-specific constraints.
+        IRandomSource random) => // Run-owned random source available to the operation.
         _mutation(
             solution,
             problem,

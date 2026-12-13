@@ -12,7 +12,7 @@ public sealed class ReactiveGraspParameters : IMetaheuristicParameters
     ];
 
     /// <summary>Maximum number of complete construction + local-search iterations.</summary>
-    public int MaximumIterations { get; set; } = 200;
+    public int MaximumIterations { get; set; } = 200; // Maximum number of complete construction + local-search iterations.
 
     /// <summary>
     /// Discrete alpha set sampled by the reactive controller.
@@ -32,7 +32,7 @@ public sealed class ReactiveGraspParameters : IMetaheuristicParameters
     public int ProbabilityUpdatePeriod { get; set; } = 10;
 
     /// <summary>Safety bound for construction components accepted in one GRASP construction.</summary>
-    public int MaximumConstructionSteps { get; set; } = int.MaxValue;
+    public int MaximumConstructionSteps { get; set; } = int.MaxValue; // Safety bound for construction components accepted in one GRASP construction.
 
     /// <inheritdoc />
     public void Validate()
@@ -49,7 +49,7 @@ public sealed class ReactiveGraspParameters : IMetaheuristicParameters
                 nameof(AlphaValues));
         }
 
-        for (int i = 0; i < _alphaValues.Length; i++)
+        for (int i = 0; i < _alphaValues.Length; i++) // Visit each element of _alphaValues in index order.
         {
             double alpha = _alphaValues[i];
 

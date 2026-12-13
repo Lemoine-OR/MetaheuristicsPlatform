@@ -1,14 +1,14 @@
 namespace MetaheuristicsPlatform.Algorithms.CMAES;
 
 /// <summary>Restart regime exposed through the common algorithm state.</summary>
-public enum RestartCmaEsRegime
+public enum RestartCmaEsRegime // Restart regime exposed through the common algorithm state.
 {
     /// <summary>Uses the initial population regime before a restart.</summary>
-    Initial = 0,
+    Initial = 0, // Uses the initial population regime before a restart.
     /// <summary>Uses the large-population restart regime.</summary>
-    LargePopulation = 1,
+    LargePopulation = 1, // Uses the large-population restart regime.
     /// <summary>Uses the small-population restart regime.</summary>
-    SmallPopulation = 2
+    SmallPopulation = 2 // Uses the small-population restart regime.
 }
 
 /// <summary>Observable state shared by IPOP-CMA-ES and BIPOP-CMA-ES.</summary>

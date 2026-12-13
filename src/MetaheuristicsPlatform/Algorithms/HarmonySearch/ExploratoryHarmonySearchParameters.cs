@@ -8,20 +8,20 @@ public sealed class ExploratoryHarmonySearchParameters : IMetaheuristicParameter
     /// <summary>Gets the configured number of solutions retained in harmony memory.</summary>
     public int HarmonyMemorySize { get; init; } = 10; // Expose the capacity used when harmony memory is initialized.
     /// <summary>Configured limit on newly improvised harmonies.</summary>
-    public int MaximumImprovisations { get; init; } = 1000;
+    public int MaximumImprovisations { get; init; } = 1000; // Configured limit on newly improvised harmonies.
     /// <summary>Gets the configured probability of drawing a coordinate from harmony memory.</summary>
     public double HarmonyMemoryConsiderationRate { get; init; } = 0.99; // Use this rate to choose between memory and exploration.
     /// <summary>Gets the configured pitch adjustment rate for the search.</summary>
     /// <remarks>The property initializer supplies <c>0.33</c>.</remarks>
-    public double PitchAdjustmentRate { get; init; } = 0.33;
+    public double PitchAdjustmentRate { get; init; } = 0.33; // Gets the configured pitch adjustment rate for the search.
     /// <summary>Gets the configured standard deviation multiplier for the search.</summary>
     /// <remarks>The property initializer supplies <c>1.17</c>.</remarks>
-    public double StandardDeviationMultiplier { get; init; } = 1.17;
+    public double StandardDeviationMultiplier { get; init; } = 1.17; // Gets the configured standard deviation multiplier for the search.
 
     /// <summary>Pitch-adjustment rate exposed for reporting.</summary>
-    public double ReportedPitchAdjustmentRate => PitchAdjustmentRate;
+    public double ReportedPitchAdjustmentRate => PitchAdjustmentRate; // Pitch-adjustment rate exposed for reporting.
     /// <summary>Pitch-adjustment bandwidth exposed for reporting.</summary>
-    public double ReportedPitchAdjustmentBandwidth => StandardDeviationMultiplier;
+    public double ReportedPitchAdjustmentBandwidth => StandardDeviationMultiplier; // Pitch-adjustment bandwidth exposed for reporting.
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.

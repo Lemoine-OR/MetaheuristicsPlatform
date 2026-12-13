@@ -15,11 +15,11 @@ public interface IIteratedGreedyDestruction<TSolution,TRemoved>
     /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
     /// <param name="random">Run-owned random source available to the operation.</param>
     /// <returns>The result of the destruction operation.</returns>
-    TRemoved Destroy(
-        ref TSolution partialSolution,
-        int destructionSize,
-        IOptimizationProblem<TSolution> problem,
-        IRandomSource random);
+    TRemoved Destroy( // Removes selected components as part of the destruction phase.
+        ref TSolution partialSolution, // Partial solution passed to the operation.
+        int destructionSize, // Number of components requested for removal.
+        IOptimizationProblem<TSolution> problem, // Problem supplying the objective and any domain-specific constraints.
+        IRandomSource random); // Run-owned random source available to the operation.
 }
 
 /// <summary>
@@ -33,11 +33,11 @@ public interface IIteratedGreedyConstruction<TSolution,TRemoved>
     /// <param name="removedComponents">Components removed during the preceding destruction.</param>
     /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
     /// <param name="random">Run-owned random source available to the operation.</param>
-    void Reconstruct(
-        ref TSolution partialSolution,
-        in TRemoved removedComponents,
-        IOptimizationProblem<TSolution> problem,
-        IRandomSource random);
+    void Reconstruct( // Reconstructs a full solution after destruction.
+        ref TSolution partialSolution, // Partial solution passed to the operation.
+        in TRemoved removedComponents, // Components removed during the preceding destruction.
+        IOptimizationProblem<TSolution> problem, // Problem supplying the objective and any domain-specific constraints.
+        IRandomSource random); // Run-owned random source available to the operation.
 }
 
 /// <summary>Removes components from the supplied candidate for later reconstruction.</summary>
@@ -49,10 +49,10 @@ public interface IIteratedGreedyConstruction<TSolution,TRemoved>
 /// <param name="random">Run-owned random source available to the operation.</param>
 /// <returns>The components removed during destruction.</returns>
 public delegate TRemoved IteratedGreedyDestructionDelegate<TSolution,TRemoved>(
-    ref TSolution partialSolution,
-    int destructionSize,
-    IOptimizationProblem<TSolution> problem,
-    IRandomSource random);
+    ref TSolution partialSolution, // The candidate modified during destruction, improvement, or reconstruction.
+    int destructionSize, // Number of components requested for removal.
+    IOptimizationProblem<TSolution> problem, // Problem supplying the objective and any domain-specific constraints.
+    IRandomSource random); // Run-owned random source available to the operation.
 
 /// <summary>Reconstructs a full candidate from the partial candidate and removed components.</summary>
 /// <typeparam name="TSolution">Solution representation used by the search.</typeparam>
@@ -62,10 +62,10 @@ public delegate TRemoved IteratedGreedyDestructionDelegate<TSolution,TRemoved>(
 /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
 /// <param name="random">Run-owned random source available to the operation.</param>
 public delegate void IteratedGreedyConstructionDelegate<TSolution,TRemoved>(
-    ref TSolution partialSolution,
-    in TRemoved removedComponents,
-    IOptimizationProblem<TSolution> problem,
-    IRandomSource random);
+    ref TSolution partialSolution, // The candidate modified during destruction, improvement, or reconstruction.
+    in TRemoved removedComponents, // The removed information available to the reconstruction phase.
+    IOptimizationProblem<TSolution> problem, // Problem supplying the objective and any domain-specific constraints.
+    IRandomSource random); // Run-owned random source available to the operation.
 
 /// <summary>Delegate-backed Iterated Greedy destruction operator.</summary>
 public sealed class DelegateIteratedGreedyDestruction<TSolution,TRemoved> :
@@ -76,8 +76,8 @@ public sealed class DelegateIteratedGreedyDestruction<TSolution,TRemoved> :
     /// <summary>Creates an adapter around a caller-supplied callback.</summary>
     /// <param name="destruction">Procedure that removes selected components from a solution.</param>
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
-    public DelegateIteratedGreedyDestruction(
-        IteratedGreedyDestructionDelegate<TSolution,TRemoved> destruction)
+    public DelegateIteratedGreedyDestruction( // Creates an adapter around a caller-supplied callback.
+        IteratedGreedyDestructionDelegate<TSolution,TRemoved> destruction) // Procedure that removes selected components from a solution.
     { // Establish the initial state of DelegateIteratedGreedyDestruction.
         _destruction = destruction ?? throw new ArgumentNullException(nameof(destruction));
     } // Complete DelegateIteratedGreedyDestruction construction after its initialization steps.
@@ -88,11 +88,11 @@ public sealed class DelegateIteratedGreedyDestruction<TSolution,TRemoved> :
     /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
     /// <param name="random">Run-owned random source available to the operation.</param>
     /// <returns>The result of the destruction operation.</returns>
-    public TRemoved Destroy(
-        ref TSolution partialSolution,
-        int destructionSize,
-        IOptimizationProblem<TSolution> problem,
-        IRandomSource random) =>
+    public TRemoved Destroy( // Removes selected components as part of the destruction phase.
+        ref TSolution partialSolution, // Partial solution passed to the operation.
+        int destructionSize, // Number of components requested for removal.
+        IOptimizationProblem<TSolution> problem, // Problem supplying the objective and any domain-specific constraints.
+        IRandomSource random) => // Run-owned random source available to the operation.
         _destruction(ref partialSolution, destructionSize, problem, random);
 }
 
@@ -105,8 +105,8 @@ public sealed class DelegateIteratedGreedyConstruction<TSolution,TRemoved> :
     /// <summary>Creates an adapter around a caller-supplied callback.</summary>
     /// <param name="construction">Construction method used to assemble a solution.</param>
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
-    public DelegateIteratedGreedyConstruction(
-        IteratedGreedyConstructionDelegate<TSolution,TRemoved> construction)
+    public DelegateIteratedGreedyConstruction( // Creates an adapter around a caller-supplied callback.
+        IteratedGreedyConstructionDelegate<TSolution,TRemoved> construction) // Construction method used to assemble a solution.
     { // Establish the initial state of DelegateIteratedGreedyConstruction.
         _construction = construction ?? throw new ArgumentNullException(nameof(construction));
     } // Complete DelegateIteratedGreedyConstruction construction after its initialization steps.
@@ -116,10 +116,10 @@ public sealed class DelegateIteratedGreedyConstruction<TSolution,TRemoved> :
     /// <param name="removedComponents">Components removed during the preceding destruction.</param>
     /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
     /// <param name="random">Run-owned random source available to the operation.</param>
-    public void Reconstruct(
-        ref TSolution partialSolution,
-        in TRemoved removedComponents,
-        IOptimizationProblem<TSolution> problem,
-        IRandomSource random) =>
+    public void Reconstruct( // Reconstructs a full solution after destruction.
+        ref TSolution partialSolution, // Partial solution passed to the operation.
+        in TRemoved removedComponents, // Components removed during the preceding destruction.
+        IOptimizationProblem<TSolution> problem, // Problem supplying the objective and any domain-specific constraints.
+        IRandomSource random) => // Run-owned random source available to the operation.
         _construction(ref partialSolution, in removedComponents, problem, random);
 }

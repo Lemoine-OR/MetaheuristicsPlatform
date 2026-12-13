@@ -10,16 +10,16 @@ function Read-Utf8([string]$Relative) { # Resolve an input relative to the confi
     $path =
         Join-Path $Root $Relative
 
-    if (-not (Test-Path -LiteralPath $path -PathType Leaf)) {
+    if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { # Require the resolved input to exist as a file.
         throw "NGHS validation: missing '$Relative'."
     }
 
     return [System.IO.File]::ReadAllText( # Return the complete decoded text to the caller.
-        $path,
+        $path, # Supply the already resolved file path to the read operation.
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 }
 
-$version =
+$version = # Read the repository version associated with the documentation.
     (Read-Utf8 "version.json") |
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
@@ -52,7 +52,7 @@ $parameters =
 $tests =
     Read-Utf8 "tests\MetaheuristicsPlatform.Tests\NovelGlobalHarmonySearchTests.cs"
 
-$page =
+$page = # Hold the rendered page text for the checks or updates below.
     Read-Utf8 "docs\pages\algorithms\novel-global-harmony-search-zou-gao-wu-li-2010.md"
 
 $references =
@@ -116,7 +116,7 @@ if (-not $references.Contains("10.1016/j.cie.2009.11.003") -or
     throw "NGHS validation: original and supporting 2010 provenance are incomplete."
 }
 
-$catalog =
+$catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     (Read-Utf8 "docs\algorithm-catalog.json") |
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 

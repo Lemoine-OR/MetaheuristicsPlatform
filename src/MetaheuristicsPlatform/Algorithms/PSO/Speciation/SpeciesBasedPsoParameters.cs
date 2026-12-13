@@ -11,15 +11,15 @@ public sealed class SpeciesBasedPsoParameters : IMetaheuristicParameters
     public int MaximumIterations { get; init; } = 1000; // Expose the iteration budget used by the search loop.
     /// <summary>Gets the configured species radius fraction for the search.</summary>
     /// <remarks>The property initializer supplies <c>0.1</c>.</remarks>
-    public double SpeciesRadiusFraction { get; init; } = 0.1;
+    public double SpeciesRadiusFraction { get; init; } = 0.1; // Gets the configured species radius fraction for the search.
     /// <summary>Multiplier applied to the particle's previous velocity.</summary>
-    public double InertiaWeight { get; init; } = 0.729844;
+    public double InertiaWeight { get; init; } = 0.729844; // Multiplier applied to the particle's previous velocity.
     /// <summary>Coefficient weighting attraction toward a particle's own best position.</summary>
-    public double CognitiveCoefficient { get; init; } = 1.49618;
+    public double CognitiveCoefficient { get; init; } = 1.49618; // Coefficient weighting attraction toward a particle's own best position.
     /// <summary>Coefficient weighting attraction toward the social guide.</summary>
-    public double SocialCoefficient { get; init; } = 1.49618;
+    public double SocialCoefficient { get; init; } = 1.49618; // Coefficient weighting attraction toward the social guide.
     /// <summary>Fraction of the coordinate range used to initialize particle velocities.</summary>
-    public double InitialVelocityRangeFraction { get; init; } = 0.5;
+    public double InitialVelocityRangeFraction { get; init; } = 0.5; // Fraction of the coordinate range used to initialize particle velocities.
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.

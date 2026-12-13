@@ -22,15 +22,15 @@ public readonly record struct IteratedGreedyAcceptanceContext(
 }
 
 /// <summary>Acceptance policy for a complete Iterated Greedy candidate.</summary>
-public interface IIteratedGreedyAcceptancePolicy
+public interface IIteratedGreedyAcceptancePolicy // Acceptance policy for a complete Iterated Greedy candidate.
 {
     /// <summary>Decides whether to retain the proposed transition.</summary>
     /// <param name="context">Search state used by this operation.</param>
     /// <param name="random">Run-owned random source available to the operation.</param>
     /// <returns>True when the policy accepts the transition.</returns>
-    bool ShouldAccept(
-        in IteratedGreedyAcceptanceContext context,
-        IRandomSource random);
+    bool ShouldAccept( // Decides whether to retain the proposed transition.
+        in IteratedGreedyAcceptanceContext context, // Search state used by this operation.
+        IRandomSource random); // Run-owned random source available to the operation.
 }
 
 /// <summary>Deterministic strict-improvement acceptance.</summary>
@@ -38,7 +38,7 @@ public sealed class ImprovingOnlyIteratedGreedyAcceptancePolicy :
     IIteratedGreedyAcceptancePolicy
 {
     /// <summary>Shared instance exposed by the component.</summary>
-    public static ImprovingOnlyIteratedGreedyAcceptancePolicy Instance { get; } = new();
+    public static ImprovingOnlyIteratedGreedyAcceptancePolicy Instance { get; } = new(); // Shared instance exposed by the component.
 
     private ImprovingOnlyIteratedGreedyAcceptancePolicy()
     { // Establish the initial state of ImprovingOnlyIteratedGreedyAcceptancePolicy.
@@ -48,10 +48,10 @@ public sealed class ImprovingOnlyIteratedGreedyAcceptancePolicy :
     /// <param name="context">Search state used by this operation.</param>
     /// <param name="random">Run-owned random source available to the operation.</param>
     /// <returns>True when the policy accepts the transition.</returns>
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    [MethodImpl(MethodImplOptions.AggressiveInlining)] // Decides whether to retain the proposed transition.
     public bool ShouldAccept(
-        in IteratedGreedyAcceptanceContext context,
-        IRandomSource random)
+        in IteratedGreedyAcceptanceContext context, // Search state used by this operation.
+        IRandomSource random) // Run-owned random source available to the operation.
     {
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
@@ -74,7 +74,7 @@ public sealed class ConstantTemperatureIteratedGreedyAcceptancePolicy :
     /// <summary>Creates the policy with the supplied configuration.</summary>
     /// <param name="temperature">Temperature used by the acceptance rule.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
-    public ConstantTemperatureIteratedGreedyAcceptancePolicy(double temperature)
+    public ConstantTemperatureIteratedGreedyAcceptancePolicy(double temperature) // Creates the policy with the supplied configuration.
     { // Establish the initial state of ConstantTemperatureIteratedGreedyAcceptancePolicy.
         if (!double.IsFinite(temperature) || temperature <= 0.0)
             throw new ArgumentOutOfRangeException(nameof(temperature));
@@ -83,16 +83,16 @@ public sealed class ConstantTemperatureIteratedGreedyAcceptancePolicy :
     } // Complete ConstantTemperatureIteratedGreedyAcceptancePolicy construction after its initialization steps.
 
     /// <summary>Effective temperature used by the acceptance policy.</summary>
-    public double Temperature { get; }
+    public double Temperature { get; } // Effective temperature used by the acceptance policy.
 
     /// <summary>Decides whether to retain the proposed transition.</summary>
     /// <param name="context">Search state used by this operation.</param>
     /// <param name="random">Run-owned random source available to the operation.</param>
     /// <returns>True when the policy accepts the transition.</returns>
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    [MethodImpl(MethodImplOptions.AggressiveInlining)] // Decides whether to retain the proposed transition.
     public bool ShouldAccept(
-        in IteratedGreedyAcceptanceContext context,
-        IRandomSource random)
+        in IteratedGreedyAcceptanceContext context, // Search state used by this operation.
+        IRandomSource random) // Run-owned random source available to the operation.
     {
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 

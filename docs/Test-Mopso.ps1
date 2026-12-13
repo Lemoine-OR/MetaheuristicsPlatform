@@ -3,7 +3,7 @@ param([string]$Root = (Split-Path -Parent $PSScriptRoot)) # Default to the repos
 $ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
-$catalogPath = Join-Path $Root "docs\algorithm-catalog.json"
+$catalogPath = Join-Path $Root "docs\algorithm-catalog.json" # Read catalog metadata from the checked-out repository.
 $catalog = [System.IO.File]::ReadAllText($catalogPath,[System.Text.Encoding]::UTF8) | ConvertFrom-Json
 $entry = @($catalog.algorithms | Where-Object { [string]$_.id -eq "mopso-coello-pulido-lechuga-2004" })
 

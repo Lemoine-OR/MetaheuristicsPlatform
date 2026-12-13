@@ -9,9 +9,9 @@ public sealed class ImprovedFeasibilityPumpParameters : IMetaheuristicParameters
     public int MaximumIterations { get; init; } = 20; // Expose the iteration budget used by the search loop.
     /// <summary>Gets the configured objective weight for the search.</summary>
     /// <remarks>The property initializer supplies <c>0.15</c>.</remarks>
-    public double ObjectiveWeight { get; init; } = 0.15;
+    public double ObjectiveWeight { get; init; } = 0.15; // Gets the configured objective weight for the search.
     /// <summary>Configured node limit for the delegated subproblem solve.</summary>
-    public int NodeLimit { get; init; } = 1000;
+    public int NodeLimit { get; init; } = 1000; // Configured node limit for the delegated subproblem solve.
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.

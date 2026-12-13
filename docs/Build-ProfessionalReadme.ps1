@@ -46,7 +46,7 @@ function Write-Utf8NoBomLf(
         New-Object System.Text.UTF8Encoding(
             $false)
 
-    [System.IO.File]::WriteAllText(
+    [System.IO.File]::WriteAllText( # Write the complete generated content to its destination.
         $Path,
         $canonical,
         $encoding)
@@ -85,7 +85,7 @@ function Shorten(
 }
 
 function Algorithm-Url([object]$Algorithm) {
-    $page =
+    $page = # Hold the rendered page text for the checks or updates below.
         [string]$Algorithm.page
 
     $prefix =
@@ -550,12 +550,12 @@ function New-ScientificComponentCard([object]$Component) {
         '</code>')
 }
 
-$catalogPath =
+$catalogPath = # Resolve the catalog path before reading its records.
     Join-Path `
         $Root `
         "docs\algorithm-catalog.json"
 
-$catalog =
+$catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     Read-Utf8 `
         -Path $catalogPath |
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.

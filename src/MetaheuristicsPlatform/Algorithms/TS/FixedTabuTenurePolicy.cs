@@ -8,7 +8,7 @@ public sealed class FixedTabuTenurePolicy : ITabuTenurePolicy
     /// <summary>Creates the policy with the supplied configuration.</summary>
     /// <param name="tenure">Number of iterations for which the policy registers a restriction.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
-    public FixedTabuTenurePolicy(int tenure)
+    public FixedTabuTenurePolicy(int tenure) // Creates the policy with the supplied configuration.
     { // Establish the initial state of FixedTabuTenurePolicy.
         if (tenure <= 0)
         {
@@ -19,15 +19,15 @@ public sealed class FixedTabuTenurePolicy : ITabuTenurePolicy
     } // Complete FixedTabuTenurePolicy construction after its initialization steps.
 
     /// <summary>Duration of the tabu restriction in iterations.</summary>
-    public int Tenure { get; }
+    public int Tenure { get; } // Duration of the tabu restriction in iterations.
 
     /// <summary>Selects the tenure for a tabu registration.</summary>
     /// <param name="context">Move and trajectory information available to the policy.</param>
     /// <param name="random">Run-owned source available for randomized tenure.</param>
     /// <returns>The tenure expressed in search iterations.</returns>
-    public int GetTenure(
-        in TabuTenureContext context,
-        IRandomSource random)
+    public int GetTenure( // Selects the tenure for a tabu registration.
+        in TabuTenureContext context, // Move and trajectory information available to the policy.
+        IRandomSource random) // Run-owned source available for randomized tenure.
     {
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
         return Tenure;

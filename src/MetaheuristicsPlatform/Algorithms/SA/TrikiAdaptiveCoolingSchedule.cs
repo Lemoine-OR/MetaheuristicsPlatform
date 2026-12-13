@@ -18,8 +18,8 @@ public sealed class TrikiAdaptiveCoolingSchedule :
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="targetMeanObjectiveDecrease">Target mean objective decrease used by the adaptive cooling law.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
-    public TrikiAdaptiveCoolingSchedule(
-        double targetMeanObjectiveDecrease)
+    public TrikiAdaptiveCoolingSchedule( // Initializes the component with the supplied settings.
+        double targetMeanObjectiveDecrease) // Target mean objective decrease used by the adaptive cooling law.
     { // Establish the initial state of TrikiAdaptiveCoolingSchedule.
         if (!double.IsFinite(
                 targetMeanObjectiveDecrease) ||
@@ -34,7 +34,7 @@ public sealed class TrikiAdaptiveCoolingSchedule :
     } // Complete TrikiAdaptiveCoolingSchedule construction after its initialization steps.
 
     /// <summary>Target mean objective decrease used by the cooling law.</summary>
-    public double TargetMeanObjectiveDecrease { get; }
+    public double TargetMeanObjectiveDecrease { get; } // Target mean objective decrease used by the cooling law.
 
     /// <summary>Gets the stable identifier of the cooling schedule.</summary>
     public string Id =>
@@ -43,8 +43,8 @@ public sealed class TrikiAdaptiveCoolingSchedule :
     /// <summary>Computes the next temperature proposed by this cooling law.</summary>
     /// <param name="context">Temperature and transition statistics available when the cooling level ends.</param>
     /// <returns>The temperature proposed for the next annealing level.</returns>
-    public double GetNextTemperature(
-        in SimulatedAnnealingCoolingContext context)
+    public double GetNextTemperature( // Computes the next temperature proposed by this cooling law.
+        in SimulatedAnnealingCoolingContext context) // Temperature and transition statistics available when the cooling level ends.
     {
         if (context.LevelObjectiveSamples < 2)
         {

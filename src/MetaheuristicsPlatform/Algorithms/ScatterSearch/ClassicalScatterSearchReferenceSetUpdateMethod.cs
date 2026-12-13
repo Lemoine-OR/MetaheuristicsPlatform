@@ -13,8 +13,8 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="duplicateDistanceTolerance">Distance tolerance used to identify duplicate solutions.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
-    public ClassicalScatterSearchReferenceSetUpdateMethod(
-        double duplicateDistanceTolerance = 0.0)
+    public ClassicalScatterSearchReferenceSetUpdateMethod( // Initializes the component with the supplied settings.
+        double duplicateDistanceTolerance = 0.0) // Distance tolerance used to identify duplicate solutions.
     { // Establish the initial state of ClassicalScatterSearchReferenceSetUpdateMethod.
         if (!double.IsFinite(duplicateDistanceTolerance) ||
             duplicateDistanceTolerance < 0.0)
@@ -28,7 +28,7 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
     } // Complete ClassicalScatterSearchReferenceSetUpdateMethod construction after its initialization steps.
 
     /// <summary>Distance tolerance used to detect duplicate solutions.</summary>
-    public double DuplicateDistanceTolerance { get; }
+    public double DuplicateDistanceTolerance { get; } // Distance tolerance used to detect duplicate solutions.
 
     /// <summary>Builds an initial reference set from the supplied population.</summary>
     /// <param name="referenceSet">Reference set used or updated by the operation.</param>
@@ -38,17 +38,17 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
     /// <param name="distance">Distance component used to compare solutions.</param>
     /// <param name="sense">Direction in which objective values are compared.</param>
     /// <param name="solutionCloner">Component used to retain independent solution snapshots.</param>
-    public void Initialize(
-        IList<ScatterSearchReferencePoint<TSolution>> referenceSet,
-        IReadOnlyList<ScatterSearchReferencePoint<TSolution>> population,
-        int referenceSetSize,
-        int qualityReferenceSetSize,
-        IScatterSearchDistance<TSolution> distance,
-        OptimizationSense sense,
-        ISolutionCloner<TSolution> solutionCloner)
+    public void Initialize( // Builds an initial reference set from the supplied population.
+        IList<ScatterSearchReferencePoint<TSolution>> referenceSet, // Reference set used or updated by the operation.
+        IReadOnlyList<ScatterSearchReferencePoint<TSolution>> population, // Population from which candidates may be selected.
+        int referenceSetSize, // Requested total size of the reference set.
+        int qualityReferenceSetSize, // Requested number of quality-tier entries.
+        IScatterSearchDistance<TSolution> distance, // Distance component used to compare solutions.
+        OptimizationSense sense, // Direction in which objective values are compared.
+        ISolutionCloner<TSolution> solutionCloner) // Component used to retain independent solution snapshots.
     {
         ArgumentNullException.ThrowIfNull(referenceSet);
-        ArgumentNullException.ThrowIfNull(population);
+        ArgumentNullException.ThrowIfNull(population); // Require the current candidate set before selecting or updating members.
         ArgumentNullException.ThrowIfNull(distance);
         ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
 
@@ -178,12 +178,12 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
     /// <param name="sense">Direction in which objective values are compared.</param>
     /// <param name="solutionCloner">Component used to retain independent solution snapshots.</param>
     /// <returns>True when the reference set is updated.</returns>
-    public bool TryUpdate(
-        IList<ScatterSearchReferencePoint<TSolution>> referenceSet,
-        ScatterSearchReferencePoint<TSolution> candidate,
-        IScatterSearchDistance<TSolution> distance,
-        OptimizationSense sense,
-        ISolutionCloner<TSolution> solutionCloner)
+    public bool TryUpdate( // Attempts to incorporate the candidate into the reference set.
+        IList<ScatterSearchReferencePoint<TSolution>> referenceSet, // Reference set used or updated by the operation.
+        ScatterSearchReferencePoint<TSolution> candidate, // Candidate considered by the operation.
+        IScatterSearchDistance<TSolution> distance, // Distance component used to compare solutions.
+        OptimizationSense sense, // Direction in which objective values are compared.
+        ISolutionCloner<TSolution> solutionCloner) // Component used to retain independent solution snapshots.
     {
         ArgumentNullException.ThrowIfNull(referenceSet);
         ArgumentNullException.ThrowIfNull(candidate);

@@ -136,7 +136,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     }
 }
 
-$catalog =
+$catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
         (Join-Path $Root "docs\algorithm-catalog.json"),
         [System.Text.Encoding]::UTF8) |

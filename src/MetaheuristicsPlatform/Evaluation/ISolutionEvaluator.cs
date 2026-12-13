@@ -8,7 +8,7 @@ public interface ISolutionEvaluator<in TSolution>
     /// <param name="solution">Problem solution to evaluate.</param>
     /// <param name="cancellationToken">Token the objective evaluation can observe.</param>
     /// <returns>The solution's objective value.</returns>
-    double Evaluate(
-        TSolution solution,
-        CancellationToken cancellationToken = default);
+    double Evaluate( // Obtains the objective value for one decoded solution.
+        TSolution solution, // Problem solution to evaluate.
+        CancellationToken cancellationToken = default); // Token the objective evaluation can observe.
 }

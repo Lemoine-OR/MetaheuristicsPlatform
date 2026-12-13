@@ -74,7 +74,7 @@ public class ProximitySearchMatheuristicOptimizerBenchmarks
         {
             double total = 0.0;
 
-            for (int index = 0; index < Weights.Length; index++)
+            for (int index = 0; index < Weights.Length; index++) // Visit each element of Weights in index order.
                 total +=
                     Weights[index] *
                     values[index];
@@ -127,7 +127,7 @@ public class ProximitySearchMatheuristicOptimizerBenchmarks
 
             if (request.TargetValues is not null)
             {
-                for (int index = 0; index < values.Length; index++)
+                for (int index = 0; index < values.Length; index++) // Visit each element of values in index order.
                     values[index] =
                         0.8 *
                         request.TargetValues[index] +
@@ -143,7 +143,7 @@ public class ProximitySearchMatheuristicOptimizerBenchmarks
 
             if (allowed is not null)
             {
-                for (int index = 0; index < values.Length; index++)
+                for (int index = 0; index < values.Length; index++) // Visit each element of values in index order.
                     if (!allowed.Contains(index))
                         values[index] = 0.0;
             }
@@ -199,7 +199,7 @@ public class ProximitySearchMatheuristicOptimizerBenchmarks
                 double[] values =
                     new double[4];
 
-                for (int index = 0; index < values.Length; index++)
+                for (int index = 0; index < values.Length; index++) // Visit each element of values in index order.
                     values[index] =
                         (mask & (1 << index)) != 0
                             ? 1.0

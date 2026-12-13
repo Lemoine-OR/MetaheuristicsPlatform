@@ -8,13 +8,13 @@ namespace MetaheuristicsPlatform.Algorithms.CrossEntropy;
 public sealed class ContinuousCrossEntropyParameters : IMetaheuristicParameters
 {
     /// <summary>Number of sampled candidates per complete CE iteration.</summary>
-    public int SampleCount { get; init; } = 100;
+    public int SampleCount { get; init; } = 100; // Number of sampled candidates per complete CE iteration.
 
     /// <summary>Fraction of the sampled population retained as elite.</summary>
-    public double EliteFraction { get; init; } = 0.10;
+    public double EliteFraction { get; init; } = 0.10; // Fraction of the sampled population retained as elite.
 
     /// <summary>Maximum number of complete CE iterations.</summary>
-    public int MaximumIterations { get; init; } = 500;
+    public int MaximumIterations { get; init; } = 500; // Maximum number of complete CE iterations.
 
     /// <summary>
     /// Fixed smoothing coefficient for the elite mean update.
@@ -105,7 +105,7 @@ public sealed class ContinuousCrossEntropyParameters : IMetaheuristicParameters
 
         if (InitialMean is not null)
         {
-            for (int i = 0; i < InitialMean.Length; i++)
+            for (int i = 0; i < InitialMean.Length; i++) // Visit each element of InitialMean in index order.
             {
                 if (!double.IsFinite(InitialMean[i]))
                 {

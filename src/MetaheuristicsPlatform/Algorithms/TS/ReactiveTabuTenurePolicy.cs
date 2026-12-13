@@ -38,17 +38,17 @@ public sealed class ReactiveTabuTenurePolicy : IReactiveTabuTenurePolicy
     /// <param name="diversificationCycleMultiplier">Multiplier that converts cycle length into a diversification budget.</param>
     /// <param name="maximumDiversificationMoves">Upper bound on the number of moves in one diversification phase.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
-    public ReactiveTabuTenurePolicy(
-        int initialTenure = 1,
-        int minimumTenure = 1,
-        int maximumTenure = 128,
-        double increaseFactor = 1.3,
-        double decreaseFactor = 0.9,
-        int decreaseAfterIterationsWithoutRepetition = 100,
-        double cycleMovingAverageAlpha = 0.1,
-        int diversificationRepetitionThreshold = 3,
-        double diversificationCycleMultiplier = 1.0,
-        int maximumDiversificationMoves = 10_000)
+    public ReactiveTabuTenurePolicy( // Creates the policy with the supplied configuration.
+        int initialTenure = 1, // Tenure used when the reactive policy starts.
+        int minimumTenure = 1, // Lower bound on the configured tabu tenure.
+        int maximumTenure = 128, // Upper bound on the configured tabu tenure.
+        double increaseFactor = 1.3, // Multiplier used when the policy increases tenure.
+        double decreaseFactor = 0.9, // Multiplier used when the policy reduces tenure.
+        int decreaseAfterIterationsWithoutRepetition = 100, // Number of non-repeating iterations required before reducing tenure.
+        double cycleMovingAverageAlpha = 0.1, // Weight given to the latest observation in the cycle-length estimate.
+        int diversificationRepetitionThreshold = 3, // Repetition threshold that can trigger diversification.
+        double diversificationCycleMultiplier = 1.0, // Multiplier that converts cycle length into a diversification budget.
+        int maximumDiversificationMoves = 10_000) // Upper bound on the number of moves in one diversification phase.
     { // Establish the initial state of ReactiveTabuTenurePolicy.
         if (minimumTenure <= 0)
         {
@@ -126,19 +126,19 @@ public sealed class ReactiveTabuTenurePolicy : IReactiveTabuTenurePolicy
     } // Complete ReactiveTabuTenurePolicy construction after its initialization steps.
 
     /// <summary>Tabu tenure currently used by the policy.</summary>
-    public int CurrentTenure { get; private set; }
+    public int CurrentTenure { get; private set; } // Tabu tenure currently used by the policy.
 
     /// <summary>Moving estimate of the length of repetition cycles.</summary>
-    public double MovingAverageCycleLength { get; private set; }
+    public double MovingAverageCycleLength { get; private set; } // Moving estimate of the length of repetition cycles.
 
     /// <summary>Number of previously visited configurations detected by the policy.</summary>
-    public long RepetitionsObserved { get; private set; }
+    public long RepetitionsObserved { get; private set; } // Number of previously visited configurations detected by the policy.
 
     /// <summary>Processes repetition feedback and adjusts the tenure and diversification state.</summary>
     /// <param name="context">Search state used by this operation.</param>
     /// <returns>The tenure and any diversification request.</returns>
-    public ReactiveTabuReaction Observe(
-        in ReactiveTabuTenureContext context)
+    public ReactiveTabuReaction Observe( // Processes repetition feedback and adjusts the tenure and diversification state.
+        in ReactiveTabuTenureContext context) // Search state used by this operation.
     {
         bool tenureChanged = false;
 
@@ -232,7 +232,7 @@ public sealed class ReactiveTabuTenurePolicy : IReactiveTabuTenurePolicy
     }
 
     /// <summary>Informs the tenure policy that diversification has been acknowledged.</summary>
-    public void AcknowledgeDiversification()
+    public void AcknowledgeDiversification() // Informs the tenure policy that diversification has been acknowledged.
     {
         _repetitionsSinceDiversification = 0;
     }

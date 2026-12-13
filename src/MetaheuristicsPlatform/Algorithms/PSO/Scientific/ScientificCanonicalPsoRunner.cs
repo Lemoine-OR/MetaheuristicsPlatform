@@ -25,7 +25,7 @@ internal static class ScientificCanonicalPsoRunner
         IOptimizationCallback<double[]>? callback,
         CancellationToken cancellationToken)
     {
-        ArgumentNullException.ThrowIfNull(descriptor);
+        ArgumentNullException.ThrowIfNull(descriptor); // Require the metadata record before resolving the catalog entry.
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
         ArgumentNullException.ThrowIfNull(dynamics);
         ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.

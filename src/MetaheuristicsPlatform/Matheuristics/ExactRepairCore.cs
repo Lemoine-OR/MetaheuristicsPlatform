@@ -5,36 +5,36 @@ using MetaheuristicsPlatform.Random; // Use the platform abstraction for control
 namespace MetaheuristicsPlatform.Matheuristics;
 
 /// <summary>Specifies the domain category of a subproblem variable.</summary>
-public enum MatheuristicVariableKind
+public enum MatheuristicVariableKind // Specifies the domain category of a subproblem variable.
 {
     /// <summary>Allows real-valued values within the variable bounds.</summary>
-    Continuous = 0,
+    Continuous = 0, // Allows real-valued values within the variable bounds.
     /// <summary>Restricts the variable to integer values.</summary>
-    Integer = 1,
+    Integer = 1, // Restricts the variable to integer values.
     /// <summary>Restricts the variable to zero or one.</summary>
-    Binary = 2
+    Binary = 2 // Restricts the variable to zero or one.
 }
 
 /// <summary>Specifies the objective used by an exact or relaxation subproblem.</summary>
-public enum MatheuristicSolveMode
+public enum MatheuristicSolveMode // Specifies the objective used by an exact or relaxation subproblem.
 {
     /// <summary>Solves the subproblem using the original objective.</summary>
-    OriginalObjective = 0,
+    OriginalObjective = 0, // Solves the subproblem using the original objective.
     /// <summary>Solves the subproblem using distance to the target.</summary>
-    DistanceToTarget = 1,
+    DistanceToTarget = 1, // Solves the subproblem using distance to the target.
     /// <summary>Combines target distance and the original objective using weights.</summary>
-    WeightedDistanceAndObjective = 2,
+    WeightedDistanceAndObjective = 2, // Combines target distance and the original objective using weights.
     /// <summary>Uses proximity to the reference point as the subproblem objective.</summary>
-    ProximityToReference = 3
+    ProximityToReference = 3 // Uses proximity to the reference point as the subproblem objective.
 }
 
 /// <summary>Stores the lower and upper limits of a matheuristic variable.</summary>
 /// <param name="Lower">Lower bound for the variable.</param>
 /// <param name="Upper">Upper bound for the variable.</param>
-public readonly record struct MatheuristicVariableBound(double Lower, double Upper);
+public readonly record struct MatheuristicVariableBound(double Lower, double Upper); // Stores the lower and upper limits of a matheuristic variable.
 
 /// <summary>Stores coordinates and solver information for a matheuristic point.</summary>
-public sealed class MatheuristicPoint
+public sealed class MatheuristicPoint // Stores coordinates and solver information for a matheuristic point.
 {
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="values">Coordinate values associated with the point.</param>
@@ -43,13 +43,13 @@ public sealed class MatheuristicPoint
     /// <param name="reducedCosts">Reduced costs associated with the point, when available.</param>
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
-    public MatheuristicPoint(
-        IReadOnlyList<double> values,
-        double objective,
-        bool isIntegerFeasible,
-        IReadOnlyList<double>? reducedCosts = null)
+    public MatheuristicPoint( // Initializes the component with the supplied settings.
+        IReadOnlyList<double> values, // Coordinate values associated with the point.
+        double objective, // Objective value associated with the solution.
+        bool isIntegerFeasible, // Whether the point satisfies the recorded integrality requirement.
+        IReadOnlyList<double>? reducedCosts = null) // Reduced costs associated with the point, when available.
     { // Establish the initial state of MatheuristicPoint.
-        ArgumentNullException.ThrowIfNull(values);
+        ArgumentNullException.ThrowIfNull(values); // Require the input values before inspecting dimensions or entries.
 
         if (!double.IsFinite(objective))
             throw new ArgumentOutOfRangeException(nameof(objective));
@@ -64,44 +64,44 @@ public sealed class MatheuristicPoint
     } // Complete MatheuristicPoint construction after its initialization steps.
 
     /// <summary>Coordinate values carried by the point or subproblem record.</summary>
-    public IReadOnlyList<double> Values { get; }
+    public IReadOnlyList<double> Values { get; } // Coordinate values carried by the point or subproblem record.
     /// <summary>Objective value associated with this entry.</summary>
-    public double Objective { get; }
+    public double Objective { get; } // Objective value associated with this entry.
     /// <summary>Whether the point satisfies the domain&apos;s integer feasibility criterion.</summary>
-    public bool IsIntegerFeasible { get; }
+    public bool IsIntegerFeasible { get; } // Whether the point satisfies the domain's integer feasibility criterion.
     /// <summary>Reduced costs reported by the solver, when available.</summary>
-    public IReadOnlyList<double> ReducedCosts { get; }
+    public IReadOnlyList<double> ReducedCosts { get; } // Reduced costs reported by the solver, when available.
 }
 
 /// <summary>Describes the domain and restrictions supplied to an exact-repair solve.</summary>
-public sealed class ExactRepairRequest
+public sealed class ExactRepairRequest // Describes the domain and restrictions supplied to an exact-repair solve.
 {
     /// <summary>Mode selected for this component.</summary>
-    public MatheuristicSolveMode Mode { get; init; } = MatheuristicSolveMode.OriginalObjective;
+    public MatheuristicSolveMode Mode { get; init; } = MatheuristicSolveMode.OriginalObjective; // Mode selected for this component.
     /// <summary>Values that the exact repair must keep at their specified variable indices.</summary>
-    public IReadOnlyDictionary<int, double> FixedValues { get; init; } = new Dictionary<int, double>();
+    public IReadOnlyDictionary<int, double> FixedValues { get; init; } = new Dictionary<int, double>(); // Values that the exact repair must keep at their specified variable indices.
     /// <summary>Variable-specific bounds applied during exact repair.</summary>
-    public IReadOnlyDictionary<int, MatheuristicVariableBound> Bounds { get; init; } = new Dictionary<int, MatheuristicVariableBound>();
+    public IReadOnlyDictionary<int, MatheuristicVariableBound> Bounds { get; init; } = new Dictionary<int, MatheuristicVariableBound>(); // Variable-specific bounds applied during exact repair.
     /// <summary>The optional set of variable indices permitted to be active.</summary>
-    public IReadOnlyCollection<int>? AllowedActiveIndices { get; init; }
+    public IReadOnlyCollection<int>? AllowedActiveIndices { get; init; } // The optional set of variable indices permitted to be active.
     /// <summary>Target coordinates supplied to the subproblem.</summary>
-    public IReadOnlyList<double>? TargetValues { get; init; }
+    public IReadOnlyList<double>? TargetValues { get; init; } // Target coordinates supplied to the subproblem.
     /// <summary>Reference coordinates supplied to the subproblem.</summary>
-    public IReadOnlyList<double>? ReferenceValues { get; init; }
+    public IReadOnlyList<double>? ReferenceValues { get; init; } // Reference coordinates supplied to the subproblem.
     /// <summary>The optional limit on how many coordinates may differ from the reference.</summary>
-    public int? HammingRadius { get; init; }
+    public int? HammingRadius { get; init; } // The optional limit on how many coordinates may differ from the reference.
     /// <summary>The optional upper limit on the distance used to constrain the repair neighborhood.</summary>
-    public double? DistanceLimit { get; init; }
+    public double? DistanceLimit { get; init; } // The optional upper limit on the distance used to constrain the repair neighborhood.
     /// <summary>Objective threshold supplied to the subproblem.</summary>
-    public double? ObjectiveCutoff { get; init; }
+    public double? ObjectiveCutoff { get; init; } // Objective threshold supplied to the subproblem.
     /// <summary>Weight of the original objective in the subproblem objective.</summary>
-    public double OriginalObjectiveWeight { get; init; }
+    public double OriginalObjectiveWeight { get; init; } // Weight of the original objective in the subproblem objective.
     /// <summary>Node limit supplied to the exact subproblem solve.</summary>
-    public int NodeLimit { get; init; } = 1000;
+    public int NodeLimit { get; init; } = 1000; // Node limit supplied to the exact subproblem solve.
 }
 
 /// <summary>Records the outcome of an exact or relaxation solve.</summary>
-public sealed class MatheuristicSolveResult
+public sealed class MatheuristicSolveResult // Records the outcome of an exact or relaxation solve.
 {
     private MatheuristicSolveResult(bool hasSolution, MatheuristicPoint? point, int exploredNodes)
     { // Establish the initial state of MatheuristicSolveResult.
@@ -111,23 +111,23 @@ public sealed class MatheuristicSolveResult
     } // Complete MatheuristicSolveResult construction after its initialization steps.
 
     /// <summary>Whether the solve returned a feasible point.</summary>
-    public bool HasSolution { get; }
+    public bool HasSolution { get; } // Whether the solve returned a feasible point.
     /// <summary>The point returned by the solver, if one was found.</summary>
-    public MatheuristicPoint? Point { get; }
+    public MatheuristicPoint? Point { get; } // The point returned by the solver, if one was found.
     /// <summary>The number of search nodes explored by the exact solver.</summary>
-    public int ExploredNodes { get; }
+    public int ExploredNodes { get; } // The number of search nodes explored by the exact solver.
 
     /// <summary>Builds an exact-repair outcome without a feasible point.</summary>
     /// <param name="exploredNodes">The number of explored solver nodes associated with the outcome.</param>
     /// <returns>The unsuccessful solve result with its search effort.</returns>
-    public static MatheuristicSolveResult NoSolution(int exploredNodes = 0) =>
+    public static MatheuristicSolveResult NoSolution(int exploredNodes = 0) => // Builds an exact-repair outcome without a feasible point.
         new(false, null, exploredNodes);
 
     /// <summary>Builds an exact-repair outcome with a feasible point.</summary>
     /// <param name="point">The feasible point obtained by the solver.</param>
     /// <param name="exploredNodes">The number of explored solver nodes associated with the outcome.</param>
     /// <returns>The successful solve result with its search effort.</returns>
-    public static MatheuristicSolveResult FromPoint(MatheuristicPoint point, int exploredNodes = 0)
+    public static MatheuristicSolveResult FromPoint(MatheuristicPoint point, int exploredNodes = 0) // Builds an exact-repair outcome with a feasible point.
     {
         ArgumentNullException.ThrowIfNull(point);
         return new MatheuristicSolveResult(true, point, exploredNodes);
@@ -135,47 +135,47 @@ public sealed class MatheuristicSolveResult
 }
 
 /// <summary>Supplies problem data and solver operations needed by an exact-repair matheuristic.</summary>
-public interface IExactRepairMatheuristicDomain
+public interface IExactRepairMatheuristicDomain // Supplies problem data and solver operations needed by an exact-repair matheuristic.
 {
     /// <summary>Direction in which objective values are compared.</summary>
-    OptimizationSense Sense { get; }
+    OptimizationSense Sense { get; } // Direction in which objective values are compared.
     /// <summary>Domain classification of the problem variables.</summary>
-    IReadOnlyList<MatheuristicVariableKind> VariableKinds { get; }
+    IReadOnlyList<MatheuristicVariableKind> VariableKinds { get; } // Domain classification of the problem variables.
 
     /// <summary>Creates the domain&apos;s initial candidate.</summary>
     /// <param name="random">Run-owned random source available to the operation.</param>
     /// <returns>The initial candidate.</returns>
-    MatheuristicPoint CreateInitial(IRandomSource random);
+    MatheuristicPoint CreateInitial(IRandomSource random); // Creates the domain's initial candidate.
 
     /// <summary>Evaluates the problem point at the supplied variable values.</summary>
     /// <param name="values">The problem variables in their declared order.</param>
     /// <returns>The evaluated point with its objective and feasibility data.</returns>
-    double Evaluate(IReadOnlyList<double> values);
+    double Evaluate(IReadOnlyList<double> values); // Evaluates the problem point at the supplied variable values.
 
     /// <summary>Checks whether the supplied coordinates satisfy the problem&apos;s integrality requirements.</summary>
     /// <param name="values">Coordinate values to check against the domain.</param>
     /// <returns>True when the integer feasibility check passes.</returns>
-    bool IsIntegerFeasible(IReadOnlyList<double> values);
+    bool IsIntegerFeasible(IReadOnlyList<double> values); // Checks whether the supplied coordinates satisfy the problem's integrality requirements.
 
     /// <summary>Submits a relaxation request to the configured solver.</summary>
     /// <param name="request">Subproblem request supplied to the solver.</param>
     /// <param name="cancellationToken">Token the operation may observe for cancellation.</param>
     /// <returns>The outcome of the relaxation solve.</returns>
-    MatheuristicSolveResult SolveRelaxation(
-        ExactRepairRequest request,
-        CancellationToken cancellationToken);
+    MatheuristicSolveResult SolveRelaxation( // Submits a relaxation request to the configured solver.
+        ExactRepairRequest request, // Subproblem request supplied to the solver.
+        CancellationToken cancellationToken); // Token the operation may observe for cancellation.
 
     /// <summary>Submits an exact subproblem request to the configured solver.</summary>
     /// <param name="request">Subproblem request supplied to the solver.</param>
     /// <param name="cancellationToken">Token the operation may observe for cancellation.</param>
     /// <returns>The outcome of the exact solve.</returns>
-    MatheuristicSolveResult SolveExact(
-        ExactRepairRequest request,
-        CancellationToken cancellationToken);
+    MatheuristicSolveResult SolveExact( // Submits an exact subproblem request to the configured solver.
+        ExactRepairRequest request, // Subproblem request supplied to the solver.
+        CancellationToken cancellationToken); // Token the operation may observe for cancellation.
 }
 
 /// <summary>Stores the selected solution and solve trace from an exact-repair run.</summary>
-public sealed class MatheuristicOptimizationResult
+public sealed class MatheuristicOptimizationResult // Stores the selected solution and solve trace from an exact-repair run.
 {
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="best">Best point recorded for the optimization run.</param>
@@ -185,13 +185,13 @@ public sealed class MatheuristicOptimizationResult
     /// <param name="iterations">Number of completed iterations recorded by the run.</param>
     /// <param name="seed">Random seed recorded for the run.</param>
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
-    public MatheuristicOptimizationResult(
-        MatheuristicPoint best,
-        IReadOnlyList<string> exactRepairTrace,
-        int exactSolves,
-        int relaxationSolves,
-        int iterations,
-        ulong seed)
+    public MatheuristicOptimizationResult( // Initializes the component with the supplied settings.
+        MatheuristicPoint best, // Best point recorded for the optimization run.
+        IReadOnlyList<string> exactRepairTrace, // Trace of solver-assisted repair operations.
+        int exactSolves, // Number of exact subproblem solves.
+        int relaxationSolves, // Number of relaxation solves.
+        int iterations, // Number of completed iterations recorded by the run.
+        ulong seed) // Random seed recorded for the run.
     { // Establish the initial state of MatheuristicOptimizationResult.
         ArgumentNullException.ThrowIfNull(best);
         ArgumentNullException.ThrowIfNull(exactRepairTrace);
@@ -211,19 +211,19 @@ public sealed class MatheuristicOptimizationResult
     } // Complete MatheuristicOptimizationResult construction after its initialization steps.
 
     /// <summary>Best point recorded for the run.</summary>
-    public MatheuristicPoint Best { get; }
+    public MatheuristicPoint Best { get; } // Best point recorded for the run.
     /// <summary>The objective of the best point retained by the run.</summary>
-    public double BestObjective => Best.Objective;
+    public double BestObjective => Best.Objective; // The objective of the best point retained by the run.
     /// <summary>The recorded sequence of exact-repair events.</summary>
-    public IReadOnlyList<string> ExactRepairTrace { get; }
+    public IReadOnlyList<string> ExactRepairTrace { get; } // The recorded sequence of exact-repair events.
     /// <summary>The number of exact solve attempts recorded in the run.</summary>
-    public int ExactSolves { get; }
+    public int ExactSolves { get; } // The number of exact solve attempts recorded in the run.
     /// <summary>Number of relaxation solves recorded by the run.</summary>
-    public int RelaxationSolves { get; }
+    public int RelaxationSolves { get; } // Number of relaxation solves recorded by the run.
     /// <summary>Number of iterations recorded by the run.</summary>
-    public int Iterations { get; }
+    public int Iterations { get; } // Number of iterations recorded by the run.
     /// <summary>Random seed recorded for the run.</summary>
-    public ulong Seed { get; }
+    public ulong Seed { get; } // Random seed recorded for the run.
 }
 
 /// <summary>Defines the execution contract for an optimizer that uses exact repair.</summary>
@@ -237,11 +237,11 @@ public interface IExactRepairMatheuristicOptimizer<in TParameters>
     /// <param name="options">Optional common run settings, including the seed where applicable.</param>
     /// <param name="cancellationToken">Token used to observe cancellation during the run.</param>
     /// <returns>The result, including the outcome recorded by the implementation.</returns>
-    MatheuristicOptimizationResult Optimize(
-        IExactRepairMatheuristicDomain domain,
-        TParameters parameters,
+    MatheuristicOptimizationResult Optimize( // Runs the optimizer for the supplied problem or domain.
+        IExactRepairMatheuristicDomain domain, // Domain that supplies problem data and the exact repair backend.
+        TParameters parameters, // Algorithm-specific settings for this run.
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
-        CancellationToken cancellationToken = default);
+        CancellationToken cancellationToken = default); // Token used to observe cancellation during the run.
 }
 
 internal static class ExactRepairToolkit
@@ -337,7 +337,7 @@ internal static class ExactRepairToolkit
     {
         double[] values = relaxation.Values.ToArray();
 
-        for (int index = 0; index < values.Length; index++)
+        for (int index = 0; index < values.Length; index++) // Visit each element of values in index order.
         {
             switch (domain.VariableKinds[index])
             {

@@ -19,14 +19,14 @@ public sealed class ContinuousOptimizationProblem :
     /// <param name="evaluationCostHint">Expected relative cost of one evaluation.</param>
     /// <param name="evaluationVariabilityHint">Expected spread of evaluation durations.</param>
     /// <exception cref="ArgumentNullException">The search space or objective is null.</exception>
-    public ContinuousOptimizationProblem(
-        IBoundedContinuousSearchSpace searchSpace,
-        OptimizationSense sense,
-        ContinuousObjective objective,
-        bool supportsParallelEvaluation = false,
-        EvaluationCostHint evaluationCostHint =
+    public ContinuousOptimizationProblem( // Creates a bounded continuous problem around a span-based objective.
+        IBoundedContinuousSearchSpace searchSpace, // Domain and dimension of the continuous candidates.
+        OptimizationSense sense, // Whether lower or higher objective values are preferred.
+        ContinuousObjective objective, // Callback invoked with the candidate coordinates.
+        bool supportsParallelEvaluation = false, // Whether the objective and any shared state tolerate simultaneous evaluations.
+        EvaluationCostHint evaluationCostHint = // Expected relative cost of one evaluation.
             EvaluationCostHint.Light,
-        EvaluationVariabilityHint evaluationVariabilityHint =
+        EvaluationVariabilityHint evaluationVariabilityHint = // Expected spread of evaluation durations.
             EvaluationVariabilityHint.Uniform)
     { // Establish the initial state of ContinuousOptimizationProblem.
         SearchSpace =
@@ -49,10 +49,10 @@ public sealed class ContinuousOptimizationProblem :
     } // Complete ContinuousOptimizationProblem construction after its initialization steps.
 
     /// <summary>Gets the domain and required candidate dimension.</summary>
-    public IBoundedContinuousSearchSpace SearchSpace { get; }
+    public IBoundedContinuousSearchSpace SearchSpace { get; } // Gets the domain and required candidate dimension.
 
     /// <summary>Gets the direction used to compare objective values.</summary>
-    public OptimizationSense Sense { get; }
+    public OptimizationSense Sense { get; } // Gets the direction used to compare objective values.
 
     /// <summary>Gets the scheduling capabilities and hints supplied at construction.</summary>
     public EvaluationCharacteristics
@@ -68,7 +68,7 @@ public sealed class ContinuousOptimizationProblem :
     /// <returns>The objective callback's result.</returns>
     /// <exception cref="ArgumentNullException">The array is null.</exception>
     /// <exception cref="ArgumentException">The array length differs from the search-space dimension.</exception>
-    public double Evaluate(double[] solution)
+    public double Evaluate(double[] solution) // Evaluates an array through the span overload without copying its coordinates.
     {
         ArgumentNullException.ThrowIfNull(solution);
         return Evaluate(solution.AsSpan());
@@ -79,8 +79,8 @@ public sealed class ContinuousOptimizationProblem :
     /// <returns>The objective callback's result.</returns>
     /// <exception cref="ArgumentException">The span length differs from the search-space dimension.</exception>
     /// <remarks>The wrapper checks the dimension. The caller supplies coordinates that satisfy the domain's bounds.</remarks>
-    public double Evaluate(
-        ReadOnlySpan<double> solution)
+    public double Evaluate( // Evaluates a coordinate span of the configured dimension.
+        ReadOnlySpan<double> solution) // Candidate coordinates consumed by the objective callback.
     {
         if (solution.Length !=
             SearchSpace.Dimension)

@@ -9,34 +9,34 @@ namespace MetaheuristicsPlatform.ReferenceGrade;
 /// <param name="Ordinal">Ordinal used to distinguish streams carrying the same name.</param>
 /// <param name="DerivedSeed">Seed derived for the named stream and ordinal.</param>
 public sealed record ReferenceRandomStreamEntry(
-    string StreamName,
-    int Ordinal,
-    ulong DerivedSeed);
+    string StreamName, // Name used to identify the random substream.
+    int Ordinal, // Ordinal used to distinguish streams carrying the same name.
+    ulong DerivedSeed); // Seed derived for the named stream and ordinal.
 
 /// <summary>Records the derivation of named random streams from a common seed.</summary>
-public sealed class ReferenceRandomStreamTrace
+public sealed class ReferenceRandomStreamTrace // Records the derivation of named random streams from a common seed.
 {
     private readonly List<ReferenceRandomStreamEntry> _entries = new();
 
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="masterSeed">Seed from which the named random streams are derived.</param>
-    public ReferenceRandomStreamTrace(ulong masterSeed)
+    public ReferenceRandomStreamTrace(ulong masterSeed) // Initializes the component with the supplied settings.
     { // Establish the initial state of ReferenceRandomStreamTrace.
         MasterSeed = masterSeed;
     } // Complete ReferenceRandomStreamTrace construction after its initialization steps.
 
     /// <summary>The root seed used to derive named random streams.</summary>
-    public ulong MasterSeed { get; }
+    public ulong MasterSeed { get; } // The root seed used to derive named random streams.
     /// <summary>The stream entries recorded in the reproducibility trace.</summary>
-    public IReadOnlyList<ReferenceRandomStreamEntry> Entries => _entries;
+    public IReadOnlyList<ReferenceRandomStreamEntry> Entries => _entries; // The stream entries recorded in the reproducibility trace.
 
     /// <summary>Derives a reproducible seed from the master seed, stream name and ordinal.</summary>
     /// <param name="streamName">The name of the logical random stream.</param>
     /// <param name="ordinal">The occurrence or slot index within that stream.</param>
     /// <returns>The seed for the identified stream.</returns>
-    public ulong DeriveSeed(
-        string streamName,
-        int ordinal = 0)
+    public ulong DeriveSeed( // Derives a reproducible seed from the master seed, stream name and ordinal.
+        string streamName, // The name of the logical random stream.
+        int ordinal = 0) // The occurrence or slot index within that stream.
     {
         if (string.IsNullOrWhiteSpace(streamName))
             throw new ArgumentException(

@@ -1,12 +1,12 @@
 namespace MetaheuristicsPlatform.Algorithms.Memetic;
 
 /// <summary>Inheritance semantics after individual local learning.</summary>
-public enum MemeticLearningMode
+public enum MemeticLearningMode // Inheritance semantics after individual local learning.
 {
     /// <summary>Writes the local improvement back into the candidate representation.</summary>
-    Lamarckian = 0,
+    Lamarckian = 0, // Writes the local improvement back into the candidate representation.
     /// <summary>Uses the improved evaluation while preserving the original candidate representation.</summary>
-    Baldwinian = 1
+    Baldwinian = 1 // Uses the improved evaluation while preserving the original candidate representation.
 }
 
 /// <summary>Information exposed to the learning policy after local search.</summary>
@@ -24,19 +24,19 @@ public readonly record struct MemeticLearningDecision(
     double SelectionObjective);
 
 /// <summary>Defines how a local improvement is incorporated into the candidate and its evaluation.</summary>
-public interface IMemeticLearningPolicy
+public interface IMemeticLearningPolicy // Defines how a local improvement is incorporated into the candidate and its evaluation.
 {
     /// <summary>Identifier exposed by the component for lookup and reporting.</summary>
-    string Id { get; }
+    string Id { get; } // Identifier exposed by the component for lookup and reporting.
 
     /// <summary>Mode selected for this component.</summary>
-    MemeticLearningMode Mode { get; }
+    MemeticLearningMode Mode { get; } // Mode selected for this component.
 
     /// <summary>Computes the policy decision for the supplied state.</summary>
     /// <param name="context">Search state used by this operation.</param>
     /// <returns>The decision selected by the policy.</returns>
-    MemeticLearningDecision Decide(
-        in MemeticLearningContext context);
+    MemeticLearningDecision Decide( // Computes the policy decision for the supplied state.
+        in MemeticLearningContext context); // Search state used by this operation.
 }
 
 /// <summary>
@@ -56,8 +56,8 @@ public sealed class LamarckianMemeticLearningPolicy :
     /// <summary>Computes the policy decision for the supplied state.</summary>
     /// <param name="context">Search state used by this operation.</param>
     /// <returns>The decision selected by the policy.</returns>
-    public MemeticLearningDecision Decide(
-        in MemeticLearningContext context) =>
+    public MemeticLearningDecision Decide( // Computes the policy decision for the supplied state.
+        in MemeticLearningContext context) => // Search state used by this operation.
         new(
             InheritImprovedPhenotype: true,
             SelectionObjective: context.PhenotypeObjective);
@@ -81,8 +81,8 @@ public sealed class BaldwinianMemeticLearningPolicy :
     /// <summary>Computes the policy decision for the supplied state.</summary>
     /// <param name="context">Search state used by this operation.</param>
     /// <returns>The decision selected by the policy.</returns>
-    public MemeticLearningDecision Decide(
-        in MemeticLearningContext context) =>
+    public MemeticLearningDecision Decide( // Computes the policy decision for the supplied state.
+        in MemeticLearningContext context) => // Search state used by this operation.
         new(
             InheritImprovedPhenotype: false,
             SelectionObjective: context.PhenotypeObjective);

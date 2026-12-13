@@ -65,17 +65,17 @@ public sealed class SimulatedAnnealingOptimizer<
     /// <param name="deltaEvaluator">Optional exact evaluator for the objective at the proposed point.</param>
     /// <exception cref="ArgumentNullException">A required search component is null.</exception>
     /// <remarks>A successful delta evaluation must agree with the corresponding full objective evaluation.</remarks>
-    public SimulatedAnnealingOptimizer(
-        ISimulatedAnnealingInitialSolutionGenerator<TSolution>
+    public SimulatedAnnealingOptimizer( // Composes simulated annealing with a problem-specific initializer and reversible neighborhood.
+        ISimulatedAnnealingInitialSolutionGenerator<TSolution> // Creates the initial point using the run's random stream.
             initialSolutionGenerator,
-        IStochasticNeighborhood<TSolution, TMove>
+        IStochasticNeighborhood<TSolution, TMove> // Samples moves against the current solution.
             neighborhood,
-        IReversibleMoveOperator<
-            TSolution,
-            TMove,
+        IReversibleMoveOperator< // Applies a sampled move and supplies the information required to undo it.
+            TSolution, // Applies a sampled move and supplies the information required to undo it.
+            TMove, // Applies a sampled move and supplies the information required to undo it.
             TUndo> moveOperator,
-        IMoveObjectiveDeltaEvaluator<
-            TSolution,
+        IMoveObjectiveDeltaEvaluator< // Optional exact evaluator for the objective at the proposed point.
+            TSolution, // Optional exact evaluator for the objective at the proposed point.
             TMove>? deltaEvaluator = null)
     { // Establish the initial state of SimulatedAnnealingOptimizer.
         _initialSolutionGenerator =
@@ -130,7 +130,7 @@ public sealed class SimulatedAnnealingOptimizer<
 
     /// <summary>Creates a fresh set of simulated-annealing parameters.</summary>
     /// <returns>Default parameters ready for per-run customization.</returns>
-    public SimulatedAnnealingParameters
+    public SimulatedAnnealingParameters // Creates a fresh set of simulated-annealing parameters.
         CreateDefaultParameters() =>
         new();
 
@@ -153,13 +153,13 @@ public sealed class SimulatedAnnealingOptimizer<
     /// The stochastic neighborhood controls reachability. Run cost depends on sampling, objective
     /// evaluation, move application and undo, best-solution cloning, and callbacks.
     /// </remarks>
-    public OptimizationResult<TSolution> Optimize(
-        IOptimizationProblem<TSolution> problem,
-        SimulatedAnnealingParameters parameters,
-        ISolutionCloner<TSolution> solutionCloner,
+    public OptimizationResult<TSolution> Optimize( // Runs a stochastic single-solution trajectory with Metropolis acceptance and scheduled cooling.
+        IOptimizationProblem<TSolution> problem, // Supplies the objective and its optimization sense.
+        SimulatedAnnealingParameters parameters, // Configures cooling, level length, and the sampling-failure limit.
+        ISolutionCloner<TSolution> solutionCloner, // Creates independent snapshots for the optimization context.
         IStoppingCriterion stoppingCriterion, // Receive the policy that decides when to stop at a checkpoint.
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
-        IOptimizationCallback<TSolution>? callback = null,
+        IOptimizationCallback<TSolution>? callback = null, // Optional observer of the optimization lifecycle.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.

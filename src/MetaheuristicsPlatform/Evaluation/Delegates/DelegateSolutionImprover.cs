@@ -11,7 +11,7 @@ public sealed class DelegateSolutionImprover<TSolution> :
     /// <summary>
     /// Compatibility constructor for mutable reference-type solutions.
     /// </summary>
-    public DelegateSolutionImprover(
+    public DelegateSolutionImprover( // Compatibility constructor for mutable reference-type solutions.
         SolutionMutationDelegate<TSolution> improve)
     { // Establish the initial state of DelegateSolutionImprover.
         ArgumentNullException.ThrowIfNull(improve);
@@ -30,7 +30,7 @@ public sealed class DelegateSolutionImprover<TSolution> :
     /// <summary>
     /// Preferred constructor. Correct for both reference and value types.
     /// </summary>
-    public DelegateSolutionImprover(
+    public DelegateSolutionImprover( // Preferred constructor. Correct for both reference and value types.
         RefSolutionMutationDelegate<TSolution> improve)
     { // Establish the initial state of DelegateSolutionImprover.
         _byRefImprove =
@@ -43,8 +43,8 @@ public sealed class DelegateSolutionImprover<TSolution> :
     /// <param name="solution">Solution passed to the operation.</param>
     /// <param name="cancellationToken">Token the operation may observe for cancellation.</param>
     /// <returns>Whether the callback reports a change.</returns>
-    public bool Improve(
-        ref TSolution solution,
+    public bool Improve( // Invokes the supplied improvement callback.
+        ref TSolution solution, // Solution passed to the operation.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {
         if (_byRefImprove is not null)

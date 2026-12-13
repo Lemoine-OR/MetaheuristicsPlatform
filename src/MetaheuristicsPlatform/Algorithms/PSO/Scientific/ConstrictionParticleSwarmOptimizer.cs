@@ -41,12 +41,12 @@ public sealed class ConstrictionParticleSwarmOptimizer :
     /// <param name="cancellationToken">Token the run can observe when cancellation is requested.</param>
     /// <returns>The optimization result, including the best solution tracked by the run.</returns>
     public OptimizationResult<double[]> Optimize( // Start the platform lifecycle with the problem and policies chosen by the caller.
-        IOptimizationProblem<double[]> problem,
-        ConstrictionPsoParameters parameters,
-        ISolutionCloner<double[]> solutionCloner,
+        IOptimizationProblem<double[]> problem, // Problem that supplies the objective and its optimization direction.
+        ConstrictionPsoParameters parameters, // Algorithm-specific configuration for this run.
+        ISolutionCloner<double[]> solutionCloner, // Cloner used to capture independent solution snapshots.
         IStoppingCriterion stoppingCriterion, // Receive the policy that decides when to stop at a checkpoint.
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
-        IOptimizationCallback<double[]>? callback = null,
+        IOptimizationCallback<double[]>? callback = null, // Optional observer of the optimization lifecycle.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.

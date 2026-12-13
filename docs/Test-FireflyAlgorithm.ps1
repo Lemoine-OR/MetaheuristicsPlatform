@@ -10,16 +10,16 @@ function Read-Utf8([string]$Relative) { # Resolve an input relative to the confi
     $path =
         Join-Path $Root $Relative
 
-    if (-not (Test-Path -LiteralPath $path)) {
+    if (-not (Test-Path -LiteralPath $path)) { # Report a missing input before attempting to open it.
         throw "Firefly validation: missing '$Relative'."
     }
 
     return [System.IO.File]::ReadAllText( # Return the complete decoded text to the caller.
-        $path,
+        $path, # Supply the already resolved file path to the read operation.
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 }
 
-$version =
+$version = # Read the repository version associated with the documentation.
     (Read-Utf8 "version.json") |
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
@@ -87,11 +87,11 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     }
 }
 
-$catalog =
+$catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     (Read-Utf8 "docs\algorithm-catalog.json") |
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
-$entry =
+$entry = # Select the catalog entry associated with this documentation target.
     @(
         $catalog.algorithms |
         Where-Object {
@@ -112,7 +112,7 @@ if (-not ([string]$entry[0].update).Contains('\begin{aligned}')) {
     throw "Firefly validation: update mathematics must use aligned display layout."
 }
 
-$page =
+$page = # Hold the rendered page text for the checks or updates below.
     Read-Utf8 "docs\pages\algorithms\firefly-algorithm-yang-2009.md"
 
 if ([regex]::IsMatch($page, '\\\([^\r\n]*?\\\)')) {

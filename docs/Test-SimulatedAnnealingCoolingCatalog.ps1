@@ -6,14 +6,14 @@ param( # Allow callers to select the inputs used by the documentation script.
 $ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
-$catalogPath =
+$catalogPath = # Resolve the catalog path before reading its records.
     Join-Path $Root "docs\sa-cooling-catalog.json"
 
 if (-not (Test-Path -LiteralPath $catalogPath)) {
     throw "SA cooling catalog validation: missing docs/sa-cooling-catalog.json."
 }
 
-$catalog =
+$catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     Get-Content -LiteralPath $catalogPath -Raw -Encoding UTF8 |
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
@@ -41,14 +41,14 @@ $ids = @{}
 $implemented = 0
 $reviewedComposite = 0
 
-$pagePath =
+$pagePath = # Resolve the documentation page in the configured checkout.
     Join-Path $Root "docs\pages\components\simulated-annealing-cooling-schedules.md"
 
 if (-not (Test-Path -LiteralPath $pagePath)) {
     throw "SA cooling catalog validation: missing scientific cooling-catalog page."
 }
 
-$page =
+$page = # Hold the rendered page text for the checks or updates below.
     Get-Content -LiteralPath $pagePath -Raw -Encoding UTF8
 
 if ($page.Contains("\(") -or
@@ -84,7 +84,7 @@ $optimizerPath =
     Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\SA\SimulatedAnnealingOptimizer.cs"
 
 foreach ($path in @($enumPath,$idsPath,$runtimeCatalogPath,$parametersPath,$optimizerPath)) {
-    if (-not (Test-Path -LiteralPath $path)) {
+    if (-not (Test-Path -LiteralPath $path)) { # Report a missing input before attempting to open it.
         throw "SA cooling catalog validation: required source file missing: '$path'."
     }
 }
@@ -210,7 +210,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
 $versionPath =
     Join-Path $Root "version.json"
 
-$version =
+$version = # Read the repository version associated with the documentation.
     Get-Content -LiteralPath $versionPath -Raw -Encoding UTF8 |
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 

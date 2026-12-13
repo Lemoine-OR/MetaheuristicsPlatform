@@ -45,7 +45,7 @@ public class GlobalBestHarmonySearchBenchmarks
     {
         double sum = 0.0;
 
-        for (int i = 0; i < x.Length; i++)
+        for (int i = 0; i < x.Length; i++) // Visit each element of x in index order.
         {
             sum +=
                 x[i] *

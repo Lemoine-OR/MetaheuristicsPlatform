@@ -9,7 +9,7 @@ public sealed class CompositeOptimizationCallback<TSolution> : IOptimizationCall
     private readonly IReadOnlyList<IOptimizationCallback<TSolution>> _callbacks;
 
     /// <summary>Initializes the composite callback.</summary>
-    public CompositeOptimizationCallback(params IOptimizationCallback<TSolution>[] callbacks)
+    public CompositeOptimizationCallback(params IOptimizationCallback<TSolution>[] callbacks) // Initializes the composite callback.
     { // Establish the initial state of CompositeOptimizationCallback.
         ArgumentNullException.ThrowIfNull(callbacks);
         if (callbacks.Any(static callback => callback is null))

@@ -32,13 +32,13 @@ public sealed class MoveLocalSearchProcedure<
     /// <param name="maximumAcceptedMoves">Limit on moves accepted by the local search procedure.</param>
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
-    public MoveLocalSearchProcedure(
-        IEnumeratedNeighborhood<TSolution, TMove, TEnumerator> neighborhood,
-        IReversibleMoveOperator<TSolution, TMove, TUndo> moveOperator,
-        LocalSearchSelectionPolicy selectionPolicy,
-        IMoveObjectiveDeltaEvaluator<TSolution, TMove>? deltaEvaluator = null,
-        IMoveApplicability<TSolution, TMove>? moveApplicability = null,
-        int maximumAcceptedMoves = int.MaxValue)
+    public MoveLocalSearchProcedure( // Initializes the component with the supplied settings.
+        IEnumeratedNeighborhood<TSolution, TMove, TEnumerator> neighborhood, // Neighborhood used to produce moves from the current solution.
+        IReversibleMoveOperator<TSolution, TMove, TUndo> moveOperator, // Operator responsible for applying a proposed move.
+        LocalSearchSelectionPolicy selectionPolicy, // Policy used to choose a move from the available proposals.
+        IMoveObjectiveDeltaEvaluator<TSolution, TMove>? deltaEvaluator = null, // Optional evaluator for objective changes attributable to a move.
+        IMoveApplicability<TSolution, TMove>? moveApplicability = null, // Optional predicate that determines whether a move can be applied.
+        int maximumAcceptedMoves = int.MaxValue) // Limit on moves accepted by the local search procedure.
     { // Establish the initial state of MoveLocalSearchProcedure.
         _neighborhood = neighborhood ?? throw new ArgumentNullException(nameof(neighborhood));
         _moveOperator = moveOperator ?? throw new ArgumentNullException(nameof(moveOperator));
@@ -66,14 +66,14 @@ public sealed class MoveLocalSearchProcedure<
     /// <param name="solutionCloner">The policy for copying candidate solutions.</param>
     /// <param name="cancellationToken">Token the operation may observe for cancellation.</param>
     /// <returns>The result of the improvement procedure.</returns>
-    public LocalSearchProcedureResult Improve(
-        ref TSolution solution,
-        double currentFitness,
-        OptimizationContext<TSolution> context,
-        ISolutionCloner<TSolution> solutionCloner,
-        CancellationToken cancellationToken)
+    public LocalSearchProcedureResult Improve( // Applies the configured local improvement to the candidate.
+        ref TSolution solution, // Solution passed to the operation.
+        double currentFitness, // The objective already recorded for the incumbent.
+        OptimizationContext<TSolution> context, // Search state used by this operation.
+        ISolutionCloner<TSolution> solutionCloner, // The policy for copying candidate solutions.
+        CancellationToken cancellationToken) // Token the operation may observe for cancellation.
     {
-        ArgumentNullException.ThrowIfNull(context);
+        ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
         ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
 
         long acceptedMoves = 0;

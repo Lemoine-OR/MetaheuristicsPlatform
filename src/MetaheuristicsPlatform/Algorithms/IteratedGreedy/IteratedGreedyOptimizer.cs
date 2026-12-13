@@ -29,12 +29,12 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
     /// <param name="construction">Construction method used to assemble a solution.</param>
     /// <param name="acceptance">Policy that decides whether to retain a proposed solution.</param>
     /// <param name="localSearch">Local improvement procedure used by the search.</param>
-    public IteratedGreedyOptimizer(
-        INeighborhoodSearchInitialSolutionGenerator<TSolution> initialSolutionGenerator,
-        IIteratedGreedyDestruction<TSolution,TRemoved> destruction,
-        IIteratedGreedyConstruction<TSolution,TRemoved> construction,
-        IIteratedGreedyAcceptancePolicy acceptance,
-        ILocalSearchProcedure<TSolution>? localSearch = null)
+    public IteratedGreedyOptimizer( // Creates the optimizer with the components it will use to execute a run.
+        INeighborhoodSearchInitialSolutionGenerator<TSolution> initialSolutionGenerator, // Generator that supplies the initial solution for a run.
+        IIteratedGreedyDestruction<TSolution,TRemoved> destruction, // Procedure that removes selected components from a solution.
+        IIteratedGreedyConstruction<TSolution,TRemoved> construction, // Construction method used to assemble a solution.
+        IIteratedGreedyAcceptancePolicy acceptance, // Policy that decides whether to retain a proposed solution.
+        ILocalSearchProcedure<TSolution>? localSearch = null) // Local improvement procedure used by the search.
         : this(
             initialSolutionGenerator,
             destruction,
@@ -49,7 +49,7 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
     /// <summary>
     /// Advanced composition constructor. The original constructor remains source compatible.
     /// </summary>
-    public IteratedGreedyOptimizer(
+    public IteratedGreedyOptimizer( // Advanced composition constructor. The original constructor remains source compatible.
         INeighborhoodSearchInitialSolutionGenerator<TSolution> initialSolutionGenerator,
         IIteratedGreedyDestruction<TSolution,TRemoved> destruction,
         IIteratedGreedyConstruction<TSolution,TRemoved> construction,
@@ -119,12 +119,12 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
     /// <param name="cancellationToken">Token the run can observe when cancellation is requested.</param>
     /// <returns>The optimization result, including the best solution tracked by the run.</returns>
     public OptimizationResult<TSolution> Optimize( // Start the platform lifecycle with the problem and policies chosen by the caller.
-        IOptimizationProblem<TSolution> problem,
-        IteratedGreedyParameters parameters,
-        ISolutionCloner<TSolution> solutionCloner,
+        IOptimizationProblem<TSolution> problem, // Problem that supplies the objective and its optimization direction.
+        IteratedGreedyParameters parameters, // Algorithm-specific configuration for this run.
+        ISolutionCloner<TSolution> solutionCloner, // Cloner used to capture independent solution snapshots.
         IStoppingCriterion stoppingCriterion, // Receive the policy that decides when to stop at a checkpoint.
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
-        IOptimizationCallback<TSolution>? callback = null,
+        IOptimizationCallback<TSolution>? callback = null, // Optional observer of the optimization lifecycle.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.

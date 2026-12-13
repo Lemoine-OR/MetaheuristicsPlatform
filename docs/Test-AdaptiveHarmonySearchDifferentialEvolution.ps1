@@ -14,7 +14,7 @@ $tests=Read-Utf8File "tests\\MetaheuristicsPlatform.Tests\\AdaptiveHarmonySearch
 $page=Read-Utf8File "docs\\pages\\algorithms\\adaptive-harmony-search-differential-evolution-zhao-li-hao-liu-yuan-2020.md"
 $science=$optimizer+$parameters+$page
 
-foreach($marker in @(
+foreach($marker in @( # Check each required content marker against the generated documentation.
     "adaptive-harmony-search-differential-evolution-zhao-li-hao-liu-yuan-2020",
     "10.3390/app10082916",
     "AdaptiveHarmonySearchDifferentialEvolutionOptimizer",
@@ -29,7 +29,7 @@ foreach($marker in @(
         throw "aHSDE validation: scientific marker '$marker' is missing."
     }
 }
-foreach($marker in @(
+foreach($marker in @( # Check each required content marker against the generated documentation.
     "AdaptiveSampleIsClampedToPublishedRange",
     "LinearHarmonyMemoryReductionIsDocumented",
     "MaximizationIsRejected",
@@ -39,7 +39,7 @@ foreach($marker in @(
         throw "aHSDE validation: focused test '$marker' is missing."
     }
 }
-foreach($marker in @(
+foreach($marker in @( # Check each required content marker against the generated documentation.
     "## API example","### Problem formulation","### Update equations / iterations",
     "### Assumptions","### Convergence conditions","### Scientific references"
 )){

@@ -11,13 +11,13 @@ public sealed class GravitationalSearchParameters : IMetaheuristicParameters
     public int MaximumIterations { get; init; } = 200; // Expose the iteration budget used by the search loop.
     /// <summary>Gets the configured initial gravitational constant for the search.</summary>
     /// <remarks>The property initializer supplies <c>100.0</c>.</remarks>
-    public double InitialGravitationalConstant { get; init; } = 100.0;
+    public double InitialGravitationalConstant { get; init; } = 100.0; // Gets the configured initial gravitational constant for the search.
     /// <summary>Gets the configured gravity decay for the search.</summary>
     /// <remarks>The property initializer supplies <c>20.0</c>.</remarks>
-    public double GravityDecay { get; init; } = 20.0;
+    public double GravityDecay { get; init; } = 20.0; // Gets the configured gravity decay for the search.
     /// <summary>Gets the configured distance epsilon for the search.</summary>
     /// <remarks>The property initializer supplies <c>1e-12</c>.</remarks>
-    public double DistanceEpsilon { get; init; } = 1e-12;
+    public double DistanceEpsilon { get; init; } = 1e-12; // Gets the configured distance epsilon for the search.
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.

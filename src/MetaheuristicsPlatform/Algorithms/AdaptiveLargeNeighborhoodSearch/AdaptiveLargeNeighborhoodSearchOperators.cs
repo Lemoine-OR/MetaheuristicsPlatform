@@ -11,9 +11,9 @@ public sealed class AdaptiveLargeNeighborhoodDestroyOperator<TSolution,TRemoved>
     /// <param name="id">Stable identifier under which the component can be selected.</param>
     /// <param name="operator">Implementation invoked for the registered operation.</param>
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
-    public AdaptiveLargeNeighborhoodDestroyOperator(
-        string id,
-        ILargeNeighborhoodDestroyOperator<TSolution,TRemoved> @operator)
+    public AdaptiveLargeNeighborhoodDestroyOperator( // Initializes the component with the supplied settings.
+        string id, // Stable identifier under which the component can be selected.
+        ILargeNeighborhoodDestroyOperator<TSolution,TRemoved> @operator) // Implementation invoked for the registered operation.
     { // Establish the initial state of AdaptiveLargeNeighborhoodDestroyOperator.
         if (string.IsNullOrWhiteSpace(id))
             throw new ArgumentException("Adaptive LNS destroy-operator ID must be non-empty.", nameof(id));
@@ -23,9 +23,9 @@ public sealed class AdaptiveLargeNeighborhoodDestroyOperator<TSolution,TRemoved>
     } // Complete AdaptiveLargeNeighborhoodDestroyOperator construction after its initialization steps.
 
     /// <summary>Identifier exposed by the component for lookup and reporting.</summary>
-    public string Id { get; }
+    public string Id { get; } // Identifier exposed by the component for lookup and reporting.
     /// <summary>Operation invoked by the component.</summary>
-    public ILargeNeighborhoodDestroyOperator<TSolution,TRemoved> Operator { get; }
+    public ILargeNeighborhoodDestroyOperator<TSolution,TRemoved> Operator { get; } // Operation invoked by the component.
 }
 
 /// <summary>Wraps a named strategy that reconstructs a destroyed candidate.</summary>
@@ -37,9 +37,9 @@ public sealed class AdaptiveLargeNeighborhoodRepairOperator<TSolution,TRemoved>
     /// <param name="id">Stable identifier under which the component can be selected.</param>
     /// <param name="operator">Implementation invoked for the registered operation.</param>
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
-    public AdaptiveLargeNeighborhoodRepairOperator(
-        string id,
-        ILargeNeighborhoodRepairOperator<TSolution,TRemoved> @operator)
+    public AdaptiveLargeNeighborhoodRepairOperator( // Initializes the component with the supplied settings.
+        string id, // Stable identifier under which the component can be selected.
+        ILargeNeighborhoodRepairOperator<TSolution,TRemoved> @operator) // Implementation invoked for the registered operation.
     { // Establish the initial state of AdaptiveLargeNeighborhoodRepairOperator.
         if (string.IsNullOrWhiteSpace(id))
             throw new ArgumentException("Adaptive LNS repair-operator ID must be non-empty.", nameof(id));
@@ -49,7 +49,7 @@ public sealed class AdaptiveLargeNeighborhoodRepairOperator<TSolution,TRemoved>
     } // Complete AdaptiveLargeNeighborhoodRepairOperator construction after its initialization steps.
 
     /// <summary>Identifier exposed by the component for lookup and reporting.</summary>
-    public string Id { get; }
+    public string Id { get; } // Identifier exposed by the component for lookup and reporting.
     /// <summary>Operation invoked by the component.</summary>
-    public ILargeNeighborhoodRepairOperator<TSolution,TRemoved> Operator { get; }
+    public ILargeNeighborhoodRepairOperator<TSolution,TRemoved> Operator { get; } // Operation invoked by the component.
 }

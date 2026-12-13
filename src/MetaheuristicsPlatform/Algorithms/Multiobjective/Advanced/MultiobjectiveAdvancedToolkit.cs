@@ -63,7 +63,7 @@ internal static class MultiobjectiveAdvancedToolkit
 
         double sum = 0.0;
 
-        for (int objective = 0; objective < a.Length; objective++)
+        for (int objective = 0; objective < a.Length; objective++) // Visit each element of a in index order.
         {
             double delta = a[objective] - b[objective];
             sum += delta * delta;
@@ -78,7 +78,7 @@ internal static class MultiobjectiveAdvancedToolkit
     {
         double sum = 0.0;
 
-        for (int coordinate = 0; coordinate < first.Length; coordinate++)
+        for (int coordinate = 0; coordinate < first.Length; coordinate++) // Visit each element of first in index order.
         {
             double delta = first[coordinate] - second[coordinate];
             sum += delta * delta;
@@ -254,7 +254,7 @@ internal static class MultiobjectiveAdvancedToolkit
         double firstNorm = 0.0;
         double secondNorm = 0.0;
 
-        for (int i = 0; i < first.Length; i++)
+        for (int i = 0; i < first.Length; i++) // Visit each element of first in index order.
         {
             dot += first[i] * second[i];
             firstNorm += first[i] * first[i];
@@ -297,7 +297,7 @@ internal static class MultiobjectiveAdvancedToolkit
         if (norm <= 1e-15)
             return vector;
 
-        for (int i = 0; i < vector.Length; i++)
+        for (int i = 0; i < vector.Length; i++) // Visit each element of vector in index order.
             vector[i] /= norm;
 
         return vector;
@@ -368,7 +368,7 @@ internal static class MultiobjectiveAdvancedToolkit
     {
         double norm = 0.0;
 
-        for (int i = 0; i < direction.Length; i++)
+        for (int i = 0; i < direction.Length; i++) // Visit each element of direction in index order.
             norm += direction[i] * direction[i];
 
         norm =
@@ -379,7 +379,7 @@ internal static class MultiobjectiveAdvancedToolkit
 
         double d1 = 0.0;
 
-        for (int i = 0; i < direction.Length; i++)
+        for (int i = 0; i < direction.Length; i++) // Visit each element of direction in index order.
             d1 +=
                 normalizedObjectives[i] *
                 direction[i] /
@@ -387,7 +387,7 @@ internal static class MultiobjectiveAdvancedToolkit
 
         double d2Squared = 0.0;
 
-        for (int i = 0; i < direction.Length; i++)
+        for (int i = 0; i < direction.Length; i++) // Visit each element of direction in index order.
         {
             double projection =
                 d1 *

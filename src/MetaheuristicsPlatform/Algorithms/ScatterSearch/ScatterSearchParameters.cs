@@ -11,7 +11,7 @@ public sealed class ScatterSearchParameters : IMetaheuristicParameters
     public int DiversificationPopulationSize { get; init; } = 100;
 
     /// <summary>Target number of reference solutions.</summary>
-    public int ReferenceSetSize { get; init; } = 10;
+    public int ReferenceSetSize { get; init; } = 10; // Target number of reference solutions.
 
     /// <summary>
     /// Number of initial RefSet positions reserved for the best solutions by objective value.

@@ -4,7 +4,7 @@ $ErrorActionPreference = "Stop" # Stop the script when a command reports an erro
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 $pagePath = Join-Path $Root "docs\pages\algorithms\nonstationary-penalty-ga-joines-houck-1994.md"
 if (-not (Test-Path -LiteralPath $pagePath -PathType Leaf)) { throw "Scientific page is missing for nonstationary-penalty-ga-joines-houck-1994." }
-$page = [System.IO.File]::ReadAllText($pagePath,[System.Text.Encoding]::UTF8)
+$page = [System.IO.File]::ReadAllText($pagePath,[System.Text.Encoding]::UTF8) # Load the rendered page with explicit UTF-8 decoding.
 foreach ($marker in @( # Check the required documentation markers one at a time.
         "## General description", # Require an overview of the algorithm.
         "## Technical specifications", # Require the implementation's technical details as a distinct section.

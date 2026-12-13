@@ -9,13 +9,13 @@ public sealed class IbeaParameters : IMetaheuristicParameters
     public int MaximumGenerations { get; init; } = 200; // Expose the generation budget independently of the stopping criterion.
     /// <summary>Gets the configured kappa for the search.</summary>
     /// <remarks>The property initializer supplies <c>0.05</c>.</remarks>
-    public double Kappa { get; init; } = 0.05;
+    public double Kappa { get; init; } = 0.05; // Gets the configured kappa for the search.
     /// <summary>Gets the configured probability of attempting crossover.</summary>
     public double CrossoverProbability { get; init; } = 0.9; // Supply the probability used by the recombination decision.
     /// <summary>Gets the configured probability of attempting mutation.</summary>
     public double MutationProbability { get; init; } = -1.0; // Supply the probability used by the mutation decision.
     /// <summary>Distribution index controlling the spread of simulated-binary or polynomial variation.</summary>
-    public double DistributionIndex { get; init; } = 20.0;
+    public double DistributionIndex { get; init; } = 20.0; // Distribution index controlling the spread of simulated-binary or polynomial variation.
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.

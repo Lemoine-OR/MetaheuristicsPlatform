@@ -23,19 +23,19 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchParameters :
     public const double PitchAdjustmentRateStandardDeviation = 0.05;
 
     /// <summary>Gets Harmony Memory Size (HMS).</summary>
-    public int HarmonyMemorySize { get; init; } = 5;
+    public int HarmonyMemorySize { get; init; } = 5; // Gets Harmony Memory Size (HMS).
 
     /// <summary>Gets the maximum number of completed improvisations (NI).</summary>
-    public int MaximumImprovisations { get; init; } = 1000;
+    public int MaximumImprovisations { get; init; } = 1000; // Gets the maximum number of completed improvisations (NI).
 
     /// <summary>Gets the initial mean HMCRm.</summary>
-    public double InitialMeanHarmonyMemoryConsiderationRate { get; init; } = 0.98;
+    public double InitialMeanHarmonyMemoryConsiderationRate { get; init; } = 0.98; // Gets the initial mean HMCRm.
 
     /// <summary>Gets the initial mean PARm.</summary>
-    public double InitialMeanPitchAdjustmentRate { get; init; } = 0.9;
+    public double InitialMeanPitchAdjustmentRate { get; init; } = 0.9; // Gets the initial mean PARm.
 
     /// <summary>Gets the learning period LP.</summary>
-    public int LearningPeriod { get; init; } = 100;
+    public int LearningPeriod { get; init; } = 100; // Gets the learning period LP.
 
     /// <summary>
     /// Gets BWmin in absolute coordinate units.
@@ -114,7 +114,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchParameters :
     /// The paper uses BWmax=(UB-LB)/10 in its continuous experiments. The platform
     /// generalizes this prescription coordinate-wise for heterogeneous boxes.
     /// </remarks>
-    public double GetPitchAdjustmentBandwidth(
+    public double GetPitchAdjustmentBandwidth( // Returns the SGHS bandwidth for one coordinate.
         int generation,
         double coordinateSpan)
     {

@@ -40,7 +40,7 @@ internal static class RestartCmaEsKernel
         IOptimizationCallback<double[]>? callback,
         CancellationToken cancellationToken)
     {
-        ArgumentNullException.ThrowIfNull(descriptor);
+        ArgumentNullException.ThrowIfNull(descriptor); // Require the metadata record before resolving the catalog entry.
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
@@ -345,7 +345,7 @@ internal static class RestartCmaEsKernel
 
         double squaredWeightSum = 0.0;
 
-        for (int i = 0; i < weights.Length; i++)
+        for (int i = 0; i < weights.Length; i++) // Visit each element of weights in index order.
         {
             squaredWeightSum +=
                 weights[i] *
@@ -962,7 +962,7 @@ internal static class RestartCmaEsKernel
         ReadOnlySpan<double> upper =
             searchSpace.UpperBounds;
 
-        for (int i = 0; i < mean.Length; i++)
+        for (int i = 0; i < mean.Length; i++) // Visit each element of mean in index order.
         {
             mean[i] =
                 lower[i] +
@@ -1060,7 +1060,7 @@ internal static class RestartCmaEsKernel
     {
         double squared = 0.0;
 
-        for (int i = 0; i < vector.Length; i++)
+        for (int i = 0; i < vector.Length; i++) // Visit each element of vector in index order.
         {
             squared +=
                 vector[i] *

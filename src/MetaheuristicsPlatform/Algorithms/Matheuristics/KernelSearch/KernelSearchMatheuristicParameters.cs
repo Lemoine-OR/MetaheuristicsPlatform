@@ -7,12 +7,12 @@ public sealed class KernelSearchMatheuristicParameters : IMetaheuristicParameter
 {
     /// <summary>Gets the configured kernel size for the search.</summary>
     /// <remarks>The property initializer supplies <c>2</c>.</remarks>
-    public int KernelSize { get; init; } = 2;
+    public int KernelSize { get; init; } = 2; // Gets the configured kernel size for the search.
     /// <summary>Gets the configured bucket size for the search.</summary>
     /// <remarks>The property initializer supplies <c>2</c>.</remarks>
-    public int BucketSize { get; init; } = 2;
+    public int BucketSize { get; init; } = 2; // Gets the configured bucket size for the search.
     /// <summary>Configured node limit for the delegated subproblem solve.</summary>
-    public int NodeLimit { get; init; } = 1000;
+    public int NodeLimit { get; init; } = 1000; // Configured node limit for the delegated subproblem solve.
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.

@@ -10,15 +10,15 @@ public sealed class SmpsoParameters : IMetaheuristicParameters
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 250; // Expose the iteration budget used by the search loop.
     /// <summary>Multiplier applied to the particle's previous velocity.</summary>
-    public double InertiaWeight { get; init; } = 0.2;
+    public double InertiaWeight { get; init; } = 0.2; // Multiplier applied to the particle's previous velocity.
     /// <summary>Gets the configured min acceleration for the search.</summary>
     /// <remarks>The property initializer supplies <c>1.0</c>.</remarks>
-    public double MinAcceleration { get; init; } = 1.0;
+    public double MinAcceleration { get; init; } = 1.0; // Gets the configured min acceleration for the search.
     /// <summary>Gets the configured max acceleration for the search.</summary>
     /// <remarks>The property initializer supplies <c>2.5</c>.</remarks>
-    public double MaxAcceleration { get; init; } = 2.5;
+    public double MaxAcceleration { get; init; } = 2.5; // Gets the configured max acceleration for the search.
     /// <summary>Distribution index controlling the spread of polynomial mutation.</summary>
-    public double MutationDistributionIndex { get; init; } = 20.0;
+    public double MutationDistributionIndex { get; init; } = 20.0; // Distribution index controlling the spread of polynomial mutation.
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.

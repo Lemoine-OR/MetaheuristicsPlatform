@@ -11,10 +11,10 @@ public static class PsoAutoExecutionPolicy
     /// <param name="dimension">The number of coordinates in each candidate.</param>
     /// <param name="processorCount">The processor count considered by the scheduling heuristic.</param>
     /// <returns>Whether concurrent execution is selected.</returns>
-    public static bool ShouldParallelize(
-        int particleCount,
-        int dimension,
-        int processorCount)
+    public static bool ShouldParallelize( // Decides whether to dispatch the iteration concurrently under the execution policy.
+        int particleCount, // The number of particles in the swarm.
+        int dimension, // The number of coordinates in each candidate.
+        int processorCount) // The processor count considered by the scheduling heuristic.
     {
         if (particleCount <= 1 ||
             dimension <= 0 ||

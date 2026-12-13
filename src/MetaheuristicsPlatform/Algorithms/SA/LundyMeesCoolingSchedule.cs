@@ -15,8 +15,8 @@ public sealed class LundyMeesCoolingSchedule :
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="beta">Coefficient controlling the temperature decrement in Lundy–Mees cooling.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
-    public LundyMeesCoolingSchedule(
-        double beta)
+    public LundyMeesCoolingSchedule( // Initializes the component with the supplied settings.
+        double beta) // Coefficient controlling the temperature decrement in Lundy–Mees cooling.
     { // Establish the initial state of LundyMeesCoolingSchedule.
         if (!double.IsFinite(beta) ||
             beta <= 0.0)
@@ -33,13 +33,13 @@ public sealed class LundyMeesCoolingSchedule :
         "lundy-mees-1986";
 
     /// <summary>The coefficient controlling the decrement in the Lundy–Mees schedule.</summary>
-    public double Beta { get; }
+    public double Beta { get; } // The coefficient controlling the decrement in the Lundy–Mees schedule.
 
     /// <summary>Computes the next temperature proposed by this cooling law.</summary>
     /// <param name="context">Temperature and transition statistics available when the cooling level ends.</param>
     /// <returns>The temperature proposed for the next annealing level.</returns>
-    public double GetNextTemperature(
-        in SimulatedAnnealingCoolingContext context)
+    public double GetNextTemperature( // Computes the next temperature proposed by this cooling law.
+        in SimulatedAnnealingCoolingContext context) // Temperature and transition statistics available when the cooling level ends.
     {
         double temperature =
             context.CurrentTemperature;

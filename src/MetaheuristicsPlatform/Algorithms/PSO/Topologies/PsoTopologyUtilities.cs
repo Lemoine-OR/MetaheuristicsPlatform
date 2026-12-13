@@ -19,7 +19,7 @@ internal static class PsoTopologyUtilities
         PsoTopologyContext context,
         IRandomSource? random = null)
     { // Check the preconditions handled by ValidateSwarm.
-        ArgumentNullException.ThrowIfNull(context);
+        ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
 
         if (random is null)
         {

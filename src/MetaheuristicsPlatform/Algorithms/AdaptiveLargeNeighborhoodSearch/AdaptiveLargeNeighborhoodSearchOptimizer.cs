@@ -26,11 +26,11 @@ public sealed class AdaptiveLargeNeighborhoodSearchOptimizer<TSolution,TRemoved>
     /// <param name="destroyOperators">Destroy operations available to the adaptive selection policy.</param>
     /// <param name="repairOperators">Repair operations available to the adaptive selection policy.</param>
     /// <param name="solutionComparer">Comparer used when deciding whether solutions are equivalent.</param>
-    public AdaptiveLargeNeighborhoodSearchOptimizer(
-        INeighborhoodSearchInitialSolutionGenerator<TSolution> initialSolutionGenerator,
-        IEnumerable<AdaptiveLargeNeighborhoodDestroyOperator<TSolution,TRemoved>> destroyOperators,
-        IEnumerable<AdaptiveLargeNeighborhoodRepairOperator<TSolution,TRemoved>> repairOperators,
-        IEqualityComparer<TSolution> solutionComparer)
+    public AdaptiveLargeNeighborhoodSearchOptimizer( // Creates the optimizer with the components it will use to execute a run.
+        INeighborhoodSearchInitialSolutionGenerator<TSolution> initialSolutionGenerator, // Generator that supplies the initial solution for a run.
+        IEnumerable<AdaptiveLargeNeighborhoodDestroyOperator<TSolution,TRemoved>> destroyOperators, // Destroy operations available to the adaptive selection policy.
+        IEnumerable<AdaptiveLargeNeighborhoodRepairOperator<TSolution,TRemoved>> repairOperators, // Repair operations available to the adaptive selection policy.
+        IEqualityComparer<TSolution> solutionComparer) // Comparer used when deciding whether solutions are equivalent.
         : this(
             initialSolutionGenerator,
             destroyOperators,
@@ -47,12 +47,12 @@ public sealed class AdaptiveLargeNeighborhoodSearchOptimizer<TSolution,TRemoved>
     /// <param name="repairOperators">Repair operations available to the adaptive selection policy.</param>
     /// <param name="solutionComparer">Comparer used when deciding whether solutions are equivalent.</param>
     /// <param name="acceptanceOverride">Optional acceptance component that replaces the default policy.</param>
-    public AdaptiveLargeNeighborhoodSearchOptimizer(
-        INeighborhoodSearchInitialSolutionGenerator<TSolution> initialSolutionGenerator,
-        IEnumerable<AdaptiveLargeNeighborhoodDestroyOperator<TSolution,TRemoved>> destroyOperators,
-        IEnumerable<AdaptiveLargeNeighborhoodRepairOperator<TSolution,TRemoved>> repairOperators,
-        IEqualityComparer<TSolution> solutionComparer,
-        ILargeNeighborhoodAcceptancePolicy? acceptanceOverride)
+    public AdaptiveLargeNeighborhoodSearchOptimizer( // Creates the optimizer with the components it will use to execute a run.
+        INeighborhoodSearchInitialSolutionGenerator<TSolution> initialSolutionGenerator, // Generator that supplies the initial solution for a run.
+        IEnumerable<AdaptiveLargeNeighborhoodDestroyOperator<TSolution,TRemoved>> destroyOperators, // Destroy operations available to the adaptive selection policy.
+        IEnumerable<AdaptiveLargeNeighborhoodRepairOperator<TSolution,TRemoved>> repairOperators, // Repair operations available to the adaptive selection policy.
+        IEqualityComparer<TSolution> solutionComparer, // Comparer used when deciding whether solutions are equivalent.
+        ILargeNeighborhoodAcceptancePolicy? acceptanceOverride) // Optional acceptance component that replaces the default policy.
         : this(
             initialSolutionGenerator,
             destroyOperators,
@@ -71,13 +71,13 @@ public sealed class AdaptiveLargeNeighborhoodSearchOptimizer<TSolution,TRemoved>
     /// <param name="acceptanceOverride">Optional acceptance component that replaces the default policy.</param>
     /// <param name="selectionStrategy">Policy that selects the next operator or operator pair.</param>
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
-    public AdaptiveLargeNeighborhoodSearchOptimizer(
-        INeighborhoodSearchInitialSolutionGenerator<TSolution> initialSolutionGenerator,
-        IEnumerable<AdaptiveLargeNeighborhoodDestroyOperator<TSolution,TRemoved>> destroyOperators,
-        IEnumerable<AdaptiveLargeNeighborhoodRepairOperator<TSolution,TRemoved>> repairOperators,
-        IEqualityComparer<TSolution> solutionComparer,
-        ILargeNeighborhoodAcceptancePolicy? acceptanceOverride,
-        IAdaptiveLargeNeighborhoodOperatorSelectionStrategy? selectionStrategy)
+    public AdaptiveLargeNeighborhoodSearchOptimizer( // Creates the optimizer with the components it will use to execute a run.
+        INeighborhoodSearchInitialSolutionGenerator<TSolution> initialSolutionGenerator, // Generator that supplies the initial solution for a run.
+        IEnumerable<AdaptiveLargeNeighborhoodDestroyOperator<TSolution,TRemoved>> destroyOperators, // Destroy operations available to the adaptive selection policy.
+        IEnumerable<AdaptiveLargeNeighborhoodRepairOperator<TSolution,TRemoved>> repairOperators, // Repair operations available to the adaptive selection policy.
+        IEqualityComparer<TSolution> solutionComparer, // Comparer used when deciding whether solutions are equivalent.
+        ILargeNeighborhoodAcceptancePolicy? acceptanceOverride, // Optional acceptance component that replaces the default policy.
+        IAdaptiveLargeNeighborhoodOperatorSelectionStrategy? selectionStrategy) // Policy that selects the next operator or operator pair.
     { // Establish the initial state of AdaptiveLargeNeighborhoodSearchOptimizer.
         _initial =
             initialSolutionGenerator ??
@@ -153,12 +153,12 @@ public sealed class AdaptiveLargeNeighborhoodSearchOptimizer<TSolution,TRemoved>
     /// <param name="cancellationToken">Token the run can observe when cancellation is requested.</param>
     /// <returns>The optimization result, including the best solution tracked by the run.</returns>
     public OptimizationResult<TSolution> Optimize( // Start the platform lifecycle with the problem and policies chosen by the caller.
-        IOptimizationProblem<TSolution> problem,
-        AdaptiveLargeNeighborhoodSearchParameters parameters,
-        ISolutionCloner<TSolution> solutionCloner,
+        IOptimizationProblem<TSolution> problem, // Problem that supplies the objective and its optimization direction.
+        AdaptiveLargeNeighborhoodSearchParameters parameters, // Algorithm-specific configuration for this run.
+        ISolutionCloner<TSolution> solutionCloner, // Cloner used to capture independent solution snapshots.
         IStoppingCriterion stoppingCriterion, // Receive the policy that decides when to stop at a checkpoint.
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
-        IOptimizationCallback<TSolution>? callback = null,
+        IOptimizationCallback<TSolution>? callback = null, // Optional observer of the optimization lifecycle.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.

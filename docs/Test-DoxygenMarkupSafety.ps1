@@ -82,7 +82,7 @@ $files =
     )
 
 foreach ($path in $files) {
-    if (-not (Test-Path -LiteralPath $path -PathType Leaf)) {
+    if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { # Require the resolved input to exist as a file.
         continue
     }
 

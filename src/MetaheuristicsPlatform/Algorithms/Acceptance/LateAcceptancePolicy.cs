@@ -24,7 +24,7 @@ public sealed class LateAcceptancePolicy : ITrajectoryAcceptancePolicy
     /// <param name="historyLength">Number of objective values kept in the acceptance history.</param>
     /// <param name="initialObjective">Objective used to initialize the acceptance policy.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
-    public LateAcceptancePolicy(int historyLength, double initialObjective)
+    public LateAcceptancePolicy(int historyLength, double initialObjective) // Creates the policy with the supplied configuration.
     { // Establish the initial state of LateAcceptancePolicy.
         if (historyLength <= 0)
             throw new ArgumentOutOfRangeException(nameof(historyLength));
@@ -37,22 +37,22 @@ public sealed class LateAcceptancePolicy : ITrajectoryAcceptancePolicy
     } // Complete LateAcceptancePolicy construction after its initialization steps.
 
     /// <summary>The number of historical objectives retained in the circular buffer.</summary>
-    public int HistoryLength => _history.Length;
+    public int HistoryLength => _history.Length; // The number of historical objectives retained in the circular buffer.
 
     /// <summary>The history slot selected for the next acceptance comparison.</summary>
-    public int CurrentIndex => _index;
+    public int CurrentIndex => _index; // The history slot selected for the next acceptance comparison.
 
     /// <summary>The historical objective currently used for acceptance.</summary>
-    public double CurrentReference => _history[_index];
+    public double CurrentReference => _history[_index]; // The historical objective currently used for acceptance.
 
     /// <summary>Decides whether to retain the proposed transition.</summary>
     /// <param name="context">Current, candidate, and best objectives together with the trajectory decision context.</param>
     /// <param name="random">Run-owned random source available for stochastic acceptance.</param>
     /// <returns>True when the policy accepts the transition.</returns>
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    [MethodImpl(MethodImplOptions.AggressiveInlining)] // Decides whether to retain the proposed transition.
     public bool ShouldAccept(
-        in TrajectoryAcceptanceContext context,
-        IRandomSource random)
+        in TrajectoryAcceptanceContext context, // Current, candidate, and best objectives together with the trajectory decision context.
+        IRandomSource random) // Run-owned random source available for stochastic acceptance.
     {
         double historyReference = _history[_index];
 

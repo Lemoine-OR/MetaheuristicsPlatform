@@ -17,7 +17,7 @@ public sealed class CmaEsParameters : IMetaheuristicParameters
     public int ParentCount { get; init; }
 
     /// <summary>Maximum number of complete generations.</summary>
-    public int MaximumGenerations { get; init; } = 1000;
+    public int MaximumGenerations { get; init; } = 1000; // Maximum number of complete generations.
 
     /// <summary>
     /// Optional initial mean. Null selects the center of the bounded box.
@@ -76,7 +76,7 @@ public sealed class CmaEsParameters : IMetaheuristicParameters
 
         if (InitialMean is not null)
         {
-            for (int i = 0; i < InitialMean.Length; i++)
+            for (int i = 0; i < InitialMean.Length; i++) // Visit each element of InitialMean in index order.
             {
                 if (!double.IsFinite(InitialMean[i]))
                 {

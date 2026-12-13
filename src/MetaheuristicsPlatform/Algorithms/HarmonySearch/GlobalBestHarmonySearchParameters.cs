@@ -8,19 +8,19 @@ namespace MetaheuristicsPlatform.Algorithms.HarmonySearch;
 public sealed class GlobalBestHarmonySearchParameters : IMetaheuristicParameters
 {
     /// <summary>Gets the Harmony Memory Size (HMS).</summary>
-    public int HarmonyMemorySize { get; init; } = 5;
+    public int HarmonyMemorySize { get; init; } = 5; // Gets the Harmony Memory Size (HMS).
 
     /// <summary>Gets the maximum number of completed improvisations (NI).</summary>
-    public int MaximumImprovisations { get; init; } = 1000;
+    public int MaximumImprovisations { get; init; } = 1000; // Gets the maximum number of completed improvisations (NI).
 
     /// <summary>Gets the fixed Harmony Memory Considering Rate (HMCR).</summary>
-    public double HarmonyMemoryConsiderationRate { get; init; } = 0.9;
+    public double HarmonyMemoryConsiderationRate { get; init; } = 0.9; // Gets the fixed Harmony Memory Considering Rate (HMCR).
 
     /// <summary>Gets PAR_min.</summary>
-    public double MinimumPitchAdjustmentRate { get; init; } = 0.01;
+    public double MinimumPitchAdjustmentRate { get; init; } = 0.01; // Gets PAR_min.
 
     /// <summary>Gets PAR_max.</summary>
-    public double MaximumPitchAdjustmentRate { get; init; } = 0.99;
+    public double MaximumPitchAdjustmentRate { get; init; } = 0.99; // Gets PAR_max.
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.

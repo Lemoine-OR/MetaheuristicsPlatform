@@ -17,7 +17,7 @@ public sealed class CanonicalGraspConstructionProcedure<
     private readonly IGraspConstructionModel<TSolution, TCandidate, TEnumerator> _model;
 
     /// <summary>Creates the canonical construction engine.</summary>
-    public CanonicalGraspConstructionProcedure(
+    public CanonicalGraspConstructionProcedure( // Creates the canonical construction engine.
         IGraspConstructionModel<TSolution, TCandidate, TEnumerator> model)
     { // Establish the initial state of CanonicalGraspConstructionProcedure.
         _model = model ?? throw new ArgumentNullException(nameof(model));

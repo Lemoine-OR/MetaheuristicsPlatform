@@ -12,8 +12,8 @@ public sealed class TruncationGeneticParentSelectionMethod<TSolution> :
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="selectedFraction">Fraction of ranked candidates eligible for truncation selection.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
-    public TruncationGeneticParentSelectionMethod(
-        double selectedFraction = 0.5)
+    public TruncationGeneticParentSelectionMethod( // Initializes the component with the supplied settings.
+        double selectedFraction = 0.5) // Fraction of ranked candidates eligible for truncation selection.
     { // Establish the initial state of TruncationGeneticParentSelectionMethod.
         if (!double.IsFinite(selectedFraction) ||
             selectedFraction <= 0.0 ||
@@ -26,17 +26,17 @@ public sealed class TruncationGeneticParentSelectionMethod<TSolution> :
     } // Complete TruncationGeneticParentSelectionMethod construction after its initialization steps.
 
     /// <summary>Fraction of ranked candidates eligible for selection.</summary>
-    public double SelectedFraction { get; }
+    public double SelectedFraction { get; } // Fraction of ranked candidates eligible for selection.
 
     /// <summary>Selects a parent from the current genetic population.</summary>
     /// <param name="population">Population from which candidates may be selected.</param>
     /// <param name="sense">Direction in which objective values are compared.</param>
     /// <param name="random">Run-owned random source available to the operation.</param>
     /// <returns>The selected parent.</returns>
-    public int SelectParent(
-        IReadOnlyList<GeneticPopulationMember<TSolution>> population,
-        OptimizationSense sense,
-        IRandomSource random)
+    public int SelectParent( // Selects a parent from the current genetic population.
+        IReadOnlyList<GeneticPopulationMember<TSolution>> population, // Population from which candidates may be selected.
+        OptimizationSense sense, // Direction in which objective values are compared.
+        IRandomSource random) // Run-owned random source available to the operation.
     {
         GeneticSelectionUtilities.ValidatePopulation(population, random);
 
@@ -65,8 +65,8 @@ public sealed class LinearRankingGeneticParentSelectionMethod<TSolution> :
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="selectivePressure">Ranking parameter controlling the bias toward higher-ranked candidates.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
-    public LinearRankingGeneticParentSelectionMethod(
-        double selectivePressure = 1.5)
+    public LinearRankingGeneticParentSelectionMethod( // Initializes the component with the supplied settings.
+        double selectivePressure = 1.5) // Ranking parameter controlling the bias toward higher-ranked candidates.
     { // Establish the initial state of LinearRankingGeneticParentSelectionMethod.
         if (!double.IsFinite(selectivePressure) ||
             selectivePressure < 1.0 ||
@@ -79,17 +79,17 @@ public sealed class LinearRankingGeneticParentSelectionMethod<TSolution> :
     } // Complete LinearRankingGeneticParentSelectionMethod construction after its initialization steps.
 
     /// <summary>Ranking parameter controlling the bias toward higher-ranked candidates.</summary>
-    public double SelectivePressure { get; }
+    public double SelectivePressure { get; } // Ranking parameter controlling the bias toward higher-ranked candidates.
 
     /// <summary>Selects a parent from the current genetic population.</summary>
     /// <param name="population">Population from which candidates may be selected.</param>
     /// <param name="sense">Direction in which objective values are compared.</param>
     /// <param name="random">Run-owned random source available to the operation.</param>
     /// <returns>The selected parent.</returns>
-    public int SelectParent(
-        IReadOnlyList<GeneticPopulationMember<TSolution>> population,
-        OptimizationSense sense,
-        IRandomSource random)
+    public int SelectParent( // Selects a parent from the current genetic population.
+        IReadOnlyList<GeneticPopulationMember<TSolution>> population, // Population from which candidates may be selected.
+        OptimizationSense sense, // Direction in which objective values are compared.
+        IRandomSource random) // Run-owned random source available to the operation.
     {
         GeneticSelectionUtilities.ValidatePopulation(population, random);
 
@@ -132,8 +132,8 @@ public sealed class ExponentialRankingGeneticParentSelectionMethod<TSolution> :
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="decay">Decay factor used to downweight lower ranks.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
-    public ExponentialRankingGeneticParentSelectionMethod(
-        double decay = 0.25)
+    public ExponentialRankingGeneticParentSelectionMethod( // Initializes the component with the supplied settings.
+        double decay = 0.25) // Decay factor used to downweight lower ranks.
     { // Establish the initial state of ExponentialRankingGeneticParentSelectionMethod.
         if (!double.IsFinite(decay) || decay <= 0.0)
             throw new ArgumentOutOfRangeException(nameof(decay));
@@ -142,17 +142,17 @@ public sealed class ExponentialRankingGeneticParentSelectionMethod<TSolution> :
     } // Complete ExponentialRankingGeneticParentSelectionMethod construction after its initialization steps.
 
     /// <summary>The decay factor applied across ranks when weighting parents.</summary>
-    public double Decay { get; }
+    public double Decay { get; } // The decay factor applied across ranks when weighting parents.
 
     /// <summary>Selects a parent from the current genetic population.</summary>
     /// <param name="population">Population from which candidates may be selected.</param>
     /// <param name="sense">Direction in which objective values are compared.</param>
     /// <param name="random">Run-owned random source available to the operation.</param>
     /// <returns>The selected parent.</returns>
-    public int SelectParent(
-        IReadOnlyList<GeneticPopulationMember<TSolution>> population,
-        OptimizationSense sense,
-        IRandomSource random)
+    public int SelectParent( // Selects a parent from the current genetic population.
+        IReadOnlyList<GeneticPopulationMember<TSolution>> population, // Population from which candidates may be selected.
+        OptimizationSense sense, // Direction in which objective values are compared.
+        IRandomSource random) // Run-owned random source available to the operation.
     {
         GeneticSelectionUtilities.ValidatePopulation(population, random);
 
@@ -193,8 +193,8 @@ public sealed class ExplicitFitnessProportionateGeneticParentSelectionMethod<TSo
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="weightSelector">Function used to obtain a selection weight for a candidate.</param>
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
-    public ExplicitFitnessProportionateGeneticParentSelectionMethod(
-        Func<GeneticPopulationMember<TSolution>,OptimizationSense,double> weightSelector)
+    public ExplicitFitnessProportionateGeneticParentSelectionMethod( // Initializes the component with the supplied settings.
+        Func<GeneticPopulationMember<TSolution>,OptimizationSense,double> weightSelector) // Function used to obtain a selection weight for a candidate.
     { // Establish the initial state of ExplicitFitnessProportionateGeneticParentSelectionMethod.
         _weightSelector =
             weightSelector ??
@@ -206,10 +206,10 @@ public sealed class ExplicitFitnessProportionateGeneticParentSelectionMethod<TSo
     /// <param name="sense">Direction in which objective values are compared.</param>
     /// <param name="random">Run-owned random source available to the operation.</param>
     /// <returns>The selected parent.</returns>
-    public int SelectParent(
-        IReadOnlyList<GeneticPopulationMember<TSolution>> population,
-        OptimizationSense sense,
-        IRandomSource random)
+    public int SelectParent( // Selects a parent from the current genetic population.
+        IReadOnlyList<GeneticPopulationMember<TSolution>> population, // Population from which candidates may be selected.
+        OptimizationSense sense, // Direction in which objective values are compared.
+        IRandomSource random) // Run-owned random source available to the operation.
     {
         GeneticSelectionUtilities.ValidatePopulation(population, random);
 
@@ -246,7 +246,7 @@ internal static class GeneticSelectionUtilities
         IReadOnlyList<GeneticPopulationMember<TSolution>> population,
         IRandomSource random)
     { // Check the preconditions handled by ValidatePopulation.
-        ArgumentNullException.ThrowIfNull(population);
+        ArgumentNullException.ThrowIfNull(population); // Require the current candidate set before selecting or updating members.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         if (population.Count == 0)

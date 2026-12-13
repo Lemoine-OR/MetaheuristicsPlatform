@@ -11,10 +11,10 @@ public sealed class CrowSearchParameters : IMetaheuristicParameters
     public int MaximumIterations { get; init; } = 200; // Expose the iteration budget used by the search loop.
     /// <summary>Gets the configured flight length for the search.</summary>
     /// <remarks>The property initializer supplies <c>2.0</c>.</remarks>
-    public double FlightLength { get; init; } = 2.0;
+    public double FlightLength { get; init; } = 2.0; // Gets the configured flight length for the search.
     /// <summary>Gets the configured awareness probability for the search.</summary>
     /// <remarks>The property initializer supplies <c>0.1</c>.</remarks>
-    public double AwarenessProbability { get; init; } = 0.1;
+    public double AwarenessProbability { get; init; } = 0.1; // Gets the configured awareness probability for the search.
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.

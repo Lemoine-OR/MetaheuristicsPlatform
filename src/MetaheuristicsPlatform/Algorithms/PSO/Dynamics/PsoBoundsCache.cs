@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vect
 namespace MetaheuristicsPlatform.Algorithms.PSO.Dynamics;
 
 /// <summary>Cached array form of immutable continuous bounds for parallel kernels.</summary>
-internal sealed class PsoBoundsCache
+internal sealed class PsoBoundsCache // Cached array form of immutable continuous bounds for parallel kernels.
 {
     internal PsoBoundsCache(
         IBoundedContinuousSearchSpace searchSpace)

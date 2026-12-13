@@ -85,7 +85,7 @@ try {
             -ErrorAction SilentlyContinue
     }
 
-    [System.IO.File]::WriteAllText(
+    [System.IO.File]::WriteAllText( # Write the complete generated content to its destination.
         (Join-Path $report "machine.txt"),
         @"
 Date: $(Get-Date -Format o)

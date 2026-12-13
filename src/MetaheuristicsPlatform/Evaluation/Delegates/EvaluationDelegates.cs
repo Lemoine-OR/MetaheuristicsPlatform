@@ -7,8 +7,8 @@ namespace MetaheuristicsPlatform.Evaluation.Delegates;
 /// <param name="cancellationToken">Token the operation may observe for cancellation.</param>
 /// <returns>The decoded solution.</returns>
 public delegate TSolution SolutionDecoderDelegate<in TCandidate, out TSolution>(
-    TCandidate candidate,
-    CancellationToken cancellationToken);
+    TCandidate candidate, // Candidate considered by the operation.
+    CancellationToken cancellationToken); // Token the operation may observe for cancellation.
 
 /// <summary>
 /// Compatibility delegate for mutable reference-type solutions.
@@ -34,8 +34,8 @@ public delegate bool RefSolutionMutationDelegate<TSolution>(
 /// <param name="cancellationToken">Token the operation may observe for cancellation.</param>
 /// <returns>The objective value of the decoded solution.</returns>
 public delegate double SolutionEvaluatorDelegate<in TSolution>(
-    TSolution solution,
-    CancellationToken cancellationToken);
+    TSolution solution, // Solution passed to the operation.
+    CancellationToken cancellationToken); // Token the operation may observe for cancellation.
 
 /// <summary>Projects an improved decoded solution back into the candidate.</summary>
 /// <typeparam name="TCandidate">Candidate or encoding supplied to the operation.</typeparam>
@@ -44,6 +44,6 @@ public delegate double SolutionEvaluatorDelegate<in TSolution>(
 /// <param name="candidate">Candidate considered by the operation.</param>
 /// <param name="cancellationToken">Token the operation may observe for cancellation.</param>
 public delegate void LamarckianFeedbackDelegate<TCandidate, in TSolution>(
-    TSolution solution,
-    ref TCandidate candidate,
-    CancellationToken cancellationToken);
+    TSolution solution, // Solution passed to the operation.
+    ref TCandidate candidate, // Candidate considered by the operation.
+    CancellationToken cancellationToken); // Token the operation may observe for cancellation.

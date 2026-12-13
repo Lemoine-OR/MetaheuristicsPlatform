@@ -25,7 +25,7 @@ public sealed class AdvancedPathRelinkingProcedure<
     private readonly IMoveObjectiveDeltaEvaluator<TSolution, TMove>? _deltaEvaluator;
 
     /// <summary>Creates an advanced path-relinking engine.</summary>
-    public AdvancedPathRelinkingProcedure(
+    public AdvancedPathRelinkingProcedure( // Creates an advanced path-relinking engine.
         IPathRelinkingNeighborhood<TSolution, TMove, TEnumerator> neighborhood,
         IPathRelinkingDistance<TSolution> distance,
         IReversibleMoveOperator<TSolution, TMove, TUndo> moveOperator,
@@ -40,7 +40,7 @@ public sealed class AdvancedPathRelinkingProcedure<
     /// <summary>
     /// Compatibility entry point preserving the v0.30.x greedy-forward behavior.
     /// </summary>
-    public PathRelinkingProcedureResult<TSolution> Relink(
+    public PathRelinkingProcedureResult<TSolution> Relink( // Compatibility entry point preserving the v0.30.x greedy-forward behavior.
         in TSolution initiatingSolution,
         double initiatingFitness,
         in TSolution guidingSolution,
@@ -850,7 +850,7 @@ public sealed class AdvancedPathRelinkingProcedure<
         ISolutionCloner<TSolution> solutionCloner,
         int maximumPathSteps)
     { // Check the preconditions handled by ValidateCommon.
-        ArgumentNullException.ThrowIfNull(context);
+        ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
         ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
 
         if (double.IsNaN(initiatingFitness))

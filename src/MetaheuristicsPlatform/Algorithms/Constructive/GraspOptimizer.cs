@@ -18,7 +18,7 @@ public sealed class GraspOptimizer<TSolution> :
     private readonly ILocalSearchProcedure<TSolution> _localSearch;
 
     /// <summary>Creates a canonical GRASP composition.</summary>
-    public GraspOptimizer(
+    public GraspOptimizer( // Creates a canonical GRASP composition.
         IGraspConstructionProcedure<TSolution> construction,
         ILocalSearchProcedure<TSolution> localSearch)
     { // Establish the initial state of GraspOptimizer.

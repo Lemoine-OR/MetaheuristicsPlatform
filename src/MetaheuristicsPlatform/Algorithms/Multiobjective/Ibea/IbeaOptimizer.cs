@@ -30,9 +30,9 @@ public sealed class IbeaOptimizer : IMultiobjectiveOptimizer<IbeaParameters>
     /// <param name="options">Optional run-wide settings, including the seed where applicable.</param>
     /// <param name="cancellationToken">Token the optimizer can observe when cancellation is requested.</param>
     /// <returns>The recorded optimization outcome.</returns>
-    public MultiobjectiveOptimizationResult Optimize(
-        IContinuousMultiobjectiveOptimizationProblem problem,
-        IbeaParameters parameters,
+    public MultiobjectiveOptimizationResult Optimize( // Runs this optimizer for the supplied problem and algorithm configuration.
+        IContinuousMultiobjectiveOptimizationProblem problem, // Problem that supplies the objective and any domain-specific constraints.
+        IbeaParameters parameters, // Algorithm-specific configuration for this run.
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {
@@ -121,7 +121,7 @@ public sealed class IbeaOptimizer : IMultiobjectiveOptimizer<IbeaParameters>
             {
                 int worst = 0;
                 double worstFitness = double.NaN;
-                for (int i = 0; i < survivors.Length; i++)
+                for (int i = 0; i < survivors.Length; i++) // Visit each element of survivors in index order.
                 {
                     int row = survivors[i] * count;
                     double sum = 0.0;

@@ -32,7 +32,7 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
         };
 
     /// <summary>Creates the recommended default algorithm-specific parameters.</summary>
-    public AdaptiveHarmonySearchDifferentialEvolutionParameters
+    public AdaptiveHarmonySearchDifferentialEvolutionParameters // Creates the recommended default algorithm-specific parameters.
         CreateDefaultParameters() => new();
 
     /// <summary>Runs this optimizer against the supplied problem using the configured search and stopping policies.</summary>
@@ -45,12 +45,12 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
     /// <param name="cancellationToken">Token the run can observe when cancellation is requested.</param>
     /// <returns>The optimization result, including the best solution tracked by the run.</returns>
     public OptimizationResult<double[]> Optimize( // Start the platform lifecycle with the problem and policies chosen by the caller.
-        IOptimizationProblem<double[]> problem,
-        AdaptiveHarmonySearchDifferentialEvolutionParameters parameters,
-        ISolutionCloner<double[]> solutionCloner,
+        IOptimizationProblem<double[]> problem, // Problem that supplies the objective and its optimization direction.
+        AdaptiveHarmonySearchDifferentialEvolutionParameters parameters, // Algorithm-specific configuration for this run.
+        ISolutionCloner<double[]> solutionCloner, // Cloner used to capture independent solution snapshots.
         IStoppingCriterion stoppingCriterion, // Receive the policy that decides when to stop at a checkpoint.
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
-        IOptimizationCallback<double[]>? callback = null,
+        IOptimizationCallback<double[]>? callback = null, // Optional observer of the optimization lifecycle.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
@@ -275,7 +275,7 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
 
         int[] r = SelectFourDistinct(activeHms, random);
 
-        for (int i = 0; i < candidate.Length; i++)
+        for (int i = 0; i < candidate.Length; i++) // Visit each element of candidate in index order.
         {
             if (random.NextDouble() < hmcr)
             {
@@ -315,7 +315,7 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
         }
 
         int[] result = new int[4];
-        for (int i = 0; i < result.Length; i++)
+        for (int i = 0; i < result.Length; i++) // Visit each element of result in index order.
         {
             int value;
             bool duplicate;

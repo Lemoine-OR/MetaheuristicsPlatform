@@ -8,7 +8,7 @@ public sealed class MaxIterationsWithoutImprovementStoppingCriterion : IStopping
     /// <summary>Creates a criterion with a fixed limit for the run.</summary>
     /// <param name="maxIterationsWithoutImprovement">Positive number of completed iterations to allow since the last strict improvement.</param>
     /// <exception cref="ArgumentOutOfRangeException">The iteration allowance is zero or negative.</exception>
-    public MaxIterationsWithoutImprovementStoppingCriterion(long maxIterationsWithoutImprovement)
+    public MaxIterationsWithoutImprovementStoppingCriterion(long maxIterationsWithoutImprovement) // Creates a criterion with a fixed limit for the run.
     { // Establish the initial state of MaxIterationsWithoutImprovementStoppingCriterion.
         if (maxIterationsWithoutImprovement <= 0)
         {
@@ -19,16 +19,16 @@ public sealed class MaxIterationsWithoutImprovementStoppingCriterion : IStopping
     } // Complete MaxIterationsWithoutImprovementStoppingCriterion construction after its initialization steps.
 
     /// <summary>Gets the inclusive iteration allowance since the last strict improvement.</summary>
-    public long MaxIterationsWithoutImprovement { get; }
+    public long MaxIterationsWithoutImprovement { get; } // Gets the inclusive iteration allowance since the last strict improvement.
 
     /// <summary>Gets the criterion name reported in stopping decisions.</summary>
-    public string Name => "MaxIterationsWithoutImprovement";
+    public string Name => "MaxIterationsWithoutImprovement"; // Gets the criterion name reported in stopping decisions.
 
     /// <summary>Stops when a best solution exists and the iteration count since its last strict improvement reaches the limit.</summary>
     /// <param name="state">Run state at the current stopping checkpoint.</param>
     /// <param name="sense">Optimization direction. The state already records strict improvement using the current objective sense.</param>
     /// <returns>A stop decision when the limit is reached, otherwise a continue decision.</returns>
-    public StoppingDecision Evaluate(in OptimizationState state, OptimizationSense sense)
+    public StoppingDecision Evaluate(in OptimizationState state, OptimizationSense sense) // Stops when a best solution exists and the iteration count since its last strict improvement reaches the limit.
     {
         if (!state.HasBestSolution)
         {

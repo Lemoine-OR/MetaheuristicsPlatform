@@ -1,6 +1,6 @@
 [CmdletBinding()] # Enable standard PowerShell advanced-script binding.
 param( # Allow callers to select the inputs used by the documentation script.
-    [string]$Root = (Split-Path -Parent $PSScriptRoot),
+    [string]$Root = (Split-Path -Parent $PSScriptRoot), # Default source lookup to the repository containing the script.
     [switch]$SkipDoxygenIfUnavailable
 )
 
@@ -17,8 +17,8 @@ function Write-Utf8([string]$path, [string]$content) {
         New-Item -ItemType Directory -Force -Path $directory | Out-Null
     }
 
-    [System.IO.File]::WriteAllText(
-        $path,
+    [System.IO.File]::WriteAllText( # Write the complete generated content to its destination.
+        $path, # Supply the already resolved file path to the read operation.
         $content,
         [System.Text.UTF8Encoding]::new($false))
 }
@@ -26,13 +26,13 @@ function Write-Utf8([string]$path, [string]$content) {
 function Get-MarkdownApiExample([string]$RelativePage) {
     $path = Join-Path $Root $RelativePage
 
-    if (-not (Test-Path -LiteralPath $path)) {
+    if (-not (Test-Path -LiteralPath $path)) { # Report a missing input before attempting to open it.
         throw "Canonical algorithm page not found: '$RelativePage'."
     }
 
     $text =
         [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
-            $path,
+            $path, # Supply the already resolved file path to the read operation.
             [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 
     $section =
@@ -58,13 +58,13 @@ function Get-MarkdownApiExample([string]$RelativePage) {
 function Get-DoxygenPageFile([string]$RelativePage) {
     $path = Join-Path $Root $RelativePage
 
-    if (-not (Test-Path -LiteralPath $path)) {
+    if (-not (Test-Path -LiteralPath $path)) { # Report a missing input before attempting to open it.
         throw "Canonical algorithm page not found: '$RelativePage'."
     }
 
     $text =
         [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
-            $path,
+            $path, # Supply the already resolved file path to the read operation.
             [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 
     $explicit =
@@ -137,7 +137,7 @@ $body
 
 & (Join-Path $Root "docs\Test-DocumentationParity.ps1") -Root $Root
 
-$catalog =
+$catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     [System.IO.File]::ReadAllText((Join-Path $Root "docs\algorithm-catalog.json"), [System.Text.Encoding]::UTF8) |
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 

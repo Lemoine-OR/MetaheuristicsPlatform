@@ -24,7 +24,7 @@ public sealed class NeighborhoodGraph
     } // Complete NeighborhoodGraph construction after its initialization steps.
 
     /// <summary>Gets the number of vertices.</summary>
-    public int NodeCount { get; }
+    public int NodeCount { get; } // Gets the number of vertices.
 
     /// <summary>
     /// Gets the number of undirected edges, including self-loops as one edge each.
@@ -32,13 +32,13 @@ public sealed class NeighborhoodGraph
     public int EdgeCount { get; }
 
     /// <summary>Gets the number of self-loop edges.</summary>
-    public int SelfLoopCount { get; }
+    public int SelfLoopCount { get; } // Gets the number of self-loop edges.
 
     /// <summary>Gets the number of stored adjacency entries.</summary>
-    public int ArcCount => _neighbors.Length;
+    public int ArcCount => _neighbors.Length; // Gets the number of stored adjacency entries.
 
     /// <summary>Gets the sorted neighborhood of one vertex.</summary>
-    public ReadOnlySpan<int> GetNeighbors(int node)
+    public ReadOnlySpan<int> GetNeighbors(int node) // Gets the sorted neighborhood of one vertex.
     {
         ValidateNode(node);
         int start = _offsets[node];
@@ -47,14 +47,14 @@ public sealed class NeighborhoodGraph
     }
 
     /// <summary>Gets the stored neighbor count, including self when present.</summary>
-    public int GetNeighborCount(int node)
+    public int GetNeighborCount(int node) // Gets the stored neighbor count, including self when present.
     {
         ValidateNode(node);
         return _offsets[node + 1] - _offsets[node];
     }
 
     /// <summary>Returns whether an undirected edge exists.</summary>
-    public bool ContainsEdge(int from, int to)
+    public bool ContainsEdge(int from, int to) // Returns whether an undirected edge exists.
     {
         ValidateNode(from);
         ValidateNode(to);

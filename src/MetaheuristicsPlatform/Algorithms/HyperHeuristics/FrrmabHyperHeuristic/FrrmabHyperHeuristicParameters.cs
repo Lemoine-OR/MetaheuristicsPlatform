@@ -8,15 +8,15 @@ public sealed class FrrmabHyperHeuristicParameters : IMetaheuristicParameters
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 400; // Expose the iteration budget used by the search loop.
     /// <summary>Configured weight governing the magnitude of an adaptive update.</summary>
-    public double LearningRate { get; init; } = 0.2;
+    public double LearningRate { get; init; } = 0.2; // Configured weight governing the magnitude of an adaptive update.
     /// <summary>Weight assigned to exploration in the search update.</summary>
-    public double Exploration { get; init; } = 1.0;
+    public double Exploration { get; init; } = 1.0; // Weight assigned to exploration in the search update.
     /// <summary>Gets the configured sliding window for the search.</summary>
     /// <remarks>The property initializer supplies <c>50</c>.</remarks>
-    public int SlidingWindow { get; init; } = 50;
+    public int SlidingWindow { get; init; } = 50; // Gets the configured sliding window for the search.
     /// <summary>Gets the configured decay for the search.</summary>
     /// <remarks>The property initializer supplies <c>0.8</c>.</remarks>
-    public double Decay { get; init; } = 0.8;
+    public double Decay { get; init; } = 0.8; // Gets the configured decay for the search.
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.

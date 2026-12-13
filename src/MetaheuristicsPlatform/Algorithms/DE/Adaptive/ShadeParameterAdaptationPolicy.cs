@@ -28,10 +28,10 @@ public sealed class ShadeParameterAdaptationPolicy :
     /// <param name="initialMemoryValue">Value assigned to the adaptation memory before any feedback.</param>
     /// <param name="distributionScale">Scale of the sampling distribution used by the policy.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
-    public ShadeParameterAdaptationPolicy(
-        int memorySize = 100,
-        double initialMemoryValue = 0.5,
-        double distributionScale = 0.1)
+    public ShadeParameterAdaptationPolicy( // Creates the policy with the supplied configuration.
+        int memorySize = 100, // Number of entries in the adaptation memory.
+        double initialMemoryValue = 0.5, // Value assigned to the adaptation memory before any feedback.
+        double distributionScale = 0.1) // Scale of the sampling distribution used by the policy.
     { // Establish the initial state of ShadeParameterAdaptationPolicy.
         if (!double.IsFinite(distributionScale) ||
             distributionScale <= 0.0)
@@ -66,7 +66,7 @@ public sealed class ShadeParameterAdaptationPolicy :
         _memory.Position;
 
     /// <summary>Scale of the configured sampling distribution.</summary>
-    public double DistributionScale { get; }
+    public double DistributionScale { get; } // Scale of the configured sampling distribution.
 
     /// <summary>The success-history memory used to sample control parameters.</summary>
     public ShadeSuccessHistoryMemory Memory =>
@@ -75,9 +75,9 @@ public sealed class ShadeParameterAdaptationPolicy :
     /// <summary>Initializes adaptation for a new run.</summary>
     /// <param name="buffers">Workspace for target-specific control parameters.</param>
     /// <param name="activePopulationSize">Number of active targets when the run starts.</param>
-    public void Initialize(
-        DeParameterBuffers buffers,
-        int activePopulationSize)
+    public void Initialize( // Initializes adaptation for a new run.
+        DeParameterBuffers buffers, // Workspace for target-specific control parameters.
+        int activePopulationSize) // Number of active targets when the run starts.
     {
         ArgumentNullException.ThrowIfNull(buffers);
 
@@ -108,10 +108,10 @@ public sealed class ShadeParameterAdaptationPolicy :
     /// <param name="context">Generation state used by the adaptation policy.</param>
     /// <param name="buffers">Workspace receiving the control parameters.</param>
     /// <param name="randomStreams">Target-owned random streams available to the policy.</param>
-    public void PrepareGeneration(
-        in DeGenerationAdaptationContext context,
-        DeParameterBuffers buffers,
-        DeTargetRandomStreams randomStreams)
+    public void PrepareGeneration( // Prepares control parameters for the active targets of the upcoming generation.
+        in DeGenerationAdaptationContext context, // Generation state used by the adaptation policy.
+        DeParameterBuffers buffers, // Workspace receiving the control parameters.
+        DeTargetRandomStreams randomStreams) // Target-owned random streams available to the policy.
     {
         ArgumentNullException.ThrowIfNull(buffers);
         ArgumentNullException.ThrowIfNull(randomStreams);
@@ -182,10 +182,10 @@ public sealed class ShadeParameterAdaptationPolicy :
     /// <param name="context">State of the completed generation.</param>
     /// <param name="buffers">Control-parameter workspace associated with this run.</param>
     /// <param name="feedback">Selection feedback for the processed targets.</param>
-    public void CompleteGeneration(
-        in DeGenerationAdaptationContext context,
-        DeParameterBuffers buffers,
-        ReadOnlySpan<DeSelectionFeedback> feedback)
+    public void CompleteGeneration( // Consumes selection feedback after a generation finishes.
+        in DeGenerationAdaptationContext context, // State of the completed generation.
+        DeParameterBuffers buffers, // Control-parameter workspace associated with this run.
+        ReadOnlySpan<DeSelectionFeedback> feedback) // Selection feedback for the processed targets.
     {
         ArgumentNullException.ThrowIfNull(buffers);
 

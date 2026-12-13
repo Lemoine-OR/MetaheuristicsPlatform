@@ -12,16 +12,16 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive;
 /// <param name="FunctionEvaluations">Number of objective evaluations recorded so far.</param>
 /// <param name="MaximumFunctionEvaluations">Objective-evaluation budget supplied to the schedule.</param>
 public readonly record struct LShadeIterationState(
-    int InitialPopulationSize,
-    int ActivePopulationSize,
-    int MinimumPopulationSize,
-    int Dimension,
-    int SuccessfulTrials,
-    int ArchiveCount,
-    int ArchiveLimit,
-    int MemoryPosition,
-    long FunctionEvaluations,
-    long MaximumFunctionEvaluations)
+    int InitialPopulationSize, // Population size at initialization.
+    int ActivePopulationSize, // Number of active candidates at the checkpoint.
+    int MinimumPopulationSize, // Lower population-size bound used by the schedule.
+    int Dimension, // Number of coordinates in the candidate representation.
+    int SuccessfulTrials, // Number of trials classified as successful.
+    int ArchiveCount, // Current number of entries retained in the archive.
+    int ArchiveLimit, // Configured limit on archive entries at the checkpoint.
+    int MemoryPosition, // Current index in the adaptation memory.
+    long FunctionEvaluations, // Number of objective evaluations recorded so far.
+    long MaximumFunctionEvaluations) // Objective-evaluation budget supplied to the schedule.
 {
     /// <summary>Fraction of the evaluation budget consumed, clamped to the unit interval.</summary>
     public double EvaluationProgress =>

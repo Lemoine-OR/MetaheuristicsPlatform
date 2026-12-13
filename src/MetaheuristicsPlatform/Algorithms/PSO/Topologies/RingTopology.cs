@@ -13,7 +13,7 @@ public sealed class RingTopology : IPsoTopology
     /// <param name="radius">Number of offsets considered in each direction around the ring.</param>
     /// <param name="includeSelf">Whether particles can appear in their own neighborhoods.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
-    public RingTopology(int radius = 1, bool includeSelf = true)
+    public RingTopology(int radius = 1, bool includeSelf = true) // Creates the communication topology with the supplied structure.
     { // Establish the initial state of RingTopology.
         if (radius <= 0)
         {
@@ -25,9 +25,9 @@ public sealed class RingTopology : IPsoTopology
     } // Complete RingTopology construction after its initialization steps.
 
     /// <summary>The number of neighbors reached in each direction along the ring.</summary>
-    public int Radius { get; }
+    public int Radius { get; } // The number of neighbors reached in each direction along the ring.
     /// <summary>Whether particles can appear in their own neighborhoods.</summary>
-    public bool IncludeSelf { get; }
+    public bool IncludeSelf { get; } // Whether particles can appear in their own neighborhoods.
 
     /// <summary>Gets scientific and structural topology metadata.</summary>
     public PsoTopologyDescriptor Descriptor { get; } = new()
@@ -45,11 +45,11 @@ public sealed class RingTopology : IPsoTopology
     };
 
     /// <summary>Constructs or rebuilds the topology for the supplied swarm state.</summary>
-    public NeighborhoodGraph CreateGraph(
+    public NeighborhoodGraph CreateGraph( // Constructs or rebuilds the topology for the supplied swarm state.
         PsoTopologyContext context,
         IRandomSource random)
     {
-        ArgumentNullException.ThrowIfNull(context);
+        ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         int n = context.SwarmSize;

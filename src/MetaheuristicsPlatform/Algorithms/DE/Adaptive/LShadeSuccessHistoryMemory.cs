@@ -22,9 +22,9 @@ public sealed class LShadeSuccessHistoryMemory
     /// <param name="capacity">Number of entries that the storage can hold.</param>
     /// <param name="initialValue">Value stored at initialization.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
-    public LShadeSuccessHistoryMemory(
-        int capacity,
-        double initialValue = 0.5)
+    public LShadeSuccessHistoryMemory( // Initializes the component with the supplied settings.
+        int capacity, // Number of entries that the storage can hold.
+        double initialValue = 0.5) // Value stored at initialization.
     { // Establish the initial state of LShadeSuccessHistoryMemory.
         if (capacity <= 0)
         {
@@ -63,10 +63,10 @@ public sealed class LShadeSuccessHistoryMemory
     } // Complete LShadeSuccessHistoryMemory construction after its initialization steps.
 
     /// <summary>Number of entries the storage can hold.</summary>
-    public int Capacity { get; }
+    public int Capacity { get; } // Number of entries the storage can hold.
 
     /// <summary>The circular memory slot selected for the next history update.</summary>
-    public int Position { get; private set; }
+    public int Position { get; private set; } // The circular memory slot selected for the next history update.
 
     /// <summary>Differential weights stored for the current targets.</summary>
     public ReadOnlySpan<double> DifferentialWeights =>
@@ -75,8 +75,8 @@ public sealed class LShadeSuccessHistoryMemory
     /// <summary>Reads the differential weight associated with a stored index.</summary>
     /// <param name="index">Index of the entry to read.</param>
     /// <returns>The differential weight associated with the index.</returns>
-    public double GetDifferentialWeight(
-        int index)
+    public double GetDifferentialWeight( // Reads the differential weight associated with a stored index.
+        int index) // Index of the entry to read.
     {
         ValidateIndex(index);
 
@@ -86,8 +86,8 @@ public sealed class LShadeSuccessHistoryMemory
     /// <summary>Checks whether a memory slot uses terminal crossover handling.</summary>
     /// <param name="index">Index of the entry to read.</param>
     /// <returns>Whether the slot is terminal.</returns>
-    public bool IsCrossoverTerminal(
-        int index)
+    public bool IsCrossoverTerminal( // Checks whether a memory slot uses terminal crossover handling.
+        int index) // Index of the entry to read.
     {
         ValidateIndex(index);
 
@@ -97,8 +97,8 @@ public sealed class LShadeSuccessHistoryMemory
     /// <summary>Reads the crossover probability associated with a stored index.</summary>
     /// <param name="index">Index of the entry to read.</param>
     /// <returns>The crossover probability associated with the index.</returns>
-    public double GetCrossoverProbability(
-        int index)
+    public double GetCrossoverProbability( // Reads the crossover probability associated with a stored index.
+        int index) // Index of the entry to read.
     {
         ValidateIndex(index);
 
@@ -108,7 +108,7 @@ public sealed class LShadeSuccessHistoryMemory
     }
 
     /// <summary>Marks the current crossover memory slot as terminal and advances the write position.</summary>
-    public void UpdateTerminalCrossover()
+    public void UpdateTerminalCrossover() // Marks the current crossover memory slot as terminal and advances the write position.
     {
         _terminalCrossover[Position] =
             true;
@@ -119,9 +119,9 @@ public sealed class LShadeSuccessHistoryMemory
     /// <summary>Stores the successful-parameter means in history and advances the write position.</summary>
     /// <param name="weightedLehmerMeanCr">The weighted Lehmer mean of successful crossover probabilities.</param>
     /// <param name="weightedLehmerMeanF">The weighted Lehmer mean of successful differential weights.</param>
-    public void Update(
-        double weightedLehmerMeanCr,
-        double weightedLehmerMeanF)
+    public void Update( // Stores the successful-parameter means in history and advances the write position.
+        double weightedLehmerMeanCr, // The weighted Lehmer mean of successful crossover probabilities.
+        double weightedLehmerMeanF) // The weighted Lehmer mean of successful differential weights.
     {
         if (_terminalCrossover[Position])
         {

@@ -26,16 +26,16 @@ public sealed class EvaluationPipeline<TCandidate, TSolution> :
     /// <param name="feedback">Operator used to project improvements into the candidate representation.</param>
     /// <param name="metricsSink">Optional receiver of evaluation measurements.</param>
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
-    public EvaluationPipeline(
-        ISolutionDecoder<TCandidate, TSolution> decoder,
-        ISolutionEvaluator<TSolution> evaluator,
-        EvaluationCharacteristics evaluationCharacteristics,
-        ISolutionRepair<TSolution>? repair = null,
-        ISolutionImprover<TSolution>? improver = null,
-        ImprovementFeedbackMode feedbackMode =
+    public EvaluationPipeline( // Initializes the component with the supplied settings.
+        ISolutionDecoder<TCandidate, TSolution> decoder, // Component that maps an encoded candidate to its problem solution.
+        ISolutionEvaluator<TSolution> evaluator, // Component that computes the problem objective.
+        EvaluationCharacteristics evaluationCharacteristics, // Scheduling and concurrency properties of the evaluation.
+        ISolutionRepair<TSolution>? repair = null, // Operator that repairs or reconstructs a candidate.
+        ISolutionImprover<TSolution>? improver = null, // Optional local improvement stage of the evaluation pipeline.
+        ImprovementFeedbackMode feedbackMode = // Controls whether an improved solution is written back to the candidate.
             ImprovementFeedbackMode.None,
-        ILamarckianFeedback<TCandidate, TSolution>? feedback = null,
-        IEvaluationPipelineMetricsSink? metricsSink = null)
+        ILamarckianFeedback<TCandidate, TSolution>? feedback = null, // Operator used to project improvements into the candidate representation.
+        IEvaluationPipelineMetricsSink? metricsSink = null) // Optional receiver of evaluation measurements.
     { // Establish the initial state of EvaluationPipeline.
         _decoder =
             decoder ??
@@ -73,7 +73,7 @@ public sealed class EvaluationPipeline<TCandidate, TSolution> :
     } // Complete EvaluationPipeline construction after its initialization steps.
 
     /// <summary>Gets whether and how the pipeline propagates improvements back to the search representation.</summary>
-    public ImprovementFeedbackMode FeedbackMode { get; }
+    public ImprovementFeedbackMode FeedbackMode { get; } // Gets whether and how the pipeline propagates improvements back to the search representation.
 
     /// <summary>Gets the concurrency capability, expected cost, and timing variability of candidate evaluation.</summary>
     /// <remarks>Declare parallel support only when concurrent evaluations against this problem instance are safe.</remarks>
@@ -88,8 +88,8 @@ public sealed class EvaluationPipeline<TCandidate, TSolution> :
     /// <param name="candidate">Search representation. The pipeline may update it when its feedback policy writes back an improvement.</param>
     /// <param name="cancellationToken">Token supplied to the evaluation stages.</param>
     /// <returns>The evaluated solution and objective together with the pipeline outcome.</returns>
-    public EvaluationPipelineResult<TSolution> Evaluate(
-        ref TCandidate candidate,
+    public EvaluationPipelineResult<TSolution> Evaluate( // Evaluates one candidate using the configured stages and feedback.
+        ref TCandidate candidate, // Search representation. The pipeline may update it when its feedback policy writes back an improvement.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {
         if (_metricsSink is null)

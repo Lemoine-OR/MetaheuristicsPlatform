@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.Neighborhood;
 public interface INeighborhoodSearchInitialSolutionGenerator<TSolution>
 {
     /// <summary>Creates one starting solution.</summary>
-    TSolution Create(IOptimizationProblem<TSolution> problem, IRandomSource random);
+    TSolution Create(IOptimizationProblem<TSolution> problem, IRandomSource random); // Creates one starting solution.
 }
 
 /// <summary>Delegate-backed initial solution generator.</summary>
@@ -18,7 +18,7 @@ public sealed class DelegateNeighborhoodSearchInitialSolutionGenerator<TSolution
     private readonly Func<IOptimizationProblem<TSolution>, IRandomSource, TSolution> _factory;
 
     /// <summary>Creates a delegate-backed generator.</summary>
-    public DelegateNeighborhoodSearchInitialSolutionGenerator(
+    public DelegateNeighborhoodSearchInitialSolutionGenerator( // Creates a delegate-backed generator.
         Func<IOptimizationProblem<TSolution>, IRandomSource, TSolution> factory)
     { // Establish the initial state of DelegateNeighborhoodSearchInitialSolutionGenerator.
         _factory = factory ?? throw new ArgumentNullException(nameof(factory));
@@ -30,13 +30,13 @@ public sealed class DelegateNeighborhoodSearchInitialSolutionGenerator<TSolution
 }
 
 /// <summary>Search policy used inside move-based local search.</summary>
-public enum LocalSearchSelectionPolicy
+public enum LocalSearchSelectionPolicy // Search policy used inside move-based local search.
 {
     /// <summary>Accept the first strict improving move in enumeration order.</summary>
-    FirstImprovement = 0,
+    FirstImprovement = 0, // Accept the first strict improving move in enumeration order.
 
     /// <summary>Scan the complete neighborhood and accept its best strict improvement.</summary>
-    BestImprovement = 1
+    BestImprovement = 1 // Scan the complete neighborhood and accept its best strict improvement.
 }
 
 /// <summary>
@@ -46,13 +46,13 @@ public enum LocalSearchSelectionPolicy
 public enum NeighborhoodAcceptanceKind
 {
     /// <summary>Accept a locally improved candidate only when it strictly improves the incumbent.</summary>
-    ImprovingOnly = 0,
+    ImprovingOnly = 0, // Accept a locally improved candidate only when it strictly improves the incumbent.
 
     /// <summary>Accept when the candidate improves or exactly ties the incumbent objective.</summary>
-    ImprovingOrEqual = 1,
+    ImprovingOrEqual = 1, // Accept when the candidate improves or exactly ties the incumbent objective.
 
     /// <summary>Accept every non-NaN candidate, allowing deliberate diversification.</summary>
-    Always = 2
+    Always = 2 // Accept every non-NaN candidate, allowing deliberate diversification.
 }
 
 /// <summary>
@@ -62,7 +62,7 @@ public enum NeighborhoodAcceptanceKind
 public interface ISolutionPerturbation<TSolution>
 {
     /// <summary>Perturbs an owned candidate solution in place.</summary>
-    void Perturb(
+    void Perturb( // Perturbs an owned candidate solution in place.
         ref TSolution solution,
         IOptimizationProblem<TSolution> problem,
         IRandomSource random);
@@ -80,7 +80,7 @@ public sealed class DelegateSolutionPerturbation<TSolution> : ISolutionPerturbat
     private readonly SolutionPerturbationDelegate<TSolution> _perturbation;
 
     /// <summary>Creates a delegate-backed perturbation.</summary>
-    public DelegateSolutionPerturbation(SolutionPerturbationDelegate<TSolution> perturbation)
+    public DelegateSolutionPerturbation(SolutionPerturbationDelegate<TSolution> perturbation) // Creates a delegate-backed perturbation.
     { // Establish the initial state of DelegateSolutionPerturbation.
         _perturbation = perturbation ?? throw new ArgumentNullException(nameof(perturbation));
     } // Complete DelegateSolutionPerturbation construction after its initialization steps.
@@ -94,10 +94,10 @@ public sealed class DelegateSolutionPerturbation<TSolution> : ISolutionPerturbat
 }
 
 /// <summary>Result returned by a reusable local-search procedure.</summary>
-public readonly struct LocalSearchProcedureResult
+public readonly struct LocalSearchProcedureResult // Result returned by a reusable local-search procedure.
 {
     /// <summary>Creates a local-search procedure result.</summary>
-    public LocalSearchProcedureResult(
+    public LocalSearchProcedureResult( // Creates a local-search procedure result.
         double fitness,
         long acceptedMoves,
         bool localOptimum,
@@ -110,16 +110,16 @@ public readonly struct LocalSearchProcedureResult
     } // Complete LocalSearchProcedureResult construction after its initialization steps.
 
     /// <summary>Objective value of the returned solution.</summary>
-    public double Fitness { get; }
+    public double Fitness { get; } // Objective value of the returned solution.
 
     /// <summary>Number of improving moves accepted during this invocation.</summary>
-    public long AcceptedMoves { get; }
+    public long AcceptedMoves { get; } // Number of improving moves accepted during this invocation.
 
     /// <summary>Whether the procedure proved that no strict improving move remains.</summary>
-    public bool IsLocalOptimum { get; }
+    public bool IsLocalOptimum { get; } // Whether the procedure proved that no strict improving move remains.
 
     /// <summary>Common stopping decision observed while improving the solution.</summary>
-    public StoppingDecision StoppingDecision { get; }
+    public StoppingDecision StoppingDecision { get; } // Common stopping decision observed while improving the solution.
 }
 
 /// <summary>

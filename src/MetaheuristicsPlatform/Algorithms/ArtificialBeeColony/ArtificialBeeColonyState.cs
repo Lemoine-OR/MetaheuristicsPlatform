@@ -1,18 +1,18 @@
 namespace MetaheuristicsPlatform.Algorithms.ArtificialBeeColony;
 
 /// <summary>Canonical ABC lifecycle phase.</summary>
-public enum ArtificialBeeColonyPhase
+public enum ArtificialBeeColonyPhase // Canonical ABC lifecycle phase.
 {
     /// <summary>Initializes the search state before the main search loop.</summary>
-    Initialization = 0,
+    Initialization = 0, // Initializes the search state before the main search loop.
     /// <summary>Explores neighbors of the food sources assigned to employed bees.</summary>
-    EmployedBees = 1,
+    EmployedBees = 1, // Explores neighbors of the food sources assigned to employed bees.
     /// <summary>Allocates trials to food sources chosen by onlookers.</summary>
-    OnlookerBees = 2,
+    OnlookerBees = 2, // Allocates trials to food sources chosen by onlookers.
     /// <summary>Replaces abandoned food sources during the scout phase.</summary>
-    Scout = 3,
+    Scout = 3, // Replaces abandoned food sources during the scout phase.
     /// <summary>Reports the state after the colony cycle finishes.</summary>
-    CompletedCycle = 4
+    CompletedCycle = 4 // Reports the state after the colony cycle finishes.
 }
 
 /// <summary>Observable state of the Artificial Bee Colony optimizer.</summary>

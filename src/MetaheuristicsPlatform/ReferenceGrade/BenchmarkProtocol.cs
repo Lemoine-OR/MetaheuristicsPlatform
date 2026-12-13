@@ -8,15 +8,15 @@ namespace MetaheuristicsPlatform.ReferenceGrade;
 /// <param name="MeasuredRuns">Number of runs designated for measurement.</param>
 /// <param name="PerRunTimeout">Time budget specified for each run.</param>
 public sealed record BenchmarkProtocol(
-    string ProtocolId,
-    string DatasetId,
-    IReadOnlyList<ulong> Seeds,
-    int WarmupRuns,
-    int MeasuredRuns,
-    TimeSpan PerRunTimeout)
+    string ProtocolId, // Identifier of the benchmarking protocol.
+    string DatasetId, // Identifier of the dataset used by the protocol.
+    IReadOnlyList<ulong> Seeds, // Sequence of random seeds specified by the protocol.
+    int WarmupRuns, // Number of warm-up runs before measurement.
+    int MeasuredRuns, // Number of runs designated for measurement.
+    TimeSpan PerRunTimeout) // Time budget specified for each run.
 {
     /// <summary>Checks that the benchmark protocol specifies a valid experimental design.</summary>
-    public void Validate()
+    public void Validate() // Checks that the benchmark protocol specifies a valid experimental design.
     { // Check the preconditions handled by Validate.
         if (string.IsNullOrWhiteSpace(ProtocolId) ||
             string.IsNullOrWhiteSpace(DatasetId))
@@ -42,12 +42,12 @@ public sealed record BenchmarkProtocol(
 /// <param name="Value">Numeric value recorded for the metric.</param>
 /// <param name="Unit">Unit in which the recorded metric is expressed.</param>
 public sealed record BenchmarkMetric(
-    string Name,
-    double Value,
-    string Unit)
+    string Name, // Name used to identify the entry.
+    double Value, // Numeric value recorded for the metric.
+    string Unit) // Unit in which the recorded metric is expressed.
 {
     /// <summary>Checks the benchmark metric definition for consistency.</summary>
-    public void Validate()
+    public void Validate() // Checks the benchmark metric definition for consistency.
     { // Check the preconditions handled by Validate.
         if (string.IsNullOrWhiteSpace(Name) ||
             string.IsNullOrWhiteSpace(Unit) ||
@@ -65,15 +65,15 @@ public sealed record BenchmarkMetric(
 /// <param name="Metrics">Metrics recorded for the benchmark outcome.</param>
 /// <param name="ReproducibilityFingerprint">Canonical fingerprint of the reproducibility manifest.</param>
 public sealed record BenchmarkResultEnvelope(
-    string ProtocolId,
-    string AlgorithmId,
-    string LibraryVersion,
-    ulong Seed,
-    IReadOnlyList<BenchmarkMetric> Metrics,
-    string ReproducibilityFingerprint)
+    string ProtocolId, // Identifier of the benchmarking protocol.
+    string AlgorithmId, // Stable identifier of the algorithm associated with the record.
+    string LibraryVersion, // Library version associated with the record.
+    ulong Seed, // Seed recorded for the optimization run.
+    IReadOnlyList<BenchmarkMetric> Metrics, // Metrics recorded for the benchmark outcome.
+    string ReproducibilityFingerprint) // Canonical fingerprint of the reproducibility manifest.
 {
     /// <summary>Checks the result envelope and its benchmark metadata for consistency.</summary>
-    public void Validate()
+    public void Validate() // Checks the result envelope and its benchmark metadata for consistency.
     { // Check the preconditions handled by Validate.
         if (string.IsNullOrWhiteSpace(ProtocolId) ||
             string.IsNullOrWhiteSpace(AlgorithmId) ||

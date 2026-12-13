@@ -1,11 +1,11 @@
 namespace MetaheuristicsPlatform.Algorithms.PSO.Social;
 
 /// <summary>Representative PSO influence-policy factory catalog.</summary>
-public static class PsoInfluenceCatalog
+public static class PsoInfluenceCatalog // Representative PSO influence-policy factory catalog.
 {
     /// <summary>Builds representative configurations for the available influence policies.</summary>
     /// <returns>The collection of default influence configurations.</returns>
-    public static IReadOnlyList<IPsoInfluencePolicy> CreateRepresentativeDefaults() =>
+    public static IReadOnlyList<IPsoInfluencePolicy> CreateRepresentativeDefaults() => // Builds representative configurations for the available influence policies.
         new IPsoInfluencePolicy[]
         {
             new CanonicalBestInfluencePolicy(

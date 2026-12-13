@@ -8,15 +8,15 @@ public sealed class MoeaddParameters : IMetaheuristicParameters
     /// <summary>Gets the configured generation limit.</summary>
     public int MaximumGenerations { get; init; } = 200; // Expose the generation budget independently of the stopping criterion.
     /// <summary>Number of divisions used to construct the reference directions.</summary>
-    public int ReferenceDivisions { get; init; } = 12;
+    public int ReferenceDivisions { get; init; } = 12; // Number of divisions used to construct the reference directions.
     /// <summary>Penalty weight used by penalty-based boundary intersection.</summary>
-    public double PbiTheta { get; init; } = 5.0;
+    public double PbiTheta { get; init; } = 5.0; // Penalty weight used by penalty-based boundary intersection.
     /// <summary>Gets the configured probability of attempting crossover.</summary>
     public double CrossoverProbability { get; init; } = 1.0; // Supply the probability used by the recombination decision.
     /// <summary>Gets the configured probability of attempting mutation.</summary>
     public double MutationProbability { get; init; } = -1.0; // Supply the probability used by the mutation decision.
     /// <summary>Distribution index controlling the spread of simulated-binary or polynomial variation.</summary>
-    public double DistributionIndex { get; init; } = 20.0;
+    public double DistributionIndex { get; init; } = 20.0; // Distribution index controlling the spread of simulated-binary or polynomial variation.
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.

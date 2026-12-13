@@ -14,7 +14,7 @@ $tests=Read-Utf8File "tests\\MetaheuristicsPlatform.Tests\\ImprovedHarmonySearch
 $page=Read-Utf8File "docs\\pages\\algorithms\\improved-harmony-search-differential-mutation-yong-liu-zhang-feng-2012.md"
 $science=$optimizer+$parameters+$page
 
-foreach($marker in @(
+foreach($marker in @( # Check each required content marker against the generated documentation.
     "improved-harmony-search-differential-mutation-yong-liu-zhang-feng-2012",
     "10.1155/2012/147950",
     "ImprovedHarmonySearchDifferentialMutationOptimizer",
@@ -26,7 +26,7 @@ foreach($marker in @(
         throw "IHSDE validation: scientific marker '$marker' is missing."
     }
 }
-foreach($marker in @(
+foreach($marker in @( # Check each required content marker against the generated documentation.
     "ScaleFactorRangeIsPointSixToOne",
     "MaximizationIsRejected",
     "FactoryCreatesScientificIdentity"
@@ -35,7 +35,7 @@ foreach($marker in @(
         throw "IHSDE validation: focused test '$marker' is missing."
     }
 }
-foreach($marker in @(
+foreach($marker in @( # Check each required content marker against the generated documentation.
     "## API example","### Problem formulation","### Update equations / iterations",
     "### Assumptions","### Convergence conditions","### Scientific references"
 )){

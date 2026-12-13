@@ -21,22 +21,22 @@ public readonly struct TabuSearchState
     /// <param name="worseningMoves">Number of selected moves classified as worsening.</param>
     /// <param name="activeTabuAttributes">Number of attributes currently restricted by tabu memory.</param>
     /// <param name="lastTabuTenure">Most recent tenure used to register a tabu restriction.</param>
-    public TabuSearchState(
-        double currentObjective,
-        double bestObjective,
-        long movesExamined,
-        long applicableMoves,
-        long candidateEvaluations,
-        long deltaEvaluations,
-        long fullEvaluations,
-        long tabuRejections,
-        long aspirationOverrides,
-        long selectedMoves,
-        long improvingMoves,
-        long equalMoves,
-        long worseningMoves,
-        int activeTabuAttributes,
-        int lastTabuTenure)
+    public TabuSearchState( // Initializes the component with the supplied settings.
+        double currentObjective, // Objective of the solution occupied at the checkpoint.
+        double bestObjective, // Best objective observed by the run at this checkpoint.
+        long movesExamined, // Number of neighborhood proposals examined.
+        long applicableMoves, // Number of proposals that were applicable.
+        long candidateEvaluations, // Number of evaluations attributed to candidate proposals.
+        long deltaEvaluations, // Number of candidate evaluations attributed to the delta path.
+        long fullEvaluations, // Number of candidate evaluations attributed to the full evaluation path.
+        long tabuRejections, // Number of proposals rejected by tabu memory.
+        long aspirationOverrides, // Number of tabu restrictions overridden by aspiration.
+        long selectedMoves, // Number of moves selected to advance the trajectory.
+        long improvingMoves, // Number of selected moves classified as improving.
+        long equalMoves, // Number of selected moves with equal objective.
+        long worseningMoves, // Number of selected moves classified as worsening.
+        int activeTabuAttributes, // Number of attributes currently restricted by tabu memory.
+        int lastTabuTenure) // Most recent tenure used to register a tabu restriction.
     { // Establish the initial state of TabuSearchState.
         CurrentObjective = currentObjective;
         BestObjective = bestObjective;
@@ -56,33 +56,33 @@ public readonly struct TabuSearchState
     } // Complete TabuSearchState construction after its initialization steps.
 
     /// <summary>Objective of the current search state.</summary>
-    public double CurrentObjective { get; }
+    public double CurrentObjective { get; } // Objective of the current search state.
     /// <summary>Best objective recorded at this checkpoint.</summary>
-    public double BestObjective { get; }
+    public double BestObjective { get; } // Best objective recorded at this checkpoint.
     /// <summary>Number of neighborhood moves examined.</summary>
-    public long MovesExamined { get; }
+    public long MovesExamined { get; } // Number of neighborhood moves examined.
     /// <summary>Number of examined moves that were applicable.</summary>
-    public long ApplicableMoves { get; }
+    public long ApplicableMoves { get; } // Number of examined moves that were applicable.
     /// <summary>Number of evaluations attributed to candidate proposals.</summary>
-    public long CandidateEvaluations { get; }
+    public long CandidateEvaluations { get; } // Number of evaluations attributed to candidate proposals.
     /// <summary>Number of evaluations attributed to the delta path.</summary>
-    public long DeltaEvaluations { get; }
+    public long DeltaEvaluations { get; } // Number of evaluations attributed to the delta path.
     /// <summary>Number of evaluations attributed to the full evaluation path.</summary>
-    public long FullEvaluations { get; }
+    public long FullEvaluations { get; } // Number of evaluations attributed to the full evaluation path.
     /// <summary>Number of proposals rejected by the tabu rule.</summary>
-    public long TabuRejections { get; }
+    public long TabuRejections { get; } // Number of proposals rejected by the tabu rule.
     /// <summary>Number of tabu restrictions overridden by aspiration.</summary>
-    public long AspirationOverrides { get; }
+    public long AspirationOverrides { get; } // Number of tabu restrictions overridden by aspiration.
     /// <summary>Number of moves selected to advance the search.</summary>
-    public long SelectedMoves { get; }
+    public long SelectedMoves { get; } // Number of moves selected to advance the search.
     /// <summary>The number of accepted moves that improved the incumbent objective.</summary>
-    public long ImprovingMoves { get; }
+    public long ImprovingMoves { get; } // The number of accepted moves that improved the incumbent objective.
     /// <summary>The number of accepted moves at the same objective as the incumbent.</summary>
-    public long EqualMoves { get; }
+    public long EqualMoves { get; } // The number of accepted moves at the same objective as the incumbent.
     /// <summary>The number of accepted moves that worsened the incumbent objective.</summary>
-    public long WorseningMoves { get; }
+    public long WorseningMoves { get; } // The number of accepted moves that worsened the incumbent objective.
     /// <summary>Number of attributes currently restricted by tabu memory.</summary>
-    public int ActiveTabuAttributes { get; }
+    public int ActiveTabuAttributes { get; } // Number of attributes currently restricted by tabu memory.
     /// <summary>The tenure recorded for the most recent tabu registration.</summary>
-    public int LastTabuTenure { get; }
+    public int LastTabuTenure { get; } // The tenure recorded for the most recent tabu registration.
 }

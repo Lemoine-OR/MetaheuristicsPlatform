@@ -13,7 +13,7 @@ public sealed class GuidedLocalSearchParameters : IMetaheuristicParameters
     public double PenaltyWeight { get; init; } = 1.0;
 
     /// <summary>Maximum number of canonical feature-penalty updates.</summary>
-    public int MaximumPenaltyUpdates { get; init; } = 100;
+    public int MaximumPenaltyUpdates { get; init; } = 100; // Maximum number of canonical feature-penalty updates.
 
     /// <summary>
     /// Safety cap on accepted augmented-objective moves between two penalty updates.

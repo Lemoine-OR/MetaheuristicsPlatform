@@ -18,10 +18,10 @@ public sealed class ClusteredTopology : IPsoTopology
     /// <param name="gatewaysPerAdjacentPair">Number of gateways requested between adjacent clusters.</param>
     /// <param name="includeSelf">Whether particles can appear in their own neighborhoods.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
-    public ClusteredTopology(
-        int clusterCount,
-        int gatewaysPerAdjacentPair = 1,
-        bool includeSelf = true)
+    public ClusteredTopology( // Creates the communication topology with the supplied structure.
+        int clusterCount, // Number of clusters used to organize the topology.
+        int gatewaysPerAdjacentPair = 1, // Number of gateways requested between adjacent clusters.
+        bool includeSelf = true) // Whether particles can appear in their own neighborhoods.
     { // Establish the initial state of ClusteredTopology.
         if (clusterCount <= 0)
         {
@@ -39,11 +39,11 @@ public sealed class ClusteredTopology : IPsoTopology
     } // Complete ClusteredTopology construction after its initialization steps.
 
     /// <summary>The number of groups into which particles are partitioned.</summary>
-    public int ClusterCount { get; }
+    public int ClusterCount { get; } // The number of groups into which particles are partitioned.
     /// <summary>The number of gateway connections configured between neighboring clusters.</summary>
-    public int GatewaysPerAdjacentPair { get; }
+    public int GatewaysPerAdjacentPair { get; } // The number of gateway connections configured between neighboring clusters.
     /// <summary>Whether particles can appear in their own neighborhoods.</summary>
-    public bool IncludeSelf { get; }
+    public bool IncludeSelf { get; } // Whether particles can appear in their own neighborhoods.
 
     /// <summary>Gets scientific and structural topology metadata.</summary>
     public PsoTopologyDescriptor Descriptor { get; } = new()
@@ -58,11 +58,11 @@ public sealed class ClusteredTopology : IPsoTopology
     };
 
     /// <summary>Constructs or rebuilds the topology for the supplied swarm state.</summary>
-    public NeighborhoodGraph CreateGraph(
+    public NeighborhoodGraph CreateGraph( // Constructs or rebuilds the topology for the supplied swarm state.
         PsoTopologyContext context,
         IRandomSource random)
     {
-        ArgumentNullException.ThrowIfNull(context);
+        ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         if (ClusterCount > context.SwarmSize)

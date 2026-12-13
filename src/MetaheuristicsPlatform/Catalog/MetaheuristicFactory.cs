@@ -523,10 +523,10 @@ public static class MetaheuristicFactory
     /// <param name="id">Stable identifier to look up.</param>
     /// <param name="factory">The function invoked to create an algorithm instance.</param>
     /// <param name="replace">Whether an existing factory registration may be replaced.</param>
-    public static void Register<TAlgorithm>(
-        string id,
-        Func<TAlgorithm> factory,
-        bool replace = false)
+    public static void Register<TAlgorithm>( // Associates an algorithm identifier with a factory and honors the replacement flag.
+        string id, // Stable identifier to look up.
+        Func<TAlgorithm> factory, // The function invoked to create an algorithm instance.
+        bool replace = false) // Whether an existing factory registration may be replaced.
         where TAlgorithm : class
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(id);
@@ -558,8 +558,8 @@ public static class MetaheuristicFactory
     /// <typeparam name="TAlgorithm">The type produced by the registered factory.</typeparam>
     /// <param name="id">Stable identifier to look up.</param>
     /// <returns>The instance produced by the registered factory.</returns>
-    public static TAlgorithm Create<TAlgorithm>(
-        string id)
+    public static TAlgorithm Create<TAlgorithm>( // Instantiates the optimizer associated with the catalog identifier.
+        string id) // Stable identifier to look up.
         where TAlgorithm : class
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(id);

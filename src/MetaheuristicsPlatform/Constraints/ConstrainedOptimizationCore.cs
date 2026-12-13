@@ -8,35 +8,35 @@ namespace MetaheuristicsPlatform.Constraints;
 /// <summary>Evaluates the scalar objective of a constrained continuous candidate.</summary>
 /// <param name="solution">Solution passed to the operation.</param>
 /// <returns>The scalar objective of the candidate.</returns>
-public delegate double ContinuousConstrainedObjective(ReadOnlySpan<double> solution);
+public delegate double ContinuousConstrainedObjective(ReadOnlySpan<double> solution); // Evaluates the scalar objective of a constrained continuous candidate.
 /// <summary>Writes constraint values for a continuous candidate.</summary>
 /// <param name="solution">Solution passed to the operation.</param>
 /// <param name="inequalities">Caller-owned buffer receiving inequality constraint values.</param>
 /// <param name="equalities">Caller-owned buffer receiving equality constraint values.</param>
-public delegate void ContinuousConstraintEvaluator(ReadOnlySpan<double> solution, Span<double> inequalities, Span<double> equalities);
+public delegate void ContinuousConstraintEvaluator(ReadOnlySpan<double> solution, Span<double> inequalities, Span<double> equalities); // Writes constraint values for a continuous candidate.
 
 /// <summary>Provides the bounded domain, objective, and constraint evaluation contract for continuous constrained search.</summary>
-public interface IContinuousConstrainedOptimizationProblem
+public interface IContinuousConstrainedOptimizationProblem // Provides the bounded domain, objective, and constraint evaluation contract for continuous constrained search.
 {
     /// <summary>Domain and coordinate dimensions of the problem.</summary>
-    IBoundedContinuousSearchSpace SearchSpace { get; }
+    IBoundedContinuousSearchSpace SearchSpace { get; } // Domain and coordinate dimensions of the problem.
     /// <summary>Direction in which objective values are compared.</summary>
-    OptimizationSense Sense { get; }
+    OptimizationSense Sense { get; } // Direction in which objective values are compared.
     /// <summary>Number of inequality constraint values supplied by the problem.</summary>
-    int InequalityCount { get; }
+    int InequalityCount { get; } // Number of inequality constraint values supplied by the problem.
     /// <summary>Number of equality constraint values supplied by the problem.</summary>
-    int EqualityCount { get; }
+    int EqualityCount { get; } // Number of equality constraint values supplied by the problem.
     /// <summary>Tolerance used to decide equality-constraint feasibility.</summary>
-    double EqualityTolerance { get; }
+    double EqualityTolerance { get; } // Tolerance used to decide equality-constraint feasibility.
     /// <summary>Evaluates the objective for one candidate solution.</summary>
     /// <param name="solution">Solution passed to the operation.</param>
     /// <returns>The objective value of the candidate.</returns>
-    double EvaluateObjective(ReadOnlySpan<double> solution);
+    double EvaluateObjective(ReadOnlySpan<double> solution); // Evaluates the objective for one candidate solution.
     /// <summary>Evaluates constraint values for a candidate into caller-supplied buffers.</summary>
     /// <param name="solution">Solution passed to the operation.</param>
     /// <param name="inequalities">Caller-owned buffer receiving inequality constraint values.</param>
     /// <param name="equalities">Caller-owned buffer receiving equality constraint values.</param>
-    void EvaluateConstraints(ReadOnlySpan<double> solution, Span<double> inequalities, Span<double> equalities);
+    void EvaluateConstraints(ReadOnlySpan<double> solution, Span<double> inequalities, Span<double> equalities); // Evaluates constraint values for a candidate into caller-supplied buffers.
 }
 
 /// <summary>Wraps continuous objective and constraint callbacks in the platform&apos;s constrained problem contract.</summary>
@@ -55,17 +55,17 @@ public sealed class ContinuousConstrainedOptimizationProblem : IContinuousConstr
     /// <param name="equalityTolerance">Tolerance used to decide equality-constraint feasibility.</param>
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
-    public ContinuousConstrainedOptimizationProblem(
-        IBoundedContinuousSearchSpace searchSpace,
-        OptimizationSense sense,
-        int inequalityCount,
-        int equalityCount,
-        ContinuousConstrainedObjective objective,
-        ContinuousConstraintEvaluator constraints,
-        double equalityTolerance = 1e-6)
+    public ContinuousConstrainedOptimizationProblem( // Initializes the component with the supplied settings.
+        IBoundedContinuousSearchSpace searchSpace, // Bounds and dimensionality of the continuous decision space.
+        OptimizationSense sense, // Direction in which objective values are compared.
+        int inequalityCount, // Number of inequality constraint values supplied by the problem.
+        int equalityCount, // Number of equality constraint values supplied by the problem.
+        ContinuousConstrainedObjective objective, // Callback that evaluates the scalar objective.
+        ContinuousConstraintEvaluator constraints, // Callback that writes inequality and equality values.
+        double equalityTolerance = 1e-6) // Tolerance used to decide equality-constraint feasibility.
     { // Establish the initial state of ContinuousConstrainedOptimizationProblem.
         ArgumentNullException.ThrowIfNull(searchSpace);
-        ArgumentNullException.ThrowIfNull(objective);
+        ArgumentNullException.ThrowIfNull(objective); // Require the delegate that evaluates candidate quality.
         ArgumentNullException.ThrowIfNull(constraints);
         if (inequalityCount < 0) throw new ArgumentOutOfRangeException(nameof(inequalityCount));
         if (equalityCount < 0) throw new ArgumentOutOfRangeException(nameof(equalityCount));
@@ -81,20 +81,20 @@ public sealed class ContinuousConstrainedOptimizationProblem : IContinuousConstr
     } // Complete ContinuousConstrainedOptimizationProblem construction after its initialization steps.
 
     /// <summary>Domain and coordinate dimensions of the problem.</summary>
-    public IBoundedContinuousSearchSpace SearchSpace { get; }
+    public IBoundedContinuousSearchSpace SearchSpace { get; } // Domain and coordinate dimensions of the problem.
     /// <summary>Direction in which objective values are compared.</summary>
-    public OptimizationSense Sense { get; }
+    public OptimizationSense Sense { get; } // Direction in which objective values are compared.
     /// <summary>Number of inequality constraint values supplied by the problem.</summary>
-    public int InequalityCount { get; }
+    public int InequalityCount { get; } // Number of inequality constraint values supplied by the problem.
     /// <summary>Number of equality constraint values supplied by the problem.</summary>
-    public int EqualityCount { get; }
+    public int EqualityCount { get; } // Number of equality constraint values supplied by the problem.
     /// <summary>Tolerance used to decide equality-constraint feasibility.</summary>
-    public double EqualityTolerance { get; }
+    public double EqualityTolerance { get; } // Tolerance used to decide equality-constraint feasibility.
 
     /// <summary>Evaluates the objective for one candidate solution.</summary>
     /// <param name="solution">Solution passed to the operation.</param>
     /// <returns>The objective value of the candidate.</returns>
-    public double EvaluateObjective(ReadOnlySpan<double> solution)
+    public double EvaluateObjective(ReadOnlySpan<double> solution) // Evaluates the objective for one candidate solution.
     {
         RequireDimension(solution);
         double value = _objective(solution);
@@ -106,7 +106,7 @@ public sealed class ContinuousConstrainedOptimizationProblem : IContinuousConstr
     /// <param name="solution">Solution passed to the operation.</param>
     /// <param name="inequalities">Caller-owned buffer receiving inequality constraint values.</param>
     /// <param name="equalities">Caller-owned buffer receiving equality constraint values.</param>
-    public void EvaluateConstraints(ReadOnlySpan<double> solution, Span<double> inequalities, Span<double> equalities)
+    public void EvaluateConstraints(ReadOnlySpan<double> solution, Span<double> inequalities, Span<double> equalities) // Evaluates constraint values for a candidate into caller-supplied buffers.
     {
         RequireDimension(solution);
         if (inequalities.Length != InequalityCount || equalities.Length != EqualityCount)
@@ -123,14 +123,14 @@ public sealed class ContinuousConstrainedOptimizationProblem : IContinuousConstr
 }
 
 /// <summary>Stores evaluated constraints and the resulting feasibility information.</summary>
-public sealed class ConstraintEvaluation
+public sealed class ConstraintEvaluation // Stores evaluated constraints and the resulting feasibility information.
 {
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="inequalities">Values recorded for the inequality constraints.</param>
     /// <param name="equalities">Values recorded for the equality constraints.</param>
     /// <param name="equalityTolerance">Tolerance used to decide equality-constraint feasibility.</param>
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
-    public ConstraintEvaluation(double[] inequalities, double[] equalities, double equalityTolerance)
+    public ConstraintEvaluation(double[] inequalities, double[] equalities, double equalityTolerance) // Initializes the component with the supplied settings.
     { // Establish the initial state of ConstraintEvaluation.
         ArgumentNullException.ThrowIfNull(inequalities);
         ArgumentNullException.ThrowIfNull(equalities);
@@ -144,18 +144,18 @@ public sealed class ConstraintEvaluation
         IsFeasible = total <= 0.0;
     } // Complete ConstraintEvaluation construction after its initialization steps.
     /// <summary>The residuals for inequality constraints.</summary>
-    public double[] Inequalities { get; }
+    public double[] Inequalities { get; } // The residuals for inequality constraints.
     /// <summary>The residuals for equality constraints.</summary>
-    public double[] Equalities { get; }
+    public double[] Equalities { get; } // The residuals for equality constraints.
     /// <summary>Tolerance used to decide equality-constraint feasibility.</summary>
-    public double EqualityTolerance { get; }
+    public double EqualityTolerance { get; } // Tolerance used to decide equality-constraint feasibility.
     /// <summary>Aggregate magnitude of the constraint violations.</summary>
-    public double TotalViolation { get; }
+    public double TotalViolation { get; } // Aggregate magnitude of the constraint violations.
     /// <summary>Whether the evaluated constraints meet the feasibility criteria.</summary>
-    public bool IsFeasible { get; }
+    public bool IsFeasible { get; } // Whether the evaluated constraints meet the feasibility criteria.
     /// <summary>Projects the constraint residuals into their violation components.</summary>
     /// <returns>The vector of constraint violations.</returns>
-    public double[] ViolationVector()
+    public double[] ViolationVector() // Projects the constraint residuals into their violation components.
     {
         double[] values = new double[Inequalities.Length + Equalities.Length];
         for (int i = 0; i < Inequalities.Length; i++) values[i] = Math.Max(0.0, Inequalities[i]);
@@ -165,29 +165,29 @@ public sealed class ConstraintEvaluation
 }
 
 /// <summary>Pairs a continuous candidate with its objective and constraint evaluation.</summary>
-public sealed class ConstrainedPoint
+public sealed class ConstrainedPoint // Pairs a continuous candidate with its objective and constraint evaluation.
 {
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="solution">Solution represented by this entry.</param>
     /// <param name="objective">Objective value associated with the solution.</param>
     /// <param name="constraints">Constraint evaluator or constraint values associated with the candidate.</param>
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
-    public ConstrainedPoint(double[] solution, double objective, ConstraintEvaluation constraints)
+    public ConstrainedPoint(double[] solution, double objective, ConstraintEvaluation constraints) // Initializes the component with the supplied settings.
     { // Establish the initial state of ConstrainedPoint.
         ArgumentNullException.ThrowIfNull(solution);
         ArgumentNullException.ThrowIfNull(constraints);
         Solution = (double[])solution.Clone(); Objective = objective; Constraints = constraints;
     } // Complete ConstrainedPoint construction after its initialization steps.
     /// <summary>Solution represented by this entry.</summary>
-    public double[] Solution { get; }
+    public double[] Solution { get; } // Solution represented by this entry.
     /// <summary>Objective value associated with this entry.</summary>
-    public double Objective { get; }
+    public double Objective { get; } // Objective value associated with this entry.
     /// <summary>The evaluated constraint information associated with the point.</summary>
-    public ConstraintEvaluation Constraints { get; }
+    public ConstraintEvaluation Constraints { get; } // The evaluated constraint information associated with the point.
 }
 
 /// <summary>Stores the selected point and accounting data from a constrained optimization run.</summary>
-public sealed class ConstrainedOptimizationResult
+public sealed class ConstrainedOptimizationResult // Stores the selected point and accounting data from a constrained optimization run.
 {
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="best">Best point recorded for the optimization run.</param>
@@ -195,18 +195,18 @@ public sealed class ConstrainedOptimizationResult
     /// <param name="iterations">Number of completed iterations recorded by the run.</param>
     /// <param name="seed">Random seed recorded for the run.</param>
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
-    public ConstrainedOptimizationResult(ConstrainedPoint best, int evaluations, int iterations, ulong seed)
+    public ConstrainedOptimizationResult(ConstrainedPoint best, int evaluations, int iterations, ulong seed) // Initializes the component with the supplied settings.
     { // Establish the initial state of ConstrainedOptimizationResult.
         ArgumentNullException.ThrowIfNull(best); Best = best; Evaluations = evaluations; Iterations = iterations; Seed = seed;
     } // Complete ConstrainedOptimizationResult construction after its initialization steps.
     /// <summary>Best point recorded for the run.</summary>
-    public ConstrainedPoint Best { get; }
+    public ConstrainedPoint Best { get; } // Best point recorded for the run.
     /// <summary>Number of objective evaluations recorded by the run.</summary>
-    public int Evaluations { get; }
+    public int Evaluations { get; } // Number of objective evaluations recorded by the run.
     /// <summary>Number of iterations recorded by the run.</summary>
-    public int Iterations { get; }
+    public int Iterations { get; } // Number of iterations recorded by the run.
     /// <summary>Random seed recorded for the run.</summary>
-    public ulong Seed { get; }
+    public ulong Seed { get; } // Random seed recorded for the run.
 }
 
 /// <summary>Defines an optimizer that runs against a constrained continuous problem.</summary>
@@ -219,7 +219,7 @@ public interface IConstrainedOptimizer<in TParameters> where TParameters : IMeta
     /// <param name="options">Optional common run settings, including the seed where applicable.</param>
     /// <param name="cancellationToken">Token used to observe cancellation during the run.</param>
     /// <returns>The result, including the outcome recorded by the implementation.</returns>
-    ConstrainedOptimizationResult Optimize(IContinuousConstrainedOptimizationProblem problem, TParameters parameters, OptimizationOptions? options = null, CancellationToken cancellationToken = default);
+    ConstrainedOptimizationResult Optimize(IContinuousConstrainedOptimizationProblem problem, TParameters parameters, OptimizationOptions? options = null, CancellationToken cancellationToken = default); // Runs the optimizer for the supplied problem or domain.
 }
 
 internal sealed class ConstrainedCandidate

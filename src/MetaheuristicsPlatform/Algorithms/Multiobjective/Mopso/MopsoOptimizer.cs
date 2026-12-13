@@ -28,9 +28,9 @@ public sealed class MopsoOptimizer : IMultiobjectiveOptimizer<MopsoParameters>
     /// <param name="options">Optional run-wide settings, including the seed where applicable.</param>
     /// <param name="cancellationToken">Token the optimizer can observe when cancellation is requested.</param>
     /// <returns>The recorded optimization outcome.</returns>
-    public MultiobjectiveOptimizationResult Optimize(
-        IContinuousMultiobjectiveOptimizationProblem problem,
-        MopsoParameters parameters,
+    public MultiobjectiveOptimizationResult Optimize( // Runs this optimizer for the supplied problem and algorithm configuration.
+        IContinuousMultiobjectiveOptimizationProblem problem, // Problem that supplies the objective and any domain-specific constraints.
+        MopsoParameters parameters, // Algorithm-specific configuration for this run.
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {
@@ -106,7 +106,7 @@ public sealed class MopsoOptimizer : IMultiobjectiveOptimizer<MopsoParameters>
     {
         ReadOnlySpan<double> lower = space.LowerBounds;
         ReadOnlySpan<double> upper = space.UpperBounds;
-        for (int coordinate = 0; coordinate < position.Length; coordinate++)
+        for (int coordinate = 0; coordinate < position.Length; coordinate++) // Visit each element of position in index order.
         {
             if (position[coordinate] < lower[coordinate])
             {

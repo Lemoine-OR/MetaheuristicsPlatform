@@ -1,14 +1,14 @@
 namespace MetaheuristicsPlatform.Algorithms.HarmonySearch;
 
 /// <summary>Identifies the algorithm phase reported by a search checkpoint.</summary>
-public enum HarmonySearchPhase
+public enum HarmonySearchPhase // Identifies the algorithm phase reported by a search checkpoint.
 {
     /// <summary>Initializes the search state before the main search loop.</summary>
-    Initialization = 0,
+    Initialization = 0, // Initializes the search state before the main search loop.
     /// <summary>Constructs a candidate harmony.</summary>
-    Improvisation = 1,
+    Improvisation = 1, // Constructs a candidate harmony.
     /// <summary>Reports the state after one harmony has been improvised.</summary>
-    CompletedImprovisation = 2
+    CompletedImprovisation = 2 // Reports the state after one harmony has been improvised.
 }
 
 /// <summary>Captures observables reported at an algorithm checkpoint.</summary>
@@ -23,13 +23,13 @@ public enum HarmonySearchPhase
 /// <param name="MemoryBestFitness">Best fitness in harmony memory, when available.</param>
 /// <param name="MemoryWorstFitness">Worst fitness in harmony memory, when available.</param>
 public readonly record struct HarmonySearchState(
-    int Iteration,
-    HarmonySearchPhase Phase,
-    int HarmonyMemorySize,
-    int TotalImprovisations,
-    bool ReplacedWorstHarmony,
-    double HarmonyMemoryConsiderationRate,
-    double PitchAdjustmentRate,
-    double PitchAdjustmentBandwidth,
-    double? MemoryBestFitness,
-    double? MemoryWorstFitness);
+    int Iteration, // Iteration index recorded at the checkpoint.
+    HarmonySearchPhase Phase, // Algorithm phase represented by the checkpoint.
+    int HarmonyMemorySize, // Number of harmonies represented by the memory.
+    int TotalImprovisations, // Number of harmony improvisations recorded so far.
+    bool ReplacedWorstHarmony, // Whether the new harmony replaced the worst memory entry.
+    double HarmonyMemoryConsiderationRate, // Memory consideration rate reported for the current search state.
+    double PitchAdjustmentRate, // Pitch-adjustment rate reported for the current search state.
+    double PitchAdjustmentBandwidth, // Pitch-adjustment bandwidth reported for the current search state.
+    double? MemoryBestFitness, // Best fitness in harmony memory, when available.
+    double? MemoryWorstFitness); // Worst fitness in harmony memory, when available.

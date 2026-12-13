@@ -109,7 +109,7 @@ public sealed class ExploratoryHarmonySearchTests
     private static double Sphere(ReadOnlySpan<double> x)
     {
         double sum = 0.0;
-        for (int i = 0; i < x.Length; i++)
+        for (int i = 0; i < x.Length; i++) // Visit each element of x in index order.
         {
             sum += x[i] * x[i];
         }

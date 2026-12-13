@@ -12,9 +12,9 @@ public sealed class GeometricSimulatedAnnealingLargeNeighborhoodAcceptancePolicy
     /// <param name="initialTemperature">Temperature used when the acceptance policy starts.</param>
     /// <param name="coolingRate">Factor used when the policy reduces temperature.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
-    public GeometricSimulatedAnnealingLargeNeighborhoodAcceptancePolicy(
-        double initialTemperature,
-        double coolingRate)
+    public GeometricSimulatedAnnealingLargeNeighborhoodAcceptancePolicy( // Creates the policy with the supplied configuration.
+        double initialTemperature, // Temperature used when the acceptance policy starts.
+        double coolingRate) // Factor used when the policy reduces temperature.
     { // Establish the initial state of GeometricSimulatedAnnealingLargeNeighborhoodAcceptancePolicy.
         if (!double.IsFinite(initialTemperature) || initialTemperature <= 0.0)
             throw new ArgumentOutOfRangeException(nameof(initialTemperature));
@@ -26,14 +26,14 @@ public sealed class GeometricSimulatedAnnealingLargeNeighborhoodAcceptancePolicy
     } // Complete GeometricSimulatedAnnealingLargeNeighborhoodAcceptancePolicy construction after its initialization steps.
 
     /// <summary>The temperature before applying geometric decay.</summary>
-    public double InitialTemperature { get; }
+    public double InitialTemperature { get; } // The temperature before applying geometric decay.
     /// <summary>The multiplier applied for each cooling step.</summary>
-    public double CoolingRate { get; }
+    public double CoolingRate { get; } // The multiplier applied for each cooling step.
 
     /// <summary>Applies geometric cooling to the initial temperature.</summary>
     /// <param name="iteration">Search iteration at which this operation is invoked.</param>
     /// <returns>The temperature for the specified iteration.</returns>
-    public double GetTemperature(int iteration)
+    public double GetTemperature(int iteration) // Applies geometric cooling to the initial temperature.
     {
         if (iteration <= 0)
             throw new ArgumentOutOfRangeException(nameof(iteration));
@@ -45,9 +45,9 @@ public sealed class GeometricSimulatedAnnealingLargeNeighborhoodAcceptancePolicy
     /// <param name="context">Search state used by this operation.</param>
     /// <param name="random">Run-owned random source available to the operation.</param>
     /// <returns>True when the policy accepts the transition.</returns>
-    public bool ShouldAccept(
-        in LargeNeighborhoodAcceptanceContext context,
-        IRandomSource random)
+    public bool ShouldAccept( // Decides whether to retain the proposed transition.
+        in LargeNeighborhoodAcceptanceContext context, // Search state used by this operation.
+        IRandomSource random) // Run-owned random source available to the operation.
     {
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 

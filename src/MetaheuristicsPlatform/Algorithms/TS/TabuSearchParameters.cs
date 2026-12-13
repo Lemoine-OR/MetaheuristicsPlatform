@@ -3,21 +3,21 @@ using MetaheuristicsPlatform.Parameters; // Share common constraints for optimiz
 namespace MetaheuristicsPlatform.Algorithms.TS;
 
 /// <summary>Selects how tabu tenure is determined when using a built-in policy.</summary>
-public enum TabuTenurePolicyKind
+public enum TabuTenurePolicyKind // Selects how tabu tenure is determined when using a built-in policy.
 {
     /// <summary>Uses a constant tenure for tabu registrations.</summary>
-    Fixed = 0,
+    Fixed = 0, // Uses a constant tenure for tabu registrations.
     /// <summary>Samples the tenure from a uniform range.</summary>
-    UniformRandom = 1
+    UniformRandom = 1 // Samples the tenure from a uniform range.
 }
 
 /// <summary>Selects the default rule for overriding tabu restrictions.</summary>
-public enum TabuAspirationCriterionKind
+public enum TabuAspirationCriterionKind // Selects the default rule for overriding tabu restrictions.
 {
     /// <summary>Allows a tabu proposal to override its restriction when it improves the best recorded objective.</summary>
-    BestSoFar = 0,
+    BestSoFar = 0, // Allows a tabu proposal to override its restriction when it improves the best recorded objective.
     /// <summary>Applies tabu restrictions without an aspiration override.</summary>
-    None = 1
+    None = 1 // Applies tabu restrictions without an aspiration override.
 }
 
 /// <summary>
@@ -32,28 +32,28 @@ public sealed class TabuSearchParameters : IMetaheuristicParameters
 
     /// <summary>Gets the configured fixed tabu tenure for the search.</summary>
     /// <remarks>The property initializer supplies <c>7</c>.</remarks>
-    public int FixedTabuTenure { get; init; } = 7;
+    public int FixedTabuTenure { get; init; } = 7; // Gets the configured fixed tabu tenure for the search.
 
     /// <summary>Gets the configured random tenure minimum for the search.</summary>
     /// <remarks>The property initializer supplies <c>5</c>.</remarks>
-    public int RandomTenureMinimum { get; init; } = 5;
+    public int RandomTenureMinimum { get; init; } = 5; // Gets the configured random tenure minimum for the search.
 
     /// <summary>Gets the configured random tenure maximum for the search.</summary>
     /// <remarks>The property initializer supplies <c>10</c>.</remarks>
-    public int RandomTenureMaximum { get; init; } = 10;
+    public int RandomTenureMaximum { get; init; } = 10; // Gets the configured random tenure maximum for the search.
 
     /// <summary>An optional override for the standard tabu tenure policy.</summary>
-    public ITabuTenurePolicy? CustomTenurePolicy { get; init; }
+    public ITabuTenurePolicy? CustomTenurePolicy { get; init; } // An optional override for the standard tabu tenure policy.
 
     /// <summary>Selects the default aspiration policy when a custom one is absent.</summary>
     public TabuAspirationCriterionKind AspirationCriterionKind { get; init; } =
         TabuAspirationCriterionKind.BestSoFar;
 
     /// <summary>Optional aspiration policy supplied by the caller.</summary>
-    public ITabuAspirationCriterion? CustomAspirationCriterion { get; init; }
+    public ITabuAspirationCriterion? CustomAspirationCriterion { get; init; } // Optional aspiration policy supplied by the caller.
 
     /// <summary>Initial storage capacity requested for the search memory.</summary>
-    public int MemoryInitialCapacity { get; init; } = 128;
+    public int MemoryInitialCapacity { get; init; } = 128; // Initial storage capacity requested for the search memory.
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
@@ -92,7 +92,7 @@ public sealed class TabuSearchParameters : IMetaheuristicParameters
 
     /// <summary>Resolves the policy used to determine how long a tabu registration lasts.</summary>
     /// <returns>The tenure policy for the search.</returns>
-    public ITabuTenurePolicy CreateTenurePolicy() =>
+    public ITabuTenurePolicy CreateTenurePolicy() => // Resolves the policy used to determine how long a tabu registration lasts.
         CustomTenurePolicy ??
         (TenurePolicyKind switch
         {
@@ -107,7 +107,7 @@ public sealed class TabuSearchParameters : IMetaheuristicParameters
 
     /// <summary>Resolves the condition under which a tabu move can be admitted.</summary>
     /// <returns>The aspiration criterion for the search.</returns>
-    public ITabuAspirationCriterion CreateAspirationCriterion() =>
+    public ITabuAspirationCriterion CreateAspirationCriterion() => // Resolves the condition under which a tabu move can be admitted.
         CustomAspirationCriterion ??
         (AspirationCriterionKind switch
         {

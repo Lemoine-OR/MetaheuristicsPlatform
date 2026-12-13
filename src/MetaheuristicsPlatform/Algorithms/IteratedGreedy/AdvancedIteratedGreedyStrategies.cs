@@ -24,8 +24,8 @@ public interface IIteratedGreedyDestructionSizePolicy
     /// <summary>Selects the number of components to remove at the current search step.</summary>
     /// <param name="context">Search state used by this operation.</param>
     /// <returns>The number of components selected for destruction.</returns>
-    int SelectDestructionSize(
-        in IteratedGreedyDestructionSizeContext context);
+    int SelectDestructionSize( // Selects the number of components to remove at the current search step.
+        in IteratedGreedyDestructionSizeContext context); // Search state used by this operation.
 }
 
 /// <summary>
@@ -35,7 +35,7 @@ public sealed class FixedIteratedGreedyDestructionSizePolicy :
     IIteratedGreedyDestructionSizePolicy
 {
     /// <summary>Shared instance exposed by the component.</summary>
-    public static FixedIteratedGreedyDestructionSizePolicy Instance { get; } = new();
+    public static FixedIteratedGreedyDestructionSizePolicy Instance { get; } = new(); // Shared instance exposed by the component.
 
     private FixedIteratedGreedyDestructionSizePolicy()
     { // Establish the initial state of FixedIteratedGreedyDestructionSizePolicy.
@@ -44,8 +44,8 @@ public sealed class FixedIteratedGreedyDestructionSizePolicy :
     /// <summary>Selects the number of components to remove at the current search step.</summary>
     /// <param name="context">Search state used by this operation.</param>
     /// <returns>The number of components selected for destruction.</returns>
-    public int SelectDestructionSize(
-        in IteratedGreedyDestructionSizeContext context)
+    public int SelectDestructionSize( // Selects the number of components to remove at the current search step.
+        in IteratedGreedyDestructionSizeContext context) // Search state used by this operation.
     {
         if (context.BaseDestructionSize <= 0)
             throw new InvalidOperationException("The base destruction size must be positive.");
@@ -68,11 +68,11 @@ public sealed class StagnationEscalatingIteratedGreedyDestructionSizePolicy :
     /// <param name="stagnationWindow">Number of non-improving steps considered by the stagnation policy.</param>
     /// <param name="increment">Configured amount by which the destruction size increases.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
-    public StagnationEscalatingIteratedGreedyDestructionSizePolicy(
-        int minimumDestructionSize,
-        int maximumDestructionSize,
-        int stagnationWindow,
-        int increment = 1)
+    public StagnationEscalatingIteratedGreedyDestructionSizePolicy( // Creates the policy with the supplied configuration.
+        int minimumDestructionSize, // Lower bound on the number of components selected for destruction.
+        int maximumDestructionSize, // Upper bound on the number of components selected for destruction.
+        int stagnationWindow, // Number of non-improving steps considered by the stagnation policy.
+        int increment = 1) // Configured amount by which the destruction size increases.
     { // Establish the initial state of StagnationEscalatingIteratedGreedyDestructionSizePolicy.
         if (minimumDestructionSize <= 0)
             throw new ArgumentOutOfRangeException(nameof(minimumDestructionSize));
@@ -93,19 +93,19 @@ public sealed class StagnationEscalatingIteratedGreedyDestructionSizePolicy :
     } // Complete StagnationEscalatingIteratedGreedyDestructionSizePolicy construction after its initialization steps.
 
     /// <summary>Lower bound on the number of components selected for destruction.</summary>
-    public int MinimumDestructionSize { get; }
+    public int MinimumDestructionSize { get; } // Lower bound on the number of components selected for destruction.
     /// <summary>Upper bound on the number of components selected for destruction.</summary>
-    public int MaximumDestructionSize { get; }
+    public int MaximumDestructionSize { get; } // Upper bound on the number of components selected for destruction.
     /// <summary>Number of non-improving steps considered by the stagnation rule.</summary>
-    public int StagnationWindow { get; }
+    public int StagnationWindow { get; } // Number of non-improving steps considered by the stagnation rule.
     /// <summary>The amount added to the destruction size during escalation.</summary>
-    public int Increment { get; }
+    public int Increment { get; } // The amount added to the destruction size during escalation.
 
     /// <summary>Selects the number of components to remove at the current search step.</summary>
     /// <param name="context">Search state used by this operation.</param>
     /// <returns>The number of components selected for destruction.</returns>
-    public int SelectDestructionSize(
-        in IteratedGreedyDestructionSizeContext context)
+    public int SelectDestructionSize( // Selects the number of components to remove at the current search step.
+        in IteratedGreedyDestructionSizeContext context) // Search state used by this operation.
     {
         if (context.ConsecutiveNonImprovingIterations < 0)
             throw new ArgumentOutOfRangeException(
@@ -135,11 +135,11 @@ public sealed class StagnationEscalatingIteratedGreedyDestructionSizePolicy :
 /// <param name="random">Run-owned random source available to the operation.</param>
 /// <param name="cancellationToken">Token the operation may observe for cancellation.</param>
 public delegate void IteratedGreedyPartialSolutionImprovementDelegate<TSolution,TRemoved>(
-    ref TSolution partialSolution,
-    in TRemoved removedComponents,
-    IOptimizationProblem<TSolution> problem,
-    IRandomSource random,
-    CancellationToken cancellationToken);
+    ref TSolution partialSolution, // The candidate modified during destruction, improvement, or reconstruction.
+    in TRemoved removedComponents, // The removed information available to the reconstruction phase.
+    IOptimizationProblem<TSolution> problem, // Problem supplying the objective and any domain-specific constraints.
+    IRandomSource random, // Run-owned random source available to the operation.
+    CancellationToken cancellationToken); // Token the operation may observe for cancellation.
 
 /// <summary>
 /// Optional advanced hook executed after destruction and before reconstruction.
@@ -156,12 +156,12 @@ public interface IIteratedGreedyPartialSolutionImprovement<TSolution,TRemoved>
     /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
     /// <param name="random">Run-owned random source available to the operation.</param>
     /// <param name="cancellationToken">Token the operation may observe for cancellation.</param>
-    void Improve(
-        ref TSolution partialSolution,
-        in TRemoved removedComponents,
-        IOptimizationProblem<TSolution> problem,
-        IRandomSource random,
-        CancellationToken cancellationToken);
+    void Improve( // Improves a partial solution before reconstruction.
+        ref TSolution partialSolution, // Partial solution passed to the operation.
+        in TRemoved removedComponents, // Components removed during the preceding destruction.
+        IOptimizationProblem<TSolution> problem, // Problem supplying the objective and any domain-specific constraints.
+        IRandomSource random, // Run-owned random source available to the operation.
+        CancellationToken cancellationToken); // Token the operation may observe for cancellation.
 }
 
 /// <summary>Delegate-backed partial-solution improvement hook.</summary>
@@ -173,8 +173,8 @@ public sealed class DelegateIteratedGreedyPartialSolutionImprovement<TSolution,T
     /// <summary>Creates an adapter around a caller-supplied callback.</summary>
     /// <param name="improvement">Improvement method or callback applied to the candidate.</param>
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
-    public DelegateIteratedGreedyPartialSolutionImprovement(
-        IteratedGreedyPartialSolutionImprovementDelegate<TSolution,TRemoved> improvement)
+    public DelegateIteratedGreedyPartialSolutionImprovement( // Creates an adapter around a caller-supplied callback.
+        IteratedGreedyPartialSolutionImprovementDelegate<TSolution,TRemoved> improvement) // Improvement method or callback applied to the candidate.
     { // Establish the initial state of DelegateIteratedGreedyPartialSolutionImprovement.
         _improvement =
             improvement ??
@@ -187,12 +187,12 @@ public sealed class DelegateIteratedGreedyPartialSolutionImprovement<TSolution,T
     /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
     /// <param name="random">Run-owned random source available to the operation.</param>
     /// <param name="cancellationToken">Token the operation may observe for cancellation.</param>
-    public void Improve(
-        ref TSolution partialSolution,
-        in TRemoved removedComponents,
-        IOptimizationProblem<TSolution> problem,
-        IRandomSource random,
-        CancellationToken cancellationToken) =>
+    public void Improve( // Improves a partial solution before reconstruction.
+        ref TSolution partialSolution, // Partial solution passed to the operation.
+        in TRemoved removedComponents, // Components removed during the preceding destruction.
+        IOptimizationProblem<TSolution> problem, // Problem supplying the objective and any domain-specific constraints.
+        IRandomSource random, // Run-owned random source available to the operation.
+        CancellationToken cancellationToken) => // Token the operation may observe for cancellation.
         _improvement(
             ref partialSolution,
             in removedComponents,

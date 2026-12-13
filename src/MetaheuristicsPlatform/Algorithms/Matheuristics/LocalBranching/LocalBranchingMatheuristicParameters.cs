@@ -9,9 +9,9 @@ public sealed class LocalBranchingMatheuristicParameters : IMetaheuristicParamet
     public int MaximumIterations { get; init; } = 8; // Expose the iteration budget used by the search loop.
     /// <summary>Gets the configured hamming radius for the search.</summary>
     /// <remarks>The property initializer supplies <c>2</c>.</remarks>
-    public int HammingRadius { get; init; } = 2;
+    public int HammingRadius { get; init; } = 2; // Gets the configured hamming radius for the search.
     /// <summary>Configured node limit for the delegated subproblem solve.</summary>
-    public int NodeLimit { get; init; } = 1000;
+    public int NodeLimit { get; init; } = 1000; // Configured node limit for the delegated subproblem solve.
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.

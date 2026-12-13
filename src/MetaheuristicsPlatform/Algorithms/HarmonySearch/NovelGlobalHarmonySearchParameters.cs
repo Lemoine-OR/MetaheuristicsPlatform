@@ -10,10 +10,10 @@ public sealed class NovelGlobalHarmonySearchParameters :
     IMetaheuristicParameters
 {
     /// <summary>Gets Harmony Memory Size (HMS).</summary>
-    public int HarmonyMemorySize { get; init; } = 5;
+    public int HarmonyMemorySize { get; init; } = 5; // Gets Harmony Memory Size (HMS).
 
     /// <summary>Gets the maximum number of completed improvisations (NI).</summary>
-    public int MaximumImprovisations { get; init; } = 1000;
+    public int MaximumImprovisations { get; init; } = 1000; // Gets the maximum number of completed improvisations (NI).
 
     /// <summary>
     /// Gets the coordinate-wise genetic mutation probability p_m.

@@ -14,16 +14,16 @@ public sealed class JoinesHouckPenaltyGaParameters : IMetaheuristicParameters
     /// <summary>Gets the configured probability of attempting mutation.</summary>
     public double MutationProbability { get; init; } = -1.0; // Supply the probability used by the mutation decision.
     /// <summary>Distribution index controlling the spread of simulated-binary or polynomial variation.</summary>
-    public double DistributionIndex { get; init; } = 20.0;
+    public double DistributionIndex { get; init; } = 20.0; // Distribution index controlling the spread of simulated-binary or polynomial variation.
     /// <summary>Gets the configured penalty constant for the search.</summary>
     /// <remarks>The property initializer supplies <c>0.5</c>.</remarks>
-    public double PenaltyConstant { get; init; } = 0.5;
+    public double PenaltyConstant { get; init; } = 0.5; // Gets the configured penalty constant for the search.
     /// <summary>Gets the configured alpha for the search.</summary>
     /// <remarks>The property initializer supplies <c>2.0</c>.</remarks>
-    public double Alpha { get; init; } = 2.0;
+    public double Alpha { get; init; } = 2.0; // Gets the configured alpha for the search.
     /// <summary>Gets the configured beta for the search.</summary>
     /// <remarks>The property initializer supplies <c>2.0</c>.</remarks>
-    public double Beta { get; init; } = 2.0;
+    public double Beta { get; init; } = 2.0; // Gets the configured beta for the search.
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.

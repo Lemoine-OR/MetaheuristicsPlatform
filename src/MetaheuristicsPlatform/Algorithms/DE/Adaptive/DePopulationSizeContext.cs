@@ -7,8 +7,8 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive;
 /// <param name="FunctionEvaluations">Number of objective evaluations recorded so far.</param>
 /// <param name="MaximumFunctionEvaluations">Objective-evaluation budget supplied to the schedule.</param>
 public readonly record struct DePopulationSizeContext(
-    int InitialPopulationSize,
-    int CurrentPopulationSize,
-    int MinimumPopulationSize,
-    long FunctionEvaluations,
-    long MaximumFunctionEvaluations);
+    int InitialPopulationSize, // Population size at initialization.
+    int CurrentPopulationSize, // Population size at the current schedule checkpoint.
+    int MinimumPopulationSize, // Lower population-size bound used by the schedule.
+    long FunctionEvaluations, // Number of objective evaluations recorded so far.
+    long MaximumFunctionEvaluations); // Objective-evaluation budget supplied to the schedule.

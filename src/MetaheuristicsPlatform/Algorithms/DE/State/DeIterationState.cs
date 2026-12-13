@@ -7,11 +7,11 @@ namespace MetaheuristicsPlatform.Algorithms.DE.State;
 /// <param name="CrossoverStrategy">Crossover strategy recorded for this iteration.</param>
 /// <param name="AcceptedTrials">Number of differential evolution trials accepted by selection.</param>
 public readonly record struct DeIterationState(
-    int PopulationSize,
-    int Dimension,
-    DeMutationStrategy MutationStrategy,
-    DeCrossoverStrategy CrossoverStrategy,
-    int AcceptedTrials)
+    int PopulationSize, // Number of candidates recorded in the population.
+    int Dimension, // Number of coordinates in the candidate representation.
+    DeMutationStrategy MutationStrategy, // Mutation strategy recorded for this iteration.
+    DeCrossoverStrategy CrossoverStrategy, // Crossover strategy recorded for this iteration.
+    int AcceptedTrials) // Number of differential evolution trials accepted by selection.
 {
     /// <summary>Fraction of trials accepted in the recorded population, or zero when it is empty.</summary>
     public double AcceptanceRatio =>

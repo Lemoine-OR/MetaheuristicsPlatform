@@ -28,11 +28,11 @@ public sealed class AntColonySystemOptimizer<
     /// <param name="depositPolicy">Policy that computes pheromone deposits.</param>
     /// <param name="pheromoneKeyComparer">Optional equality comparer for pheromone keys.</param>
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
-    public AntColonySystemOptimizer(
-        IAntColonyConstructionModel<
+    public AntColonySystemOptimizer( // Creates the optimizer with the components it will use to execute a run.
+        IAntColonyConstructionModel< // Problem-specific model used to construct candidate solutions.
             TSolution,TComponent,TPheromoneKey,TEnumerator> constructionModel,
-        IAntSystemDepositPolicy<TSolution> depositPolicy,
-        IEqualityComparer<TPheromoneKey>? pheromoneKeyComparer = null)
+        IAntSystemDepositPolicy<TSolution> depositPolicy, // Policy that computes pheromone deposits.
+        IEqualityComparer<TPheromoneKey>? pheromoneKeyComparer = null) // Optional equality comparer for pheromone keys.
     { // Establish the initial state of AntColonySystemOptimizer.
         _construction =
             new AntSystemConstructionEngine<
@@ -86,12 +86,12 @@ public sealed class AntColonySystemOptimizer<
     /// <param name="cancellationToken">Token the run can observe when cancellation is requested.</param>
     /// <returns>The optimization result, including the best solution tracked by the run.</returns>
     public OptimizationResult<TSolution> Optimize( // Start the platform lifecycle with the problem and policies chosen by the caller.
-        IOptimizationProblem<TSolution> problem,
-        AntColonySystemParameters parameters,
-        ISolutionCloner<TSolution> solutionCloner,
+        IOptimizationProblem<TSolution> problem, // Problem that supplies the objective and its optimization direction.
+        AntColonySystemParameters parameters, // Algorithm-specific configuration for this run.
+        ISolutionCloner<TSolution> solutionCloner, // Cloner used to capture independent solution snapshots.
         IStoppingCriterion stoppingCriterion, // Receive the policy that decides when to stop at a checkpoint.
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
-        IOptimizationCallback<TSolution>? callback = null,
+        IOptimizationCallback<TSolution>? callback = null, // Optional observer of the optimization lifecycle.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.

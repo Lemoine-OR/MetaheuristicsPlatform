@@ -7,14 +7,14 @@ $ErrorActionPreference = "Stop" # Stop the script when a command reports an erro
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
 function Read-Utf8([string]$Relative) { # Resolve an input relative to the configured root and read it as UTF-8.
-    $path = Join-Path $Root $Relative
+    $path = Join-Path $Root $Relative # Resolve the requested file against the supplied repository root.
 
-    if (-not (Test-Path -LiteralPath $path)) {
+    if (-not (Test-Path -LiteralPath $path)) { # Report a missing input before attempting to open it.
         throw "GRASP validation: missing '$Relative'."
     }
 
     return [System.IO.File]::ReadAllText( # Return the complete decoded text to the caller.
-        $path,
+        $path, # Supply the already resolved file path to the read operation.
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 }
 
@@ -22,7 +22,7 @@ function Require-Contains(
     [string]$Relative,
     [string[]]$Markers) {
 
-    $text = Read-Utf8 $Relative
+    $text = Read-Utf8 $Relative # Read the requested source with explicit UTF-8 decoding.
 
     foreach ($marker in $Markers) {
         if (-not $text.Contains($marker)) {
@@ -31,7 +31,7 @@ function Require-Contains(
     }
 }
 
-$version =
+$version = # Read the repository version associated with the documentation.
     (Read-Utf8 "version.json") |
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
@@ -124,7 +124,7 @@ Require-Contains `
         "grasp_feo_resende_1995"
     )
 
-$catalog =
+$catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     (Read-Utf8 "docs\grasp-catalog.json") |
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 

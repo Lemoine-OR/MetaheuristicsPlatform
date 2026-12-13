@@ -72,7 +72,7 @@ public sealed class BoundedContinuousSearchSpace : IBoundedContinuousSearchSpace
     } // Complete BoundedContinuousSearchSpace construction after its initialization steps.
 
     /// <summary>Creates a search space using the same bounds in every dimension.</summary>
-    public static BoundedContinuousSearchSpace Uniform(
+    public static BoundedContinuousSearchSpace Uniform( // Creates a search space using the same bounds in every dimension.
         int dimension,
         double lowerBound,
         double upperBound)
@@ -105,7 +105,7 @@ public sealed class BoundedContinuousSearchSpace : IBoundedContinuousSearchSpace
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
         ValidateDimension(destination.Length, nameof(destination));
 
-        for (int i = 0; i < _lowerBounds.Length; i++)
+        for (int i = 0; i < _lowerBounds.Length; i++) // Visit each element of _lowerBounds in index order.
         {
             double lower = _lowerBounds[i];
             double upper = _upperBounds[i];
@@ -121,7 +121,7 @@ public sealed class BoundedContinuousSearchSpace : IBoundedContinuousSearchSpace
             return false;
         }
 
-        for (int i = 0; i < _lowerBounds.Length; i++)
+        for (int i = 0; i < _lowerBounds.Length; i++) // Visit each element of _lowerBounds in index order.
         {
             double value = position[i];
             if (double.IsNaN(value) ||
@@ -140,7 +140,7 @@ public sealed class BoundedContinuousSearchSpace : IBoundedContinuousSearchSpace
     {
         ValidateDimension(position.Length, nameof(position));
 
-        for (int i = 0; i < _lowerBounds.Length; i++)
+        for (int i = 0; i < _lowerBounds.Length; i++) // Visit each element of _lowerBounds in index order.
         {
             double value = position[i];
 

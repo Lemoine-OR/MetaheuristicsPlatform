@@ -13,5 +13,5 @@ public interface IOptimizationCallback<TSolution>
     OptimizationCallbackEvents Events => OptimizationCallbackEvents.All;
 
     /// <summary>Processes one optimization lifecycle event.</summary>
-    void OnEvent(in OptimizationEvent<TSolution> optimizationEvent);
+    void OnEvent(in OptimizationEvent<TSolution> optimizationEvent); // Processes one optimization lifecycle event.
 }

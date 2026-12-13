@@ -1,14 +1,14 @@
 namespace MetaheuristicsPlatform.Algorithms.TA;
 
 /// <summary>Built-in monotone Threshold Accepting threshold schedules.</summary>
-public enum ThresholdAcceptingScheduleKind
+public enum ThresholdAcceptingScheduleKind // Built-in monotone Threshold Accepting threshold schedules.
 {
     /// <summary>Updates the threshold using a linear schedule.</summary>
-    Linear = 0,
+    Linear = 0, // Updates the threshold using a linear schedule.
     /// <summary>Updates the threshold using a geometric schedule.</summary>
-    Geometric = 1,
+    Geometric = 1, // Updates the threshold using a geometric schedule.
     /// <summary>Uses a caller-supplied sequence of thresholds.</summary>
-    Explicit = 2
+    Explicit = 2 // Uses a caller-supplied sequence of thresholds.
 }
 
 /// <summary>Context supplied when a threshold level is completed.</summary>
@@ -20,13 +20,13 @@ public readonly record struct ThresholdAcceptingScheduleContext(
     double CurrentThreshold);
 
 /// <summary>Produces the threshold for the next trajectory level.</summary>
-public interface IThresholdAcceptingSchedule
+public interface IThresholdAcceptingSchedule // Produces the threshold for the next trajectory level.
 {
     /// <summary>Proposes the acceptance threshold for the next search stage.</summary>
     /// <param name="context">Search state used by this operation.</param>
     /// <returns>The proposed acceptance threshold.</returns>
-    double GetNextThreshold(
-        in ThresholdAcceptingScheduleContext context);
+    double GetNextThreshold( // Proposes the acceptance threshold for the next search stage.
+        in ThresholdAcceptingScheduleContext context); // Search state used by this operation.
 }
 
 /// <summary>
@@ -38,8 +38,8 @@ public sealed class LinearThresholdSchedule :
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="decrement">Amount subtracted at each threshold update.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
-    public LinearThresholdSchedule(
-        double decrement)
+    public LinearThresholdSchedule( // Initializes the component with the supplied settings.
+        double decrement) // Amount subtracted at each threshold update.
     { // Establish the initial state of LinearThresholdSchedule.
         if (!double.IsFinite(decrement) ||
             decrement <= 0.0)
@@ -53,13 +53,13 @@ public sealed class LinearThresholdSchedule :
     } // Complete LinearThresholdSchedule construction after its initialization steps.
 
     /// <summary>The amount subtracted from the acceptance threshold per cooling step.</summary>
-    public double Decrement { get; }
+    public double Decrement { get; } // The amount subtracted from the acceptance threshold per cooling step.
 
     /// <summary>Proposes the acceptance threshold for the next search stage.</summary>
     /// <param name="context">Search state used by this operation.</param>
     /// <returns>The proposed acceptance threshold.</returns>
-    public double GetNextThreshold(
-        in ThresholdAcceptingScheduleContext context) =>
+    public double GetNextThreshold( // Proposes the acceptance threshold for the next search stage.
+        in ThresholdAcceptingScheduleContext context) => // Search state used by this operation.
         Math.Max(
             0.0,
             context.CurrentThreshold -
@@ -75,8 +75,8 @@ public sealed class GeometricThresholdSchedule :
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="alpha">Coefficient supplied to the policy&apos;s update rule.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
-    public GeometricThresholdSchedule(
-        double alpha)
+    public GeometricThresholdSchedule( // Initializes the component with the supplied settings.
+        double alpha) // Coefficient supplied to the policy's update rule.
     { // Establish the initial state of GeometricThresholdSchedule.
         if (!double.IsFinite(alpha) ||
             alpha <= 0.0 ||
@@ -91,13 +91,13 @@ public sealed class GeometricThresholdSchedule :
     } // Complete GeometricThresholdSchedule construction after its initialization steps.
 
     /// <summary>The factor that multiplies the threshold at each cooling step.</summary>
-    public double Alpha { get; }
+    public double Alpha { get; } // The factor that multiplies the threshold at each cooling step.
 
     /// <summary>Proposes the acceptance threshold for the next search stage.</summary>
     /// <param name="context">Search state used by this operation.</param>
     /// <returns>The proposed acceptance threshold.</returns>
-    public double GetNextThreshold(
-        in ThresholdAcceptingScheduleContext context) =>
+    public double GetNextThreshold( // Proposes the acceptance threshold for the next search stage.
+        in ThresholdAcceptingScheduleContext context) => // Search state used by this operation.
         context.CurrentThreshold *
         Alpha;
 }
@@ -119,8 +119,8 @@ public sealed class ExplicitThresholdSchedule :
     /// <param name="thresholds">Sequence of threshold values supplied by the caller.</param>
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
-    public ExplicitThresholdSchedule(
-        IEnumerable<double> thresholds)
+    public ExplicitThresholdSchedule( // Initializes the component with the supplied settings.
+        IEnumerable<double> thresholds) // Sequence of threshold values supplied by the caller.
     { // Establish the initial state of ExplicitThresholdSchedule.
         ArgumentNullException.ThrowIfNull(thresholds);
 
@@ -167,8 +167,8 @@ public sealed class ExplicitThresholdSchedule :
     /// <summary>Proposes the acceptance threshold for the next search stage.</summary>
     /// <param name="context">Search state used by this operation.</param>
     /// <returns>The proposed acceptance threshold.</returns>
-    public double GetNextThreshold(
-        in ThresholdAcceptingScheduleContext context)
+    public double GetNextThreshold( // Proposes the acceptance threshold for the next search stage.
+        in ThresholdAcceptingScheduleContext context) // Search state used by this operation.
     {
         long zeroBased =
             Math.Max(

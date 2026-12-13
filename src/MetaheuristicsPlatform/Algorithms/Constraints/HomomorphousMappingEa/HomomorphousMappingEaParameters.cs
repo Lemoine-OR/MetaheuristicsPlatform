@@ -14,11 +14,11 @@ public sealed class HomomorphousMappingEaParameters : IMetaheuristicParameters
     /// <summary>Gets the configured probability of attempting mutation.</summary>
     public double MutationProbability { get; init; } = -1.0; // Supply the probability used by the mutation decision.
     /// <summary>Distribution index controlling the spread of simulated-binary or polynomial variation.</summary>
-    public double DistributionIndex { get; init; } = 20.0;
+    public double DistributionIndex { get; init; } = 20.0; // Distribution index controlling the spread of simulated-binary or polynomial variation.
     /// <summary>Limit on attempts to generate reference points.</summary>
-    public int MaximumReferenceAttempts { get; init; } = 5000;
+    public int MaximumReferenceAttempts { get; init; } = 5000; // Limit on attempts to generate reference points.
     /// <summary>Number of steps configured for the bisection procedure.</summary>
-    public int BisectionSteps { get; init; } = 30;
+    public int BisectionSteps { get; init; } = 30; // Number of steps configured for the bisection procedure.
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.

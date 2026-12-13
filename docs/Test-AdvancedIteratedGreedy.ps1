@@ -7,18 +7,18 @@ $ErrorActionPreference = "Stop" # Stop the script when a command reports an erro
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
 function Read-Utf8([string]$Relative) { # Resolve an input relative to the configured root and read it as UTF-8.
-    $path = Join-Path $Root $Relative
+    $path = Join-Path $Root $Relative # Resolve the requested file against the supplied repository root.
     if(-not (Test-Path -LiteralPath $path)) {
         throw "Advanced Iterated Greedy validation: missing '$Relative'."
     }
 
     return [System.IO.File]::ReadAllText( # Return the complete decoded text to the caller.
-        $path,
+        $path, # Supply the already resolved file path to the read operation.
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 }
 
 function Require-Contains([string]$Relative,[string[]]$Markers) {
-    $text = Read-Utf8 $Relative
+    $text = Read-Utf8 $Relative # Read the requested source with explicit UTF-8 decoding.
     foreach($marker in $Markers) {
         if(-not $text.Contains($marker)) {
             throw "Advanced Iterated Greedy validation: '$Relative' is missing '$marker'."
@@ -26,7 +26,7 @@ function Require-Contains([string]$Relative,[string[]]$Markers) {
     }
 }
 
-$version =
+$version = # Read the repository version associated with the documentation.
     (Read-Utf8 "version.json") |
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
@@ -68,7 +68,7 @@ Require-Contains `
 $references =
     Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\IteratedGreedy\IteratedGreedyReferences.cs"
 
-foreach($marker in @(
+foreach($marker in @( # Check each required content marker against the generated documentation.
     "Kuo-Ching Ying; Shih-Wei Lin; Chen-Yang Cheng; Cheng-Ding He",
     "Xue-Lei Jing; Quan-Ke Pan; Liang Gao; Yu-Long Wang",
     "Yuan-Zhen Li; Quan-Ke Pan; Jun-Qing Li; Liang Gao; Mehmet Fatih Tasgetiren",
@@ -93,7 +93,7 @@ if($references.Contains("Reviewed advanced Iterated Greedy lineage") -or
     throw "Advanced Iterated Greedy validation: placeholder bibliographic authors remain."
 }
 
-$catalog =
+$catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     (Read-Utf8 "docs\advanced-iterated-greedy-catalog.json") |
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
@@ -144,7 +144,7 @@ Require-Contains `
         "advanced-iterated-greedy-catalog.json",
         "advanced-iterated-greedy-strategies.html",
         "formulaMode",
-        "formula-note",
+        "formula-note", # Require the documented markup used for prose attached to a formula.
         "mathjax@3.2.2/es5/tex-chtml.js",
         "headingMarker",
         "sectionMarker",

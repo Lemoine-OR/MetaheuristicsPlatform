@@ -29,30 +29,30 @@ public readonly struct ReactiveTabuSearchState
     /// <param name="diversificationMoves">Number of diversification moves requested or recorded in the associated state.</param>
     /// <param name="diversificationMovesRemaining">Number of diversification moves still scheduled.</param>
     /// <param name="iterationsSinceBestImprovement">Number of steps elapsed since the last best-so-far improvement.</param>
-    public ReactiveTabuSearchState(
-        double currentObjective,
-        double bestObjective,
-        long movesExamined,
-        long applicableMoves,
-        long candidateEvaluations,
-        long deltaEvaluations,
-        long fullEvaluations,
-        long tabuRejections,
-        long aspirationOverrides,
-        long selectedMoves,
-        int activeTabuAttributes,
-        int currentTabuTenure,
-        int trackedConfigurations,
-        long repeatedConfigurations,
-        long lastCycleLength,
-        double movingAverageCycleLength,
-        long tenureChanges,
-        int frequencyTrackedAttributes,
-        long intensificationRestarts,
-        long diversificationPhases,
-        long diversificationMoves,
-        int diversificationMovesRemaining,
-        long iterationsSinceBestImprovement)
+    public ReactiveTabuSearchState( // Initializes the component with the supplied settings.
+        double currentObjective, // Objective of the solution occupied at the checkpoint.
+        double bestObjective, // Best objective observed by the run at this checkpoint.
+        long movesExamined, // Number of neighborhood proposals examined.
+        long applicableMoves, // Number of proposals that were applicable.
+        long candidateEvaluations, // Number of evaluations attributed to candidate proposals.
+        long deltaEvaluations, // Number of candidate evaluations attributed to the delta path.
+        long fullEvaluations, // Number of candidate evaluations attributed to the full evaluation path.
+        long tabuRejections, // Number of proposals rejected by tabu memory.
+        long aspirationOverrides, // Number of tabu restrictions overridden by aspiration.
+        long selectedMoves, // Number of moves selected to advance the trajectory.
+        int activeTabuAttributes, // Number of attributes currently restricted by tabu memory.
+        int currentTabuTenure, // Tenure currently used to register moves as tabu.
+        int trackedConfigurations, // Number of configurations tracked by the repetition memory.
+        long repeatedConfigurations, // Number of repeated configurations observed.
+        long lastCycleLength, // Most recent length reported for a repetition cycle.
+        double movingAverageCycleLength, // Moving estimate of the length of repetition cycles.
+        long tenureChanges, // Number of changes recorded for tabu tenure.
+        int frequencyTrackedAttributes, // Number of attributes retained by frequency memory.
+        long intensificationRestarts, // Number of restarts attributed to intensification.
+        long diversificationPhases, // Number of diversification phases recorded.
+        long diversificationMoves, // Number of diversification moves requested or recorded in the associated state.
+        int diversificationMovesRemaining, // Number of diversification moves still scheduled.
+        long iterationsSinceBestImprovement) // Number of steps elapsed since the last best-so-far improvement.
     { // Establish the initial state of ReactiveTabuSearchState.
         CurrentObjective = currentObjective;
         BestObjective = bestObjective;
@@ -80,49 +80,49 @@ public readonly struct ReactiveTabuSearchState
     } // Complete ReactiveTabuSearchState construction after its initialization steps.
 
     /// <summary>Objective of the current search state.</summary>
-    public double CurrentObjective { get; }
+    public double CurrentObjective { get; } // Objective of the current search state.
     /// <summary>Best objective recorded at this checkpoint.</summary>
-    public double BestObjective { get; }
+    public double BestObjective { get; } // Best objective recorded at this checkpoint.
     /// <summary>Number of neighborhood moves examined.</summary>
-    public long MovesExamined { get; }
+    public long MovesExamined { get; } // Number of neighborhood moves examined.
     /// <summary>Number of examined moves that were applicable.</summary>
-    public long ApplicableMoves { get; }
+    public long ApplicableMoves { get; } // Number of examined moves that were applicable.
     /// <summary>Number of evaluations attributed to candidate proposals.</summary>
-    public long CandidateEvaluations { get; }
+    public long CandidateEvaluations { get; } // Number of evaluations attributed to candidate proposals.
     /// <summary>Number of evaluations attributed to the delta path.</summary>
-    public long DeltaEvaluations { get; }
+    public long DeltaEvaluations { get; } // Number of evaluations attributed to the delta path.
     /// <summary>Number of evaluations attributed to the full evaluation path.</summary>
-    public long FullEvaluations { get; }
+    public long FullEvaluations { get; } // Number of evaluations attributed to the full evaluation path.
     /// <summary>Number of proposals rejected by the tabu rule.</summary>
-    public long TabuRejections { get; }
+    public long TabuRejections { get; } // Number of proposals rejected by the tabu rule.
     /// <summary>Number of tabu restrictions overridden by aspiration.</summary>
-    public long AspirationOverrides { get; }
+    public long AspirationOverrides { get; } // Number of tabu restrictions overridden by aspiration.
     /// <summary>Number of moves selected to advance the search.</summary>
-    public long SelectedMoves { get; }
+    public long SelectedMoves { get; } // Number of moves selected to advance the search.
     /// <summary>Number of attributes currently restricted by tabu memory.</summary>
-    public int ActiveTabuAttributes { get; }
+    public int ActiveTabuAttributes { get; } // Number of attributes currently restricted by tabu memory.
     /// <summary>The tenure currently used by the reactive search.</summary>
-    public int CurrentTabuTenure { get; }
+    public int CurrentTabuTenure { get; } // The tenure currently used by the reactive search.
     /// <summary>Number of configurations tracked by the repetition memory.</summary>
-    public int TrackedConfigurations { get; }
+    public int TrackedConfigurations { get; } // Number of configurations tracked by the repetition memory.
     /// <summary>Number of repeated configurations observed.</summary>
-    public long RepeatedConfigurations { get; }
+    public long RepeatedConfigurations { get; } // Number of repeated configurations observed.
     /// <summary>The length of the most recently detected repeated cycle.</summary>
-    public long LastCycleLength { get; }
+    public long LastCycleLength { get; } // The length of the most recently detected repeated cycle.
     /// <summary>Moving estimate of the length of repetition cycles.</summary>
-    public double MovingAverageCycleLength { get; }
+    public double MovingAverageCycleLength { get; } // Moving estimate of the length of repetition cycles.
     /// <summary>Number of changes recorded for the tabu tenure.</summary>
-    public long TenureChanges { get; }
+    public long TenureChanges { get; } // Number of changes recorded for the tabu tenure.
     /// <summary>The number of attributes retained by frequency memory.</summary>
-    public int FrequencyTrackedAttributes { get; }
+    public int FrequencyTrackedAttributes { get; } // The number of attributes retained by frequency memory.
     /// <summary>The number of restarts used to intensify the search.</summary>
-    public long IntensificationRestarts { get; }
+    public long IntensificationRestarts { get; } // The number of restarts used to intensify the search.
     /// <summary>The number of diversification phases entered.</summary>
-    public long DiversificationPhases { get; }
+    public long DiversificationPhases { get; } // The number of diversification phases entered.
     /// <summary>Number of moves associated with a diversification phase.</summary>
-    public long DiversificationMoves { get; }
+    public long DiversificationMoves { get; } // Number of moves associated with a diversification phase.
     /// <summary>The remaining move budget of the current diversification phase.</summary>
-    public int DiversificationMovesRemaining { get; }
+    public int DiversificationMovesRemaining { get; } // The remaining move budget of the current diversification phase.
     /// <summary>The iterations elapsed since the best objective last improved.</summary>
-    public long IterationsSinceBestImprovement { get; }
+    public long IterationsSinceBestImprovement { get; } // The iterations elapsed since the best objective last improved.
 }

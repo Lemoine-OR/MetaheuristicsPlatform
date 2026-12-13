@@ -54,9 +54,9 @@ public sealed class DeExecutionOptions
     /// <param name="populationSize">The number of candidates in the population.</param>
     /// <param name="dimension">The number of coordinates in each candidate.</param>
     /// <returns>Whether concurrent execution is selected.</returns>
-    public bool ShouldParallelize(
-        int populationSize,
-        int dimension)
+    public bool ShouldParallelize( // Decides whether to dispatch the iteration concurrently under the execution policy.
+        int populationSize, // The number of candidates in the population.
+        int dimension) // The number of coordinates in each candidate.
     {
         Validate();
 

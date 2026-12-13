@@ -1,7 +1,7 @@
 [CmdletBinding()] # Enable standard PowerShell advanced-script binding.
 param( # Allow callers to select the inputs used by the documentation script.
-    [string]$Root = (Split-Path -Parent $PSScriptRoot),
-    [string]$Site = (Join-Path (Split-Path -Parent $PSScriptRoot) "Documentation\site")
+    [string]$Root = (Split-Path -Parent $PSScriptRoot), # Default source lookup to the repository containing the script.
+    [string]$Site = (Join-Path (Split-Path -Parent $PSScriptRoot) "Documentation\site") # Default generated site output to the repository's documentation directory.
 )
 
 $ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
@@ -21,22 +21,22 @@ function Write-Utf8(
         New-Item -ItemType Directory -Force -Path $directory | Out-Null
     }
 
-    [System.IO.File]::WriteAllText(
+    [System.IO.File]::WriteAllText( # Write the complete generated content to its destination.
         $Path,
         $Content,
         [System.Text.UTF8Encoding]::new($false))
 }
 
-$catalogPath =
+$catalogPath = # Resolve the catalog path before reading its records.
     Join-Path $Root "docs\pso-topology-catalog.json"
 
 if (-not (Test-Path -LiteralPath $catalogPath)) {
     throw "PSO topology documentation: catalog is missing."
 }
 
-$catalog =
+$catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
-        $catalogPath,
+        $catalogPath, # Supply the path to the catalog used by this check.
         [System.Text.Encoding]::UTF8) |
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
@@ -198,7 +198,7 @@ if (-not (Test-Path -LiteralPath $homePath)) {
     throw "PSO topology documentation: generated home page is missing."
 }
 
-$homeContent =
+$homeContent = # Hold the home page text while updating its navigation.
     [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
         $homePath,
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
@@ -231,7 +231,7 @@ elseif ($homeContent.Contains($componentsMarker)) {
     $insertAt =
         $gridStart + '<div class="grid">'.Length
 
-    $homeContent =
+    $homeContent = # Hold the home page text while updating its navigation.
         $homeContent.Insert(
             $insertAt,
             "`n" + $homeCard)
@@ -248,7 +248,7 @@ $homeCard
 </div>
 "@
 
-    $homeContent =
+    $homeContent = # Hold the home page text while updating its navigation.
         $homeContent.Replace(
             "</main>",
             $newSection + "`n</main>")

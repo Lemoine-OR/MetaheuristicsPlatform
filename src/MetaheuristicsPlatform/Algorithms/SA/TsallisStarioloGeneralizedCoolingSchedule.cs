@@ -22,8 +22,8 @@ public sealed class TsallisStarioloGeneralizedCoolingSchedule :
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="visitingQ">Generalized visiting coefficient used to compute temperature.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
-    public TsallisStarioloGeneralizedCoolingSchedule(
-        double visitingQ)
+    public TsallisStarioloGeneralizedCoolingSchedule( // Initializes the component with the supplied settings.
+        double visitingQ) // Generalized visiting coefficient used to compute temperature.
     { // Establish the initial state of TsallisStarioloGeneralizedCoolingSchedule.
         if (!double.IsFinite(visitingQ) ||
             visitingQ < 1.0 ||
@@ -39,7 +39,7 @@ public sealed class TsallisStarioloGeneralizedCoolingSchedule :
     } // Complete TsallisStarioloGeneralizedCoolingSchedule construction after its initialization steps.
 
     /// <summary>Generalized visiting coefficient used by the cooling law.</summary>
-    public double VisitingQ { get; }
+    public double VisitingQ { get; } // Generalized visiting coefficient used by the cooling law.
 
     /// <summary>Gets the stable identifier of the cooling schedule.</summary>
     public string Id =>
@@ -48,8 +48,8 @@ public sealed class TsallisStarioloGeneralizedCoolingSchedule :
     /// <summary>Computes the next temperature proposed by this cooling law.</summary>
     /// <param name="context">Temperature and transition statistics available when the cooling level ends.</param>
     /// <returns>The temperature proposed for the next annealing level.</returns>
-    public double GetNextTemperature(
-        in SimulatedAnnealingCoolingContext context)
+    public double GetNextTemperature( // Computes the next temperature proposed by this cooling law.
+        in SimulatedAnnealingCoolingContext context) // Temperature and transition statistics available when the cooling level ends.
     {
         double artificialTime =
             context.CompletedTemperatureLevels +

@@ -11,18 +11,18 @@ public sealed class ComprehensiveLearningPsoParameters : IMetaheuristicParameter
     public int MaximumIterations { get; init; } = 1000; // Expose the iteration budget used by the search loop.
     /// <summary>Gets the configured initial inertia weight for the search.</summary>
     /// <remarks>The property initializer supplies <c>0.9</c>.</remarks>
-    public double InitialInertiaWeight { get; init; } = 0.9;
+    public double InitialInertiaWeight { get; init; } = 0.9; // Gets the configured initial inertia weight for the search.
     /// <summary>Gets the configured final inertia weight for the search.</summary>
     /// <remarks>The property initializer supplies <c>0.4</c>.</remarks>
-    public double FinalInertiaWeight { get; init; } = 0.4;
+    public double FinalInertiaWeight { get; init; } = 0.4; // Gets the configured final inertia weight for the search.
     /// <summary>Gets the configured acceleration coefficient for the search.</summary>
     /// <remarks>The property initializer supplies <c>1.49445</c>.</remarks>
-    public double AccelerationCoefficient { get; init; } = 1.49445;
+    public double AccelerationCoefficient { get; init; } = 1.49445; // Gets the configured acceleration coefficient for the search.
     /// <summary>Gets the configured refreshing gap for the search.</summary>
     /// <remarks>The property initializer supplies <c>7</c>.</remarks>
-    public int RefreshingGap { get; init; } = 7;
+    public int RefreshingGap { get; init; } = 7; // Gets the configured refreshing gap for the search.
     /// <summary>Fraction of the coordinate range used to initialize particle velocities.</summary>
-    public double InitialVelocityRangeFraction { get; init; } = 0.2;
+    public double InitialVelocityRangeFraction { get; init; } = 0.2; // Fraction of the coordinate range used to initialize particle velocities.
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.

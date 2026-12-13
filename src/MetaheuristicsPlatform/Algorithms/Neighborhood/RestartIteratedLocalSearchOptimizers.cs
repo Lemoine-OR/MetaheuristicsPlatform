@@ -17,7 +17,7 @@ public sealed class MultiStartLocalSearchOptimizer<TSolution> :
     private readonly ILocalSearchProcedure<TSolution> _localSearch;
 
     /// <summary>Creates a multi-start local-search composition.</summary>
-    public MultiStartLocalSearchOptimizer(
+    public MultiStartLocalSearchOptimizer( // Creates a multi-start local-search composition.
         INeighborhoodSearchInitialSolutionGenerator<TSolution> initialGenerator,
         ILocalSearchProcedure<TSolution> localSearch)
     { // Establish the initial state of MultiStartLocalSearchOptimizer.
@@ -134,7 +134,7 @@ public sealed class IteratedLocalSearchOptimizer<TSolution> :
     private readonly ISolutionPerturbation<TSolution> _perturbation;
 
     /// <summary>Creates an Iterated Local Search composition.</summary>
-    public IteratedLocalSearchOptimizer(
+    public IteratedLocalSearchOptimizer( // Creates an Iterated Local Search composition.
         INeighborhoodSearchInitialSolutionGenerator<TSolution> initialGenerator,
         ILocalSearchProcedure<TSolution> localSearch,
         ISolutionPerturbation<TSolution> perturbation)

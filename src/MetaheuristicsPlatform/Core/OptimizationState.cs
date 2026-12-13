@@ -14,13 +14,13 @@ namespace MetaheuristicsPlatform.Core;
 /// <param name="AlgorithmState">Optional algorithm-specific read-only state.</param>
 /// <param name="LastImprovementElapsed">Elapsed time at the last strict improvement.</param>
 public readonly record struct OptimizationState(
-    long Iteration,
-    long Evaluations,
-    TimeSpan Elapsed,
-    bool HasBestSolution,
-    double BestFitness,
-    long LastImprovementIteration,
-    long LastImprovementEvaluation,
-    long ImprovementCount,
-    object? AlgorithmState = null,
-    TimeSpan LastImprovementElapsed = default);
+    long Iteration, // Number of completed iterations.
+    long Evaluations, // Number of objective evaluations.
+    TimeSpan Elapsed, // Elapsed wall-clock time.
+    bool HasBestSolution, // Whether a best-so-far solution exists.
+    double BestFitness, // Best-so-far fitness when available.
+    long LastImprovementIteration, // Iteration index of the last improvement.
+    long LastImprovementEvaluation, // Evaluation index of the last improvement.
+    long ImprovementCount, // Number of strict best-so-far improvements.
+    object? AlgorithmState = null, // Optional algorithm-specific read-only state.
+    TimeSpan LastImprovementElapsed = default); // Elapsed time at the last strict improvement.

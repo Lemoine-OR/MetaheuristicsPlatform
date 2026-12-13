@@ -10,7 +10,7 @@ public sealed class NoMetaheuristicParameters : IMetaheuristicParameters
     } // Complete NoMetaheuristicParameters construction after its initialization steps.
 
     /// <summary>Gets the shared parameterless configuration.</summary>
-    public static NoMetaheuristicParameters Instance { get; } = new();
+    public static NoMetaheuristicParameters Instance { get; } = new(); // Gets the shared parameterless configuration.
 
     /// <inheritdoc />
     public void Validate()

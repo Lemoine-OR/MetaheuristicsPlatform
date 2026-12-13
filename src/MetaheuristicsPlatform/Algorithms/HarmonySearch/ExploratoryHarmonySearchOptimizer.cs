@@ -42,12 +42,12 @@ public sealed class ExploratoryHarmonySearchOptimizer :
     /// <param name="cancellationToken">Token the run can observe when cancellation is requested.</param>
     /// <returns>The optimization result, including the best solution tracked by the run.</returns>
     public OptimizationResult<double[]> Optimize( // Start the platform lifecycle with the problem and policies chosen by the caller.
-        IOptimizationProblem<double[]> problem,
-        ExploratoryHarmonySearchParameters parameters,
-        ISolutionCloner<double[]> solutionCloner,
+        IOptimizationProblem<double[]> problem, // Problem that supplies the objective and its optimization direction.
+        ExploratoryHarmonySearchParameters parameters, // Algorithm-specific configuration for this run.
+        ISolutionCloner<double[]> solutionCloner, // Cloner used to capture independent solution snapshots.
         IStoppingCriterion stoppingCriterion, // Receive the policy that decides when to stop at a checkpoint.
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
-        IOptimizationCallback<double[]>? callback = null,
+        IOptimizationCallback<double[]>? callback = null, // Optional observer of the optimization lifecycle.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
@@ -210,7 +210,7 @@ public sealed class ExploratoryHarmonySearchOptimizer :
         ReadOnlySpan<double> lower = searchSpace.LowerBounds;
         ReadOnlySpan<double> upper = searchSpace.UpperBounds;
 
-        for (int coordinate = 0; coordinate < destination.Length; coordinate++)
+        for (int coordinate = 0; coordinate < destination.Length; coordinate++) // Visit each element of destination in index order.
         {
             if (random.NextDouble() < parameters.HarmonyMemoryConsiderationRate)
             {
@@ -220,14 +220,14 @@ public sealed class ExploratoryHarmonySearchOptimizer :
                 if (random.NextDouble() < parameters.PitchAdjustmentRate)
                 {
                     double mean = 0.0;
-                    for (int h = 0; h < harmonyMemory.Length; h++)
+                    for (int h = 0; h < harmonyMemory.Length; h++) // Visit each element of harmonyMemory in index order.
                     {
                         mean += harmonyMemory[h][coordinate];
                     }
                     mean /= harmonyMemory.Length;
 
                     double variance = 0.0;
-                    for (int h = 0; h < harmonyMemory.Length; h++)
+                    for (int h = 0; h < harmonyMemory.Length; h++) // Visit each element of harmonyMemory in index order.
                     {
                         double delta = harmonyMemory[h][coordinate] - mean;
                         variance += delta * delta;

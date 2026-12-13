@@ -9,25 +9,25 @@ namespace MetaheuristicsPlatform.Algorithms.HarmonySearch;
 public sealed class ImprovedHarmonySearchParameters : IMetaheuristicParameters
 {
     /// <summary>Gets the number of harmonies stored in Harmony Memory (HMS).</summary>
-    public int HarmonyMemorySize { get; init; } = 5;
+    public int HarmonyMemorySize { get; init; } = 5; // Gets the number of harmonies stored in Harmony Memory (HMS).
 
     /// <summary>Gets the maximum number of completed improvisations (NI).</summary>
-    public int MaximumImprovisations { get; init; } = 1000;
+    public int MaximumImprovisations { get; init; } = 1000; // Gets the maximum number of completed improvisations (NI).
 
     /// <summary>Gets the fixed Harmony Memory Considering Rate (HMCR).</summary>
-    public double HarmonyMemoryConsiderationRate { get; init; } = 0.9;
+    public double HarmonyMemoryConsiderationRate { get; init; } = 0.9; // Gets the fixed Harmony Memory Considering Rate (HMCR).
 
     /// <summary>Gets PAR_min.</summary>
-    public double MinimumPitchAdjustmentRate { get; init; } = 0.01;
+    public double MinimumPitchAdjustmentRate { get; init; } = 0.01; // Gets PAR_min.
 
     /// <summary>Gets PAR_max.</summary>
-    public double MaximumPitchAdjustmentRate { get; init; } = 0.99;
+    public double MaximumPitchAdjustmentRate { get; init; } = 0.99; // Gets PAR_max.
 
     /// <summary>Gets bw_min in absolute coordinate units.</summary>
-    public double MinimumPitchAdjustmentBandwidth { get; init; } = 0.0001;
+    public double MinimumPitchAdjustmentBandwidth { get; init; } = 0.0001; // Gets bw_min in absolute coordinate units.
 
     /// <summary>Gets bw_max in absolute coordinate units.</summary>
-    public double MaximumPitchAdjustmentBandwidth { get; init; } = 1.0;
+    public double MaximumPitchAdjustmentBandwidth { get; init; } = 1.0; // Gets bw_max in absolute coordinate units.
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
@@ -116,7 +116,7 @@ public sealed class ImprovedHarmonySearchParameters : IMetaheuristicParameters
     /// <summary>
     /// Returns bw(t) = bw_max * exp((t/NI) * ln(bw_min/bw_max)).
     /// </summary>
-    public double GetPitchAdjustmentBandwidth(int generation)
+    public double GetPitchAdjustmentBandwidth(int generation) // Returns bw(t) = bw_max * exp((t/NI) * ln(bw_min/bw_max)).
     {
         Validate();
         ValidateGeneration(generation);

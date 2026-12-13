@@ -18,10 +18,10 @@ public sealed class WattsStrogatzSmallWorldTopology : IPsoTopology
     /// <param name="rewiringProbability">Probability of rewiring an eligible edge.</param>
     /// <param name="includeSelf">Whether particles can appear in their own neighborhoods.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
-    public WattsStrogatzSmallWorldTopology(
-        int neighborhoodSize = 4,
-        double rewiringProbability = 0.1,
-        bool includeSelf = true)
+    public WattsStrogatzSmallWorldTopology( // Creates the communication topology with the supplied structure.
+        int neighborhoodSize = 4, // Configured number of neighbors associated with the base topology.
+        double rewiringProbability = 0.1, // Probability of rewiring an eligible edge.
+        bool includeSelf = true) // Whether particles can appear in their own neighborhoods.
     { // Establish the initial state of WattsStrogatzSmallWorldTopology.
         if (neighborhoodSize <= 0 || (neighborhoodSize & 1) != 0)
         {
@@ -41,11 +41,11 @@ public sealed class WattsStrogatzSmallWorldTopology : IPsoTopology
     } // Complete WattsStrogatzSmallWorldTopology construction after its initialization steps.
 
     /// <summary>Configured number of entries considered in the neighborhood.</summary>
-    public int NeighborhoodSize { get; }
+    public int NeighborhoodSize { get; } // Configured number of entries considered in the neighborhood.
     /// <summary>Probability of rewiring an eligible topology edge.</summary>
-    public double RewiringProbability { get; }
+    public double RewiringProbability { get; } // Probability of rewiring an eligible topology edge.
     /// <summary>Whether particles can appear in their own neighborhoods.</summary>
-    public bool IncludeSelf { get; }
+    public bool IncludeSelf { get; } // Whether particles can appear in their own neighborhoods.
 
     /// <summary>Gets scientific and structural topology metadata.</summary>
     public PsoTopologyDescriptor Descriptor { get; } = new()
@@ -59,11 +59,11 @@ public sealed class WattsStrogatzSmallWorldTopology : IPsoTopology
     };
 
     /// <summary>Constructs or rebuilds the topology for the supplied swarm state.</summary>
-    public NeighborhoodGraph CreateGraph(
+    public NeighborhoodGraph CreateGraph( // Constructs or rebuilds the topology for the supplied swarm state.
         PsoTopologyContext context,
         IRandomSource random)
     {
-        ArgumentNullException.ThrowIfNull(context);
+        ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         int n = context.SwarmSize;

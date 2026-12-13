@@ -7,7 +7,7 @@ public sealed class ReducedVariableNeighborhoodSearchParameters :
     IMetaheuristicParameters
 {
     /// <summary>Maximum number of complete shaking-neighborhood cycles.</summary>
-    public int MaximumCycles { get; init; } = 100;
+    public int MaximumCycles { get; init; } = 100; // Maximum number of complete shaking-neighborhood cycles.
 
     /// <inheritdoc />
     public void Validate()
@@ -24,10 +24,10 @@ public sealed class GeneralVariableNeighborhoodSearchParameters :
     IMetaheuristicParameters
 {
     /// <summary>Maximum number of complete shaking-neighborhood cycles.</summary>
-    public int MaximumCycles { get; init; } = 100;
+    public int MaximumCycles { get; init; } = 100; // Maximum number of complete shaking-neighborhood cycles.
 
     /// <summary>Safety cap used by the VND improvement phase after each shaking move.</summary>
-    public int MaximumNeighborhoodRestarts { get; init; } = 10_000;
+    public int MaximumNeighborhoodRestarts { get; init; } = 10_000; // Safety cap used by the VND improvement phase after each shaking move.
 
     /// <inheritdoc />
     public void Validate()
@@ -49,7 +49,7 @@ public sealed class SkewedVariableNeighborhoodSearchParameters :
     IMetaheuristicParameters
 {
     /// <summary>Maximum number of complete shaking-neighborhood cycles.</summary>
-    public int MaximumCycles { get; init; } = 100;
+    public int MaximumCycles { get; init; } = 100; // Maximum number of complete shaking-neighborhood cycles.
 
     /// <summary>
     /// Non-negative skewing factor multiplying the domain distance.

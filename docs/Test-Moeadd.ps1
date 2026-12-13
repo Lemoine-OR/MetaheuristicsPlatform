@@ -3,16 +3,16 @@ param([string]$Root = (Split-Path -Parent $PSScriptRoot)) # Default to the repos
 $ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
-$catalogPath =
-    Join-Path $Root "docs\algorithm-catalog.json"
+$catalogPath = # Resolve the catalog path before reading its records.
+    Join-Path $Root "docs\algorithm-catalog.json" # Resolve the catalog relative to this checkout.
 
-$catalog =
+$catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
-        $catalogPath,
+        $catalogPath, # Supply the path to the catalog used by this check.
         [System.Text.Encoding]::UTF8) |
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
-$entry =
+$entry = # Select the catalog entry associated with this documentation target.
     @(
         $catalog.algorithms |
         Where-Object {
@@ -34,7 +34,7 @@ if (-not ([string]$entry[0].problem).Contains("ParetoMin") -or
     throw "Scientific contract: native Pareto/aligned mathematics missing for moeadd-li-deb-zhang-kwong-2015."
 }
 
-$pagePath =
+$pagePath = # Resolve the documentation page in the configured checkout.
     Join-Path $Root "docs\\pages\\algorithms\\moeadd-li-deb-zhang-kwong-2015.md"
 
 if (-not (Test-Path -LiteralPath $pagePath -PathType Leaf)) { # Require the expected rendered page before inspecting its contents.
@@ -43,7 +43,7 @@ if (-not (Test-Path -LiteralPath $pagePath -PathType Leaf)) { # Require the expe
 
 $pageText =
     [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
-        $pagePath,
+        $pagePath, # Select the rendered page whose content is read by this call.
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.

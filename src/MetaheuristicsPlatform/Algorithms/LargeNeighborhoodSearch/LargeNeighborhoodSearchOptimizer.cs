@@ -23,10 +23,10 @@ public sealed class LargeNeighborhoodSearchOptimizer<TSolution,TRemoved> :
     /// <param name="initialSolutionGenerator">Generator that supplies the initial solution for a run.</param>
     /// <param name="destroy">Operator used to remove parts of a candidate solution.</param>
     /// <param name="repair">Operator that repairs or reconstructs a candidate.</param>
-    public LargeNeighborhoodSearchOptimizer(
-        INeighborhoodSearchInitialSolutionGenerator<TSolution> initialSolutionGenerator,
-        ILargeNeighborhoodDestroyOperator<TSolution,TRemoved> destroy,
-        ILargeNeighborhoodRepairOperator<TSolution,TRemoved> repair)
+    public LargeNeighborhoodSearchOptimizer( // Creates the optimizer with the components it will use to execute a run.
+        INeighborhoodSearchInitialSolutionGenerator<TSolution> initialSolutionGenerator, // Generator that supplies the initial solution for a run.
+        ILargeNeighborhoodDestroyOperator<TSolution,TRemoved> destroy, // Operator used to remove parts of a candidate solution.
+        ILargeNeighborhoodRepairOperator<TSolution,TRemoved> repair) // Operator that repairs or reconstructs a candidate.
         : this(
             initialSolutionGenerator,
             destroy,
@@ -41,11 +41,11 @@ public sealed class LargeNeighborhoodSearchOptimizer<TSolution,TRemoved> :
     /// <param name="repair">Operator that repairs or reconstructs a candidate.</param>
     /// <param name="acceptance">Policy that decides whether to retain a proposed solution.</param>
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
-    public LargeNeighborhoodSearchOptimizer(
-        INeighborhoodSearchInitialSolutionGenerator<TSolution> initialSolutionGenerator,
-        ILargeNeighborhoodDestroyOperator<TSolution,TRemoved> destroy,
-        ILargeNeighborhoodRepairOperator<TSolution,TRemoved> repair,
-        ILargeNeighborhoodAcceptancePolicy acceptance)
+    public LargeNeighborhoodSearchOptimizer( // Creates the optimizer with the components it will use to execute a run.
+        INeighborhoodSearchInitialSolutionGenerator<TSolution> initialSolutionGenerator, // Generator that supplies the initial solution for a run.
+        ILargeNeighborhoodDestroyOperator<TSolution,TRemoved> destroy, // Operator used to remove parts of a candidate solution.
+        ILargeNeighborhoodRepairOperator<TSolution,TRemoved> repair, // Operator that repairs or reconstructs a candidate.
+        ILargeNeighborhoodAcceptancePolicy acceptance) // Policy that decides whether to retain a proposed solution.
     { // Establish the initial state of LargeNeighborhoodSearchOptimizer.
         _initial =
             initialSolutionGenerator ??
@@ -106,12 +106,12 @@ public sealed class LargeNeighborhoodSearchOptimizer<TSolution,TRemoved> :
     /// <param name="cancellationToken">Token the run can observe when cancellation is requested.</param>
     /// <returns>The optimization result, including the best solution tracked by the run.</returns>
     public OptimizationResult<TSolution> Optimize( // Start the platform lifecycle with the problem and policies chosen by the caller.
-        IOptimizationProblem<TSolution> problem,
-        LargeNeighborhoodSearchParameters parameters,
-        ISolutionCloner<TSolution> solutionCloner,
+        IOptimizationProblem<TSolution> problem, // Problem that supplies the objective and its optimization direction.
+        LargeNeighborhoodSearchParameters parameters, // Algorithm-specific configuration for this run.
+        ISolutionCloner<TSolution> solutionCloner, // Cloner used to capture independent solution snapshots.
         IStoppingCriterion stoppingCriterion, // Receive the policy that decides when to stop at a checkpoint.
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
-        IOptimizationCallback<TSolution>? callback = null,
+        IOptimizationCallback<TSolution>? callback = null, // Optional observer of the optimization lifecycle.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.

@@ -11,7 +11,7 @@ public sealed class DelegateSolutionRepair<TSolution> :
     /// <summary>
     /// Compatibility constructor for mutable reference-type solutions.
     /// </summary>
-    public DelegateSolutionRepair(
+    public DelegateSolutionRepair( // Compatibility constructor for mutable reference-type solutions.
         SolutionMutationDelegate<TSolution> repair)
     { // Establish the initial state of DelegateSolutionRepair.
         ArgumentNullException.ThrowIfNull(repair);
@@ -30,7 +30,7 @@ public sealed class DelegateSolutionRepair<TSolution> :
     /// <summary>
     /// Preferred constructor. Correct for both reference and value types.
     /// </summary>
-    public DelegateSolutionRepair(
+    public DelegateSolutionRepair( // Preferred constructor. Correct for both reference and value types.
         RefSolutionMutationDelegate<TSolution> repair)
     { // Establish the initial state of DelegateSolutionRepair.
         _byRefRepair =
@@ -43,8 +43,8 @@ public sealed class DelegateSolutionRepair<TSolution> :
     /// <param name="solution">Solution passed to the operation.</param>
     /// <param name="cancellationToken">Token the operation may observe for cancellation.</param>
     /// <returns>Whether the callback reports a change.</returns>
-    public bool Repair(
-        ref TSolution solution,
+    public bool Repair( // Invokes the supplied repair callback.
+        ref TSolution solution, // Solution passed to the operation.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {
         if (_byRefRepair is not null)

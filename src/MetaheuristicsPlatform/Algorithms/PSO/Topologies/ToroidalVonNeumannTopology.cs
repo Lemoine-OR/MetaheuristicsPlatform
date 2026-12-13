@@ -14,10 +14,10 @@ public sealed class ToroidalVonNeumannTopology : IPsoTopology
     /// <param name="columns">Number of columns in the toroidal grid.</param>
     /// <param name="includeSelf">Whether particles can appear in their own neighborhoods.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
-    public ToroidalVonNeumannTopology(
-        int? rows = null,
-        int? columns = null,
-        bool includeSelf = true)
+    public ToroidalVonNeumannTopology( // Creates the communication topology with the supplied structure.
+        int? rows = null, // Number of rows in the toroidal grid.
+        int? columns = null, // Number of columns in the toroidal grid.
+        bool includeSelf = true) // Whether particles can appear in their own neighborhoods.
     { // Establish the initial state of ToroidalVonNeumannTopology.
         if (rows <= 0)
         {
@@ -35,11 +35,11 @@ public sealed class ToroidalVonNeumannTopology : IPsoTopology
     } // Complete ToroidalVonNeumannTopology construction after its initialization steps.
 
     /// <summary>The explicit row count for arranging particles on a toroidal grid, if supplied.</summary>
-    public int? Rows { get; }
+    public int? Rows { get; } // The explicit row count for arranging particles on a toroidal grid, if supplied.
     /// <summary>The explicit column count for arranging particles on a toroidal grid, if supplied.</summary>
-    public int? Columns { get; }
+    public int? Columns { get; } // The explicit column count for arranging particles on a toroidal grid, if supplied.
     /// <summary>Whether particles can appear in their own neighborhoods.</summary>
-    public bool IncludeSelf { get; }
+    public bool IncludeSelf { get; } // Whether particles can appear in their own neighborhoods.
 
     /// <summary>Gets scientific and structural topology metadata.</summary>
     public PsoTopologyDescriptor Descriptor { get; } = new()
@@ -57,11 +57,11 @@ public sealed class ToroidalVonNeumannTopology : IPsoTopology
     };
 
     /// <summary>Constructs or rebuilds the topology for the supplied swarm state.</summary>
-    public NeighborhoodGraph CreateGraph(
+    public NeighborhoodGraph CreateGraph( // Constructs or rebuilds the topology for the supplied swarm state.
         PsoTopologyContext context,
         IRandomSource random)
     {
-        ArgumentNullException.ThrowIfNull(context);
+        ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         (int rows, int columns) = ResolveDimensions(context.SwarmSize);

@@ -51,17 +51,17 @@ public sealed class ThresholdAcceptingOptimizer<
     /// <param name="moveOperator">Operator responsible for applying a proposed move.</param>
     /// <param name="deltaEvaluator">Optional evaluator for objective changes attributable to a move.</param>
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
-    public ThresholdAcceptingOptimizer(
-        IThresholdAcceptingInitialSolutionGenerator<TSolution>
+    public ThresholdAcceptingOptimizer( // Creates the optimizer with the components it will use to execute a run.
+        IThresholdAcceptingInitialSolutionGenerator<TSolution> // Generator that supplies the initial solution for a run.
             initialSolutionGenerator,
-        IStochasticNeighborhood<TSolution, TMove>
+        IStochasticNeighborhood<TSolution, TMove> // Neighborhood used to produce moves from the current solution.
             neighborhood,
-        IReversibleMoveOperator<
-            TSolution,
-            TMove,
+        IReversibleMoveOperator< // Operator responsible for applying a proposed move.
+            TSolution, // Operator responsible for applying a proposed move.
+            TMove, // Operator responsible for applying a proposed move.
             TUndo> moveOperator,
-        IMoveObjectiveDeltaEvaluator<
-            TSolution,
+        IMoveObjectiveDeltaEvaluator< // Optional evaluator for objective changes attributable to a move.
+            TSolution, // Optional evaluator for objective changes attributable to a move.
             TMove>? deltaEvaluator = null)
     { // Establish the initial state of ThresholdAcceptingOptimizer.
         _initialSolutionGenerator =
@@ -133,12 +133,12 @@ public sealed class ThresholdAcceptingOptimizer<
     /// <param name="cancellationToken">Token the run can observe when cancellation is requested.</param>
     /// <returns>The optimization result, including the best solution tracked by the run.</returns>
     public OptimizationResult<TSolution> Optimize( // Start the platform lifecycle with the problem and policies chosen by the caller.
-        IOptimizationProblem<TSolution> problem,
-        ThresholdAcceptingParameters parameters,
-        ISolutionCloner<TSolution> solutionCloner,
+        IOptimizationProblem<TSolution> problem, // Problem that supplies the objective and its optimization direction.
+        ThresholdAcceptingParameters parameters, // Algorithm-specific configuration for this run.
+        ISolutionCloner<TSolution> solutionCloner, // Cloner used to capture independent solution snapshots.
         IStoppingCriterion stoppingCriterion, // Receive the policy that decides when to stop at a checkpoint.
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
-        IOptimizationCallback<TSolution>? callback = null,
+        IOptimizationCallback<TSolution>? callback = null, // Optional observer of the optimization lifecycle.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.

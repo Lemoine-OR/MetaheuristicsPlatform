@@ -9,7 +9,7 @@ public interface ISolutionDecoder<in TCandidate, out TSolution>
     /// <param name="candidate">Search representation to decode.</param>
     /// <param name="cancellationToken">Token the decoding operation can observe.</param>
     /// <returns>The decoded solution.</returns>
-    TSolution Decode(
-        TCandidate candidate,
-        CancellationToken cancellationToken = default);
+    TSolution Decode( // Converts a candidate into a solution accepted by later evaluation stages.
+        TCandidate candidate, // Search representation to decode.
+        CancellationToken cancellationToken = default); // Token the decoding operation can observe.
 }

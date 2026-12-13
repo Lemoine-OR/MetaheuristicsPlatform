@@ -9,9 +9,9 @@ public sealed class ProximitySearchMatheuristicParameters : IMetaheuristicParame
     public int MaximumIterations { get; init; } = 8; // Expose the iteration budget used by the search loop.
     /// <summary>Gets the configured minimum improvement for the search.</summary>
     /// <remarks>The property initializer supplies <c>1e-6</c>.</remarks>
-    public double MinimumImprovement { get; init; } = 1e-6;
+    public double MinimumImprovement { get; init; } = 1e-6; // Gets the configured minimum improvement for the search.
     /// <summary>Configured node limit for the delegated subproblem solve.</summary>
-    public int NodeLimit { get; init; } = 1000;
+    public int NodeLimit { get; init; } = 1000; // Configured node limit for the delegated subproblem solve.
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.

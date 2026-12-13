@@ -26,11 +26,11 @@ public sealed class ScatterSearchOptimizer<TSolution> :
     /// <param name="combination">Procedure used to combine selected reference points.</param>
     /// <param name="distance">Distance function or component used to compare solutions.</param>
     /// <param name="improvement">Improvement method or callback applied to the candidate.</param>
-    public ScatterSearchOptimizer(
-        IScatterSearchDiversificationGenerationMethod<TSolution> diversification,
-        IScatterSearchSolutionCombinationMethod<TSolution> combination,
-        IScatterSearchDistance<TSolution> distance,
-        IScatterSearchImprovementMethod<TSolution>? improvement = null)
+    public ScatterSearchOptimizer( // Creates the optimizer with the components it will use to execute a run.
+        IScatterSearchDiversificationGenerationMethod<TSolution> diversification, // Procedure used to produce diversified solutions.
+        IScatterSearchSolutionCombinationMethod<TSolution> combination, // Procedure used to combine selected reference points.
+        IScatterSearchDistance<TSolution> distance, // Distance function or component used to compare solutions.
+        IScatterSearchImprovementMethod<TSolution>? improvement = null) // Improvement method or callback applied to the candidate.
         : this(
             diversification,
             improvement,
@@ -48,13 +48,13 @@ public sealed class ScatterSearchOptimizer<TSolution> :
     /// <param name="subsetGeneration">Procedure used to select subsets for solution combination.</param>
     /// <param name="combination">Procedure used to combine selected reference points.</param>
     /// <param name="distance">Distance function or component used to compare solutions.</param>
-    public ScatterSearchOptimizer(
-        IScatterSearchDiversificationGenerationMethod<TSolution> diversification,
-        IScatterSearchImprovementMethod<TSolution>? improvement,
-        IScatterSearchReferenceSetUpdateMethod<TSolution> referenceSetUpdate,
-        IScatterSearchSubsetGenerationMethod<TSolution> subsetGeneration,
-        IScatterSearchSolutionCombinationMethod<TSolution> combination,
-        IScatterSearchDistance<TSolution> distance)
+    public ScatterSearchOptimizer( // Creates the optimizer with the components it will use to execute a run.
+        IScatterSearchDiversificationGenerationMethod<TSolution> diversification, // Procedure used to produce diversified solutions.
+        IScatterSearchImprovementMethod<TSolution>? improvement, // Improvement method or callback applied to the candidate.
+        IScatterSearchReferenceSetUpdateMethod<TSolution> referenceSetUpdate, // Policy used to incorporate candidates into the reference set.
+        IScatterSearchSubsetGenerationMethod<TSolution> subsetGeneration, // Procedure used to select subsets for solution combination.
+        IScatterSearchSolutionCombinationMethod<TSolution> combination, // Procedure used to combine selected reference points.
+        IScatterSearchDistance<TSolution> distance) // Distance function or component used to compare solutions.
         : this(
             diversification,
             improvement,
@@ -75,14 +75,14 @@ public sealed class ScatterSearchOptimizer<TSolution> :
     /// <param name="distance">Distance function or component used to compare solutions.</param>
     /// <param name="referenceSetRebuilding">Optional procedure used to rebuild the reference set.</param>
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
-    public ScatterSearchOptimizer(
-        IScatterSearchDiversificationGenerationMethod<TSolution> diversification,
-        IScatterSearchImprovementMethod<TSolution>? improvement,
-        IScatterSearchReferenceSetUpdateMethod<TSolution> referenceSetUpdate,
-        IScatterSearchSubsetGenerationMethod<TSolution> subsetGeneration,
-        IScatterSearchSolutionCombinationMethod<TSolution> combination,
-        IScatterSearchDistance<TSolution> distance,
-        IScatterSearchReferenceSetRebuildingMethod<TSolution>? referenceSetRebuilding)
+    public ScatterSearchOptimizer( // Creates the optimizer with the components it will use to execute a run.
+        IScatterSearchDiversificationGenerationMethod<TSolution> diversification, // Procedure used to produce diversified solutions.
+        IScatterSearchImprovementMethod<TSolution>? improvement, // Improvement method or callback applied to the candidate.
+        IScatterSearchReferenceSetUpdateMethod<TSolution> referenceSetUpdate, // Policy used to incorporate candidates into the reference set.
+        IScatterSearchSubsetGenerationMethod<TSolution> subsetGeneration, // Procedure used to select subsets for solution combination.
+        IScatterSearchSolutionCombinationMethod<TSolution> combination, // Procedure used to combine selected reference points.
+        IScatterSearchDistance<TSolution> distance, // Distance function or component used to compare solutions.
+        IScatterSearchReferenceSetRebuildingMethod<TSolution>? referenceSetRebuilding) // Optional procedure used to rebuild the reference set.
     { // Establish the initial state of ScatterSearchOptimizer.
         _diversification =
             diversification ??
@@ -153,12 +153,12 @@ public sealed class ScatterSearchOptimizer<TSolution> :
     /// <param name="cancellationToken">Token the run can observe when cancellation is requested.</param>
     /// <returns>The optimization result, including the best solution tracked by the run.</returns>
     public OptimizationResult<TSolution> Optimize( // Start the platform lifecycle with the problem and policies chosen by the caller.
-        IOptimizationProblem<TSolution> problem,
-        ScatterSearchParameters parameters,
-        ISolutionCloner<TSolution> solutionCloner,
+        IOptimizationProblem<TSolution> problem, // Problem that supplies the objective and its optimization direction.
+        ScatterSearchParameters parameters, // Algorithm-specific configuration for this run.
+        ISolutionCloner<TSolution> solutionCloner, // Cloner used to capture independent solution snapshots.
         IStoppingCriterion stoppingCriterion, // Receive the policy that decides when to stop at a checkpoint.
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
-        IOptimizationCallback<TSolution>? callback = null,
+        IOptimizationCallback<TSolution>? callback = null, // Optional observer of the optimization lifecycle.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.

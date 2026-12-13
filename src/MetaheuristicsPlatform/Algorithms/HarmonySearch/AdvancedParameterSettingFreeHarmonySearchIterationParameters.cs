@@ -10,10 +10,10 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationParameters
     IMetaheuristicParameters
 {
     /// <summary>Gets Harmony Memory Size (HMS).</summary>
-    public int HarmonyMemorySize { get; init; } = 50;
+    public int HarmonyMemorySize { get; init; } = 50; // Gets Harmony Memory Size (HMS).
 
     /// <summary>Gets maximum improvisations NI used by the published HMCR schedule.</summary>
-    public int MaximumImprovisations { get; init; } = 20_000;
+    public int MaximumImprovisations { get; init; } = 20_000; // Gets maximum improvisations NI used by the published HMCR schedule.
 
     /// <summary>
     /// Gets fixed pitch-adjustment bandwidth as a fraction of each coordinate range.
@@ -54,7 +54,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationParameters
     /// <summary>
     /// Gets the published iteration-dependent HMCR for one-based improvisation t.
     /// </summary>
-    public double GetHarmonyMemoryConsiderationRate(
+    public double GetHarmonyMemoryConsiderationRate( // Gets the published iteration-dependent HMCR for one-based improvisation t.
         int improvisation,
         int dimension)
     {
@@ -80,7 +80,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationParameters
     }
 
     /// <summary>Gets the published PAR from current HMCR and dimension.</summary>
-    public static double GetPitchAdjustmentRate(
+    public static double GetPitchAdjustmentRate( // Gets the published PAR from current HMCR and dimension.
         double harmonyMemoryConsiderationRate,
         int dimension)
     {

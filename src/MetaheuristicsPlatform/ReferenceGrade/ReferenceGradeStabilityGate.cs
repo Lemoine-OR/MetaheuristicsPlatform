@@ -9,13 +9,13 @@ namespace MetaheuristicsPlatform.ReferenceGrade;
 /// <param name="RandomTrace">Random-stream trace supplied to the gate.</param>
 /// <param name="References">Locked scientific references supplied to the gate.</param>
 public sealed record ReferenceGradeGateInput(
-    ScientificProvenanceRecord Provenance,
-    ReproducibilityManifest Reproducibility,
-    ParameterSchemaRegistry ParameterSchemas,
-    BenchmarkProtocol BenchmarkProtocol,
-    CrossFamilyCompositionContract Composition,
-    ReferenceRandomStreamTrace RandomTrace,
-    IReadOnlyList<LockedScientificReference> References);
+    ScientificProvenanceRecord Provenance, // Scientific provenance supplied to the gate.
+    ReproducibilityManifest Reproducibility, // Reproducibility manifest supplied to the gate.
+    ParameterSchemaRegistry ParameterSchemas, // Parameter schemas supplied to the gate.
+    BenchmarkProtocol BenchmarkProtocol, // Benchmarking protocol supplied to the gate.
+    CrossFamilyCompositionContract Composition, // Cross-family composition supplied to the gate.
+    ReferenceRandomStreamTrace RandomTrace, // Random-stream trace supplied to the gate.
+    IReadOnlyList<LockedScientificReference> References); // Locked scientific references supplied to the gate.
 
 /// <summary>Records the outcome and fingerprints of the reference-grade checks.</summary>
 /// <param name="IsGreen">Whether the reference-grade checks passed.</param>
@@ -24,20 +24,20 @@ public sealed record ReferenceGradeGateInput(
 /// <param name="ReproducibilityFingerprint">Canonical fingerprint of the reproducibility manifest.</param>
 /// <param name="ReferenceFingerprint">Canonical fingerprint of the locked references.</param>
 public sealed record ReferenceGradeGateReport(
-    bool IsGreen,
-    IReadOnlyList<string> Checks,
-    string ProvenanceFingerprint,
-    string ReproducibilityFingerprint,
-    string ReferenceFingerprint);
+    bool IsGreen, // Whether the reference-grade checks passed.
+    IReadOnlyList<string> Checks, // Labels of the checks recorded by the gate.
+    string ProvenanceFingerprint, // Canonical fingerprint of the scientific provenance record.
+    string ReproducibilityFingerprint, // Canonical fingerprint of the reproducibility manifest.
+    string ReferenceFingerprint); // Canonical fingerprint of the locked references.
 
 /// <summary>Runs consistency checks over scientific provenance, reproducibility, and reference records.</summary>
-public static class ReferenceGradeStabilityGate
+public static class ReferenceGradeStabilityGate // Runs consistency checks over scientific provenance, reproducibility, and reference records.
 {
     /// <summary>Checks the supplied evidence against the reference-grade stability rules.</summary>
     /// <param name="input">The evidence and criteria evaluated by the gate.</param>
     /// <returns>The gate report with the result of the checks.</returns>
-    public static ReferenceGradeGateReport Evaluate(
-        ReferenceGradeGateInput input)
+    public static ReferenceGradeGateReport Evaluate( // Checks the supplied evidence against the reference-grade stability rules.
+        ReferenceGradeGateInput input) // The evidence and criteria evaluated by the gate.
     {
         ArgumentNullException.ThrowIfNull(input);
         ArgumentNullException.ThrowIfNull(input.Provenance);

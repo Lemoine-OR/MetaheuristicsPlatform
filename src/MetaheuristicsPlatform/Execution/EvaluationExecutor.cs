@@ -19,12 +19,12 @@ public static class EvaluationExecutor
     /// <exception cref="OperationCanceledException">Cancellation is observed by the executor.</exception>
     /// <exception cref="OverflowException">The checked product of available workers and ranges per worker exceeds the supported range.</exception>
     /// <remarks>Sequential dispatch invokes one callback for the entire batch. Parallel dispatch may invoke callbacks in an unspecified order. Exceptions thrown in parallel callbacks can be aggregated by the runtime.</remarks>
-    public static void ForCandidates(
-        int candidateCount,
-        int representationDimension,
-        EvaluationCharacteristics characteristics,
-        EvaluationExecutionOptions options,
-        CandidateRangeAction action,
+    public static void ForCandidates( // Invokes an action over disjoint half-open ranges covering the candidate batch.
+        int candidateCount, // Positive number of candidate indices to visit.
+        int representationDimension, // Positive dimension used by the automatic policy.
+        EvaluationCharacteristics characteristics, // Parallel capability and workload characteristics of the evaluation.
+        EvaluationExecutionOptions options, // Scheduling mode, worker limit, and coarse-range budget.
+        CandidateRangeAction action, // Callback for a range of candidate indices. It must support simultaneous calls when evaluated in parallel.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {
         if (candidateCount <= 0)
@@ -39,7 +39,7 @@ public static class EvaluationExecutor
                 nameof(representationDimension));
         }
 
-        ArgumentNullException.ThrowIfNull(options);
+        ArgumentNullException.ThrowIfNull(options); // Require explicit execution settings for this operation.
         ArgumentNullException.ThrowIfNull(action);
 
         int processors =

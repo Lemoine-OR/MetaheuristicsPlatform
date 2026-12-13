@@ -16,9 +16,9 @@ public sealed class UniformRandomTabuTenurePolicy : ITabuTenurePolicy
     /// <param name="minimumTenure">Lower bound on the tabu tenure.</param>
     /// <param name="maximumTenure">Upper bound on the tabu tenure.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
-    public UniformRandomTabuTenurePolicy(
-        int minimumTenure,
-        int maximumTenure)
+    public UniformRandomTabuTenurePolicy( // Creates the policy with the supplied configuration.
+        int minimumTenure, // Lower bound on the tabu tenure.
+        int maximumTenure) // Upper bound on the tabu tenure.
     { // Establish the initial state of UniformRandomTabuTenurePolicy.
         if (minimumTenure <= 0)
         {
@@ -36,17 +36,17 @@ public sealed class UniformRandomTabuTenurePolicy : ITabuTenurePolicy
     } // Complete UniformRandomTabuTenurePolicy construction after its initialization steps.
 
     /// <summary>Lower bound on the tabu tenure.</summary>
-    public int MinimumTenure { get; }
+    public int MinimumTenure { get; } // Lower bound on the tabu tenure.
     /// <summary>Upper bound on the tabu tenure.</summary>
-    public int MaximumTenure { get; }
+    public int MaximumTenure { get; } // Upper bound on the tabu tenure.
 
     /// <summary>Selects the tenure for a tabu registration.</summary>
     /// <param name="context">Move and trajectory information available to the policy.</param>
     /// <param name="random">Run-owned source available for randomized tenure.</param>
     /// <returns>The tenure expressed in search iterations.</returns>
-    public int GetTenure(
-        in TabuTenureContext context,
-        IRandomSource random)
+    public int GetTenure( // Selects the tenure for a tabu registration.
+        in TabuTenureContext context, // Move and trajectory information available to the policy.
+        IRandomSource random) // Run-owned source available for randomized tenure.
     {
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 

@@ -1,10 +1,10 @@
 namespace MetaheuristicsPlatform.Callbacks;
 
 /// <summary>Maps lifecycle event kinds to callback-selection flags.</summary>
-public static class OptimizationEventKindExtensions
+public static class OptimizationEventKindExtensions // Maps lifecycle event kinds to callback-selection flags.
 {
     /// <summary>Gets the corresponding callback flag.</summary>
-    public static OptimizationCallbackEvents ToCallbackFlag(this OptimizationEventKind kind) =>
+    public static OptimizationCallbackEvents ToCallbackFlag(this OptimizationEventKind kind) => // Gets the corresponding callback flag.
         kind switch
         {
             OptimizationEventKind.Started => OptimizationCallbackEvents.Started,

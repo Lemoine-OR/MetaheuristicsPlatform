@@ -8,12 +8,12 @@ public sealed class DynamicMabHyperHeuristicParameters : IMetaheuristicParameter
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 400; // Expose the iteration budget used by the search loop.
     /// <summary>Configured weight governing the magnitude of an adaptive update.</summary>
-    public double LearningRate { get; init; } = 0.2;
+    public double LearningRate { get; init; } = 0.2; // Configured weight governing the magnitude of an adaptive update.
     /// <summary>Weight assigned to exploration in the search update.</summary>
-    public double Exploration { get; init; } = 1.0;
+    public double Exploration { get; init; } = 1.0; // Weight assigned to exploration in the search update.
     /// <summary>Gets the configured change threshold for the search.</summary>
     /// <remarks>The property initializer supplies <c>1.5</c>.</remarks>
-    public double ChangeThreshold { get; init; } = 1.5;
+    public double ChangeThreshold { get; init; } = 1.5; // Gets the configured change threshold for the search.
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.

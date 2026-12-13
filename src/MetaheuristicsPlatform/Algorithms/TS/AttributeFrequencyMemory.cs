@@ -17,9 +17,9 @@ public sealed class AttributeFrequencyMemory<TAttribute>
     /// <param name="initialCapacity">Initial storage capacity requested for the component.</param>
     /// <param name="comparer">Equality comparer used by the component.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
-    public AttributeFrequencyMemory(
-        int initialCapacity = 128,
-        IEqualityComparer<TAttribute>? comparer = null)
+    public AttributeFrequencyMemory( // Initializes the component with the supplied settings.
+        int initialCapacity = 128, // Initial storage capacity requested for the component.
+        IEqualityComparer<TAttribute>? comparer = null) // Equality comparer used by the component.
     { // Establish the initial state of AttributeFrequencyMemory.
         if (initialCapacity < 0)
         {
@@ -32,12 +32,12 @@ public sealed class AttributeFrequencyMemory<TAttribute>
     } // Complete AttributeFrequencyMemory construction after its initialization steps.
 
     /// <summary>Number of entries currently represented by the component.</summary>
-    public int Count => _frequency.Count;
+    public int Count => _frequency.Count; // Number of entries currently represented by the component.
 
     /// <summary>Looks up the number of times a tabu attribute has been recorded.</summary>
     /// <param name="attribute">The attribute tracked by the tabu memory.</param>
     /// <returns>The stored occurrence count.</returns>
-    public long GetFrequency(in TAttribute attribute) =>
+    public long GetFrequency(in TAttribute attribute) => // Looks up the number of times a tabu attribute has been recorded.
         _frequency.TryGetValue(attribute, out long count)
             ? count
             : 0L;
@@ -45,7 +45,7 @@ public sealed class AttributeFrequencyMemory<TAttribute>
     /// <summary>Increments the occurrence count of a tabu attribute.</summary>
     /// <param name="attribute">The attribute tracked by the tabu memory.</param>
     /// <returns>The updated count for the recorded attribute.</returns>
-    public long Record(in TAttribute attribute)
+    public long Record(in TAttribute attribute) // Increments the occurrence count of a tabu attribute.
     {
         long next = checked(GetFrequency(in attribute) + 1L);
         _frequency[attribute] = next;
@@ -53,5 +53,5 @@ public sealed class AttributeFrequencyMemory<TAttribute>
     }
 
     /// <summary>Discards the stored observations and resets the memory.</summary>
-    public void Clear() => _frequency.Clear();
+    public void Clear() => _frequency.Clear(); // Discards the stored observations and resets the memory.
 }

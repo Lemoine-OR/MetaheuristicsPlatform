@@ -10,10 +10,10 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies;
 public interface IPsoTopology
 {
     /// <summary>Gets scientific and structural topology metadata.</summary>
-    PsoTopologyDescriptor Descriptor { get; }
+    PsoTopologyDescriptor Descriptor { get; } // Gets scientific and structural topology metadata.
 
     /// <summary>Constructs or rebuilds the topology for the supplied swarm state.</summary>
-    NeighborhoodGraph CreateGraph(
+    NeighborhoodGraph CreateGraph( // Constructs or rebuilds the topology for the supplied swarm state.
         PsoTopologyContext context,
         IRandomSource random);
 }

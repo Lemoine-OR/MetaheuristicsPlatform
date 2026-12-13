@@ -17,8 +17,8 @@ public sealed class TrajectoryAcceptanceLargeNeighborhoodAdapter :
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="policy">Underlying policy delegated to by the adapter.</param>
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
-    public TrajectoryAcceptanceLargeNeighborhoodAdapter(
-        ITrajectoryAcceptancePolicy policy)
+    public TrajectoryAcceptanceLargeNeighborhoodAdapter( // Initializes the component with the supplied settings.
+        ITrajectoryAcceptancePolicy policy) // Underlying policy delegated to by the adapter.
     { // Establish the initial state of TrajectoryAcceptanceLargeNeighborhoodAdapter.
         _policy =
             policy ??
@@ -29,9 +29,9 @@ public sealed class TrajectoryAcceptanceLargeNeighborhoodAdapter :
     /// <param name="context">Search state used by this operation.</param>
     /// <param name="random">Run-owned random source available to the operation.</param>
     /// <returns>True when the policy accepts the transition.</returns>
-    public bool ShouldAccept(
-        in LargeNeighborhoodAcceptanceContext context,
-        IRandomSource random)
+    public bool ShouldAccept( // Decides whether to retain the proposed transition.
+        in LargeNeighborhoodAcceptanceContext context, // Search state used by this operation.
+        IRandomSource random) // Run-owned random source available to the operation.
     {
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
@@ -51,13 +51,13 @@ public sealed class TrajectoryAcceptanceLargeNeighborhoodAdapter :
 }
 
 /// <summary>Convenience constructors for acceptance criteria studied in advanced ALNS.</summary>
-public static class AdvancedAdaptiveLargeNeighborhoodAcceptance
+public static class AdvancedAdaptiveLargeNeighborhoodAcceptance // Convenience constructors for acceptance criteria studied in advanced ALNS.
 {
     /// <summary>Creates a policy that bounds deterioration relative to the incumbent.</summary>
     /// <param name="threshold">The permitted deterioration relative to the incumbent objective.</param>
     /// <returns>The threshold acceptance policy.</returns>
-    public static ILargeNeighborhoodAcceptancePolicy Threshold(
-        double threshold) =>
+    public static ILargeNeighborhoodAcceptancePolicy Threshold( // Creates a policy that bounds deterioration relative to the incumbent.
+        double threshold) => // The permitted deterioration relative to the incumbent objective.
         new TrajectoryAcceptanceLargeNeighborhoodAdapter(
             new ThresholdAcceptancePolicy(
                 threshold));
@@ -65,8 +65,8 @@ public static class AdvancedAdaptiveLargeNeighborhoodAcceptance
     /// <summary>Creates a policy that bounds deterioration relative to the record.</summary>
     /// <param name="deviation">The permitted deterioration relative to the best recorded objective.</param>
     /// <returns>The record-to-record acceptance policy.</returns>
-    public static ILargeNeighborhoodAcceptancePolicy RecordToRecordTravel(
-        double deviation) =>
+    public static ILargeNeighborhoodAcceptancePolicy RecordToRecordTravel( // Creates a policy that bounds deterioration relative to the record.
+        double deviation) => // The permitted deterioration relative to the best recorded objective.
         new TrajectoryAcceptanceLargeNeighborhoodAdapter(
             new RecordToRecordTravelAcceptancePolicy(
                 deviation));
@@ -74,8 +74,8 @@ public static class AdvancedAdaptiveLargeNeighborhoodAcceptance
     /// <summary>Adapts a trajectory acceptance policy to large neighborhood search.</summary>
     /// <param name="policy">The trajectory acceptance policy to adapt.</param>
     /// <returns>The adapted policy.</returns>
-    public static ILargeNeighborhoodAcceptancePolicy FromTrajectoryPolicy(
-        ITrajectoryAcceptancePolicy policy) =>
+    public static ILargeNeighborhoodAcceptancePolicy FromTrajectoryPolicy( // Adapts a trajectory acceptance policy to large neighborhood search.
+        ITrajectoryAcceptancePolicy policy) => // The trajectory acceptance policy to adapt.
         new TrajectoryAcceptanceLargeNeighborhoodAdapter(
             policy);
 }

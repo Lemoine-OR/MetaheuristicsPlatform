@@ -1,7 +1,7 @@
 [CmdletBinding()] # Enable standard PowerShell advanced-script binding.
 param( # Allow callers to select the inputs used by the documentation script.
-    [string]$Root = (Split-Path -Parent $PSScriptRoot),
-    [string]$Site = (Join-Path (Split-Path -Parent $PSScriptRoot) "Documentation\site")
+    [string]$Root = (Split-Path -Parent $PSScriptRoot), # Default source lookup to the repository containing the script.
+    [string]$Site = (Join-Path (Split-Path -Parent $PSScriptRoot) "Documentation\site") # Default generated site output to the repository's documentation directory.
 )
 
 $ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
@@ -67,8 +67,8 @@ function Get-DoxygenPageFile([string]$RelativePage) {
     return 'md_' + $relative.Replace('/', '_2') + '.html'
 }
 
-$catalogPath = Join-Path $Root "docs\algorithm-catalog.json"
-$catalog =
+$catalogPath = Join-Path $Root "docs\algorithm-catalog.json" # Read catalog metadata from the checked-out repository.
+$catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     (Read-Utf8Path $catalogPath) |
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
@@ -77,7 +77,7 @@ $checkedApiExamples = 0
 $checkedScienceLinks = 0
 
 foreach ($algorithm in @($catalog.algorithms)) {
-    $pagePath =
+    $pagePath = # Resolve the documentation page in the configured checkout.
         Join-Path $Site ("algorithms\" + [string]$algorithm.id + ".html")
 
     $html = Read-Utf8Path $pagePath

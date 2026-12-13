@@ -32,15 +32,15 @@ public sealed class CachedEvaluationPipeline<TCandidate, TSolution, TKey> :
     /// <exception cref="ArgumentNullException">The pipeline, key selector, cache, or solution cloner is null.</exception>
     /// <exception cref="ArgumentException">The pipeline uses Lamarckian feedback and no candidate cloner is supplied.</exception>
     /// <remarks>Callers using concurrent evaluation must provide thread-safe dependencies. Equal keys must have reusable outcomes and equivalent feedback.</remarks>
-    public CachedEvaluationPipeline(
-        IEvaluationPipeline<TCandidate, TSolution> inner,
-        IEvaluationCacheKeySelector<TCandidate, TKey> keySelector,
-        IEvaluationCache<
-            TKey,
+    public CachedEvaluationPipeline( // Wraps a pipeline with outcome caching and ownership-safe snapshots.
+        IEvaluationPipeline<TCandidate, TSolution> inner, // Pipeline used on a cache miss.
+        IEvaluationCacheKeySelector<TCandidate, TKey> keySelector, // Selector that maps each pre-evaluation candidate to its cache identity.
+        IEvaluationCache< // Storage for complete evaluation outcomes.
+            TKey, // Storage for complete evaluation outcomes.
             EvaluationCacheEntry<TCandidate, TSolution>> cache,
-        IEvaluationSnapshotCloner<TSolution> solutionCloner,
-        IEvaluationSnapshotCloner<TCandidate>? candidateCloner = null,
-        IEvaluationPipelineMetricsSink? metricsSink = null)
+        IEvaluationSnapshotCloner<TSolution> solutionCloner, // Cloner used to isolate stored and returned solutions.
+        IEvaluationSnapshotCloner<TCandidate>? candidateCloner = null, // Cloner required when Lamarckian feedback updates the candidate.
+        IEvaluationPipelineMetricsSink? metricsSink = null) // Optional observer of cache hits and misses.
     { // Establish the initial state of CachedEvaluationPipeline.
         _inner =
             inner ??
@@ -93,8 +93,8 @@ public sealed class CachedEvaluationPipeline<TCandidate, TSolution, TKey> :
     /// <param name="cancellationToken">Token checked before lookup and passed to a newly executed evaluation.</param>
     /// <returns>Fitness, an isolated solution snapshot, and the original evaluation flags.</returns>
     /// <exception cref="OperationCanceledException">Cancellation is observed during lookup or evaluation.</exception>
-    public EvaluationPipelineResult<TSolution> Evaluate(
-        ref TCandidate candidate,
+    public EvaluationPipelineResult<TSolution> Evaluate( // Evaluates or reuses the complete outcome associated with the candidate's key.
+        ref TCandidate candidate, // Candidate used for lookup. A stored Lamarckian snapshot replaces it when available.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {
         cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
@@ -150,7 +150,7 @@ public sealed class CachedEvaluationPipeline<TCandidate, TSolution, TKey> :
     }
 
     /// <summary>Invokes the configured cache's clear operation.</summary>
-    public void ClearCache() =>
+    public void ClearCache() => // Invokes the configured cache's clear operation.
         _cache.Clear();
 
     private EvaluationCacheEntry<TCandidate, TSolution>

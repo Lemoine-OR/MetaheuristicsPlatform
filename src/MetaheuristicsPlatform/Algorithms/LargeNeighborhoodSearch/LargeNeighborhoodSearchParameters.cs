@@ -11,7 +11,7 @@ public sealed class LargeNeighborhoodSearchParameters : IMetaheuristicParameters
     public int DestructionSize { get; init; } = 10;
 
     /// <summary>Maximum number of complete destroy-repair-accept cycles.</summary>
-    public int MaximumIterations { get; init; } = 500;
+    public int MaximumIterations { get; init; } = 500; // Maximum number of complete destroy-repair-accept cycles.
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.

@@ -19,9 +19,9 @@ public sealed class WeightedFullyInformedInfluencePolicy : IPsoInfluencePolicy
     /// <param name="weightProvider">Component that supplies individual informer weights.</param>
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
-    public WeightedFullyInformedInfluencePolicy(
-        double totalAccelerationCoefficient,
-        IInformerWeightProvider weightProvider)
+    public WeightedFullyInformedInfluencePolicy( // Creates the policy with the supplied configuration.
+        double totalAccelerationCoefficient, // Total acceleration assigned across informers.
+        IInformerWeightProvider weightProvider) // Component that supplies individual informer weights.
     { // Establish the initial state of WeightedFullyInformedInfluencePolicy.
         if (!double.IsFinite(totalAccelerationCoefficient) ||
             totalAccelerationCoefficient < 0.0)
@@ -39,7 +39,7 @@ public sealed class WeightedFullyInformedInfluencePolicy : IPsoInfluencePolicy
     } // Complete WeightedFullyInformedInfluencePolicy construction after its initialization steps.
 
     /// <summary>Total acceleration distributed across informers.</summary>
-    public double TotalAccelerationCoefficient { get; }
+    public double TotalAccelerationCoefficient { get; } // Total acceleration distributed across informers.
 
     /// <summary>Metadata used to identify and classify the implementation.</summary>
     public PsoInfluenceDescriptor Descriptor { get; } = new()
@@ -63,13 +63,13 @@ public sealed class WeightedFullyInformedInfluencePolicy : IPsoInfluencePolicy
     /// <param name="context">Search state used by this operation.</param>
     /// <param name="random">Run-owned random source available to the operation.</param>
     /// <param name="destination">Caller-owned buffer receiving the computed values.</param>
-    public void ComputeAttraction(
-        int particle,
-        PsoSocialContext context,
-        IRandomSource random,
-        Span<double> destination)
+    public void ComputeAttraction( // Writes the social attraction contribution for a particle into caller-supplied storage.
+        int particle, // Index of the particle being processed.
+        PsoSocialContext context, // Search state used by this operation.
+        IRandomSource random, // Run-owned random source available to the operation.
+        Span<double> destination) // Caller-owned buffer receiving the computed values.
     {
-        ArgumentNullException.ThrowIfNull(context);
+        ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         if (destination.Length != context.Dimension)
@@ -102,7 +102,7 @@ public sealed class WeightedFullyInformedInfluencePolicy : IPsoInfluencePolicy
 
         double totalWeight = 0.0;
 
-        for (int i = 0; i < weights.Length; i++)
+        for (int i = 0; i < weights.Length; i++) // Visit each element of weights in index order.
         {
             double weight = weights[i];
 

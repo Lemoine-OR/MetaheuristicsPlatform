@@ -9,7 +9,7 @@ public sealed class UndirectedGraphBuilder
     private readonly HashSet<ulong> _edges = [];
 
     /// <summary>Initializes a graph builder.</summary>
-    public UndirectedGraphBuilder(int nodeCount)
+    public UndirectedGraphBuilder(int nodeCount) // Initializes a graph builder.
     { // Establish the initial state of UndirectedGraphBuilder.
         if (nodeCount <= 0)
         {
@@ -20,10 +20,10 @@ public sealed class UndirectedGraphBuilder
     } // Complete UndirectedGraphBuilder construction after its initialization steps.
 
     /// <summary>Gets the number of vertices.</summary>
-    public int NodeCount { get; }
+    public int NodeCount { get; } // Gets the number of vertices.
 
     /// <summary>Adds an undirected edge. Duplicate edges are ignored.</summary>
-    public void AddEdge(int first, int second)
+    public void AddEdge(int first, int second) // Adds an undirected edge. Duplicate edges are ignored.
     {
         ValidateNode(first);
         ValidateNode(second);
@@ -31,7 +31,7 @@ public sealed class UndirectedGraphBuilder
     }
 
     /// <summary>Adds a self-loop to each node.</summary>
-    public void AddSelfLoops()
+    public void AddSelfLoops() // Adds a self-loop to each node.
     {
         for (int i = 0; i < NodeCount; i++)
         {
@@ -40,9 +40,9 @@ public sealed class UndirectedGraphBuilder
     }
 
     /// <summary>Adds all pairwise edges in a clique.</summary>
-    public void AddClique(ReadOnlySpan<int> nodes, bool includeSelf = false)
+    public void AddClique(ReadOnlySpan<int> nodes, bool includeSelf = false) // Adds all pairwise edges in a clique.
     {
-        for (int i = 0; i < nodes.Length; i++)
+        for (int i = 0; i < nodes.Length; i++) // Visit each element of nodes in index order.
         {
             ValidateNode(nodes[i]);
 
@@ -59,10 +59,10 @@ public sealed class UndirectedGraphBuilder
     }
 
     /// <summary>Builds the immutable CSR graph.</summary>
-    public NeighborhoodGraph Build()
+    public NeighborhoodGraph Build() // Builds the immutable CSR graph.
     {
         List<int>[] adjacency = new List<int>[NodeCount];
-        for (int i = 0; i < adjacency.Length; i++)
+        for (int i = 0; i < adjacency.Length; i++) // Visit each element of adjacency in index order.
         {
             adjacency[i] = [];
         }

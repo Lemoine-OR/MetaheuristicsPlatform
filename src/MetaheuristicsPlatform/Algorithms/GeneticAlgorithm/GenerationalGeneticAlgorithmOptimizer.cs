@@ -27,11 +27,11 @@ public sealed class GenerationalGeneticAlgorithmOptimizer<TSolution> :
     /// <param name="crossover">Component or callback that combines parent solutions.</param>
     /// <param name="mutation">Component or callback that generates a variation of a solution.</param>
     /// <param name="tournamentSize">Number of candidates compared in a selection tournament.</param>
-    public GenerationalGeneticAlgorithmOptimizer(
-        IGeneticPopulationInitializer<TSolution> initializer,
-        IGeneticCrossoverMethod<TSolution> crossover,
-        IGeneticMutationMethod<TSolution> mutation,
-        int tournamentSize = 2)
+    public GenerationalGeneticAlgorithmOptimizer( // Creates the optimizer with the components it will use to execute a run.
+        IGeneticPopulationInitializer<TSolution> initializer, // Component or callback that supplies the initial population.
+        IGeneticCrossoverMethod<TSolution> crossover, // Component or callback that combines parent solutions.
+        IGeneticMutationMethod<TSolution> mutation, // Component or callback that generates a variation of a solution.
+        int tournamentSize = 2) // Number of candidates compared in a selection tournament.
         : this(
             initializer,
             new TournamentGeneticParentSelectionMethod<TSolution>(
@@ -46,11 +46,11 @@ public sealed class GenerationalGeneticAlgorithmOptimizer<TSolution> :
     /// <param name="parentSelection">Strategy that selects parents from the current population.</param>
     /// <param name="crossover">Component or callback that combines parent solutions.</param>
     /// <param name="mutation">Component or callback that generates a variation of a solution.</param>
-    public GenerationalGeneticAlgorithmOptimizer(
-        IGeneticPopulationInitializer<TSolution> initializer,
-        IGeneticParentSelectionMethod<TSolution> parentSelection,
-        IGeneticCrossoverMethod<TSolution> crossover,
-        IGeneticMutationMethod<TSolution> mutation)
+    public GenerationalGeneticAlgorithmOptimizer( // Creates the optimizer with the components it will use to execute a run.
+        IGeneticPopulationInitializer<TSolution> initializer, // Component or callback that supplies the initial population.
+        IGeneticParentSelectionMethod<TSolution> parentSelection, // Strategy that selects parents from the current population.
+        IGeneticCrossoverMethod<TSolution> crossover, // Component or callback that combines parent solutions.
+        IGeneticMutationMethod<TSolution> mutation) // Component or callback that generates a variation of a solution.
         : this(
             initializer,
             parentSelection,
@@ -110,12 +110,12 @@ public sealed class GenerationalGeneticAlgorithmOptimizer<TSolution> :
     /// <param name="cancellationToken">Token the run can observe when cancellation is requested.</param>
     /// <returns>The optimization result, including the best solution tracked by the run.</returns>
     public OptimizationResult<TSolution> Optimize( // Start the platform lifecycle with the problem and policies chosen by the caller.
-        IOptimizationProblem<TSolution> problem,
-        GeneticAlgorithmParameters parameters,
-        ISolutionCloner<TSolution> solutionCloner,
+        IOptimizationProblem<TSolution> problem, // Problem that supplies the objective and its optimization direction.
+        GeneticAlgorithmParameters parameters, // Algorithm-specific configuration for this run.
+        ISolutionCloner<TSolution> solutionCloner, // Cloner used to capture independent solution snapshots.
         IStoppingCriterion stoppingCriterion, // Receive the policy that decides when to stop at a checkpoint.
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
-        IOptimizationCallback<TSolution>? callback = null,
+        IOptimizationCallback<TSolution>? callback = null, // Optional observer of the optimization lifecycle.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.

@@ -6,7 +6,7 @@ namespace MetaheuristicsPlatform.Algorithms.Neighborhood;
 public interface ISolutionDistance<TSolution>
 {
     /// <summary>Returns a finite non-negative distance between two feasible solutions.</summary>
-    double Distance(
+    double Distance( // Returns a finite non-negative distance between two feasible solutions.
         in TSolution first,
         in TSolution second);
 }

@@ -8,9 +8,9 @@ public sealed class MoeadParameters : IMetaheuristicParameters
     /// <summary>Gets the configured generation limit.</summary>
     public int MaximumGenerations { get; init; } = 200; // Expose the generation budget independently of the stopping criterion.
     /// <summary>Configured number of entries considered in the neighborhood.</summary>
-    public int NeighborhoodSize { get; init; } = 20;
+    public int NeighborhoodSize { get; init; } = 20; // Configured number of entries considered in the neighborhood.
     /// <summary>Scale applied to the difference vector in differential mutation.</summary>
-    public double DifferentialWeight { get; init; } = 0.5;
+    public double DifferentialWeight { get; init; } = 0.5; // Scale applied to the difference vector in differential mutation.
     /// <summary>Gets the configured probability of attempting crossover.</summary>
     public double CrossoverProbability { get; init; } = 1.0; // Supply the probability used by the recombination decision.
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>

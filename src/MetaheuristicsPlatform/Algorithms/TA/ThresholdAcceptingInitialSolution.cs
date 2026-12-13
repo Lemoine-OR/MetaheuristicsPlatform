@@ -10,9 +10,9 @@ public interface IThresholdAcceptingInitialSolutionGenerator<TSolution>
     /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
     /// <param name="random">Run-owned random source available to the operation.</param>
     /// <returns>The starting solution.</returns>
-    TSolution Create(
-        IOptimizationProblem<TSolution> problem,
-        IRandomSource random);
+    TSolution Create( // Produces a starting solution for the supplied problem.
+        IOptimizationProblem<TSolution> problem, // Problem supplying the objective and any domain-specific constraints.
+        IRandomSource random); // Run-owned random source available to the operation.
 }
 
 /// <summary>Delegate-backed Threshold Accepting initial-solution generator.</summary>
@@ -27,10 +27,10 @@ public sealed class DelegateThresholdAcceptingInitialSolutionGenerator<TSolution
     /// <summary>Creates an adapter around a caller-supplied callback.</summary>
     /// <param name="factory">Callback or factory used to create the requested run component.</param>
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
-    public DelegateThresholdAcceptingInitialSolutionGenerator(
-        Func<
-            IOptimizationProblem<TSolution>,
-            IRandomSource,
+    public DelegateThresholdAcceptingInitialSolutionGenerator( // Creates an adapter around a caller-supplied callback.
+        Func< // Callback or factory used to create the requested run component.
+            IOptimizationProblem<TSolution>, // Callback or factory used to create the requested run component.
+            IRandomSource, // Callback or factory used to create the requested run component.
             TSolution> factory)
     { // Establish the initial state of DelegateThresholdAcceptingInitialSolutionGenerator.
         _factory =
@@ -41,9 +41,9 @@ public sealed class DelegateThresholdAcceptingInitialSolutionGenerator<TSolution
     /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
     /// <param name="random">Run-owned random source available to the operation.</param>
     /// <returns>The starting solution.</returns>
-    public TSolution Create(
-        IOptimizationProblem<TSolution> problem,
-        IRandomSource random)
+    public TSolution Create( // Produces a starting solution for the supplied problem.
+        IOptimizationProblem<TSolution> problem, // Problem supplying the objective and any domain-specific constraints.
+        IRandomSource random) // Run-owned random source available to the operation.
     {
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.

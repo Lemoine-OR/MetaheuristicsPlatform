@@ -14,7 +14,7 @@ public sealed class ConstantAntSystemDepositPolicy<TSolution> :
     /// <summary>Creates the policy with the supplied configuration.</summary>
     /// <param name="deposit">Constant pheromone amount supplied by the policy.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
-    public ConstantAntSystemDepositPolicy(double deposit = 1.0)
+    public ConstantAntSystemDepositPolicy(double deposit = 1.0) // Creates the policy with the supplied configuration.
     { // Establish the initial state of ConstantAntSystemDepositPolicy.
         if (!double.IsFinite(deposit) || deposit < 0.0)
         {
@@ -25,10 +25,10 @@ public sealed class ConstantAntSystemDepositPolicy<TSolution> :
     } // Complete ConstantAntSystemDepositPolicy construction after its initialization steps.
 
     /// <summary>Stable component identifier.</summary>
-    public string Id => AntColonyComponentIds.ConstantDeposit;
+    public string Id => AntColonyComponentIds.ConstantDeposit; // Stable component identifier.
 
     /// <summary>Returns the deposit multiplier applied to every used pheromone key.</summary>
-    public double GetDeposit(
+    public double GetDeposit( // Returns the deposit multiplier applied to every used pheromone key.
         in TSolution solution,
         double objective,
         int antIndex,
@@ -49,7 +49,7 @@ public sealed class PositiveInverseObjectiveAntSystemDepositPolicy<TSolution> :
     /// <summary>Creates the policy with the supplied configuration.</summary>
     /// <param name="q">Numerator used in the inverse-objective deposit.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
-    public PositiveInverseObjectiveAntSystemDepositPolicy(double q = 1.0)
+    public PositiveInverseObjectiveAntSystemDepositPolicy(double q = 1.0) // Creates the policy with the supplied configuration.
     { // Establish the initial state of PositiveInverseObjectiveAntSystemDepositPolicy.
         if (!double.IsFinite(q) || q <= 0.0)
         {
@@ -60,10 +60,10 @@ public sealed class PositiveInverseObjectiveAntSystemDepositPolicy<TSolution> :
     } // Complete PositiveInverseObjectiveAntSystemDepositPolicy construction after its initialization steps.
 
     /// <summary>Stable component identifier.</summary>
-    public string Id => AntColonyComponentIds.PositiveInverseObjectiveDeposit;
+    public string Id => AntColonyComponentIds.PositiveInverseObjectiveDeposit; // Stable component identifier.
 
     /// <summary>Returns the deposit multiplier applied to every used pheromone key.</summary>
-    public double GetDeposit(
+    public double GetDeposit( // Returns the deposit multiplier applied to every used pheromone key.
         in TSolution solution,
         double objective,
         int antIndex,

@@ -1,7 +1,7 @@
 namespace MetaheuristicsPlatform.Catalog;
 
 /// <summary>Lists known algorithm identities and their implementation metadata.</summary>
-public static class MetaheuristicCatalog
+public static class MetaheuristicCatalog // Lists known algorithm identities and their implementation metadata.
 {
     private static readonly MetaheuristicCatalogEntry[] Entries =
     [
@@ -2178,9 +2178,9 @@ new(
     /// <param name="id">Stable identifier to look up.</param>
     /// <param name="entry">Catalog entry returned on a successful lookup.</param>
     /// <returns>True when the identifier is present.</returns>
-    public static bool TryGet(
-        string id,
-        out MetaheuristicCatalogEntry? entry)
+    public static bool TryGet( // Attempts to retrieve a catalog entry by its stable identifier.
+        string id, // Stable identifier to look up.
+        out MetaheuristicCatalogEntry? entry) // Catalog entry returned on a successful lookup.
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(id);
 
@@ -2192,8 +2192,8 @@ new(
     /// <summary>Looks up a required registration by its identifier.</summary>
     /// <param name="id">Stable identifier to look up.</param>
     /// <returns>The entry registered under the supplied identifier.</returns>
-    public static MetaheuristicCatalogEntry GetRequired(
-        string id)
+    public static MetaheuristicCatalogEntry GetRequired( // Looks up a required registration by its identifier.
+        string id) // Stable identifier to look up.
     {
         if (!TryGet(
                 id,

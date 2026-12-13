@@ -37,21 +37,21 @@ public sealed class MetropolisAcceptancePolicy :
     /// <summary>Initializes a policy with the effective temperature of the first level.</summary>
     /// <param name="temperature">Finite, positive temperature in objective units.</param>
     /// <exception cref="ArgumentOutOfRangeException">The temperature is nonfinite or nonpositive.</exception>
-    public MetropolisAcceptancePolicy(
-        double temperature)
+    public MetropolisAcceptancePolicy( // Initializes a policy with the effective temperature of the first level.
+        double temperature) // Finite, positive temperature in objective units.
     { // Establish the initial state of MetropolisAcceptancePolicy.
         SetTemperature(
             temperature);
     } // Complete MetropolisAcceptancePolicy construction after its initialization steps.
 
     /// <summary>Gets the effective temperature used for the next acceptance decision.</summary>
-    public double Temperature { get; private set; }
+    public double Temperature { get; private set; } // Gets the effective temperature used for the next acceptance decision.
 
     /// <summary>Sets the effective temperature for subsequent acceptance decisions.</summary>
     /// <param name="temperature">New finite, strictly positive temperature in objective units.</param>
     /// <exception cref="ArgumentOutOfRangeException">The temperature is nonfinite or nonpositive.</exception>
-    public void SetTemperature(
-        double temperature)
+    public void SetTemperature( // Sets the effective temperature for subsequent acceptance decisions.
+        double temperature) // New finite, strictly positive temperature in objective units.
     {
         if (!double.IsFinite(temperature) ||
             temperature <= 0.0)
@@ -71,9 +71,9 @@ public sealed class MetropolisAcceptancePolicy :
     /// <exception cref="ArgumentNullException">The random source is null.</exception>
     /// <exception cref="ArgumentOutOfRangeException">A worsening transition supplies an unsupported sense or nonfinite degradation.</exception>
     /// <remarks>The supplied quality must describe the two objectives under the supplied sense.</remarks>
-    public bool ShouldAccept(
-        in TrajectoryAcceptanceContext context,
-        IRandomSource random)
+    public bool ShouldAccept( // Accepts a non-worsening transition or samples the Metropolis rule for a worsening one.
+        in TrajectoryAcceptanceContext context, // Supplies the transition quality, objective sense, and two objective values.
+        IRandomSource random) // Run-owned source for the uniform draw on a worsening transition.
     {
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
@@ -108,11 +108,11 @@ public sealed class MetropolisAcceptancePolicy :
     /// <param name="candidateObjective">Objective at the proposed point.</param>
     /// <returns>The objective loss, clamped to zero for finite equal or improving values.</returns>
     /// <exception cref="ArgumentOutOfRangeException">The optimization sense is unsupported.</exception>
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    [MethodImpl(MethodImplOptions.AggressiveInlining)] // Computes the objective loss in the direction opposite to improvement.
     public static double ComputeDegradation(
-        OptimizationSense sense,
-        double currentObjective,
-        double candidateObjective)
+        OptimizationSense sense, // Whether smaller or larger objective values are preferred.
+        double currentObjective, // Objective before the move.
+        double candidateObjective) // Objective at the proposed point.
     {
         return
             TrajectoryObjectiveComparison.ComputeDegradation(
@@ -126,10 +126,10 @@ public sealed class MetropolisAcceptancePolicy :
     /// <param name="temperature">Finite, positive effective temperature in the same units as the loss.</param>
     /// <returns>One for zero loss, otherwise the exponential of minus the loss divided by temperature.</returns>
     /// <exception cref="ArgumentOutOfRangeException">The loss or temperature is outside its domain.</exception>
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    [MethodImpl(MethodImplOptions.AggressiveInlining)] // Computes the Metropolis retention probability for a given objective loss.
     public static double AcceptanceProbability(
-        double degradation,
-        double temperature)
+        double degradation, // Finite, nonnegative objective loss.
+        double temperature) // Finite, positive effective temperature in the same units as the loss.
     {
         if (!double.IsFinite(degradation) ||
             degradation < 0.0)

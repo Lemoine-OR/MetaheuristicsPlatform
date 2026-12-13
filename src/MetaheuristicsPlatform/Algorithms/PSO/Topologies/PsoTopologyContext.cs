@@ -13,7 +13,7 @@ public sealed class PsoTopologyContext
     private readonly IReadOnlyList<double[]>? _positions;
 
     /// <summary>Initializes a topology context.</summary>
-    public PsoTopologyContext(
+    public PsoTopologyContext( // Initializes a topology context.
         int swarmSize,
         long iteration,
         OptimizationSense sense,
@@ -58,23 +58,23 @@ public sealed class PsoTopologyContext
     } // Complete PsoTopologyContext construction after its initialization steps.
 
     /// <summary>Number of particles represented by the swarm.</summary>
-    public int SwarmSize { get; }
+    public int SwarmSize { get; } // Number of particles represented by the swarm.
     /// <summary>Iteration index recorded at the checkpoint.</summary>
-    public long Iteration { get; }
+    public long Iteration { get; } // Iteration index recorded at the checkpoint.
     /// <summary>Direction used to compare objective values.</summary>
-    public OptimizationSense Sense { get; }
+    public OptimizationSense Sense { get; } // Direction used to compare objective values.
 
     /// <summary>Whether the context carries one current fitness per particle.</summary>
-    public bool HasCurrentFitness => _currentFitness.Length == SwarmSize;
+    public bool HasCurrentFitness => _currentFitness.Length == SwarmSize; // Whether the context carries one current fitness per particle.
     /// <summary>Whether the context carries one historical best fitness per particle.</summary>
-    public bool HasPersonalBestFitness => _personalBestFitness.Length == SwarmSize;
+    public bool HasPersonalBestFitness => _personalBestFitness.Length == SwarmSize; // Whether the context carries one historical best fitness per particle.
     /// <summary>Whether particle coordinates are available to the topology.</summary>
-    public bool HasPositions => _positions is not null;
+    public bool HasPositions => _positions is not null; // Whether particle coordinates are available to the topology.
 
     /// <summary>Reads the objective at the current position of a particle.</summary>
     /// <param name="particle">The zero-based index of the particle.</param>
     /// <returns>The current fitness for the requested index.</returns>
-    public double GetCurrentFitness(int particle)
+    public double GetCurrentFitness(int particle) // Reads the objective at the current position of a particle.
     {
         ValidateParticle(particle);
         if (!HasCurrentFitness)
@@ -89,7 +89,7 @@ public sealed class PsoTopologyContext
     /// <summary>Obtains the personal-best fitness recorded for a particle.</summary>
     /// <param name="particle">Index of the particle being processed.</param>
     /// <returns>Fitness of the particle&apos;s best-known position.</returns>
-    public double GetPersonalBestFitness(int particle)
+    public double GetPersonalBestFitness(int particle) // Obtains the personal-best fitness recorded for a particle.
     {
         ValidateParticle(particle);
         if (!HasPersonalBestFitness)
@@ -104,7 +104,7 @@ public sealed class PsoTopologyContext
     /// <summary>Obtains the current position of a particle.</summary>
     /// <param name="particle">Index of the particle being processed.</param>
     /// <returns>The coordinates of the particle&apos;s current position.</returns>
-    public ReadOnlySpan<double> GetPosition(int particle)
+    public ReadOnlySpan<double> GetPosition(int particle) // Obtains the current position of a particle.
     {
         ValidateParticle(particle);
         if (_positions is null)

@@ -5,57 +5,57 @@ using MetaheuristicsPlatform.Random; // Use the platform abstraction for control
 namespace MetaheuristicsPlatform.HyperHeuristics;
 
 /// <summary>Represents a domain-owned solution used by the hyper-heuristic.</summary>
-public interface IHyperHeuristicSolution
+public interface IHyperHeuristicSolution // Represents a domain-owned solution used by the hyper-heuristic.
 {
     /// <summary>Copies the solution for independent use by the search.</summary>
     /// <returns>The copied solution.</returns>
-    IHyperHeuristicSolution Clone();
+    IHyperHeuristicSolution Clone(); // Copies the solution for independent use by the search.
 }
 
 /// <summary>Defines a domain operation that can be selected by a hyper-heuristic.</summary>
-public interface ILowLevelHeuristic
+public interface ILowLevelHeuristic // Defines a domain operation that can be selected by a hyper-heuristic.
 {
     /// <summary>Identifier exposed by the component for lookup and reporting.</summary>
-    string Id { get; }
+    string Id { get; } // Identifier exposed by the component for lookup and reporting.
 
     /// <summary>Applies this low-level heuristic to the supplied solution.</summary>
     /// <param name="solution">Solution passed to the operation.</param>
     /// <param name="random">Run-owned random source available to the operation.</param>
-    void Apply(
-        IHyperHeuristicSolution solution,
-        IRandomSource random);
+    void Apply( // Applies this low-level heuristic to the supplied solution.
+        IHyperHeuristicSolution solution, // Solution passed to the operation.
+        IRandomSource random); // Run-owned random source available to the operation.
 }
 
 /// <summary>Supplies candidates, evaluation, and low-level heuristics to a hyper-heuristic run.</summary>
-public interface IHyperHeuristicDomain
+public interface IHyperHeuristicDomain // Supplies candidates, evaluation, and low-level heuristics to a hyper-heuristic run.
 {
     /// <summary>Direction in which objective values are compared.</summary>
-    OptimizationSense Sense { get; }
+    OptimizationSense Sense { get; } // Direction in which objective values are compared.
 
     /// <summary>The low-level heuristic operators offered by the domain.</summary>
-    IReadOnlyList<ILowLevelHeuristic> Heuristics { get; }
+    IReadOnlyList<ILowLevelHeuristic> Heuristics { get; } // The low-level heuristic operators offered by the domain.
 
     /// <summary>Creates the domain&apos;s initial candidate.</summary>
     /// <param name="random">Run-owned random source available to the operation.</param>
     /// <returns>The initial candidate.</returns>
-    IHyperHeuristicSolution CreateInitial(
-        IRandomSource random);
+    IHyperHeuristicSolution CreateInitial( // Creates the domain's initial candidate.
+        IRandomSource random); // Run-owned random source available to the operation.
 
     /// <summary>Evaluates the supplied solution using the configured objective or evaluator.</summary>
     /// <param name="solution">Solution passed to the operation.</param>
     /// <returns>The result of evaluating the solution.</returns>
-    double Evaluate(
-        IHyperHeuristicSolution solution);
+    double Evaluate( // Evaluates the supplied solution using the configured objective or evaluator.
+        IHyperHeuristicSolution solution); // Solution passed to the operation.
 
     /// <summary>Extracts the domain&apos;s description of the supplied solution.</summary>
     /// <param name="solution">Solution passed to the operation.</param>
     /// <returns>The description used by the hyper-heuristic.</returns>
-    double[] Describe(
-        IHyperHeuristicSolution solution);
+    double[] Describe( // Extracts the domain's description of the supplied solution.
+        IHyperHeuristicSolution solution); // Solution passed to the operation.
 }
 
 /// <summary>Stores the selected solution and accounting for a hyper-heuristic run.</summary>
-public sealed class HyperHeuristicOptimizationResult
+public sealed class HyperHeuristicOptimizationResult // Stores the selected solution and accounting for a hyper-heuristic run.
 {
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="bestSolution">Best candidate retained by the run.</param>
@@ -65,13 +65,13 @@ public sealed class HyperHeuristicOptimizationResult
     /// <param name="iterations">Number of completed iterations recorded by the run.</param>
     /// <param name="seed">Random seed recorded for the run.</param>
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
-    public HyperHeuristicOptimizationResult(
-        IHyperHeuristicSolution bestSolution,
-        double bestObjective,
-        IReadOnlyList<string> heuristicTrace,
-        int evaluations,
-        int iterations,
-        ulong seed)
+    public HyperHeuristicOptimizationResult( // Initializes the component with the supplied settings.
+        IHyperHeuristicSolution bestSolution, // Best candidate retained by the run.
+        double bestObjective, // Best objective observed by the run at this checkpoint.
+        IReadOnlyList<string> heuristicTrace, // Low-level heuristic selections recorded during the run.
+        int evaluations, // Number of objective evaluations recorded by the run.
+        int iterations, // Number of completed iterations recorded by the run.
+        ulong seed) // Random seed recorded for the run.
     { // Establish the initial state of HyperHeuristicOptimizationResult.
         ArgumentNullException.ThrowIfNull(bestSolution);
         ArgumentNullException.ThrowIfNull(heuristicTrace);
@@ -85,17 +85,17 @@ public sealed class HyperHeuristicOptimizationResult
     } // Complete HyperHeuristicOptimizationResult construction after its initialization steps.
 
     /// <summary>The best solution retained by the hyper-heuristic.</summary>
-    public IHyperHeuristicSolution BestSolution { get; }
+    public IHyperHeuristicSolution BestSolution { get; } // The best solution retained by the hyper-heuristic.
     /// <summary>The objective of the best point retained by the run.</summary>
-    public double BestObjective { get; }
+    public double BestObjective { get; } // The objective of the best point retained by the run.
     /// <summary>The recorded sequence of heuristic identifiers.</summary>
-    public IReadOnlyList<string> HeuristicTrace { get; }
+    public IReadOnlyList<string> HeuristicTrace { get; } // The recorded sequence of heuristic identifiers.
     /// <summary>Number of objective evaluations recorded by the run.</summary>
-    public int Evaluations { get; }
+    public int Evaluations { get; } // Number of objective evaluations recorded by the run.
     /// <summary>Number of iterations recorded by the run.</summary>
-    public int Iterations { get; }
+    public int Iterations { get; } // Number of iterations recorded by the run.
     /// <summary>Random seed recorded for the run.</summary>
-    public ulong Seed { get; }
+    public ulong Seed { get; } // Random seed recorded for the run.
 }
 
 /// <summary>Defines the execution contract for a hyper-heuristic.</summary>
@@ -109,11 +109,11 @@ public interface IHyperHeuristicOptimizer<in TParameters>
     /// <param name="options">Optional common run settings, including the seed where applicable.</param>
     /// <param name="cancellationToken">Token used to observe cancellation during the run.</param>
     /// <returns>The result, including the outcome recorded by the implementation.</returns>
-    HyperHeuristicOptimizationResult Optimize(
-        IHyperHeuristicDomain domain,
-        TParameters parameters,
+    HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the supplied problem or domain.
+        IHyperHeuristicDomain domain, // Domain that supplies objective evaluation and low-level heuristics.
+        TParameters parameters, // Algorithm-specific settings for this run.
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
-        CancellationToken cancellationToken = default);
+        CancellationToken cancellationToken = default); // Token used to observe cancellation during the run.
 }
 
 internal sealed class HyperHeuristicCandidate

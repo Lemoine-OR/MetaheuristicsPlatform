@@ -26,11 +26,11 @@ public sealed class RecordToRecordTravelOptimizer<TSolution,TMove,TUndo> :
     /// <param name="moveOperator">Operator responsible for applying a proposed move.</param>
     /// <param name="deltaEvaluator">Optional evaluator for objective changes attributable to a move.</param>
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
-    public RecordToRecordTravelOptimizer(
-        IAcceptanceTrajectoryInitialSolutionGenerator<TSolution> initialSolutionGenerator,
-        IStochasticNeighborhood<TSolution,TMove> neighborhood,
-        IReversibleMoveOperator<TSolution,TMove,TUndo> moveOperator,
-        IMoveObjectiveDeltaEvaluator<TSolution,TMove>? deltaEvaluator = null)
+    public RecordToRecordTravelOptimizer( // Creates the optimizer with the components it will use to execute a run.
+        IAcceptanceTrajectoryInitialSolutionGenerator<TSolution> initialSolutionGenerator, // Generator that supplies the initial solution for a run.
+        IStochasticNeighborhood<TSolution,TMove> neighborhood, // Neighborhood used to produce moves from the current solution.
+        IReversibleMoveOperator<TSolution,TMove,TUndo> moveOperator, // Operator responsible for applying a proposed move.
+        IMoveObjectiveDeltaEvaluator<TSolution,TMove>? deltaEvaluator = null) // Optional evaluator for objective changes attributable to a move.
     { // Establish the initial state of RecordToRecordTravelOptimizer.
         _initial = initialSolutionGenerator ?? throw new ArgumentNullException(nameof(initialSolutionGenerator));
         _neighborhood = neighborhood ?? throw new ArgumentNullException(nameof(neighborhood));
@@ -68,12 +68,12 @@ public sealed class RecordToRecordTravelOptimizer<TSolution,TMove,TUndo> :
     /// <param name="cancellationToken">Token the run can observe when cancellation is requested.</param>
     /// <returns>The optimization result, including the best solution tracked by the run.</returns>
     public OptimizationResult<TSolution> Optimize( // Start the platform lifecycle with the problem and policies chosen by the caller.
-        IOptimizationProblem<TSolution> problem,
-        RecordToRecordTravelParameters parameters,
-        ISolutionCloner<TSolution> solutionCloner,
+        IOptimizationProblem<TSolution> problem, // Problem that supplies the objective and its optimization direction.
+        RecordToRecordTravelParameters parameters, // Algorithm-specific configuration for this run.
+        ISolutionCloner<TSolution> solutionCloner, // Cloner used to capture independent solution snapshots.
         IStoppingCriterion stoppingCriterion, // Receive the policy that decides when to stop at a checkpoint.
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
-        IOptimizationCallback<TSolution>? callback = null,
+        IOptimizationCallback<TSolution>? callback = null, // Optional observer of the optimization lifecycle.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.

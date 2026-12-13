@@ -15,12 +15,12 @@ public sealed class ConvergenceTraceCallback<TSolution> : IOptimizationCallback<
     /// </summary>
     /// <param name="events">Events to record.</param>
     /// <param name="maxPoints">Optional hard cap on stored points.</param>
-    public ConvergenceTraceCallback(
-        OptimizationCallbackEvents events =
-            OptimizationCallbackEvents.BestImproved |
-            OptimizationCallbackEvents.IterationCompleted |
+    public ConvergenceTraceCallback( // Initializes a recorder.
+        OptimizationCallbackEvents events = // Events to record.
+            OptimizationCallbackEvents.BestImproved | // Events to record.
+            OptimizationCallbackEvents.IterationCompleted | // Events to record.
             OptimizationCallbackEvents.Completed,
-        int? maxPoints = null)
+        int? maxPoints = null) // Optional hard cap on stored points.
     { // Establish the initial state of ConvergenceTraceCallback.
         if (maxPoints.HasValue && maxPoints.Value <= 0)
         {
@@ -35,7 +35,7 @@ public sealed class ConvergenceTraceCallback<TSolution> : IOptimizationCallback<
     public OptimizationCallbackEvents Events { get; }
 
     /// <summary>Gets a snapshot of recorded convergence points.</summary>
-    public IReadOnlyList<ConvergencePoint> GetSnapshot()
+    public IReadOnlyList<ConvergencePoint> GetSnapshot() // Gets a snapshot of recorded convergence points.
     {
         lock (_gate)
         { // Keep the critical section under the acquired lock.

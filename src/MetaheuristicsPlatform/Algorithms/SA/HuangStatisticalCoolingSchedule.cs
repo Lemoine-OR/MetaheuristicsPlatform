@@ -15,8 +15,8 @@ public sealed class HuangStatisticalCoolingSchedule :
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="lambda">Configured scale parameter of the Huang cooling law.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
-    public HuangStatisticalCoolingSchedule(
-        double lambda = 0.6)
+    public HuangStatisticalCoolingSchedule( // Initializes the component with the supplied settings.
+        double lambda = 0.6) // Configured scale parameter of the Huang cooling law.
     { // Establish the initial state of HuangStatisticalCoolingSchedule.
         if (!double.IsFinite(lambda) ||
             lambda <= 0.0 ||
@@ -30,7 +30,7 @@ public sealed class HuangStatisticalCoolingSchedule :
     } // Complete HuangStatisticalCoolingSchedule construction after its initialization steps.
 
     /// <summary>The cooling parameter scaling the effect of observed objective variation.</summary>
-    public double Lambda { get; }
+    public double Lambda { get; } // The cooling parameter scaling the effect of observed objective variation.
 
     /// <summary>Gets the stable identifier of the cooling schedule.</summary>
     public string Id =>
@@ -39,8 +39,8 @@ public sealed class HuangStatisticalCoolingSchedule :
     /// <summary>Computes the next temperature proposed by this cooling law.</summary>
     /// <param name="context">Temperature and transition statistics available when the cooling level ends.</param>
     /// <returns>The temperature proposed for the next annealing level.</returns>
-    public double GetNextTemperature(
-        in SimulatedAnnealingCoolingContext context)
+    public double GetNextTemperature( // Computes the next temperature proposed by this cooling law.
+        in SimulatedAnnealingCoolingContext context) // Temperature and transition statistics available when the cooling level ends.
     {
         double sigma =
             RequireStandardDeviation(

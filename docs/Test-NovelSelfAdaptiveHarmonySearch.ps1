@@ -14,7 +14,7 @@ $tests=Read-Utf8File "tests\\MetaheuristicsPlatform.Tests\\NovelSelfAdaptiveHarm
 $page=Read-Utf8File "docs\\pages\\algorithms\\novel-self-adaptive-harmony-search-luo-2013.md"
 $science=$optimizer+$parameters+$page
 
-foreach($marker in @(
+foreach($marker in @( # Check each required content marker against the generated documentation.
     "novel-self-adaptive-harmony-search-luo-2013",
     "10.1155/2013/653749",
     "NovelSelfAdaptiveHarmonySearchOptimizer",
@@ -27,7 +27,7 @@ foreach($marker in @(
         throw "NSHS validation: scientific marker '$marker' is missing."
     }
 }
-foreach($marker in @(
+foreach($marker in @( # Check each required content marker against the generated documentation.
     "HmcrIsDimensionDerived",
     "ParIsRemoved",
     "MaximizationIsRejected",
@@ -37,7 +37,7 @@ foreach($marker in @(
         throw "NSHS validation: focused test '$marker' is missing."
     }
 }
-foreach($marker in @(
+foreach($marker in @( # Check each required content marker against the generated documentation.
     "## API example","### Problem formulation","### Update equations / iterations",
     "### Assumptions","### Convergence conditions","### Scientific references"
 )){

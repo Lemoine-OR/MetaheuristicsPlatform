@@ -13,16 +13,16 @@ namespace MetaheuristicsPlatform.ReferenceGrade;
 /// <param name="ProvenanceFingerprint">Canonical fingerprint of the scientific provenance record.</param>
 /// <param name="RuntimeId">Identifier of the runtime associated with the run.</param>
 public sealed record ReproducibilityManifest(
-    string AlgorithmId,
-    string LibraryVersion,
-    ulong Seed,
-    string ParameterFingerprint,
-    string DatasetFingerprint,
-    string ProvenanceFingerprint,
-    string RuntimeId)
+    string AlgorithmId, // Stable identifier of the algorithm associated with the record.
+    string LibraryVersion, // Library version associated with the record.
+    ulong Seed, // Seed recorded for the optimization run.
+    string ParameterFingerprint, // Fingerprint of the recorded parameter configuration.
+    string DatasetFingerprint, // Fingerprint of the recorded dataset.
+    string ProvenanceFingerprint, // Canonical fingerprint of the scientific provenance record.
+    string RuntimeId) // Identifier of the runtime associated with the run.
 {
     /// <summary>Checks that the reproducibility manifest contains consistent run metadata.</summary>
-    public void Validate()
+    public void Validate() // Checks that the reproducibility manifest contains consistent run metadata.
     { // Check the preconditions handled by Validate.
         Require(AlgorithmId, nameof(AlgorithmId));
         Require(LibraryVersion, nameof(LibraryVersion));
@@ -34,7 +34,7 @@ public sealed record ReproducibilityManifest(
 
     /// <summary>Derives a fingerprint from the manifest&apos;s canonical representation.</summary>
     /// <returns>The fingerprint of the reproducibility manifest.</returns>
-    public string CanonicalFingerprint()
+    public string CanonicalFingerprint() // Derives a fingerprint from the manifest's canonical representation.
     {
         Validate();
 

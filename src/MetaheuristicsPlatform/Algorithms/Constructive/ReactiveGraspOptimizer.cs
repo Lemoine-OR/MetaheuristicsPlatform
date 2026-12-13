@@ -18,7 +18,7 @@ public sealed class ReactiveGraspOptimizer<TSolution> :
     private readonly ILocalSearchProcedure<TSolution> _localSearch;
 
     /// <summary>Creates a Reactive GRASP composition.</summary>
-    public ReactiveGraspOptimizer(
+    public ReactiveGraspOptimizer( // Creates a Reactive GRASP composition.
         IGraspConstructionProcedure<TSolution> construction,
         ILocalSearchProcedure<TSolution> localSearch)
     { // Establish the initial state of ReactiveGraspOptimizer.

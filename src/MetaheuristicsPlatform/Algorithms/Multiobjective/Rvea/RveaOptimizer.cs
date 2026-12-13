@@ -28,9 +28,9 @@ public sealed class RveaOptimizer : IMultiobjectiveOptimizer<RveaParameters>
     /// <param name="options">Optional run-wide settings, including the seed where applicable.</param>
     /// <param name="cancellationToken">Token the optimizer can observe when cancellation is requested.</param>
     /// <returns>The recorded optimization outcome.</returns>
-    public MultiobjectiveOptimizationResult Optimize(
-        IContinuousMultiobjectiveOptimizationProblem problem,
-        RveaParameters parameters,
+    public MultiobjectiveOptimizationResult Optimize( // Runs this optimizer for the supplied problem and algorithm configuration.
+        IContinuousMultiobjectiveOptimizationProblem problem, // Problem that supplies the objective and any domain-specific constraints.
+        RveaParameters parameters, // Algorithm-specific configuration for this run.
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {
@@ -117,13 +117,13 @@ public sealed class RveaOptimizer : IMultiobjectiveOptimizer<RveaParameters>
         double[] first = references[index];
         double firstNorm = Math.Sqrt(first.Sum(value => value * value));
         double best = double.PositiveInfinity;
-        for (int j = 0; j < references.Length; j++)
+        for (int j = 0; j < references.Length; j++) // Visit each element of references in index order.
         {
             if (j == index) continue;
             double[] second = references[j];
             double secondNorm = Math.Sqrt(second.Sum(value => value * value));
             double dot = 0.0;
-            for (int k = 0; k < first.Length; k++)
+            for (int k = 0; k < first.Length; k++) // Visit each element of first in index order.
                 dot += first[k] * second[k];
             double cosine = dot / Math.Max(firstNorm * secondNorm, 1e-12);
             double angle = Math.Acos(Math.Clamp(cosine, -1.0, 1.0));
@@ -152,7 +152,7 @@ public sealed class RveaOptimizer : IMultiobjectiveOptimizer<RveaParameters>
             ranges[objective] = Math.Max(max - min, 1e-12);
         }
         double[][] adapted = new double[baseReferences.Length][];
-        for (int i = 0; i < baseReferences.Length; i++)
+        for (int i = 0; i < baseReferences.Length; i++) // Visit each element of baseReferences in index order.
         {
             adapted[i] = new double[objectives];
             double norm = 0.0;

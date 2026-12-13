@@ -77,7 +77,7 @@ internal sealed class MemeticGeneticExecutionExtension<TSolution> :
         CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(nextPopulation);
-        ArgumentNullException.ThrowIfNull(context);
+        ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
         ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
 
         int firstOffspringIndex =

@@ -10,8 +10,8 @@ public sealed class DelegateSolutionEvaluator<TSolution> :
     /// <summary>Creates an adapter around a caller-supplied callback.</summary>
     /// <param name="evaluate">Delegate that supplies the candidate objective.</param>
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
-    public DelegateSolutionEvaluator(
-        SolutionEvaluatorDelegate<TSolution> evaluate)
+    public DelegateSolutionEvaluator( // Creates an adapter around a caller-supplied callback.
+        SolutionEvaluatorDelegate<TSolution> evaluate) // Delegate that supplies the candidate objective.
     { // Establish the initial state of DelegateSolutionEvaluator.
         _evaluate =
             evaluate ??
@@ -23,9 +23,9 @@ public sealed class DelegateSolutionEvaluator<TSolution> :
     /// <param name="solution">Problem solution to evaluate.</param>
     /// <param name="cancellationToken">Token the objective evaluation can observe.</param>
     /// <returns>The solution's objective value.</returns>
-    public double Evaluate(
-        TSolution solution,
-        CancellationToken cancellationToken = default) =>
+    public double Evaluate( // Obtains the objective value for one decoded solution.
+        TSolution solution, // Problem solution to evaluate.
+        CancellationToken cancellationToken = default) => // Token the objective evaluation can observe.
         _evaluate(
             solution,
             cancellationToken);

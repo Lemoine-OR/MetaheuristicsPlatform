@@ -8,12 +8,12 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive;
 /// <param name="MeanDifferentialWeight">Mean differential weight recorded by the adaptation policy.</param>
 /// <param name="MeanCrossoverProbability">Mean crossover probability recorded by the adaptation policy.</param>
 public readonly record struct JadeIterationState(
-    int PopulationSize,
-    int Dimension,
-    int SuccessfulTrials,
-    int ArchiveCount,
-    double MeanDifferentialWeight,
-    double MeanCrossoverProbability)
+    int PopulationSize, // Number of candidates recorded in the population at this checkpoint.
+    int Dimension, // Number of coordinates in the candidate representation.
+    int SuccessfulTrials, // Number of successful trial candidates.
+    int ArchiveCount, // Number of entries retained in the archive.
+    double MeanDifferentialWeight, // Mean differential weight recorded by the adaptation policy.
+    double MeanCrossoverProbability) // Mean crossover probability recorded by the adaptation policy.
 {
     /// <summary>Fraction of trials classified as successful.</summary>
     public double SuccessRatio =>

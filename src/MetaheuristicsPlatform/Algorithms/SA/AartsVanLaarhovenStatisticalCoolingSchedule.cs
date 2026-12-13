@@ -14,8 +14,8 @@ public sealed class AartsVanLaarhovenStatisticalCoolingSchedule :
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="delta">Parameter controlling the magnitude of the statistical temperature update.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
-    public AartsVanLaarhovenStatisticalCoolingSchedule(
-        double delta = 0.1)
+    public AartsVanLaarhovenStatisticalCoolingSchedule( // Initializes the component with the supplied settings.
+        double delta = 0.1) // Parameter controlling the magnitude of the statistical temperature update.
     { // Establish the initial state of AartsVanLaarhovenStatisticalCoolingSchedule.
         if (!double.IsFinite(delta) ||
             delta <= 0.0)
@@ -28,7 +28,7 @@ public sealed class AartsVanLaarhovenStatisticalCoolingSchedule :
     } // Complete AartsVanLaarhovenStatisticalCoolingSchedule construction after its initialization steps.
 
     /// <summary>The statistical-distance parameter controlling the cooling step.</summary>
-    public double Delta { get; }
+    public double Delta { get; } // The statistical-distance parameter controlling the cooling step.
 
     /// <summary>Gets the stable identifier of the cooling schedule.</summary>
     public string Id =>
@@ -37,8 +37,8 @@ public sealed class AartsVanLaarhovenStatisticalCoolingSchedule :
     /// <summary>Computes the next temperature proposed by this cooling law.</summary>
     /// <param name="context">Temperature and transition statistics available when the cooling level ends.</param>
     /// <returns>The temperature proposed for the next annealing level.</returns>
-    public double GetNextTemperature(
-        in SimulatedAnnealingCoolingContext context)
+    public double GetNextTemperature( // Computes the next temperature proposed by this cooling law.
+        in SimulatedAnnealingCoolingContext context) // Temperature and transition statistics available when the cooling level ends.
     {
         double sigma =
             RequireStandardDeviation(

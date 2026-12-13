@@ -8,16 +8,16 @@ namespace MetaheuristicsPlatform.Algorithms.HarmonySearch;
 public sealed class HarmonySearchParameters : IMetaheuristicParameters
 {
     /// <summary>Gets the number of harmonies stored in Harmony Memory (HMS).</summary>
-    public int HarmonyMemorySize { get; init; } = 20;
+    public int HarmonyMemorySize { get; init; } = 20; // Gets the number of harmonies stored in Harmony Memory (HMS).
 
     /// <summary>Gets the maximum number of completed improvisations.</summary>
-    public int MaximumImprovisations { get; init; } = 1000;
+    public int MaximumImprovisations { get; init; } = 1000; // Gets the maximum number of completed improvisations.
 
     /// <summary>Gets the Harmony Memory Considering Rate (HMCR).</summary>
-    public double HarmonyMemoryConsiderationRate { get; init; } = 0.9;
+    public double HarmonyMemoryConsiderationRate { get; init; } = 0.9; // Gets the Harmony Memory Considering Rate (HMCR).
 
     /// <summary>Gets the Pitch Adjusting Rate (PAR).</summary>
-    public double PitchAdjustmentRate { get; init; } = 0.3;
+    public double PitchAdjustmentRate { get; init; } = 0.3; // Gets the Pitch Adjusting Rate (PAR).
 
     /// <summary>
     /// Gets the absolute pitch-adjustment bandwidth bw in search-space coordinate units.

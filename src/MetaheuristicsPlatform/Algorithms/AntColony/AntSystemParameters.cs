@@ -6,25 +6,25 @@ namespace MetaheuristicsPlatform.Algorithms.AntColony;
 public sealed class AntSystemParameters : IMetaheuristicParameters
 {
     /// <summary>Number of ants constructing complete solutions per full iteration.</summary>
-    public int AntCount { get; init; } = 20;
+    public int AntCount { get; init; } = 20; // Number of ants constructing complete solutions per full iteration.
 
     /// <summary>Maximum number of full Ant System iterations.</summary>
-    public int MaximumIterations { get; init; } = 100;
+    public int MaximumIterations { get; init; } = 100; // Maximum number of full Ant System iterations.
 
     /// <summary>Pheromone exponent alpha.</summary>
-    public double Alpha { get; init; } = 1.0;
+    public double Alpha { get; init; } = 1.0; // Pheromone exponent alpha.
 
     /// <summary>Heuristic-information exponent beta.</summary>
-    public double Beta { get; init; } = 2.0;
+    public double Beta { get; init; } = 2.0; // Heuristic-information exponent beta.
 
     /// <summary>Global evaporation coefficient rho in (0,1).</summary>
-    public double EvaporationRate { get; init; } = 0.5;
+    public double EvaporationRate { get; init; } = 0.5; // Global evaporation coefficient rho in (0,1).
 
     /// <summary>Initial pheromone value tau_0 for every lazily encountered key.</summary>
-    public double InitialPheromone { get; init; } = 1.0;
+    public double InitialPheromone { get; init; } = 1.0; // Initial pheromone value tau_0 for every lazily encountered key.
 
     /// <summary>Safety bound on construction decisions performed by one ant.</summary>
-    public int MaximumConstructionSteps { get; init; } = 100000;
+    public int MaximumConstructionSteps { get; init; } = 100000; // Safety bound on construction decisions performed by one ant.
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.

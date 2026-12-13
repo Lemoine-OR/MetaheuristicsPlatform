@@ -36,9 +36,9 @@ public sealed class LocallyInformedPsoOptimizer :
 /// <param name="options">Optional run-wide settings, including the seed where applicable.</param>
 /// <param name="cancellationToken">Token the optimizer can observe when cancellation is requested.</param>
 /// <returns>The recorded optimization outcome.</returns>
-public MultimodalOptimizationResult Optimize(
-    IContinuousMultimodalOptimizationProblem problem,
-    LocallyInformedPsoParameters parameters,
+public MultimodalOptimizationResult Optimize( // Runs this optimizer for the supplied problem and algorithm configuration.
+    IContinuousMultimodalOptimizationProblem problem, // Problem that supplies the objective and any domain-specific constraints.
+    LocallyInformedPsoParameters parameters, // Algorithm-specific configuration for this run.
     OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
     CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
 {
@@ -181,7 +181,7 @@ public MultimodalOptimizationResult Optimize(
 
             weightSum += weight;
 
-            for (int d = 0; d < informed.Length; d++)
+            for (int d = 0; d < informed.Length; d++) // Visit each element of informed in index order.
                 informed[d] +=
                     weight *
                     swarm[neighbor].PersonalBest[d];
@@ -191,7 +191,7 @@ public MultimodalOptimizationResult Optimize(
             return
                 (double[])swarm[index].PersonalBest.Clone();
 
-        for (int d = 0; d < informed.Length; d++)
+        for (int d = 0; d < informed.Length; d++) // Visit each element of informed in index order.
             informed[d] /= weightSum;
 
         return informed;

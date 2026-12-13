@@ -22,8 +22,8 @@ public sealed class FullyInformedInfluencePolicy : IPsoInfluencePolicy
     /// <summary>Creates the policy with the supplied configuration.</summary>
     /// <param name="totalAccelerationCoefficient">Total acceleration assigned across informers.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
-    public FullyInformedInfluencePolicy(
-        double totalAccelerationCoefficient)
+    public FullyInformedInfluencePolicy( // Creates the policy with the supplied configuration.
+        double totalAccelerationCoefficient) // Total acceleration assigned across informers.
     { // Establish the initial state of FullyInformedInfluencePolicy.
         if (!double.IsFinite(totalAccelerationCoefficient) ||
             totalAccelerationCoefficient < 0.0)
@@ -37,7 +37,7 @@ public sealed class FullyInformedInfluencePolicy : IPsoInfluencePolicy
     } // Complete FullyInformedInfluencePolicy construction after its initialization steps.
 
     /// <summary>Total acceleration distributed across informers.</summary>
-    public double TotalAccelerationCoefficient { get; }
+    public double TotalAccelerationCoefficient { get; } // Total acceleration distributed across informers.
 
     /// <summary>Metadata used to identify and classify the implementation.</summary>
     public PsoInfluenceDescriptor Descriptor { get; } = new()
@@ -60,13 +60,13 @@ public sealed class FullyInformedInfluencePolicy : IPsoInfluencePolicy
     /// <param name="context">Search state used by this operation.</param>
     /// <param name="random">Run-owned random source available to the operation.</param>
     /// <param name="destination">Caller-owned buffer receiving the computed values.</param>
-    public void ComputeAttraction(
-        int particle,
-        PsoSocialContext context,
-        IRandomSource random,
-        Span<double> destination)
+    public void ComputeAttraction( // Writes the social attraction contribution for a particle into caller-supplied storage.
+        int particle, // Index of the particle being processed.
+        PsoSocialContext context, // Search state used by this operation.
+        IRandomSource random, // Run-owned random source available to the operation.
+        Span<double> destination) // Caller-owned buffer receiving the computed values.
     {
-        ArgumentNullException.ThrowIfNull(context);
+        ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         if (destination.Length != context.Dimension)
@@ -99,7 +99,7 @@ public sealed class FullyInformedInfluencePolicy : IPsoInfluencePolicy
             ReadOnlySpan<double> informerBest =
                 context.GetPersonalBestPosition(informer);
 
-            for (int d = 0; d < destination.Length; d++)
+            for (int d = 0; d < destination.Length; d++) // Visit each element of destination in index order.
             {
                 destination[d] +=
                     coefficientPerInformer *

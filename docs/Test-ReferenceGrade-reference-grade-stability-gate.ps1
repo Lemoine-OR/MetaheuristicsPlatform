@@ -8,12 +8,12 @@ $pagePath = Join-Path $Root "docs\pages\reference-grade\reference-grade-stabilit
 $sourcePath = Join-Path $Root "src\MetaheuristicsPlatform\ReferenceGrade\ReferenceGradeStabilityGate.cs"
 
 foreach ($path in @($pagePath,$sourcePath)) {
-    if (-not (Test-Path -LiteralPath $path -PathType Leaf)) {
+    if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { # Require the resolved input to exist as a file.
         throw "Reference-grade consolidation file missing: $path"
     }
 }
 
-$page = [System.IO.File]::ReadAllText($pagePath,[System.Text.Encoding]::UTF8)
+$page = [System.IO.File]::ReadAllText($pagePath,[System.Text.Encoding]::UTF8) # Load the rendered page with explicit UTF-8 decoding.
 $source = [System.IO.File]::ReadAllText($sourcePath,[System.Text.Encoding]::UTF8)
 
 foreach ($marker in @( # Check the required documentation markers one at a time.

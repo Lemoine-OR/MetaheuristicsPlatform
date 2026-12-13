@@ -6,23 +6,23 @@ param( # Allow callers to select the inputs used by the documentation script.
 $ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
-$catalogPath = Join-Path $Root "docs\algorithm-catalog.json"
+$catalogPath = Join-Path $Root "docs\algorithm-catalog.json" # Read catalog metadata from the checked-out repository.
 $pagePath = Join-Path $Root "docs\pages\algorithms\inertia-weight-particle-swarm-shi-eberhart-1998.md"
 $sourcePath = Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\PSO\Scientific\InertiaWeightParticleSwarmOptimizer.cs"
 
-foreach ($requiredPath in @($catalogPath, $pagePath, $sourcePath)) {
-    if (-not (Test-Path -LiteralPath $requiredPath -PathType Leaf)) {
-        throw "Scientific contract missing required file '$requiredPath'."
+foreach ($requiredPath in @($catalogPath, $pagePath, $sourcePath)) { # Check that the catalog, rendered page and implementation source are all available.
+    if (-not (Test-Path -LiteralPath $requiredPath -PathType Leaf)) { # Require this source artifact to exist as a file.
+        throw "Scientific contract missing required file '$requiredPath'." # Report the specific required path that was absent.
     }
 }
 
-$catalog =
+$catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
-        $catalogPath,
+        $catalogPath, # Supply the path to the catalog used by this check.
         [System.Text.Encoding]::UTF8) |
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
-$entry =
+$entry = # Select the catalog entry associated with this documentation target.
     @(
         $catalog.algorithms |
         Where-Object {
@@ -46,9 +46,9 @@ if ([string]$entry[0].factoryMode -ne "direct") {
     throw "Scientific contract requires direct factory mode for inertia-weight-particle-swarm-shi-eberhart-1998."
 }
 
-$page =
+$page = # Hold the rendered page text for the checks or updates below.
     [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
-        $pagePath,
+        $pagePath, # Select the rendered page whose content is read by this call.
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 
 foreach ($requiredText in @(

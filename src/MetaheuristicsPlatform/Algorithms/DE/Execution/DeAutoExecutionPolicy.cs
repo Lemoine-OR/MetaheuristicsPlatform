@@ -20,10 +20,10 @@ public static class DeAutoExecutionPolicy
     /// <param name="dimension">The number of coordinates in each candidate.</param>
     /// <param name="processorCount">The processor count considered by the scheduling heuristic.</param>
     /// <returns>Whether concurrent execution is selected.</returns>
-    public static bool ShouldParallelize(
-        int populationSize,
-        int dimension,
-        int processorCount)
+    public static bool ShouldParallelize( // Decides whether to dispatch the iteration concurrently under the execution policy.
+        int populationSize, // The number of candidates in the population.
+        int dimension, // The number of coordinates in each candidate.
+        int processorCount) // The processor count considered by the scheduling heuristic.
     {
         if (populationSize <= 1 ||
             dimension <= 0 ||
@@ -55,8 +55,8 @@ public static class DeAutoExecutionPolicy
     /// <summary>Computes the population crossover point for automatic scheduling.</summary>
     /// <param name="processorCount">The processor count considered by the scheduling heuristic.</param>
     /// <returns>The minimum population for parallel execution.</returns>
-    public static int GetMinimumPopulation(
-        int processorCount)
+    public static int GetMinimumPopulation( // Computes the population crossover point for automatic scheduling.
+        int processorCount) // The processor count considered by the scheduling heuristic.
     {
         if (processorCount <= 0)
         {
@@ -73,8 +73,8 @@ public static class DeAutoExecutionPolicy
     /// <summary>Computes the workload crossover point for automatic scheduling.</summary>
     /// <param name="processorCount">The processor count considered by the scheduling heuristic.</param>
     /// <returns>The minimum estimated work for parallel execution.</returns>
-    public static long GetMinimumWork(
-        int processorCount)
+    public static long GetMinimumWork( // Computes the workload crossover point for automatic scheduling.
+        int processorCount) // The processor count considered by the scheduling heuristic.
     {
         if (processorCount <= 0)
         {

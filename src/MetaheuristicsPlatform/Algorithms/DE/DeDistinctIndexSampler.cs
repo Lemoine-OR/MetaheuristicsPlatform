@@ -15,14 +15,14 @@ public static class DeDistinctIndexSampler
     /// <param name="r1">Receives the first donor index.</param>
     /// <param name="r2">Receives the second donor index.</param>
     /// <param name="r3">Receives the third donor index.</param>
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    [MethodImpl(MethodImplOptions.AggressiveInlining)] // Draws three distinct donor indices other than the excluded target.
     public static void Sample3(
-        IRandomSource random,
-        int populationSize,
-        int excluded,
-        out int r1,
-        out int r2,
-        out int r3)
+        IRandomSource random, // Run-owned random source available to the operation.
+        int populationSize, // The number of candidates in the population.
+        int excluded, // The target index that must be excluded from donor selection.
+        out int r1, // Receives the first donor index.
+        out int r2, // Receives the second donor index.
+        out int r3) // Receives the third donor index.
     {
         r1 =
             NextDifferent(
@@ -61,16 +61,16 @@ public static class DeDistinctIndexSampler
     /// <param name="r3">Receives the third donor index.</param>
     /// <param name="r4">Receives the fourth donor index.</param>
     /// <param name="r5">Receives the fifth donor index.</param>
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    [MethodImpl(MethodImplOptions.AggressiveInlining)] // Draws five distinct donor indices other than the excluded target.
     public static void Sample5(
-        IRandomSource random,
-        int populationSize,
-        int excluded,
-        out int r1,
-        out int r2,
-        out int r3,
-        out int r4,
-        out int r5)
+        IRandomSource random, // Run-owned random source available to the operation.
+        int populationSize, // The number of candidates in the population.
+        int excluded, // The target index that must be excluded from donor selection.
+        out int r1, // Receives the first donor index.
+        out int r2, // Receives the second donor index.
+        out int r3, // Receives the third donor index.
+        out int r4, // Receives the fourth donor index.
+        out int r5) // Receives the fifth donor index.
     {
         Sample3(
             random,

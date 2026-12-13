@@ -16,12 +16,12 @@ public static class EvaluationPipelineBatchExecutor
     /// <param name="pipeline">The evaluation pipeline used for each candidate.</param>
     /// <param name="executionOptions">The settings that govern evaluation dispatch.</param>
     /// <param name="cancellationToken">Token the operation may observe for cancellation.</param>
-    public static void Evaluate<TCandidate, TSolution>(
-        TCandidate[] candidates,
-        double[] fitness,
-        int representationDimension,
-        IEvaluationPipeline<TCandidate, TSolution> pipeline,
-        EvaluationExecutionOptions executionOptions,
+    public static void Evaluate<TCandidate, TSolution>( // Evaluates a candidate batch under the selected execution policy and writes the fitness values.
+        TCandidate[] candidates, // The batch of candidate representations to evaluate.
+        double[] fitness, // The destination for fitness values in candidate order.
+        int representationDimension, // The number of coordinates in a candidate representation.
+        IEvaluationPipeline<TCandidate, TSolution> pipeline, // The evaluation pipeline used for each candidate.
+        EvaluationExecutionOptions executionOptions, // The settings that govern evaluation dispatch.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {
         ArgumentNullException.ThrowIfNull(candidates);

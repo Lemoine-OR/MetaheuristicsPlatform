@@ -7,18 +7,18 @@ $ErrorActionPreference = "Stop" # Stop the script when a command reports an erro
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
 function Read-Utf8([string]$Relative) { # Resolve an input relative to the configured root and read it as UTF-8.
-    $path = Join-Path $Root $Relative
+    $path = Join-Path $Root $Relative # Resolve the requested file against the supplied repository root.
 
-    if (-not (Test-Path -LiteralPath $path)) {
+    if (-not (Test-Path -LiteralPath $path)) { # Report a missing input before attempting to open it.
         throw "CMA-ES validation: missing '$Relative'."
     }
 
     return [System.IO.File]::ReadAllText( # Return the complete decoded text to the caller.
-        $path,
+        $path, # Supply the already resolved file path to the read operation.
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 }
 
-$version =
+$version = # Read the repository version associated with the documentation.
     (Read-Utf8 "version.json") |
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
@@ -101,7 +101,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     }
 }
 
-$catalog =
+$catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     (Read-Utf8 "docs\cma-es-component-catalog.json") |
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
@@ -141,7 +141,7 @@ foreach ($id in @(
     }
 }
 
-$page =
+$page = # Hold the rendered page text for the checks or updates below.
     Read-Utf8 "docs\pages\algorithms\cma-es-hansen-ostermeier-2001.md"
 
 foreach ($marker in @( # Check the required documentation markers one at a time.

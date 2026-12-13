@@ -33,7 +33,7 @@ public sealed class OptimizationOptions
     public int IterationCallbackFrequency { get; init; } = 1;
 
     /// <summary>Validates common options.</summary>
-    public void Validate()
+    public void Validate() // Validates common options.
     { // Check the preconditions handled by Validate.
         if (RandomSourceFactory is null)
         {

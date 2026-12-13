@@ -9,7 +9,7 @@ public sealed class ConstantInertiaDynamics :
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="inertiaWeight">Multiplier applied to the previous velocity.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
-    public ConstantInertiaDynamics(double inertiaWeight)
+    public ConstantInertiaDynamics(double inertiaWeight) // Initializes the component with the supplied settings.
     { // Establish the initial state of ConstantInertiaDynamics.
         if (!double.IsFinite(inertiaWeight) ||
             inertiaWeight < 0.0)
@@ -22,7 +22,7 @@ public sealed class ConstantInertiaDynamics :
     } // Complete ConstantInertiaDynamics construction after its initialization steps.
 
     /// <summary>The fixed multiplier on the previous velocity.</summary>
-    public double InertiaWeight { get; }
+    public double InertiaWeight { get; } // The fixed multiplier on the previous velocity.
 
     /// <summary>Gets the component identifier reported as <c>constant-inertia</c>.</summary>
     public string Id => "constant-inertia";
@@ -30,8 +30,8 @@ public sealed class ConstantInertiaDynamics :
     /// <summary>Obtains the velocity-update coefficients for a search iteration.</summary>
     /// <param name="iteration">Search iteration at which this operation is invoked.</param>
     /// <returns>The coefficients to use for this iteration.</returns>
-    public PsoVelocityCoefficients GetCoefficients(
-        long iteration) =>
+    public PsoVelocityCoefficients GetCoefficients( // Obtains the velocity-update coefficients for a search iteration.
+        long iteration) => // Search iteration at which this operation is invoked.
         new(
             InertiaWeight,
             1.0);

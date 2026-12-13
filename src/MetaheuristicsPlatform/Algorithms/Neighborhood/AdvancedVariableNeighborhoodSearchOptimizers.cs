@@ -19,9 +19,9 @@ public sealed class ReducedVariableNeighborhoodSearchOptimizer<TSolution> :
     /// <param name="initialGenerator">Generator that supplies the initial solution for a run.</param>
     /// <param name="shakingNeighborhoods">Neighborhoods available to the shaking phase.</param>
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
-    public ReducedVariableNeighborhoodSearchOptimizer(
-        INeighborhoodSearchInitialSolutionGenerator<TSolution> initialGenerator,
-        IReadOnlyList<ISolutionPerturbation<TSolution>> shakingNeighborhoods)
+    public ReducedVariableNeighborhoodSearchOptimizer( // Creates the optimizer with the components it will use to execute a run.
+        INeighborhoodSearchInitialSolutionGenerator<TSolution> initialGenerator, // Generator that supplies the initial solution for a run.
+        IReadOnlyList<ISolutionPerturbation<TSolution>> shakingNeighborhoods) // Neighborhoods available to the shaking phase.
     { // Establish the initial state of ReducedVariableNeighborhoodSearchOptimizer.
         _initialGenerator =
             initialGenerator ?? throw new ArgumentNullException(nameof(initialGenerator));
@@ -63,12 +63,12 @@ public sealed class ReducedVariableNeighborhoodSearchOptimizer<TSolution> :
     /// <param name="cancellationToken">Token the run can observe when cancellation is requested.</param>
     /// <returns>The optimization result, including the best solution tracked by the run.</returns>
     public OptimizationResult<TSolution> Optimize( // Start the platform lifecycle with the problem and policies chosen by the caller.
-        IOptimizationProblem<TSolution> problem,
-        ReducedVariableNeighborhoodSearchParameters parameters,
-        ISolutionCloner<TSolution> solutionCloner,
+        IOptimizationProblem<TSolution> problem, // Problem that supplies the objective and its optimization direction.
+        ReducedVariableNeighborhoodSearchParameters parameters, // Algorithm-specific configuration for this run.
+        ISolutionCloner<TSolution> solutionCloner, // Cloner used to capture independent solution snapshots.
         IStoppingCriterion stoppingCriterion, // Receive the policy that decides when to stop at a checkpoint.
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
-        IOptimizationCallback<TSolution>? callback = null,
+        IOptimizationCallback<TSolution>? callback = null, // Optional observer of the optimization lifecycle.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
@@ -208,10 +208,10 @@ public sealed class GeneralVariableNeighborhoodSearchOptimizer<TSolution> :
     /// <param name="shakingNeighborhoods">Neighborhoods available to the shaking phase.</param>
     /// <param name="localSearchNeighborhoods">Neighborhoods available to the local search phase.</param>
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
-    public GeneralVariableNeighborhoodSearchOptimizer(
-        INeighborhoodSearchInitialSolutionGenerator<TSolution> initialGenerator,
-        IReadOnlyList<ISolutionPerturbation<TSolution>> shakingNeighborhoods,
-        IReadOnlyList<ILocalSearchProcedure<TSolution>> localSearchNeighborhoods)
+    public GeneralVariableNeighborhoodSearchOptimizer( // Creates the optimizer with the components it will use to execute a run.
+        INeighborhoodSearchInitialSolutionGenerator<TSolution> initialGenerator, // Generator that supplies the initial solution for a run.
+        IReadOnlyList<ISolutionPerturbation<TSolution>> shakingNeighborhoods, // Neighborhoods available to the shaking phase.
+        IReadOnlyList<ILocalSearchProcedure<TSolution>> localSearchNeighborhoods) // Neighborhoods available to the local search phase.
     { // Establish the initial state of GeneralVariableNeighborhoodSearchOptimizer.
         _initialGenerator =
             initialGenerator ?? throw new ArgumentNullException(nameof(initialGenerator));
@@ -272,12 +272,12 @@ public sealed class GeneralVariableNeighborhoodSearchOptimizer<TSolution> :
     /// <param name="cancellationToken">Token the run can observe when cancellation is requested.</param>
     /// <returns>The optimization result, including the best solution tracked by the run.</returns>
     public OptimizationResult<TSolution> Optimize( // Start the platform lifecycle with the problem and policies chosen by the caller.
-        IOptimizationProblem<TSolution> problem,
-        GeneralVariableNeighborhoodSearchParameters parameters,
-        ISolutionCloner<TSolution> solutionCloner,
+        IOptimizationProblem<TSolution> problem, // Problem that supplies the objective and its optimization direction.
+        GeneralVariableNeighborhoodSearchParameters parameters, // Algorithm-specific configuration for this run.
+        ISolutionCloner<TSolution> solutionCloner, // Cloner used to capture independent solution snapshots.
         IStoppingCriterion stoppingCriterion, // Receive the policy that decides when to stop at a checkpoint.
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
-        IOptimizationCallback<TSolution>? callback = null,
+        IOptimizationCallback<TSolution>? callback = null, // Optional observer of the optimization lifecycle.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
@@ -445,11 +445,11 @@ public sealed class SkewedVariableNeighborhoodSearchOptimizer<TSolution> :
     /// <param name="localSearch">Local improvement procedure used by the search.</param>
     /// <param name="distance">Distance function or component used to compare solutions.</param>
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
-    public SkewedVariableNeighborhoodSearchOptimizer(
-        INeighborhoodSearchInitialSolutionGenerator<TSolution> initialGenerator,
-        IReadOnlyList<ISolutionPerturbation<TSolution>> shakingNeighborhoods,
-        ILocalSearchProcedure<TSolution> localSearch,
-        ISolutionDistance<TSolution> distance)
+    public SkewedVariableNeighborhoodSearchOptimizer( // Creates the optimizer with the components it will use to execute a run.
+        INeighborhoodSearchInitialSolutionGenerator<TSolution> initialGenerator, // Generator that supplies the initial solution for a run.
+        IReadOnlyList<ISolutionPerturbation<TSolution>> shakingNeighborhoods, // Neighborhoods available to the shaking phase.
+        ILocalSearchProcedure<TSolution> localSearch, // Local improvement procedure used by the search.
+        ISolutionDistance<TSolution> distance) // Distance function or component used to compare solutions.
     { // Establish the initial state of SkewedVariableNeighborhoodSearchOptimizer.
         _initialGenerator =
             initialGenerator ?? throw new ArgumentNullException(nameof(initialGenerator));
@@ -494,12 +494,12 @@ public sealed class SkewedVariableNeighborhoodSearchOptimizer<TSolution> :
     /// <param name="cancellationToken">Token the run can observe when cancellation is requested.</param>
     /// <returns>The optimization result, including the best solution tracked by the run.</returns>
     public OptimizationResult<TSolution> Optimize( // Start the platform lifecycle with the problem and policies chosen by the caller.
-        IOptimizationProblem<TSolution> problem,
-        SkewedVariableNeighborhoodSearchParameters parameters,
-        ISolutionCloner<TSolution> solutionCloner,
+        IOptimizationProblem<TSolution> problem, // Problem that supplies the objective and its optimization direction.
+        SkewedVariableNeighborhoodSearchParameters parameters, // Algorithm-specific configuration for this run.
+        ISolutionCloner<TSolution> solutionCloner, // Cloner used to capture independent solution snapshots.
         IStoppingCriterion stoppingCriterion, // Receive the policy that decides when to stop at a checkpoint.
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
-        IOptimizationCallback<TSolution>? callback = null,
+        IOptimizationCallback<TSolution>? callback = null, // Optional observer of the optimization lifecycle.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.

@@ -33,7 +33,7 @@ internal static class HypervolumeUtilities
         {
             double min = double.PositiveInfinity;
             double max = double.NegativeInfinity;
-            for (int i = 0; i < normalized.Length; i++)
+            for (int i = 0; i < normalized.Length; i++) // Visit each element of normalized in index order.
             {
                 min = Math.Min(min, normalized[i][objective]);
                 max = Math.Max(max, normalized[i][objective]);

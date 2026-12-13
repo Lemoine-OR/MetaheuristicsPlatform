@@ -8,11 +8,11 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Social;
 public static class BestNeighborhoodGuideSelector
 {
     /// <summary>Returns the best informer index for a particle.</summary>
-    public static int Select(
+    public static int Select( // Returns the best informer index for a particle.
         int particle,
         PsoSocialContext context)
     {
-        ArgumentNullException.ThrowIfNull(context);
+        ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
 
         ReadOnlySpan<int> neighbors =
             context.Graph.GetNeighbors(particle);

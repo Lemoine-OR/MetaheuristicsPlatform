@@ -12,7 +12,7 @@ namespace MetaheuristicsPlatform.Core;
 public interface IMetaheuristic<TSolution>
 {
     /// <summary>Gets metadata and scientific classification for this algorithm implementation.</summary>
-    MetaheuristicDescriptor Descriptor { get; }
+    MetaheuristicDescriptor Descriptor { get; } // Gets metadata and scientific classification for this algorithm implementation.
 }
 
 /// <summary>
@@ -24,10 +24,10 @@ public interface IMetaheuristic<TSolution, TParameters> : IMetaheuristic<TSoluti
     where TParameters : IMetaheuristicParameters
 {
     /// <summary>Creates the recommended default algorithm-specific parameters.</summary>
-    TParameters CreateDefaultParameters();
+    TParameters CreateDefaultParameters(); // Creates the recommended default algorithm-specific parameters.
 
     /// <summary>Runs the metaheuristic using the common platform lifecycle.</summary>
-    OptimizationResult<TSolution> Optimize(
+    OptimizationResult<TSolution> Optimize( // Runs the metaheuristic using the common platform lifecycle.
         IOptimizationProblem<TSolution> problem,
         TParameters parameters,
         ISolutionCloner<TSolution> solutionCloner,

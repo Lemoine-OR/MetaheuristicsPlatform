@@ -12,10 +12,10 @@ public sealed class EvaluationLatencyHistogramSnapshot
     } // Complete EvaluationLatencyHistogramSnapshot construction after its initialization steps.
 
     /// <summary>The observation counts indexed by latency bucket.</summary>
-    public IReadOnlyList<long> Buckets { get; }
+    public IReadOnlyList<long> Buckets { get; } // The observation counts indexed by latency bucket.
 
     /// <summary>Total number of observations recorded by the component.</summary>
-    public long TotalObservations
+    public long TotalObservations // Total number of observations recorded by the component.
     {
         get
         {
@@ -33,7 +33,7 @@ public sealed class EvaluationLatencyHistogramSnapshot
     /// <summary>Resolves the time boundary associated with a histogram bucket.</summary>
     /// <param name="bucketIndex">The zero-based index of the latency bucket.</param>
     /// <returns>The approximate upper bound for the bucket.</returns>
-    public TimeSpan GetApproximateUpperBound(int bucketIndex)
+    public TimeSpan GetApproximateUpperBound(int bucketIndex) // Resolves the time boundary associated with a histogram bucket.
     {
         if ((uint)bucketIndex >= (uint)Buckets.Count)
         {

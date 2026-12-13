@@ -4,5 +4,5 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Execution;
 /// <param name="startInclusive">First index included in the half-open range.</param>
 /// <param name="endExclusive">First index outside the half-open range.</param>
 public delegate void DeRangeAction(
-    int startInclusive,
-    int endExclusive);
+    int startInclusive, // First index included in the half-open range.
+    int endExclusive); // First index outside the half-open range.

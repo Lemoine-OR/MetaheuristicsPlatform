@@ -18,9 +18,9 @@ public sealed class PsoSwarmBuffers
     /// <param name="swarmSize">Number of particles for which the component is configured.</param>
     /// <param name="dimension">Number of coordinates per solution or archived vector.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
-    public PsoSwarmBuffers(
-        int swarmSize,
-        int dimension)
+    public PsoSwarmBuffers( // Initializes the component with the supplied settings.
+        int swarmSize, // Number of particles for which the component is configured.
+        int dimension) // Number of coordinates per solution or archived vector.
     { // Establish the initial state of PsoSwarmBuffers.
         if (swarmSize <= 0)
         {
@@ -68,9 +68,9 @@ public sealed class PsoSwarmBuffers
     } // Complete PsoSwarmBuffers construction after its initialization steps.
 
     /// <summary>Number of particles represented by the swarm.</summary>
-    public int SwarmSize { get; }
+    public int SwarmSize { get; } // Number of particles represented by the swarm.
     /// <summary>Number of coordinates per solution.</summary>
-    public int Dimension { get; }
+    public int Dimension { get; } // Number of coordinates per solution.
 
     /// <summary>
     /// Borrowed flat position buffer. Particle i starts at i * Dimension.
@@ -78,7 +78,7 @@ public sealed class PsoSwarmBuffers
     public double[] Positions => _positions;
 
     /// <summary>Borrowed flat velocity buffer.</summary>
-    public double[] Velocities => _velocities;
+    public double[] Velocities => _velocities; // Borrowed flat velocity buffer.
 
     /// <summary>Borrowed flat personal-best-position buffer.</summary>
     public double[] PersonalBestPositions =>
@@ -95,7 +95,7 @@ public sealed class PsoSwarmBuffers
     /// <summary>Obtains the current position of a particle.</summary>
     /// <param name="particle">Index of the particle being processed.</param>
     /// <returns>The coordinates of the particle&apos;s current position.</returns>
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    [MethodImpl(MethodImplOptions.AggressiveInlining)] // Obtains the current position of a particle.
     public Span<double> GetPosition(int particle) =>
         _positions.AsSpan(
             Offset(particle),
@@ -104,7 +104,7 @@ public sealed class PsoSwarmBuffers
     /// <summary>Exposes the velocity coordinates of a particle.</summary>
     /// <param name="particle">The zero-based index of the particle.</param>
     /// <returns>A writable view into the velocity buffer.</returns>
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    [MethodImpl(MethodImplOptions.AggressiveInlining)] // Exposes the velocity coordinates of a particle.
     public Span<double> GetVelocity(int particle) =>
         _velocities.AsSpan(
             Offset(particle),
@@ -113,9 +113,9 @@ public sealed class PsoSwarmBuffers
     /// <summary>Obtains the personal-best position recorded for a particle.</summary>
     /// <param name="particle">Index of the particle being processed.</param>
     /// <returns>Coordinates of the particle&apos;s best-known position.</returns>
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    [MethodImpl(MethodImplOptions.AggressiveInlining)] // Obtains the personal-best position recorded for a particle.
     public Span<double> GetPersonalBestPosition(
-        int particle) =>
+        int particle) => // Index of the particle being processed.
         _personalBestPositions.AsSpan(
             Offset(particle),
             Dimension);
@@ -123,9 +123,9 @@ public sealed class PsoSwarmBuffers
     /// <summary>Exposes the current coordinates of a particle.</summary>
     /// <param name="particle">The zero-based index of the particle.</param>
     /// <returns>A read-only view into the position buffer.</returns>
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    [MethodImpl(MethodImplOptions.AggressiveInlining)] // Exposes the current coordinates of a particle.
     public ReadOnlySpan<double> GetPositionReadOnly(
-        int particle) =>
+        int particle) => // The zero-based index of the particle.
         _positions.AsSpan(
             Offset(particle),
             Dimension);
@@ -133,9 +133,9 @@ public sealed class PsoSwarmBuffers
     /// <summary>Exposes the velocity coordinates of a particle without granting writes.</summary>
     /// <param name="particle">The zero-based index of the particle.</param>
     /// <returns>A read-only view into the velocity buffer.</returns>
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    [MethodImpl(MethodImplOptions.AggressiveInlining)] // Exposes the velocity coordinates of a particle without granting writes.
     public ReadOnlySpan<double> GetVelocityReadOnly(
-        int particle) =>
+        int particle) => // The zero-based index of the particle.
         _velocities.AsSpan(
             Offset(particle),
             Dimension);
@@ -143,10 +143,10 @@ public sealed class PsoSwarmBuffers
     /// <summary>Exposes the best historical coordinates of a particle.</summary>
     /// <param name="particle">The zero-based index of the particle.</param>
     /// <returns>A read-only view into the personal-best buffer.</returns>
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    [MethodImpl(MethodImplOptions.AggressiveInlining)] // Exposes the best historical coordinates of a particle.
     public ReadOnlySpan<double>
         GetPersonalBestPositionReadOnly(
-            int particle) =>
+            int particle) => // The zero-based index of the particle.
         _personalBestPositions.AsSpan(
             Offset(particle),
             Dimension);

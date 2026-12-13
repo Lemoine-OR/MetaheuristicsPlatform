@@ -12,7 +12,7 @@ public interface ITabuSearchInitialSolutionGenerator<TSolution>
     /// <param name="problem">Problem whose domain and objective define the search.</param>
     /// <param name="random">Run-owned source available for stochastic initialization.</param>
     /// <returns>The candidate used as the trajectory's starting point.</returns>
-    TSolution Create(
-        IOptimizationProblem<TSolution> problem,
-        IRandomSource random);
+    TSolution Create( // Produces the solution used to start the tabu trajectory.
+        IOptimizationProblem<TSolution> problem, // Problem whose domain and objective define the search.
+        IRandomSource random); // Run-owned source available for stochastic initialization.
 }

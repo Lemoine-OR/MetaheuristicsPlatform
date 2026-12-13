@@ -16,8 +16,8 @@ public sealed class ConcurrentEvaluationCache<TKey, TValue> :
 
     /// <summary>Creates an empty concurrent evaluation cache.</summary>
     /// <param name="comparer">Optional equality comparer for lookup keys. The default comparer is used when omitted.</param>
-    public ConcurrentEvaluationCache(
-        IEqualityComparer<TKey>? comparer = null)
+    public ConcurrentEvaluationCache( // Creates an empty concurrent evaluation cache.
+        IEqualityComparer<TKey>? comparer = null) // Optional equality comparer for lookup keys. The default comparer is used when omitted.
     { // Establish the initial state of ConcurrentEvaluationCache.
         _entries =
             new ConcurrentDictionary<TKey, Lazy<TValue>>(
@@ -35,9 +35,9 @@ public sealed class ConcurrentEvaluationCache<TKey, TValue> :
     /// <returns>True when the lookup found an entry and obtained its outcome.</returns>
     /// <exception cref="ArgumentNullException">The key is null.</exception>
     /// <remarks>A lookup can wait for an in-progress factory. Factory failures are propagated to the caller.</remarks>
-    public bool TryGet(
-        TKey key,
-        out TValue value)
+    public bool TryGet( // Looks up an entry and obtains its outcome.
+        TKey key, // Non-null lookup key.
+        out TValue value) // Outcome on a successful lookup, or the default value when no entry exists.
     {
         if (_entries.TryGetValue(
                 key,
@@ -68,9 +68,9 @@ public sealed class ConcurrentEvaluationCache<TKey, TValue> :
     /// <returns>The selected outcome and whether this call reused an existing entry.</returns>
     /// <exception cref="ArgumentNullException">The key or value factory is null.</exception>
     /// <remarks>Concurrent calls can allocate multiple lazy wrappers for one key. Only the selected wrapper supplies the outcome to those calls.</remarks>
-    public EvaluationCacheLookup<TValue> GetOrAdd(
-        TKey key,
-        Func<TKey, TValue> valueFactory)
+    public EvaluationCacheLookup<TValue> GetOrAdd( // Obtains an outcome through the entry chosen by the concurrent dictionary.
+        TKey key, // Non-null lookup key.
+        Func<TKey, TValue> valueFactory) // Function used if this call installs the selected entry.
     {
         ArgumentNullException.ThrowIfNull(
             valueFactory);
@@ -113,7 +113,7 @@ public sealed class ConcurrentEvaluationCache<TKey, TValue> :
 
     /// <summary>Removes the dictionary entries.</summary>
     /// <remarks>This operation does not cancel factories already running in callers that obtained an entry.</remarks>
-    public void Clear() =>
+    public void Clear() => // Removes the dictionary entries.
         _entries.Clear();
 
     // Propagate the original exception after attempting to remove the failed entry.

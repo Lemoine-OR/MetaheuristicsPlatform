@@ -1,7 +1,7 @@
 namespace MetaheuristicsPlatform.Algorithms.DE.Execution;
 
 /// <summary>Dispatches independent differential-evolution target ranges.</summary>
-public static class DeRangeExecutor
+public static class DeRangeExecutor // Dispatches independent differential-evolution target ranges.
 {
     /// <summary>Runs the generation operation for each target using the selected execution policy.</summary>
     /// <param name="populationSize">The number of candidates in the population.</param>
@@ -9,11 +9,11 @@ public static class DeRangeExecutor
     /// <param name="options">The execution options that govern range dispatch.</param>
     /// <param name="action">The operation to invoke for each index in the range.</param>
     /// <param name="cancellationToken">Token the operation may observe for cancellation.</param>
-    public static void ForTargets(
-        int populationSize,
-        int dimension,
-        DeExecutionOptions options,
-        DeRangeAction action,
+    public static void ForTargets( // Runs the generation operation for each target using the selected execution policy.
+        int populationSize, // The number of candidates in the population.
+        int dimension, // The number of coordinates in each candidate.
+        DeExecutionOptions options, // The execution options that govern range dispatch.
+        DeRangeAction action, // The operation to invoke for each index in the range.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {
         if (populationSize <= 0)
@@ -28,7 +28,7 @@ public static class DeRangeExecutor
                 nameof(dimension));
         }
 
-        ArgumentNullException.ThrowIfNull(options);
+        ArgumentNullException.ThrowIfNull(options); // Require explicit execution settings for this operation.
         ArgumentNullException.ThrowIfNull(action);
 
         if (!options.ShouldParallelize(

@@ -46,9 +46,9 @@ public sealed class ProximitySearchMatheuristicOptimizer :
     /// <param name="options">Optional common run settings, including the seed where applicable.</param>
     /// <param name="cancellationToken">Token used to observe cancellation during the run.</param>
     /// <returns>The result, including the outcome recorded by the implementation.</returns>
-    public MatheuristicOptimizationResult Optimize(
-        IExactRepairMatheuristicDomain domain,
-        ProximitySearchMatheuristicParameters parameters,
+    public MatheuristicOptimizationResult Optimize( // Runs the optimizer for the supplied problem or domain.
+        IExactRepairMatheuristicDomain domain, // Domain that supplies problem data and the exact repair backend.
+        ProximitySearchMatheuristicParameters parameters, // Algorithm-specific settings for this run.
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {

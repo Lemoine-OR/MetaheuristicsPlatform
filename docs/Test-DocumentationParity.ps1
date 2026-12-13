@@ -6,14 +6,14 @@ param( # Allow callers to select the inputs used by the documentation script.
 $ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
-$catalogPath =
-    Join-Path $Root "docs\algorithm-catalog.json"
+$catalogPath = # Resolve the catalog path before reading its records.
+    Join-Path $Root "docs\algorithm-catalog.json" # Resolve the catalog relative to this checkout.
 
 if (-not (Test-Path $catalogPath)) {
     throw "Missing docs/algorithm-catalog.json."
 }
 
-$catalog =
+$catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     [System.IO.File]::ReadAllText($catalogPath, [System.Text.Encoding]::UTF8) |
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
@@ -244,14 +244,14 @@ foreach ($algorithm in $algorithms) {
 
     $ids[$algorithm.id] = $true
 
-    $pagePath =
+    $pagePath = # Resolve the documentation page in the configured checkout.
         Join-Path $Root $algorithm.page
 
     if (-not (Test-Path $pagePath)) {
         throw "Documentation parity: missing page '$($algorithm.page)'."
     }
 
-    $page =
+    $page = # Hold the rendered page text for the checks or updates below.
         [System.IO.File]::ReadAllText($pagePath, [System.Text.Encoding]::UTF8)
 
     $requiredPageMarkers = @(
@@ -720,7 +720,7 @@ foreach ($algorithm in $algorithms) {
     }
 }
 
-$version =
+$version = # Read the repository version associated with the documentation.
     [System.IO.File]::ReadAllText((Join-Path $Root "version.json"), [System.Text.Encoding]::UTF8) |
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 

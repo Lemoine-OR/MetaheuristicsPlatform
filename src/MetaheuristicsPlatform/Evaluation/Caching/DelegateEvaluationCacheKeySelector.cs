@@ -12,8 +12,8 @@ public sealed class DelegateEvaluationCacheKeySelector<TCandidate, TKey> :
     /// <summary>Stores the function used for candidate lookup keys.</summary>
     /// <param name="selector">Function that maps each candidate to its cache identity.</param>
     /// <exception cref="ArgumentNullException">The selector is null.</exception>
-    public DelegateEvaluationCacheKeySelector(
-        Func<TCandidate, TKey> selector)
+    public DelegateEvaluationCacheKeySelector( // Stores the function used for candidate lookup keys.
+        Func<TCandidate, TKey> selector) // Function that maps each candidate to its cache identity.
     { // Establish the initial state of DelegateEvaluationCacheKeySelector.
         _selector =
             selector ??
@@ -24,6 +24,6 @@ public sealed class DelegateEvaluationCacheKeySelector<TCandidate, TKey> :
     /// <summary>Invokes the configured key function.</summary>
     /// <param name="candidate">Candidate passed to the function.</param>
     /// <returns>The function's cache key for this candidate.</returns>
-    public TKey GetKey(TCandidate candidate) =>
+    public TKey GetKey(TCandidate candidate) => // Invokes the configured key function.
         _selector(candidate);
 }

@@ -17,10 +17,10 @@ public sealed class PsoParticleRandomStreams
     /// <param name="factory">Callback or factory used to create the requested run component.</param>
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
-    public PsoParticleRandomStreams(
-        int swarmSize,
-        ulong rootSeed,
-        IRandomSourceFactory factory)
+    public PsoParticleRandomStreams( // Initializes the component with the supplied settings.
+        int swarmSize, // Number of particles for which the component is configured.
+        ulong rootSeed, // Seed from which independent streams are derived.
+        IRandomSourceFactory factory) // Callback or factory used to create the requested run component.
     { // Establish the initial state of PsoParticleRandomStreams.
         if (swarmSize <= 0)
         {
@@ -53,16 +53,16 @@ public sealed class PsoParticleRandomStreams
     } // Complete PsoParticleRandomStreams construction after its initialization steps.
 
     /// <summary>Seed from which independent streams are derived.</summary>
-    public ulong RootSeed { get; }
+    public ulong RootSeed { get; } // Seed from which independent streams are derived.
     /// <summary>The identifier of the factory used to create particle random streams.</summary>
-    public string FactoryId { get; }
+    public string FactoryId { get; } // The identifier of the factory used to create particle random streams.
     /// <summary>Number of entries currently represented by the component.</summary>
-    public int Count => _streams.Length;
+    public int Count => _streams.Length; // Number of entries currently represented by the component.
 
     /// <summary>Retrieves the random stream reserved for a particle.</summary>
     /// <param name="particle">The zero-based index of the particle.</param>
     /// <returns>The particle&apos;s random source.</returns>
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    [MethodImpl(MethodImplOptions.AggressiveInlining)] // Retrieves the random stream reserved for a particle.
     public IRandomSource Get(int particle)
     {
         if ((uint)particle >=

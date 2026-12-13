@@ -33,13 +33,13 @@ public abstract class LocalSearchOptimizerBase<
     /// <param name="selectionPolicy">The policy that selects a move from the evaluated neighborhood.</param>
     /// <param name="deltaEvaluator">The optional evaluator for incremental objective changes.</param>
     /// <param name="moveApplicability">The optional predicate used to test whether a move can be applied.</param>
-    protected LocalSearchOptimizerBase(
-        INeighborhoodSearchInitialSolutionGenerator<TSolution> initialGenerator,
-        IEnumeratedNeighborhood<TSolution, TMove, TEnumerator> neighborhood,
-        IReversibleMoveOperator<TSolution, TMove, TUndo> moveOperator,
-        LocalSearchSelectionPolicy selectionPolicy,
-        IMoveObjectiveDeltaEvaluator<TSolution, TMove>? deltaEvaluator = null,
-        IMoveApplicability<TSolution, TMove>? moveApplicability = null)
+    protected LocalSearchOptimizerBase( // Initializes the neighborhood, move, and selection services shared by local search.
+        INeighborhoodSearchInitialSolutionGenerator<TSolution> initialGenerator, // The factory for generating the initial candidate.
+        IEnumeratedNeighborhood<TSolution, TMove, TEnumerator> neighborhood, // The source of candidate moves for the current solution.
+        IReversibleMoveOperator<TSolution, TMove, TUndo> moveOperator, // The operation used to apply candidate moves.
+        LocalSearchSelectionPolicy selectionPolicy, // The policy that selects a move from the evaluated neighborhood.
+        IMoveObjectiveDeltaEvaluator<TSolution, TMove>? deltaEvaluator = null, // The optional evaluator for incremental objective changes.
+        IMoveApplicability<TSolution, TMove>? moveApplicability = null) // The optional predicate used to test whether a move can be applied.
     { // Establish the initial state of LocalSearchOptimizerBase.
         _initialGenerator = initialGenerator ?? throw new ArgumentNullException(nameof(initialGenerator));
         _neighborhood = neighborhood ?? throw new ArgumentNullException(nameof(neighborhood));
@@ -50,7 +50,7 @@ public abstract class LocalSearchOptimizerBase<
     } // Complete LocalSearchOptimizerBase construction after its initialization steps.
 
     /// <summary>Gets metadata and scientific classification for this algorithm implementation.</summary>
-    public abstract MetaheuristicDescriptor Descriptor { get; }
+    public abstract MetaheuristicDescriptor Descriptor { get; } // Gets metadata and scientific classification for this algorithm implementation.
     /// <summary>Creates the default configuration for this optimizer.</summary>
     /// <returns>Algorithm-specific parameters initialized with this implementation's defaults.</returns>
     public LocalSearchParameters CreateDefaultParameters() => new(); // Expose the default configuration separately from the active run.
@@ -65,12 +65,12 @@ public abstract class LocalSearchOptimizerBase<
     /// <param name="cancellationToken">Token the run can observe when cancellation is requested.</param>
     /// <returns>The optimization result, including the best solution tracked by the run.</returns>
     public OptimizationResult<TSolution> Optimize( // Start the platform lifecycle with the problem and policies chosen by the caller.
-        IOptimizationProblem<TSolution> problem,
-        LocalSearchParameters parameters,
-        ISolutionCloner<TSolution> solutionCloner,
+        IOptimizationProblem<TSolution> problem, // Problem that supplies the objective and its optimization direction.
+        LocalSearchParameters parameters, // Algorithm-specific configuration for this run.
+        ISolutionCloner<TSolution> solutionCloner, // Cloner used to capture independent solution snapshots.
         IStoppingCriterion stoppingCriterion, // Receive the policy that decides when to stop at a checkpoint.
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
-        IOptimizationCallback<TSolution>? callback = null,
+        IOptimizationCallback<TSolution>? callback = null, // Optional observer of the optimization lifecycle.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
@@ -131,12 +131,12 @@ public sealed class BestImprovementLocalSearchOptimizer<
     /// <param name="moveOperator">Operator responsible for applying a proposed move.</param>
     /// <param name="deltaEvaluator">Optional evaluator for objective changes attributable to a move.</param>
     /// <param name="moveApplicability">Optional predicate that determines whether a move can be applied.</param>
-    public BestImprovementLocalSearchOptimizer(
-        INeighborhoodSearchInitialSolutionGenerator<TSolution> initialGenerator,
-        IEnumeratedNeighborhood<TSolution, TMove, TEnumerator> neighborhood,
-        IReversibleMoveOperator<TSolution, TMove, TUndo> moveOperator,
-        IMoveObjectiveDeltaEvaluator<TSolution, TMove>? deltaEvaluator = null,
-        IMoveApplicability<TSolution, TMove>? moveApplicability = null)
+    public BestImprovementLocalSearchOptimizer( // Creates the optimizer with the components it will use to execute a run.
+        INeighborhoodSearchInitialSolutionGenerator<TSolution> initialGenerator, // Generator that supplies the initial solution for a run.
+        IEnumeratedNeighborhood<TSolution, TMove, TEnumerator> neighborhood, // Neighborhood used to produce moves from the current solution.
+        IReversibleMoveOperator<TSolution, TMove, TUndo> moveOperator, // Operator responsible for applying a proposed move.
+        IMoveObjectiveDeltaEvaluator<TSolution, TMove>? deltaEvaluator = null, // Optional evaluator for objective changes attributable to a move.
+        IMoveApplicability<TSolution, TMove>? moveApplicability = null) // Optional predicate that determines whether a move can be applied.
         : base(initialGenerator, neighborhood, moveOperator,
             LocalSearchSelectionPolicy.BestImprovement,
             deltaEvaluator, moveApplicability) { }
@@ -171,12 +171,12 @@ public sealed class FirstImprovementLocalSearchOptimizer<
     /// <param name="moveOperator">Operator responsible for applying a proposed move.</param>
     /// <param name="deltaEvaluator">Optional evaluator for objective changes attributable to a move.</param>
     /// <param name="moveApplicability">Optional predicate that determines whether a move can be applied.</param>
-    public FirstImprovementLocalSearchOptimizer(
-        INeighborhoodSearchInitialSolutionGenerator<TSolution> initialGenerator,
-        IEnumeratedNeighborhood<TSolution, TMove, TEnumerator> neighborhood,
-        IReversibleMoveOperator<TSolution, TMove, TUndo> moveOperator,
-        IMoveObjectiveDeltaEvaluator<TSolution, TMove>? deltaEvaluator = null,
-        IMoveApplicability<TSolution, TMove>? moveApplicability = null)
+    public FirstImprovementLocalSearchOptimizer( // Creates the optimizer with the components it will use to execute a run.
+        INeighborhoodSearchInitialSolutionGenerator<TSolution> initialGenerator, // Generator that supplies the initial solution for a run.
+        IEnumeratedNeighborhood<TSolution, TMove, TEnumerator> neighborhood, // Neighborhood used to produce moves from the current solution.
+        IReversibleMoveOperator<TSolution, TMove, TUndo> moveOperator, // Operator responsible for applying a proposed move.
+        IMoveObjectiveDeltaEvaluator<TSolution, TMove>? deltaEvaluator = null, // Optional evaluator for objective changes attributable to a move.
+        IMoveApplicability<TSolution, TMove>? moveApplicability = null) // Optional predicate that determines whether a move can be applied.
         : base(initialGenerator, neighborhood, moveOperator,
             LocalSearchSelectionPolicy.FirstImprovement,
             deltaEvaluator, moveApplicability) { }

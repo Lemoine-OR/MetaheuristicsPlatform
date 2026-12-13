@@ -17,9 +17,9 @@ public sealed class IngberVeryFastCoolingSchedule :
     /// <param name="dimension">Number of coordinates per solution or archived vector.</param>
     /// <param name="c">Positive coefficient controlling the rate of the very-fast temperature decrease.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
-    public IngberVeryFastCoolingSchedule(
-        int dimension,
-        double c)
+    public IngberVeryFastCoolingSchedule( // Initializes the component with the supplied settings.
+        int dimension, // Number of coordinates per solution or archived vector.
+        double c) // Positive coefficient controlling the rate of the very-fast temperature decrease.
     { // Establish the initial state of IngberVeryFastCoolingSchedule.
         if (dimension <= 0)
         {
@@ -39,10 +39,10 @@ public sealed class IngberVeryFastCoolingSchedule :
     } // Complete IngberVeryFastCoolingSchedule construction after its initialization steps.
 
     /// <summary>Number of coordinates per solution.</summary>
-    public int Dimension { get; }
+    public int Dimension { get; } // Number of coordinates per solution.
 
     /// <summary>The coefficient in the exponent of the very-fast cooling schedule.</summary>
-    public double C { get; }
+    public double C { get; } // The coefficient in the exponent of the very-fast cooling schedule.
 
     /// <summary>Gets the stable identifier of the cooling schedule.</summary>
     public string Id =>
@@ -51,8 +51,8 @@ public sealed class IngberVeryFastCoolingSchedule :
     /// <summary>Computes the next temperature proposed by this cooling law.</summary>
     /// <param name="context">Temperature and transition statistics available when the cooling level ends.</param>
     /// <returns>The temperature proposed for the next annealing level.</returns>
-    public double GetNextTemperature(
-        in SimulatedAnnealingCoolingContext context)
+    public double GetNextTemperature( // Computes the next temperature proposed by this cooling law.
+        in SimulatedAnnealingCoolingContext context) // Temperature and transition statistics available when the cooling level ends.
     {
         double annealingTime =
             context.CompletedTemperatureLevels;

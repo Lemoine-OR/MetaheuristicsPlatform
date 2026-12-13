@@ -15,16 +15,16 @@ namespace MetaheuristicsPlatform.Algorithms.Acceptance;
 /// <param name="FullEvaluations">Number of evaluations attributed to the full evaluation path.</param>
 /// <param name="ConsecutiveSamplingFailures">Number of successive neighborhood samples that supplied no move.</param>
 public readonly record struct LateAcceptanceState(
-    double CurrentObjective,
-    double BestObjective,
-    double HistoryReference,
-    int HistoryLength,
-    int HistoryIndex,
-    long AttemptedTransitions,
-    long AcceptedTransitions,
-    long ImprovingTransitions,
-    long EqualTransitions,
-    long WorseningTransitions,
-    long DeltaEvaluations,
-    long FullEvaluations,
-    int ConsecutiveSamplingFailures);
+    double CurrentObjective, // Objective of the current search state.
+    double BestObjective, // Best objective observed by the run at this checkpoint.
+    double HistoryReference, // Objective retrieved from the current slot of the acceptance history.
+    int HistoryLength, // Number of objective slots maintained by the acceptance history.
+    int HistoryIndex, // Current slot index in the acceptance history.
+    long AttemptedTransitions, // Number of processed proposals recorded so far.
+    long AcceptedTransitions, // Number of recorded proposals accepted by the policy.
+    long ImprovingTransitions, // Number of proposals classified as improving.
+    long EqualTransitions, // Number of proposals classified as equal.
+    long WorseningTransitions, // Number of proposals classified as worsening.
+    long DeltaEvaluations, // Number of evaluations attributed to the delta path.
+    long FullEvaluations, // Number of evaluations attributed to the full evaluation path.
+    int ConsecutiveSamplingFailures); // Number of successive neighborhood samples that supplied no move.

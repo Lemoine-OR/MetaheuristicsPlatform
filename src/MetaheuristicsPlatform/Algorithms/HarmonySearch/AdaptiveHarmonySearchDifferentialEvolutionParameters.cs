@@ -8,36 +8,36 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionParameters : IMeta
     /// <summary>Gets the configured number of solutions retained in harmony memory.</summary>
     public int HarmonyMemorySize { get; init; } = 90; // Expose the capacity used when harmony memory is initialized.
     /// <summary>Configured limit on newly improvised harmonies.</summary>
-    public int MaximumImprovisations { get; init; } = 100000;
+    public int MaximumImprovisations { get; init; } = 100000; // Configured limit on newly improvised harmonies.
     /// <summary>Gets the configured probability of drawing a coordinate from harmony memory.</summary>
     public double HarmonyMemoryConsiderationRate { get; init; } = 0.99; // Use this rate to choose between memory and exploration.
 
     /// <summary>Gets the configured minimum harmony memory size for the search.</summary>
     /// <remarks>The property initializer supplies <c>5</c>.</remarks>
-    public int MinimumHarmonyMemorySize { get; init; } = 5;
+    public int MinimumHarmonyMemorySize { get; init; } = 5; // Gets the configured minimum harmony memory size for the search.
     /// <summary>Gets the configured maximum harmony memory size per dimension for the search.</summary>
     /// <remarks>The property initializer supplies <c>18</c>.</remarks>
-    public int MaximumHarmonyMemorySizePerDimension { get; init; } = 18;
+    public int MaximumHarmonyMemorySizePerDimension { get; init; } = 18; // Gets the configured maximum harmony memory size per dimension for the search.
     /// <summary>Gets the configured maximum function evaluations per dimension for the search.</summary>
     /// <remarks>The property initializer supplies <c>10000</c>.</remarks>
-    public int MaximumFunctionEvaluationsPerDimension { get; init; } = 10000;
+    public int MaximumFunctionEvaluationsPerDimension { get; init; } = 10000; // Gets the configured maximum function evaluations per dimension for the search.
     /// <summary>Gets the configured learning period for the search.</summary>
     /// <remarks>The property initializer supplies <c>100</c>.</remarks>
-    public int LearningPeriod { get; init; } = 100;
+    public int LearningPeriod { get; init; } = 100; // Gets the configured learning period for the search.
     /// <summary>Gets the configured pitch adjustment bandwidth for the search.</summary>
     /// <remarks>The property initializer supplies <c>0.01</c>.</remarks>
-    public double PitchAdjustmentBandwidth { get; init; } = 0.01;
+    public double PitchAdjustmentBandwidth { get; init; } = 0.01; // Gets the configured pitch adjustment bandwidth for the search.
     /// <summary>Gets the configured initial pitch adjustment rate mean for the search.</summary>
     /// <remarks>The property initializer supplies <c>0.5</c>.</remarks>
-    public double InitialPitchAdjustmentRateMean { get; init; } = 0.5;
+    public double InitialPitchAdjustmentRateMean { get; init; } = 0.5; // Gets the configured initial pitch adjustment rate mean for the search.
     /// <summary>Gets the configured initial scale factor mean for the search.</summary>
     /// <remarks>The property initializer supplies <c>0.5</c>.</remarks>
-    public double InitialScaleFactorMean { get; init; } = 0.5;
+    public double InitialScaleFactorMean { get; init; } = 0.5; // Gets the configured initial scale factor mean for the search.
 
     /// <summary>Pitch-adjustment rate exposed for reporting.</summary>
-    public double ReportedPitchAdjustmentRate => InitialPitchAdjustmentRateMean;
+    public double ReportedPitchAdjustmentRate => InitialPitchAdjustmentRateMean; // Pitch-adjustment rate exposed for reporting.
     /// <summary>Pitch-adjustment bandwidth exposed for reporting.</summary>
-    public double ReportedPitchAdjustmentBandwidth => PitchAdjustmentBandwidth;
+    public double ReportedPitchAdjustmentBandwidth => PitchAdjustmentBandwidth; // Pitch-adjustment bandwidth exposed for reporting.
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.

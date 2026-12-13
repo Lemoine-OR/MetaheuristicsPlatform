@@ -42,7 +42,7 @@ public static class OptimizationSenseExtensions
     /// <param name="targetFitness">Inclusive threshold expressed in objective units.</param>
     /// <returns>True when a non-NaN best objective equals or exceeds the target in the improving direction.</returns>
     /// <exception cref="ArgumentOutOfRangeException">Neither value is NaN and the sense is unsupported.</exception>
-    public static bool IsTargetReached(this OptimizationSense sense, double bestFitness, double targetFitness)
+    public static bool IsTargetReached(this OptimizationSense sense, double bestFitness, double targetFitness) // Returns whether a target objective value has been reached.
     {
         if (double.IsNaN(bestFitness) || double.IsNaN(targetFitness))
         {
@@ -63,7 +63,7 @@ public static class OptimizationSenseExtensions
     /// <param name="sense">Direction in which the objective improves.</param>
     /// <returns>Positive infinity for minimization or negative infinity for maximization.</returns>
     /// <exception cref="ArgumentOutOfRangeException">The sense is unsupported.</exception>
-    public static double WorstValue(this OptimizationSense sense) =>
+    public static double WorstValue(this OptimizationSense sense) => // Gets the worst possible initial best value for the specified sense.
         sense switch
         {
             OptimizationSense.Minimize => double.PositiveInfinity,

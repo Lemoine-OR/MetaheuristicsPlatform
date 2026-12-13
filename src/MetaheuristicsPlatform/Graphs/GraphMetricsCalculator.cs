@@ -1,10 +1,10 @@
 namespace MetaheuristicsPlatform.Graphs;
 
 /// <summary>Computes diagnostic structural metrics for undirected topology graphs.</summary>
-public static class GraphMetricsCalculator
+public static class GraphMetricsCalculator // Computes diagnostic structural metrics for undirected topology graphs.
 {
     /// <summary>Computes graph metrics.</summary>
-    public static GraphMetrics Compute(NeighborhoodGraph graph)
+    public static GraphMetrics Compute(NeighborhoodGraph graph) // Computes graph metrics.
     {
         ArgumentNullException.ThrowIfNull(graph);
 

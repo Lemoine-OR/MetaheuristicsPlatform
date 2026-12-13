@@ -12,8 +12,8 @@ public sealed class TournamentGeneticParentSelectionMethod<TSolution> :
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="tournamentSize">Number of candidates compared in a selection tournament.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
-    public TournamentGeneticParentSelectionMethod(
-        int tournamentSize = 2)
+    public TournamentGeneticParentSelectionMethod( // Initializes the component with the supplied settings.
+        int tournamentSize = 2) // Number of candidates compared in a selection tournament.
     { // Establish the initial state of TournamentGeneticParentSelectionMethod.
         if (tournamentSize < 2)
             throw new ArgumentOutOfRangeException(nameof(tournamentSize));
@@ -22,19 +22,19 @@ public sealed class TournamentGeneticParentSelectionMethod<TSolution> :
     } // Complete TournamentGeneticParentSelectionMethod construction after its initialization steps.
 
     /// <summary>Number of competitors compared in a tournament.</summary>
-    public int TournamentSize { get; }
+    public int TournamentSize { get; } // Number of competitors compared in a tournament.
 
     /// <summary>Selects a parent from the current genetic population.</summary>
     /// <param name="population">Population from which candidates may be selected.</param>
     /// <param name="sense">Direction in which objective values are compared.</param>
     /// <param name="random">Run-owned random source available to the operation.</param>
     /// <returns>The selected parent.</returns>
-    public int SelectParent(
-        IReadOnlyList<GeneticPopulationMember<TSolution>> population,
-        OptimizationSense sense,
-        IRandomSource random)
+    public int SelectParent( // Selects a parent from the current genetic population.
+        IReadOnlyList<GeneticPopulationMember<TSolution>> population, // Population from which candidates may be selected.
+        OptimizationSense sense, // Direction in which objective values are compared.
+        IRandomSource random) // Run-owned random source available to the operation.
     {
-        ArgumentNullException.ThrowIfNull(population);
+        ArgumentNullException.ThrowIfNull(population); // Require the current candidate set before selecting or updating members.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         if (population.Count == 0)

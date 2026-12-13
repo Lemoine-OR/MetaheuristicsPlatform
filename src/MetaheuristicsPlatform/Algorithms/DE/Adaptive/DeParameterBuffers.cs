@@ -17,7 +17,7 @@ public sealed class DeParameterBuffers
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="capacity">Number of entries that the storage can hold.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
-    public DeParameterBuffers(int capacity)
+    public DeParameterBuffers(int capacity) // Initializes the component with the supplied settings.
     { // Establish the initial state of DeParameterBuffers.
         if (capacity <= 0)
         {
@@ -45,7 +45,7 @@ public sealed class DeParameterBuffers
     } // Complete DeParameterBuffers construction after its initialization steps.
 
     /// <summary>Number of entries the storage can hold.</summary>
-    public int Capacity { get; }
+    public int Capacity { get; } // Number of entries the storage can hold.
 
     /// <summary>Differential weights stored for the parent population.</summary>
     public Span<double> ParentDifferentialWeights =>
@@ -66,7 +66,7 @@ public sealed class DeParameterBuffers
     /// <summary>Reads the control parameters currently associated with a parent.</summary>
     /// <param name="target">The zero-based target index in the population.</param>
     /// <returns>The parent&apos;s differential weight and crossover probability.</returns>
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    [MethodImpl(MethodImplOptions.AggressiveInlining)] // Reads the control parameters currently associated with a parent.
     public DeControlParameters GetParent(int target)
     {
         ValidateTarget(target);
@@ -79,7 +79,7 @@ public sealed class DeParameterBuffers
     /// <summary>Reads the control parameters currently associated with a trial.</summary>
     /// <param name="target">The zero-based target index in the population.</param>
     /// <returns>The trial&apos;s differential weight and crossover probability.</returns>
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    [MethodImpl(MethodImplOptions.AggressiveInlining)] // Reads the control parameters currently associated with a trial.
     public DeControlParameters GetTrial(int target)
     {
         ValidateTarget(target);
@@ -92,10 +92,10 @@ public sealed class DeParameterBuffers
     /// <summary>Writes the control parameters associated with a parent.</summary>
     /// <param name="target">The zero-based target index in the population.</param>
     /// <param name="parameters">Settings supplied to the session.</param>
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    [MethodImpl(MethodImplOptions.AggressiveInlining)] // Writes the control parameters associated with a parent.
     public void SetParent(
-        int target,
-        in DeControlParameters parameters)
+        int target, // The zero-based target index in the population.
+        in DeControlParameters parameters) // Settings supplied to the session.
     {
         ValidateTarget(target);
 
@@ -109,10 +109,10 @@ public sealed class DeParameterBuffers
     /// <summary>Stores the control parameters used to generate a trial.</summary>
     /// <param name="target">The zero-based target index in the population.</param>
     /// <param name="parameters">Settings supplied to the session.</param>
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    [MethodImpl(MethodImplOptions.AggressiveInlining)] // Stores the control parameters used to generate a trial.
     public void SetTrial(
-        int target,
-        in DeControlParameters parameters)
+        int target, // The zero-based target index in the population.
+        in DeControlParameters parameters) // Settings supplied to the session.
     {
         ValidateTarget(target);
 
@@ -125,7 +125,7 @@ public sealed class DeParameterBuffers
 
     /// <summary>Promotes a trial&apos;s control parameters to the parent slot.</summary>
     /// <param name="target">The zero-based target index in the population.</param>
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    [MethodImpl(MethodImplOptions.AggressiveInlining)] // Promotes a trial's control parameters to the parent slot.
     public void AcceptTrial(int target)
     {
         ValidateTarget(target);

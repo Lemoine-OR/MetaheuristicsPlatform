@@ -17,9 +17,9 @@ public interface IMoveObjectiveDeltaEvaluator<TSolution, TMove>
     /// <param name="move">Proposed move to evaluate.</param>
     /// <param name="candidateObjective">Absolute objective of the proposed solution when successful.</param>
     /// <returns>True when the exact absolute objective is available. False requests full evaluation.</returns>
-    bool TryEvaluateCandidateObjective(
-        in TSolution solution,
-        double currentObjective,
-        in TMove move,
-        out double candidateObjective);
+    bool TryEvaluateCandidateObjective( // Attempts to evaluate the proposed point through the pre-move state.
+        in TSolution solution, // Current solution. The evaluator must preserve its state.
+        double currentObjective, // Exact objective associated with the current solution.
+        in TMove move, // Proposed move to evaluate.
+        out double candidateObjective); // Absolute objective of the proposed solution when successful.
 }

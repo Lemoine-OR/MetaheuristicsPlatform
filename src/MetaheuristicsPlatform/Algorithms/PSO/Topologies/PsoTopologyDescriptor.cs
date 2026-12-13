@@ -8,19 +8,19 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies;
 public sealed record PsoTopologyDescriptor
 {
     /// <summary>Identifier exposed by the component for lookup and reporting.</summary>
-    public required string Id { get; init; }
+    public required string Id { get; init; } // Identifier exposed by the component for lookup and reporting.
     /// <summary>Display name exposed by the component.</summary>
-    public required string Name { get; init; }
+    public required string Name { get; init; } // Display name exposed by the component.
     /// <summary>Alternative identifiers used to look up this topology.</summary>
-    public IReadOnlyList<string> Aliases { get; init; } = Array.Empty<string>();
+    public IReadOnlyList<string> Aliases { get; init; } = Array.Empty<string>(); // Alternative identifiers used to look up this topology.
     /// <summary>The topology&apos;s classification according to when its connectivity can change.</summary>
-    public required PsoTopologyDynamics Dynamics { get; init; }
+    public required PsoTopologyDynamics Dynamics { get; init; } // The topology's classification according to when its connectivity can change.
     /// <summary>Data needed to compute the component&apos;s update.</summary>
-    public PsoTopologyRequiredData RequiredData { get; init; }
+    public PsoTopologyRequiredData RequiredData { get; init; } // Data needed to compute the component's update.
     /// <summary>The catalog flag recording whether the implementation matches the named published variant.</summary>
-    public bool IsPublishedExactVariant { get; init; }
+    public bool IsPublishedExactVariant { get; init; } // The catalog flag recording whether the implementation matches the named published variant.
     /// <summary>Optional notes on the implementation and its relationship to the published method.</summary>
-    public string? Notes { get; init; }
+    public string? Notes { get; init; } // Optional notes on the implementation and its relationship to the published method.
     /// <summary>Scientific references associated with the component.</summary>
     public IReadOnlyList<ScientificReference> References { get; init; } =
         Array.Empty<ScientificReference>();

@@ -8,5 +8,5 @@ public interface IMetaheuristicParameters
     /// <summary>
     /// Validates the parameter set and throws an argument-related exception when invalid.
     /// </summary>
-    void Validate();
+    void Validate(); // Validates the parameter set and throws an argument-related exception when invalid.
 }

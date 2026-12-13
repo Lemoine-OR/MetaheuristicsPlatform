@@ -9,19 +9,19 @@ namespace MetaheuristicsPlatform.Multimodal;
 /// <param name="solution">Solution passed to the operation.</param>
 /// <returns>The objective value of the candidate.</returns>
 public delegate double ContinuousMultimodalEvaluator(
-    ReadOnlySpan<double> solution);
+    ReadOnlySpan<double> solution); // Solution passed to the operation.
 
 /// <summary>Supplies objective evaluation and bounds for a search that retains distinct optima.</summary>
-public interface IContinuousMultimodalOptimizationProblem
+public interface IContinuousMultimodalOptimizationProblem // Supplies objective evaluation and bounds for a search that retains distinct optima.
 {
     /// <summary>Domain and coordinate dimensions of the problem.</summary>
-    IBoundedContinuousSearchSpace SearchSpace { get; }
+    IBoundedContinuousSearchSpace SearchSpace { get; } // Domain and coordinate dimensions of the problem.
     /// <summary>Direction in which objective values are compared.</summary>
-    OptimizationSense Sense { get; }
+    OptimizationSense Sense { get; } // Direction in which objective values are compared.
     /// <summary>Evaluates the supplied solution using the configured objective or evaluator.</summary>
     /// <param name="solution">Solution passed to the operation.</param>
     /// <returns>The result of evaluating the solution.</returns>
-    double Evaluate(ReadOnlySpan<double> solution);
+    double Evaluate(ReadOnlySpan<double> solution); // Evaluates the supplied solution using the configured objective or evaluator.
 }
 
 /// <summary>Wraps a continuous bounded objective for multimodal optimization.</summary>
@@ -35,27 +35,27 @@ public sealed class ContinuousMultimodalOptimizationProblem :
     /// <param name="sense">Direction in which objective values are compared.</param>
     /// <param name="evaluator">Component that computes the problem objective.</param>
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
-    public ContinuousMultimodalOptimizationProblem(
-        IBoundedContinuousSearchSpace searchSpace,
-        OptimizationSense sense,
-        ContinuousMultimodalEvaluator evaluator)
+    public ContinuousMultimodalOptimizationProblem( // Initializes the component with the supplied settings.
+        IBoundedContinuousSearchSpace searchSpace, // Bounds and dimensionality of the continuous decision space.
+        OptimizationSense sense, // Direction in which objective values are compared.
+        ContinuousMultimodalEvaluator evaluator) // Component that computes the problem objective.
     { // Establish the initial state of ContinuousMultimodalOptimizationProblem.
         ArgumentNullException.ThrowIfNull(searchSpace);
-        ArgumentNullException.ThrowIfNull(evaluator);
+        ArgumentNullException.ThrowIfNull(evaluator); // Require the delegate that evaluates candidate quality.
         SearchSpace = searchSpace;
         Sense = sense;
         _evaluator = evaluator;
     } // Complete ContinuousMultimodalOptimizationProblem construction after its initialization steps.
 
     /// <summary>Domain and coordinate dimensions of the problem.</summary>
-    public IBoundedContinuousSearchSpace SearchSpace { get; }
+    public IBoundedContinuousSearchSpace SearchSpace { get; } // Domain and coordinate dimensions of the problem.
     /// <summary>Direction in which objective values are compared.</summary>
-    public OptimizationSense Sense { get; }
+    public OptimizationSense Sense { get; } // Direction in which objective values are compared.
 
     /// <summary>Evaluates the supplied solution using the configured objective or evaluator.</summary>
     /// <param name="solution">Solution passed to the operation.</param>
     /// <returns>The result of evaluating the solution.</returns>
-    public double Evaluate(ReadOnlySpan<double> solution)
+    public double Evaluate(ReadOnlySpan<double> solution) // Evaluates the supplied solution using the configured objective or evaluator.
     {
         if (solution.Length != SearchSpace.Dimension)
             throw new ArgumentException(
@@ -73,13 +73,13 @@ public sealed class ContinuousMultimodalOptimizationProblem :
 }
 
 /// <summary>Pairs a candidate solution with its objective value in a multimodal result.</summary>
-public sealed class MultimodalPoint
+public sealed class MultimodalPoint // Pairs a candidate solution with its objective value in a multimodal result.
 {
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="solution">Solution represented by this entry.</param>
     /// <param name="objective">Objective value associated with the solution.</param>
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
-    public MultimodalPoint(double[] solution, double objective)
+    public MultimodalPoint(double[] solution, double objective) // Initializes the component with the supplied settings.
     { // Establish the initial state of MultimodalPoint.
         ArgumentNullException.ThrowIfNull(solution);
         Solution = (double[])solution.Clone();
@@ -87,13 +87,13 @@ public sealed class MultimodalPoint
     } // Complete MultimodalPoint construction after its initialization steps.
 
     /// <summary>Solution represented by this entry.</summary>
-    public double[] Solution { get; }
+    public double[] Solution { get; } // Solution represented by this entry.
     /// <summary>Objective value associated with this entry.</summary>
-    public double Objective { get; }
+    public double Objective { get; } // Objective value associated with this entry.
 }
 
 /// <summary>Stores the optima and run accounting produced by a multimodal search.</summary>
-public sealed class MultimodalOptimizationResult
+public sealed class MultimodalOptimizationResult // Stores the optima and run accounting produced by a multimodal search.
 {
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="optima">Collection of distinct optima found by the search.</param>
@@ -101,11 +101,11 @@ public sealed class MultimodalOptimizationResult
     /// <param name="iterations">Number of completed iterations recorded by the run.</param>
     /// <param name="seed">Random seed recorded for the run.</param>
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
-    public MultimodalOptimizationResult(
-        IReadOnlyList<MultimodalPoint> optima,
-        int evaluations,
-        int iterations,
-        ulong seed)
+    public MultimodalOptimizationResult( // Initializes the component with the supplied settings.
+        IReadOnlyList<MultimodalPoint> optima, // Collection of distinct optima found by the search.
+        int evaluations, // Number of objective evaluations recorded by the run.
+        int iterations, // Number of completed iterations recorded by the run.
+        ulong seed) // Random seed recorded for the run.
     { // Establish the initial state of MultimodalOptimizationResult.
         ArgumentNullException.ThrowIfNull(optima);
         Optima = optima;
@@ -115,13 +115,13 @@ public sealed class MultimodalOptimizationResult
     } // Complete MultimodalOptimizationResult construction after its initialization steps.
 
     /// <summary>Distinct optima reported by the search.</summary>
-    public IReadOnlyList<MultimodalPoint> Optima { get; }
+    public IReadOnlyList<MultimodalPoint> Optima { get; } // Distinct optima reported by the search.
     /// <summary>Number of objective evaluations recorded by the run.</summary>
-    public int Evaluations { get; }
+    public int Evaluations { get; } // Number of objective evaluations recorded by the run.
     /// <summary>Number of iterations recorded by the run.</summary>
-    public int Iterations { get; }
+    public int Iterations { get; } // Number of iterations recorded by the run.
     /// <summary>Random seed recorded for the run.</summary>
-    public ulong Seed { get; }
+    public ulong Seed { get; } // Random seed recorded for the run.
 }
 
 /// <summary>Defines the execution contract for a multimodal optimizer.</summary>
@@ -135,11 +135,11 @@ public interface IMultimodalOptimizer<in TParameters>
     /// <param name="options">Optional common run settings, including the seed where applicable.</param>
     /// <param name="cancellationToken">Token used to observe cancellation during the run.</param>
     /// <returns>The result, including the outcome recorded by the implementation.</returns>
-    MultimodalOptimizationResult Optimize(
-        IContinuousMultimodalOptimizationProblem problem,
-        TParameters parameters,
+    MultimodalOptimizationResult Optimize( // Runs the optimizer for the supplied problem or domain.
+        IContinuousMultimodalOptimizationProblem problem, // Bounded objective used to search for distinct optima.
+        TParameters parameters, // Algorithm-specific settings for this run.
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
-        CancellationToken cancellationToken = default);
+        CancellationToken cancellationToken = default); // Token used to observe cancellation during the run.
 }
 
 internal sealed class MultimodalCandidate
@@ -224,7 +224,7 @@ internal static class MultimodalToolkit
         ReadOnlySpan<double> right)
     {
         double sum = 0.0;
-        for (int i = 0; i < left.Length; i++)
+        for (int i = 0; i < left.Length; i++) // Visit each element of left in index order.
         {
             double delta = left[i] - right[i];
             sum += delta * delta;
@@ -318,7 +318,7 @@ internal static class MultimodalToolkit
         ReadOnlySpan<double> lower = space.LowerBounds;
         ReadOnlySpan<double> upper = space.UpperBounds;
 
-        for (int i = 0; i < child.Length; i++)
+        for (int i = 0; i < child.Length; i++) // Visit each element of child in index order.
         {
             if (random.NextDouble() > 0.5)
                 continue;
@@ -355,7 +355,7 @@ internal static class MultimodalToolkit
         ReadOnlySpan<double> lower = space.LowerBounds;
         ReadOnlySpan<double> upper = space.UpperBounds;
 
-        for (int i = 0; i < position.Length; i++)
+        for (int i = 0; i < position.Length; i++) // Visit each element of position in index order.
         {
             if (random.NextDouble() > probability)
                 continue;
@@ -436,7 +436,7 @@ internal static class MultimodalToolkit
         ReadOnlySpan<double> lower = space.LowerBounds;
         ReadOnlySpan<double> upper = space.UpperBounds;
 
-        for (int d = 0; d < trial.Length; d++)
+        for (int d = 0; d < trial.Length; d++) // Visit each element of trial in index order.
         {
             if (d != forced &&
                 random.NextDouble() > crossoverProbability)

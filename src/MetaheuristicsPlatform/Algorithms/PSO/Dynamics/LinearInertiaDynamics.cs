@@ -11,10 +11,10 @@ public sealed class LinearInertiaDynamics :
     /// <param name="finalWeight">Inertia weight used at the end of the transition.</param>
     /// <param name="transitionIterations">Number of iterations over which the inertia weight transitions.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
-    public LinearInertiaDynamics(
-        double initialWeight,
-        double finalWeight,
-        long transitionIterations)
+    public LinearInertiaDynamics( // Initializes the component with the supplied settings.
+        double initialWeight, // Inertia weight used at the beginning of the transition.
+        double finalWeight, // Inertia weight used at the end of the transition.
+        long transitionIterations) // Number of iterations over which the inertia weight transitions.
     { // Establish the initial state of LinearInertiaDynamics.
         if (!double.IsFinite(initialWeight) ||
             initialWeight < 0.0)
@@ -43,11 +43,11 @@ public sealed class LinearInertiaDynamics :
     } // Complete LinearInertiaDynamics construction after its initialization steps.
 
     /// <summary>The inertia weight at the beginning of the linear schedule.</summary>
-    public double InitialWeight { get; }
+    public double InitialWeight { get; } // The inertia weight at the beginning of the linear schedule.
     /// <summary>The inertia weight at the end of the linear schedule.</summary>
-    public double FinalWeight { get; }
+    public double FinalWeight { get; } // The inertia weight at the end of the linear schedule.
     /// <summary>Number of iterations available for the parameter transition.</summary>
-    public long TransitionIterations { get; }
+    public long TransitionIterations { get; } // Number of iterations available for the parameter transition.
 
     /// <summary>Gets the component identifier reported as <c>linear-inertia</c>.</summary>
     public string Id => "linear-inertia";
@@ -55,8 +55,8 @@ public sealed class LinearInertiaDynamics :
     /// <summary>Obtains the velocity-update coefficients for a search iteration.</summary>
     /// <param name="iteration">Search iteration at which this operation is invoked.</param>
     /// <returns>The coefficients to use for this iteration.</returns>
-    public PsoVelocityCoefficients GetCoefficients(
-        long iteration)
+    public PsoVelocityCoefficients GetCoefficients( // Obtains the velocity-update coefficients for a search iteration.
+        long iteration) // Search iteration at which this operation is invoked.
     {
         double progress =
             Math.Clamp(

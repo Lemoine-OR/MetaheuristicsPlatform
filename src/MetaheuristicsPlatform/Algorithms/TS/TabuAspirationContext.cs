@@ -11,12 +11,12 @@ public readonly struct TabuAspirationContext
     /// <param name="currentObjective">Objective of the solution occupied at the checkpoint.</param>
     /// <param name="bestObjective">Best objective observed by the run at this checkpoint.</param>
     /// <param name="candidateObjective">Objective of the proposal evaluated by the decision.</param>
-    public TabuAspirationContext(
-        long iteration,
-        long evaluationIndex,
-        double currentObjective,
-        double bestObjective,
-        double candidateObjective)
+    public TabuAspirationContext( // Initializes the component with the supplied settings.
+        long iteration, // Search iteration associated with the observation.
+        long evaluationIndex, // Evaluation counter associated with this decision.
+        double currentObjective, // Objective of the solution occupied at the checkpoint.
+        double bestObjective, // Best objective observed by the run at this checkpoint.
+        double candidateObjective) // Objective of the proposal evaluated by the decision.
     { // Establish the initial state of TabuAspirationContext.
         Iteration = iteration;
         EvaluationIndex = evaluationIndex;
@@ -26,13 +26,13 @@ public readonly struct TabuAspirationContext
     } // Complete TabuAspirationContext construction after its initialization steps.
 
     /// <summary>Iteration index recorded at the checkpoint.</summary>
-    public long Iteration { get; }
+    public long Iteration { get; } // Iteration index recorded at the checkpoint.
     /// <summary>The evaluation counter associated with the candidate move.</summary>
-    public long EvaluationIndex { get; }
+    public long EvaluationIndex { get; } // The evaluation counter associated with the candidate move.
     /// <summary>Objective of the current search state.</summary>
-    public double CurrentObjective { get; }
+    public double CurrentObjective { get; } // Objective of the current search state.
     /// <summary>Best objective observed by the run at this checkpoint.</summary>
-    public double BestObjective { get; }
+    public double BestObjective { get; } // Best objective observed by the run at this checkpoint.
     /// <summary>Objective of the proposed candidate.</summary>
-    public double CandidateObjective { get; }
+    public double CandidateObjective { get; } // Objective of the proposed candidate.
 }

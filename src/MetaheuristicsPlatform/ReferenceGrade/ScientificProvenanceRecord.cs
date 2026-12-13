@@ -10,14 +10,14 @@ namespace MetaheuristicsPlatform.ReferenceGrade;
 /// <param name="ReproductionMode">Mode declared for reproducing the scientific method.</param>
 /// <param name="AdaptationBoundary">Description of the boundaries of the implementation&apos;s adaptation.</param>
 public sealed record ScientificProvenanceRecord(
-    string StableId,
-    string LibraryVersion,
-    string PrimaryIdentifier,
-    string ReproductionMode,
-    string AdaptationBoundary)
+    string StableId, // Stable catalog identifier associated with the entry.
+    string LibraryVersion, // Library version associated with the record.
+    string PrimaryIdentifier, // Primary scientific identifier recorded for the entry.
+    string ReproductionMode, // Mode declared for reproducing the scientific method.
+    string AdaptationBoundary) // Description of the boundaries of the implementation's adaptation.
 {
     /// <summary>Checks the scientific provenance record for consistency.</summary>
-    public void Validate()
+    public void Validate() // Checks the scientific provenance record for consistency.
     { // Check the preconditions handled by Validate.
         Require(StableId, nameof(StableId));
         Require(LibraryVersion, nameof(LibraryVersion));
@@ -33,7 +33,7 @@ public sealed record ScientificProvenanceRecord(
 
     /// <summary>Derives a fingerprint from the scientific provenance fields.</summary>
     /// <returns>The fingerprint of the provenance record.</returns>
-    public string ComputeFingerprint()
+    public string ComputeFingerprint() // Derives a fingerprint from the scientific provenance fields.
     {
         Validate();
 

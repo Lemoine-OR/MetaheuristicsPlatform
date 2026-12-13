@@ -18,7 +18,7 @@ public sealed class EliteSolutionPool<TSolution>
     private int _count;
 
     /// <summary>Creates a fixed-capacity elite pool.</summary>
-    public EliteSolutionPool(
+    public EliteSolutionPool( // Creates a fixed-capacity elite pool.
         int capacity,
         int minimumDistance,
         IPathRelinkingDistance<TSolution> distance,
@@ -48,10 +48,10 @@ public sealed class EliteSolutionPool<TSolution>
     } // Complete EliteSolutionPool construction after its initialization steps.
 
     /// <summary>Number of entries the storage can hold.</summary>
-    public int Capacity => _solutions.Length;
+    public int Capacity => _solutions.Length; // Number of entries the storage can hold.
 
     /// <summary>Number of entries currently represented by the component.</summary>
-    public int Count => _count;
+    public int Count => _count; // Number of entries currently represented by the component.
 
     /// <summary>
     /// Ordinary online GRASP elite admission. When full, a better diverse candidate
@@ -220,7 +220,7 @@ public sealed class EliteSolutionPool<TSolution>
     }
 
     /// <summary>Returns the best retained elite and its stored objective value.</summary>
-    public bool TryGetBest(
+    public bool TryGetBest( // Returns the best retained elite and its stored objective value.
         out TSolution solution,
         out double fitness)
     {
@@ -242,7 +242,7 @@ public sealed class EliteSolutionPool<TSolution>
     /// <summary>
     /// Returns one retained elite by slot index. Treat the returned solution as read-only.
     /// </summary>
-    public void GetAt(
+    public void GetAt( // Returns one retained elite by slot index. Treat the returned solution as read-only.
         int index,
         out TSolution solution,
         out double fitness)
@@ -273,7 +273,7 @@ public sealed class EliteSolutionPool<TSolution>
     /// <summary>
     /// Selects a distinct guide and returns the objective value already stored with it.
     /// </summary>
-    public bool TrySelectGuide(
+    public bool TrySelectGuide( // Selects a distinct guide and returns the objective value already stored with it.
         in TSolution initiatingSolution,
         IRandomSource random,
         out TSolution guidingSolution,

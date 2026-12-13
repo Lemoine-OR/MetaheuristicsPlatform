@@ -15,11 +15,11 @@ public interface ILargeNeighborhoodDestroyOperator<TSolution,TRemoved>
     /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
     /// <param name="random">Run-owned random source available to the operation.</param>
     /// <returns>The result of the destruction operation.</returns>
-    TRemoved Destroy(
-        ref TSolution partialSolution,
-        int destructionSize,
-        IOptimizationProblem<TSolution> problem,
-        IRandomSource random);
+    TRemoved Destroy( // Removes selected components as part of the destruction phase.
+        ref TSolution partialSolution, // Partial solution passed to the operation.
+        int destructionSize, // Number of components requested for removal.
+        IOptimizationProblem<TSolution> problem, // Problem supplying the objective and any domain-specific constraints.
+        IRandomSource random); // Run-owned random source available to the operation.
 }
 
 /// <summary>
@@ -32,11 +32,11 @@ public interface ILargeNeighborhoodRepairOperator<TSolution,TRemoved>
     /// <param name="removedComponents">Components removed during the preceding destruction.</param>
     /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
     /// <param name="random">Run-owned random source available to the operation.</param>
-    void Repair(
-        ref TSolution partialSolution,
-        in TRemoved removedComponents,
-        IOptimizationProblem<TSolution> problem,
-        IRandomSource random);
+    void Repair( // Repairs the candidate after its destruction step.
+        ref TSolution partialSolution, // Partial solution passed to the operation.
+        in TRemoved removedComponents, // Components removed during the preceding destruction.
+        IOptimizationProblem<TSolution> problem, // Problem supplying the objective and any domain-specific constraints.
+        IRandomSource random); // Run-owned random source available to the operation.
 }
 
 /// <summary>Delegate signature for a domain-defined LNS destruction operator.</summary>
@@ -55,8 +55,8 @@ public sealed class DelegateLargeNeighborhoodDestroyOperator<TSolution,TRemoved>
     /// <summary>Creates an adapter around a caller-supplied callback.</summary>
     /// <param name="destroy">Operator used to remove parts of a candidate solution.</param>
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
-    public DelegateLargeNeighborhoodDestroyOperator(
-        LargeNeighborhoodDestroyDelegate<TSolution,TRemoved> destroy)
+    public DelegateLargeNeighborhoodDestroyOperator( // Creates an adapter around a caller-supplied callback.
+        LargeNeighborhoodDestroyDelegate<TSolution,TRemoved> destroy) // Operator used to remove parts of a candidate solution.
     { // Establish the initial state of DelegateLargeNeighborhoodDestroyOperator.
         _destroy =
             destroy ??
@@ -69,11 +69,11 @@ public sealed class DelegateLargeNeighborhoodDestroyOperator<TSolution,TRemoved>
     /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
     /// <param name="random">Run-owned random source available to the operation.</param>
     /// <returns>The result of the destruction operation.</returns>
-    public TRemoved Destroy(
-        ref TSolution partialSolution,
-        int destructionSize,
-        IOptimizationProblem<TSolution> problem,
-        IRandomSource random) =>
+    public TRemoved Destroy( // Removes selected components as part of the destruction phase.
+        ref TSolution partialSolution, // Partial solution passed to the operation.
+        int destructionSize, // Number of components requested for removal.
+        IOptimizationProblem<TSolution> problem, // Problem supplying the objective and any domain-specific constraints.
+        IRandomSource random) => // Run-owned random source available to the operation.
         _destroy(
             ref partialSolution,
             destructionSize,
@@ -97,8 +97,8 @@ public sealed class DelegateLargeNeighborhoodRepairOperator<TSolution,TRemoved> 
     /// <summary>Creates an adapter around a caller-supplied callback.</summary>
     /// <param name="repair">Operator that repairs or reconstructs a candidate.</param>
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
-    public DelegateLargeNeighborhoodRepairOperator(
-        LargeNeighborhoodRepairDelegate<TSolution,TRemoved> repair)
+    public DelegateLargeNeighborhoodRepairOperator( // Creates an adapter around a caller-supplied callback.
+        LargeNeighborhoodRepairDelegate<TSolution,TRemoved> repair) // Operator that repairs or reconstructs a candidate.
     { // Establish the initial state of DelegateLargeNeighborhoodRepairOperator.
         _repair =
             repair ??
@@ -110,11 +110,11 @@ public sealed class DelegateLargeNeighborhoodRepairOperator<TSolution,TRemoved> 
     /// <param name="removedComponents">Components removed during the preceding destruction.</param>
     /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
     /// <param name="random">Run-owned random source available to the operation.</param>
-    public void Repair(
-        ref TSolution partialSolution,
-        in TRemoved removedComponents,
-        IOptimizationProblem<TSolution> problem,
-        IRandomSource random) =>
+    public void Repair( // Repairs the candidate after its destruction step.
+        ref TSolution partialSolution, // Partial solution passed to the operation.
+        in TRemoved removedComponents, // Components removed during the preceding destruction.
+        IOptimizationProblem<TSolution> problem, // Problem supplying the objective and any domain-specific constraints.
+        IRandomSource random) => // Run-owned random source available to the operation.
         _repair(
             ref partialSolution,
             in removedComponents,
@@ -139,9 +139,9 @@ public interface ILargeNeighborhoodAcceptancePolicy
     /// <param name="context">Search state used by this operation.</param>
     /// <param name="random">Run-owned random source available to the operation.</param>
     /// <returns>True when the policy accepts the transition.</returns>
-    bool ShouldAccept(
-        in LargeNeighborhoodAcceptanceContext context,
-        IRandomSource random);
+    bool ShouldAccept( // Decides whether to retain the proposed transition.
+        in LargeNeighborhoodAcceptanceContext context, // Search state used by this operation.
+        IRandomSource random); // Run-owned random source available to the operation.
 }
 
 /// <summary>
@@ -163,9 +163,9 @@ public sealed class ImprovingOnlyLargeNeighborhoodAcceptancePolicy :
     /// <param name="context">Search state used by this operation.</param>
     /// <param name="random">Run-owned random source available to the operation.</param>
     /// <returns>True when the policy accepts the transition.</returns>
-    public bool ShouldAccept(
-        in LargeNeighborhoodAcceptanceContext context,
-        IRandomSource random)
+    public bool ShouldAccept( // Decides whether to retain the proposed transition.
+        in LargeNeighborhoodAcceptanceContext context, // Search state used by this operation.
+        IRandomSource random) // Run-owned random source available to the operation.
     {
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 

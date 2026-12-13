@@ -1,6 +1,6 @@
 [CmdletBinding()] # Enable standard PowerShell advanced-script binding.
 param( # Allow callers to select the inputs used by the documentation script.
-    [string]$Root = (Split-Path -Parent $PSScriptRoot),
+    [string]$Root = (Split-Path -Parent $PSScriptRoot), # Default source lookup to the repository containing the script.
 
     [string]$CommitId = ""
 )

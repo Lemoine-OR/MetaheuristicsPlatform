@@ -9,9 +9,9 @@ public sealed class ClercKennedyConstrictionDynamics :
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="phi">Sum of the acceleration coefficients used in the constriction calculation.</param>
     /// <param name="kappa">Scaling coefficient in the constriction calculation.</param>
-    public ClercKennedyConstrictionDynamics(
-        double phi = 4.10,
-        double kappa = 1.0)
+    public ClercKennedyConstrictionDynamics( // Initializes the component with the supplied settings.
+        double phi = 4.10, // Sum of the acceleration coefficients used in the constriction calculation.
+        double kappa = 1.0) // Scaling coefficient in the constriction calculation.
     { // Establish the initial state of ClercKennedyConstrictionDynamics.
         Phi = phi;
         Kappa = kappa;
@@ -22,11 +22,11 @@ public sealed class ClercKennedyConstrictionDynamics :
     } // Complete ClercKennedyConstrictionDynamics construction after its initialization steps.
 
     /// <summary>The sum of the cognitive and social acceleration coefficients.</summary>
-    public double Phi { get; }
+    public double Phi { get; } // The sum of the cognitive and social acceleration coefficients.
     /// <summary>The scaling factor used in the constriction equation.</summary>
-    public double Kappa { get; }
+    public double Kappa { get; } // The scaling factor used in the constriction equation.
     /// <summary>The resulting multiplier for the constricted velocity update.</summary>
-    public double Chi { get; }
+    public double Chi { get; } // The resulting multiplier for the constricted velocity update.
 
     /// <summary>Gets the component identifier reported as <c>clerc-kennedy-constriction</c>.</summary>
     public string Id => "clerc-kennedy-constriction";
@@ -34,8 +34,8 @@ public sealed class ClercKennedyConstrictionDynamics :
     /// <summary>Obtains the velocity-update coefficients for a search iteration.</summary>
     /// <param name="iteration">Search iteration at which this operation is invoked.</param>
     /// <returns>The coefficients to use for this iteration.</returns>
-    public PsoVelocityCoefficients GetCoefficients(
-        long iteration) =>
+    public PsoVelocityCoefficients GetCoefficients( // Obtains the velocity-update coefficients for a search iteration.
+        long iteration) => // Search iteration at which this operation is invoked.
         new(
             Chi,
             Chi);

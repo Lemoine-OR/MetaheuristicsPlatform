@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Social;
 public interface IPsoInfluencePolicy
 {
     /// <summary>Metadata used to identify and classify the implementation.</summary>
-    PsoInfluenceDescriptor Descriptor { get; }
+    PsoInfluenceDescriptor Descriptor { get; } // Metadata used to identify and classify the implementation.
 
     /// <summary>
     /// Overwrites <paramref name="destination"/> with the attraction vector for

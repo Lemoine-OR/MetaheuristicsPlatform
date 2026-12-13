@@ -17,7 +17,7 @@ public sealed class PsoSocialContext
     /// <summary>
     /// Initializes a no-copy social view over flat particle-major buffers.
     /// </summary>
-    public PsoSocialContext(
+    public PsoSocialContext( // Initializes a no-copy social view over flat particle-major buffers.
         double[] positions,
         double[] personalBestPositions,
         double[] personalBestFitness,
@@ -228,9 +228,9 @@ public sealed class PsoSocialContext
     } // Complete PsoSocialContext construction after its initialization steps.
 
     /// <summary>Number of particles represented by the swarm.</summary>
-    public int SwarmSize { get; }
+    public int SwarmSize { get; } // Number of particles represented by the swarm.
     /// <summary>Number of coordinates in the candidate representation.</summary>
-    public int Dimension { get; }
+    public int Dimension { get; } // Number of coordinates in the candidate representation.
     private NeighborhoodGraph? _graph;
 
     /// <summary>
@@ -248,14 +248,14 @@ public sealed class PsoSocialContext
             "This PSO social context uses an implicit informer structure and has no materialized graph.");
 
     /// <summary>Direction used to compare objective values.</summary>
-    public OptimizationSense Sense { get; }
+    public OptimizationSense Sense { get; } // Direction used to compare objective values.
 
     /// <summary>Obtains the current position of a particle.</summary>
     /// <param name="particle">Index of the particle being processed.</param>
     /// <returns>The coordinates of the particle&apos;s current position.</returns>
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    [MethodImpl(MethodImplOptions.AggressiveInlining)] // Obtains the current position of a particle.
     public ReadOnlySpan<double> GetPosition(
-        int particle) =>
+        int particle) => // Index of the particle being processed.
         _positions.AsSpan(
             Offset(particle),
             Dimension);
@@ -263,10 +263,10 @@ public sealed class PsoSocialContext
     /// <summary>Obtains the personal-best position recorded for a particle.</summary>
     /// <param name="particle">Index of the particle being processed.</param>
     /// <returns>Coordinates of the particle&apos;s best-known position.</returns>
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    [MethodImpl(MethodImplOptions.AggressiveInlining)] // Obtains the personal-best position recorded for a particle.
     public ReadOnlySpan<double>
         GetPersonalBestPosition(
-            int particle) =>
+            int particle) => // Index of the particle being processed.
         _personalBestPositions.AsSpan(
             Offset(particle),
             Dimension);
@@ -274,9 +274,9 @@ public sealed class PsoSocialContext
     /// <summary>Obtains the personal-best fitness recorded for a particle.</summary>
     /// <param name="particle">Index of the particle being processed.</param>
     /// <returns>Fitness of the particle&apos;s best-known position.</returns>
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    [MethodImpl(MethodImplOptions.AggressiveInlining)] // Obtains the personal-best fitness recorded for a particle.
     public double GetPersonalBestFitness(
-        int particle)
+        int particle) // Index of the particle being processed.
     {
         ValidateParticle(particle);
         return _personalBestFitness[particle];

@@ -18,18 +18,18 @@ public sealed class ThresholdAcceptancePolicy :
 {
     /// <summary>Creates the policy with the supplied configuration.</summary>
     /// <param name="threshold">Acceptance threshold used when the policy starts.</param>
-    public ThresholdAcceptancePolicy(
-        double threshold)
+    public ThresholdAcceptancePolicy( // Creates the policy with the supplied configuration.
+        double threshold) // Acceptance threshold used when the policy starts.
     { // Establish the initial state of ThresholdAcceptancePolicy.
         SetThreshold(
             threshold);
     } // Complete ThresholdAcceptancePolicy construction after its initialization steps.
 
     /// <summary>Current non-negative acceptance threshold.</summary>
-    public double Threshold { get; private set; }
+    public double Threshold { get; private set; } // Current non-negative acceptance threshold.
 
     /// <summary>Updates the active non-negative threshold.</summary>
-    public void SetThreshold(
+    public void SetThreshold( // Updates the active non-negative threshold.
         double threshold)
     {
         if (!double.IsFinite(threshold) ||

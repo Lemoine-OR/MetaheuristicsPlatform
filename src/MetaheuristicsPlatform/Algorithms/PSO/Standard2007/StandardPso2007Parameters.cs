@@ -6,21 +6,21 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Standard2007;
 public sealed class StandardPso2007Parameters : IMetaheuristicParameters
 {
     /// <summary>Configured number of particles in the swarm.</summary>
-    public int? SwarmSize { get; init; }
+    public int? SwarmSize { get; init; } // Configured number of particles in the swarm.
     /// <summary>Gets the configured expected informer count for the search.</summary>
     /// <remarks>The property initializer supplies <c>3</c>.</remarks>
-    public int ExpectedInformerCount { get; init; } = 3;
+    public int ExpectedInformerCount { get; init; } = 3; // Gets the configured expected informer count for the search.
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 1000; // Expose the iteration budget used by the search loop.
     /// <summary>Multiplier applied to the particle's previous velocity.</summary>
-    public double InertiaWeight { get; init; } = 1.0 / (2.0 * Math.Log(2.0));
+    public double InertiaWeight { get; init; } = 1.0 / (2.0 * Math.Log(2.0)); // Multiplier applied to the particle's previous velocity.
     /// <summary>The acceleration constant used for the attraction terms in Standard PSO 2007.</summary>
-    public double AccelerationCoefficient { get; init; } = 0.5 + Math.Log(2.0);
+    public double AccelerationCoefficient { get; init; } = 0.5 + Math.Log(2.0); // The acceleration constant used for the attraction terms in Standard PSO 2007.
 
     /// <summary>Resolves the swarm size for the representation dimension.</summary>
     /// <param name="dimension">The number of coordinates in each candidate.</param>
     /// <returns>The configured or default particle count.</returns>
-    public int ResolveSwarmSize(int dimension) =>
+    public int ResolveSwarmSize(int dimension) => // Resolves the swarm size for the representation dimension.
         SwarmSize ?? (10 + (int)Math.Floor(2.0 * Math.Sqrt(dimension)));
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>

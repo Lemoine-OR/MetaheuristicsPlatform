@@ -9,11 +9,11 @@ namespace MetaheuristicsPlatform.Trajectory.Acceptance;
 /// <param name="CandidateObjective">Objective of the proposed candidate.</param>
 /// <param name="BestObjective">Best objective observed by the run at this checkpoint.</param>
 public readonly record struct TrajectoryAcceptanceContext(
-    OptimizationSense Sense,
-    long Iteration,
-    double CurrentObjective,
-    double CandidateObjective,
-    double BestObjective)
+    OptimizationSense Sense, // Direction used to compare objective values.
+    long Iteration, // Iteration index recorded at the checkpoint.
+    double CurrentObjective, // Objective of the current search state.
+    double CandidateObjective, // Objective of the proposed candidate.
+    double BestObjective) // Best objective observed by the run at this checkpoint.
 {
     /// <summary>Classification of the candidate objective relative to the current objective.</summary>
     public TrajectoryTransitionQuality Quality =>

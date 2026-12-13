@@ -43,17 +43,17 @@ public sealed class ReversibleTrajectoryStepExecutor<
     /// <param name="acceptancePolicy">Policy that decides whether to retain a proposed transition.</param>
     /// <param name="deltaEvaluator">Optional evaluator for objective changes attributable to a move.</param>
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
-    public ReversibleTrajectoryStepExecutor(
-        IReversibleMoveOperator<
-            TSolution,
-            TMove,
+    public ReversibleTrajectoryStepExecutor( // Initializes the component with the supplied settings.
+        IReversibleMoveOperator< // Operator responsible for applying a proposed move.
+            TSolution, // Operator responsible for applying a proposed move.
+            TMove, // Operator responsible for applying a proposed move.
             TUndo> moveOperator,
-        TrajectoryObjectiveEvaluator<TSolution>
+        TrajectoryObjectiveEvaluator<TSolution> // Component used to evaluate a candidate objective.
             objectiveEvaluator,
-        ITrajectoryAcceptancePolicy
+        ITrajectoryAcceptancePolicy // Policy that decides whether to retain a proposed transition.
             acceptancePolicy,
-        IMoveObjectiveDeltaEvaluator<
-            TSolution,
+        IMoveObjectiveDeltaEvaluator< // Optional evaluator for objective changes attributable to a move.
+            TSolution, // Optional evaluator for objective changes attributable to a move.
             TMove>? deltaEvaluator = null)
     { // Establish the initial state of ReversibleTrajectoryStepExecutor.
         _moveOperator =
@@ -85,14 +85,14 @@ public sealed class ReversibleTrajectoryStepExecutor<
     /// <param name="random">Run-owned random source available to the operation.</param>
     /// <param name="cancellationToken">Token the operation may observe for cancellation.</param>
     /// <returns>The decision and objective information for the proposed move.</returns>
-    public TrajectoryStepResult Execute(
-        ref TSolution solution,
-        double currentObjective,
-        double bestObjective,
-        in TMove move,
-        long iteration,
-        OptimizationSense sense,
-        IRandomSource random,
+    public TrajectoryStepResult Execute( // Evaluates a proposed trajectory move and applies the configured acceptance logic.
+        ref TSolution solution, // Solution passed to the operation.
+        double currentObjective, // The objective already recorded for the incumbent.
+        double bestObjective, // The best objective recorded so far.
+        in TMove move, // Move proposed for the solution.
+        long iteration, // Search iteration at which this operation is invoked.
+        OptimizationSense sense, // Direction in which objective values are compared.
+        IRandomSource random, // Run-owned random source available to the operation.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.

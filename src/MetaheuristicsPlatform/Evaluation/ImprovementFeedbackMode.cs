@@ -6,15 +6,15 @@ namespace MetaheuristicsPlatform.Evaluation;
 public enum ImprovementFeedbackMode
 {
     /// <summary>No improvement stage is executed.</summary>
-    None = 0,
+    None = 0, // No improvement stage is executed.
 
     /// <summary>
     /// Improvement affects evaluated fitness but does not replace/update the candidate.
     /// </summary>
-    Baldwinian = 1,
+    Baldwinian = 1, // Improvement affects evaluated fitness but does not replace/update the candidate.
 
     /// <summary>
     /// Improvement affects evaluated fitness and is projected back into the candidate.
     /// </summary>
-    Lamarckian = 2
+    Lamarckian = 2 // Improvement affects evaluated fitness and is projected back into the candidate.
 }

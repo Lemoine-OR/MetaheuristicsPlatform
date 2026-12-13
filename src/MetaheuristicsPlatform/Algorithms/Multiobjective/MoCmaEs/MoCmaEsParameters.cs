@@ -9,16 +9,16 @@ public sealed class MoCmaEsParameters : IMetaheuristicParameters
     public int MaximumGenerations { get; init; } = 200; // Expose the generation budget independently of the stopping criterion.
     /// <summary>Gets the configured initial step size fraction for the search.</summary>
     /// <remarks>The property initializer supplies <c>0.2</c>.</remarks>
-    public double InitialStepSizeFraction { get; init; } = 0.2;
+    public double InitialStepSizeFraction { get; init; } = 0.2; // Gets the configured initial step size fraction for the search.
     /// <summary>Gets the configured covariance learning rate for the search.</summary>
     /// <remarks>The property initializer supplies <c>0.2</c>.</remarks>
-    public double CovarianceLearningRate { get; init; } = 0.2;
+    public double CovarianceLearningRate { get; init; } = 0.2; // Gets the configured covariance learning rate for the search.
     /// <summary>Gets the configured success target for the search.</summary>
     /// <remarks>The property initializer supplies <c>0.2</c>.</remarks>
-    public double SuccessTarget { get; init; } = 0.2;
+    public double SuccessTarget { get; init; } = 0.2; // Gets the configured success target for the search.
     /// <summary>Gets the configured step size damping for the search.</summary>
     /// <remarks>The property initializer supplies <c>1.0</c>.</remarks>
-    public double StepSizeDamping { get; init; } = 1.0;
+    public double StepSizeDamping { get; init; } = 1.0; // Gets the configured step size damping for the search.
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.

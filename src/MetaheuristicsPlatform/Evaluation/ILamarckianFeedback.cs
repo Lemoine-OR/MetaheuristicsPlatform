@@ -11,8 +11,8 @@ public interface ILamarckianFeedback<TCandidate, in TSolution>
     /// <param name="improvedSolution">Improved decoded solution to project.</param>
     /// <param name="candidate">Candidate that receives the projected state.</param>
     /// <param name="cancellationToken">Token the feedback operator can observe.</param>
-    void Apply(
-        TSolution improvedSolution,
-        ref TCandidate candidate,
-        CancellationToken cancellationToken = default);
+    void Apply( // Writes an improvement back into the candidate representation.
+        TSolution improvedSolution, // Improved decoded solution to project.
+        ref TCandidate candidate, // Candidate that receives the projected state.
+        CancellationToken cancellationToken = default); // Token the feedback operator can observe.
 }

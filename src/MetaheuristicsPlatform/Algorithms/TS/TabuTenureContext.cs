@@ -13,14 +13,14 @@ public readonly struct TabuTenureContext
     /// <param name="movesExamined">Number of neighborhood proposals examined.</param>
     /// <param name="tabuRejections">Number of proposals rejected by tabu memory.</param>
     /// <param name="aspirationOverrides">Number of tabu restrictions overridden by aspiration.</param>
-    public TabuTenureContext(
-        long iteration,
-        double previousObjective,
-        double selectedObjective,
-        double bestObjective,
-        long movesExamined,
-        long tabuRejections,
-        long aspirationOverrides)
+    public TabuTenureContext( // Initializes the component with the supplied settings.
+        long iteration, // Search iteration associated with the observation.
+        double previousObjective, // Objective before selecting and applying the move.
+        double selectedObjective, // Objective of the selected candidate.
+        double bestObjective, // Best objective observed by the run at this checkpoint.
+        long movesExamined, // Number of neighborhood proposals examined.
+        long tabuRejections, // Number of proposals rejected by tabu memory.
+        long aspirationOverrides) // Number of tabu restrictions overridden by aspiration.
     { // Establish the initial state of TabuTenureContext.
         Iteration = iteration;
         PreviousObjective = previousObjective;
@@ -32,17 +32,17 @@ public readonly struct TabuTenureContext
     } // Complete TabuTenureContext construction after its initialization steps.
 
     /// <summary>Iteration index recorded at the checkpoint.</summary>
-    public long Iteration { get; }
+    public long Iteration { get; } // Iteration index recorded at the checkpoint.
     /// <summary>Objective value before the recorded transition.</summary>
-    public double PreviousObjective { get; }
+    public double PreviousObjective { get; } // Objective value before the recorded transition.
     /// <summary>Objective of the selected candidate.</summary>
-    public double SelectedObjective { get; }
+    public double SelectedObjective { get; } // Objective of the selected candidate.
     /// <summary>Best objective observed by the run at this checkpoint.</summary>
-    public double BestObjective { get; }
+    public double BestObjective { get; } // Best objective observed by the run at this checkpoint.
     /// <summary>Number of proposed moves examined during the search.</summary>
-    public long MovesExamined { get; }
+    public long MovesExamined { get; } // Number of proposed moves examined during the search.
     /// <summary>The number of candidate moves rejected under tabu restrictions.</summary>
-    public long TabuRejections { get; }
+    public long TabuRejections { get; } // The number of candidate moves rejected under tabu restrictions.
     /// <summary>The number of tabu restrictions overridden by aspiration.</summary>
-    public long AspirationOverrides { get; }
+    public long AspirationOverrides { get; } // The number of tabu restrictions overridden by aspiration.
 }

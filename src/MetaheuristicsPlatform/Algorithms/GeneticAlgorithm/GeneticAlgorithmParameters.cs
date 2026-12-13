@@ -8,10 +8,10 @@ namespace MetaheuristicsPlatform.Algorithms.GeneticAlgorithm;
 public sealed class GeneticAlgorithmParameters : IMetaheuristicParameters
 {
     /// <summary>Number of evaluated members maintained in each complete population.</summary>
-    public int PopulationSize { get; init; } = 100;
+    public int PopulationSize { get; init; } = 100; // Number of evaluated members maintained in each complete population.
 
     /// <summary>Maximum number of completed offspring generations.</summary>
-    public int MaximumGenerations { get; init; } = 100;
+    public int MaximumGenerations { get; init; } = 100; // Maximum number of completed offspring generations.
 
     /// <summary>
     /// Probability that one selected parent pair is passed to the configured crossover

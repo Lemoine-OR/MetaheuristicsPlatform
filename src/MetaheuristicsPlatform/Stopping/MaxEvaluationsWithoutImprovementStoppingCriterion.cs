@@ -8,7 +8,7 @@ public sealed class MaxEvaluationsWithoutImprovementStoppingCriterion : IStoppin
     /// <summary>Creates a criterion with a fixed limit for the run.</summary>
     /// <param name="maxEvaluationsWithoutImprovement">Positive number of evaluations to allow since the last strict improvement.</param>
     /// <exception cref="ArgumentOutOfRangeException">The evaluation allowance is zero or negative.</exception>
-    public MaxEvaluationsWithoutImprovementStoppingCriterion(long maxEvaluationsWithoutImprovement)
+    public MaxEvaluationsWithoutImprovementStoppingCriterion(long maxEvaluationsWithoutImprovement) // Creates a criterion with a fixed limit for the run.
     { // Establish the initial state of MaxEvaluationsWithoutImprovementStoppingCriterion.
         if (maxEvaluationsWithoutImprovement <= 0)
         {
@@ -19,16 +19,16 @@ public sealed class MaxEvaluationsWithoutImprovementStoppingCriterion : IStoppin
     } // Complete MaxEvaluationsWithoutImprovementStoppingCriterion construction after its initialization steps.
 
     /// <summary>Gets the inclusive evaluation allowance since the last strict improvement.</summary>
-    public long MaxEvaluationsWithoutImprovement { get; }
+    public long MaxEvaluationsWithoutImprovement { get; } // Gets the inclusive evaluation allowance since the last strict improvement.
 
     /// <summary>Gets the criterion name reported in stopping decisions.</summary>
-    public string Name => "MaxEvaluationsWithoutImprovement";
+    public string Name => "MaxEvaluationsWithoutImprovement"; // Gets the criterion name reported in stopping decisions.
 
     /// <summary>Stops when a best solution exists and the evaluation count since its last strict improvement reaches the limit.</summary>
     /// <param name="state">Run state at the current stopping checkpoint.</param>
     /// <param name="sense">Optimization direction. The state already records strict improvement using the current objective sense.</param>
     /// <returns>A stop decision when the limit is reached, otherwise a continue decision.</returns>
-    public StoppingDecision Evaluate(in OptimizationState state, OptimizationSense sense)
+    public StoppingDecision Evaluate(in OptimizationState state, OptimizationSense sense) // Stops when a best solution exists and the evaluation count since its last strict improvement reaches the limit.
     {
         if (!state.HasBestSolution)
         {

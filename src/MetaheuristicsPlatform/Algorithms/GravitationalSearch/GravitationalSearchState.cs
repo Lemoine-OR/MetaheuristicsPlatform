@@ -1,13 +1,13 @@
 namespace MetaheuristicsPlatform.Algorithms.GravitationalSearch;
 
 /// <summary>Identifies the algorithm phase reported by a search checkpoint.</summary>
-public enum GravitationalSearchPhase {
+public enum GravitationalSearchPhase { // Identifies the algorithm phase reported by a search checkpoint.
     /// <summary>Initializes the search state before the main search loop.</summary>
-    Initialization = 0,
+    Initialization = 0, // Initializes the search state before the main search loop.
         /// <summary>Identifies a checkpoint during the main search phase.</summary>
-        Search = 1,
+        Search = 1, // Identifies a checkpoint during the main search phase.
     /// <summary>Publishes the state after the current iteration has completed.</summary>
-    CompletedIteration = 2 }
+    CompletedIteration = 2 } // Publishes the state after the current iteration has completed.
 
 /// <summary>Captures observables reported at an algorithm checkpoint.</summary>
 /// <param name="Iteration">Iteration index recorded at the checkpoint.</param>
@@ -16,4 +16,4 @@ public enum GravitationalSearchPhase {
 /// <param name="KBest">Number of agents included in the best-agent interaction set.</param>
 /// <param name="Gravity">Current gravitational constant used by the update.</param>
 /// <param name="BestFitness">Best fitness recorded at the checkpoint.</param>
-public readonly record struct GravitationalSearchState(int Iteration, GravitationalSearchPhase Phase, int PopulationSize, int KBest, double Gravity, double? BestFitness);
+public readonly record struct GravitationalSearchState(int Iteration, GravitationalSearchPhase Phase, int PopulationSize, int KBest, double Gravity, double? BestFitness); // Captures observables reported at an algorithm checkpoint.

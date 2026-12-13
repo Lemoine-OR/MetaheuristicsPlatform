@@ -10,16 +10,16 @@ public sealed class ConstrictionPsoParameters : IMetaheuristicParameters
     /// <summary>Gets the configured limit on search iterations.</summary>
     public int MaximumIterations { get; init; } = 1000; // Expose the iteration budget used by the search loop.
     /// <summary>Coefficient weighting attraction toward a particle's own best position.</summary>
-    public double CognitiveCoefficient { get; init; } = 2.05;
+    public double CognitiveCoefficient { get; init; } = 2.05; // Coefficient weighting attraction toward a particle's own best position.
     /// <summary>Coefficient weighting attraction toward the social guide.</summary>
-    public double SocialCoefficient { get; init; } = 2.05;
+    public double SocialCoefficient { get; init; } = 2.05; // Coefficient weighting attraction toward the social guide.
     /// <summary>Gets the configured kappa for the search.</summary>
     /// <remarks>The property initializer supplies <c>1.0</c>.</remarks>
-    public double Kappa { get; init; } = 1.0;
+    public double Kappa { get; init; } = 1.0; // Gets the configured kappa for the search.
     /// <summary>Fraction of the coordinate range used to initialize particle velocities.</summary>
-    public double InitialVelocityRangeFraction { get; init; } = 0.5;
+    public double InitialVelocityRangeFraction { get; init; } = 0.5; // Fraction of the coordinate range used to initialize particle velocities.
     /// <summary>The sum of the cognitive and social acceleration coefficients.</summary>
-    public double Phi => CognitiveCoefficient + SocialCoefficient;
+    public double Phi => CognitiveCoefficient + SocialCoefficient; // The sum of the cognitive and social acceleration coefficients.
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.

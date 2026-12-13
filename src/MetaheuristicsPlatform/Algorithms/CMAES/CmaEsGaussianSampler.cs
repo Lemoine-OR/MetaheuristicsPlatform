@@ -61,7 +61,7 @@ internal sealed class CmaEsGaussianSampler
         IRandomSource random,
         Span<double> destination)
     {
-        for (int i = 0; i < destination.Length; i++)
+        for (int i = 0; i < destination.Length; i++) // Visit each element of destination in index order.
         {
             destination[i] = Next(random);
         }

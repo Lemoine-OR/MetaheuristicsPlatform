@@ -15,15 +15,15 @@ public interface ITabuAttributeProvider<TSolution, TMove, TAttribute>
     /// <param name="solution">Solution before applying the move.</param>
     /// <param name="move">Proposed move whose tabu attributes are queried.</param>
     /// <returns>The attribute used for the candidate's tabu check.</returns>
-    TAttribute GetCandidateAttribute(
-        in TSolution solution,
-        in TMove move);
+    TAttribute GetCandidateAttribute( // Obtains the attribute to test against tabu memory.
+        in TSolution solution, // Solution before applying the move.
+        in TMove move); // Proposed move whose tabu attributes are queried.
 
     /// <summary>Obtains the attribute to register after selecting the move.</summary>
     /// <param name="solution">Solution before applying the move.</param>
     /// <param name="move">Selected move whose associated attribute is registered.</param>
     /// <returns>The attribute to forbid in subsequent iterations.</returns>
-    TAttribute GetAttributeToForbid(
-        in TSolution solution,
-        in TMove move);
+    TAttribute GetAttributeToForbid( // Obtains the attribute to register after selecting the move.
+        in TSolution solution, // Solution before applying the move.
+        in TMove move); // Selected move whose associated attribute is registered.
 }

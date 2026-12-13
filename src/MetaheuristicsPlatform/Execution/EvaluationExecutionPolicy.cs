@@ -14,12 +14,12 @@ public static class EvaluationExecutionPolicy
     /// <returns>True when the caller should schedule evaluations in parallel.</returns>
     /// <exception cref="ArgumentOutOfRangeException">A parallel-eligible workload supplies invalid limits or an unsupported mode.</exception>
     /// <remarks>A single candidate, a single available processor, or an incompatible objective selects sequential evaluation before option validation.</remarks>
-    public static bool ShouldParallelize(
-        int candidateCount,
-        int representationDimension,
-        EvaluationCharacteristics characteristics,
-        EvaluationExecutionOptions options,
-        int processorCount)
+    public static bool ShouldParallelize( // Resolves the requested execution mode against workload and problem constraints.
+        int candidateCount, // Number of independent candidate evaluations to schedule.
+        int representationDimension, // Dimension used to estimate work in automatic mode.
+        EvaluationCharacteristics characteristics, // Problem capability and relative cost information.
+        EvaluationExecutionOptions options, // Requested mode and execution limits.
+        int processorCount) // Number of processors available to the policy.
     {
         if (candidateCount <= 1 ||
             processorCount <= 1 ||
@@ -51,11 +51,11 @@ public static class EvaluationExecutionPolicy
     /// <param name="processorCount">Number of processors available to the policy.</param>
     /// <returns>True when the workload passes the threshold for its cost bucket.</returns>
     /// <remarks>Heavy evaluations need only two eligible candidates. Medium and inexpensive work must amortize scheduling overhead across a larger batch.</remarks>
-    public static bool ShouldAutoParallelize(
-        int candidateCount,
-        int representationDimension,
-        EvaluationCharacteristics characteristics,
-        int processorCount)
+    public static bool ShouldAutoParallelize( // Uses the objective-cost hint and a workload estimate to choose automatic scheduling.
+        int candidateCount, // Number of independent candidate evaluations.
+        int representationDimension, // Dimension of the candidate representation. The workload estimate uses at least one.
+        EvaluationCharacteristics characteristics, // Parallel capability and relative evaluation cost declared by the problem.
+        int processorCount) // Number of processors available to the policy.
     {
         if (candidateCount <= 1 ||
             processorCount <= 1 ||

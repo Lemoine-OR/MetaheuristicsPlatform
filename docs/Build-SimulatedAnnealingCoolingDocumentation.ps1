@@ -1,7 +1,7 @@
 [CmdletBinding()] # Enable standard PowerShell advanced-script binding.
 param( # Allow callers to select the inputs used by the documentation script.
-    [string]$Root = (Split-Path -Parent $PSScriptRoot),
-    [string]$Site = (Join-Path (Split-Path -Parent $PSScriptRoot) "Documentation\site")
+    [string]$Root = (Split-Path -Parent $PSScriptRoot), # Default source lookup to the repository containing the script.
+    [string]$Site = (Join-Path (Split-Path -Parent $PSScriptRoot) "Documentation\site") # Default generated site output to the repository's documentation directory.
 )
 
 $ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
@@ -17,16 +17,16 @@ function Write-Utf8([string]$path, [string]$content) {
         New-Item -ItemType Directory -Force -Path $directory | Out-Null
     }
 
-    [System.IO.File]::WriteAllText(
-        $path,
+    [System.IO.File]::WriteAllText( # Write the complete generated content to its destination.
+        $path, # Supply the already resolved file path to the read operation.
         $content,
         (New-Object System.Text.UTF8Encoding($false)))
 }
 
-$catalogPath =
+$catalogPath = # Resolve the catalog path before reading its records.
     Join-Path $Root "docs\sa-cooling-catalog.json"
 
-$catalog =
+$catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     Get-Content -LiteralPath $catalogPath -Raw -Encoding UTF8 |
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
@@ -157,7 +157,7 @@ if (-not (Test-Path -LiteralPath $homePath)) {
     throw "SA cooling documentation: generated home page is missing."
 }
 
-$homeContent =
+$homeContent = # Hold the home page text while updating its navigation.
     [System.IO.File]::ReadAllText($homePath)
 
 $homeSection = @"
@@ -175,7 +175,7 @@ if (-not $homeContent.Contains("</main>")) {
     throw "SA cooling documentation: unable to inject the component panel into generated home page."
 }
 
-$homeContent =
+$homeContent = # Hold the home page text while updating its navigation.
     $homeContent.Replace(
         "</main>",
         $homeSection + "`n</main>")

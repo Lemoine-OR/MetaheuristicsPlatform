@@ -20,11 +20,11 @@ public sealed class BoundedSimulatedBinaryGeneticCrossoverMethod :
     /// <param name="perVariableCrossoverProbability">Probability of attempting crossover at each coordinate.</param>
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
-    public BoundedSimulatedBinaryGeneticCrossoverMethod(
-        IReadOnlyList<double> lowerBounds,
-        IReadOnlyList<double> upperBounds,
-        double distributionIndex = 20.0,
-        double perVariableCrossoverProbability = 0.5)
+    public BoundedSimulatedBinaryGeneticCrossoverMethod( // Initializes the component with the supplied settings.
+        IReadOnlyList<double> lowerBounds, // Lower bounds for the candidate coordinates.
+        IReadOnlyList<double> upperBounds, // Upper bounds for the candidate coordinates.
+        double distributionIndex = 20.0, // Distribution index controlling the spread of the variation operator.
+        double perVariableCrossoverProbability = 0.5) // Probability of attempting crossover at each coordinate.
     { // Establish the initial state of BoundedSimulatedBinaryGeneticCrossoverMethod.
         ArgumentNullException.ThrowIfNull(lowerBounds);
         ArgumentNullException.ThrowIfNull(upperBounds);
@@ -68,9 +68,9 @@ public sealed class BoundedSimulatedBinaryGeneticCrossoverMethod :
     } // Complete BoundedSimulatedBinaryGeneticCrossoverMethod construction after its initialization steps.
 
     /// <summary>Index governing the spread of the variation distribution.</summary>
-    public double DistributionIndex { get; }
+    public double DistributionIndex { get; } // Index governing the spread of the variation distribution.
     /// <summary>Probability of attempting crossover at each coordinate.</summary>
-    public double PerVariableCrossoverProbability { get; }
+    public double PerVariableCrossoverProbability { get; } // Probability of attempting crossover at each coordinate.
 
     /// <summary>Combines two parent representations using the configured crossover.</summary>
     /// <param name="firstParent">First parent supplied to crossover.</param>
@@ -78,11 +78,11 @@ public sealed class BoundedSimulatedBinaryGeneticCrossoverMethod :
     /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
     /// <param name="random">Run-owned random source available to the operation.</param>
     /// <returns>The offspring produced by crossover.</returns>
-    public GeneticOffspringPair<double[]> Crossover(
-        double[] firstParent,
-        double[] secondParent,
-        IOptimizationProblem<double[]> problem,
-        IRandomSource random)
+    public GeneticOffspringPair<double[]> Crossover( // Combines two parent representations using the configured crossover.
+        double[] firstParent, // First parent supplied to crossover.
+        double[] secondParent, // Second parent supplied to crossover.
+        IOptimizationProblem<double[]> problem, // Problem supplying the objective and any domain-specific constraints.
+        IRandomSource random) // Run-owned random source available to the operation.
     {
         ArgumentNullException.ThrowIfNull(firstParent);
         ArgumentNullException.ThrowIfNull(secondParent);

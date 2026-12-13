@@ -10,7 +10,7 @@ public static class RandomStreamSeed
     /// <summary>
     /// Derives a deterministic 64-bit stream seed from a root seed and stream identifier.
     /// </summary>
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    [MethodImpl(MethodImplOptions.AggressiveInlining)] // Derives a deterministic 64-bit stream seed from a root seed and stream identifier.
     public static ulong Derive(ulong rootSeed, ulong streamId)
     {
         ulong value =

@@ -17,10 +17,10 @@ public sealed class PairCoupledSegmentedRouletteOperatorSelectionStrategy :
     /// <param name="repairOperatorCount">Number of repair operators available to the session.</param>
     /// <param name="parameters">Settings supplied to the session.</param>
     /// <returns>The session used to select operator pairs during the run.</returns>
-    public IAdaptiveLargeNeighborhoodOperatorSelectionSession CreateSession(
-        int destroyOperatorCount,
-        int repairOperatorCount,
-        AdaptiveLargeNeighborhoodSearchParameters parameters)
+    public IAdaptiveLargeNeighborhoodOperatorSelectionSession CreateSession( // Creates a run-local session for adaptive destroy and repair selection.
+        int destroyOperatorCount, // Number of destroy operators available to the session.
+        int repairOperatorCount, // Number of repair operators available to the session.
+        AdaptiveLargeNeighborhoodSearchParameters parameters) // Settings supplied to the session.
     {
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
 
@@ -139,7 +139,7 @@ public sealed class PairCoupledSegmentedRouletteOperatorSelectionStrategy :
             if ((iteration % _parameters.SegmentLength) != 0)
                 return;
 
-            for (int i = 0; i < _pairWeights.Length; i++)
+            for (int i = 0; i < _pairWeights.Length; i++) // Visit each element of _pairWeights in index order.
             {
                 _pairWeights[i] =
                     AdaptiveLargeNeighborhoodAdaptation.UpdateWeight(
@@ -192,9 +192,9 @@ public sealed class AlphaUcbOperatorPairSelectionStrategy :
     /// <param name="alpha">Coefficient supplied to the policy&apos;s update rule.</param>
     /// <param name="initialAverageReward">Initial estimate of an operator pair&apos;s mean reward.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
-    public AlphaUcbOperatorPairSelectionStrategy(
-        double alpha = 0.05,
-        double initialAverageReward = 1.0)
+    public AlphaUcbOperatorPairSelectionStrategy( // Initializes the component with the supplied settings.
+        double alpha = 0.05, // Coefficient supplied to the policy's update rule.
+        double initialAverageReward = 1.0) // Initial estimate of an operator pair's mean reward.
     { // Establish the initial state of AlphaUcbOperatorPairSelectionStrategy.
         if (!double.IsFinite(alpha) ||
             alpha < 0.0 ||
@@ -221,20 +221,20 @@ public sealed class AlphaUcbOperatorPairSelectionStrategy :
         "alns.advanced.selection.alpha-ucb-hendel-2022";
 
     /// <summary>The coefficient scaling the exploration bonus.</summary>
-    public double Alpha { get; }
+    public double Alpha { get; } // The coefficient scaling the exploration bonus.
 
     /// <summary>The average reward assigned before an operator pair has observations.</summary>
-    public double InitialAverageReward { get; }
+    public double InitialAverageReward { get; } // The average reward assigned before an operator pair has observations.
 
     /// <summary>Creates a run-local session for adaptive destroy and repair selection.</summary>
     /// <param name="destroyOperatorCount">Number of destroy operators available to the session.</param>
     /// <param name="repairOperatorCount">Number of repair operators available to the session.</param>
     /// <param name="parameters">Settings supplied to the session.</param>
     /// <returns>The session used to select operator pairs during the run.</returns>
-    public IAdaptiveLargeNeighborhoodOperatorSelectionSession CreateSession(
-        int destroyOperatorCount,
-        int repairOperatorCount,
-        AdaptiveLargeNeighborhoodSearchParameters parameters)
+    public IAdaptiveLargeNeighborhoodOperatorSelectionSession CreateSession( // Creates a run-local session for adaptive destroy and repair selection.
+        int destroyOperatorCount, // Number of destroy operators available to the session.
+        int repairOperatorCount, // Number of repair operators available to the session.
+        AdaptiveLargeNeighborhoodSearchParameters parameters) // Settings supplied to the session.
     {
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
 
@@ -388,7 +388,7 @@ public sealed class AlphaUcbOperatorPairSelectionStrategy :
             var unseen =
                 new List<int>();
 
-            for (int i = 0; i < _plays.Length; i++)
+            for (int i = 0; i < _plays.Length; i++) // Visit each element of _plays in index order.
             {
                 if (_plays[i] == 0)
                     unseen.Add(i);

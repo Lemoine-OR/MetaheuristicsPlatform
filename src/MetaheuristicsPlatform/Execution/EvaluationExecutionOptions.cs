@@ -22,7 +22,7 @@ public sealed class EvaluationExecutionOptions
 
     /// <summary>Checks the worker limit and coarse-range configuration.</summary>
     /// <exception cref="ArgumentOutOfRangeException">The worker limit is zero or below minus one, or the ranges per worker is nonpositive.</exception>
-    public void Validate()
+    public void Validate() // Checks the worker limit and coarse-range configuration.
     { // Check the preconditions handled by Validate.
         // ParallelOptions accepts minus one as its runtime-defined limit and positive explicit caps.
         if (MaxDegreeOfParallelism == 0 ||

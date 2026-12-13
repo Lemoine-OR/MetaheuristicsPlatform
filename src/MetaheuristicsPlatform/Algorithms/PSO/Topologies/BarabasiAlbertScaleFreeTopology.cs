@@ -18,10 +18,10 @@ public sealed class BarabasiAlbertScaleFreeTopology : IPsoTopology
     /// <param name="edgesPerNewNode">Number of incident edges requested for each newly added node.</param>
     /// <param name="includeSelf">Whether particles can appear in their own neighborhoods.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
-    public BarabasiAlbertScaleFreeTopology(
-        int initialCliqueSize = 3,
-        int edgesPerNewNode = 2,
-        bool includeSelf = true)
+    public BarabasiAlbertScaleFreeTopology( // Creates the communication topology with the supplied structure.
+        int initialCliqueSize = 3, // Number of nodes in the initial clique.
+        int edgesPerNewNode = 2, // Number of incident edges requested for each newly added node.
+        bool includeSelf = true) // Whether particles can appear in their own neighborhoods.
     { // Establish the initial state of BarabasiAlbertScaleFreeTopology.
         if (initialCliqueSize < 2)
         {
@@ -40,11 +40,11 @@ public sealed class BarabasiAlbertScaleFreeTopology : IPsoTopology
     } // Complete BarabasiAlbertScaleFreeTopology construction after its initialization steps.
 
     /// <summary>The number of particles in the initial fully connected group.</summary>
-    public int InitialCliqueSize { get; }
+    public int InitialCliqueSize { get; } // The number of particles in the initial fully connected group.
     /// <summary>The number of preferential attachment edges added for each new node.</summary>
-    public int EdgesPerNewNode { get; }
+    public int EdgesPerNewNode { get; } // The number of preferential attachment edges added for each new node.
     /// <summary>Whether particles can appear in their own neighborhoods.</summary>
-    public bool IncludeSelf { get; }
+    public bool IncludeSelf { get; } // Whether particles can appear in their own neighborhoods.
 
     /// <summary>Gets scientific and structural topology metadata.</summary>
     public PsoTopologyDescriptor Descriptor { get; } = new()
@@ -58,11 +58,11 @@ public sealed class BarabasiAlbertScaleFreeTopology : IPsoTopology
     };
 
     /// <summary>Constructs or rebuilds the topology for the supplied swarm state.</summary>
-    public NeighborhoodGraph CreateGraph(
+    public NeighborhoodGraph CreateGraph( // Constructs or rebuilds the topology for the supplied swarm state.
         PsoTopologyContext context,
         IRandomSource random)
     {
-        ArgumentNullException.ThrowIfNull(context);
+        ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         int n = context.SwarmSize;

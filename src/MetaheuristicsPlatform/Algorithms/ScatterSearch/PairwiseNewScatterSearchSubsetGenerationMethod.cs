@@ -10,8 +10,8 @@ public sealed class PairwiseNewScatterSearchSubsetGenerationMethod<TSolution> :
     /// <summary>Generates subsets from the current reference set.</summary>
     /// <param name="referenceSet">Reference set used or updated by the operation.</param>
     /// <returns>The subsets selected for combination.</returns>
-    public IReadOnlyList<ScatterSearchSubset<TSolution>> Generate(
-        IReadOnlyList<ScatterSearchReferencePoint<TSolution>> referenceSet)
+    public IReadOnlyList<ScatterSearchSubset<TSolution>> Generate( // Generates subsets from the current reference set.
+        IReadOnlyList<ScatterSearchReferencePoint<TSolution>> referenceSet) // Reference set used or updated by the operation.
     {
         ArgumentNullException.ThrowIfNull(referenceSet);
 

@@ -13,11 +13,11 @@ public sealed class OnePointGeneticCrossoverMethod<T> :
     /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
     /// <param name="random">Run-owned random source available to the operation.</param>
     /// <returns>The offspring produced by crossover.</returns>
-    public GeneticOffspringPair<T[]> Crossover(
-        T[] firstParent,
-        T[] secondParent,
-        IOptimizationProblem<T[]> problem,
-        IRandomSource random)
+    public GeneticOffspringPair<T[]> Crossover( // Combines two parent representations using the configured crossover.
+        T[] firstParent, // First parent supplied to crossover.
+        T[] secondParent, // Second parent supplied to crossover.
+        IOptimizationProblem<T[]> problem, // Problem supplying the objective and any domain-specific constraints.
+        IRandomSource random) // Run-owned random source available to the operation.
     {
         ValidateParents(firstParent, secondParent, random);
 
@@ -68,11 +68,11 @@ public sealed class TwoPointGeneticCrossoverMethod<T> :
     /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
     /// <param name="random">Run-owned random source available to the operation.</param>
     /// <returns>The offspring produced by crossover.</returns>
-    public GeneticOffspringPair<T[]> Crossover(
-        T[] firstParent,
-        T[] secondParent,
-        IOptimizationProblem<T[]> problem,
-        IRandomSource random)
+    public GeneticOffspringPair<T[]> Crossover( // Combines two parent representations using the configured crossover.
+        T[] firstParent, // First parent supplied to crossover.
+        T[] secondParent, // Second parent supplied to crossover.
+        IOptimizationProblem<T[]> problem, // Problem supplying the objective and any domain-specific constraints.
+        IRandomSource random) // Run-owned random source available to the operation.
     {
         OnePointGeneticCrossoverMethod<T>.ValidateParents(
             firstParent,
@@ -112,8 +112,8 @@ public sealed class UniformGeneticCrossoverMethod<T> :
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="exchangeProbability">Probability of exchanging a coordinate between parents.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
-    public UniformGeneticCrossoverMethod(
-        double exchangeProbability = 0.5)
+    public UniformGeneticCrossoverMethod( // Initializes the component with the supplied settings.
+        double exchangeProbability = 0.5) // Probability of exchanging a coordinate between parents.
     { // Establish the initial state of UniformGeneticCrossoverMethod.
         if (!double.IsFinite(exchangeProbability) ||
             exchangeProbability < 0.0 ||
@@ -126,7 +126,7 @@ public sealed class UniformGeneticCrossoverMethod<T> :
     } // Complete UniformGeneticCrossoverMethod construction after its initialization steps.
 
     /// <summary>The probability of exchanging a gene at an eligible position.</summary>
-    public double ExchangeProbability { get; }
+    public double ExchangeProbability { get; } // The probability of exchanging a gene at an eligible position.
 
     /// <summary>Combines two parent representations using the configured crossover.</summary>
     /// <param name="firstParent">First parent supplied to crossover.</param>
@@ -134,11 +134,11 @@ public sealed class UniformGeneticCrossoverMethod<T> :
     /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
     /// <param name="random">Run-owned random source available to the operation.</param>
     /// <returns>The offspring produced by crossover.</returns>
-    public GeneticOffspringPair<T[]> Crossover(
-        T[] firstParent,
-        T[] secondParent,
-        IOptimizationProblem<T[]> problem,
-        IRandomSource random)
+    public GeneticOffspringPair<T[]> Crossover( // Combines two parent representations using the configured crossover.
+        T[] firstParent, // First parent supplied to crossover.
+        T[] secondParent, // Second parent supplied to crossover.
+        IOptimizationProblem<T[]> problem, // Problem supplying the objective and any domain-specific constraints.
+        IRandomSource random) // Run-owned random source available to the operation.
     {
         OnePointGeneticCrossoverMethod<T>.ValidateParents(
             firstParent,

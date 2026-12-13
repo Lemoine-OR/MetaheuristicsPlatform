@@ -13,7 +13,7 @@ public sealed class HubAndSpokeTopology : IPsoTopology
     /// <param name="hubIndex">Index of the particle that acts as the hub.</param>
     /// <param name="includeSelf">Whether particles can appear in their own neighborhoods.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
-    public HubAndSpokeTopology(int hubIndex = 0, bool includeSelf = true)
+    public HubAndSpokeTopology(int hubIndex = 0, bool includeSelf = true) // Creates the communication topology with the supplied structure.
     { // Establish the initial state of HubAndSpokeTopology.
         if (hubIndex < 0)
         {
@@ -25,9 +25,9 @@ public sealed class HubAndSpokeTopology : IPsoTopology
     } // Complete HubAndSpokeTopology construction after its initialization steps.
 
     /// <summary>The index of the particle that acts as the hub.</summary>
-    public int HubIndex { get; }
+    public int HubIndex { get; } // The index of the particle that acts as the hub.
     /// <summary>Whether particles can appear in their own neighborhoods.</summary>
-    public bool IncludeSelf { get; }
+    public bool IncludeSelf { get; } // Whether particles can appear in their own neighborhoods.
 
     /// <summary>Gets scientific and structural topology metadata.</summary>
     public PsoTopologyDescriptor Descriptor { get; } = new()
@@ -42,11 +42,11 @@ public sealed class HubAndSpokeTopology : IPsoTopology
     };
 
     /// <summary>Constructs or rebuilds the topology for the supplied swarm state.</summary>
-    public NeighborhoodGraph CreateGraph(
+    public NeighborhoodGraph CreateGraph( // Constructs or rebuilds the topology for the supplied swarm state.
         PsoTopologyContext context,
         IRandomSource random)
     {
-        ArgumentNullException.ThrowIfNull(context);
+        ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         if (HubIndex >= context.SwarmSize)

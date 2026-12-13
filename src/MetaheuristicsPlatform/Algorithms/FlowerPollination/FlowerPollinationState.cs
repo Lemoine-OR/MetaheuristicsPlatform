@@ -1,14 +1,14 @@
 namespace MetaheuristicsPlatform.Algorithms.FlowerPollination;
 
 /// <summary>Identifies the algorithm phase reported by a search checkpoint.</summary>
-public enum FlowerPollinationPhase
+public enum FlowerPollinationPhase // Identifies the algorithm phase reported by a search checkpoint.
 {
     /// <summary>Initializes the search state before the main search loop.</summary>
-    Initialization = 0,
+    Initialization = 0, // Initializes the search state before the main search loop.
     /// <summary>Identifies a checkpoint during the main search phase.</summary>
-    Search = 1,
+    Search = 1, // Identifies a checkpoint during the main search phase.
     /// <summary>Publishes the state after the current iteration has completed.</summary>
-    CompletedIteration = 2
+    CompletedIteration = 2 // Publishes the state after the current iteration has completed.
 }
 
 /// <summary>Captures observables reported at an algorithm checkpoint.</summary>
@@ -19,4 +19,4 @@ public enum FlowerPollinationPhase
 /// <param name="LocalPollinations">Number of local-pollination proposals in the iteration.</param>
 /// <param name="IterationBestFitness">Best fitness recorded for this iteration, when available.</param>
 public readonly record struct FlowerPollinationState(
-    int Iteration, FlowerPollinationPhase Phase, int PopulationSize, int GlobalPollinations, int LocalPollinations, double? IterationBestFitness);
+    int Iteration, FlowerPollinationPhase Phase, int PopulationSize, int GlobalPollinations, int LocalPollinations, double? IterationBestFitness); // Iteration index recorded at the checkpoint.

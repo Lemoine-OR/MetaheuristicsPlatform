@@ -7,9 +7,9 @@ public sealed class RecordToRecordTravelParameters : IMetaheuristicParameters
 {
     /// <summary>Gets the configured deviation for the search.</summary>
     /// <remarks>The property initializer supplies <c>1.0</c>.</remarks>
-    public double Deviation { get; init; } = 1.0;
+    public double Deviation { get; init; } = 1.0; // Gets the configured deviation for the search.
     /// <summary>Limit on consecutive samples that produce no move.</summary>
-    public int MaximumConsecutiveSamplingFailures { get; init; } = 64;
+    public int MaximumConsecutiveSamplingFailures { get; init; } = 64; // Limit on consecutive samples that produce no move.
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.

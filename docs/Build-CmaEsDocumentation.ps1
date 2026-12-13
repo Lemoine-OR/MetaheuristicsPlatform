@@ -1,7 +1,7 @@
 [CmdletBinding()] # Enable standard PowerShell advanced-script binding.
 param( # Allow callers to select the inputs used by the documentation script.
-    [string]$Root = (Split-Path -Parent $PSScriptRoot),
-    [string]$Site = (Join-Path (Split-Path -Parent $PSScriptRoot) "Documentation\site")
+    [string]$Root = (Split-Path -Parent $PSScriptRoot), # Default source lookup to the repository containing the script.
+    [string]$Site = (Join-Path (Split-Path -Parent $PSScriptRoot) "Documentation\site") # Default generated site output to the repository's documentation directory.
 )
 
 $ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
@@ -24,7 +24,7 @@ function Write-Utf8([string]$Path,[string]$Text) {
         New-Item -ItemType Directory -Path $directory -Force | Out-Null
     }
 
-    [System.IO.File]::WriteAllText(
+    [System.IO.File]::WriteAllText( # Write the complete generated content to its destination.
         $Path,
         $Text,
         (New-Object System.Text.UTF8Encoding($false)))
@@ -34,10 +34,10 @@ function Html([string]$Value) {
     return [System.Net.WebUtility]::HtmlEncode($Value)
 }
 
-$catalogPath =
+$catalogPath = # Resolve the catalog path before reading its records.
     Join-Path $Root "docs\cma-es-component-catalog.json"
 
-$catalog =
+$catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     (Read-Utf8 $catalogPath) |
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
@@ -82,7 +82,7 @@ foreach ($entry in @($catalog.entries)) {
         '</span></div>')
 }
 
-$page =
+$page = # Hold the rendered page text for the checks or updates below.
 '<!doctype html>
 <html lang="en">
 <head>

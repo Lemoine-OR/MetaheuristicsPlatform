@@ -11,7 +11,7 @@ public interface ITabuTenurePolicy
     /// <param name="context">Move and trajectory information available to the policy.</param>
     /// <param name="random">Run-owned source available for randomized tenure.</param>
     /// <returns>The tenure expressed in search iterations.</returns>
-    int GetTenure(
-        in TabuTenureContext context,
-        IRandomSource random);
+    int GetTenure( // Selects the tenure for a tabu registration.
+        in TabuTenureContext context, // Move and trajectory information available to the policy.
+        IRandomSource random); // Run-owned source available for randomized tenure.
 }

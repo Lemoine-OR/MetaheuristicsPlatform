@@ -24,7 +24,7 @@ foreach ($relative in $required) {
     }
 }
 
-$version =
+$version = # Read the repository version associated with the documentation.
     Get-Content (Join-Path $Root "version.json") -Raw |
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
@@ -113,11 +113,11 @@ if (-not $runtimeCatalog.Contains('"tabu-search-glover"')) {
 
 $docsCatalog =
     Get-Content (
-        Join-Path $Root "docs\algorithm-catalog.json"
+        Join-Path $Root "docs\algorithm-catalog.json" # Resolve the catalog relative to this checkout.
     ) -Raw |
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
-$entry =
+$entry = # Select the catalog entry associated with this documentation target.
     @(
         $docsCatalog.algorithms |
         Where-Object id -eq "tabu-search-glover"
@@ -159,7 +159,7 @@ if (-not $familyPage.Contains("tabu-search-glover")) {
     throw "Tabu Search foundation: trajectory family page does not list Tabu Search."
 }
 
-$page =
+$page = # Hold the rendered page text for the checks or updates below.
     Get-Content (
         Join-Path $Root "docs\pages\algorithms\tabu-search-glover.md"
     ) -Raw

@@ -26,14 +26,14 @@ public sealed class MemeticAlgorithmOptimizer<TSolution> :
     /// <param name="localSearchPolicy">Policy that determines when to apply local search.</param>
     /// <param name="learningPolicy">Policy that controls how local improvements are written back.</param>
     /// <param name="tournamentSize">Number of candidates compared in a selection tournament.</param>
-    public MemeticAlgorithmOptimizer(
-        IGeneticPopulationInitializer<TSolution> initializer,
-        IGeneticCrossoverMethod<TSolution> crossover,
-        IGeneticMutationMethod<TSolution> mutation,
-        ILocalSearchProcedure<TSolution> localSearch,
-        IMemeticLocalSearchPolicy? localSearchPolicy = null,
-        IMemeticLearningPolicy? learningPolicy = null,
-        int tournamentSize = 2)
+    public MemeticAlgorithmOptimizer( // Creates the optimizer with the components it will use to execute a run.
+        IGeneticPopulationInitializer<TSolution> initializer, // Component or callback that supplies the initial population.
+        IGeneticCrossoverMethod<TSolution> crossover, // Component or callback that combines parent solutions.
+        IGeneticMutationMethod<TSolution> mutation, // Component or callback that generates a variation of a solution.
+        ILocalSearchProcedure<TSolution> localSearch, // Local improvement procedure used by the search.
+        IMemeticLocalSearchPolicy? localSearchPolicy = null, // Policy that determines when to apply local search.
+        IMemeticLearningPolicy? learningPolicy = null, // Policy that controls how local improvements are written back.
+        int tournamentSize = 2) // Number of candidates compared in a selection tournament.
         : this(
             initializer,
             new TournamentGeneticParentSelectionMethod<TSolution>(
@@ -54,14 +54,14 @@ public sealed class MemeticAlgorithmOptimizer<TSolution> :
     /// <param name="localSearch">Local improvement procedure used by the search.</param>
     /// <param name="localSearchPolicy">Policy that determines when to apply local search.</param>
     /// <param name="learningPolicy">Policy that controls how local improvements are written back.</param>
-    public MemeticAlgorithmOptimizer(
-        IGeneticPopulationInitializer<TSolution> initializer,
-        IGeneticParentSelectionMethod<TSolution> parentSelection,
-        IGeneticCrossoverMethod<TSolution> crossover,
-        IGeneticMutationMethod<TSolution> mutation,
-        ILocalSearchProcedure<TSolution> localSearch,
-        IMemeticLocalSearchPolicy? localSearchPolicy = null,
-        IMemeticLearningPolicy? learningPolicy = null)
+    public MemeticAlgorithmOptimizer( // Creates the optimizer with the components it will use to execute a run.
+        IGeneticPopulationInitializer<TSolution> initializer, // Component or callback that supplies the initial population.
+        IGeneticParentSelectionMethod<TSolution> parentSelection, // Strategy that selects parents from the current population.
+        IGeneticCrossoverMethod<TSolution> crossover, // Component or callback that combines parent solutions.
+        IGeneticMutationMethod<TSolution> mutation, // Component or callback that generates a variation of a solution.
+        ILocalSearchProcedure<TSolution> localSearch, // Local improvement procedure used by the search.
+        IMemeticLocalSearchPolicy? localSearchPolicy = null, // Policy that determines when to apply local search.
+        IMemeticLearningPolicy? learningPolicy = null) // Policy that controls how local improvements are written back.
     { // Establish the initial state of MemeticAlgorithmOptimizer.
         _memeticExtension =
             new MemeticGeneticExecutionExtension<TSolution>(
@@ -125,12 +125,12 @@ public sealed class MemeticAlgorithmOptimizer<TSolution> :
     /// <param name="cancellationToken">Token the run can observe when cancellation is requested.</param>
     /// <returns>The optimization result, including the best solution tracked by the run.</returns>
     public OptimizationResult<TSolution> Optimize( // Start the platform lifecycle with the problem and policies chosen by the caller.
-        IOptimizationProblem<TSolution> problem,
-        MemeticAlgorithmParameters parameters,
-        ISolutionCloner<TSolution> solutionCloner,
+        IOptimizationProblem<TSolution> problem, // Problem that supplies the objective and its optimization direction.
+        MemeticAlgorithmParameters parameters, // Algorithm-specific configuration for this run.
+        ISolutionCloner<TSolution> solutionCloner, // Cloner used to capture independent solution snapshots.
         IStoppingCriterion stoppingCriterion, // Receive the policy that decides when to stop at a checkpoint.
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
-        IOptimizationCallback<TSolution>? callback = null,
+        IOptimizationCallback<TSolution>? callback = null, // Optional observer of the optimization lifecycle.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.

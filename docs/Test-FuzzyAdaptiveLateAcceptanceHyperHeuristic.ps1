@@ -4,7 +4,7 @@ param([string]$Root = (Split-Path -Parent $PSScriptRoot)) # Default to the repos
 $ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
-$pagePath =
+$pagePath = # Resolve the documentation page in the configured checkout.
     Join-Path $Root `
         "docs\pages\algorithms\fuzzy-adaptive-late-acceptance-hh-jackson-ozcan-john-2014.md"
 
@@ -12,9 +12,9 @@ if (-not (Test-Path -LiteralPath $pagePath -PathType Leaf)) { # Require the expe
     throw "Hyper-heuristic page missing for fuzzy-adaptive-late-acceptance-hh-jackson-ozcan-john-2014."
 }
 
-$page =
+$page = # Hold the rendered page text for the checks or updates below.
     [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
-        $pagePath,
+        $pagePath, # Select the rendered page whose content is read by this call.
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
@@ -34,7 +34,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
         "### Scientific references", # Require a section that identifies the supporting scientific sources.
         "fuzzy-adaptive-late-acceptance-hh-jackson-ozcan-john-2014",
         "10.1109/UKCI.2014.6930167",
-        "## Reproduction mode",
+        "## Reproduction mode", # Require the documentation to state how the result can be reproduced.
         "mechanism-preserving-platform-adaptation"
 )) {
     if (-not $page.Contains($marker)) { # Treat a missing required marker as a validation failure.

@@ -1,13 +1,13 @@
 namespace MetaheuristicsPlatform.Algorithms.Jaya;
 
 /// <summary>Identifies the algorithm phase reported by a search checkpoint.</summary>
-public enum JayaPhase {
+public enum JayaPhase { // Identifies the algorithm phase reported by a search checkpoint.
     /// <summary>Initializes the search state before the main search loop.</summary>
-    Initialization = 0,
+    Initialization = 0, // Initializes the search state before the main search loop.
         /// <summary>Identifies a checkpoint during the main search phase.</summary>
-        Search = 1,
+        Search = 1, // Identifies a checkpoint during the main search phase.
     /// <summary>Publishes the state after the current iteration has completed.</summary>
-    CompletedIteration = 2 }
+    CompletedIteration = 2 } // Publishes the state after the current iteration has completed.
 
 /// <summary>Captures observables reported at an algorithm checkpoint.</summary>
 /// <param name="Iteration">Iteration index recorded at the checkpoint.</param>
@@ -15,4 +15,4 @@ public enum JayaPhase {
 /// <param name="PopulationSize">Number of candidates recorded in the population.</param>
 /// <param name="BestFitness">Best fitness recorded at the checkpoint.</param>
 /// <param name="WorstFitness">Worst fitness recorded for the population at this checkpoint.</param>
-public readonly record struct JayaState(int Iteration, JayaPhase Phase, int PopulationSize, double? BestFitness, double? WorstFitness);
+public readonly record struct JayaState(int Iteration, JayaPhase Phase, int PopulationSize, double? BestFitness, double? WorstFitness); // Captures observables reported at an algorithm checkpoint.

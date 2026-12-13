@@ -1,174 +1,174 @@
-name: Build Documentation
+name: Build Documentation # Keep the workflow name stable for the release trigger.
 
-run-name: Documentation for ${{ github.event.workflow_run.head_sha || github.sha }}
+run-name: Documentation for ${{ github.event.workflow_run.head_sha || github.sha }} # Label the run with the upstream commit, or the current commit for a direct event.
 
-on:
-  pull_request:
-    branches:
-      - main
-  workflow_dispatch:
-  workflow_run:
-    workflows:
-      - Build and Test
-    types:
-      - completed
-    branches:
-      - main
+on: # Declare which events request documentation.
+  pull_request: # Validate documentation changes proposed for integration.
+    branches: # Filter pull requests by their destination.
+      - main # Check proposals targeting the integration branch.
+  workflow_dispatch: # Allow operators to validate documentation on demand.
+  workflow_run: # Start the downstream documentation stage from a completed build.
+    workflows: # Match the upstream workflow by its registered name.
+      - Build and Test # Use the validated build workflow as the upstream dependency.
+    types: # Select the lifecycle event that has a final conclusion.
+      - completed # Wait until build and test are complete.
+    branches: # Filter upstream runs by their source branch.
+      - main # Use the integration branch for the automated publication chain.
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
+permissions: # Grant the minimum permissions needed for checkout and deployment.
+  contents: read # Allow the jobs to read the selected commit.
+  pages: write # Allow the deployment job to update Pages.
+  id-token: write # Allow the Pages action to obtain an OpenID Connect token.
 
-concurrency:
-  group: pages
-  cancel-in-progress: false
+concurrency: # Coordinate access to the shared Pages destination.
+  group: pages # Share one deployment queue across documentation runs.
+  cancel-in-progress: false # Let a publication already in progress finish.
 
-jobs:
-  documentation:
-    name: Build versioned and validated Doxygen documentation
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
-    runs-on: windows-latest
-    env:
-      TARGET_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+jobs: # Build the documentation first and deploy the validated artifact afterward.
+  documentation: # Produce the site and its rendered API documentation.
+    name: Build versioned and validated Doxygen documentation # Expose validation and versioning in the job title.
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' # Gate upstream-triggered work on successful validation.
+    runs-on: windows-latest # Use the Windows environment expected by the renderer setup.
+    env: # Share the selected commit across the build steps.
+      TARGET_SHA: ${{ github.event.workflow_run.head_sha || github.sha }} # Carry the upstream commit into the job rather than resolving the branch again.
 
-    steps:
-      - name: Checkout exact documentation commit
-        uses: actions/checkout@v6
-        with:
-          ref: ${{ env.TARGET_SHA }}
-          fetch-depth: 0
+    steps: # Order checkout, renderer setup, build, and artifact publication.
+      - name: Checkout exact documentation commit # Pin the source tree to the commit being documented.
+        uses: actions/checkout@v6 # Prepare the runner checkout with the standard GitHub action.
+        with: # Pass checkout its version-selection settings.
+          ref: ${{ env.TARGET_SHA }} # Use the SHA selected for this documentation run.
+          fetch-depth: 0 # Fetch history for version calculation and repository checks.
 
-      - name: Verify checked-out SHA
-        shell: pwsh
-        run: |
-          $head = (& git rev-parse HEAD).Trim()
-          if ($head -ne $env:TARGET_SHA) {
-              throw "Documentation checkout SHA mismatch."
-          }
+      - name: Verify checked-out SHA # Check the repository after checkout before building any output.
+        shell: pwsh # Use PowerShell Core for the repository checks.
+        run: | # Run the checkout verification as one script.
+          $head = (& git rev-parse HEAD).Trim() # Read the actual commit from the runner checkout.
+          if ($head -ne $env:TARGET_SHA) { # Require the checked-out commit to match the selected source.
+              throw "Documentation checkout SHA mismatch." # Stop before generating artifacts from an unexpected source tree.
+          } # Continue renderer setup only after the commit check passes.
 
-      - name: Setup .NET 10
-        uses: actions/setup-dotnet@v6
-        with:
-          dotnet-version: '10.0.x'
+      - name: Setup .NET 10 # Install the SDK line targeted by the repository.
+        uses: actions/setup-dotnet@v6 # Resolve and install the SDK on the hosted runner.
+        with: # Pass the target SDK line to the installer.
+          dotnet-version: '10.0.x' # Accept servicing releases within the .NET 10 line.
 
-      - name: Validate PowerShell automation syntax
-        shell: pwsh
-        run: |
-          ./tools/Test-PowerShellSyntax.ps1
+      - name: Validate PowerShell automation syntax # Parse the automation scripts before invoking the documentation build.
+        shell: pwsh # Use the same PowerShell variant as the build scripts.
+        run: | # Invoke the repository's script parser check.
+          ./tools/Test-PowerShellSyntax.ps1 # Report syntax errors without running the individual scripts.
 
-      - name: Install Graphviz
-        shell: pwsh
-        run: |
-          $ErrorActionPreference = "Stop"
+      - name: Install Graphviz # Provide the graph renderer required by Doxygen.
+        shell: pwsh # Use PowerShell Core for download and setup.
+        run: | # Install and verify the renderer in one runner step.
+          $ErrorActionPreference = "Stop" # Stop renderer setup as soon as a command reports a failure.
 
-          $version = "15.1.1"
-          $packageBase = "https://gitlab.com/api/v4/projects/4207231/packages/generic/graphviz-releases/$version"
-          $archiveName = "windows_10_cmake_Release_Graphviz-$version-win64.zip"
+          $version = "15.1.1" # Pin the Graphviz version for consistent setup.
+          $packageBase = "https://gitlab.com/api/v4/projects/4207231/packages/generic/graphviz-releases/$version" # Resolve the pinned version in the official release package location.
+          $archiveName = "windows_10_cmake_Release_Graphviz-$version-win64.zip" # Select the Windows x64 artifact for this runner.
 
-          $archive = Join-Path $env:RUNNER_TEMP $archiveName
-          $checksumFile = "$archive.sha256"
-          $destination = Join-Path $env:RUNNER_TEMP "graphviz"
+          $archive = Join-Path $env:RUNNER_TEMP $archiveName # Stage the download in the runner's temporary directory.
+          $checksumFile = "$archive.sha256" # Keep the published checksum beside the archive.
+          $destination = Join-Path $env:RUNNER_TEMP "graphviz" # Extract the verified archive into a dedicated temporary directory.
 
-          Invoke-WebRequest `
-            -Uri "$packageBase/$archiveName" `
-            -OutFile $archive
+          Invoke-WebRequest <# Fetch the pinned Graphviz binary archive. #> `
+            -Uri "$packageBase/$archiveName" <# Request the platform-specific package. #> `
+            -OutFile $archive # Save the archive before computing its checksum.
 
-          Invoke-WebRequest `
-            -Uri "$packageBase/$archiveName.sha256" `
-            -OutFile $checksumFile
+          Invoke-WebRequest <# Fetch the checksum published for the same package. #> `
+            -Uri "$packageBase/$archiveName.sha256" <# Use the checksum companion URL for this release artifact. #> `
+            -OutFile $checksumFile # Keep the checksum as a separate input to verification.
 
-          $checksumText = [System.IO.File]::ReadAllText($checksumFile)
-          $match = [regex]::Match(
-            $checksumText,
-            '(?i)\b[0-9a-f]{64}\b'
-          )
+          $checksumText = [System.IO.File]::ReadAllText($checksumFile) # Read the published checksum as text.
+          $match = [regex]::Match( # Extract the whitespace-delimited digest from the checksum file.
+            $checksumText, # Search the downloaded checksum content.
+            '(?i)\b[0-9a-f]{64}\b' # Match a 64-digit hexadecimal SHA-256 digest.
+          ) # Finish extracting the expected digest before validating it.
 
-          if (-not $match.Success) {
-            throw "Unable to read the official Graphviz SHA-256 checksum."
-          }
+          if (-not $match.Success) { # Reject a checksum file with no recognizable digest.
+            throw "Unable to read the official Graphviz SHA-256 checksum." # Fail the setup when the expected digest is unavailable.
+          } # Proceed only with a recognizable published checksum.
 
-          $expectedHash = $match.Value.ToUpperInvariant()
-          $actualHash = (Get-FileHash $archive -Algorithm SHA256).Hash.ToUpperInvariant()
+          $expectedHash = $match.Value.ToUpperInvariant() # Normalize the published digest for comparison.
+          $actualHash = (Get-FileHash $archive -Algorithm SHA256).Hash.ToUpperInvariant() # Compute the digest of the bytes actually downloaded.
 
-          if ($actualHash -ne $expectedHash) {
-            throw "Graphviz SHA-256 verification failed."
-          }
+          if ($actualHash -ne $expectedHash) { # Require the two normalized digests to match.
+            throw "Graphviz SHA-256 verification failed." # Stop installation before extraction if verification fails.
+          } # Allow extraction only after digest verification.
 
-          Write-Host "Graphviz archive SHA-256 verified."
+          Write-Host "Graphviz archive SHA-256 verified." # Record successful verification in the setup log.
 
-          Remove-Item $destination -Recurse -Force -ErrorAction SilentlyContinue
-          Expand-Archive `
-            -Path $archive `
-            -DestinationPath $destination `
-            -Force
+          Remove-Item $destination -Recurse -Force -ErrorAction SilentlyContinue # Clear a previous extraction from the renderer's temporary directory.
+          Expand-Archive <# Unpack the verified Graphviz archive. #> `
+            -Path $archive <# Use the archive that passed the hash check. #> `
+            -DestinationPath $destination <# Write the extracted files to the temporary tool directory. #> `
+            -Force # Allow extraction to overwrite leftover files at the destination.
 
-          $dot = Get-ChildItem `
-            -Path $destination `
-            -Recurse `
-            -File `
-            -Filter "dot.exe" |
-            Select-Object -First 1
+          $dot = Get-ChildItem <# Locate the graph renderer within the extracted package. #> `
+            -Path $destination <# Limit lookup to the verified extraction directory. #> `
+            -Recurse <# Handle nested directories in the release package. #> `
+            -File <# Look for a file rather than a directory entry. #> `
+            -Filter "dot.exe" | # Select the executable name used by Doxygen on Windows.
+            Select-Object -First 1 # Use the first matching executable in the package.
 
-          if ($null -eq $dot) {
-            throw "Graphviz archive was extracted but dot.exe was not found."
-          }
+          if ($null -eq $dot) { # Validate that the package contains the requested renderer.
+            throw "Graphviz archive was extracted but dot.exe was not found." # Stop the setup if the executable is missing.
+          } # Continue only with a resolved executable.
 
-          $graphvizBin = $dot.Directory.FullName
+          $graphvizBin = $dot.Directory.FullName # Use the executable's directory as the tool search path.
 
-          $graphvizBin |
-            Out-File `
-              -FilePath $env:GITHUB_PATH `
-              -Encoding utf8 `
-              -Append
+          $graphvizBin | # Publish the binary directory for subsequent workflow steps.
+            Out-File <# Write the setting to the runner environment file. #> `
+              -FilePath $env:GITHUB_PATH <# Tell the runner which file updates PATH between steps. #> `
+              -Encoding utf8 <# Use the runner's expected UTF-8 encoding. #> `
+              -Append # Preserve any path entries already registered.
 
-          $env:PATH = "$graphvizBin;$env:PATH"
+          $env:PATH = "$graphvizBin;$env:PATH" # Make the renderer discoverable in the current step as well.
 
-          & $dot.FullName -V
+          & $dot.FullName -V # Run the executable to confirm it can start on this runner.
 
-          if ($LASTEXITCODE -ne 0) {
-            throw "Graphviz dot validation failed."
-          }
+          if ($LASTEXITCODE -ne 0) { # Treat a nonzero exit from the version probe as setup failure.
+            throw "Graphviz dot validation failed." # Stop before attempting a documentation build without a working renderer.
+          } # Finish this check before the Doxygen installer runs.
 
-      - name: Install Doxygen
-        shell: pwsh
-        run: |
-          ./tools/Install-Doxygen.ps1
+      - name: Install Doxygen # Install the API documentation generator.
+        shell: pwsh # Use PowerShell Core to run the installer.
+        run: | # Invoke the repository's versioned installer.
+          ./tools/Install-Doxygen.ps1 # Use the same installer as the validated documentation tooling.
 
-      - name: Build and validate documentation
-        shell: pwsh
-        run: |
-          ./docs/build-documentation.ps1
+      - name: Build and validate documentation # Generate the site and run its validation checks.
+        shell: pwsh # Use PowerShell Core for the build entry point.
+        run: | # Execute the checked-out documentation build.
+          ./docs/build-documentation.ps1 # Use the repository's site generation and validation sequence.
 
-      - name: Upload complete documentation artifact
-        uses: actions/upload-artifact@v7
-        with:
-          name: MetaheuristicsPlatform-Documentation
-          path: Documentation/site
-          if-no-files-found: error
-          retention-days: 30
+      - name: Upload complete documentation artifact # Preserve the validated site as a downloadable workflow artifact.
+        uses: actions/upload-artifact@v7 # Publish the whole site from the runner workspace.
+        with: # Configure the artifact name, source, and retention.
+          name: MetaheuristicsPlatform-Documentation # Use the artifact identity expected by the release consumer.
+          path: Documentation/site # Upload the rendered site directory.
+          if-no-files-found: error # Fail if the validation stage produced no site files.
+          retention-days: 30 # Retain the artifact for the downstream release job and for review.
 
-      - name: Configure GitHub Pages
-        if: github.event_name != 'pull_request'
-        uses: actions/configure-pages@v6
+      - name: Configure GitHub Pages # Prepare publication settings for deployable runs.
+        if: github.event_name != 'pull_request' # Skip publication setup for pull-request validation.
+        uses: actions/configure-pages@v6 # Read the repository's Pages configuration.
 
-      - name: Upload GitHub Pages artifact
-        if: github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@v4
-        with:
-          path: Documentation/site
+      - name: Upload GitHub Pages artifact # Prepare the artifact used by the Pages deployment action.
+        if: github.event_name != 'pull_request' # Publish a Pages artifact only for a deployable event.
+        uses: actions/upload-pages-artifact@v4 # Package the static site in the format expected by Pages.
+        with: # Point the uploader at the validated output.
+          path: Documentation/site # Use the same site directory already uploaded for release consumption.
 
-  deploy:
-    name: Deploy documentation to GitHub Pages
-    if: needs.documentation.result == 'success' && github.event_name != 'pull_request'
-    needs:
-      - documentation
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  deploy: # Deploy only after the documentation job has succeeded.
+    name: Deploy documentation to GitHub Pages # Expose the Pages publication stage in the workflow interface.
+    if: needs.documentation.result == 'success' && github.event_name != 'pull_request' # Require successful documentation and a deployable event.
+    needs: # Declare the build job that produces the Pages artifact.
+      - documentation # Wait for the documentation job before starting deployment.
+    runs-on: ubuntu-latest # Use the hosted runner for the Pages action.
+    environment: # Associate publication with the Pages deployment environment.
+      name: github-pages # Use the environment configured for this repository's site.
+      url: ${{ steps.deployment.outputs.page_url }} # Expose the URL reported by the deployment step.
 
-    steps:
-      - name: Deploy GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+    steps: # Run the deployment against the published artifact.
+      - name: Deploy GitHub Pages # Deploy the validated static site.
+        id: deployment # Identify the step that resolves the published URL.
+        uses: actions/deploy-pages@v4 # Publish through the official Pages deployment action.

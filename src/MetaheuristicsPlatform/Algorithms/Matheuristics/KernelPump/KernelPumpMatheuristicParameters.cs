@@ -7,12 +7,12 @@ public sealed class KernelPumpMatheuristicParameters : IMetaheuristicParameters
 {
     /// <summary>Gets the configured bucket count for the search.</summary>
     /// <remarks>The property initializer supplies <c>3</c>.</remarks>
-    public int BucketCount { get; init; } = 3;
+    public int BucketCount { get; init; } = 3; // Gets the configured bucket count for the search.
     /// <summary>Gets the configured maximum pump iterations for the search.</summary>
     /// <remarks>The property initializer supplies <c>8</c>.</remarks>
-    public int MaximumPumpIterations { get; init; } = 8;
+    public int MaximumPumpIterations { get; init; } = 8; // Gets the configured maximum pump iterations for the search.
     /// <summary>Configured node limit for the delegated subproblem solve.</summary>
-    public int NodeLimit { get; init; } = 1000;
+    public int NodeLimit { get; init; } = 1000; // Configured node limit for the delegated subproblem solve.
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.

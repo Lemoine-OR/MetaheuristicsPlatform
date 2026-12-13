@@ -55,14 +55,14 @@ internal static class ReferenceDirectionUtilities
         {
             double dot = 0.0;
             double norm = 0.0;
-            for (int objective = 0; objective < point.Length; objective++)
+            for (int objective = 0; objective < point.Length; objective++) // Visit each element of point in index order.
             {
                 dot += point[objective] * directions[reference][objective];
                 norm += directions[reference][objective] * directions[reference][objective];
             }
             double scale = norm <= 0.0 ? 0.0 : dot / norm;
             double distance = 0.0;
-            for (int objective = 0; objective < point.Length; objective++)
+            for (int objective = 0; objective < point.Length; objective++) // Visit each element of point in index order.
             {
                 double delta = point[objective] - scale * directions[reference][objective];
                 distance += delta * delta;
@@ -87,7 +87,7 @@ internal static class ReferenceDirectionUtilities
         {
             current[index] = remaining;
             double[] vector = new double[current.Length];
-            for (int objective = 0; objective < current.Length; objective++)
+            for (int objective = 0; objective < current.Length; objective++) // Visit each element of current in index order.
                 vector[objective] = current[objective] / (double)divisions;
             output.Add(vector);
             return;

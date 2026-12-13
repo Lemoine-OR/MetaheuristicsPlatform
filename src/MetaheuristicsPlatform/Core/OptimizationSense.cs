@@ -6,8 +6,8 @@ namespace MetaheuristicsPlatform.Core;
 public enum OptimizationSense
 {
     /// <summary>Lower objective values are better.</summary>
-    Minimize = 0,
+    Minimize = 0, // Lower objective values are better.
 
     /// <summary>Higher objective values are better.</summary>
-    Maximize = 1
+    Maximize = 1 // Higher objective values are better.
 }

@@ -9,8 +9,8 @@ namespace MetaheuristicsPlatform.Algorithms.TS;
 /// <param name="random">Run-owned random source available to the operation.</param>
 /// <returns>The initial solution of the trajectory.</returns>
 public delegate TSolution TabuSearchInitialSolutionFactory<TSolution>(
-    IOptimizationProblem<TSolution> problem,
-    IRandomSource random);
+    IOptimizationProblem<TSolution> problem, // Problem supplying the objective and any domain-specific constraints.
+    IRandomSource random); // Run-owned random source available to the operation.
 
 /// <summary>Adapts a caller&apos;s initialization function to the tabu trajectory.</summary>
 /// <typeparam name="TSolution">Solution representation used by the search.</typeparam>
@@ -22,8 +22,8 @@ public sealed class DelegateTabuSearchInitialSolutionGenerator<TSolution> :
     /// <summary>Creates an adapter around a caller-supplied callback.</summary>
     /// <param name="factory">Callback or factory used to create the requested run component.</param>
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
-    public DelegateTabuSearchInitialSolutionGenerator(
-        TabuSearchInitialSolutionFactory<TSolution> factory)
+    public DelegateTabuSearchInitialSolutionGenerator( // Creates an adapter around a caller-supplied callback.
+        TabuSearchInitialSolutionFactory<TSolution> factory) // Callback or factory used to create the requested run component.
     { // Establish the initial state of DelegateTabuSearchInitialSolutionGenerator.
         _factory = factory ?? throw new ArgumentNullException(nameof(factory));
     } // Complete DelegateTabuSearchInitialSolutionGenerator construction after its initialization steps.
@@ -32,9 +32,9 @@ public sealed class DelegateTabuSearchInitialSolutionGenerator<TSolution> :
     /// <param name="problem">Problem whose domain and objective define the search.</param>
     /// <param name="random">Run-owned source available for stochastic initialization.</param>
     /// <returns>The candidate used as the trajectory's starting point.</returns>
-    public TSolution Create(
-        IOptimizationProblem<TSolution> problem,
-        IRandomSource random)
+    public TSolution Create( // Produces the solution used to start the tabu trajectory.
+        IOptimizationProblem<TSolution> problem, // Problem whose domain and objective define the search.
+        IRandomSource random) // Run-owned source available for stochastic initialization.
     {
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.

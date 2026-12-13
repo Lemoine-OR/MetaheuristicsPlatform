@@ -9,34 +9,34 @@ public sealed class ReactiveTabuSearchParameters : IMetaheuristicParameters
 {
     /// <summary>Gets the configured initial tabu tenure for the search.</summary>
     /// <remarks>The property initializer supplies <c>1</c>.</remarks>
-    public int InitialTabuTenure { get; init; } = 1;
+    public int InitialTabuTenure { get; init; } = 1; // Gets the configured initial tabu tenure for the search.
     /// <summary>Lower bound of the configured tabu tenure.</summary>
-    public int MinimumTabuTenure { get; init; } = 1;
+    public int MinimumTabuTenure { get; init; } = 1; // Lower bound of the configured tabu tenure.
     /// <summary>Upper bound of the configured tabu tenure.</summary>
-    public int MaximumTabuTenure { get; init; } = 128;
+    public int MaximumTabuTenure { get; init; } = 128; // Upper bound of the configured tabu tenure.
 
     /// <summary>Gets the configured tenure increase factor for the search.</summary>
     /// <remarks>The property initializer supplies <c>1.3</c>.</remarks>
-    public double TenureIncreaseFactor { get; init; } = 1.3;
+    public double TenureIncreaseFactor { get; init; } = 1.3; // Gets the configured tenure increase factor for the search.
     /// <summary>Gets the configured tenure decrease factor for the search.</summary>
     /// <remarks>The property initializer supplies <c>0.9</c>.</remarks>
-    public double TenureDecreaseFactor { get; init; } = 0.9;
+    public double TenureDecreaseFactor { get; init; } = 0.9; // Gets the configured tenure decrease factor for the search.
     /// <summary>Gets the configured tenure decrease after iterations without repetition for the search.</summary>
     /// <remarks>The property initializer supplies <c>100</c>.</remarks>
-    public int TenureDecreaseAfterIterationsWithoutRepetition { get; init; } = 100;
+    public int TenureDecreaseAfterIterationsWithoutRepetition { get; init; } = 100; // Gets the configured tenure decrease after iterations without repetition for the search.
 
     /// <summary>Gets the configured cycle length moving average alpha for the search.</summary>
     /// <remarks>The property initializer supplies <c>0.1</c>.</remarks>
-    public double CycleLengthMovingAverageAlpha { get; init; } = 0.1;
+    public double CycleLengthMovingAverageAlpha { get; init; } = 0.1; // Gets the configured cycle length moving average alpha for the search.
     /// <summary>Gets the configured diversification repetition threshold for the search.</summary>
     /// <remarks>The property initializer supplies <c>3</c>.</remarks>
-    public int DiversificationRepetitionThreshold { get; init; } = 3;
+    public int DiversificationRepetitionThreshold { get; init; } = 3; // Gets the configured diversification repetition threshold for the search.
     /// <summary>Gets the configured diversification cycle multiplier for the search.</summary>
     /// <remarks>The property initializer supplies <c>1.0</c>.</remarks>
-    public double DiversificationCycleMultiplier { get; init; } = 1.0;
+    public double DiversificationCycleMultiplier { get; init; } = 1.0; // Gets the configured diversification cycle multiplier for the search.
     /// <summary>Gets the configured maximum diversification moves for the search.</summary>
     /// <remarks>The property initializer supplies <c>10_000</c>.</remarks>
-    public int MaximumDiversificationMoves { get; init; } = 10_000;
+    public int MaximumDiversificationMoves { get; init; } = 10_000; // Gets the configured maximum diversification moves for the search.
 
     /// <summary>
     /// Linear penalty applied to long-term candidate-attribute frequency.
@@ -55,13 +55,13 @@ public sealed class ReactiveTabuSearchParameters : IMetaheuristicParameters
         TabuAspirationCriterionKind.BestSoFar;
 
     /// <summary>Optional aspiration policy supplied by the caller.</summary>
-    public ITabuAspirationCriterion? CustomAspirationCriterion { get; init; }
+    public ITabuAspirationCriterion? CustomAspirationCriterion { get; init; } // Optional aspiration policy supplied by the caller.
 
     /// <summary>An optional override for the reactive tenure policy.</summary>
-    public IReactiveTabuTenurePolicy? CustomReactiveTenurePolicy { get; init; }
+    public IReactiveTabuTenurePolicy? CustomReactiveTenurePolicy { get; init; } // An optional override for the reactive tenure policy.
 
     /// <summary>Initial storage capacity requested for the search memory.</summary>
-    public int MemoryInitialCapacity { get; init; } = 256;
+    public int MemoryInitialCapacity { get; init; } = 256; // Initial storage capacity requested for the search memory.
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
@@ -153,7 +153,7 @@ public sealed class ReactiveTabuSearchParameters : IMetaheuristicParameters
 
     /// <summary>Resolves the tenure policy used to react to repeated configurations.</summary>
     /// <returns>The selected reactive tenure policy.</returns>
-    public IReactiveTabuTenurePolicy CreateReactiveTenurePolicy() =>
+    public IReactiveTabuTenurePolicy CreateReactiveTenurePolicy() => // Resolves the tenure policy used to react to repeated configurations.
         CustomReactiveTenurePolicy ??
         new ReactiveTabuTenurePolicy(
             InitialTabuTenure,
@@ -169,7 +169,7 @@ public sealed class ReactiveTabuSearchParameters : IMetaheuristicParameters
 
     /// <summary>Resolves the condition under which a tabu move can be admitted.</summary>
     /// <returns>The aspiration criterion for the search.</returns>
-    public ITabuAspirationCriterion CreateAspirationCriterion() =>
+    public ITabuAspirationCriterion CreateAspirationCriterion() => // Resolves the condition under which a tabu move can be admitted.
         CustomAspirationCriterion ??
         (AspirationCriterionKind switch
         {

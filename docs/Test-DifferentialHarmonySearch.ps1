@@ -14,7 +14,7 @@ $tests=Read-Utf8File "tests\\MetaheuristicsPlatform.Tests\\DifferentialHarmonySe
 $page=Read-Utf8File "docs\\pages\\algorithms\\differential-harmony-search-chakraborty-roy-das-jain-abraham-2009.md"
 $science=$optimizer+$parameters+$page
 
-foreach($marker in @(
+foreach($marker in @( # Check each required content marker against the generated documentation.
     "differential-harmony-search-chakraborty-roy-das-jain-abraham-2009",
     "10.3233/FI-2009-157",
     "DifferentialHarmonySearchOptimizer",
@@ -28,7 +28,7 @@ foreach($marker in @(
         throw "DHS validation: scientific marker '$marker' is missing."
     }
 }
-foreach($marker in @(
+foreach($marker in @( # Check each required content marker against the generated documentation.
     "SupportsPublishedMinimizeOrMaximize",
     "ScaleFactorIsUniformUnitInterval",
     "FactoryCreatesScientificIdentity"
@@ -37,7 +37,7 @@ foreach($marker in @(
         throw "DHS validation: focused test '$marker' is missing."
     }
 }
-foreach($marker in @(
+foreach($marker in @( # Check each required content marker against the generated documentation.
     "## API example","### Problem formulation","### Update equations / iterations",
     "### Assumptions","### Convergence conditions","### Scientific references"
 )){

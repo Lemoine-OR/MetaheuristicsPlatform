@@ -15,12 +15,12 @@ public sealed class LShadePopulationSchedule
     /// <param name="functionEvaluations">The number of objective evaluations already performed.</param>
     /// <param name="maximumFunctionEvaluations">The objective-evaluation budget.</param>
     /// <returns>The target size subject to the population limits.</returns>
-    public int GetTargetPopulationSize(
-        int initialPopulationSize,
-        int currentPopulationSize,
-        int minimumPopulationSize,
-        long functionEvaluations,
-        long maximumFunctionEvaluations)
+    public int GetTargetPopulationSize( // Computes the target size at the current stage of the evaluation budget.
+        int initialPopulationSize, // The size of the population at initialization.
+        int currentPopulationSize, // The size of the population before reduction.
+        int minimumPopulationSize, // The lower bound for the reduced population size.
+        long functionEvaluations, // The number of objective evaluations already performed.
+        long maximumFunctionEvaluations) // The objective-evaluation budget.
     {
         var context =
             new DePopulationSizeContext(

@@ -10,13 +10,13 @@ public sealed class FullyConnectedTopology : IPsoTopology
 {
     /// <summary>Creates the communication topology with the supplied structure.</summary>
     /// <param name="includeSelf">Whether particles can appear in their own neighborhoods.</param>
-    public FullyConnectedTopology(bool includeSelf = true)
+    public FullyConnectedTopology(bool includeSelf = true) // Creates the communication topology with the supplied structure.
     { // Establish the initial state of FullyConnectedTopology.
         IncludeSelf = includeSelf;
     } // Complete FullyConnectedTopology construction after its initialization steps.
 
     /// <summary>Whether particles can appear in their own neighborhoods.</summary>
-    public bool IncludeSelf { get; }
+    public bool IncludeSelf { get; } // Whether particles can appear in their own neighborhoods.
 
     /// <summary>Gets scientific and structural topology metadata.</summary>
     public PsoTopologyDescriptor Descriptor { get; } = new()
@@ -35,11 +35,11 @@ public sealed class FullyConnectedTopology : IPsoTopology
     };
 
     /// <summary>Constructs or rebuilds the topology for the supplied swarm state.</summary>
-    public NeighborhoodGraph CreateGraph(
+    public NeighborhoodGraph CreateGraph( // Constructs or rebuilds the topology for the supplied swarm state.
         PsoTopologyContext context,
         IRandomSource random)
     {
-        ArgumentNullException.ThrowIfNull(context);
+        ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         var builder = new UndirectedGraphBuilder(context.SwarmSize);

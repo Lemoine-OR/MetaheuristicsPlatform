@@ -19,9 +19,9 @@ public sealed class ShadeSuccessHistoryMemory
     /// <param name="capacity">Number of entries that the storage can hold.</param>
     /// <param name="initialValue">Value stored at initialization.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
-    public ShadeSuccessHistoryMemory(
-        int capacity,
-        double initialValue = 0.5)
+    public ShadeSuccessHistoryMemory( // Initializes the component with the supplied settings.
+        int capacity, // Number of entries that the storage can hold.
+        double initialValue = 0.5) // Value stored at initialization.
     { // Establish the initial state of ShadeSuccessHistoryMemory.
         if (capacity <= 0)
         {
@@ -57,10 +57,10 @@ public sealed class ShadeSuccessHistoryMemory
     } // Complete ShadeSuccessHistoryMemory construction after its initialization steps.
 
     /// <summary>Number of entries the storage can hold.</summary>
-    public int Capacity { get; }
+    public int Capacity { get; } // Number of entries the storage can hold.
 
     /// <summary>The circular memory slot selected for the next history update.</summary>
-    public int Position { get; private set; }
+    public int Position { get; private set; } // The circular memory slot selected for the next history update.
 
     /// <summary>Differential weights stored for the current targets.</summary>
     public ReadOnlySpan<double> DifferentialWeights =>
@@ -73,8 +73,8 @@ public sealed class ShadeSuccessHistoryMemory
     /// <summary>Reads the differential weight associated with a stored index.</summary>
     /// <param name="index">Index of the entry to read.</param>
     /// <returns>The differential weight associated with the index.</returns>
-    public double GetDifferentialWeight(
-        int index)
+    public double GetDifferentialWeight( // Reads the differential weight associated with a stored index.
+        int index) // Index of the entry to read.
     {
         ValidateIndex(index);
 
@@ -84,8 +84,8 @@ public sealed class ShadeSuccessHistoryMemory
     /// <summary>Reads the crossover probability associated with a stored index.</summary>
     /// <param name="index">Index of the entry to read.</param>
     /// <returns>The crossover probability associated with the index.</returns>
-    public double GetCrossoverProbability(
-        int index)
+    public double GetCrossoverProbability( // Reads the crossover probability associated with a stored index.
+        int index) // Index of the entry to read.
     {
         ValidateIndex(index);
 
@@ -95,9 +95,9 @@ public sealed class ShadeSuccessHistoryMemory
     /// <summary>Stores the successful-parameter means in history and advances the write position.</summary>
     /// <param name="weightedArithmeticMeanCr">The weighted arithmetic mean of successful crossover probabilities.</param>
     /// <param name="weightedLehmerMeanF">The weighted Lehmer mean of successful differential weights.</param>
-    public void Update(
-        double weightedArithmeticMeanCr,
-        double weightedLehmerMeanF)
+    public void Update( // Stores the successful-parameter means in history and advances the write position.
+        double weightedArithmeticMeanCr, // The weighted arithmetic mean of successful crossover probabilities.
+        double weightedLehmerMeanF) // The weighted Lehmer mean of successful differential weights.
     {
         if (!double.IsFinite(weightedArithmeticMeanCr) ||
             weightedArithmeticMeanCr < 0.0 ||

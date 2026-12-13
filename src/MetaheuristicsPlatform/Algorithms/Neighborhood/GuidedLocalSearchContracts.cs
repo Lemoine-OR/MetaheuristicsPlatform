@@ -7,7 +7,7 @@ namespace MetaheuristicsPlatform.Algorithms.Neighborhood;
 public interface IGuidedLocalSearchFeatureEnumerator<TFeature>
 {
     /// <summary>Moves to the next active feature.</summary>
-    bool MoveNext(out TFeature feature);
+    bool MoveNext(out TFeature feature); // Moves to the next active feature.
 }
 
 /// <summary>
@@ -22,7 +22,7 @@ public interface IGuidedLocalSearchFeatureModel<
     where TFeatureEnumerator : struct, IGuidedLocalSearchFeatureEnumerator<TFeature>
 {
     /// <summary>Returns an allocation-free cursor over the unique active features.</summary>
-    TFeatureEnumerator GetEnumerator(in TSolution solution);
+    TFeatureEnumerator GetEnumerator(in TSolution solution); // Returns an allocation-free cursor over the unique active features.
 
     /// <summary>
     /// Returns the non-negative feature cost used by the canonical GLS utility

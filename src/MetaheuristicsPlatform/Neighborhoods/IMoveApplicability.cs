@@ -10,7 +10,7 @@ public interface IMoveApplicability<TSolution, TMove>
     /// <param name="solution">Solution passed to the operation.</param>
     /// <param name="move">Move proposed for the solution.</param>
     /// <returns>True when the move is applicable.</returns>
-    bool IsApplicable(
-        in TSolution solution,
-        in TMove move);
+    bool IsApplicable( // Checks whether the given move can be applied to the supplied solution.
+        in TSolution solution, // Solution passed to the operation.
+        in TMove move); // Move proposed for the solution.
 }

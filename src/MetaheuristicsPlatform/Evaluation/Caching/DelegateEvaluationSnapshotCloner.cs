@@ -10,8 +10,8 @@ public sealed class DelegateEvaluationSnapshotCloner<T> :
     /// <summary>Stores the function used to capture snapshots.</summary>
     /// <param name="clone">Function responsible for isolating mutable state.</param>
     /// <exception cref="ArgumentNullException">The clone function is null.</exception>
-    public DelegateEvaluationSnapshotCloner(
-        Func<T, T> clone)
+    public DelegateEvaluationSnapshotCloner( // Stores the function used to capture snapshots.
+        Func<T, T> clone) // Function responsible for isolating mutable state.
     { // Establish the initial state of DelegateEvaluationSnapshotCloner.
         _clone =
             clone ??
@@ -22,6 +22,6 @@ public sealed class DelegateEvaluationSnapshotCloner<T> :
     /// <summary>Captures a snapshot through the configured function.</summary>
     /// <param name="value">Value passed to the snapshot function.</param>
     /// <returns>The snapshot function's result.</returns>
-    public T Clone(T value) =>
+    public T Clone(T value) => // Captures a snapshot through the configured function.
         _clone(value);
 }

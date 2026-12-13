@@ -7,11 +7,11 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive;
 /// <param name="MeanDifferentialWeight">Mean differential weight recorded for the iteration.</param>
 /// <param name="MeanCrossoverProbability">Mean crossover probability recorded for the iteration.</param>
 public readonly record struct JdeIterationState(
-    int PopulationSize,
-    int Dimension,
-    int AcceptedTrials,
-    double MeanDifferentialWeight,
-    double MeanCrossoverProbability)
+    int PopulationSize, // Number of candidates recorded in the population.
+    int Dimension, // Number of coordinates in the candidate representation.
+    int AcceptedTrials, // Number of differential evolution trials accepted by selection.
+    double MeanDifferentialWeight, // Mean differential weight recorded for the iteration.
+    double MeanCrossoverProbability) // Mean crossover probability recorded for the iteration.
 {
     /// <summary>Fraction of trials accepted in the recorded population, or zero when it is empty.</summary>
     public double AcceptanceRatio =>

@@ -8,15 +8,15 @@ namespace MetaheuristicsPlatform.Algorithms.TS;
 public sealed class BestSoFarAspirationCriterion : ITabuAspirationCriterion
 {
     /// <summary>Gets whether a tabu candidate objective must be evaluated before the criterion can reject it. False enables a zero-evaluation fast rejection path.</summary>
-    public bool RequiresCandidateObjective => true;
+    public bool RequiresCandidateObjective => true; // Gets whether a tabu candidate objective must be evaluated before the criterion can reject it. False enables a zero-evaluation fast rejection path.
 
     /// <summary>Determines whether this candidate may override its tabu status.</summary>
     /// <param name="context">Candidate and trajectory state available to the aspiration rule.</param>
     /// <param name="sense">Optimization direction used for objective comparisons.</param>
     /// <returns>True when the candidate meets the aspiration rule.</returns>
-    public bool IsAspirational(
-        in TabuAspirationContext context,
-        OptimizationSense sense) =>
+    public bool IsAspirational( // Determines whether this candidate may override its tabu status.
+        in TabuAspirationContext context, // Candidate and trajectory state available to the aspiration rule.
+        OptimizationSense sense) => // Optimization direction used for objective comparisons.
         sense.IsBetter(
             context.CandidateObjective,
             context.BestObjective);

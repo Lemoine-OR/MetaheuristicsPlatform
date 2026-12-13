@@ -15,7 +15,7 @@ public sealed class ConfigurationRepetitionMemory
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="initialCapacity">Initial storage capacity requested for the component.</param>
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
-    public ConfigurationRepetitionMemory(int initialCapacity = 256)
+    public ConfigurationRepetitionMemory(int initialCapacity = 256) // Initializes the component with the supplied settings.
     { // Establish the initial state of ConfigurationRepetitionMemory.
         if (initialCapacity < 0)
         {
@@ -26,15 +26,15 @@ public sealed class ConfigurationRepetitionMemory
     } // Complete ConfigurationRepetitionMemory construction after its initialization steps.
 
     /// <summary>Number of entries currently represented by the component.</summary>
-    public int Count => _entries.Count;
+    public int Count => _entries.Count; // Number of entries currently represented by the component.
 
     /// <summary>Records the iteration of a configuration signature and compares it with its previous occurrence.</summary>
     /// <param name="signature">The identity of the observed configuration.</param>
     /// <param name="iteration">Search iteration at which this operation is invoked.</param>
     /// <returns>The repetition flag and cycle length.</returns>
-    public TabuSearchRepetitionObservation Observe(
-        ulong signature,
-        long iteration)
+    public TabuSearchRepetitionObservation Observe( // Records the iteration of a configuration signature and compares it with its previous occurrence.
+        ulong signature, // The identity of the observed configuration.
+        long iteration) // Search iteration at which this operation is invoked.
     {
         if (iteration < 0)
         {
@@ -70,7 +70,7 @@ public sealed class ConfigurationRepetitionMemory
     }
 
     /// <summary>Discards the stored observations and resets the memory.</summary>
-    public void Clear() => _entries.Clear();
+    public void Clear() => _entries.Clear(); // Discards the stored observations and resets the memory.
 
     private readonly struct Entry
     {

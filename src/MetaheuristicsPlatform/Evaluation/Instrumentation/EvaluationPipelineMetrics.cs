@@ -27,8 +27,8 @@ public sealed class EvaluationPipelineMetrics :
 
     /// <summary>Records measurements associated with a completed evaluation.</summary>
     /// <param name="measurement">Measurements captured for one evaluation.</param>
-    public void RecordEvaluation(
-        in EvaluationPipelineMeasurement measurement)
+    public void RecordEvaluation( // Records measurements associated with a completed evaluation.
+        in EvaluationPipelineMeasurement measurement) // Measurements captured for one evaluation.
     {
         Interlocked.Increment(
             ref _evaluationCount);
@@ -84,18 +84,18 @@ public sealed class EvaluationPipelineMetrics :
     }
 
     /// <summary>Records a request that reused an evaluation cache entry.</summary>
-    public void RecordCacheHit() =>
+    public void RecordCacheHit() => // Records a request that reused an evaluation cache entry.
         Interlocked.Increment(
             ref _cacheHitCount);
 
     /// <summary>Records a request that required new cached evaluation work.</summary>
-    public void RecordCacheMiss() =>
+    public void RecordCacheMiss() => // Records a request that required new cached evaluation work.
         Interlocked.Increment(
             ref _cacheMissCount);
 
     /// <summary>Collects the current evaluation counters and elapsed times.</summary>
     /// <returns>The current instrumentation snapshot.</returns>
-    public EvaluationPipelineMetricsSnapshot Snapshot() =>
+    public EvaluationPipelineMetricsSnapshot Snapshot() => // Collects the current evaluation counters and elapsed times.
         new(
             Interlocked.Read(
                 ref _evaluationCount),
@@ -124,7 +124,7 @@ public sealed class EvaluationPipelineMetrics :
 
     /// <summary>Copies the accumulated total evaluation latency distribution.</summary>
     /// <returns>A snapshot of the latency histogram.</returns>
-    public EvaluationLatencyHistogramSnapshot
+    public EvaluationLatencyHistogramSnapshot // Copies the accumulated total evaluation latency distribution.
         GetTotalLatencyHistogram()
     {
         long[] copy =
@@ -144,7 +144,7 @@ public sealed class EvaluationPipelineMetrics :
     }
 
     /// <summary>Clears the accumulated instrumentation counters and timing data.</summary>
-    public void Reset()
+    public void Reset() // Clears the accumulated instrumentation counters and timing data.
     {
         Interlocked.Exchange(
             ref _evaluationCount,

@@ -6,7 +6,7 @@ param( # Allow callers to select the inputs used by the documentation script.
 $ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
-$pagePath =
+$pagePath = # Resolve the documentation page in the configured checkout.
     Join-Path $Root `
         "docs\pages\algorithms\neighborhood-mutation-de-qu-suganthan-liang-2012.md"
 
@@ -14,9 +14,9 @@ if (-not (Test-Path -LiteralPath $pagePath -PathType Leaf)) { # Require the expe
     throw "Scientific page missing for neighborhood-mutation-de-qu-suganthan-liang-2012."
 }
 
-$page =
+$page = # Hold the rendered page text for the checks or updates below.
     [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
-        $pagePath,
+        $pagePath, # Select the rendered page whose content is read by this call.
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
@@ -44,7 +44,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     }
 }
 
-$catalog =
+$catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
         (Join-Path $Root "docs\algorithm-catalog.json"),
         [System.Text.Encoding]::UTF8) |

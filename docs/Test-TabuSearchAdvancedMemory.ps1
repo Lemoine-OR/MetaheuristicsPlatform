@@ -35,7 +35,7 @@ foreach ($relative in $required) {
     }
 }
 
-$version =
+$version = # Read the repository version associated with the documentation.
     Get-Content -LiteralPath (Join-Path $Root "version.json") -Raw -Encoding UTF8 |
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
@@ -59,7 +59,7 @@ if ($repositoryVersion -lt [System.Version]::new(0, 22, 0)) {
     throw "Tabu Search advanced memory: requires repository version 0.22.0 or later."
 }
 
-$catalog =
+$catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     Get-Content -LiteralPath (Join-Path $Root "docs\ts-memory-control-catalog.json") -Raw -Encoding UTF8 |
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
@@ -83,7 +83,7 @@ $runtimeCatalog =
         Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\TS\TabuSearchComponentCatalog.cs"
     ) -Raw -Encoding UTF8
 
-$page =
+$page = # Hold the rendered page text for the checks or updates below.
     Get-Content -LiteralPath (
         Join-Path $Root "docs\pages\components\tabu-search-memory-control-strategies.md"
     ) -Raw -Encoding UTF8

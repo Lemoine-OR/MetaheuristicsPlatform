@@ -11,8 +11,8 @@ public sealed class FixedInformerWeightProvider : IInformerWeightProvider
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="weight">Fixed weight supplied by the informer policy.</param>
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
-    public FixedInformerWeightProvider(
-        Func<int, int, double> weight)
+    public FixedInformerWeightProvider( // Initializes the component with the supplied settings.
+        Func<int, int, double> weight) // Fixed weight supplied by the informer policy.
     { // Establish the initial state of FixedInformerWeightProvider.
         _weight = weight ??
             throw new ArgumentNullException(nameof(weight));
@@ -23,13 +23,13 @@ public sealed class FixedInformerWeightProvider : IInformerWeightProvider
     /// <param name="context">Search state used by this operation.</param>
     /// <param name="informers">Indices of the particles informing this update.</param>
     /// <param name="weights">Weights used or written by the operation.</param>
-    public void GetWeights(
-        int particle,
-        PsoSocialContext context,
-        ReadOnlySpan<int> informers,
-        Span<double> weights)
+    public void GetWeights( // Writes weights for the selected informers into caller-supplied storage.
+        int particle, // Index of the particle being processed.
+        PsoSocialContext context, // Search state used by this operation.
+        ReadOnlySpan<int> informers, // Indices of the particles informing this update.
+        Span<double> weights) // Weights used or written by the operation.
     {
-        ArgumentNullException.ThrowIfNull(context);
+        ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
 
         if (weights.Length != informers.Length)
         {
@@ -38,7 +38,7 @@ public sealed class FixedInformerWeightProvider : IInformerWeightProvider
                 nameof(weights));
         }
 
-        for (int i = 0; i < informers.Length; i++)
+        for (int i = 0; i < informers.Length; i++) // Visit each element of informers in index order.
         {
             double value = _weight(
                 particle,

@@ -21,13 +21,13 @@ public static class TrajectoryStepEvaluationAccounting
     /// <param name="currentSolution">The incumbent solution before applying the candidate step.</param>
     /// <param name="step">The trajectory step being registered.</param>
     /// <returns>The evaluation index associated with this step.</returns>
-    public static long RegisterVisitedStep<TSolution>(
-        OptimizationContext<TSolution> context,
-        ISolutionCloner<TSolution> solutionCloner,
-        in TSolution currentSolution,
-        in TrajectoryStepResult step)
+    public static long RegisterVisitedStep<TSolution>( // Registers an evaluated step and its objective with the run accounting.
+        OptimizationContext<TSolution> context, // Search state used by this operation.
+        ISolutionCloner<TSolution> solutionCloner, // The policy for copying candidate solutions.
+        in TSolution currentSolution, // The incumbent solution before applying the candidate step.
+        in TrajectoryStepResult step) // The trajectory step being registered.
     {
-        ArgumentNullException.ThrowIfNull(context);
+        ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
         ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
 
         long evaluationIndex =

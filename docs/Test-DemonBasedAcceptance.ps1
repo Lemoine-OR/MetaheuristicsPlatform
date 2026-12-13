@@ -7,15 +7,15 @@ $ErrorActionPreference = "Stop" # Stop the script when a command reports an erro
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
 function Read-Utf8([string]$Relative) { # Resolve an input relative to the configured root and read it as UTF-8.
-    $path = Join-Path $Root $Relative
-    if (-not (Test-Path -LiteralPath $path)) {
+    $path = Join-Path $Root $Relative # Resolve the requested file against the supplied repository root.
+    if (-not (Test-Path -LiteralPath $path)) { # Report a missing input before attempting to open it.
         throw "Demon-Based Acceptance validation: missing '$Relative'."
     }
     return [System.IO.File]::ReadAllText($path,[System.Text.Encoding]::UTF8)
 }
 
 function Require-Contains([string]$Relative,[string[]]$Markers) {
-    $text = Read-Utf8 $Relative
+    $text = Read-Utf8 $Relative # Read the requested source with explicit UTF-8 decoding.
     foreach($marker in $Markers) {
         if(-not $text.Contains($marker)) {
             throw "Demon-Based Acceptance validation: '$Relative' is missing '$marker'."

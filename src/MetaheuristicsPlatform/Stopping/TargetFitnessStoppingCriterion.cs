@@ -8,7 +8,7 @@ public sealed class TargetFitnessStoppingCriterion : IStoppingCriterion
     /// <summary>Creates a criterion with a fixed limit for the run.</summary>
     /// <param name="targetFitness">Inclusive objective threshold. Infinity is accepted and NaN is rejected.</param>
     /// <exception cref="ArgumentOutOfRangeException">The threshold is NaN.</exception>
-    public TargetFitnessStoppingCriterion(double targetFitness)
+    public TargetFitnessStoppingCriterion(double targetFitness) // Creates a criterion with a fixed limit for the run.
     { // Establish the initial state of TargetFitnessStoppingCriterion.
         if (double.IsNaN(targetFitness))
         {
@@ -19,16 +19,16 @@ public sealed class TargetFitnessStoppingCriterion : IStoppingCriterion
     } // Complete TargetFitnessStoppingCriterion construction after its initialization steps.
 
     /// <summary>Gets the inclusive target objective.</summary>
-    public double TargetFitness { get; }
+    public double TargetFitness { get; } // Gets the inclusive target objective.
 
     /// <summary>Gets the criterion name reported in stopping decisions.</summary>
-    public string Name => "TargetFitness";
+    public string Name => "TargetFitness"; // Gets the criterion name reported in stopping decisions.
 
     /// <summary>Stops when the state has a best solution and its objective reaches the target.</summary>
     /// <param name="state">Run state at the current stopping checkpoint.</param>
     /// <param name="sense">Optimization direction. Determines whether reaching the target requires a lower or higher objective.</param>
     /// <returns>A stop decision when the limit is reached, otherwise a continue decision.</returns>
-    public StoppingDecision Evaluate(in OptimizationState state, OptimizationSense sense)
+    public StoppingDecision Evaluate(in OptimizationState state, OptimizationSense sense) // Stops when the state has a best solution and its objective reaches the target.
     {
         bool reached = state.HasBestSolution &&
                        sense.IsTargetReached(state.BestFitness, TargetFitness);
