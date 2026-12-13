@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.TS;
+namespace MetaheuristicsPlatform.Algorithms.TS; // Keep tabu search policies and trajectory implementations in the same family.
 
 /// <summary>
 /// Parameters for the Battiti-Tecchiolli Reactive Tabu Search implementation.

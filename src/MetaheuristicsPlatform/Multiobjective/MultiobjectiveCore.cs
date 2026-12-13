@@ -172,7 +172,7 @@ public static class ParetoDominance // Compares objective vectors using their co
         ReadOnlySpan<double> left, // The first objective vector in the comparison.
         ReadOnlySpan<double> right, // The second objective vector in the comparison.
         IReadOnlyList<OptimizationSense> senses) // The optimization direction of each objective coordinate.
-    {
+    { // Prepare the local state needed to produce the result of Compare.
         ArgumentNullException.ThrowIfNull(senses);
 
         if (left.Length != right.Length ||
@@ -186,15 +186,15 @@ public static class ParetoDominance // Compares objective vectors using their co
         for (int i = 0; i < left.Length; i++) // Visit each element of left in index order.
         { // Process the current item selected by the i index.
             if (senses[i] == OptimizationSense.Minimize)
-            {
+            { // Keep the work that requires this condition separate from its alternative.
                 if (left[i] < right[i]) leftBetter = true;
                 else if (right[i] < left[i]) rightBetter = true;
-            }
+            } // Finish the selected case before the common continuation.
             else
             { // Handle the complementary case after the preceding condition failed.
                 if (left[i] > right[i]) leftBetter = true;
                 else if (right[i] > left[i]) rightBetter = true;
-            }
+            } // Finish the alternative path before continuing.
 
             if (leftBetter && rightBetter)
                 return 0;
@@ -202,7 +202,7 @@ public static class ParetoDominance // Compares objective vectors using their co
 
         if (leftBetter == rightBetter) return 0;
         return leftBetter ? -1 : 1;
-    }
+    } // End Compare after resolving its result or failure path.
 } // End the scope of the members that make up ParetoDominance.
 
 internal sealed class MoCandidate
@@ -240,8 +240,8 @@ internal static class MultiobjectiveToolkit
     { // Keep the evaluation state and temporary results scoped to this call.
         double[] objectives = new double[problem.ObjectiveCount]; // Allocate storage for the objective coordinates before filling its entries.
         problem.Evaluate(position, objectives);
-        evaluations++;
-        return new MoCandidate(position, objectives);
+        evaluations++; // Advance the objective-evaluation count after accounting for the current item.
+        return new MoCandidate(position, objectives); // Package this path's result using MoCandidate.
     } // Finish this evaluation path before returning control to the caller.
 
     public static List<MoCandidate> Initialize(
@@ -266,7 +266,7 @@ internal static class MultiobjectiveToolkit
     public static List<List<MoCandidate>> SortFronts(
         IReadOnlyList<MoCandidate> population,
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
-    {
+    { // Prepare the local state needed to produce the result of SortFronts.
         int n = population.Count;
         List<int>[] dominates = new List<int>[n];
         int[] dominatedBy = new int[n];
@@ -284,10 +284,10 @@ internal static class MultiobjectiveToolkit
                     senses); // Interpret each objective coordinate in its own optimization direction.
 
                 if (comparison < 0)
-                {
+                { // Keep the work that requires this condition separate from its alternative.
                     dominates[i].Add(j);
                     dominatedBy[j]++;
-                }
+                } // Finish the selected case before the common continuation.
                 else if (comparison > 0)
                 {
                     dominates[j].Add(i);
@@ -330,12 +330,12 @@ internal static class MultiobjectiveToolkit
         } // Return to the condition before attempting another pass.
 
         return fronts;
-    }
+    } // End SortFronts after resolving its result or failure path.
 
     public static void AssignCrowding(
         IList<MoCandidate> front,
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
-    {
+    { // Limit intermediate state for AssignCrowding to the current operation.
         if (front.Count == 0)
             return;
 
@@ -343,13 +343,13 @@ internal static class MultiobjectiveToolkit
             candidate.Crowding = 0.0;
 
         if (front.Count <= 2)
-        {
+        { // Apply the case selected by the size of the inputs or current state.
             foreach (MoCandidate candidate in front)
                 candidate.Crowding = double.PositiveInfinity;
             return;
-        }
+        } // Finish processing the size-dependent case.
 
-        int objectiveCount = front[0].Objectives.Length;
+        int objectiveCount = front[0].Objectives.Length; // Track the objective count separately from the candidate data.
 
         for (int objective = 0; objective < objectiveCount; objective++)
         { // Process the current item selected by the objective index.
@@ -392,22 +392,22 @@ internal static class MultiobjectiveToolkit
                 ordered[i].Crowding += (next - previous) / span;
             } // Finish the current indexed update before advancing i.
         } // Finish the current indexed update before advancing objective.
-    }
+    } // Return control to the caller after AssignCrowding completes.
 
     public static List<MoCandidate> NsgaEnvironmentalSelection(
         IReadOnlyList<MoCandidate> candidates,
         int size,
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
-    {
+    { // Prepare the local state needed to produce the result of NsgaEnvironmentalSelection.
         List<MoCandidate> selected = new(size);
 
         foreach (List<MoCandidate> front in SortFronts(candidates, senses))
         { // Handle the current front from the input sequence.
             if (selected.Count + front.Count <= size)
-            {
+            { // Apply the case selected by the size of the inputs or current state.
                 selected.AddRange(front);
                 continue;
-            }
+            } // Finish processing the size-dependent case.
 
             selected.AddRange(
                 front.OrderByDescending(candidate => candidate.Crowding)
@@ -418,12 +418,12 @@ internal static class MultiobjectiveToolkit
 
         SortFronts(selected, senses);
         return selected;
-    }
+    } // End NsgaEnvironmentalSelection after resolving its result or failure path.
 
     public static MoCandidate Tournament(
         IReadOnlyList<MoCandidate> population,
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-    {
+    { // Prepare the local state needed to produce the result of Tournament.
         MoCandidate first =
             population[random.NextInt32(population.Count)];
 
@@ -437,7 +437,7 @@ internal static class MultiobjectiveToolkit
             return first.Crowding > second.Crowding ? first : second;
 
         return random.NextDouble() < 0.5 ? first : second;
-    }
+    } // End Tournament after resolving its result or failure path.
 
     public static double[] SbxChild(
         ReadOnlySpan<double> firstParent,
@@ -446,7 +446,7 @@ internal static class MultiobjectiveToolkit
         IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         double crossoverProbability,
         double distributionIndex)
-    {
+    { // Prepare the local state needed to produce the result of SbxChild.
         double[] child = firstParent.ToArray();
 
         if (random.NextDouble() > crossoverProbability)
@@ -483,7 +483,7 @@ internal static class MultiobjectiveToolkit
 
             double alpha =
                 2.0 -
-                Math.Pow(
+                Math.Pow( // Apply the specified exponent to the supplied base.
                     beta,
                     -(distributionIndex + 1.0));
 
@@ -509,7 +509,7 @@ internal static class MultiobjectiveToolkit
 
             alpha =
                 2.0 -
-                Math.Pow(
+                Math.Pow( // Apply the specified exponent to the supplied base.
                     beta,
                     -(distributionIndex + 1.0));
 
@@ -546,7 +546,7 @@ internal static class MultiobjectiveToolkit
         } // Finish the current indexed update before advancing coordinate.
 
         return child;
-    }
+    } // End SbxChild after resolving its result or failure path.
 
     public static void PolynomialMutate(
         Span<double> position,
@@ -554,7 +554,7 @@ internal static class MultiobjectiveToolkit
         IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         double probability,
         double distributionIndex)
-    {
+    { // Limit intermediate state for PolynomialMutate to the current operation.
         ReadOnlySpan<double> lower = space.LowerBounds;
         ReadOnlySpan<double> upper = space.UpperBounds;
 
@@ -590,37 +590,37 @@ internal static class MultiobjectiveToolkit
             double delta;
 
             if (draw <= 0.5)
-            {
+            { // Keep the work that requires this condition separate from its alternative.
                 double xy = 1.0 - delta1;
                 double value =
                     2.0 * draw +
                     (1.0 - 2.0 * draw) *
-                    Math.Pow(
+                    Math.Pow( // Apply the specified exponent to the supplied base.
                         xy,
                         distributionIndex + 1.0);
 
                 delta =
-                    Math.Pow(
+                    Math.Pow( // Apply the specified exponent to the supplied base.
                         value,
                         mutationPower) -
                     1.0;
-            }
+            } // Finish the selected case before the common continuation.
             else
             { // Handle the complementary case after the preceding condition failed.
                 double xy = 1.0 - delta2;
                 double value =
                     2.0 * (1.0 - draw) +
                     2.0 * (draw - 0.5) *
-                    Math.Pow(
+                    Math.Pow( // Apply the specified exponent to the supplied base.
                         xy,
                         distributionIndex + 1.0);
 
                 delta =
                     1.0 -
-                    Math.Pow(
+                    Math.Pow( // Apply the specified exponent to the supplied base.
                         value,
                         mutationPower);
-            }
+            } // Finish the alternative path before continuing.
 
             position[coordinate] =
                 Math.Clamp( // Project the value into the lower and upper limits supplied below.
@@ -629,14 +629,14 @@ internal static class MultiobjectiveToolkit
                     lower[coordinate],
                     upper[coordinate]);
         } // Finish the current indexed update before advancing coordinate.
-    }
+    } // Return control to the caller after PolynomialMutate completes.
 
     public static bool InsertArchive(
         List<MoCandidate> archive,
         MoCandidate candidate,
         int capacity,
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
-    {
+    { // Prepare the local state needed to produce the result of InsertArchive.
         for (int i = archive.Count - 1; i >= 0; i--)
         { // Process the current item selected by the i index.
             int comparison =
@@ -659,10 +659,10 @@ internal static class MultiobjectiveToolkit
         archive.Add(Clone(candidate));
 
         if (archive.Count > capacity)
-        {
+        { // Apply the case selected by the size of the inputs or current state.
             AssignCrowding(archive, senses);
 
-            int removeIndex =
+            int removeIndex = // Record the remove index for later lookup or update.
                 Enumerable.Range(0, archive.Count)
                     .OrderBy(
                         index =>
@@ -670,10 +670,10 @@ internal static class MultiobjectiveToolkit
                     .First();
 
             archive.RemoveAt(removeIndex);
-        }
+        } // Finish processing the size-dependent case.
 
         return true;
-    }
+    } // End InsertArchive after resolving its result or failure path.
 
     public static bool InsertGridArchive(
         List<MoCandidate> archive,
@@ -682,7 +682,7 @@ internal static class MultiobjectiveToolkit
         int divisions,
         IReadOnlyList<OptimizationSense> senses, // Carry one optimization direction per objective coordinate.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-    {
+    { // Prepare the local state needed to produce the result of InsertGridArchive.
         for (int i = archive.Count - 1; i >= 0; i--)
         { // Process the current item selected by the i index.
             int comparison =
@@ -746,7 +746,7 @@ internal static class MultiobjectiveToolkit
         } // Return to the condition before attempting another pass.
 
         return true;
-    }
+    } // End InsertGridArchive after resolving its result or failure path.
 
     public static MoCandidate SelectAdaptiveGridLeader(
         IReadOnlyList<MoCandidate> archive,
@@ -824,8 +824,8 @@ internal static class MultiobjectiveToolkit
     } // Return the selected item or outcome before the caller applies the next update.
 
     public static MoCandidate Clone(MoCandidate source)
-    {
-        return new MoCandidate(
+    { // Prepare the local state needed to produce the result of Clone.
+        return new MoCandidate( // Package this path's result using MoCandidate.
             (double[])source.Position.Clone(),
             (double[])source.Objectives.Clone())
         { // Supply the configuration values before the constructed object is used.
@@ -837,19 +837,19 @@ internal static class MultiobjectiveToolkit
                     ? null
                     : (double[])source.Velocity.Clone()
         };
-    }
+    } // End Clone after resolving its result or failure path.
 
     public static List<MultiobjectivePoint> ResultFront(
         IReadOnlyList<MoCandidate> population,
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
-    {
+    { // Prepare the local state needed to produce the result of ResultFront.
         List<List<MoCandidate>> fronts =
             SortFronts(
                 population, // Pass the parent population to SortFronts.
                 senses); // Pass the directions for the objective coordinates to SortFronts.
 
         if (fronts.Count == 0)
-            return new List<MultiobjectivePoint>();
+            return new List<MultiobjectivePoint>(); // Package this path's result using List<MultiobjectivePoint>.
 
         return fronts[0]
             .Select(
@@ -858,23 +858,23 @@ internal static class MultiobjectiveToolkit
                         candidate.Position,
                         candidate.Objectives))
             .ToList(); // Materialize the sequence for stable indexed access or local changes.
-    }
+    } // End ResultFront after resolving its result or failure path.
 
     public static double Normalize(
         double value,
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
-    {
+    { // Prepare the local state needed to produce the result of Normalize.
         return sense == OptimizationSense.Minimize
             ? value
             : -value;
-    }
+    } // End Normalize after resolving its result or failure path.
 
     public static double Tchebycheff(
         ReadOnlySpan<double> objectives,
         ReadOnlySpan<double> weights,
         ReadOnlySpan<double> ideal,
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
-    {
+    { // Prepare the local state needed to produce the result of Tchebycheff.
         double worst =
             double.NegativeInfinity;
 
@@ -902,21 +902,21 @@ internal static class MultiobjectiveToolkit
         } // Finish the current indexed update before advancing i.
 
         return worst;
-    }
+    } // End Tchebycheff after resolving its result or failure path.
 
     public static int GridDensity(
         IReadOnlyList<MoCandidate> archive,
         MoCandidate candidate,
         int divisions,
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
-    {
+    { // Prepare the local state needed to produce the result of GridDensity.
         GridSnapshot grid =
             BuildGrid(
                 archive, // Pass the donor or solution archive to BuildGrid.
                 divisions,
                 senses); // Pass the directions for the objective coordinates to BuildGrid.
 
-        int candidateIndex = -1;
+        int candidateIndex = -1; // Record the candidate index for later lookup or update.
 
         for (int i = 0; i < archive.Count; i++)
             if (ReferenceEquals(
@@ -933,7 +933,7 @@ internal static class MultiobjectiveToolkit
         return grid.Densities[
             grid.CellIds[
                 candidateIndex]];
-    }
+    } // End GridDensity after resolving its result or failure path.
 
     private sealed class GridSnapshot
     { // Keep the implementation and owned state for GridSnapshot within this type.
@@ -948,9 +948,9 @@ internal static class MultiobjectiveToolkit
         IReadOnlyList<MoCandidate> archive,
         int divisions,
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
-    {
+    { // Prepare the local state needed to produce the result of BuildGrid.
         if (archive.Count == 0)
-            return new GridSnapshot();
+            return new GridSnapshot(); // Package this path's result using GridSnapshot.
 
         int objectives = senses.Count;
         double[] minimum = new double[objectives];
@@ -958,7 +958,7 @@ internal static class MultiobjectiveToolkit
 
         for (int objective = 0; // Index this pass using the objective coordinates as its boundary.
              objective < objectives;
-             objective++)
+             objective++) // Advance the objective value after accounting for the current item.
         { // Process the current item selected by the objective index.
             double min = double.PositiveInfinity;
             double max = double.NegativeInfinity;
@@ -1004,7 +1004,7 @@ internal static class MultiobjectiveToolkit
 
             for (int objective = 0; // Index this pass using the objective coordinates as its boundary.
                  objective < objectives;
-                 objective++)
+                 objective++) // Advance the objective value after accounting for the current item.
             { // Process the current item selected by the objective index.
                 int cell =
                     Cell(
@@ -1033,19 +1033,19 @@ internal static class MultiobjectiveToolkit
                 densities[id] = 1;
         } // Finish the current indexed update before advancing i.
 
-        return new GridSnapshot
+        return new GridSnapshot // Package this path's result using GridSnapshot.
         { // Supply the configuration values before the constructed object is used.
             CellIds = ids,
             Densities = densities
         };
-    }
+    } // End BuildGrid after resolving its result or failure path.
 
     private static int Cell(
         double value,
         double minimum,
         double maximum,
         int divisions)
-    {
+    { // Prepare the local state needed to produce the result of Cell.
         if (maximum <= minimum)
             return 0;
 
@@ -1058,12 +1058,12 @@ internal static class MultiobjectiveToolkit
                 scaled * divisions),
             0,
             divisions - 1);
-    }
+    } // End Cell after resolving its result or failure path.
 
     private static bool SameObjectives(
         ReadOnlySpan<double> first,
         ReadOnlySpan<double> second)
-    {
+    { // Prepare the local state needed to produce the result of SameObjectives.
         if (first.Length != second.Length)
             return false; // Report that the tested input shape does not satisfy this predicate.
 
@@ -1076,5 +1076,5 @@ internal static class MultiobjectiveToolkit
                 return false;
 
         return true;
-    }
+    } // End SameObjectives after resolving its result or failure path.
 } // End the scope of the members that make up MultiobjectiveToolkit.

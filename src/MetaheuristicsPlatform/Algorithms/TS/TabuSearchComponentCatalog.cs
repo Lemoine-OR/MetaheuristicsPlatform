@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.TS;
+namespace MetaheuristicsPlatform.Algorithms.TS; // Keep tabu search policies and trajectory implementations in the same family.
 
 /// <summary>
 /// Canonical runtime catalog for executable Tabu Search memory and control components.
@@ -6,8 +6,8 @@ namespace MetaheuristicsPlatform.Algorithms.TS;
 public static class TabuSearchComponentCatalog
 { // Keep the implementation and owned state for TabuSearchComponentCatalog within this type.
     private static readonly TabuSearchComponentDescriptor[] Entries =
-    [
-        new()
+    [ // Provide the following sequence in the order expected by its consumer.
+        new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = TabuSearchComponentIds.ShortTermExpirationMemory,
             Name = "Expiration-based short-term tabu memory",
@@ -17,7 +17,7 @@ public static class TabuSearchComponentCatalog
             ScientificScope =
                 "Expected O(1) tabu lookup plus ordered expiration for variable tenure."
         },
-        new()
+        new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = TabuSearchComponentIds.AttributeFrequencyMemory,
             Name = "Attribute frequency memory",
@@ -27,7 +27,7 @@ public static class TabuSearchComponentCatalog
             ScientificScope =
                 "Long-term visit counts used by frequency-guided diversification."
         },
-        new()
+        new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = TabuSearchComponentIds.ConfigurationRepetitionHashMemory,
             Name = "Configuration repetition hash memory",
@@ -37,7 +37,7 @@ public static class TabuSearchComponentCatalog
             ScientificScope =
                 "Expected O(1) detection of repeated configuration signatures and cycle lengths."
         },
-        new()
+        new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = TabuSearchComponentIds.FixedTenure,
             Name = "Fixed tabu tenure",
@@ -47,7 +47,7 @@ public static class TabuSearchComponentCatalog
             ScientificScope =
                 "Classical fixed short-term prohibition period."
         },
-        new()
+        new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = TabuSearchComponentIds.UniformRandomTenure,
             Name = "Uniformly varying tabu tenure",
@@ -57,7 +57,7 @@ public static class TabuSearchComponentCatalog
             ScientificScope =
                 "Randomly varying tenure supported by the short-term TS foundation."
         },
-        new()
+        new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = TabuSearchComponentIds.ReactiveTenure,
             Name = "Reactive tabu tenure",
@@ -67,7 +67,7 @@ public static class TabuSearchComponentCatalog
             ScientificScope =
                 "Feedback increases tenure on repetitions and decreases it when repetition evidence disappears."
         },
-        new()
+        new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = TabuSearchComponentIds.BestSoFarAspiration,
             Name = "Best-so-far aspiration",
@@ -77,7 +77,7 @@ public static class TabuSearchComponentCatalog
             ScientificScope =
                 "Releases a tabu move when its candidate objective strictly improves the global best."
         },
-        new()
+        new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = TabuSearchComponentIds.EliteRestartIntensification,
             Name = "Elite restart intensification",
@@ -87,7 +87,7 @@ public static class TabuSearchComponentCatalog
             ScientificScope =
                 "Optional restart from the best-owned solution after configured stagnation."
         },
-        new()
+        new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = TabuSearchComponentIds.FrequencyPenaltyDiversification,
             Name = "Frequency-penalty diversification",
@@ -97,7 +97,7 @@ public static class TabuSearchComponentCatalog
             ScientificScope =
                 "Optional linear selection penalty based on long-term candidate-attribute frequency."
         },
-        new()
+        new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = TabuSearchComponentIds.ReactiveRandomWalkDiversification,
             Name = "Reactive random-walk escape",

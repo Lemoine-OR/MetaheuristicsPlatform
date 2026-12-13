@@ -28,7 +28,7 @@ public sealed class DeDistinctIndexSamplerTests // Group the scenarios that exer
                 out int r5);
 
             int[] values = // Allocate storage for the coordinate values before filling its entries.
-                new[]
+                new[] // Construct the value that holds the coordinate values.
                 { // List the values in the order expected by the receiving operation.
                     r1,
                     r2,

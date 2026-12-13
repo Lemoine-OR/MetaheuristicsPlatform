@@ -31,20 +31,20 @@ public sealed class DelegateNeighborhoodSearchInitialSolutionGenerator<TSolution
 
 /// <summary>Search policy used inside move-based local search.</summary>
 public enum LocalSearchSelectionPolicy // Search policy used inside move-based local search.
-{
+{ // Group the supported values of LocalSearchSelectionPolicy.
     /// <summary>Accept the first strict improving move in enumeration order.</summary>
     FirstImprovement = 0, // Accept the first strict improving move in enumeration order.
 
     /// <summary>Scan the complete neighborhood and accept its best strict improvement.</summary>
     BestImprovement = 1 // Scan the complete neighborhood and accept its best strict improvement.
-}
+} // Close the set of named values used by this enumeration.
 
 /// <summary>
 /// Built-in acceptance rules for iterated local search. The best-so-far solution remains
 /// managed independently by <see cref="OptimizationContext{TSolution}"/>.
 /// </summary>
 public enum NeighborhoodAcceptanceKind
-{
+{ // Group the supported values of NeighborhoodAcceptanceKind.
     /// <summary>Accept a locally improved candidate only when it strictly improves the incumbent.</summary>
     ImprovingOnly = 0, // Accept a locally improved candidate only when it strictly improves the incumbent.
 
@@ -53,7 +53,7 @@ public enum NeighborhoodAcceptanceKind
 
     /// <summary>Accept every non-NaN candidate, allowing deliberate diversification.</summary>
     Always = 2 // Accept every non-NaN candidate, allowing deliberate diversification.
-}
+} // Close the set of named values used by this enumeration.
 
 /// <summary>
 /// Domain-owned perturbation used by iterated local search to leave the current local optimum basin.

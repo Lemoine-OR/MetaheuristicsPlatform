@@ -60,7 +60,7 @@ public sealed class AntColonySystemOptimizer<
         Mechanisms = // Record the operational mechanisms exposed in the descriptor.
             MetaheuristicMechanism.Swarm |
             MetaheuristicMechanism.Constructive |
-            MetaheuristicMechanism.MemoryBased |
+            MetaheuristicMechanism.MemoryBased | // Advertise the algorithm's use of retained search history.
             MetaheuristicMechanism.Adaptive,
         SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
             SearchSpaceKind.Binary | // Include this representation in the descriptor's supported-space mask.
@@ -116,15 +116,15 @@ public sealed class AntColonySystemOptimizer<
         // best-so-far path only.
         var pheromones =
             new AntSystemPheromoneMemory<TPheromoneKey>(
-                parameters.InitialPheromone,
+                parameters.InitialPheromone, // Use the configured initial pheromone for this operation.
                 evaporationRate: 0.0,
                 _pheromoneKeyComparer);
 
         AdvancedAntColonyState state = default;
         context.Start(state); // Publish the initial state before advancing the search.
 
-        TSolution? bestSolution = default;
-        IReadOnlyList<TPheromoneKey>? bestPath = null;
+        TSolution? bestSolution = default; // Keep the best solution available while comparing subsequent candidates.
+        IReadOnlyList<TPheromoneKey>? bestPath = null; // Keep the best path available while comparing subsequent candidates.
         double bestObjective = problem.Sense.WorstValue(); // Compute the best objective recorded so far once for the operations that follow.
         bool hasBest = false;
 
@@ -137,7 +137,7 @@ public sealed class AntColonySystemOptimizer<
 
         for (int iteration = 1; // Index this pass using the configured iteration limit as its boundary.
              iteration <= parameters.MaximumIterations;
-             iteration++)
+             iteration++) // Advance the current iteration index after accounting for the current item.
         { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
@@ -152,13 +152,13 @@ public sealed class AntColonySystemOptimizer<
                         context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
                         pheromones,
                         alpha: 1.0,
-                        beta: parameters.Beta,
-                        maximumConstructionSteps: parameters.MaximumConstructionSteps,
+                        beta: parameters.Beta, // Use the configured beta for this operation.
+                        maximumConstructionSteps: parameters.MaximumConstructionSteps, // Use the configured maximum construction steps for this operation.
                         cancellationToken, // Pass the caller's cancellation signal to Construct.
-                        exploitationProbability: parameters.ExploitationProbability,
+                        exploitationProbability: parameters.ExploitationProbability, // Use the configured exploitation probability for this operation.
                         selectedKeyUpdate:
                             key =>
-                            {
+                            { // Keep the callback's work scoped to the current invocation.
                                 double current = pheromones.Get(key); // Compute the incumbent solution once for the operations that follow.
                                 double updated =
                                     (1.0 - parameters.LocalUpdateRate) * current +
@@ -264,9 +264,9 @@ public sealed class AntColonySystemOptimizer<
                 context.EvaluateStopping(state); // Check the configured stopping policy against the current run snapshot.
 
             if (iterationStop.ShouldStop)
-            {
-                return context.Complete(iterationStop, state);
-            }
+            { // Honor the current stop decision before attempting more search work.
+                return context.Complete(iterationStop, state); // Finalize optimization through the shared context so its accounting is retained.
+            } // Keep the termination handling within the positive stop branch.
         } // Finish the current indexed update before advancing iteration.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.

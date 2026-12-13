@@ -21,9 +21,9 @@ $Root =
     [System.IO.Path]::GetFullPath(
         $Root)
 
-function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) {
+function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) { # Keep the work and temporary values for Get-HistoricalReadmeRequirements local to this helper.
     $docsRoot =
-        Join-Path <# Resolve the path from the specified base and child location. #> `
+        Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
             $RepositoryRoot `
             "docs"
 
@@ -33,7 +33,7 @@ function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) {
                 -LiteralPath $docsRoot `
                 -Filter "Test-*.ps1" `
                 -File |
-            Sort-Object FullName
+            Sort-Object FullName # Make the result order deterministic for display or downstream comparison.
         ) # Finish collecting the inputs for the next operation.
 
     if (@($testScripts).Length -eq 0) { # Check the stated validation precondition.
@@ -96,7 +96,7 @@ function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) {
                                 [System.Management.Automation.Language.ExpandableStringExpressionAst])
                         },
                         $true) |
-                    Sort-Object {
+                    Sort-Object { # Make the result order deterministic for display or downstream comparison.
                         $_.Extent.StartOffset
                     }
                 ) # Finish collecting the inputs for the next operation.
@@ -200,7 +200,7 @@ function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) {
                                     [System.Management.Automation.Language.ExpandableStringExpressionAst])
                             },
                             $true) |
-                        Sort-Object {
+                        Sort-Object { # Make the result order deterministic for display or downstream comparison.
                             $_.Extent.StartOffset
                         }
                     ) # Finish collecting the inputs for the next operation.
@@ -223,11 +223,11 @@ function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) {
     }
 
     $requirements |
-        Sort-Object -Unique
-}
+        Sort-Object -Unique # Make the result order deterministic for display or downstream comparison.
+} # Return control to the caller after Get-HistoricalReadmeRequirements completes.
 
 $builderPath =$builderPath =
-    Join-Path <# Resolve the path from the specified base and child location. #> `
+    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
         $Root `
         "docs\Build-ProfessionalReadme.ps1"
 
@@ -759,7 +759,7 @@ Write-Host (
     @($historicalReadmeRequirements).Length) -ForegroundColor Green
 
 $historicalQualityPath =
-    Join-Path <# Resolve the path from the specified base and child location. #> `
+    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
         $Root `
         "docs\Test-ReadmeQuality.ps1"
 
@@ -773,13 +773,13 @@ $historicalValidatorCandidates =
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         Get-ChildItem `
             -LiteralPath (
-                Join-Path <# Resolve the path from the specified base and child location. #> `
+                Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
                     $Root `
                     "docs"
             ) `
             -Filter "Test-*.ps1" `
             -File |
-        Sort-Object FullName
+        Sort-Object FullName # Make the result order deterministic for display or downstream comparison.
     ) # Finish collecting the inputs for the next operation.
 
 $historicalReadmeValidators = @()

@@ -30,7 +30,7 @@ public sealed class PartiallyMappedGeneticCrossoverMethod<T> :
         T[] secondParent, // Second parent supplied to crossover.
         IOptimizationProblem<T[]> problem, // Problem supplying the objective and any domain-specific constraints.
         IRandomSource random) // Run-owned random source available to the operation.
-    {
+    { // Prepare the local state needed to produce the result of Crossover.
         PermutationGeneticCrossoverUtilities.ValidateParents(
             firstParent,
             secondParent,
@@ -38,11 +38,11 @@ public sealed class PartiallyMappedGeneticCrossoverMethod<T> :
             _comparer);
 
         if (firstParent.Length < 2)
-        {
-            return new(
+        { // Apply the case selected by the size of the inputs or current state.
+            return new( // Package the values below in the result type declared by this method.
                 (T[])firstParent.Clone(),
                 (T[])secondParent.Clone());
-        }
+        } // Finish processing the size-dependent case.
 
         int left =
             random.NextInt32(firstParent.Length - 1);
@@ -122,8 +122,8 @@ public sealed class PartiallyMappedGeneticCrossoverMethod<T> :
             secondChild[index] = secondCandidate;
         } // Finish the current indexed update before advancing index.
 
-        return new(firstChild, secondChild);
-    }
+        return new(firstChild, secondChild); // Package the values below in the result type declared by this method.
+    } // End Crossover after resolving its result or failure path.
 } // End the scope of the members that make up PartiallyMappedGeneticCrossoverMethod.
 
 /// <summary>Order crossover OX1 for permutation arrays.</summary>
@@ -153,7 +153,7 @@ public sealed class OrderGeneticCrossoverMethod<T> :
         T[] secondParent, // Second parent supplied to crossover.
         IOptimizationProblem<T[]> problem, // Problem supplying the objective and any domain-specific constraints.
         IRandomSource random) // Run-owned random source available to the operation.
-    {
+    { // Prepare the local state needed to produce the result of Crossover.
         PermutationGeneticCrossoverUtilities.ValidateParents(
             firstParent,
             secondParent,
@@ -161,11 +161,11 @@ public sealed class OrderGeneticCrossoverMethod<T> :
             _comparer);
 
         if (firstParent.Length < 2)
-        {
-            return new(
+        { // Apply the case selected by the size of the inputs or current state.
+            return new( // Package the values below in the result type declared by this method.
                 (T[])firstParent.Clone(),
                 (T[])secondParent.Clone());
-        }
+        } // Finish processing the size-dependent case.
 
         int left =
             random.NextInt32(firstParent.Length - 1);
@@ -189,8 +189,8 @@ public sealed class OrderGeneticCrossoverMethod<T> :
                 left,
                 right);
 
-        return new(firstChild, secondChild);
-    }
+        return new(firstChild, secondChild); // Package the values below in the result type declared by this method.
+    } // End Crossover after resolving its result or failure path.
 
     private T[] CreateChild(
         T[] segmentParent,

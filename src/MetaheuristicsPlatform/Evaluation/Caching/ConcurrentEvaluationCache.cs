@@ -42,11 +42,11 @@ public sealed class ConcurrentEvaluationCache<TKey, TValue> :
         if (_entries.TryGetValue(
                 key,
                 out Lazy<TValue>? lazy))
-        {
+        { // Use the lookup result only on the path that found a stored value.
             try
             { // Enter the operation covered by the following error handling.
                 value = lazy.Value;
-                return true;
+                return true; // Report that the attempted operation succeeded.
             } // Leave the protected operation before applying its handlers.
             catch
             { // Enter the recovery path for the handled failure.
@@ -56,10 +56,10 @@ public sealed class ConcurrentEvaluationCache<TKey, TValue> :
 
                 throw;
             } // Finish handling the failure before leaving this recovery path.
-        }
+        } // Finish handling the existing entry before leaving the lookup branch.
 
         value = default!;
-        return false;
+        return false; // Report that this attempt could not produce a usable result.
     } // Return the outcome after resolving the method's success and failure paths.
 
     /// <summary>Obtains an outcome through the entry chosen by the concurrent dictionary.</summary>
@@ -78,13 +78,13 @@ public sealed class ConcurrentEvaluationCache<TKey, TValue> :
         if (_entries.TryGetValue(
                 key,
                 out Lazy<TValue>? existing))
-        {
-            return new EvaluationCacheLookup<TValue>(
+        { // Use the lookup result only on the path that found a stored value.
+            return new EvaluationCacheLookup<TValue>( // Package this path's result using EvaluationCacheLookup<TValue>.
                 GetValueOrRemove(
                     key,
                     existing),
                 IsHit: true);
-        }
+        } // Finish handling the existing entry before leaving the lookup branch.
 
         // Competing callers can create wrappers, but each wrapper defers evaluation until its value is requested.
         var created =
@@ -104,7 +104,7 @@ public sealed class ConcurrentEvaluationCache<TKey, TValue> :
                 selected,
                 created);
 
-        return new EvaluationCacheLookup<TValue>(
+        return new EvaluationCacheLookup<TValue>( // Package this path's result using EvaluationCacheLookup<TValue>.
             GetValueOrRemove(
                 key,
                 selected),
@@ -139,7 +139,7 @@ public sealed class ConcurrentEvaluationCache<TKey, TValue> :
     private void RemoveIfCurrent(
         TKey key,
         Lazy<TValue> lazy)
-    {
+    { // Limit intermediate state for RemoveIfCurrent to the current operation.
         if (_entries.TryGetValue(
                 key,
                 out Lazy<TValue>? current) &&
@@ -151,5 +151,5 @@ public sealed class ConcurrentEvaluationCache<TKey, TValue> :
                 key,
                 out _);
         }
-    }
+    } // Return control to the caller after RemoveIfCurrent completes.
 } // End the scope of the members that make up ConcurrentEvaluationCache.

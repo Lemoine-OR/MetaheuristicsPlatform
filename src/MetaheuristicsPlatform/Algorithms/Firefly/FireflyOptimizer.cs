@@ -17,21 +17,21 @@ public sealed class FireflyOptimizer :
 { // Keep the implementation and owned state for FireflyOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
-        new()
+        new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.Firefly,
             Name = "Firefly Algorithm",
             Acronym = "FA",
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
-            Families = MetaheuristicFamily.SwarmIntelligence,
+            Families = MetaheuristicFamily.SwarmIntelligence, // Classify the implementation as a swarm intelligence method.
             Mechanisms = MetaheuristicMechanism.Swarm,
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References = // Associate the descriptor with its existing scientific reference records.
-            [
+            [ // Provide the following sequence in the order expected by its consumer.
                 FireflyReferences.Yang2009,
                 FireflyReferences.Yang2010
-            ]
+            ] // Complete the sequence before passing its elements to the next operation.
         };
 
     /// <summary>Creates the default configuration for this optimizer.</summary>
@@ -98,7 +98,7 @@ public sealed class FireflyOptimizer :
         } // Finish the current indexed update before advancing i.
 
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
-            new OptimizationContext<double[]>(
+            new OptimizationContext<double[]>( // Create shared evaluation, stopping, and progress accounting for continuous vectors.
                 Descriptor,
                 problem, // Pass the problem definition to OptimizationContext<double[]>.
                 solutionCloner, // Pass the solution snapshot policy to OptimizationContext<double[]>.
@@ -108,16 +108,16 @@ public sealed class FireflyOptimizer :
                 cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         FireflyState state =
-            new(
-                Iteration: 0,
+            new( // Construct the value that holds the current algorithm state.
+                Iteration: 0, // Supply the iteration value explicitly at this interface boundary.
                 Phase: FireflyPhase.Initialization,
-                PopulationSize: populationSize,
+                PopulationSize: populationSize, // Initialize the constructed value using the active population size.
                 TotalMoves: 0,
-                IterationMoves: 0,
-                BaseAttractiveness: parameters.BaseAttractiveness,
-                LightAbsorptionCoefficient: parameters.LightAbsorptionCoefficient,
-                RandomizationAmplitude: parameters.RandomizationAmplitude,
-                IterationBestFitness: null);
+                IterationMoves: 0, // Supply the iteration value explicitly at this interface boundary.
+                BaseAttractiveness: parameters.BaseAttractiveness, // Use the configured base attractiveness for this operation.
+                LightAbsorptionCoefficient: parameters.LightAbsorptionCoefficient, // Use the configured light absorption coefficient for this operation.
+                RandomizationAmplitude: parameters.RandomizationAmplitude, // Use the configured randomization amplitude for this operation.
+                IterationBestFitness: null); // Supply the iteration value explicitly at this interface boundary.
 
         context.Start(state); // Publish the initial state before advancing the search.
 
@@ -160,7 +160,7 @@ public sealed class FireflyOptimizer :
 
         for (int iteration = 1; // Index this pass using the configured iteration limit as its boundary.
              iteration <= parameters.MaximumIterations;
-             iteration++)
+             iteration++) // Advance the current iteration index after accounting for the current item.
         { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
@@ -173,15 +173,15 @@ public sealed class FireflyOptimizer :
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                 new FireflyState(
-                    Iteration: iteration - 1,
+                    Iteration: iteration - 1, // Supply the iteration value explicitly at this interface boundary.
                     Phase: FireflyPhase.AttractionMoves,
                     PopulationSize: populationSize, // Capture the active population size in the state snapshot.
                     TotalMoves: totalMoves,
-                    IterationMoves: iterationMoves,
-                    BaseAttractiveness: parameters.BaseAttractiveness,
-                    LightAbsorptionCoefficient: parameters.LightAbsorptionCoefficient,
-                    RandomizationAmplitude: parameters.RandomizationAmplitude,
-                    IterationBestFitness: iterationBest);
+                    IterationMoves: iterationMoves, // Supply the iteration value explicitly at this interface boundary.
+                    BaseAttractiveness: parameters.BaseAttractiveness, // Use the configured base attractiveness for this operation.
+                    LightAbsorptionCoefficient: parameters.LightAbsorptionCoefficient, // Use the configured light absorption coefficient for this operation.
+                    RandomizationAmplitude: parameters.RandomizationAmplitude, // Use the configured randomization amplitude for this operation.
+                    IterationBestFitness: iterationBest); // Supply the iteration value explicitly at this interface boundary.
 
             for (int i = 0; i < populationSize; i++) // Index this pass using the active population size as its boundary.
             { // Process the current item selected by the i index.
@@ -251,11 +251,11 @@ public sealed class FireflyOptimizer :
                     Phase: FireflyPhase.CompletedIteration,
                     PopulationSize: populationSize, // Capture the active population size in the state snapshot.
                     TotalMoves: totalMoves,
-                    IterationMoves: iterationMoves,
-                    BaseAttractiveness: parameters.BaseAttractiveness,
-                    LightAbsorptionCoefficient: parameters.LightAbsorptionCoefficient,
-                    RandomizationAmplitude: parameters.RandomizationAmplitude,
-                    IterationBestFitness: iterationBest);
+                    IterationMoves: iterationMoves, // Supply the iteration value explicitly at this interface boundary.
+                    BaseAttractiveness: parameters.BaseAttractiveness, // Use the configured base attractiveness for this operation.
+                    LightAbsorptionCoefficient: parameters.LightAbsorptionCoefficient, // Use the configured light absorption coefficient for this operation.
+                    RandomizationAmplitude: parameters.RandomizationAmplitude, // Use the configured randomization amplitude for this operation.
+                    IterationBestFitness: iterationBest); // Supply the iteration value explicitly at this interface boundary.
 
             context.CompleteIteration( // Publish the algorithm state at the completed-iteration boundary.
                 iterationBest,
@@ -266,11 +266,11 @@ public sealed class FireflyOptimizer :
                     state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
             if (iterationStop.ShouldStop)
-            {
+            { // Honor the current stop decision before attempting more search work.
                 return context.Complete( // Finalize the run using the stop decision and state supplied below.
                     iterationStop,
                     state); // Supply the algorithm's state snapshot for this lifecycle operation.
-            }
+            } // Keep the termination handling within the positive stop branch.
         } // Finish the current indexed update before advancing iteration.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
@@ -286,7 +286,7 @@ public sealed class FireflyOptimizer :
         FireflyParameters parameters,
         IBoundedContinuousSearchSpace searchSpace, // Use the bounds and dimension from the supplied continuous representation.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-    {
+    { // Limit intermediate state for MoveTowardBrighterFirefly to the current operation.
         double distanceSquared =
             SquaredDistance(
                 current, // Use the incumbent solution as an input to the comparison.
@@ -342,12 +342,12 @@ public sealed class FireflyOptimizer :
 
         searchSpace.Clamp(
             current.AsSpan());
-    }
+    } // Return control to the caller after MoveTowardBrighterFirefly completes.
 
     private static double SquaredDistance(
         ReadOnlySpan<double> left,
         ReadOnlySpan<double> right)
-    {
+    { // Prepare the local state needed to produce the result of SquaredDistance.
         double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
         for (int i = 0; i < left.Length; i++) // Visit each element of left in index order.
@@ -362,12 +362,12 @@ public sealed class FireflyOptimizer :
         } // Finish the current indexed update before advancing i.
 
         return sum; // Return the running sum to the caller.
-    }
+    } // End SquaredDistance after resolving its result or failure path.
 
     private static double? FindBestObjective(
         ReadOnlySpan<double> objectiveValues,
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
-    {
+    { // Prepare the local state needed to produce the result of FindBestObjective.
         double? best = null; // Start without the best solution retained so far; populate it only when the operation finds a suitable value.
 
         for (int i = 0; i < objectiveValues.Length; i++) // Visit each element of objectiveValues in index order.
@@ -380,7 +380,7 @@ public sealed class FireflyOptimizer :
         } // Finish the current indexed update before advancing i.
 
         return best; // Return the best solution retained so far to the caller.
-    }
+    } // End FindBestObjective after resolving its result or failure path.
 
     private static double? UpdateBest(
         OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
@@ -400,11 +400,11 @@ public sealed class FireflyOptimizer :
 
     private static void RequireFiniteObjective(
         double objective)
-    {
+    { // Limit intermediate state for RequireFiniteObjective to the current operation.
         if (!double.IsFinite(objective))
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Firefly Algorithm requires finite objective values.");
         } // Keep the validation failure inside the guard condition.
-    }
+    } // Return control to the caller after RequireFiniteObjective completes.
 } // End the scope of the members that make up FireflyOptimizer.

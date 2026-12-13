@@ -37,8 +37,8 @@ public ConstrainedOptimizationResult Optimize(IContinuousConstrainedOptimization
     ConstrainedCandidate best=ConstraintToolkit.BestByDeb(population,problem.Sense);return new ConstrainedOptimizationResult(ConstraintToolkit.ToPoint(best),evaluations,parameters.MaximumGenerations,seed); // Compute the best solution retained so far once for the operations that follow.
 } // End the run after its result or stopping path has been resolved.
 private static int DominanceCompare(ConstrainedCandidate left, ConstrainedCandidate right, OptimizationSense sense)
-{
+{ // Prepare the local state needed to produce the result of DominanceCompare.
     double lf=ConstraintToolkit.ObjectiveKey(left.Objective,sense), rf=ConstraintToolkit.ObjectiveKey(right.Objective,sense); double lv=left.Constraints.TotalViolation, rv=right.Constraints.TotalViolation;
     bool l=lf<=rf&&lv<=rv, r=rf<=lf&&rv<=lv; if(l&&!r)return -1;if(r&&!l)return 1;return 0;
-}
+} // End DominanceCompare after resolving its result or failure path.
 } // End the scope of the members that make up DominanceTournamentGaOptimizer.

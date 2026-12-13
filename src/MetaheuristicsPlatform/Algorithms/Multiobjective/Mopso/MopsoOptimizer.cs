@@ -16,7 +16,7 @@ public sealed class MopsoOptimizer : IMultiobjectiveOptimizer<MopsoParameters>
         Name = "Multiobjective Particle Swarm Optimizer",
         Acronym = "MOPSO",
         SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
-        Families = MetaheuristicFamily.SwarmIntelligence,
+        Families = MetaheuristicFamily.SwarmIntelligence, // Classify the implementation as a swarm intelligence method.
         Mechanisms = MetaheuristicMechanism.Adaptive,
         SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
         IsStochastic = true, // Indicate that the algorithm consumes a random stream.
@@ -76,7 +76,7 @@ public sealed class MopsoOptimizer : IMultiobjectiveOptimizer<MopsoParameters>
                     archive, evaluated, parameters.ArchiveSize, parameters.GridDivisions, problem.ObjectiveSenses, random); // Pass the donor or solution archive to InsertGridArchive.
             } // Finish the current indexed update before advancing i.
         } // Finish the current indexed update before advancing iteration.
-        return new MultiobjectiveOptimizationResult(
+        return new MultiobjectiveOptimizationResult( // Package this path's result using MultiobjectiveOptimizationResult.
             MultiobjectiveToolkit.ResultFront(archive, problem.ObjectiveSenses),
             evaluations, parameters.MaximumIterations, seed); // Pass the objective-evaluation count to MultiobjectiveOptimizationResult.
     } // End the run after its result or stopping path has been resolved.
@@ -87,7 +87,7 @@ public sealed class MopsoOptimizer : IMultiobjectiveOptimizer<MopsoParameters>
         int iteration,
         int maximumIterations,
         double mutationRate)
-    {
+    { // Limit intermediate state for Mutate to the current operation.
         double progress = iteration / (double)maximumIterations;
         double probability = Math.Pow(Math.Max(0.0, 1.0 - progress), 5.0 / mutationRate);
         if (random.NextDouble() > probability) return;
@@ -98,26 +98,26 @@ public sealed class MopsoOptimizer : IMultiobjectiveOptimizer<MopsoParameters>
         double left = Math.Max(lower[coordinate], position[coordinate] - radius);
         double right = Math.Min(upper[coordinate], position[coordinate] + radius);
         position[coordinate] = left + (right - left) * random.NextDouble();
-    }
+    } // Return control to the caller after Mutate completes.
     private static void ReflectBounds(
         double[] position,
         double[] velocity,
         IBoundedContinuousSearchSpace space)
-    {
+    { // Limit intermediate state for ReflectBounds to the current operation.
         ReadOnlySpan<double> lower = space.LowerBounds;
         ReadOnlySpan<double> upper = space.UpperBounds;
         for (int coordinate = 0; coordinate < position.Length; coordinate++) // Visit each element of position in index order.
         { // Process the current item selected by the coordinate index.
             if (position[coordinate] < lower[coordinate])
-            {
+            { // Keep the work that requires this condition separate from its alternative.
                 position[coordinate] = lower[coordinate];
                 velocity[coordinate] = -velocity[coordinate]; // Write the indexed entry from the particle velocity data into its indexed slot.
-            }
+            } // Finish the selected case before the common continuation.
             else if (position[coordinate] > upper[coordinate])
             {
                 position[coordinate] = upper[coordinate];
                 velocity[coordinate] = -velocity[coordinate]; // Write the indexed entry from the particle velocity data into its indexed slot.
             }
         } // Finish the current indexed update before advancing coordinate.
-    }
+    } // Return control to the caller after ReflectBounds completes.
 } // End the scope of the members that make up MopsoOptimizer.

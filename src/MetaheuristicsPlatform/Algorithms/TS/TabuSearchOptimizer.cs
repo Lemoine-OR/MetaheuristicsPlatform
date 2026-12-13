@@ -1,11 +1,11 @@
 using MetaheuristicsPlatform.Callbacks; // Use the shared hooks for recording optimization progress.
 using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
-using MetaheuristicsPlatform.Neighborhoods;
+using MetaheuristicsPlatform.Neighborhoods; // Use the shared neighborhood definition and candidate enumeration contracts.
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 using MetaheuristicsPlatform.Trajectory.Moves; // Use the platform contracts for proposing, evaluating, and applying moves.
 
-namespace MetaheuristicsPlatform.Algorithms.TS;
+namespace MetaheuristicsPlatform.Algorithms.TS; // Keep tabu search policies and trajectory implementations in the same family.
 
 /// <summary>
 /// Generic high-performance short-term-memory Tabu Search optimizer.
@@ -75,7 +75,7 @@ public sealed class TabuSearchOptimizer<
 
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
-        new()
+        new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = "tabu-search-glover",
             Name = "Tabu Search",
@@ -216,7 +216,7 @@ public sealed class TabuSearchOptimizer<
             TMove selectedMove = default!;
             TAttribute selectedAttributeToForbid = default!;
             double selectedObjective = problem.Sense.WorstValue();
-            long selectedEvaluationIndex = 0;
+            long selectedEvaluationIndex = 0; // Record the selected evaluation index for later lookup or update.
             int applicableThisIteration = 0;
             int admissibleThisIteration = 0;
 
@@ -265,20 +265,20 @@ public sealed class TabuSearchOptimizer<
                     problem, // Supply the problem definition to the evaluation operation.
                     ref solution, // Supply the solution representation to the evaluation operation.
                     currentObjective, // Supply the incumbent objective to the evaluation operation.
-                    in move,
+                    in move, // Pass the existing move by read-only reference without copying its representation.
                     out bool usedDelta);
 
                 if (usedDelta)
-                {
+                { // Keep the work that requires this condition separate from its alternative.
                     deltaEvaluations++;
-                }
+                } // Finish the selected case before the common continuation.
                 else
                 { // Handle the complementary case after the preceding condition failed.
                     fullEvaluations++;
-                }
+                } // Finish the alternative path before continuing.
 
-                candidateEvaluations++;
-                long evaluationIndex =
+                candidateEvaluations++; // Advance the number of candidate objective calls after accounting for the current item.
+                long evaluationIndex = // Record the evaluation index for later lookup or update.
                     context.RegisterExternalProbeEvaluation(candidateObjective);
 
                 state = CreateState( // Update the current algorithm state for the current search step.
@@ -365,7 +365,7 @@ public sealed class TabuSearchOptimizer<
                     ? "The enumerated neighborhood contained no applicable move."
                     : "Every applicable move was tabu and no aspiration criterion released a candidate.";
 
-                return context.Complete(StoppingDecision.Stop(code, message), state);
+                return context.Complete(StoppingDecision.Stop(code, message), state); // Finalize optimization through the shared context so its accounting is retained.
             }
 
             if (admissibleThisIteration <= 0)
@@ -391,7 +391,7 @@ public sealed class TabuSearchOptimizer<
             else
             { // Handle the complementary case after the preceding condition failed.
                 equalMoves++;
-            }
+            } // Finish the alternative path before continuing.
 
             if (context.WouldImprove(currentObjective))
             {
@@ -460,7 +460,7 @@ public sealed class TabuSearchOptimizer<
             _deltaEvaluator.TryEvaluateCandidateObjective(
                 in solution, // Pass the solution representation to TryEvaluateCandidateObjective.
                 currentObjective, // Pass the incumbent objective to TryEvaluateCandidateObjective.
-                in move,
+                in move, // Pass the existing move by read-only reference without copying its representation.
                 out double candidateObjective))
         {
             usedDelta = true;
@@ -498,11 +498,11 @@ public sealed class TabuSearchOptimizer<
         int activeTabuAttributes,
         int lastTabuTenure) =>
         new(
-            currentObjective,
-            bestObjective,
+            currentObjective, // Initialize the constructed value using the incumbent objective.
+            bestObjective, // Initialize the constructed value using the best objective recorded so far.
             movesExamined,
             applicableMoves,
-            candidateEvaluations,
+            candidateEvaluations, // Initialize the constructed value using the number of candidate objective calls.
             deltaEvaluations,
             fullEvaluations,
             tabuRejections,

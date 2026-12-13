@@ -22,7 +22,7 @@ public sealed class EvaluationExecutorTests // Group the scenarios that exercise
                     EvaluationExecutionMode.Sequential
             }, // Keep the completed fixture settings together as one input.
             (start, end) =>
-            {
+            { // Keep the callback's work scoped to the current invocation.
                 for (int i = start; i < end; i++)
                 { // Process the current item selected by the i index.
                     visits[i]++;
@@ -55,7 +55,7 @@ public sealed class EvaluationExecutorTests // Group the scenarios that exercise
                 MaxDegreeOfParallelism = 4
             }, // Keep the completed fixture settings together as one input.
             (start, end) =>
-            {
+            { // Keep the callback's work scoped to the current invocation.
                 for (int i = start; i < end; i++)
                 { // Process the current item selected by the i index.
                     Interlocked.Increment(

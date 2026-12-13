@@ -55,11 +55,11 @@ public sealed class VariableNeighborhoodDescentProcedure<TSolution> :
         OptimizationContext<TSolution> context,
         ISolutionCloner<TSolution> solutionCloner,
         CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
-    {
+    { // Prepare the local state needed to produce the result of Improve.
         ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
         ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
 
-        int neighborhoodIndex = 0;
+        int neighborhoodIndex = 0; // Record the neighborhood index for later lookup or update.
         int restarts = 0;
         long acceptedMoves = 0; // Initialize the accepted-move count before accumulating contributions.
 
@@ -81,13 +81,13 @@ public sealed class VariableNeighborhoodDescentProcedure<TSolution> :
             acceptedMoves += result.AcceptedMoves; // Accumulate this contribution in the accepted-move count.
 
             if (result.StoppingDecision.ShouldStop)
-            {
-                return new LocalSearchProcedureResult(
+            { // Honor the current stop decision before attempting more search work.
+                return new LocalSearchProcedureResult( // Return the local-search outcome and its accounting through the common result contract.
                     currentFitness, // Pass the current fitness to LocalSearchProcedureResult.
                     acceptedMoves, // Pass the accepted-move count to LocalSearchProcedureResult.
                     localOptimum: false,
                     result.StoppingDecision);
-            }
+            } // Keep the termination handling within the positive stop branch.
 
             if (context.Problem.Sense.IsBetter(currentFitness, beforeFitness))
             { // Enter the replacement path only for a better objective under the configured sense.
@@ -95,7 +95,7 @@ public sealed class VariableNeighborhoodDescentProcedure<TSolution> :
 
                 if (restarts >= _maximumNeighborhoodRestarts)
                 {
-                    return new LocalSearchProcedureResult(
+                    return new LocalSearchProcedureResult( // Return the local-search outcome and its accounting through the common result contract.
                         currentFitness, // Pass the current fitness to LocalSearchProcedureResult.
                         acceptedMoves, // Pass the accepted-move count to LocalSearchProcedureResult.
                         localOptimum: false,
@@ -106,8 +106,8 @@ public sealed class VariableNeighborhoodDescentProcedure<TSolution> :
             } // Keep the improvement update within the successful comparison branch.
             else
             { // Handle the complementary case after the preceding condition failed.
-                neighborhoodIndex++;
-            }
+                neighborhoodIndex++; // Advance the neighborhood index before processing the next candidate.
+            } // Finish the alternative path before continuing.
 
             var state = new VariableNeighborhoodDescentState(
                 NeighborhoodIndex:
@@ -119,7 +119,7 @@ public sealed class VariableNeighborhoodDescentProcedure<TSolution> :
             StoppingDecision stop = context.EvaluateStopping(state); // Check whether the current evaluation counters or state require termination.
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
             { // Take the requested termination path before starting another search step.
-                return new LocalSearchProcedureResult(
+                return new LocalSearchProcedureResult( // Return the local-search outcome and its accounting through the common result contract.
                     currentFitness, // Pass the current fitness to LocalSearchProcedureResult.
                     acceptedMoves, // Pass the accepted-move count to LocalSearchProcedureResult.
                     localOptimum: false,
@@ -127,12 +127,12 @@ public sealed class VariableNeighborhoodDescentProcedure<TSolution> :
             } // Keep the early return scoped to a positive stop decision.
         } // Return to the condition before attempting another pass.
 
-        return new LocalSearchProcedureResult(
+        return new LocalSearchProcedureResult( // Return the local-search outcome and its accounting through the common result contract.
             currentFitness, // Pass the current fitness to LocalSearchProcedureResult.
             acceptedMoves, // Pass the accepted-move count to LocalSearchProcedureResult.
             localOptimum: true,
             StoppingDecision.Continue("VariableNeighborhoodLocalOptimum"));
-    }
+    } // End Improve after resolving its result or failure path.
 } // End the scope of the members that make up VariableNeighborhoodDescentProcedure.
 
 /// <summary>Observable state exposed while Variable Neighborhood Descent is running.</summary>

@@ -89,7 +89,7 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
                 tournamentSize: 2);
 
         var population = // Allocate storage for the parent population before filling its entries.
-            new[]
+            new[] // Construct the value that holds the parent population.
             { // List the values in the order expected by the receiving operation.
                 new GeneticPopulationMember<int>(0, 10.0),
                 new GeneticPopulationMember<int>(1, 5.0)
@@ -112,7 +112,7 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
                 tournamentSize: 2);
 
         var population = // Allocate storage for the parent population before filling its entries.
-            new[]
+            new[] // Construct the value that holds the parent population.
             { // List the values in the order expected by the receiving operation.
                 new GeneticPopulationMember<int>(0, 10.0),
                 new GeneticPopulationMember<int>(1, 5.0)
@@ -399,7 +399,7 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
 
     private static OptimizationResult<int> RunSeeded(
         ulong seed)
-    {
+    { // Prepare the local state needed to produce the result of RunSeeded.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
             new GenerationalGeneticAlgorithmOptimizer<int>(
                 new RandomInitializer(),
@@ -424,7 +424,7 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
                 Seed = seed // Fix the random stream for repeatable execution of this fixture.
             }, // Keep the completed fixture settings together as one input.
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
-    }
+    } // End RunSeeded after resolving its result or failure path.
 
     private static GenerationalGeneticAlgorithmOptimizer<int> CreateIntOptimizer(
         IGeneticPopulationInitializer<int>? initializer = null) =>
@@ -515,13 +515,13 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
             int secondParent,
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-        {
+        { // Prepare the local state needed to produce the result of Crossover.
             Calls++;
 
-            return new GeneticOffspringPair<int>(
+            return new GeneticOffspringPair<int>( // Package this path's result using GeneticOffspringPair<int>.
                 firstParent,
                 secondParent);
-        }
+        } // End Crossover after resolving its result or failure path.
     } // End the fixture scope for CountingCrossover.
 
     private sealed class AveragingCrossover :
@@ -532,14 +532,14 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
             int secondParent,
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-        {
+        { // Prepare the local state needed to produce the result of Crossover.
             int midpoint =
                 (firstParent + secondParent) / 2;
 
-            return new GeneticOffspringPair<int>(
+            return new GeneticOffspringPair<int>( // Package this path's result using GeneticOffspringPair<int>.
                 midpoint,
                 firstParent + secondParent - midpoint);
-        }
+        } // End Crossover after resolving its result or failure path.
     } // End the fixture scope for AveragingCrossover.
 
     private sealed class ThrowingCrossover :
@@ -579,11 +579,11 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
             int solution,
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-        {
+        { // Prepare the local state needed to produce the result of Mutate.
             Calls++;
 
             return _mutation(solution);
-        }
+        } // End Mutate after resolving its result or failure path.
     } // End the fixture scope for CountingMutation.
 
     private sealed class RandomStepMutation :
@@ -654,17 +654,17 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
             int[] secondParent,
             IOptimizationProblem<int[]> problem,
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-        {
+        { // Prepare the local state needed to produce the result of Crossover.
             FirstObservedParents ??=
-            [
+            [ // Provide the following sequence in the order expected by its consumer.
                 firstParent[0],
                 secondParent[0]
             ];
 
-            return new GeneticOffspringPair<int[]>(
+            return new GeneticOffspringPair<int[]>( // Package this path's result using GeneticOffspringPair<int[]>.
                 firstParent,
                 secondParent);
-        }
+        } // End Crossover after resolving its result or failure path.
     } // End the fixture scope for RecordingArrayCrossover.
 
     private sealed class NoOpArrayMutation :
@@ -710,7 +710,7 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
 
         public int NextInt32(
             int exclusiveMax)
-        {
+        { // Prepare the local state needed to produce the result of NextInt32.
             if (exclusiveMax <= 0)
                 throw new ArgumentOutOfRangeException(nameof(exclusiveMax));
 
@@ -720,18 +720,18 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
             _index++;
 
             return Math.Abs(raw % exclusiveMax);
-        }
+        } // End NextInt32 after resolving its result or failure path.
 
         public int NextInt32(
             int inclusiveMin,
             int exclusiveMax)
-        {
+        { // Prepare the local state needed to produce the result of NextInt32.
             if (exclusiveMax <= inclusiveMin)
                 throw new ArgumentOutOfRangeException(nameof(exclusiveMax));
 
             return inclusiveMin +
                 NextInt32(exclusiveMax - inclusiveMin);
-        }
+        } // End NextInt32 after resolving its result or failure path.
 
         public void Fill(
             Span<byte> buffer) =>

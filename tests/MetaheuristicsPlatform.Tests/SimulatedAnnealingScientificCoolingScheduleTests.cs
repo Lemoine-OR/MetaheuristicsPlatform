@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Algorithms.SA; // Bring the algorithm family under evaluation into scope.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
-using MetaheuristicsPlatform.Neighborhoods;
+using MetaheuristicsPlatform.Neighborhoods; // Use the shared neighborhood definition and candidate enumeration contracts.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 using MetaheuristicsPlatform.Trajectory.Moves; // Use the platform contracts for proposing, evaluating, and applying moves.
@@ -399,7 +399,7 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
             }; // Keep the completed fixture settings together as one input.
 
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
-            parameters.Validate);
+            parameters.Validate); // Use the configured validate for this operation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -479,7 +479,7 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
                     ? new AddMove(-1)
                     : new AddMove(+1);
 
-            return true;
+            return true; // Report that the attempted operation succeeded.
         } // Return the outcome after resolving the method's success and failure paths.
     } // End the fixture scope for TowardZeroNeighborhood.
 
@@ -508,11 +508,11 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
             ref IntSolution solution,
             in AddMove move,
             in int undo)
-        {
+        { // Limit intermediate state for Undo to the current operation.
             solution = // Update the solution representation for the current search step.
                 new IntSolution(
                     undo);
-        }
+        } // Return control to the caller after Undo completes.
     } // End the fixture scope for AddMoveOperator.
 
     private sealed class QuadraticDeltaEvaluator :
@@ -534,7 +534,7 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
                 (double)value *
                 value;
 
-            return true;
+            return true; // Report that the attempted operation succeeded.
         } // Return the outcome after resolving the method's success and failure paths.
     } // End the fixture scope for QuadraticDeltaEvaluator.
 
@@ -551,7 +551,7 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
         public double GetNextTemperature(
             in SimulatedAnnealingCoolingContext context)
         { // Resolve the requested value from the available inputs and state.
-            CallCount++;
+            CallCount++; // Advance the call count before processing the next candidate.
             LastContext = context;
 
             return

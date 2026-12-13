@@ -142,7 +142,7 @@ public sealed class ShadeOptimizerTests // Group the scenarios that exercise thi
         ulong seed,
         DeExecutionMode variationMode,
         EvaluationExecutionMode evaluationMode)
-    {
+    { // Prepare the local state needed to produce the result of Run.
         return new ShadeOptimizer() // Include creation of the concrete search object in the measured invocation.
             .Optimize( // Measure or verify the production search with the configured fixture.
                 CreateSphereProblem(),
@@ -171,7 +171,7 @@ public sealed class ShadeOptimizerTests // Group the scenarios that exercise thi
                 }, // Keep the completed fixture settings together as one input.
                 cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                     TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
-    }
+    } // End Run after resolving its result or failure path.
 
     private static double ComputeInitialBest(
         ContinuousOptimizationProblem problem,
@@ -188,12 +188,12 @@ public sealed class ShadeOptimizerTests // Group the scenarios that exercise thi
             new double[ // Allocate the array that will hold the candidate solution.
                 problem.SearchSpace.Dimension];
 
-        double best =
+        double best = // Keep the best available while comparing subsequent candidates.
             double.PositiveInfinity;
 
         for (int target = 0; // Index this pass using the active population size as its boundary.
              target < populationSize;
-             target++)
+             target++) // Advance the target candidate index after accounting for the current item.
         { // Process the current item selected by the target index.
             problem.SearchSpace.Sample(
                 streams.Get(target),
@@ -221,7 +221,7 @@ public sealed class ShadeOptimizerTests // Group the scenarios that exercise thi
                 5.12), // Apply the same upper endpoint to every decision coordinate.
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
             static position =>
-            {
+            { // Keep the callback's work scoped to the current invocation.
                 double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
                 for (int i = 0;

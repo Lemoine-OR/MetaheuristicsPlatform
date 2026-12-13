@@ -15,7 +15,7 @@ public static class DeRangeExecutor // Dispatches independent differential-evolu
         DeExecutionOptions options, // The execution options that govern range dispatch.
         DeRangeAction action, // The operation to invoke for each index in the range.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
-    {
+    { // Limit intermediate state for ForTargets to the current operation.
         if (populationSize <= 0) // Handle the case where the active population size has no positive value.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
@@ -63,7 +63,7 @@ public static class DeRangeExecutor // Dispatches independent differential-evolu
                     requestedRanges - 1) /
                 requestedRanges);
 
-        int rangeCount =
+        int rangeCount = // Track the range count separately from the candidate data.
             (populationSize +
                 rangeSize - 1) /
             rangeSize;
@@ -82,7 +82,7 @@ public static class DeRangeExecutor // Dispatches independent differential-evolu
             rangeCount,
             parallelOptions,
             rangeIndex =>
-            {
+            { // Keep the callback's work scoped to the current invocation.
                 int start =
                     rangeIndex *
                     rangeSize;
@@ -94,5 +94,5 @@ public static class DeRangeExecutor // Dispatches independent differential-evolu
 
                 action(start, end);
             });
-    }
+    } // Return control to the caller after ForTargets completes.
 } // End the scope of the members that make up DeRangeExecutor.

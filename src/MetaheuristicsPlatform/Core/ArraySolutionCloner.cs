@@ -8,8 +8,8 @@ public sealed class ArraySolutionCloner<T> : ISolutionCloner<T[]>
 { // Keep the implementation and owned state for ArraySolutionCloner within this type.
     /// <inheritdoc />
     public T[] Clone(T[] solution)
-    {
+    { // Prepare the local state needed to produce the result of Clone.
         ArgumentNullException.ThrowIfNull(solution);
         return (T[])solution.Clone();
-    }
+    } // End Clone after resolving its result or failure path.
 } // End the scope of the members that make up ArraySolutionCloner.

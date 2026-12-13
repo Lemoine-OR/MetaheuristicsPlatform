@@ -50,7 +50,7 @@ public class AntSystemBenchmarks // Keep the benchmark operation with the reusab
         private int _index;
 
         public bool MoveNext(out int component)
-        {
+        { // Prepare the local state needed to produce the result of MoveNext.
             _index++;
 
             if (_index <= 4)
@@ -61,7 +61,7 @@ public class AntSystemBenchmarks // Keep the benchmark operation with the reusab
 
             component = default;
             return false;
-        }
+        } // End MoveNext after resolving its result or failure path.
     } // End the fixture scope for CandidateEnumerator.
 
     private sealed class ConstructionModel :

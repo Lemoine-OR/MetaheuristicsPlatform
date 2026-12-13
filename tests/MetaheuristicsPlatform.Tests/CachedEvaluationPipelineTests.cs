@@ -20,7 +20,7 @@ public sealed class CachedEvaluationPipelineTests // Group the scenarios that ex
                         new MutableSolution(candidate)),
                 new DelegateSolutionEvaluator<MutableSolution>(
                     (solution, _) =>
-                    {
+                    { // Keep the callback's work scoped to the current invocation.
                         Interlocked.Increment(
                             ref evaluations); // Pass the objective-evaluation count to Increment.
 
@@ -33,7 +33,7 @@ public sealed class CachedEvaluationPipelineTests // Group the scenarios that ex
                 improver:
                     new DelegateSolutionImprover<MutableSolution>(
                         static (solution, _) =>
-                        {
+                        { // Keep the callback's work scoped to the current invocation.
                             solution.Value /= 2;
                             return true;
                         }),
@@ -96,7 +96,7 @@ public sealed class CachedEvaluationPipelineTests // Group the scenarios that ex
                         new MutableSolution(candidate)),
                 new DelegateSolutionEvaluator<MutableSolution>(
                     (solution, _) =>
-                    {
+                    { // Keep the callback's work scoped to the current invocation.
                         Interlocked.Increment(
                             ref evaluations); // Pass the objective-evaluation count to Increment.
 
@@ -109,7 +109,7 @@ public sealed class CachedEvaluationPipelineTests // Group the scenarios that ex
                 improver:
                     new DelegateSolutionImprover<MutableSolution>(
                         static (solution, _) =>
-                        {
+                        { // Keep the callback's work scoped to the current invocation.
                             solution.Value -= 3;
                             return true;
                         }),
@@ -121,7 +121,7 @@ public sealed class CachedEvaluationPipelineTests // Group the scenarios that ex
                             MutableSolution solution,
                             ref int candidate,
                             CancellationToken _) => // Receive the cancellation signal owned by the caller.
-                        {
+                        { // Keep the callback's work scoped to the current invocation.
                             candidate = // Update the candidate solution for the current search step.
                                 solution.Value;
                         }));
@@ -240,7 +240,7 @@ public sealed class CachedEvaluationPipelineTests // Group the scenarios that ex
                             MutableSolution solution,
                             ref int candidate,
                             CancellationToken _) => // Receive the cancellation signal owned by the caller.
-                        {
+                        { // Keep the callback's work scoped to the current invocation.
                             candidate = // Update the candidate solution for the current search step.
                                 solution.Value;
                         }));

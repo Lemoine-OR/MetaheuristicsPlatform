@@ -15,15 +15,15 @@ public static class OptimizationSenseExtensions
     /// <returns>True when the candidate strictly improves on the incumbent, or replaces an incumbent that is NaN.</returns>
     /// <exception cref="ArgumentOutOfRangeException">Both objectives are comparable and the sense is unsupported.</exception>
     public static bool IsBetter(this OptimizationSense sense, double candidate, double incumbent)
-    {
+    { // Prepare the local state needed to produce the result of IsBetter.
         if (double.IsNaN(candidate))
         {
-            return false;
+            return false; // Report that the tested condition fails on this path.
         }
 
         if (double.IsNaN(incumbent))
         {
-            return true;
+            return true; // Report that the tested condition holds on this path.
         }
 
         return sense switch
@@ -32,7 +32,7 @@ public static class OptimizationSenseExtensions
             OptimizationSense.Maximize => candidate > incumbent,
             _ => throw new ArgumentOutOfRangeException(nameof(sense), sense, "Unsupported optimization sense.") // Use this fallback for modes that have no more specific branch.
         };
-    }
+    } // End IsBetter after resolving its result or failure path.
 
     /// <summary>
     /// Returns whether a target objective value has been reached.
@@ -43,10 +43,10 @@ public static class OptimizationSenseExtensions
     /// <returns>True when a non-NaN best objective equals or exceeds the target in the improving direction.</returns>
     /// <exception cref="ArgumentOutOfRangeException">Neither value is NaN and the sense is unsupported.</exception>
     public static bool IsTargetReached(this OptimizationSense sense, double bestFitness, double targetFitness) // Returns whether a target objective value has been reached.
-    {
+    { // Prepare the local state needed to produce the result of IsTargetReached.
         if (double.IsNaN(bestFitness) || double.IsNaN(targetFitness))
         {
-            return false;
+            return false; // Report that the tested condition fails on this path.
         }
 
         return sense switch
@@ -55,7 +55,7 @@ public static class OptimizationSenseExtensions
             OptimizationSense.Maximize => bestFitness >= targetFitness,
             _ => throw new ArgumentOutOfRangeException(nameof(sense), sense, "Unsupported optimization sense.") // Use this fallback for modes that have no more specific branch.
         };
-    }
+    } // End IsTargetReached after resolving its result or failure path.
 
     /// <summary>
     /// Gets the worst possible initial best value for the specified sense.

@@ -15,13 +15,13 @@ public sealed class FullyInformedParticleSwarmOptimizer :
 { // Keep the implementation and owned state for FullyInformedParticleSwarmOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
-        new()
+        new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.FullyInformedParticleSwarm,
             Name = "Fully Informed Particle Swarm",
             Acronym = "FIPS",
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
-            Families = MetaheuristicFamily.SwarmIntelligence,
+            Families = MetaheuristicFamily.SwarmIntelligence, // Classify the implementation as a swarm intelligence method.
             Mechanisms = MetaheuristicMechanism.Swarm,
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
@@ -98,8 +98,8 @@ public sealed class FullyInformedParticleSwarmOptimizer :
         } // Finish the current indexed update before advancing particle.
 
         var dynamics = new ClercKennedyConstrictionDynamics(
-            parameters.TotalAccelerationCoefficient,
-            parameters.Kappa);
+            parameters.TotalAccelerationCoefficient, // Use the configured total acceleration coefficient for this operation.
+            parameters.Kappa); // Use the configured kappa for this operation.
 
         for (int iteration = 1; iteration <= parameters.MaximumIterations; iteration++) // Index this pass using the configured iteration limit as its boundary.
         { // Process the current item selected by the iteration index.
@@ -110,10 +110,10 @@ public sealed class FullyInformedParticleSwarmOptimizer :
 
             double coefficientPerInformer =
                 FullyInformedPsoKernel.CoefficientPerInformer(
-                    parameters.TotalAccelerationCoefficient,
+                    parameters.TotalAccelerationCoefficient, // Use the configured total acceleration coefficient for this operation.
                     n);
 
-            int bestIndex = BestIndex(personalBestFitness, problem.Sense);
+            int bestIndex = BestIndex(personalBestFitness, problem.Sense); // Keep the best index available while comparing subsequent candidates.
             state = new FullyInformedPsoState( // Update the current algorithm state for the current search step.
                 iteration - 1, n, personalBestFitness[bestIndex]);
 
@@ -176,16 +176,16 @@ public sealed class FullyInformedParticleSwarmOptimizer :
     } // Finish construction before returning the requested component or value.
 
     private static int BestIndex(ReadOnlySpan<double> values, OptimizationSense sense)
-    {
+    { // Prepare the local state needed to produce the result of BestIndex.
         int best = 0; // Initialize the best solution retained so far before accumulating contributions.
         for (int i = 1; i < values.Length; i++)
             if (sense.IsBetter(values[i], values[best])) best = i;
         return best; // Return the best solution retained so far to the caller.
-    }
+    } // End BestIndex after resolving its result or failure path.
 
     private static void RequireFinite(double value)
-    {
+    { // Limit intermediate state for RequireFinite to the current operation.
         if (!double.IsFinite(value)) // Guard against NaN or infinite values before subsequent numerical work.
             throw new InvalidOperationException("FIPS requires finite objective values.");
-    }
+    } // Return control to the caller after RequireFinite completes.
 } // End the scope of the members that make up FullyInformedParticleSwarmOptimizer.

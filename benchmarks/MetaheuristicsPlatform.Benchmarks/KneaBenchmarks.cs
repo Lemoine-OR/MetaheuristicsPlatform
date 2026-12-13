@@ -10,9 +10,9 @@ namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate
 public class KneaBenchmarks // Keep the benchmark operation with the reusable inputs that define its workload.
 { // Keep scenario setup and checks for KneaBenchmarks together.
     private readonly ContinuousMultiobjectiveOptimizationProblem _problem = // Share one fixed multiobjective problem across benchmark invocations.
-        new(
+        new( // Construct the value that holds the problem definition.
             BoundedContinuousSearchSpace.Uniform(6, 0.0, 1.0), // Use six decision coordinates in the unit interval.
-            new[]
+            new[] // Construct the value that holds the problem definition.
             { // List the values in the order expected by the receiving operation.
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
                 OptimizationSense.Minimize // Treat lower objective values as preferable.

@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate
 public class ImprovedHarmonySearchDifferentialMutationBenchmarks // Keep the benchmark operation with the reusable inputs that define its workload.
 { // Keep scenario setup and checks for ImprovedHarmonySearchDifferentialMutationBenchmarks together.
     private readonly ContinuousOptimizationProblem _problem = // Reuse one bounded continuous problem across benchmark invocations.
-        new(
+        new( // Construct the value that holds the problem definition.
             BoundedContinuousSearchSpace.Uniform(10, -5.0, 5.0), // Use a ten-dimensional continuous cube centered on the origin.
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
             Sphere); // Use the sum-of-squares objective with its known minimum at the origin.

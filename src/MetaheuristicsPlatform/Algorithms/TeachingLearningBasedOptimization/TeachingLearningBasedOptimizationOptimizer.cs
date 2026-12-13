@@ -14,7 +14,7 @@ public sealed class TeachingLearningBasedOptimizationOptimizer :
 { // Keep the implementation and owned state for TeachingLearningBasedOptimizationOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
-        new()
+        new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.TeachingLearningBasedOptimization,
             Name = "Teaching-Learning-Based Optimization",
@@ -93,7 +93,7 @@ public sealed class TeachingLearningBasedOptimizationOptimizer :
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             ComputeMean(learners, mean);
-            int teacherIndex = BestIndex(objectives, problem.Sense);
+            int teacherIndex = BestIndex(objectives, problem.Sense); // Record the teacher index for later lookup or update.
             Array.Copy(learners[teacherIndex], teacher, dimension);
 
             state = new TeachingLearningBasedOptimizationState( // Update the current algorithm state for the current search step.
@@ -166,7 +166,7 @@ public sealed class TeachingLearningBasedOptimizationOptimizer :
             context.CompleteIteration(best, state);
             StoppingDecision iterationStop = context.EvaluateStopping(state);
             if (iterationStop.ShouldStop)
-                return context.Complete(iterationStop, state);
+                return context.Complete(iterationStop, state); // Finalize optimization through the shared context so its accounting is retained.
         } // Finish the current indexed update before advancing iteration.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
@@ -193,21 +193,21 @@ public sealed class TeachingLearningBasedOptimizationOptimizer :
     } // Complete the calculation before returning to the surrounding algorithm.
 
     private static int BestIndex(ReadOnlySpan<double> values, OptimizationSense sense)
-    {
+    { // Prepare the local state needed to produce the result of BestIndex.
         int best = 0; // Initialize the best solution retained so far before accumulating contributions.
         for (int i = 1; i < values.Length; i++)
             if (sense.IsBetter(values[i], values[best])) best = i;
         return best; // Return the best solution retained so far to the caller.
-    }
+    } // End BestIndex after resolving its result or failure path.
 
     private static double BestObjective(ReadOnlySpan<double> values, OptimizationSense sense)
-    {
+    { // Prepare the local state needed to produce the result of BestObjective.
         return values[BestIndex(values, sense)]; // Return the indexed entry from the coordinate values to the caller.
-    }
+    } // End BestObjective after resolving its result or failure path.
 
     private static void RequireFinite(double value)
-    {
+    { // Limit intermediate state for RequireFinite to the current operation.
         if (!double.IsFinite(value)) // Guard against NaN or infinite values before subsequent numerical work.
             throw new InvalidOperationException("TLBO requires finite objective values.");
-    }
+    } // Return control to the caller after RequireFinite completes.
 } // End the scope of the members that make up TeachingLearningBasedOptimizationOptimizer.

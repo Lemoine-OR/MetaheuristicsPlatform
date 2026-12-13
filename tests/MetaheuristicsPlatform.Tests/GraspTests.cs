@@ -214,7 +214,7 @@ public sealed class GraspTests // Group the scenarios that exercise this feature
         } // Complete ThreeCandidateEnumerator construction after its initialization steps.
 
         public bool MoveNext(out int candidate)
-        {
+        { // Prepare the local state needed to produce the result of MoveNext.
             _index++;
 
             if (_index <= 3)
@@ -225,17 +225,17 @@ public sealed class GraspTests // Group the scenarios that exercise this feature
 
             candidate = default;
             return false;
-        }
+        } // End MoveNext after resolving its result or failure path.
     } // End the fixture scope for ThreeCandidateEnumerator.
 
     private readonly struct EmptyCandidateEnumerator :
         IGraspCandidateEnumerator<int>
     { // Keep scenario setup and checks for EmptyCandidateEnumerator together.
         public bool MoveNext(out int candidate)
-        {
+        { // Prepare the local state needed to produce the result of MoveNext.
             candidate = default;
             return false;
-        }
+        } // End MoveNext after resolving its result or failure path.
     } // End the fixture scope for EmptyCandidateEnumerator.
 
     private sealed class OneStepConstructionModel :
@@ -301,10 +301,10 @@ public sealed class GraspTests // Group the scenarios that exercise this feature
             in int solution, // Read the integer fixture state without replacing it.
             in int candidate,
             IOptimizationProblem<int> problem) // Receive the objective and direction contract for the integer fixture.
-        {
+        { // Prepare the local state needed to produce the result of EvaluateGreedyScore.
             ScoreCalls++;
             return Math.Abs(5 - (solution + candidate));
-        }
+        } // End EvaluateGreedyScore after resolving its result or failure path.
 
         public void ApplyCandidate(
             ref int solution, // Permit the fixture operation to update the integer solution in place.
@@ -409,16 +409,16 @@ public sealed class GraspTests // Group the scenarios that exercise this feature
             OptimizationContext<int> context,
             ISolutionCloner<int> solutionCloner,
             CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
-        {
+        { // Prepare the local state needed to produce the result of Improve.
             solution = 10;
             double fitness = context.Evaluate(solution); // Compute the fitness data once for the operations that follow.
 
-            return new LocalSearchProcedureResult(
+            return new LocalSearchProcedureResult( // Return the local-search outcome and its accounting through the common result contract.
                 fitness, // Pass the fitness data to LocalSearchProcedureResult.
                 acceptedMoves: 1,
                 localOptimum: true, // Supply the fixture's local-optimum flag to the returned procedure result.
                 StoppingDecision.Continue("TargetLocalSearch"));
-        }
+        } // End Improve after resolving its result or failure path.
     } // End the fixture scope for TargetLocalSearchProcedure.
 
     private sealed class NeverStoppingCriterion : IStoppingCriterion // Provide a fixture policy that leaves termination to the other configured limits.

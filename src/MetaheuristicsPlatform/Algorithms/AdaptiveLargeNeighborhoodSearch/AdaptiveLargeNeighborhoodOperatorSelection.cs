@@ -104,7 +104,7 @@ public sealed class IndependentSegmentedRouletteOperatorSelectionStrategy :
         if (repairOperatorCount <= 0)
             throw new ArgumentOutOfRangeException(nameof(repairOperatorCount));
 
-        return new Session(
+        return new Session( // Package this path's result using Session.
             destroyOperatorCount,
             repairOperatorCount,
             parameters); // Pass the method-specific settings to Session.
@@ -132,12 +132,12 @@ public sealed class IndependentSegmentedRouletteOperatorSelectionStrategy :
             _destroyWeights =
                 CreateUniform(
                     destroyOperatorCount,
-                    parameters.InitialOperatorWeight);
+                    parameters.InitialOperatorWeight); // Use the configured initial operator weight for this operation.
 
             _repairWeights =
                 CreateUniform(
                     repairOperatorCount,
-                    parameters.InitialOperatorWeight);
+                    parameters.InitialOperatorWeight); // Use the configured initial operator weight for this operation.
 
             _destroyScores =
                 new double[destroyOperatorCount];
@@ -166,17 +166,17 @@ public sealed class IndependentSegmentedRouletteOperatorSelectionStrategy :
             if (iteration <= 0) // Handle the case where the current iteration index has no positive value.
                 throw new ArgumentOutOfRangeException(nameof(iteration));
 
-            int destroyIndex =
+            int destroyIndex = // Record the destroy index for later lookup or update.
                 AdaptiveLargeNeighborhoodAdaptation.SelectIndex(
                     _destroyWeights,
                     random); // Continue sampling from the stream supplied by the caller.
 
-            int repairIndex =
+            int repairIndex = // Record the repair index for later lookup or update.
                 AdaptiveLargeNeighborhoodAdaptation.SelectIndex(
                     _repairWeights,
                     random); // Continue sampling from the stream supplied by the caller.
 
-            return new AdaptiveLargeNeighborhoodOperatorSelection(
+            return new AdaptiveLargeNeighborhoodOperatorSelection( // Package this path's result using AdaptiveLargeNeighborhoodOperatorSelection.
                 destroyIndex,
                 repairIndex,
                 _destroyWeights[destroyIndex],
@@ -186,7 +186,7 @@ public sealed class IndependentSegmentedRouletteOperatorSelectionStrategy :
         public void RecordOutcome(
             in AdaptiveLargeNeighborhoodOperatorSelection selection,
             double reward)
-        {
+        { // Limit intermediate state for RecordOutcome to the current operation.
             if (!double.IsFinite(reward) || reward < 0.0)
                 throw new ArgumentOutOfRangeException(nameof(reward));
 
@@ -198,7 +198,7 @@ public sealed class IndependentSegmentedRouletteOperatorSelectionStrategy :
 
             _destroyUsage[selection.DestroyIndex]++;
             _repairUsage[selection.RepairIndex]++;
-        }
+        } // Return control to the caller after RecordOutcome completes.
 
         public void CompleteIteration(
             int iteration)
@@ -221,7 +221,7 @@ public sealed class IndependentSegmentedRouletteOperatorSelectionStrategy :
                 _repairUsage,
                 _parameters.ReactionFactor);
 
-            SegmentUpdateCount++;
+            SegmentUpdateCount++; // Advance the segment update count before processing the next candidate.
         } // Finish publication of this operation's outcome.
 
         public AdaptiveLargeNeighborhoodOperatorSelection GetCurrentSelectionMetrics(
@@ -231,7 +231,7 @@ public sealed class IndependentSegmentedRouletteOperatorSelectionStrategy :
             if (iteration <= 0) // Handle the case where the current iteration index has no positive value.
                 throw new ArgumentOutOfRangeException(nameof(iteration));
 
-            return new AdaptiveLargeNeighborhoodOperatorSelection(
+            return new AdaptiveLargeNeighborhoodOperatorSelection( // Package this path's result using AdaptiveLargeNeighborhoodOperatorSelection.
                 selection.DestroyIndex,
                 selection.RepairIndex,
                 _destroyWeights[selection.DestroyIndex],

@@ -112,7 +112,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
 $markdownFiles =
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         Get-ChildItem `
-            -LiteralPath (Join-Path $Root "docs\pages") <# Resolve the path from the specified base and child location. #> `
+            -LiteralPath (Join-Path $Root "docs\pages") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
             -Recurse `
             -File `
             -Filter "*.md"
@@ -154,6 +154,6 @@ foreach ($file in $markdownFiles) { # Process the current file before advancing 
     } # Continue only if this validation guard passes.
 } # Complete the work for the current file before moving to the next item.
 
-Write-Host <# Emit the validation or build status after its checks complete. #> `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> `
     "Doxygen quality validation passed: compatibility filter wired, strict diagnostics enabled, Markdown math normalized." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

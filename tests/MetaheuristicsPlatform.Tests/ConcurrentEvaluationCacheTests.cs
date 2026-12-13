@@ -21,7 +21,7 @@ public sealed class ConcurrentEvaluationCacheTests // Group the scenarios that e
                                 cache.GetOrAdd(
                                     7,
                                     _ =>
-                                    {
+                                    { // Keep the callback's work scoped to the current invocation.
                                         Interlocked.Increment(
                                             ref factoryCalls);
 
@@ -89,7 +89,7 @@ public sealed class ConcurrentEvaluationCacheTests // Group the scenarios that e
             () => cache.GetOrAdd( // Defer the invalid call until the assertion can observe its exception.
                 1,
                 _ =>
-                {
+                { // Keep the callback's work scoped to the current invocation.
                     cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
                     return 0;
                 }));

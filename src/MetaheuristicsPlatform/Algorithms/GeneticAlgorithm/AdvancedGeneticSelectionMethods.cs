@@ -114,7 +114,7 @@ public sealed class LinearRankingGeneticParentSelectionMethod<TSolution> :
                  (weights.Length - 1));
         } // Finish the current indexed update before advancing rank.
 
-        int rankedIndex =
+        int rankedIndex = // Record the ranked index for later lookup or update.
             GeneticSelectionUtilities.SampleWeights(
                 weights, // Use the configured weight data when determining the next selection.
                 random); // Continue sampling from the stream supplied by the caller.
@@ -172,7 +172,7 @@ public sealed class ExponentialRankingGeneticParentSelectionMethod<TSolution> :
                 Math.Exp(-Decay * rank);
         } // Finish the current indexed update before advancing rank.
 
-        int rankedIndex =
+        int rankedIndex = // Record the ranked index for later lookup or update.
             GeneticSelectionUtilities.SampleWeights(
                 weights, // Use the configured weight data when determining the next selection.
                 random); // Continue sampling from the stream supplied by the caller.
@@ -260,7 +260,7 @@ internal static class GeneticSelectionUtilities
     public static int[] RankBestFirst<TSolution>(
         IReadOnlyList<GeneticPopulationMember<TSolution>> population,
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
-    {
+    { // Prepare the local state needed to produce the result of RankBestFirst.
         int[] indices = // Compute the selected indices once for the operations that follow.
             Enumerable // Compute the selected indices using the operation and inputs below.
                 .Range(0, population.Count)
@@ -269,7 +269,7 @@ internal static class GeneticSelectionUtilities
         Array.Sort(
             indices, // Pass the selected indices to Sort.
             (left, right) =>
-            {
+            { // Keep the callback's work scoped to the current invocation.
                 double leftObjective =
                     population[left].Objective;
                 double rightObjective =
@@ -285,7 +285,7 @@ internal static class GeneticSelectionUtilities
             });
 
         return indices; // Return the selected indices to the caller.
-    }
+    } // End RankBestFirst after resolving its result or failure path.
 
     public static int SampleWeights(
         IReadOnlyList<double> weights,

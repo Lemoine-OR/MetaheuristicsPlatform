@@ -40,8 +40,8 @@ public sealed class ReversibleTrajectoryStepExecutorTests // Group the scenarios
                 ref solution, // Pass the solution representation to Execute.
                 currentObjective: 10.0,
                 bestObjective: 10.0,
-                in move,
-                iteration: 1,
+                in move, // Pass the existing move by read-only reference without copying its representation.
+                iteration: 1, // Supply the iteration value explicitly at this interface boundary.
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
                 random, // Pass the caller's random stream to Execute.
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
@@ -103,8 +103,8 @@ public sealed class ReversibleTrajectoryStepExecutorTests // Group the scenarios
                 ref solution, // Pass the solution representation to Execute.
                 currentObjective: 10.0,
                 bestObjective: 10.0,
-                in move,
-                iteration: 1,
+                in move, // Pass the existing move by read-only reference without copying its representation.
+                iteration: 1, // Supply the iteration value explicitly at this interface boundary.
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
                 random, // Pass the caller's random stream to Execute.
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
@@ -156,8 +156,8 @@ public sealed class ReversibleTrajectoryStepExecutorTests // Group the scenarios
                 ref solution, // Pass the solution representation to Execute.
                 currentObjective: 10.0,
                 bestObjective: 10.0,
-                in move,
-                iteration: 1,
+                in move, // Pass the existing move by read-only reference without copying its representation.
+                iteration: 1, // Supply the iteration value explicitly at this interface boundary.
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
                 random, // Pass the caller's random stream to Execute.
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
@@ -220,8 +220,8 @@ public sealed class ReversibleTrajectoryStepExecutorTests // Group the scenarios
                     ref solution, // Pass the solution representation to Execute.
                     currentObjective: 10.0,
                     bestObjective: 10.0,
-                    in move,
-                    iteration: 1,
+                    in move, // Pass the existing move by read-only reference without copying its representation.
+                    iteration: 1, // Supply the iteration value explicitly at this interface boundary.
                     OptimizationSense.Minimize, // Treat lower objective values as preferable.
                     random, // Pass the caller's random stream to Execute.
                     TestContext.Current.CancellationToken)); // Pass the caller's cancellation signal to Execute.
@@ -265,7 +265,7 @@ public sealed class ReversibleTrajectoryStepExecutorTests // Group the scenarios
             ref IntSolution solution,
             in AddMove move)
         { // Apply the proposed operation to the supplied candidate or state.
-            ApplyCount++;
+            ApplyCount++; // Advance the apply count before processing the next candidate.
 
             solution = // Update the solution representation for the current search step.
                 new IntSolution(
@@ -277,13 +277,13 @@ public sealed class ReversibleTrajectoryStepExecutorTests // Group the scenarios
             ref IntSolution solution,
             in AddMove move,
             in int undo)
-        {
-            UndoCount++;
+        { // Limit intermediate state for Undo to the current operation.
+            UndoCount++; // Advance the undo count before processing the next candidate.
 
             solution = // Update the solution representation for the current search step.
                 new IntSolution(
                     undo);
-        }
+        } // Return control to the caller after Undo completes.
     } // End the fixture scope for CountingAddMoveOperator.
 
     private sealed class AddMoveDeltaEvaluator :
@@ -301,7 +301,7 @@ public sealed class ReversibleTrajectoryStepExecutorTests // Group the scenarios
                 currentObjective + // Include the incumbent objective as an additive contribution.
                 move.Delta;
 
-            return true;
+            return true; // Report that the attempted operation succeeded.
         } // Return the outcome after resolving the method's success and failure paths.
     } // End the fixture scope for AddMoveDeltaEvaluator.
 } // End the fixture scope for ReversibleTrajectoryStepExecutorTests.

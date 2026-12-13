@@ -83,7 +83,7 @@ public sealed class BoundedSimulatedBinaryGeneticCrossoverMethod :
         double[] secondParent, // Second parent supplied to crossover.
         IOptimizationProblem<double[]> problem, // Problem supplying the objective and any domain-specific constraints.
         IRandomSource random) // Run-owned random source available to the operation.
-    {
+    { // Prepare the local state needed to produce the result of Crossover.
         ArgumentNullException.ThrowIfNull(firstParent);
         ArgumentNullException.ThrowIfNull(secondParent);
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
@@ -166,19 +166,19 @@ public sealed class BoundedSimulatedBinaryGeneticCrossoverMethod :
             childHigh = Math.Clamp(childHigh, lower, upper);
 
             if (random.NextDouble() < 0.5)
-            {
+            { // Keep the work that requires this condition separate from its alternative.
                 firstChild[index] = childHigh;
                 secondChild[index] = childLow;
-            }
+            } // Finish the selected case before the common continuation.
             else
             { // Handle the complementary case after the preceding condition failed.
                 firstChild[index] = childLow;
                 secondChild[index] = childHigh;
-            }
+            } // Finish the alternative path before continuing.
         } // Finish the current indexed update before advancing index.
 
-        return new(firstChild, secondChild);
-    }
+        return new(firstChild, secondChild); // Package the values below in the result type declared by this method.
+    } // End Crossover after resolving its result or failure path.
 
     private void ValidateInsideBounds(
         IReadOnlyList<double> values)

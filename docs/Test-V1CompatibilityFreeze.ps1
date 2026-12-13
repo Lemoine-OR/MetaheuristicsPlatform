@@ -22,7 +22,7 @@ $Root =
         $Root)
 
 # CANONICAL-TEXT-SHA256-CONTRACT
-function Get-CanonicalTextSha256FromText([string]$Text) {
+function Get-CanonicalTextSha256FromText([string]$Text) { # Keep the work and temporary values for Get-CanonicalTextSha256FromText local to this helper.
     $canonical =
         $Text.Replace(
             "`r`n",
@@ -44,14 +44,14 @@ function Get-CanonicalTextSha256FromText([string]$Text) {
     $sha256 =
         [System.Security.Cryptography.SHA256]::Create()
 
-    try {
+    try { # Keep this operation under the cleanup that follows.
         $hashBytes =
             $sha256.ComputeHash(
                 $bytes)
     }
     finally {
         $sha256.Dispose()
-    }
+    } # Finish cleanup before control returns to the caller.
 
     return (
         [System.BitConverter]::ToString(
@@ -60,9 +60,9 @@ function Get-CanonicalTextSha256FromText([string]$Text) {
             "-",
             ""
         ).ToLowerInvariant())
-}
+} # Return control to the caller after Get-CanonicalTextSha256FromText completes.
 
-function Get-CanonicalTextSha256([string]$Path) {
+function Get-CanonicalTextSha256([string]$Path) { # Keep the work and temporary values for Get-CanonicalTextSha256 local to this helper.
     $text =
         [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
             $Path,
@@ -70,7 +70,7 @@ function Get-CanonicalTextSha256([string]$Path) {
 
     return Get-CanonicalTextSha256FromText `
         -Text $text
-}
+} # Return control to the caller after Get-CanonicalTextSha256 completes.
 
 $canonicalLfProbe =
     "alpha`nbeta`n"
@@ -99,7 +99,7 @@ if ($canonicalLfHash -ne $canonicalCrlfHash -or
     throw "Canonical text SHA-256 contract failed across LF/CRLF/CR." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
-function Read-Json([string]$Path) {
+function Read-Json([string]$Path) { # Keep the work and temporary values for Read-Json local to this helper.
     if (-not (Test-Path -LiteralPath $Path -PathType Leaf)) { # Check that the required path exists before accessing it.
         throw "Required v1 freeze file is missing: '$Path'." # Report the missing path as a validation failure.
     } # Continue only after the required path has been found.
@@ -110,25 +110,25 @@ function Read-Json([string]$Path) {
             [System.Text.Encoding]::UTF8) |
         ConvertFrom-Json # Decode the serialized input into objects for field-based access.
     )
-}
+} # Return control to the caller after Read-Json completes.
 
 $manifestPath =
-    Join-Path <# Resolve the path from the specified base and child location. #> `
+    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
         $Root `
         "docs\v1-compatibility-freeze-manifest.json"
 
 $catalogBaselinePath =
-    Join-Path <# Resolve the path from the specified base and child location. #> `
+    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
         $Root `
         "docs\v1-scientific-catalog-baseline.json"
 
 $apiBaselinePath =
-    Join-Path <# Resolve the path from the specified base and child location. #> `
+    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
         $Root `
         "docs\v1-public-api-baseline.json"
 
 $currentCatalogPath =
-    Join-Path <# Resolve the path from the specified base and child location. #> `
+    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
         $Root `
         "docs\algorithm-catalog.json"
 

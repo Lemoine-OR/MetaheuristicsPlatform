@@ -12,7 +12,7 @@ public sealed class CrowdingDeOptimizerTests // Group the scenarios that exercis
     public void Optimize_ReturnsDistinctOptima_AndFactoryCreatesCanonicalType()
     { // Set up the input and exercise the contract under test.
         ContinuousMultimodalOptimizationProblem problem =
-            new(
+            new( // Construct the value that holds the problem definition.
                 BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                     2, // Size this bounded fixture to the required number of coordinates.
                     -1.0, // Apply the same lower endpoint to every decision coordinate.
@@ -55,7 +55,7 @@ public sealed class CrowdingDeOptimizerTests // Group the scenarios that exercis
     private static double MultimodalDistance(
         IReadOnlyList<double> first,
         IReadOnlyList<double> second)
-    {
+    { // Prepare the local state needed to produce the result of MultimodalDistance.
         double sum = 0.0; // Start the coordinate sum from its additive identity.
 
         for (int i = 0; i < first.Count; i++)
@@ -65,5 +65,5 @@ public sealed class CrowdingDeOptimizerTests // Group the scenarios that exercis
         } // Finish the current indexed update before advancing i.
 
         return Math.Sqrt(sum);
-    }
+    } // End MultimodalDistance after resolving its result or failure path.
 } // End the fixture scope for CrowdingDeOptimizerTests.

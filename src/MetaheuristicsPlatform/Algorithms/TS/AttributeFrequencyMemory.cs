@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.TS;
+namespace MetaheuristicsPlatform.Algorithms.TS; // Keep tabu search policies and trajectory implementations in the same family.
 
 /// <summary>
 /// Long-term frequency memory for domain-defined tabu attributes.
@@ -46,11 +46,11 @@ public sealed class AttributeFrequencyMemory<TAttribute>
     /// <param name="attribute">The attribute tracked by the tabu memory.</param>
     /// <returns>The updated count for the recorded attribute.</returns>
     public long Record(in TAttribute attribute) // Increments the occurrence count of a tabu attribute.
-    {
+    { // Prepare the local state needed to produce the result of Record.
         long next = checked(GetFrequency(in attribute) + 1L);
         _frequency[attribute] = next;
         return next;
-    }
+    } // End Record after resolving its result or failure path.
 
     /// <summary>Discards the stored observations and resets the memory.</summary>
     public void Clear() => _frequency.Clear(); // Discards the stored observations and resets the memory.

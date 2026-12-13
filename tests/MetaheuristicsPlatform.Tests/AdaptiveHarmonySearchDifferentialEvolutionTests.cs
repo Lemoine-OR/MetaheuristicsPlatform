@@ -24,7 +24,7 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionTests // Group the
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new AdaptiveHarmonySearchDifferentialEvolutionOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
-                CreateSphere(4),
+                CreateSphere(4), // Use the sphere objective over four decision coordinates.
                 CreateShortParameters(),
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
@@ -103,7 +103,7 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionTests // Group the
 
     private static OptimizationResult<double[]> RunDeterministic() => // Run the fixed-input scenario used to verify reproducibility.
         new AdaptiveHarmonySearchDifferentialEvolutionOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
-            CreateSphere(5),
+            CreateSphere(5), // Use the sphere objective over five decision coordinates.
             CreateShortParameters(),
             new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
             new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
@@ -123,18 +123,18 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionTests // Group the
         OptimizationSense sense) => // Interpret objective comparisons using the caller's direction.
         new(
             BoundedContinuousSearchSpace.Uniform(4, -5.0, 5.0),
-            sense,
+            sense, // Initialize the constructed value using the objective direction.
             static x => x[0]);
 
     private static double Sphere(ReadOnlySpan<double> x) // Provide the sum-of-squares objective used by the bounded-vector fixture.
-    {
+    { // Prepare the local state needed to produce the result of Sphere.
         double sum = 0.0; // Start the coordinate sum from its additive identity.
         for (int i = 0; i < x.Length; i++) // Visit each element of x in index order.
         { // Process the current item selected by the i index.
             sum += x[i] * x[i]; // Accumulate this contribution in the running sum.
         } // Finish the current indexed update before advancing i.
         return sum; // Return the contributions accumulated over the input coordinates.
-    }
+    } // End Sphere after resolving its result or failure path.
 
     private sealed class NeverStoppingCriterion : IStoppingCriterion // Provide a fixture policy that leaves termination to the other configured limits.
     { // Keep scenario setup and checks for NeverStoppingCriterion together.

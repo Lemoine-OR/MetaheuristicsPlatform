@@ -33,7 +33,7 @@ public class PsoOptimizerBenchmarks // Keep the benchmark operation with the reu
                     5.12), // Apply the same upper endpoint to every decision coordinate.
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
                 static position =>
-                {
+                { // Keep the callback's work scoped to the current invocation.
                     double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
                     for (int i = 0;
@@ -63,7 +63,7 @@ public class PsoOptimizerBenchmarks // Keep the benchmark operation with the reu
 
     private OptimizationResult<double[]> Run(
         PsoExecutionMode mode)
-    {
+    { // Prepare the local state needed to produce the result of Run.
         var parameters = // Collect the settings used to define this fixture's search behavior.
             new PsoParameters
             { // Supply the configuration values before the constructed object is used.
@@ -97,5 +97,5 @@ public class PsoOptimizerBenchmarks // Keep the benchmark operation with the reu
                     MetaheuristicsPlatform.Callbacks
                         .OptimizationCallbackEvents.None
             });
-    }
+    } // End Run after resolving its result or failure path.
 } // End the fixture scope for PsoOptimizerBenchmarks.

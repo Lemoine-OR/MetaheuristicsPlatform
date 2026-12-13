@@ -13,18 +13,18 @@ public sealed class LocallyInformedPsoOptimizer :
 { // Keep the implementation and owned state for LocallyInformedPsoOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
-        new()
+        new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.LocallyInformedPso,
             Name = "Distance-Based Locally Informed Particle Swarm",
             Acronym = "LIPS",
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
-            Families = MetaheuristicFamily.SwarmIntelligence,
+            Families = MetaheuristicFamily.SwarmIntelligence, // Classify the implementation as a swarm intelligence method.
             Mechanisms = MetaheuristicMechanism.Swarm | MetaheuristicMechanism.Adaptive,
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References = // Associate the descriptor with its existing scientific reference records.
-                new[]
+                new[] // Build the sequence from the typed elements supplied below.
                 { // List the values in the order expected by the receiving operation.
                     LocallyInformedPsoOptimizerReferences.Primary
                 } // Keep the array entries together as one ordered input.
@@ -55,7 +55,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
     List<MultimodalCandidate> swarm =
         MultimodalToolkit.Initialize(
             problem, // Provide the objective and representation used to prepare the algorithm state.
-            parameters.SwarmSize,
+            parameters.SwarmSize, // Use the configured swarm size for this operation.
             random, // Use the caller's random stream when building the requested state or component.
             ref evaluations); // Use the objective-evaluation count when building the requested state or component.
 
@@ -67,7 +67,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
 
     for (int iteration = 0; // Index this pass using the configured iteration limit as its boundary.
          iteration < parameters.MaximumIterations;
-         iteration++)
+         iteration++) // Advance the current iteration index after accounting for the current item.
     { // Process the current item selected by the iteration index.
         cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
@@ -106,7 +106,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                 problem.Evaluate(
                     swarm[i].Position);
 
-            evaluations++;
+            evaluations++; // Advance the objective-evaluation count after accounting for the current item.
 
             if (MultimodalToolkit.Better(
                     swarm[i].Objective,
@@ -135,12 +135,12 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
     double resultRadius =
         parameters.NicheRadius;
 
-    return new MultimodalOptimizationResult(
+    return new MultimodalOptimizationResult( // Package this path's result using MultimodalOptimizationResult.
         MultimodalToolkit.ExtractDistinctOptima(
             archive, // Pass the donor or solution archive to ExtractDistinctOptima.
             problem.Sense, // Carry the problem's minimize or maximize direction into this operation.
             resultRadius,
-            parameters.MaximumOptima),
+            parameters.MaximumOptima), // Use the configured maximum optima for this operation.
         evaluations, // Pass the objective-evaluation count to MultimodalOptimizationResult.
         parameters.MaximumIterations, // Pass the configured iteration limit to MultimodalOptimizationResult.
         seed); // Pass the seed controlling the stochastic sequence to MultimodalOptimizationResult.
@@ -152,7 +152,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         int neighborhoodSize,
         OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-    {
+    { // Prepare the local state needed to produce the result of LocallyInformedBest.
         int[] nearest =
             MultimodalToolkit.NearestIndices(
                 swarm,
@@ -195,6 +195,6 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
             informed[d] /= weightSum;
 
         return informed;
-    }
+    } // End LocallyInformedBest after resolving its result or failure path.
 
 } // End the scope of the members that make up LocallyInformedPsoOptimizer.

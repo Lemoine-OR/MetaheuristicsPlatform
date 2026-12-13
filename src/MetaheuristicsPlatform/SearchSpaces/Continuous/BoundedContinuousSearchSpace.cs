@@ -76,7 +76,7 @@ public sealed class BoundedContinuousSearchSpace : IBoundedContinuousSearchSpace
         int dimension, // Use the coordinate count of the representation processed by this operation.
         double lowerBound,
         double upperBound)
-    {
+    { // Prepare the local state needed to produce the result of Uniform.
         if (dimension <= 0) // Reject a representation with no usable decision coordinates.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(dimension));
@@ -87,8 +87,8 @@ public sealed class BoundedContinuousSearchSpace : IBoundedContinuousSearchSpace
         Array.Fill(lower, lowerBound);
         Array.Fill(upper, upperBound);
 
-        return new BoundedContinuousSearchSpace(lower, upper);
-    }
+        return new BoundedContinuousSearchSpace(lower, upper); // Package this path's result using BoundedContinuousSearchSpace.
+    } // End Uniform after resolving its result or failure path.
 
     /// <inheritdoc />
     public int Dimension => _lowerBounds.Length;
@@ -115,11 +115,11 @@ public sealed class BoundedContinuousSearchSpace : IBoundedContinuousSearchSpace
 
     /// <inheritdoc />
     public bool Contains(ReadOnlySpan<double> position)
-    {
+    { // Prepare the local state needed to produce the result of Contains.
         if (position.Length != _lowerBounds.Length)
-        {
+        { // Apply the case selected by the size of the inputs or current state.
             return false; // Report that the tested input shape does not satisfy this predicate.
-        }
+        } // Finish processing the size-dependent case.
 
         for (int i = 0; i < _lowerBounds.Length; i++) // Visit each element of _lowerBounds in index order.
         { // Process the current item selected by the i index.
@@ -133,11 +133,11 @@ public sealed class BoundedContinuousSearchSpace : IBoundedContinuousSearchSpace
         } // Finish the current indexed update before advancing i.
 
         return true;
-    }
+    } // End Contains after resolving its result or failure path.
 
     /// <inheritdoc />
     public void Clamp(Span<double> position)
-    {
+    { // Limit intermediate state for Clamp to the current operation.
         ValidateDimension(position.Length, nameof(position));
 
         for (int i = 0; i < _lowerBounds.Length; i++) // Visit each element of _lowerBounds in index order.
@@ -153,7 +153,7 @@ public sealed class BoundedContinuousSearchSpace : IBoundedContinuousSearchSpace
 
             position[i] = Math.Clamp(value, _lowerBounds[i], _upperBounds[i]);
         } // Finish the current indexed update before advancing i.
-    }
+    } // Return control to the caller after Clamp completes.
 
     private void ValidateDimension(int dimension, string parameterName)
     { // Check the preconditions handled by ValidateDimension.

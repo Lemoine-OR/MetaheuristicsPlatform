@@ -118,7 +118,7 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
             ScatterSearchReferencePoint<TSolution>? selected =
                 null;
 
-            double selectedDistance =
+            double selectedDistance = // Retain the selected distance for the comparison or update below.
                 double.NegativeInfinity;
 
             foreach (ScatterSearchReferencePoint<TSolution> candidate in remaining)
@@ -131,20 +131,20 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
                     continue;
                 }
 
-                double minimumDistance =
+                double minimumDistance = // Retain the minimum distance for the comparison or update below.
                     MinimumDistance(
                         referenceSet,
                         candidate.Solution,
                         distance); // Use the computed distance as an input to the comparison.
 
                 if (minimumDistance > selectedDistance)
-                {
+                { // Keep the work that requires this condition separate from its alternative.
                     selectedDistance =
                         minimumDistance;
 
                     selected =
                         candidate;
-                }
+                } // Finish the selected case before the common continuation.
                 else if (minimumDistance == selectedDistance &&
                          selected is not null &&
                          sense.IsBetter(
@@ -198,14 +198,14 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
                 candidate.Solution,
                 distance)) // Pass the computed distance to IsDuplicate.
         {
-            return false;
+            return false; // Report that this attempt could not produce a usable result.
         }
 
-        int worstIndex = 0;
+        int worstIndex = 0; // Record the worst index for later lookup or update.
 
         for (int i = 1; i < referenceSet.Count; i++)
         { // Process the current item selected by the i index.
-            if (sense.IsBetter(
+            if (sense.IsBetter( // Use the optimization direction to decide whether the proposed value improves the reference.
                     referenceSet[worstIndex].Objective,
                     referenceSet[i].Objective))
             { // Enter the replacement path only for a better objective under the configured sense.
@@ -217,7 +217,7 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
                 candidate.Objective,
                 referenceSet[worstIndex].Objective))
         { // Enter the replacement path only for a better objective under the configured sense.
-            return false;
+            return false; // Report that this attempt could not produce a usable result.
         } // Keep the improvement update within the successful comparison branch.
 
         referenceSet[worstIndex] =
@@ -225,7 +225,7 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
                 candidate, // Pass the candidate solution to ClonePoint.
                 solutionCloner); // Pass the solution snapshot policy to ClonePoint.
 
-        return true;
+        return true; // Report that the attempted operation succeeded.
     } // Return the outcome after resolving the method's success and failure paths.
 
     private ScatterSearchReferencePoint<TSolution> ClonePoint(
@@ -240,7 +240,7 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
         IList<ScatterSearchReferencePoint<TSolution>> referenceSet,
         TSolution candidate,
         IScatterSearchDistance<TSolution> distance)
-    {
+    { // Prepare the local state needed to produce the result of IsDuplicate.
         foreach (ScatterSearchReferencePoint<TSolution> member in referenceSet)
         { // Handle the current member from the input sequence.
             double value =
@@ -250,17 +250,17 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
                     distance); // Use the computed distance as an input to the comparison.
 
             if (value <= DuplicateDistanceTolerance)
-                return true;
+                return true; // Report that the tested condition holds on this path.
         } // Finish the current member before advancing the sequence.
 
-        return false;
-    }
+        return false; // Report that the tested condition fails on this path.
+    } // End IsDuplicate after resolving its result or failure path.
 
     private static double MinimumDistance(
         IList<ScatterSearchReferencePoint<TSolution>> referenceSet,
         TSolution candidate,
         IScatterSearchDistance<TSolution> distance)
-    {
+    { // Prepare the local state needed to produce the result of MinimumDistance.
         double minimum =
             double.PositiveInfinity;
 
@@ -277,13 +277,13 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
         } // Finish the current member before advancing the sequence.
 
         return minimum;
-    }
+    } // End MinimumDistance after resolving its result or failure path.
 
     private static double CheckedDistance(
         TSolution left,
         TSolution right,
         IScatterSearchDistance<TSolution> distance)
-    {
+    { // Prepare the local state needed to produce the result of CheckedDistance.
         double value =
             distance.Distance(
                 in left,
@@ -297,13 +297,13 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
         } // Keep the validation failure inside the guard condition.
 
         return value;
-    }
+    } // End CheckedDistance after resolving its result or failure path.
 
     private static int CompareObjectives(
         double left,
         double right,
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
-    {
+    { // Prepare the local state needed to produce the result of CompareObjectives.
         if (sense.IsBetter(left, right))
             return -1;
 
@@ -311,5 +311,5 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
             return 1;
 
         return 0;
-    }
+    } // End CompareObjectives after resolving its result or failure path.
 } // End the scope of the members that make up ClassicalScatterSearchReferenceSetUpdateMethod.

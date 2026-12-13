@@ -84,10 +84,10 @@ public sealed class OptimizationContextTests // Group the scenarios that exercis
         public OptimizationSense Sense
         { // Keep the property's read and write policies with its declaration.
             get
-            {
+            { // Resolve the value exposed by this property.
                 OnSenseRead?.Invoke();
                 return OptimizationSense.Minimize;
-            }
+            } // Finish reading the property value.
         } // Close the access contract before the next type member.
 
         public double Evaluate(double solution) => solution;

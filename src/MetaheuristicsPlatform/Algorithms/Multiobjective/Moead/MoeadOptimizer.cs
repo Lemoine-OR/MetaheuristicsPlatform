@@ -74,7 +74,7 @@ public sealed class MoeadOptimizer : IMultiobjectiveOptimizer<MoeadParameters>
                         population[neighbor] = MultiobjectiveToolkit.Clone(candidate); // Write the indexed entry from the parent population into its indexed slot.
             } // Finish the current indexed update before advancing i.
         } // Finish the current indexed update before advancing generation.
-        return new MultiobjectiveOptimizationResult(
+        return new MultiobjectiveOptimizationResult( // Package this path's result using MultiobjectiveOptimizationResult.
             MultiobjectiveToolkit.ResultFront(population, problem.ObjectiveSenses),
             evaluations, parameters.MaximumGenerations, seed); // Pass the objective-evaluation count to MultiobjectiveOptimizationResult.
     } // End the run after its result or stopping path has been resolved.
@@ -85,10 +85,10 @@ public sealed class MoeadOptimizer : IMultiobjectiveOptimizer<MoeadParameters>
         { // Process the current item selected by the i index.
             weights[i] = new double[m]; // Write the indexed entry from the configured weight data into its indexed slot.
             if (m == 2)
-            {
+            { // Keep the work that requires this condition separate from its alternative.
                 weights[i][0] = i / (double)(n - 1); // Write the indexed entry from the indexed entry from the configured weight data into its indexed slot.
                 weights[i][1] = 1.0 - weights[i][0]; // Write the indexed entry from the indexed entry from the configured weight data into its indexed slot.
-            }
+            } // Finish the selected case before the common continuation.
             else
             { // Handle the complementary case after the preceding condition failed.
                 double sum = 0.0; // Initialize the running sum before accumulating contributions.
@@ -98,7 +98,7 @@ public sealed class MoeadOptimizer : IMultiobjectiveOptimizer<MoeadParameters>
                     sum += weights[i][j]; // Accumulate this contribution in the running sum.
                 } // Finish the current indexed update before advancing j.
                 for (int j = 0; j < m; j++) weights[i][j] /= sum;
-            }
+            } // Finish the alternative path before continuing.
         } // Finish the current indexed update before advancing i.
         return weights; // Return the configured weight data to the caller.
     } // Finish construction before returning the requested component or value.
@@ -117,7 +117,7 @@ public sealed class MoeadOptimizer : IMultiobjectiveOptimizer<MoeadParameters>
         return result;
     } // Finish construction before returning the requested component or value.
     private static double SquaredDistance(double[] first, double[] second)
-    {
+    { // Prepare the local state needed to produce the result of SquaredDistance.
         double sum = 0.0; // Initialize the running sum before accumulating contributions.
         for (int i = 0; i < first.Length; i++) // Visit each element of first in index order.
         { // Process the current item selected by the i index.
@@ -125,7 +125,7 @@ public sealed class MoeadOptimizer : IMultiobjectiveOptimizer<MoeadParameters>
             sum += delta * delta; // Accumulate this contribution in the running sum.
         } // Finish the current indexed update before advancing i.
         return sum; // Return the running sum to the caller.
-    }
+    } // End SquaredDistance after resolving its result or failure path.
     private static void UpdateIdeal(
         IEnumerable<MoCandidate> candidates,
         double[] ideal,

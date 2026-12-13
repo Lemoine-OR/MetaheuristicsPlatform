@@ -80,11 +80,11 @@ public sealed class ClusteredTopology : IPsoTopology
         } // Finish the current cluster before advancing the sequence.
 
         if (clusters.Count > 1)
-        {
+        { // Apply the case selected by the size of the inputs or current state.
             for (int cluster = 0; cluster < clusters.Count; cluster++)
             { // Process the current item selected by the cluster index.
                 int next = (cluster + 1) % clusters.Count;
-                int gatewayCount = Math.Min(
+                int gatewayCount = Math.Min( // Track the gateway count separately from the candidate data.
                     GatewaysPerAdjacentPair,
                     Math.Min(clusters[cluster].Length, clusters[next].Length));
 
@@ -95,14 +95,14 @@ public sealed class ClusteredTopology : IPsoTopology
                         clusters[next][gateway]);
                 } // Finish the current indexed update before advancing gateway.
             } // Finish the current indexed update before advancing cluster.
-        }
+        } // Finish processing the size-dependent case.
 
         PsoTopologyUtilities.AddOptionalSelfLoops(builder, IncludeSelf);
         return builder.Build();
     } // Finish construction before returning the requested component or value.
 
     private List<int[]> BuildClusters(int swarmSize)
-    {
+    { // Prepare the local state needed to produce the result of BuildClusters.
         List<int[]> clusters = [];
         int baseSize = swarmSize / ClusterCount;
         int remainder = swarmSize % ClusterCount;
@@ -122,5 +122,5 @@ public sealed class ClusteredTopology : IPsoTopology
         } // Finish the current indexed update before advancing cluster.
 
         return clusters;
-    }
+    } // End BuildClusters after resolving its result or failure path.
 } // End the scope of the members that make up ClusteredTopology.

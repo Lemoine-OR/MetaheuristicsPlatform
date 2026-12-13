@@ -24,7 +24,7 @@ public sealed class JadeOptimizer :
 { // Keep the implementation and owned state for JadeOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
-        new()
+        new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = "jade-2009",
             Name =
@@ -36,13 +36,13 @@ public sealed class JadeOptimizer :
                 MetaheuristicFamily.Evolutionary,
             Mechanisms = // Record the operational mechanisms exposed in the descriptor.
                 MetaheuristicMechanism.EvolutionaryOperators |
-                MetaheuristicMechanism.Adaptive |
+                MetaheuristicMechanism.Adaptive | // Advertise the algorithm's adaptive update mechanism.
                 MetaheuristicMechanism.MemoryBased,
             SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
                 SearchSpaceKind.Continuous,
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References = // Associate the descriptor with its existing scientific reference records.
-                new[]
+                new[] // Build the sequence from the typed elements supplied below.
                 { // List the values in the order expected by the receiving operation.
                     DeAdaptiveReferences.ZhangSanderson2009
                 } // Keep the array entries together as one ordered input.
@@ -155,7 +155,7 @@ public sealed class JadeOptimizer :
                 populationSize); // Pass the active population size to AllocateUninitializedArray.
 
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
-            new OptimizationContext<double[]>(
+            new OptimizationContext<double[]>( // Create shared evaluation, stopping, and progress accounting for continuous vectors.
                 Descriptor,
                 problem, // Pass the problem definition to OptimizationContext<double[]>.
                 solutionCloner, // Pass the solution snapshot policy to OptimizationContext<double[]>.
@@ -329,10 +329,10 @@ public sealed class JadeOptimizer :
             buffers.Dimension, // Pass the number of decision coordinates to ForTargets.
             execution,
             (start, end) =>
-            {
+            { // Keep the callback's work scoped to the current invocation.
                 for (int target = start; // Process one target candidate per pass of this generation loop.
                      target < end;
-                     target++)
+                     target++) // Advance the target candidate index after accounting for the current item.
                 { // Process the current item selected by the target index.
                     searchSpace.Sample(
                         randomStreams.Get(target),
@@ -355,10 +355,10 @@ public sealed class JadeOptimizer :
             problem.EvaluationCharacteristics,
             execution,
             (start, end) =>
-            {
+            { // Keep the callback's work scoped to the current invocation.
                 for (int target = start; // Process one target candidate per pass of this generation loop.
                      target < end;
-                     target++)
+                     target++) // Advance the target candidate index after accounting for the current item.
                 { // Process the current item selected by the target index.
                     ReadOnlySpan<double> vector =
                         useTrialPopulation
@@ -369,17 +369,17 @@ public sealed class JadeOptimizer :
                         problem.Evaluate(vector); // Compute the fitness data using the operation and inputs below.
 
                     if (useTrialPopulation)
-                    {
+                    { // Keep the work that requires this condition separate from its alternative.
                         buffers.SetTrialFitness(
                             target, // Supply the target candidate index to the evaluation operation.
                             fitness); // Supply the fitness data to the evaluation operation.
-                    }
+                    } // Finish the selected case before the common continuation.
                     else
                     { // Handle the complementary case after the preceding condition failed.
                         buffers.SetFitness(
                             target, // Supply the target candidate index to the evaluation operation.
                             fitness); // Supply the fitness data to the evaluation operation.
-                    }
+                    } // Finish the alternative path before continuing.
                 } // Finish the current indexed update before advancing target.
             },
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
@@ -389,10 +389,10 @@ public sealed class JadeOptimizer :
         OptimizationContext<double[]> context,
         DePopulationBuffers buffers, // Access the parent and trial storage through the population buffer abstraction.
         bool useTrialPopulation)
-    {
+    { // Limit intermediate state for CommitPopulationEvaluations to the current operation.
         for (int target = 0; // Index this pass using the configured population size as its boundary.
              target < buffers.PopulationSize;
-             target++)
+             target++) // Advance the target candidate index after accounting for the current item.
         { // Process the current item selected by the target index.
             double value =
                 useTrialPopulation
@@ -400,7 +400,7 @@ public sealed class JadeOptimizer :
                     : buffers.GetFitness(target);
 
             if (context.WouldImprove(value))
-            {
+            { // Keep the work that requires this condition separate from its alternative.
                 double[] snapshot =
                     (useTrialPopulation
                         ? buffers.GetTrialVectorReadOnly(target)
@@ -410,14 +410,14 @@ public sealed class JadeOptimizer :
                 context.RegisterOwnedExternalEvaluationSnapshot(
                     snapshot,
                     value);
-            }
+            } // Finish the selected case before the common continuation.
             else
             { // Handle the complementary case after the preceding condition failed.
                 context.RegisterExternalEvaluation(
                     value);
-            }
+            } // Finish the alternative path before continuing.
         } // Finish the current indexed update before advancing target.
-    }
+    } // Return control to the caller after CommitPopulationEvaluations completes.
 
     private static void BuildTrialPopulation(
         DePopulationBuffers buffers, // Access the parent and trial storage through the population buffer abstraction.
@@ -428,8 +428,8 @@ public sealed class JadeOptimizer :
         JadeParameters parameters,
         DeTargetRandomStreams randomStreams,
         CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
-    {
-        int pBestCount =
+    { // Limit intermediate state for BuildTrialPopulation to the current operation.
+        int pBestCount = // Track the p best count separately from the candidate data.
             Math.Clamp( // Project the value into the lower and upper limits supplied below.
                 (int)Math.Ceiling(
                     parameters.PBestFraction *
@@ -442,7 +442,7 @@ public sealed class JadeOptimizer :
             buffers.Dimension, // Pass the number of decision coordinates to ForTargets.
             parameters.VariationExecution, // Use the caller's variation scheduling policy for movement or selection.
             (start, end) =>
-            {
+            { // Keep the callback's work scoped to the current invocation.
                 ReadOnlySpan<double> lower =
                     searchSpace.LowerBounds;
 
@@ -451,7 +451,7 @@ public sealed class JadeOptimizer :
 
                 for (int target = start; // Process one target candidate per pass of this generation loop.
                      target < end;
-                     target++)
+                     target++) // Advance the target candidate index after accounting for the current item.
                 { // Process the current item selected by the target index.
                     IRandomSource random = // Resolve the random source used by the operations that follow.
                         randomStreams.Get(target); // Compute the caller's random stream using the operation and inputs below.
@@ -546,12 +546,12 @@ public sealed class JadeOptimizer :
                                 current[d],
                                 lower[d],
                                 upper[d],
-                                parameters.BoundaryHandling);
+                                parameters.BoundaryHandling); // Use the configured boundary handling for this operation.
                     } // Finish the current indexed update before advancing d.
                 } // Finish the current indexed update before advancing target.
             },
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
-    }
+    } // Return control to the caller after BuildTrialPopulation completes.
 
     private static void SelectR2(
         IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
@@ -562,7 +562,7 @@ public sealed class JadeOptimizer :
         out bool fromArchive,
         out int index)
     { // Keep the selection criteria and candidate bookkeeping local to this decision.
-        int unionCount =
+        int unionCount = // Track the union count separately from the candidate data.
             populationSize + // Include the active population size as an additive contribution.
             archiveCount;
 
@@ -599,7 +599,7 @@ public sealed class JadeOptimizer :
         double lower,
         double upper,
         JadeBoundaryHandling handling)
-    {
+    { // Prepare the local state needed to produce the result of HandleBoundary.
         if (value >= lower &&
             value <= upper)
         {
@@ -629,13 +629,13 @@ public sealed class JadeOptimizer :
                 throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                     nameof(handling))
         };
-    }
+    } // End HandleBoundary after resolving its result or failure path.
 
     private static double Reflect(
         double value,
         double lower,
         double upper)
-    {
+    { // Prepare the local state needed to produce the result of Reflect.
         double width =
             upper - lower;
 
@@ -656,7 +656,7 @@ public sealed class JadeOptimizer :
         return modulo <= width
             ? lower + modulo
             : upper - (modulo - width);
-    }
+    } // End Reflect after resolving its result or failure path.
 
     private static int CompareGeneration(
         DePopulationBuffers buffers, // Access the parent and trial storage through the population buffer abstraction.
@@ -666,7 +666,7 @@ public sealed class JadeOptimizer :
         OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         DeExecutionOptions execution,
         CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
-    {
+    { // Prepare the local state needed to produce the result of CompareGeneration.
         Array.Clear(
             selected,
             0,
@@ -677,19 +677,19 @@ public sealed class JadeOptimizer :
             0,
             buffers.PopulationSize); // Pass the configured population size to Clear.
 
-        int successCount = 0;
+        int successCount = 0; // Track the success count separately from the candidate data.
 
         DeRangeExecutor.ForTargets(
             buffers.PopulationSize, // Pass the configured population size to ForTargets.
             buffers.Dimension, // Pass the number of decision coordinates to ForTargets.
             execution,
             (start, end) =>
-            {
+            { // Keep the callback's work scoped to the current invocation.
                 int localSuccesses = 0;
 
                 for (int target = start; // Process one target candidate per pass of this generation loop.
                      target < end;
-                     target++)
+                     target++) // Advance the target candidate index after accounting for the current item.
                 { // Process the current item selected by the target index.
                     double parentFitness =
                         buffers.GetFitness(
@@ -746,19 +746,19 @@ public sealed class JadeOptimizer :
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         return successCount;
-    }
+    } // End CompareGeneration after resolving its result or failure path.
 
     private static void ArchiveSuccessfulParents(
         DePopulationBuffers buffers, // Access the parent and trial storage through the population buffer abstraction.
         DeExternalArchive archive,
         bool[] successful,
         DeTargetRandomStreams randomStreams)
-    {
+    { // Limit intermediate state for ArchiveSuccessfulParents to the current operation.
         // Deterministic target order is intentional.
         // Parents are archived before selected trials overwrite them.
         for (int target = 0; // Index this pass using the configured population size as its boundary.
              target < buffers.PopulationSize;
-             target++)
+             target++) // Advance the target candidate index after accounting for the current item.
         { // Process the current item selected by the target index.
             if (!successful[target])
             {
@@ -769,23 +769,23 @@ public sealed class JadeOptimizer :
                 buffers.GetVectorReadOnly(target),
                 randomStreams.Get(target));
         } // Finish the current indexed update before advancing target.
-    }
+    } // Return control to the caller after ArchiveSuccessfulParents completes.
 
     private static void CommitSelectedTrials(
         DePopulationBuffers buffers, // Access the parent and trial storage through the population buffer abstraction.
         bool[] selected,
         DeExecutionOptions execution,
         CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
-    {
+    { // Limit intermediate state for CommitSelectedTrials to the current operation.
         DeRangeExecutor.ForTargets(
             buffers.PopulationSize, // Pass the configured population size to ForTargets.
             buffers.Dimension, // Pass the number of decision coordinates to ForTargets.
             execution,
             (start, end) =>
-            {
+            { // Keep the callback's work scoped to the current invocation.
                 for (int target = start; // Process one target candidate per pass of this generation loop.
                      target < end;
-                     target++)
+                     target++) // Advance the target candidate index after accounting for the current item.
                 { // Process the current item selected by the target index.
                     if (!selected[target])
                     {
@@ -803,5 +803,5 @@ public sealed class JadeOptimizer :
                 } // Finish the current indexed update before advancing target.
             },
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
-    }
+    } // Return control to the caller after CommitSelectedTrials completes.
 } // End the scope of the members that make up JadeOptimizer.

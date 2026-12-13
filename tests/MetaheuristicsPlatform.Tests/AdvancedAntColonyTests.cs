@@ -173,7 +173,7 @@ public sealed class AdvancedAntColonyTests // Group the scenarios that exercise 
         private int _index;
 
         public bool MoveNext(out int component)
-        {
+        { // Prepare the local state needed to produce the result of MoveNext.
             _index++;
 
             if (_index <= 3)
@@ -184,7 +184,7 @@ public sealed class AdvancedAntColonyTests // Group the scenarios that exercise 
 
             component = default;
             return false;
-        }
+        } // End MoveNext after resolving its result or failure path.
     } // End the fixture scope for ThreeCandidateEnumerator.
 
     private sealed class SumToTargetConstructionModel :

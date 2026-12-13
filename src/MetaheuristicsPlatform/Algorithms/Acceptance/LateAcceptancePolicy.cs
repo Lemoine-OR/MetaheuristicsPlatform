@@ -53,7 +53,7 @@ public sealed class LateAcceptancePolicy : ITrajectoryAcceptancePolicy
     public bool ShouldAccept(
         in TrajectoryAcceptanceContext context, // Current, candidate, and best objectives together with the trajectory decision context.
         IRandomSource random) // Run-owned random source available for stochastic acceptance.
-    {
+    { // Prepare the local state needed to produce the result of ShouldAccept.
         double historyReference = _history[_index];
 
         return
@@ -65,7 +65,7 @@ public sealed class LateAcceptancePolicy : ITrajectoryAcceptancePolicy
                 context.Sense, // Pass the configured optimization direction to IsNoWorse.
                 context.CandidateObjective,
                 context.CurrentObjective);
-    }
+    } // End ShouldAccept after resolving its result or failure path.
 
     /// <summary>
     /// Completes one sampled-candidate iteration using the objective of the resulting

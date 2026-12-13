@@ -41,9 +41,9 @@ public sealed class AllStoppingCriterion : IStoppingCriterion
         { // Handle the current criterion from the input sequence.
             StoppingDecision decision = criterion.Evaluate(in state, sense); // Compute the checkpoint decision once for the operations that follow.
             if (!decision.ShouldStop)
-            {
+            { // Honor the current stop decision before attempting more search work.
                 return StoppingDecision.Continue(Name);
-            }
+            } // Keep the termination handling within the positive stop branch.
         } // Finish the current criterion before advancing the sequence.
 
         return StoppingDecision.Stop(Name, "All stopping criteria are satisfied.");

@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Algorithms.Neighborhood; // Bring the algorithm fam
 using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
 using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
-using MetaheuristicsPlatform.Neighborhoods;
+using MetaheuristicsPlatform.Neighborhoods; // Use the shared neighborhood definition and candidate enumeration contracts.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 using MetaheuristicsPlatform.Trajectory.Moves; // Use the platform contracts for proposing, evaluating, and applying moves.
@@ -725,7 +725,7 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
             new IntDeltaEvaluator());
 
     private static MetaheuristicDescriptor TestDescriptor() =>
-        new()
+        new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = "test-path-relinking",
             Name = "Test Path Relinking",
@@ -800,7 +800,7 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
         } // Complete TowardGuideMoveEnumerator construction after its initialization steps.
 
         public bool MoveNext(out int move)
-        {
+        { // Prepare the local state needed to produce the result of MoveNext.
             if (_direction == 0 ||
                 _index >= Math.Min(2, _distance))
             {
@@ -812,7 +812,7 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
             move =
                 _direction * _index;
             return true;
-        }
+        } // End MoveNext after resolving its result or failure path.
     } // End the fixture scope for TowardGuideMoveEnumerator.
 
     private sealed class InvalidAwayNeighborhood :
@@ -841,7 +841,7 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
         } // Complete OneMoveEnumerator construction after its initialization steps.
 
         public bool MoveNext(out int move)
-        {
+        { // Prepare the local state needed to produce the result of MoveNext.
             if (_used)
             {
                 move = default;
@@ -851,7 +851,7 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
             _used = true;
             move = _move;
             return true;
-        }
+        } // End MoveNext after resolving its result or failure path.
     } // End the fixture scope for OneMoveEnumerator.
 
     private sealed class IntMoveOperator :
@@ -885,7 +885,7 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
         { // Attempt the operation while keeping an explicit outcome for the caller.
             candidateObjective = // Update the proposed candidate objective for the current search step.
                 solution + move; // Include the solution representation as an additive contribution.
-            return true;
+            return true; // Report that the attempted operation succeeded.
         } // Return the outcome after resolving the method's success and failure paths.
     } // End the fixture scope for IntDeltaEvaluator.
 
@@ -907,7 +907,7 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
             double alpha,
             int maximumConstructionSteps,
             CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
-        {
+        { // Prepare the local state needed to produce the result of Construct.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             int value =
@@ -917,11 +917,11 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
 
             _index++;
 
-            return new GraspConstructionResult<int>(
+            return new GraspConstructionResult<int>( // Package this path's result using GraspConstructionResult<int>.
                 value,
                 ConstructionSteps: 1,
-                GreedyScoreEvaluations: 1);
-        }
+                GreedyScoreEvaluations: 1); // Supply the objective-call accounting for this operation or result.
+        } // End Construct after resolving its result or failure path.
     } // End the fixture scope for SequenceConstructionProcedure.
 
     private sealed class NoOpLocalSearchProcedure :
@@ -933,15 +933,15 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
             OptimizationContext<int> context,
             ISolutionCloner<int> solutionCloner,
             CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
-        {
+        { // Prepare the local state needed to produce the result of Improve.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-            return new LocalSearchProcedureResult(
+            return new LocalSearchProcedureResult( // Return the local-search outcome and its accounting through the common result contract.
                 currentFitness, // Pass the current fitness to LocalSearchProcedureResult.
                 acceptedMoves: 0,
                 localOptimum: true, // Supply the fixture's local-optimum flag to the returned procedure result.
                 StoppingDecision.Continue("NoOpLocalSearch"));
-        }
+        } // End Improve after resolving its result or failure path.
     } // End the fixture scope for NoOpLocalSearchProcedure.
 
     private sealed class FixedRandomSource :

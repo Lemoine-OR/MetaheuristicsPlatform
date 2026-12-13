@@ -51,10 +51,10 @@ public sealed class ReactiveGraspOptimizer<TSolution> :
             SearchSpaceKind.Continuous,
         IsStochastic = true, // Indicate that the algorithm consumes a random stream.
         References = // Associate the descriptor with its existing scientific reference records.
-        [
+        [ // Provide the following sequence in the order expected by its consumer.
             GraspReferences.FeoResende1995,
             GraspReferences.PraisRibeiro2000
-        ]
+        ] // Complete the sequence before passing its elements to the next operation.
     };
 
     /// <inheritdoc />
@@ -88,14 +88,14 @@ public sealed class ReactiveGraspOptimizer<TSolution> :
 
         var controller =
             new PraisRibeiroReactiveAlphaController(
-                parameters.AlphaValues,
-                parameters.ProbabilityUpdatePeriod,
+                parameters.AlphaValues, // Use the configured alpha values for this operation.
+                parameters.ProbabilityUpdatePeriod, // Use the configured probability update period for this operation.
                 problem.Sense); // Pass the configured optimization direction to PraisRibeiroReactiveAlphaController.
 
         var state = new ReactiveGraspState(
-            OuterIterationsCompleted: 0,
+            OuterIterationsCompleted: 0, // Supply the iteration value explicitly at this interface boundary.
             ConstructionSteps: 0,
-            GreedyScoreEvaluations: 0,
+            GreedyScoreEvaluations: 0, // Supply the objective-call accounting for this operation or result.
             AcceptedLocalMoves: 0,
             CurrentAlpha: double.NaN,
             DistinctAlphaValuesObserved: 0,
@@ -113,7 +113,7 @@ public sealed class ReactiveGraspOptimizer<TSolution> :
         { // Process the current item selected by the outerIteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-            int alphaIndex =
+            int alphaIndex = // Record the alpha index for later lookup or update.
                 controller.SelectAlphaIndex(context.Random);
 
             double alpha =
@@ -124,7 +124,7 @@ public sealed class ReactiveGraspOptimizer<TSolution> :
                     problem, // Pass the problem definition to Construct.
                     context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
                     alpha,
-                    parameters.MaximumConstructionSteps,
+                    parameters.MaximumConstructionSteps, // Use the configured maximum construction steps for this operation.
                     cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
             totalConstructionSteps +=
@@ -170,7 +170,7 @@ public sealed class ReactiveGraspOptimizer<TSolution> :
                 localResult.AcceptedMoves;
 
             if (localResult.StoppingDecision.ShouldStop)
-            {
+            { // Honor the current stop decision before attempting more search work.
                 state = new ReactiveGraspState( // Update the current algorithm state for the current search step.
                     outerIteration - 1,
                     totalConstructionSteps,
@@ -183,7 +183,7 @@ public sealed class ReactiveGraspOptimizer<TSolution> :
                 return context.Complete( // Finalize the run using the stop decision and state supplied below.
                     localResult.StoppingDecision,
                     state); // Supply the algorithm's state snapshot for this lifecycle operation.
-            }
+            } // Keep the termination handling within the positive stop branch.
 
             controller.Observe(
                 alphaIndex,

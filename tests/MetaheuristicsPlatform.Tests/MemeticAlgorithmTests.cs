@@ -327,7 +327,7 @@ public sealed class MemeticAlgorithmTests // Group the scenarios that exercise t
     private static MemeticAlgorithmParameters Parameters(
         int populationSize, // Use the number of active candidates rather than the allocated population capacity.
         int generations) =>
-        new()
+        new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             GeneticAlgorithm =
                 new GeneticAlgorithmParameters
@@ -356,7 +356,7 @@ public sealed class MemeticAlgorithmTests // Group the scenarios that exercise t
 
     private static OptimizationResult<int> RunSeeded(
         ulong seed)
-    {
+    { // Prepare the local state needed to produce the result of RunSeeded.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
             new MemeticAlgorithmOptimizer<int>(
                 new RandomInitializer(),
@@ -383,7 +383,7 @@ public sealed class MemeticAlgorithmTests // Group the scenarios that exercise t
             }, // Keep the completed fixture settings together as one input.
             cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
-    }
+    } // End RunSeeded after resolving its result or failure path.
 
     private sealed class LinearProblem :
         IOptimizationProblem<int>
@@ -445,13 +445,13 @@ public sealed class MemeticAlgorithmTests // Group the scenarios that exercise t
             int secondParent,
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-        {
+        { // Prepare the local state needed to produce the result of Crossover.
             FirstParents.Add(firstParent);
 
-            return new(
+            return new( // Package the values below in the result type declared by this method.
                 firstParent,
                 firstParent);
-        }
+        } // End Crossover after resolving its result or failure path.
     } // End the fixture scope for RecordingCrossover.
 
     private sealed class NoOpMutation :
@@ -494,7 +494,7 @@ public sealed class MemeticAlgorithmTests // Group the scenarios that exercise t
             OptimizationContext<int> context,
             ISolutionCloner<int> solutionCloner,
             CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
-        {
+        { // Prepare the local state needed to produce the result of Improve.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             Calls++;
@@ -506,12 +506,12 @@ public sealed class MemeticAlgorithmTests // Group the scenarios that exercise t
             StoppingDecision stop = // Retain the stopping outcome for the current checkpoint.
                 context.EvaluateStopping(); // Compute the checkpoint decision using the operation and inputs below.
 
-            return new LocalSearchProcedureResult(
+            return new LocalSearchProcedureResult( // Return the local-search outcome and its accounting through the common result contract.
                 objective, // Pass the objective value to LocalSearchProcedureResult.
                 acceptedMoves: 1,
                 localOptimum: true, // Supply the fixture's local-optimum flag to the returned procedure result.
                 stop); // Pass the checkpoint decision to LocalSearchProcedureResult.
-        }
+        } // End Improve after resolving its result or failure path.
     } // End the fixture scope for SingleStepImprover.
 
     private sealed class WorseningLocalSearch :
@@ -523,18 +523,18 @@ public sealed class MemeticAlgorithmTests // Group the scenarios that exercise t
             OptimizationContext<int> context,
             ISolutionCloner<int> solutionCloner,
             CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
-        {
+        { // Prepare the local state needed to produce the result of Improve.
             solution += 1; // Accumulate this contribution in the solution representation.
 
             double objective = // Keep the candidate's scalar objective for the comparison or update below.
                 context.Evaluate(solution); // Compute the objective value using the operation and inputs below.
 
-            return new LocalSearchProcedureResult(
+            return new LocalSearchProcedureResult( // Return the local-search outcome and its accounting through the common result contract.
                 objective, // Pass the objective value to LocalSearchProcedureResult.
                 acceptedMoves: 1,
                 localOptimum: true, // Supply the fixture's local-optimum flag to the returned procedure result.
                 StoppingDecision.Continue("Worsened"));
-        }
+        } // End Improve after resolving its result or failure path.
     } // End the fixture scope for WorseningLocalSearch.
 
     private sealed class ArrayProblem :
@@ -585,14 +585,14 @@ public sealed class MemeticAlgorithmTests // Group the scenarios that exercise t
             int[] secondParent,
             IOptimizationProblem<int[]> problem,
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-        {
+        { // Prepare the local state needed to produce the result of Crossover.
             FirstParents.Add(
                 (int[])firstParent.Clone());
 
-            return new(
+            return new( // Package the values below in the result type declared by this method.
                 (int[])firstParent.Clone(),
                 (int[])firstParent.Clone());
-        }
+        } // End Crossover after resolving its result or failure path.
     } // End the fixture scope for RecordingArrayCrossover.
 
     private sealed class NoOpArrayMutation :
@@ -614,17 +614,17 @@ public sealed class MemeticAlgorithmTests // Group the scenarios that exercise t
             OptimizationContext<int[]> context,
             ISolutionCloner<int[]> solutionCloner,
             CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
-        {
+        { // Prepare the local state needed to produce the result of Improve.
             solution[0] -= 5; // Deduct this contribution from the indexed entry from the solution representation.
 
             double objective = // Keep the candidate's scalar objective for the comparison or update below.
                 context.Evaluate(solution); // Compute the objective value using the operation and inputs below.
 
-            return new LocalSearchProcedureResult(
+            return new LocalSearchProcedureResult( // Return the local-search outcome and its accounting through the common result contract.
                 objective, // Pass the objective value to LocalSearchProcedureResult.
                 acceptedMoves: 1,
                 localOptimum: true, // Supply the fixture's local-optimum flag to the returned procedure result.
                 context.EvaluateStopping());
-        }
+        } // End Improve after resolving its result or failure path.
     } // End the fixture scope for ArrayImprover.
 } // End the fixture scope for MemeticAlgorithmTests.

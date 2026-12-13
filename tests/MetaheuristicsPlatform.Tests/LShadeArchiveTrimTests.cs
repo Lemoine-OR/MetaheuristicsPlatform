@@ -23,7 +23,7 @@ public sealed class LShadeArchiveTrimTests // Group the scenarios that exercise 
              i++)
         { // Process the current item selected by the i index.
             double[] vector =
-                new[]
+                new[] // Build the sequence from the typed elements supplied below.
                 { // List the values in the order expected by the receiving operation.
                     (double)i,
                     (double)(-i)

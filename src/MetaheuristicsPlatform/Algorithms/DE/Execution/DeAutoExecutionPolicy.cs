@@ -24,13 +24,13 @@ public static class DeAutoExecutionPolicy
         int populationSize, // The number of candidates in the population.
         int dimension, // The number of coordinates in each candidate.
         int processorCount) // The processor count considered by the scheduling heuristic.
-    {
+    { // Prepare the local state needed to produce the result of ShouldParallelize.
         if (populationSize <= 1 ||
             dimension <= 0 ||
             processorCount <= 1)
-        {
+        { // Apply the case selected by the size of the inputs or current state.
             return false;
-        }
+        } // Finish processing the size-dependent case.
 
         int minimumPopulation =
             Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
@@ -50,7 +50,7 @@ public static class DeAutoExecutionPolicy
         return
             populationSize >= minimumPopulation &&
             work >= minimumWork;
-    }
+    } // End ShouldParallelize after resolving its result or failure path.
 
     /// <summary>Computes the population crossover point for automatic scheduling.</summary>
     /// <param name="processorCount">The processor count considered by the scheduling heuristic.</param>

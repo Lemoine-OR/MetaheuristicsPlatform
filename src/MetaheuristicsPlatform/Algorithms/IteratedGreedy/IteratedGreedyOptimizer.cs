@@ -99,10 +99,10 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
             SearchSpaceKind.Combinatorial | SearchSpaceKind.Mixed,
         IsStochastic = true, // Indicate that the algorithm consumes a random stream.
         References = // Associate the descriptor with its existing scientific reference records.
-        [
+        [ // Provide the following sequence in the order expected by its consumer.
             IteratedGreedyReferences.RuizStutzle2007,
             IteratedGreedyReferences.StutzleRuiz2025
-        ]
+        ] // Complete the sequence before passing its elements to the next operation.
     };
 
     /// <summary>Creates the default configuration for this optimizer.</summary>
@@ -153,7 +153,7 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
             double.NaN,
             problem.Sense.WorstValue(),
             double.NaN,
-            parameters.DestructionSize,
+            parameters.DestructionSize, // Use the configured destruction size for this operation.
             0,0,0,0);
 
         context.Start(initialState);
@@ -186,7 +186,7 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
                 initialImprovement.Fitness;
 
             if (initialImprovement.StoppingDecision.ShouldStop)
-            {
+            { // Honor the current stop decision before attempting more search work.
                 return context.Complete( // Finalize the run using the stop decision and state supplied below.
                     initialImprovement.StoppingDecision,
                     CreateState(
@@ -194,12 +194,12 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
                         currentObjective, // Record the current incumbent objective in the progress snapshot.
                         context.State.BestFitness, // Use the best objective recorded by the shared run context at this checkpoint.
                         currentObjective, // Record the current incumbent objective in the progress snapshot.
-                        parameters.DestructionSize,
+                        parameters.DestructionSize, // Use the configured destruction size for this operation.
                         acceptedCandidates,
                         rejectedCandidates,
                         localSearchInvocations,
                         acceptedLocalSearchMoves));
-            }
+            } // Keep the termination handling within the positive stop branch.
         } // Rejoin the common path after processing the available optional input.
 
         IteratedGreedyState state = // Compute the current algorithm state once for the operations that follow.
@@ -208,7 +208,7 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
                 currentObjective, // Record the current incumbent objective in the progress snapshot.
                 context.State.BestFitness, // Use the best objective recorded by the shared run context at this checkpoint.
                 currentObjective, // Record the current incumbent objective in the progress snapshot.
-                parameters.DestructionSize,
+                parameters.DestructionSize, // Use the configured destruction size for this operation.
                 acceptedCandidates,
                 rejectedCandidates,
                 localSearchInvocations,
@@ -231,7 +231,7 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
                 new IteratedGreedyDestructionSizeContext(
                     problem.Sense, // Pass the configured optimization direction to IteratedGreedyDestructionSizeContext.
                     iteration, // Pass the current iteration index to IteratedGreedyDestructionSizeContext.
-                    parameters.DestructionSize,
+                    parameters.DestructionSize, // Use the configured destruction size for this operation.
                     consecutiveNonImprovingIterations,
                     currentObjective, // Pass the incumbent objective to IteratedGreedyDestructionSizeContext.
                     context.State.BestFitness); // Pass the best recorded fitness to IteratedGreedyDestructionSizeContext.
@@ -324,7 +324,7 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
                     localResult.Fitness;
 
                 if (localResult.StoppingDecision.ShouldStop)
-                {
+                { // Honor the current stop decision before attempting more search work.
                     return context.Complete( // Finalize the run using the stop decision and state supplied below.
                         localResult.StoppingDecision,
                         CreateState(
@@ -337,7 +337,7 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
                             rejectedCandidates,
                             localSearchInvocations,
                             acceptedLocalSearchMoves));
-                }
+                } // Keep the termination handling within the positive stop branch.
             } // Rejoin the common path after processing the available optional input.
 
             var acceptanceContext =
@@ -351,7 +351,7 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
             if (_acceptance.ShouldAccept(
                     in acceptanceContext,
                     context.Random)) // Use the run-owned random stream instead of drawing from unrelated state.
-            {
+            { // Keep the work that requires this condition separate from its alternative.
                 current = // Update the incumbent solution for the current search step.
                     candidate;
 
@@ -359,24 +359,24 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
                     candidateObjective;
 
                 acceptedCandidates++;
-            }
+            } // Finish the selected case before the common continuation.
             else
             { // Handle the complementary case after the preceding condition failed.
                 rejectedCandidates++;
-            }
+            } // Finish the alternative path before continuing.
 
             if (context.State.ImprovementCount >
                 improvementCountBeforeIteration)
-            {
+            { // Apply the case selected by the size of the inputs or current state.
                 consecutiveNonImprovingIterations = 0;
-            }
+            } // Finish processing the size-dependent case.
             else
             { // Handle the complementary case after the preceding condition failed.
                 consecutiveNonImprovingIterations =
                     checked(
                         consecutiveNonImprovingIterations +
                         1);
-            }
+            } // Finish the alternative path before continuing.
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                 CreateState(
@@ -407,7 +407,7 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
                 currentObjective, // Record the current incumbent objective in the progress snapshot.
                 context.State.BestFitness, // Use the best objective recorded by the shared run context at this checkpoint.
                 currentObjective, // Record the current incumbent objective in the progress snapshot.
-                parameters.DestructionSize,
+                parameters.DestructionSize, // Use the configured destruction size for this operation.
                 acceptedCandidates,
                 rejectedCandidates,
                 localSearchInvocations,
@@ -432,8 +432,8 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
         long acceptedLocalSearchMoves) =>
         new(
             iterationsCompleted,
-            currentObjective,
-            bestObjective,
+            currentObjective, // Initialize the constructed value using the incumbent objective.
+            bestObjective, // Initialize the constructed value using the best objective recorded so far.
             lastCandidateObjective,
             destructionSize,
             acceptedCandidates,

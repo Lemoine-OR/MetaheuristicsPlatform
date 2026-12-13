@@ -6,7 +6,7 @@ namespace MetaheuristicsPlatform.Algorithms.Constructive;
 public sealed class ReactiveGraspParameters : IMetaheuristicParameters
 { // Keep the implementation and owned state for ReactiveGraspParameters within this type.
     private double[] _alphaValues =
-    [
+    [ // Provide the following sequence in the order expected by its consumer.
         0.0, 0.1, 0.2, 0.3, 0.4,
         0.5, 0.6, 0.7, 0.8, 0.9, 1.0
     ];

@@ -7,7 +7,7 @@ param( # Allow callers to select the inputs used by the documentation script.
 $ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
-function Read-Utf8Path([string]$Path) {
+function Read-Utf8Path([string]$Path) { # Keep the work and temporary values for Read-Utf8Path local to this helper.
     if (-not (Test-Path -LiteralPath $Path)) { # Check that the required path exists before accessing it.
         throw "Rendered portal quality: missing '$Path'." # Report the missing path as a validation failure.
     } # Continue only after the required path has been found.
@@ -15,9 +15,9 @@ function Read-Utf8Path([string]$Path) {
     return [System.IO.File]::ReadAllText( # Return the complete decoded text to the caller.
         $Path,
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
-}
+} # Return control to the caller after Read-Utf8Path completes.
 
-function Get-MarkdownApiExample([string]$RelativePage) {
+function Get-MarkdownApiExample([string]$RelativePage) { # Keep the work and temporary values for Get-MarkdownApiExample local to this helper.
     $path = Join-Path $Root $RelativePage
     $text = Read-Utf8Path $path
 
@@ -38,9 +38,9 @@ function Get-MarkdownApiExample([string]$RelativePage) {
     } # Continue only if this validation guard passes.
 
     return $code.Groups["code"].Value.Trim()
-}
+} # Return control to the caller after Get-MarkdownApiExample completes.
 
-function Get-DoxygenPageFile([string]$RelativePage) {
+function Get-DoxygenPageFile([string]$RelativePage) { # Keep the work and temporary values for Get-DoxygenPageFile local to this helper.
     $path = Join-Path $Root $RelativePage
     $text = Read-Utf8Path $path
 
@@ -65,7 +65,7 @@ function Get-DoxygenPageFile([string]$RelativePage) {
     }
 
     return 'md_' + $relative.Replace('/', '_2') + '.html'
-}
+} # Return control to the caller after Get-DoxygenPageFile completes.
 
 $catalogPath = Join-Path $Root "docs\algorithm-catalog.json" # Read catalog metadata from the checked-out repository.
 $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
@@ -391,7 +391,7 @@ if (-not (Test-Path -LiteralPath $pathRelinkingDoxygen)) { # Check that the requ
 $apiHtmlFiles =
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         Get-ChildItem `
-            -LiteralPath (Join-Path $Site "api") <# Resolve the path from the specified base and child location. #> `
+            -LiteralPath (Join-Path $Site "api") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
             -Recurse `
             -File `
             -Filter "*.html"

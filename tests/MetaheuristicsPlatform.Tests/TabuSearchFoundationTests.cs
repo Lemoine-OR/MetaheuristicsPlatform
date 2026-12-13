@@ -1,7 +1,7 @@
 using MetaheuristicsPlatform.Algorithms.TS; // Bring the algorithm family under evaluation into scope.
 using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
-using MetaheuristicsPlatform.Neighborhoods;
+using MetaheuristicsPlatform.Neighborhoods; // Use the shared neighborhood definition and candidate enumeration contracts.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 using MetaheuristicsPlatform.Trajectory.Moves; // Use the platform contracts for proposing, evaluating, and applying moves.
@@ -307,7 +307,7 @@ public sealed class TabuSearchFoundationTests // Group the scenarios that exerci
         private int _index;
 
         public bool MoveNext(out StepMove move)
-        {
+        { // Prepare the local state needed to produce the result of MoveNext.
             _index++;
             if (_index == 1)
             {
@@ -323,7 +323,7 @@ public sealed class TabuSearchFoundationTests // Group the scenarios that exerci
 
             move = default;
             return false;
-        }
+        } // End MoveNext after resolving its result or failure path.
     } // End the fixture scope for LineEnumerator.
 
     private sealed class LineNeighborhood :
@@ -342,15 +342,15 @@ public sealed class TabuSearchFoundationTests // Group the scenarios that exerci
 
         public void Apply(ref int solution, in StepMove move)
         { // Apply the proposed operation to the supplied candidate or state.
-            ApplyCount++;
+            ApplyCount++; // Advance the apply count before processing the next candidate.
             solution += move.Delta; // Accumulate this contribution in the solution representation.
         } // End the update before the surrounding search consumes the resulting state.
 
         public void Undo(ref int solution, in StepMove move, in int undo)
-        {
-            UndoCount++;
+        { // Limit intermediate state for Undo to the current operation.
+            UndoCount++; // Advance the undo count before processing the next candidate.
             solution = undo; // Update the solution representation for the current search step.
-        }
+        } // Return control to the caller after Undo completes.
     } // End the fixture scope for CountingMoveOperator.
 
     private sealed class LineAttributeProvider :
@@ -387,7 +387,7 @@ public sealed class TabuSearchFoundationTests // Group the scenarios that exerci
         { // Attempt the operation while keeping an explicit outcome for the caller.
             int candidate = solution + move.Delta;
             candidateObjective = (candidate - _target) * (double)(candidate - _target); // Update the proposed candidate objective for the current search step.
-            return true;
+            return true; // Report that the attempted operation succeeded.
         } // Return the outcome after resolving the method's success and failure paths.
     } // End the fixture scope for QuadraticDeltaEvaluator.
 
@@ -416,7 +416,7 @@ public sealed class TabuSearchFoundationTests // Group the scenarios that exerci
             out double candidateObjective)
         { // Attempt the operation while keeping an explicit outcome for the caller.
             candidateObjective = LandscapeProblem.Landscape(solution + move.Delta); // Update the proposed candidate objective for the current search step.
-            return true;
+            return true; // Report that the attempted operation succeeded.
         } // Return the outcome after resolving the method's success and failure paths.
     } // End the fixture scope for LandscapeDeltaEvaluator.
 

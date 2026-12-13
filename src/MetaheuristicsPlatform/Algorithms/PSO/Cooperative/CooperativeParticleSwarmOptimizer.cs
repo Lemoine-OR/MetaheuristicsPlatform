@@ -16,13 +16,13 @@ public sealed class CooperativeParticleSwarmOptimizer :
 { // Keep the implementation and owned state for CooperativeParticleSwarmOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
-        new()
+        new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.CooperativeParticleSwarm,
             Name = "Cooperative Particle Swarm Optimization (CPSO-SK)",
             Acronym = "CPSO-SK",
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
-            Families = MetaheuristicFamily.SwarmIntelligence,
+            Families = MetaheuristicFamily.SwarmIntelligence, // Classify the implementation as a swarm intelligence method.
             Mechanisms = MetaheuristicMechanism.Swarm,
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
@@ -62,7 +62,7 @@ public sealed class CooperativeParticleSwarmOptimizer :
 
         IBoundedContinuousSearchSpace searchSpace = continuousProblem.SearchSpace;
         int dimension = searchSpace.Dimension;
-        int subSwarmCount = Math.Min(parameters.SubswarmCount, dimension);
+        int subSwarmCount = Math.Min(parameters.SubswarmCount, dimension); // Track the sub swarm count separately from the candidate data.
         int subSwarmSize = parameters.SubswarmSize;
 
         int[] starts = new int[subSwarmCount];
@@ -76,7 +76,7 @@ public sealed class CooperativeParticleSwarmOptimizer :
         double[][][] velocities = new double[subSwarmCount][][]; // Allocate storage for the particle velocity data before filling its entries.
         double[][][] personalBest = new double[subSwarmCount][][]; // Allocate storage for the particle's historical best state before filling its entries.
         double[][] personalBestFitness = new double[subSwarmCount][];
-        double[][] bestComponent = new double[subSwarmCount][];
+        double[][] bestComponent = new double[subSwarmCount][]; // Keep the best component available while comparing subsequent candidates.
         double[] contextVector = new double[dimension];
         double[] candidate = new double[dimension]; // Allocate storage for the candidate solution before filling its entries.
 
@@ -219,7 +219,7 @@ public sealed class CooperativeParticleSwarmOptimizer :
         int groups,
         int[] starts,
         int[] lengths)
-    {
+    { // Limit intermediate state for BuildBalancedPartition to the current operation.
         int baseLength = dimension / groups;
         int remainder = dimension % groups;
         int offset = 0;
@@ -231,7 +231,7 @@ public sealed class CooperativeParticleSwarmOptimizer :
             lengths[group] = length;
             offset += length;
         } // Finish the current indexed update before advancing group.
-    }
+    } // Return control to the caller after BuildBalancedPartition completes.
 
     private static void Compose(
         double[] destination,
@@ -239,10 +239,10 @@ public sealed class CooperativeParticleSwarmOptimizer :
         double[] component,
         int start,
         int length)
-    {
+    { // Limit intermediate state for Compose to the current operation.
         Array.Copy(context, destination, context.Length);
         Array.Copy(component, 0, destination, start, length);
-    }
+    } // Return control to the caller after Compose completes.
 
     private static void CopyComponent(
         double[] component,
@@ -260,17 +260,17 @@ public sealed class CooperativeParticleSwarmOptimizer :
     } // Finish construction before returning the requested component or value.
 
     private static int BestIndex(ReadOnlySpan<double> values, OptimizationSense sense)
-    {
+    { // Prepare the local state needed to produce the result of BestIndex.
         int best = 0; // Initialize the best solution retained so far before accumulating contributions.
         for (int i = 1; i < values.Length; i++)
             if (sense.IsBetter(values[i], values[best]))
                 best = i; // Update the best solution retained so far for the current search step.
         return best; // Return the best solution retained so far to the caller.
-    }
+    } // End BestIndex after resolving its result or failure path.
 
     private static void RequireFinite(double value)
-    {
+    { // Limit intermediate state for RequireFinite to the current operation.
         if (!double.IsFinite(value)) // Guard against NaN or infinite values before subsequent numerical work.
             throw new InvalidOperationException("CPSO-SK requires finite objective values.");
-    }
+    } // Return control to the caller after RequireFinite completes.
 } // End the scope of the members that make up CooperativeParticleSwarmOptimizer.

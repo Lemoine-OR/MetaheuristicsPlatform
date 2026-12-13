@@ -20,7 +20,7 @@ public sealed class CrossFamilyCompositionContractTests // Group the scenarios t
 
         Assert.Throws<ArgumentException>(() => new CrossFamilyCompositionContract(
             nodes,
-            new[]
+            new[] // Build the sequence from the typed elements supplied below.
             { // List the values in the order expected by the receiving operation.
                 new ReferenceCompositionEdge("search", "repair"),
                 new ReferenceCompositionEdge("repair", "search")

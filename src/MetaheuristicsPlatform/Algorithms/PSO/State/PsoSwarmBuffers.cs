@@ -32,7 +32,7 @@ public sealed class PsoSwarmBuffers
             throw new ArgumentOutOfRangeException(nameof(dimension));
         } // Continue into the operation only when the guard permits it.
 
-        int vectorElementCount =
+        int vectorElementCount = // Track the vector element count separately from the candidate data.
             checked(swarmSize * dimension);
 
         SwarmSize = swarmSize;
@@ -153,7 +153,7 @@ public sealed class PsoSwarmBuffers
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private int Offset(int particle)
-    {
+    { // Prepare the local state needed to produce the result of Offset.
         if ((uint)particle >= (uint)SwarmSize)
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
@@ -161,5 +161,5 @@ public sealed class PsoSwarmBuffers
         } // Continue into the operation only when the guard permits it.
 
         return particle * Dimension;
-    }
+    } // End Offset after resolving its result or failure path.
 } // End the scope of the members that make up PsoSwarmBuffers.

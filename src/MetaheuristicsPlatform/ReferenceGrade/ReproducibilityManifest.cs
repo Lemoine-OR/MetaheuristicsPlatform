@@ -35,7 +35,7 @@ public sealed record ReproducibilityManifest(
     /// <summary>Derives a fingerprint from the manifest&apos;s canonical representation.</summary>
     /// <returns>The fingerprint of the reproducibility manifest.</returns>
     public string CanonicalFingerprint() // Derives a fingerprint from the manifest's canonical representation.
-    {
+    { // Prepare the local state needed to produce the result of CanonicalFingerprint.
         Validate();
 
         var canonical = new SortedDictionary<string, string>(StringComparer.Ordinal)
@@ -55,13 +55,13 @@ public sealed record ReproducibilityManifest(
         return Convert.ToHexString(
                 SHA256.HashData(payload))
             .ToLowerInvariant();
-    }
+    } // End CanonicalFingerprint after resolving its result or failure path.
 
     private static void Require(string value, string name)
-    {
+    { // Limit intermediate state for Require to the current operation.
         if (string.IsNullOrWhiteSpace(value))
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Reproducibility manifest fields must not be empty.",
                 name);
-    }
+    } // Return control to the caller after Require completes.
 } // End the scope of the members that make up ReproducibilityManifest.

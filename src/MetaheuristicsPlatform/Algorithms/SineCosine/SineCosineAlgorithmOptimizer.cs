@@ -14,13 +14,13 @@ public sealed class SineCosineAlgorithmOptimizer :
 { // Keep the implementation and owned state for SineCosineAlgorithmOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
-        new()
+        new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.SineCosineAlgorithm,
             Name = "Sine Cosine Algorithm",
             Acronym = "SCA",
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
-            Families = MetaheuristicFamily.SwarmIntelligence,
+            Families = MetaheuristicFamily.SwarmIntelligence, // Classify the implementation as a swarm intelligence method.
             Mechanisms = MetaheuristicMechanism.Swarm,
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
@@ -82,7 +82,7 @@ public sealed class SineCosineAlgorithmOptimizer :
             0,
             SineCosineAlgorithmPhase.Initialization,
             n,
-            parameters.InitialAmplitude,
+            parameters.InitialAmplitude, // Use the configured initial amplitude for this operation.
             null);
 
         context.Start(state); // Publish the initial state before advancing the search.
@@ -100,11 +100,11 @@ public sealed class SineCosineAlgorithmOptimizer :
 
         for (int iteration = 1; // Index this pass using the configured iteration limit as its boundary.
              iteration <= parameters.MaximumIterations;
-             iteration++)
+             iteration++) // Advance the current iteration index after accounting for the current item.
         { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-            int bestIndex = BestIndex(objectives, problem.Sense);
+            int bestIndex = BestIndex(objectives, problem.Sense); // Keep the best index available while comparing subsequent candidates.
             double[] destination = (double[])agents[bestIndex].Clone();
 
             double sourceTime = iteration - 1.0;
@@ -162,7 +162,7 @@ public sealed class SineCosineAlgorithmOptimizer :
 
             StoppingDecision iterationStop = context.EvaluateStopping(state);
             if (iterationStop.ShouldStop)
-                return context.Complete(iterationStop, state);
+                return context.Complete(iterationStop, state); // Finalize optimization through the shared context so its accounting is retained.
         } // Finish the current indexed update before advancing iteration.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
@@ -181,7 +181,7 @@ public sealed class SineCosineAlgorithmOptimizer :
     } // Finish construction before returning the requested component or value.
 
     private static int BestIndex(ReadOnlySpan<double> values, OptimizationSense sense)
-    {
+    { // Prepare the local state needed to produce the result of BestIndex.
         int best = 0; // Initialize the best solution retained so far before accumulating contributions.
         for (int i = 1; i < values.Length; i++)
         { // Process the current item selected by the i index.
@@ -189,11 +189,11 @@ public sealed class SineCosineAlgorithmOptimizer :
                 best = i; // Update the best solution retained so far for the current search step.
         } // Finish the current indexed update before advancing i.
         return best; // Return the best solution retained so far to the caller.
-    }
+    } // End BestIndex after resolving its result or failure path.
 
     private static void RequireFinite(double value)
-    {
+    { // Limit intermediate state for RequireFinite to the current operation.
         if (!double.IsFinite(value)) // Guard against NaN or infinite values before subsequent numerical work.
             throw new InvalidOperationException("SCA requires finite objective values.");
-    }
+    } // Return control to the caller after RequireFinite completes.
 } // End the scope of the members that make up SineCosineAlgorithmOptimizer.

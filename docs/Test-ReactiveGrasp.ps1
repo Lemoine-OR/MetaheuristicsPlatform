@@ -39,7 +39,7 @@ if ([version]([string]$version.version) -lt [version]"0.29.0") { # Check the rep
     throw "Reactive GRASP validation: expected repository version 0.29.0 or later." # Report that the repository version does not meet the validation requirement.
 } # Continue only for a repository version supported by this check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "src\MetaheuristicsPlatform\Algorithms\Constructive\ReactiveGraspOptimizer.cs" @( # Resolve this input relative to the repository before testing its content.
         'Id = "reactive-grasp-prais-ribeiro-2000"', # Require this specific source or documentation marker in the checked file.
         "PraisRibeiroReactiveAlphaController", # Require this specific source or documentation marker in the checked file.
@@ -49,7 +49,7 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "MaximumReactiveGraspIterations" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "src\MetaheuristicsPlatform\Algorithms\Constructive\PraisRibeiroReactiveAlphaController.cs" @( # Resolve this input relative to the repository before testing its content.
         "_bestObjective / average", # Require this specific source or documentation marker in the checked file.
         "average / _bestObjective", # Require this specific source or documentation marker in the checked file.
@@ -58,7 +58,7 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "strictly positive objective values" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "src\MetaheuristicsPlatform\Algorithms\Constructive\ReactiveGraspParameters.cs" @( # Resolve this input relative to the repository before testing its content.
         "AlphaValues", # Require this specific source or documentation marker in the checked file.
         "ProbabilityUpdatePeriod", # Require this specific source or documentation marker in the checked file.
@@ -66,18 +66,18 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "0.0, 0.1, 0.2" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "src\MetaheuristicsPlatform\Algorithms\Constructive\GraspReferences.cs" @( # Resolve this input relative to the repository before testing its content.
         "PraisRibeiro2000", # Require this specific source or documentation marker in the checked file.
         "10.1287/ijoc.12.3.164.12639" # Require the recorded publication DOI to remain present.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "src\MetaheuristicsPlatform\Algorithms\Constructive\GraspOptimizer.cs" @( # Resolve this input relative to the repository before testing its content.
         "context.CompleteIteration" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "tests\MetaheuristicsPlatform.Tests\ReactiveGraspTests.cs" @( # Resolve this input relative to the repository before testing its content.
         "MinimizationRatioUpdateFavorsLowerAverageObjective", # Require this specific source or documentation marker in the checked file.
         "MaximizationMirrorRatioFavorsHigherAverageObjective", # Require this specific source or documentation marker in the checked file.
@@ -87,19 +87,19 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "StableIdAndRuntimeCatalogExposeReactiveGrasp" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "src\MetaheuristicsPlatform\Catalog\MetaheuristicAlgorithmIds.cs" @( # Resolve this input relative to the repository before testing its content.
         '"reactive-grasp-prais-ribeiro-2000"' # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "src\MetaheuristicsPlatform\Catalog\MetaheuristicCatalog.cs" @( # Resolve this input relative to the repository before testing its content.
         '"reactive-grasp-prais-ribeiro-2000"', # Require this specific source or documentation marker in the checked file.
         '"constructive-methods"', # Require this specific source or documentation marker in the checked file.
         '"10.1287/ijoc.12.3.164.12639"' # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "docs\pages\algorithms\reactive-grasp-prais-ribeiro-2000.md" @( # Resolve this input relative to the repository before testing its content.
         "## General description", # Require an overview of the algorithm.
         "## Technical specifications", # Require the implementation's technical details as a distinct section.
@@ -150,7 +150,7 @@ if (@($algorithms | Where-Object id -eq "reactive-grasp-prais-ribeiro-2000").Cou
     throw "Reactive GRASP validation: documentation catalog must expose exactly one Reactive GRASP entry." # Fail when the result count does not meet the contract.
 } # Continue only with the expected number of matches.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "README.md" @( # Resolve this input relative to the repository before testing its content.
         "public algorithms", # Require this specific source or documentation marker in the checked file.
         "### Constructive methods", # Require the named section in the checked documentation.
@@ -158,6 +158,6 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "reactive-grasp-prais-ribeiro-2000" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Write-Host <# Emit the validation or build status after its checks complete. #> `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> `
     "Reactive GRASP validation passed: Prais-Ribeiro adaptive alpha probabilities + exact common iteration lifecycle." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

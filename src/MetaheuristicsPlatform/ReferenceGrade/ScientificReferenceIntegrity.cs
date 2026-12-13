@@ -25,7 +25,7 @@ public static class ScientificReferenceIntegrity // Normalizes and checks the id
     /// <param name="value">Value supplied to the operation.</param>
     /// <returns>The normalized DOI.</returns>
     public static string NormalizeDoi(string value) // Normalizes a DOI for comparison and reference validation.
-    {
+    { // Prepare the local state needed to produce the result of NormalizeDoi.
         if (string.IsNullOrWhiteSpace(value))
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "DOI must not be empty.",
@@ -44,7 +44,7 @@ public static class ScientificReferenceIntegrity // Normalizes and checks the id
                 "Primary identifier is not a valid DOI.");
 
         return normalized;
-    }
+    } // End NormalizeDoi after resolving its result or failure path.
 
     /// <summary>Derives a fingerprint from the scientific reference set.</summary>
     /// <param name="references">The scientific references included in the fingerprint.</param>

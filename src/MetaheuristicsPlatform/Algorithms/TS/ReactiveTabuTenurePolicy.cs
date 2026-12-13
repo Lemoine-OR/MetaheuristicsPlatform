@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.TS;
+namespace MetaheuristicsPlatform.Algorithms.TS; // Keep tabu search policies and trajectory implementations in the same family.
 
 /// <summary>
 /// Reactive prohibition-period controller based on Battiti and Tecchiolli (1994).
@@ -139,11 +139,11 @@ public sealed class ReactiveTabuTenurePolicy : IReactiveTabuTenurePolicy
     /// <returns>The tenure and any diversification request.</returns>
     public ReactiveTabuReaction Observe( // Processes repetition feedback and adjusts the tenure and diversification state.
         in ReactiveTabuTenureContext context) // Search state used by this operation.
-    {
+    { // Prepare the local state needed to produce the result of Observe.
         bool tenureChanged = false;
 
         if (context.Repetition.IsRepetition)
-        {
+        { // Keep the work that requires this condition separate from its alternative.
             RepetitionsObserved++;
             _repetitionsSinceDiversification++;
             _lastRepetitionIteration = context.Iteration;
@@ -175,7 +175,7 @@ public sealed class ReactiveTabuTenurePolicy : IReactiveTabuTenurePolicy
                 CurrentTenure = increased;
                 tenureChanged = true;
             }
-        }
+        } // Finish the selected case before the common continuation.
         else if (_lastRepetitionIteration >= 0 &&
                  context.Iteration - _lastRepetitionIteration >=
                      _decreaseAfterIterationsWithoutRepetition &&
@@ -224,16 +224,16 @@ public sealed class ReactiveTabuTenurePolicy : IReactiveTabuTenurePolicy
                         (int)Math.Ceiling(proposedMoves));
         }
 
-        return new ReactiveTabuReaction(
+        return new ReactiveTabuReaction( // Package this path's result using ReactiveTabuReaction.
             CurrentTenure,
             tenureChanged,
             diversificationRequested,
             diversificationMoves);
-    }
+    } // End Observe after resolving its result or failure path.
 
     /// <summary>Informs the tenure policy that diversification has been acknowledged.</summary>
     public void AcknowledgeDiversification() // Informs the tenure policy that diversification has been acknowledged.
-    {
+    { // Limit intermediate state for AcknowledgeDiversification to the current operation.
         _repetitionsSinceDiversification = 0;
-    }
+    } // Return control to the caller after AcknowledgeDiversification completes.
 } // End the scope of the members that make up ReactiveTabuTenurePolicy.

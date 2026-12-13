@@ -14,7 +14,7 @@ public sealed class HypeOptimizer :
 { // Keep the implementation and owned state for HypeOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
-        new()
+        new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.Hype,
             Name = "Hypervolume Estimation Algorithm",
@@ -64,13 +64,13 @@ public sealed class HypeOptimizer :
 
         for (int generation = 0; // Index this pass using the configured generation limit as its boundary.
              generation < parameters.MaximumGenerations;
-             generation++)
+             generation++) // Advance the current generation index after accounting for the current item.
         { // Process the current item selected by the generation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             AssignEstimatedHypervolumeFitness(
                 population, // Supply the parent population to the evaluation operation.
-                parameters.HypervolumeSamples,
+                parameters.HypervolumeSamples, // Use the configured hypervolume samples for this operation.
                 problem.ObjectiveSenses,
                 random); // Supply the caller's random stream to the evaluation operation.
 
@@ -100,15 +100,15 @@ public sealed class HypeOptimizer :
                         second.Position,
                         problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
                         random, // Pass the caller's random stream to SbxChild.
-                        parameters.CrossoverProbability,
-                        parameters.DistributionIndex);
+                        parameters.CrossoverProbability, // Use the configured crossover probability for this operation.
+                        parameters.DistributionIndex); // Use the configured distribution index for this operation.
 
                 MultiobjectiveToolkit.PolynomialMutate(
                     child,
                     problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
                     random, // Pass the caller's random stream to PolynomialMutate.
                     mutationProbability,
-                    parameters.DistributionIndex);
+                    parameters.DistributionIndex); // Use the configured distribution index for this operation.
 
                 problem.SearchSpace.Clamp(child);
 
@@ -129,12 +129,12 @@ public sealed class HypeOptimizer :
                 EnvironmentalSelection(
                     union,
                     parameters.PopulationSize, // Use the configured population size when determining the next selection.
-                    parameters.HypervolumeSamples,
+                    parameters.HypervolumeSamples, // Use the configured hypervolume samples for this operation.
                     problem.ObjectiveSenses,
                     random); // Continue sampling from the stream supplied by the caller.
         } // Finish the current indexed update before advancing generation.
 
-        return new MultiobjectiveOptimizationResult(
+        return new MultiobjectiveOptimizationResult( // Package this path's result using MultiobjectiveOptimizationResult.
             MultiobjectiveToolkit.ResultFront(
                 population, // Pass the parent population to ResultFront.
                 problem.ObjectiveSenses),
@@ -149,7 +149,7 @@ public sealed class HypeOptimizer :
         int samples,
         IReadOnlyList<OptimizationSense> senses, // Carry one optimization direction per objective coordinate.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-    {
+    { // Prepare the local state needed to produce the result of EnvironmentalSelection.
         List<MoCandidate> working =
             union
                 .Select(MultiobjectiveToolkit.Clone)
@@ -166,10 +166,10 @@ public sealed class HypeOptimizer :
                 fronts[^1];
 
             if (last.Count == 1)
-            {
+            { // Apply the case selected by the size of the inputs or current state.
                 working.Remove(last[0]);
                 continue;
-            }
+            } // Finish processing the size-dependent case.
 
             AssignEstimatedHypervolumeFitness(
                 last,
@@ -187,14 +187,14 @@ public sealed class HypeOptimizer :
         } // Return to the condition before attempting another pass.
 
         return working;
-    }
+    } // End EnvironmentalSelection after resolving its result or failure path.
 
     private static void AssignEstimatedHypervolumeFitness(
         IReadOnlyList<MoCandidate> candidates,
         int samples,
         IReadOnlyList<OptimizationSense> senses, // Carry one optimization direction per objective coordinate.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-    {
+    { // Limit intermediate state for AssignEstimatedHypervolumeFitness to the current operation.
         if (candidates.Count == 0)
             return;
 
@@ -221,7 +221,7 @@ public sealed class HypeOptimizer :
 
             for (int objective = 0; // Index this pass using the objective coordinates as its boundary.
                  objective < objectives;
-                 objective++)
+                 objective++) // Advance the objective value after accounting for the current item.
             { // Process the current item selected by the objective index.
                 double value =
                     MultiobjectiveToolkit.Normalize(
@@ -243,7 +243,7 @@ public sealed class HypeOptimizer :
 
         for (int objective = 0; // Index this pass using the objective coordinates as its boundary.
              objective < objectives;
-             objective++)
+             objective++) // Advance the objective value after accounting for the current item.
         { // Process the current item selected by the objective index.
             double span =
                 upper[objective] -
@@ -270,7 +270,7 @@ public sealed class HypeOptimizer :
         { // Process the current item selected by the draw index.
             for (int objective = 0; // Index this pass using the objective coordinates as its boundary.
                  objective < objectives;
-                 objective++)
+                 objective++) // Advance the objective value after accounting for the current item.
                 sample[objective] =
                     lower[objective] + // Include the indexed entry from the lower bound as an additive contribution.
                     (
@@ -278,7 +278,7 @@ public sealed class HypeOptimizer :
                         lower[objective]) * // Use the indexed entry from the lower bound as the reference being subtracted.
                     random.NextDouble();
 
-            int dominatorCount = 0;
+            int dominatorCount = 0; // Track the dominator count separately from the candidate data.
 
             for (int i = 0; i < points.Length; i++) // Visit each element of points in index order.
             { // Process the current item selected by the i index.
@@ -286,7 +286,7 @@ public sealed class HypeOptimizer :
 
                 for (int objective = 0; // Index this pass using the objective coordinates as its boundary.
                      objective < objectives;
-                     objective++)
+                     objective++) // Advance the objective value after accounting for the current item.
                     if (points[i][objective] >
                         sample[objective])
                     {
@@ -313,5 +313,5 @@ public sealed class HypeOptimizer :
             candidates[i].Fitness =
                 contribution[i] /
                 samples;
-    }
+    } // Return control to the caller after AssignEstimatedHypervolumeFitness completes.
 } // End the scope of the members that make up HypeOptimizer.

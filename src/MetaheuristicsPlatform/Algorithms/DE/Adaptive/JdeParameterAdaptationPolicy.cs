@@ -137,7 +137,7 @@ public sealed class JdeParameterAdaptationPolicy :
 
         for (int target = 0; // Process one target candidate per pass of this generation loop.
              target < activePopulationSize;
-             target++)
+             target++) // Advance the target candidate index after accounting for the current item.
         { // Process the current item selected by the target index.
             buffers.SetParent(
                 target, // Pass the target candidate index to SetParent.
@@ -157,7 +157,7 @@ public sealed class JdeParameterAdaptationPolicy :
         in DeGenerationAdaptationContext context, // Generation state used by the adaptation policy.
         DeParameterBuffers buffers, // Workspace receiving the control parameters.
         DeTargetRandomStreams randomStreams) // Target-owned random streams available to the policy.
-    {
+    { // Limit intermediate state for PrepareGeneration to the current operation.
         ArgumentNullException.ThrowIfNull(buffers);
         ArgumentNullException.ThrowIfNull(randomStreams);
 
@@ -167,7 +167,7 @@ public sealed class JdeParameterAdaptationPolicy :
 
         for (int target = 0; // Process one target candidate per pass of this generation loop.
              target < context.ActivePopulationSize;
-             target++)
+             target++) // Advance the target candidate index after accounting for the current item.
         { // Process the current item selected by the target index.
             DeControlParameters parent =
                 buffers.GetParent(
@@ -213,7 +213,7 @@ public sealed class JdeParameterAdaptationPolicy :
                 target, // Pass the target candidate index to SetTrial.
                 in trial); // Pass the proposed trial representation to SetTrial.
         } // Finish the current indexed update before advancing target.
-    }
+    } // Return control to the caller after PrepareGeneration completes.
 
     /// <summary>Consumes selection feedback after a generation finishes.</summary>
     /// <param name="context">State of the completed generation.</param>
@@ -240,7 +240,7 @@ public sealed class JdeParameterAdaptationPolicy :
 
         for (int target = 0; // Process one target candidate per pass of this generation loop.
              target < feedback.Length;
-             target++)
+             target++) // Advance the target candidate index after accounting for the current item.
         { // Process the current item selected by the target index.
             ref readonly DeSelectionFeedback item =
                 ref feedback[target];

@@ -121,7 +121,7 @@ public sealed class ScatterSearchOptimizer<TSolution> :
         Families = MetaheuristicFamily.Evolutionary, // Classify the algorithm by its use of evolutionary search mechanisms.
         Mechanisms = // Record the operational mechanisms exposed in the descriptor.
             MetaheuristicMechanism.EvolutionaryOperators |
-            MetaheuristicMechanism.MemoryBased |
+            MetaheuristicMechanism.MemoryBased | // Advertise the algorithm's use of retained search history.
             MetaheuristicMechanism.Constructive,
         SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
             SearchSpaceKind.Continuous | // Include this representation in the descriptor's supported-space mask.
@@ -132,11 +132,11 @@ public sealed class ScatterSearchOptimizer<TSolution> :
             SearchSpaceKind.Mixed, // Include mixed variable representations in the supported-space mask.
         IsStochastic = false,
         References = // Associate the descriptor with its existing scientific reference records.
-        [
+        [ // Provide the following sequence in the order expected by its consumer.
             ScatterSearchReferences.MartiLagunaGlover2006,
             ScatterSearchReferences.LagunaMarti2003,
             ScatterSearchReferences.GloverLagunaMarti2004
-        ]
+        ] // Complete the sequence before passing its elements to the next operation.
     };
 
     /// <summary>Creates the default configuration for this optimizer.</summary>
@@ -200,7 +200,7 @@ public sealed class ScatterSearchOptimizer<TSolution> :
 
         var population =
             new List<ScatterSearchReferencePoint<TSolution>>(
-                parameters.DiversificationPopulationSize);
+                parameters.DiversificationPopulationSize); // Use the configured diversification population size for this operation.
 
         for (int i = 0; i < parameters.DiversificationPopulationSize; i++)
         { // Process the current item selected by the i index.
@@ -250,18 +250,18 @@ public sealed class ScatterSearchOptimizer<TSolution> :
                 context.EvaluateStopping(state); // Check the configured stopping policy against the current run snapshot.
 
             if (initialStop.ShouldStop)
-                return context.Complete(initialStop, state);
+                return context.Complete(initialStop, state); // Finalize optimization through the shared context so its accounting is retained.
         } // Finish the current indexed update before advancing i.
 
         var referenceSet =
             new List<ScatterSearchReferencePoint<TSolution>>(
-                parameters.ReferenceSetSize);
+                parameters.ReferenceSetSize); // Use the configured reference set size for this operation.
 
         _referenceSetUpdate.Initialize(
             referenceSet,
             population, // Use the parent population when building the requested state or component.
-            parameters.ReferenceSetSize,
-            parameters.QualityReferenceSetSize,
+            parameters.ReferenceSetSize, // Use the configured reference set size for this operation.
+            parameters.QualityReferenceSetSize, // Use the configured quality reference set size for this operation.
             _distance, // Use the computed distance when building the requested state or component.
             problem.Sense, // Carry the problem's minimize or maximize direction into this operation.
             solutionCloner); // Use the caller's snapshot policy when retaining candidate state.
@@ -284,7 +284,7 @@ public sealed class ScatterSearchOptimizer<TSolution> :
 
         for (int iteration = 1; // Index this pass using the configured iteration limit as its boundary.
              iteration <= parameters.MaximumIterations;
-             iteration++)
+             iteration++) // Advance the current iteration index after accounting for the current item.
         { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
@@ -298,7 +298,7 @@ public sealed class ScatterSearchOptimizer<TSolution> :
                 point.IsNew = false;
 
             if (subsets.Count == 0)
-            {
+            { // Apply the case selected by the size of the inputs or current state.
                 state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                     CreateState(
                         iteration - 1,
@@ -314,7 +314,7 @@ public sealed class ScatterSearchOptimizer<TSolution> :
                         "ReferenceSetStable",
                         "No new reference subset remains to be combined."),
                     state); // Supply the algorithm's state snapshot for this lifecycle operation.
-            }
+            } // Finish processing the size-dependent case.
 
             long updatesBeforeIteration =
                 referenceSetUpdates;
@@ -445,11 +445,11 @@ public sealed class ScatterSearchOptimizer<TSolution> :
                 {
                     var rebuildPopulation =
                         new List<ScatterSearchReferencePoint<TSolution>>(
-                            parameters.RebuildDiversificationPopulationSize);
+                            parameters.RebuildDiversificationPopulationSize); // Use the configured rebuild diversification population size for this operation.
 
                     for (int rebuildIndex = 0;
                          rebuildIndex < parameters.RebuildDiversificationPopulationSize;
-                         rebuildIndex++)
+                         rebuildIndex++) // Advance the rebuild index before processing the next candidate.
                     { // Process the current item selected by the rebuildIndex index.
                         cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
@@ -496,13 +496,13 @@ public sealed class ScatterSearchOptimizer<TSolution> :
                             context.EvaluateStopping(state); // Check the configured stopping policy against the current run snapshot.
 
                         if (rebuildStop.ShouldStop)
-                            return context.Complete(rebuildStop, state);
+                            return context.Complete(rebuildStop, state); // Finalize optimization through the shared context so its accounting is retained.
                     } // Finish the current indexed update before advancing rebuildIndex.
 
                     if (_referenceSetRebuilding.TryRebuild(
                             referenceSet,
                             rebuildPopulation,
-                            parameters.QualityReferenceSetSize,
+                            parameters.QualityReferenceSetSize, // Use the configured quality reference set size for this operation.
                             _distance, // Pass the computed distance to TryRebuild.
                             problem.Sense, // Carry the problem's minimize or maximize direction into this operation.
                             solutionCloner)) // Pass the solution snapshot policy to TryRebuild.
@@ -550,7 +550,7 @@ public sealed class ScatterSearchOptimizer<TSolution> :
             referenceSet.Count(
                 static point => point.IsNew);
 
-        return new ScatterSearchState(
+        return new ScatterSearchState( // Package this path's result using ScatterSearchState.
             iterationsCompleted,
             diversificationEvaluated,
             referenceSet.Count,

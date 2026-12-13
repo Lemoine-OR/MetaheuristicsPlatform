@@ -233,18 +233,18 @@ public sealed class AdvancedAdaptiveLargeNeighborhoodSearchTests // Group the sc
             0UL;
 
         public double NextDouble()
-        {
+        { // Prepare the local state needed to produce the result of NextDouble.
             NextDoubleCalls++;
 
             return
                 _doubles.Count > 0
                     ? _doubles.Dequeue()
                     : 0.0;
-        }
+        } // End NextDouble after resolving its result or failure path.
 
         public int NextInt32(
             int exclusiveMax)
-        {
+        { // Prepare the local state needed to produce the result of NextInt32.
             if (exclusiveMax <= 0)
                 throw new ArgumentOutOfRangeException(nameof(exclusiveMax));
 
@@ -256,12 +256,12 @@ public sealed class AdvancedAdaptiveLargeNeighborhoodSearchTests // Group the sc
             return
                 Math.Abs(value) %
                 exclusiveMax;
-        }
+        } // End NextInt32 after resolving its result or failure path.
 
         public int NextInt32(
             int inclusiveMin,
             int exclusiveMax)
-        {
+        { // Prepare the local state needed to produce the result of NextInt32.
             if (inclusiveMin >= exclusiveMax)
                 throw new ArgumentOutOfRangeException(nameof(exclusiveMax));
 
@@ -269,12 +269,12 @@ public sealed class AdvancedAdaptiveLargeNeighborhoodSearchTests // Group the sc
                 inclusiveMin +
                 NextInt32(
                     exclusiveMax - inclusiveMin);
-        }
+        } // End NextInt32 after resolving its result or failure path.
 
         public void Fill(
             Span<byte> buffer)
-        {
+        { // Limit intermediate state for Fill to the current operation.
             buffer.Clear();
-        }
+        } // Return control to the caller after Fill completes.
     } // End the fixture scope for SequenceRandomSource.
 } // End the fixture scope for AdvancedAdaptiveLargeNeighborhoodSearchTests.

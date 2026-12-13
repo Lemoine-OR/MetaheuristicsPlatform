@@ -55,10 +55,10 @@ public sealed record ScientificProvenanceRecord(
     private static void Require(
         string value,
         string parameterName)
-    {
+    { // Limit intermediate state for Require to the current operation.
         if (string.IsNullOrWhiteSpace(value))
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Reference-grade provenance fields must not be empty.",
                 parameterName);
-    }
+    } // Return control to the caller after Require completes.
 } // End the scope of the members that make up ScientificProvenanceRecord.

@@ -82,7 +82,7 @@ public sealed class FitnessRankInformerWeightProvider : IInformerWeightProvider
         int rightOrderIndex,
         ReadOnlySpan<int> informers,
         PsoSocialContext context)
-    {
+    { // Prepare the local state needed to produce the result of ComesBefore.
         int leftInformer = informers[leftOrderIndex];
         int rightInformer = informers[rightOrderIndex];
 
@@ -107,5 +107,5 @@ public sealed class FitnessRankInformerWeightProvider : IInformerWeightProvider
         } // Keep the improvement update within the successful comparison branch.
 
         return leftInformer < rightInformer;
-    }
+    } // End ComesBefore after resolving its result or failure path.
 } // End the scope of the members that make up FitnessRankInformerWeightProvider.

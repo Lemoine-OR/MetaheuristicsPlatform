@@ -14,7 +14,7 @@ public sealed class MoeadDeOptimizer :
 { // Keep the implementation and owned state for MoeadDeOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
-        new()
+        new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.MoeadDe,
             Name = "MOEA/D-DE",
@@ -68,12 +68,12 @@ public sealed class MoeadDeOptimizer :
         int[][] neighborhoods =
             CreateNeighborhoods(
                 weights, // Use the configured weight data when building the requested state or component.
-                parameters.NeighborhoodSize);
+                parameters.NeighborhoodSize); // Use the configured neighborhood size for this operation.
 
         double[] ideal =
             MultiobjectiveAdvancedToolkit.IdealPoint(
                 population, // Pass the parent population to IdealPoint.
-                problem.ObjectiveSenses);
+                problem.ObjectiveSenses); // Compare each objective in the direction specified by the problem.
 
         int[] allIndices =
             Enumerable.Range(0, n)
@@ -81,7 +81,7 @@ public sealed class MoeadDeOptimizer :
 
         for (int generation = 0; // Index this pass using the configured generation limit as its boundary.
              generation < parameters.MaximumGenerations;
-             generation++)
+             generation++) // Advance the current generation index after accounting for the current item.
         { // Process the current item selected by the generation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
@@ -142,7 +142,7 @@ public sealed class MoeadDeOptimizer :
 
                 for (int objective = 0;
                      objective < ideal.Length;
-                     objective++)
+                     objective++) // Advance the objective value after accounting for the current item.
                     ideal[objective] =
                         Math.Min( // Choose the smaller operand, preserving the upper bound encoded by the comparison.
                             ideal[objective],
@@ -163,14 +163,14 @@ public sealed class MoeadDeOptimizer :
                             candidate.Objectives,
                             weights[neighbor],
                             ideal,
-                            problem.ObjectiveSenses);
+                            problem.ObjectiveSenses); // Compare each objective in the direction specified by the problem.
 
                     double currentValue =
                         MultiobjectiveToolkit.Tchebycheff(
                             population[neighbor].Objectives,
                             weights[neighbor],
                             ideal,
-                            problem.ObjectiveSenses);
+                            problem.ObjectiveSenses); // Compare each objective in the direction specified by the problem.
 
                     if (candidateValue <= currentValue)
                     {
@@ -184,7 +184,7 @@ public sealed class MoeadDeOptimizer :
             } // Finish the current indexed update before advancing subproblem.
         } // Finish the current indexed update before advancing generation.
 
-        return new MultiobjectiveOptimizationResult(
+        return new MultiobjectiveOptimizationResult( // Package this path's result using MultiobjectiveOptimizationResult.
             MultiobjectiveToolkit.ResultFront(
                 population, // Pass the parent population to ResultFront.
                 problem.ObjectiveSenses),
@@ -204,7 +204,7 @@ public sealed class MoeadDeOptimizer :
         for (int i = 0; i < count; i++)
         { // Process the current item selected by the i index.
             if (objectives == 2)
-            {
+            { // Keep the work that requires this condition separate from its alternative.
                 double first =
                     i /
                     (double)Math.Max(
@@ -212,12 +212,12 @@ public sealed class MoeadDeOptimizer :
                         1);
 
                 weights[i] = // Write the indexed entry from the configured weight data into its indexed slot.
-                    new[]
+                    new[] // Build the sequence from the typed elements supplied below.
                     { // List the values in the order expected by the receiving operation.
                         first,
                         1.0 - first
                     };
-            }
+            } // Finish the selected case before the common continuation.
             else
                 weights[i] = // Write the indexed entry from the configured weight data into its indexed slot.
                     MultiobjectiveAdvancedToolkit.RandomWeights(
@@ -256,7 +256,7 @@ public sealed class MoeadDeOptimizer :
     private static double DistanceSquared(
         ReadOnlySpan<double> first,
         ReadOnlySpan<double> second)
-    {
+    { // Prepare the local state needed to produce the result of DistanceSquared.
         double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
         for (int i = 0; i < first.Length; i++) // Visit each element of first in index order.
@@ -266,5 +266,5 @@ public sealed class MoeadDeOptimizer :
         } // Finish the current indexed update before advancing i.
 
         return sum; // Return the running sum to the caller.
-    }
+    } // End DistanceSquared after resolving its result or failure path.
 } // End the scope of the members that make up MoeadDeOptimizer.

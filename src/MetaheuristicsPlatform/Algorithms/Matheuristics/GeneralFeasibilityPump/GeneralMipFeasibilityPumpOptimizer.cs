@@ -13,7 +13,7 @@ public sealed class GeneralMipFeasibilityPumpOptimizer :
 { // Keep the implementation and owned state for GeneralMipFeasibilityPumpOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
-        new()
+        new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.GeneralMipFeasibilityPump,
             Name = "General-MIP Feasibility Pump",
@@ -21,10 +21,10 @@ public sealed class GeneralMipFeasibilityPumpOptimizer :
             SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
             Families = // Group the implementation under the scientific families listed below.
                 MetaheuristicFamily.Other |
-                MetaheuristicFamily.Hybrid,
+                MetaheuristicFamily.Hybrid, // Include hybrid search in the descriptor's family classification.
             Mechanisms = // Record the operational mechanisms exposed in the descriptor.
                 MetaheuristicMechanism.Hybrid |
-                MetaheuristicMechanism.Adaptive |
+                MetaheuristicMechanism.Adaptive | // Advertise the algorithm's adaptive update mechanism.
                 MetaheuristicMechanism.Decomposition,
             SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
                 SearchSpaceKind.Continuous | // Include this representation in the descriptor's supported-space mask.
@@ -34,7 +34,7 @@ public sealed class GeneralMipFeasibilityPumpOptimizer :
                 SearchSpaceKind.Mixed, // Include mixed variable representations in the supported-space mask.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References = // Associate the descriptor with its existing scientific reference records.
-                new[]
+                new[] // Build the sequence from the typed elements supplied below.
                 { // List the values in the order expected by the receiving operation.
                     GeneralMipFeasibilityPumpOptimizerReferences.Primary
                 } // Keep the array entries together as one ordered input.
@@ -52,7 +52,7 @@ public sealed class GeneralMipFeasibilityPumpOptimizer :
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     { // Enter the optimization pipeline for the supplied problem and controls.
-        ArgumentNullException.ThrowIfNull(domain);
+        ArgumentNullException.ThrowIfNull(domain); // Require a domain before obtaining its objective, operators, or representation.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         parameters.Validate(); // Reject inconsistent search settings before using them.
         ExactRepairToolkit.ValidateDomain(domain);
@@ -99,7 +99,7 @@ public sealed class GeneralMipFeasibilityPumpOptimizer :
                     best = rounded; // Update the best solution retained so far for the current search step.
 
                 trace.Add("general-feasibility-pump-feasible");
-                iteration++;
+                iteration++; // Advance the current iteration index after accounting for the current item.
                 break;
             }
 
@@ -111,7 +111,7 @@ public sealed class GeneralMipFeasibilityPumpOptimizer :
                 PerturbTarget(
                     domain,
                     target, // Pass the target candidate index to PerturbTarget.
-                    parameters.PerturbationFraction,
+                    parameters.PerturbationFraction, // Use the configured perturbation fraction for this operation.
                     random); // Pass the caller's random stream to PerturbTarget.
 
             relaxationResult =
@@ -132,7 +132,7 @@ public sealed class GeneralMipFeasibilityPumpOptimizer :
                 relaxationResult.HasSolution
                     ? relaxationResult.Point
                     : null;
-            iteration++;
+            iteration++; // Advance the current iteration index after accounting for the current item.
         } // Return to the condition before attempting another pass.
 
         if ((relaxation is null ||
@@ -181,7 +181,7 @@ public sealed class GeneralMipFeasibilityPumpOptimizer :
         double[] target,
         double fraction,
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-    {
+    { // Limit intermediate state for PerturbTarget to the current operation.
         int[] integerIndices =
             Enumerable.Range(0, domain.VariableKinds.Count)
                 .Where(
@@ -219,7 +219,7 @@ public sealed class GeneralMipFeasibilityPumpOptimizer :
                         ? -1.0
                         : 1.0;
         } // Finish the current indexed update before advancing change.
-    }
+    } // Return control to the caller after PerturbTarget completes.
 
     private static bool EqualTargets(
         IReadOnlyList<double> left,

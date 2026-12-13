@@ -15,7 +15,7 @@ public sealed class BiogeographyBasedOptimizationOptimizer :
 { // Keep the implementation and owned state for BiogeographyBasedOptimizationOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
-        new()
+        new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.BiogeographyBasedOptimization,
             Name = "Biogeography-Based Optimization",
@@ -94,8 +94,8 @@ public sealed class BiogeographyBasedOptimizationOptimizer :
         double[] speciesProbabilities =
             BuildEquilibriumSpeciesProbabilities(
                 n,
-                parameters.MaximumImmigrationRate,
-                parameters.MaximumEmigrationRate);
+                parameters.MaximumImmigrationRate, // Use the configured maximum immigration rate for this operation.
+                parameters.MaximumEmigrationRate); // Use the configured maximum emigration rate for this operation.
 
         int migrationEvents = 0;
         int mutationEvents = 0;
@@ -103,7 +103,7 @@ public sealed class BiogeographyBasedOptimizationOptimizer :
 
         for (int iteration = 1; // Index this pass using the configured iteration limit as its boundary.
              iteration <= parameters.MaximumIterations;
-             iteration++)
+             iteration++) // Advance the current iteration index after accounting for the current item.
         { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
@@ -231,7 +231,7 @@ public sealed class BiogeographyBasedOptimizationOptimizer :
                 context.EvaluateStopping(state); // Check the configured stopping policy against the current run snapshot.
 
             if (iterationStop.ShouldStop)
-                return context.Complete(iterationStop, state);
+                return context.Complete(iterationStop, state); // Finalize optimization through the shared context so its accounting is retained.
         } // Finish the current indexed update before advancing iteration.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
@@ -244,7 +244,7 @@ public sealed class BiogeographyBasedOptimizationOptimizer :
     private static int[] Rank(
         ReadOnlySpan<double> values,
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
-    {
+    { // Prepare the local state needed to produce the result of Rank.
         int[] order =
             Enumerable.Range(0, values.Length).ToArray();
 
@@ -254,7 +254,7 @@ public sealed class BiogeographyBasedOptimizationOptimizer :
         Array.Sort(
             order,
             (left, right) =>
-            {
+            { // Keep the callback's work scoped to the current invocation.
                 if (snapshot[left] == snapshot[right])
                     return left.CompareTo(right);
 
@@ -266,11 +266,11 @@ public sealed class BiogeographyBasedOptimizationOptimizer :
             });
 
         return order;
-    }
+    } // End Rank after resolving its result or failure path.
 
     private static double[][] ClonePopulation(
         double[][] population)
-    {
+    { // Prepare the local state needed to produce the result of ClonePopulation.
         var clone =
             new double[population.Length][];
 
@@ -278,13 +278,13 @@ public sealed class BiogeographyBasedOptimizationOptimizer :
             clone[i] = (double[])population[i].Clone();
 
         return clone;
-    }
+    } // End ClonePopulation after resolving its result or failure path.
 
     private static int Roulette(
         ReadOnlySpan<double> weights,
         IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         int excludedIndex)
-    {
+    { // Prepare the local state needed to produce the result of Roulette.
         double total = 0.0; // Initialize the running sum before accumulating contributions.
 
         for (int i = 0; i < weights.Length; i++) // Visit each element of weights in index order.
@@ -294,7 +294,7 @@ public sealed class BiogeographyBasedOptimizationOptimizer :
         } // Finish the current indexed update before advancing i.
 
         if (!(total > 0.0) || !double.IsFinite(total))
-        {
+        { // Handle the relevant numerical validity case before proceeding.
             int fallback;
 
             do
@@ -305,7 +305,7 @@ public sealed class BiogeographyBasedOptimizationOptimizer :
             while (fallback == excludedIndex);
 
             return fallback;
-        }
+        } // Finish handling numerical validity before rejoining the common path.
 
         double threshold =
             random.NextDouble() * total; // Compute the decision threshold using the operation and inputs below.
@@ -331,13 +331,13 @@ public sealed class BiogeographyBasedOptimizationOptimizer :
 
         throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
             "BBO source selection failed.");
-    }
+    } // End Roulette after resolving its result or failure path.
 
     private static double[] BuildEquilibriumSpeciesProbabilities(
         int populationSize, // Use the number of active candidates rather than the allocated population capacity.
         double maximumImmigration,
         double maximumEmigration)
-    {
+    { // Prepare the local state needed to produce the result of BuildEquilibriumSpeciesProbabilities.
         int maximumSpecies =
             populationSize - 1;
 
@@ -382,12 +382,12 @@ public sealed class BiogeographyBasedOptimizationOptimizer :
         } // Finish the current indexed update before advancing species.
 
         return probabilities;
-    }
+    } // End BuildEquilibriumSpeciesProbabilities after resolving its result or failure path.
 
     private static double BestObjective(
         ReadOnlySpan<double> values,
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
-    {
+    { // Prepare the local state needed to produce the result of BestObjective.
         double best = values[0]; // Read the best solution retained so far from the relevant indexed position.
 
         for (int i = 1; i < values.Length; i++)
@@ -397,14 +397,14 @@ public sealed class BiogeographyBasedOptimizationOptimizer :
         } // Finish the current indexed update before advancing i.
 
         return best; // Return the best solution retained so far to the caller.
-    }
+    } // End BestObjective after resolving its result or failure path.
 
     private static void RequireFinite(double value)
-    {
+    { // Limit intermediate state for RequireFinite to the current operation.
         if (!double.IsFinite(value)) // Guard against NaN or infinite values before subsequent numerical work.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "BBO requires finite objective values.");
         } // Keep the validation failure inside the guard condition.
-    }
+    } // Return control to the caller after RequireFinite completes.
 } // End the scope of the members that make up BiogeographyBasedOptimizationOptimizer.

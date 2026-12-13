@@ -29,7 +29,7 @@ public sealed class GreatDelugeAcceptancePolicy : ITrajectoryAcceptancePolicy
     /// <param name="sense">Direction in which objective values are compared.</param>
     /// <param name="rainSpeed">The water-level adjustment per step.</param>
     public void AdvanceLevel(OptimizationSense sense, double rainSpeed) // Advances the water level by the rain speed in the improving direction.
-    {
+    { // Limit intermediate state for AdvanceLevel to the current operation.
         if (!double.IsFinite(rainSpeed) || rainSpeed <= 0.0)
             throw new ArgumentOutOfRangeException(nameof(rainSpeed));
 
@@ -44,7 +44,7 @@ public sealed class GreatDelugeAcceptancePolicy : ITrajectoryAcceptancePolicy
             throw new InvalidOperationException("The Great Deluge water level became non-finite.");
 
         WaterLevel = next;
-    }
+    } // Return control to the caller after AdvanceLevel completes.
 
     /// <summary>Decides whether to retain the proposed transition.</summary>
     /// <param name="context">Current, candidate, and best objectives together with the trajectory decision context.</param>
@@ -54,7 +54,7 @@ public sealed class GreatDelugeAcceptancePolicy : ITrajectoryAcceptancePolicy
     public bool ShouldAccept(
         in TrajectoryAcceptanceContext context, // Current, candidate, and best objectives together with the trajectory decision context.
         IRandomSource random) // Run-owned random source available for stochastic acceptance.
-    {
+    { // Prepare the local state needed to produce the result of ShouldAccept.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         return context.Sense switch
@@ -63,5 +63,5 @@ public sealed class GreatDelugeAcceptancePolicy : ITrajectoryAcceptancePolicy
             OptimizationSense.Maximize => context.CandidateObjective >= WaterLevel,
             _ => throw new ArgumentOutOfRangeException(nameof(context)) // Use this fallback for modes that have no more specific branch.
         };
-    }
+    } // End ShouldAccept after resolving its result or failure path.
 } // End the scope of the members that make up GreatDelugeAcceptancePolicy.

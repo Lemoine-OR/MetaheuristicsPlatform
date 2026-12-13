@@ -117,9 +117,9 @@ public sealed class ContinuousConstrainedOptimizationProblem : IContinuousConstr
     } // Finish this evaluation path before returning control to the caller.
 
     private void RequireDimension(ReadOnlySpan<double> solution)
-    {
+    { // Limit intermediate state for RequireDimension to the current operation.
         if (solution.Length != SearchSpace.Dimension) throw new ArgumentException("Solution dimension does not match the search space.", nameof(solution));
-    }
+    } // Return control to the caller after RequireDimension completes.
 } // End the scope of the members that make up ContinuousConstrainedOptimizationProblem.
 
 /// <summary>Stores evaluated constraints and the resulting feasibility information.</summary>
@@ -156,12 +156,12 @@ public sealed class ConstraintEvaluation // Stores evaluated constraints and the
     /// <summary>Projects the constraint residuals into their violation components.</summary>
     /// <returns>The vector of constraint violations.</returns>
     public double[] ViolationVector() // Projects the constraint residuals into their violation components.
-    {
+    { // Prepare the local state needed to produce the result of ViolationVector.
         double[] values = new double[Inequalities.Length + Equalities.Length]; // Allocate storage for the coordinate values before filling its entries.
         for (int i = 0; i < Inequalities.Length; i++) values[i] = Math.Max(0.0, Inequalities[i]);
         for (int i = 0; i < Equalities.Length; i++) values[Inequalities.Length + i] = Math.Max(0.0, Math.Abs(Equalities[i]) - EqualityTolerance);
         return values; // Return the coordinate values to the caller.
-    }
+    } // End ViolationVector after resolving its result or failure path.
 } // End the scope of the members that make up ConstraintEvaluation.
 
 /// <summary>Pairs a continuous candidate with its objective and constraint evaluation.</summary>
@@ -244,8 +244,8 @@ internal static class ConstraintToolkit
         double[] inequalities = new double[problem.InequalityCount];
         double[] equalities = new double[problem.EqualityCount];
         problem.EvaluateConstraints(position, inequalities, equalities);
-        evaluations++;
-        return new ConstrainedCandidate(position, objective, new ConstraintEvaluation(inequalities, equalities, problem.EqualityTolerance));
+        evaluations++; // Advance the objective-evaluation count after accounting for the current item.
+        return new ConstrainedCandidate(position, objective, new ConstraintEvaluation(inequalities, equalities, problem.EqualityTolerance)); // Package this path's result using ConstrainedCandidate.
     } // Finish this evaluation path before returning control to the caller.
     public static List<ConstrainedCandidate> Initialize(IContinuousConstrainedOptimizationProblem problem, int size, IRandomSource random, ref int evaluations)
     { // Prepare the state consumed by the first search update.
@@ -254,45 +254,45 @@ internal static class ConstraintToolkit
         return population; // Return the parent population to the caller.
     } // End initialization after setting up the initial search state.
     public static int DebCompare(ConstrainedCandidate left, ConstrainedCandidate right, OptimizationSense sense)
-    {
+    { // Prepare the local state needed to produce the result of DebCompare.
         if (left.Constraints.IsFeasible && !right.Constraints.IsFeasible) return -1;
         if (!left.Constraints.IsFeasible && right.Constraints.IsFeasible) return 1;
         if (left.Constraints.IsFeasible) return ObjectiveKey(left.Objective, sense).CompareTo(ObjectiveKey(right.Objective, sense));
         return left.Constraints.TotalViolation.CompareTo(right.Constraints.TotalViolation);
-    }
+    } // End DebCompare after resolving its result or failure path.
     public static ConstrainedCandidate BestByDeb(IReadOnlyList<ConstrainedCandidate> population, OptimizationSense sense)
-    {
+    { // Prepare the local state needed to produce the result of BestByDeb.
         ConstrainedCandidate best = population[0]; for (int i = 1; i < population.Count; i++) if (DebCompare(population[i], best, sense) < 0) best = population[i]; return best; // Read the best solution retained so far from the relevant indexed position.
-    }
+    } // End BestByDeb after resolving its result or failure path.
     public static ConstrainedCandidate Tournament(IReadOnlyList<ConstrainedCandidate> population, IRandomSource random, Func<ConstrainedCandidate,ConstrainedCandidate,int> compare)
-    {
+    { // Prepare the local state needed to produce the result of Tournament.
         ConstrainedCandidate first = population[random.NextInt32(population.Count)]; ConstrainedCandidate second = population[random.NextInt32(population.Count)]; int order = compare(first, second); return order < 0 ? first : order > 0 ? second : (random.NextDouble() < 0.5 ? first : second);
-    }
+    } // End Tournament after resolving its result or failure path.
     public static List<ConstrainedCandidate> Select(IEnumerable<ConstrainedCandidate> candidates, int count, Comparison<ConstrainedCandidate> comparison)
     { // Keep the selection criteria and candidate bookkeeping local to this decision.
         List<ConstrainedCandidate> ordered = candidates.ToList(); ordered.Sort(comparison); if (ordered.Count > count) ordered.RemoveRange(count, ordered.Count-count); return ordered;
     } // Return the selected item or outcome before the caller applies the next update.
     public static double[] SbxChild(ReadOnlySpan<double> first, ReadOnlySpan<double> second, IBoundedContinuousSearchSpace space, IRandomSource random, double crossoverProbability, double distributionIndex)
-    {
+    { // Prepare the local state needed to produce the result of SbxChild.
         double[] child = first.ToArray(); if (random.NextDouble() > crossoverProbability) return child; ReadOnlySpan<double> lower = space.LowerBounds; ReadOnlySpan<double> upper = space.UpperBounds;
         for (int i=0;i<child.Length;i++) { if (random.NextDouble()>0.5) continue; double u=random.NextDouble(); double beta=u<=0.5?Math.Pow(2.0*u,1.0/(distributionIndex+1.0)):Math.Pow(1.0/(2.0*(1.0-u)),1.0/(distributionIndex+1.0)); child[i]=0.5*((1.0+beta)*first[i]+(1.0-beta)*second[i]); child[i]=Math.Clamp(child[i],lower[i],upper[i]); }
         return child;
-    }
+    } // End SbxChild after resolving its result or failure path.
     public static void PolynomialMutate(Span<double> position, IBoundedContinuousSearchSpace space, IRandomSource random, double probability, double distributionIndex)
-    {
+    { // Limit intermediate state for PolynomialMutate to the current operation.
         ReadOnlySpan<double> lower=space.LowerBounds; ReadOnlySpan<double> upper=space.UpperBounds;
         for(int i=0;i<position.Length;i++){ if(random.NextDouble()>probability) continue; double width=upper[i]-lower[i]; if(width<=0.0) continue; double u=random.NextDouble(); double delta=u<0.5?Math.Pow(2.0*u,1.0/(distributionIndex+1.0))-1.0:1.0-Math.Pow(2.0*(1.0-u),1.0/(distributionIndex+1.0)); position[i]=Math.Clamp(position[i]+delta*width,lower[i],upper[i]); }
-    }
+    } // Return control to the caller after PolynomialMutate completes.
     public static double NextGaussian(IRandomSource random) { double u1=Math.Max(random.NextDouble(),1e-12); double u2=random.NextDouble(); return Math.Sqrt(-2.0*Math.Log(u1))*Math.Cos(2.0*Math.PI*u2); }
     public static double[] GaussianChild(ReadOnlySpan<double> parent, IBoundedContinuousSearchSpace space, IRandomSource random, double sigma)
-    {
+    { // Prepare the local state needed to produce the result of GaussianChild.
         double[] child=parent.ToArray(); ReadOnlySpan<double> lower=space.LowerBounds; ReadOnlySpan<double> upper=space.UpperBounds; for(int i=0;i<child.Length;i++){double width=upper[i]-lower[i]; child[i]=Math.Clamp(child[i]+sigma*width*NextGaussian(random),lower[i],upper[i]);} return child;
-    }
+    } // End GaussianChild after resolving its result or failure path.
     public static double[] DifferentialTrial(IReadOnlyList<ConstrainedCandidate> population, int targetIndex, IBoundedContinuousSearchSpace space, IRandomSource random, double differentialWeight, double crossoverProbability)
-    {
+    { // Prepare the local state needed to produce the result of DifferentialTrial.
         int n=population.Count; int a,b,c; do{a=random.NextInt32(n);}while(a==targetIndex); do{b=random.NextInt32(n);}while(b==targetIndex||b==a); do{c=random.NextInt32(n);}while(c==targetIndex||c==a||c==b); double[] target=population[targetIndex].Position; double[] trial=(double[])target.Clone(); int forced=random.NextInt32(trial.Length); ReadOnlySpan<double> lower=space.LowerBounds; ReadOnlySpan<double> upper=space.UpperBounds;
         for(int i=0;i<trial.Length;i++){if(i!=forced&&random.NextDouble()>crossoverProbability)continue; trial[i]=population[a].Position[i]+differentialWeight*(population[b].Position[i]-population[c].Position[i]); trial[i]=Math.Clamp(trial[i],lower[i],upper[i]);} return trial;
-    }
+    } // End DifferentialTrial after resolving its result or failure path.
     public static ConstrainedPoint ToPoint(ConstrainedCandidate candidate)=>new(candidate.Position,candidate.Objective,candidate.Constraints);
     public static double ViolationPower(ConstrainedCandidate candidate,double power){double total=0.0;foreach(double v in candidate.Constraints.ViolationVector())total+=Math.Pow(v,power);return total;}
 } // End the scope of the members that make up ConstraintToolkit.

@@ -43,7 +43,7 @@ public static class GraphMetricsCalculator // Computes diagnostic structural met
 
         double clustering = ComputeAverageClustering(graph);
 
-        return new GraphMetrics(
+        return new GraphMetrics( // Package this path's result using GraphMetrics.
             n,
             graph.EdgeCount,
             graph.SelfLoopCount,
@@ -59,7 +59,7 @@ public static class GraphMetricsCalculator // Computes diagnostic structural met
     } // Complete the calculation before returning to the surrounding algorithm.
 
     private static int StructuralDegree(NeighborhoodGraph graph, int node)
-    {
+    { // Prepare the local state needed to produce the result of StructuralDegree.
         int degree = 0;
         foreach (int neighbor in graph.GetNeighbors(node))
         { // Handle the current neighbor from the input sequence.
@@ -70,10 +70,10 @@ public static class GraphMetricsCalculator // Computes diagnostic structural met
         } // Finish the current neighbor before advancing the sequence.
 
         return degree;
-    }
+    } // End StructuralDegree after resolving its result or failure path.
 
     private static int CountConnectedComponents(NeighborhoodGraph graph)
-    {
+    { // Prepare the local state needed to produce the result of CountConnectedComponents.
         int n = graph.NodeCount;
         bool[] visited = new bool[n];
         int components = 0;
@@ -108,13 +108,13 @@ public static class GraphMetricsCalculator // Computes diagnostic structural met
         } // Finish the current indexed update before advancing start.
 
         return components;
-    }
+    } // End CountConnectedComponents after resolving its result or failure path.
 
     private static (int Diameter, double AveragePathLength) ComputePathMetrics(
         NeighborhoodGraph graph)
     { // Perform this calculation using local intermediate values.
         int n = graph.NodeCount;
-        long reachablePairCount = 0;
+        long reachablePairCount = 0; // Track the reachable pair count separately from the candidate data.
         long distanceSum = 0;
         int diameter = 0;
 
@@ -131,7 +131,7 @@ public static class GraphMetricsCalculator // Computes diagnostic structural met
             while (queue.Count > 0)
             { // Perform one pass while the loop condition still permits progress.
                 int current = queue.Dequeue(); // Compute the incumbent solution once for the operations that follow.
-                int nextDistance = distances[current] + 1;
+                int nextDistance = distances[current] + 1; // Retain the next distance for the comparison or update below.
 
                 foreach (int neighbor in graph.GetNeighbors(current))
                 { // Handle the current neighbor from the input sequence.
@@ -153,7 +153,7 @@ public static class GraphMetricsCalculator // Computes diagnostic structural met
                     continue;
                 } // Finish this branch before rejoining the enclosing control flow.
 
-                reachablePairCount++;
+                reachablePairCount++; // Advance the reachable pair count before processing the next candidate.
                 distanceSum += distance;
                 diameter = Math.Max(diameter, distance);
             } // Finish the current indexed update before advancing target.

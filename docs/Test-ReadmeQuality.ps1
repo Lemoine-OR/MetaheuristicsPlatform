@@ -22,7 +22,7 @@ if ($readme.Contains("## Documentation contract")) { # Check that this source or
     throw "README quality: the internal Documentation contract section must not be exposed in README.md." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.
 
-function Test-HasTrailingWhitespace([string]$Line) {
+function Test-HasTrailingWhitespace([string]$Line) { # Keep the work and temporary values for Test-HasTrailingWhitespace local to this helper.
     if ($null -eq $Line -or $Line.Length -eq 0) { # Choose this path based on whether the optional input is available.
         return $false
     } # Complete the actions selected by whether the optional input is available.
@@ -33,7 +33,7 @@ function Test-HasTrailingWhitespace([string]$Line) {
     return (
         $last -eq ' ' -or
         $last -eq [char]9)
-}
+} # Return control to the caller after Test-HasTrailingWhitespace completes.
 
 if (Test-HasTrailingWhitespace '```') { # Check the stated validation precondition.
     throw "README quality self-test: Markdown fence must not be treated as trailing whitespace." # Stop before proceeding with invalid or incomplete inputs.
@@ -223,6 +223,6 @@ foreach ($algorithm in $algorithms) { # Process the current algorithm descriptor
     } # Continue only if this validation guard passes.
 } # Complete the work for the current algorithm descriptor before moving to the next item.
 
-Write-Host <# Emit the validation or build status after its checks complete. #> `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> `
     "README quality validation passed: all cards clickable, tables balanced, components integrated and internal contract removed." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

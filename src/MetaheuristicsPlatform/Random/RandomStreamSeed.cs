@@ -12,7 +12,7 @@ public static class RandomStreamSeed
     /// </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)] // Derives a deterministic 64-bit stream seed from a root seed and stream identifier.
     public static ulong Derive(ulong rootSeed, ulong streamId)
-    {
+    { // Prepare the local state needed to produce the result of Derive.
         ulong value =
             rootSeed +
             0x9E3779B97F4A7C15UL *
@@ -27,5 +27,5 @@ public static class RandomStreamSeed
             0x94D049BB133111EBUL;
 
         return value ^ (value >> 31);
-    }
+    } // End Derive after resolving its result or failure path.
 } // End the scope of the members that make up RandomStreamSeed.

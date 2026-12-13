@@ -91,7 +91,7 @@ public sealed class MemeticAlgorithmOptimizer<TSolution> :
         Families = // Group the implementation under the scientific families listed below.
             MetaheuristicFamily.Evolutionary |
             MetaheuristicFamily.LocalSearch |
-            MetaheuristicFamily.Hybrid,
+            MetaheuristicFamily.Hybrid, // Include hybrid search in the descriptor's family classification.
         Mechanisms = // Record the operational mechanisms exposed in the descriptor.
             MetaheuristicMechanism.EvolutionaryOperators |
             MetaheuristicMechanism.Hybrid |
@@ -105,10 +105,10 @@ public sealed class MemeticAlgorithmOptimizer<TSolution> :
             SearchSpaceKind.Mixed, // Include mixed variable representations in the supported-space mask.
         IsStochastic = true, // Indicate that the algorithm consumes a random stream.
         References = // Associate the descriptor with its existing scientific reference records.
-        [
+        [ // Provide the following sequence in the order expected by its consumer.
             MemeticAlgorithmReferences.Moscato1989,
             MemeticAlgorithmReferences.KrasnogorSmith2005
-        ]
+        ] // Complete the sequence before passing its elements to the next operation.
     };
 
     /// <summary>Creates the default configuration for this optimizer.</summary>
@@ -140,7 +140,7 @@ public sealed class MemeticAlgorithmOptimizer<TSolution> :
 
         return _engine.Optimize(
             problem, // Supply the objective, search space, and optimization sense for this run.
-            parameters.GeneticAlgorithm,
+            parameters.GeneticAlgorithm, // Use the configured genetic algorithm for this operation.
             solutionCloner, // Use the selected cloning policy when a solution snapshot must be retained.
             stoppingCriterion, // Evaluate this caller-supplied policy at the optimizer's stopping checkpoints.
             options, // Forward the run-wide controls without rechoosing the seed.

@@ -183,6 +183,6 @@ foreach ($pageRelative in @(
     } # Continue only if this validation guard passes.
 }
 
-Write-Host <# Emit the validation or build status after its checks complete. #> `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> `
     "CMA-ES validation passed: canonical full covariance + positive logarithmic recombination + CSA + rank-one/rank-mu adaptation + stable v0.46 foundation identities." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

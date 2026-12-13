@@ -60,7 +60,7 @@ public sealed class MaxMinAntSystemOptimizer<
         Mechanisms = // Record the operational mechanisms exposed in the descriptor.
             MetaheuristicMechanism.Swarm |
             MetaheuristicMechanism.Constructive |
-            MetaheuristicMechanism.MemoryBased |
+            MetaheuristicMechanism.MemoryBased | // Advertise the algorithm's use of retained search history.
             MetaheuristicMechanism.Adaptive,
         SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
             SearchSpaceKind.Binary | // Include this representation in the descriptor's supported-space mask.
@@ -113,11 +113,11 @@ public sealed class MaxMinAntSystemOptimizer<
 
         var pheromones =
             new AntSystemPheromoneMemory<TPheromoneKey>(
-                parameters.InitialPheromone,
-                parameters.EvaporationRate,
+                parameters.InitialPheromone, // Use the configured initial pheromone for this operation.
+                parameters.EvaporationRate, // Use the configured evaporation rate for this operation.
                 _pheromoneKeyComparer,
-                parameters.MinimumPheromone,
-                parameters.MaximumPheromone);
+                parameters.MinimumPheromone, // Use the configured minimum pheromone for this operation.
+                parameters.MaximumPheromone); // Use the configured maximum pheromone for this operation.
 
         AdvancedAntColonyState state = default;
         context.Start(state); // Publish the initial state before advancing the search.
@@ -136,7 +136,7 @@ public sealed class MaxMinAntSystemOptimizer<
 
         for (int iteration = 1; // Index this pass using the configured iteration limit as its boundary.
              iteration <= parameters.MaximumIterations;
-             iteration++)
+             iteration++) // Advance the current iteration index after accounting for the current item.
         { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
@@ -153,9 +153,9 @@ public sealed class MaxMinAntSystemOptimizer<
                         problem, // Pass the problem definition to Construct.
                         context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
                         pheromones,
-                        parameters.Alpha,
-                        parameters.Beta,
-                        parameters.MaximumConstructionSteps,
+                        parameters.Alpha, // Use the configured alpha for this operation.
+                        parameters.Beta, // Use the configured beta for this operation.
+                        parameters.MaximumConstructionSteps, // Use the configured maximum construction steps for this operation.
                         cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
                 antsConstructed++;
@@ -224,17 +224,17 @@ public sealed class MaxMinAntSystemOptimizer<
 
             if (parameters.BestSource ==
                 MaxMinAntSystemBestSource.IterationBest)
-            {
+            { // Keep the work that requires this condition separate from its alternative.
                 reinforcementSolution = iterationBestSolution;
                 reinforcementPath = iterationBestPath;
                 reinforcementObjective = iterationBestObjective;
-            }
+            } // Finish the selected case before the common continuation.
             else
             { // Handle the complementary case after the preceding condition failed.
                 reinforcementSolution = globalBestSolution;
                 reinforcementPath = globalBestPath;
                 reinforcementObjective = globalBestObjective;
-            }
+            } // Finish the alternative path before continuing.
 
             double deposit =
                 _depositPolicy.GetDeposit(
@@ -289,9 +289,9 @@ public sealed class MaxMinAntSystemOptimizer<
                 context.EvaluateStopping(state); // Check the configured stopping policy against the current run snapshot.
 
             if (iterationStop.ShouldStop)
-            {
-                return context.Complete(iterationStop, state);
-            }
+            { // Honor the current stop decision before attempting more search work.
+                return context.Complete(iterationStop, state); // Finalize optimization through the shared context so its accounting is retained.
+            } // Keep the termination handling within the positive stop branch.
         } // Finish the current indexed update before advancing iteration.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.

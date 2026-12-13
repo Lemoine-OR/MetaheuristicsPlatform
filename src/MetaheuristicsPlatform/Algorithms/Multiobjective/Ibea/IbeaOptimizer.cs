@@ -60,11 +60,11 @@ public sealed class IbeaOptimizer : IMultiobjectiveOptimizer<IbeaParameters>
             population.AddRange(children);
             if (problem is ContinuousMultiobjectiveOptimizationProblem standardProblem &&
                 population.Count <= MaximumCachedPopulation)
-            {
+            { // Apply the case selected by the size of the inputs or current state.
                 TrimWithCachedContributions(
                     population, parameters.PopulationSize, standardProblem.ObjectiveSenses, parameters.Kappa); // Pass the parent population to TrimWithCachedContributions.
                 continue;
-            }
+            } // Finish processing the size-dependent case.
 
             while (population.Count > parameters.PopulationSize)
             { // Perform one pass while the loop condition still permits progress.
@@ -75,7 +75,7 @@ public sealed class IbeaOptimizer : IMultiobjectiveOptimizer<IbeaParameters>
                 population.RemoveAt(worst);
             } // Return to the condition before attempting another pass.
         } // Finish the current indexed update before advancing generation.
-        return new MultiobjectiveOptimizationResult(
+        return new MultiobjectiveOptimizationResult( // Package this path's result using MultiobjectiveOptimizationResult.
             MultiobjectiveToolkit.ResultFront(population, problem.ObjectiveSenses),
             evaluations, parameters.MaximumGenerations, seed); // Pass the objective-evaluation count to MultiobjectiveOptimizationResult.
     } // End the run after its result or stopping path has been resolved.
@@ -83,7 +83,7 @@ public sealed class IbeaOptimizer : IMultiobjectiveOptimizer<IbeaParameters>
         IReadOnlyList<MoCandidate> population,
         IReadOnlyList<OptimizationSense> senses, // Carry one optimization direction per objective coordinate.
         double kappa)
-    {
+    { // Limit intermediate state for AssignFitness to the current operation.
         for (int i = 0; i < population.Count; i++)
         { // Process the current item selected by the i index.
             double sum = 0.0; // Initialize the running sum before accumulating contributions.
@@ -94,13 +94,13 @@ public sealed class IbeaOptimizer : IMultiobjectiveOptimizer<IbeaParameters>
             } // Finish the current indexed update before advancing j.
             population[i].Fitness = sum;
         } // Finish the current indexed update before advancing i.
-    }
+    } // Return control to the caller after AssignFitness completes.
     private static void TrimWithCachedContributions(
         List<MoCandidate> population,
         int targetCount,
         IReadOnlyList<OptimizationSense> senses, // Carry one optimization direction per objective coordinate.
         double kappa)
-    {
+    { // Limit intermediate state for TrimWithCachedContributions to the current operation.
         int count = population.Count;
         double[] contributions = ArrayPool<double>.Shared.Rent(count * count);
         try
@@ -149,7 +149,7 @@ public sealed class IbeaOptimizer : IMultiobjectiveOptimizer<IbeaParameters>
         { // Enter the cleanup path on both normal and exceptional exit.
             ArrayPool<double>.Shared.Return(contributions);
         } // Complete cleanup before control leaves the protected operation.
-    }
+    } // Return control to the caller after TrimWithCachedContributions completes.
 
     private static double ComputeContribution(
         MoCandidate candidate,
@@ -170,9 +170,9 @@ public sealed class IbeaOptimizer : IMultiobjectiveOptimizer<IbeaParameters>
     } // Complete the calculation before returning to the surrounding algorithm.
 
     private static MoCandidate IndicatorTournament(IReadOnlyList<MoCandidate> population, IRandomSource random)
-    {
+    { // Prepare the local state needed to produce the result of IndicatorTournament.
         MoCandidate a = population[random.NextInt32(population.Count)];
         MoCandidate b = population[random.NextInt32(population.Count)];
         return a.Fitness <= b.Fitness ? a : b;
-    }
+    } // End IndicatorTournament after resolving its result or failure path.
 } // End the scope of the members that make up IbeaOptimizer.

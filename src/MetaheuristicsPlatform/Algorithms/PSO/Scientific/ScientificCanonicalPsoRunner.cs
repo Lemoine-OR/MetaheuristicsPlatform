@@ -87,7 +87,7 @@ internal static class ScientificCanonicalPsoRunner
         { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-            int bestIndex = BestIndex(personalBestFitness, problem.Sense);
+            int bestIndex = BestIndex(personalBestFitness, problem.Sense); // Keep the best index available while comparing subsequent candidates.
             Array.Copy(personalBest[bestIndex], globalBest, dimension);
 
             PsoVelocityCoefficients coefficients =
@@ -147,7 +147,7 @@ internal static class ScientificCanonicalPsoRunner
 
             StoppingDecision iterationStop = context.EvaluateStopping(state);
             if (iterationStop.ShouldStop)
-                return context.Complete(iterationStop, state);
+                return context.Complete(iterationStop, state); // Finalize optimization through the shared context so its accounting is retained.
         } // Finish the current indexed update before advancing iteration.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
@@ -166,17 +166,17 @@ internal static class ScientificCanonicalPsoRunner
     } // Finish construction before returning the requested component or value.
 
     private static int BestIndex(ReadOnlySpan<double> values, OptimizationSense sense)
-    {
+    { // Prepare the local state needed to produce the result of BestIndex.
         int best = 0; // Initialize the best solution retained so far before accumulating contributions.
         for (int i = 1; i < values.Length; i++)
             if (sense.IsBetter(values[i], values[best]))
                 best = i; // Update the best solution retained so far for the current search step.
         return best; // Return the best solution retained so far to the caller.
-    }
+    } // End BestIndex after resolving its result or failure path.
 
     private static void RequireFinite(double value)
-    {
+    { // Limit intermediate state for RequireFinite to the current operation.
         if (!double.IsFinite(value)) // Guard against NaN or infinite values before subsequent numerical work.
             throw new InvalidOperationException("Scientific PSO variants require finite objective values.");
-    }
+    } // Return control to the caller after RequireFinite completes.
 } // End the scope of the members that make up ScientificCanonicalPsoRunner.

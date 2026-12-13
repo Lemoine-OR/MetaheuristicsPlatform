@@ -24,7 +24,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
 { // Keep the implementation and owned state for AdvancedParameterSettingFreeHarmonySearchObjectOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
-        new()
+        new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id =
                 MetaheuristicAlgorithmIds
@@ -35,15 +35,15 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
             Families = MetaheuristicFamily.Other,
             Mechanisms = // Record the operational mechanisms exposed in the descriptor.
-                MetaheuristicMechanism.MemoryBased |
+                MetaheuristicMechanism.MemoryBased | // Advertise the algorithm's use of retained search history.
                 MetaheuristicMechanism.Adaptive,
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References = // Associate the descriptor with its existing scientific reference records.
-            [
+            [ // Provide the following sequence in the order expected by its consumer.
                 HarmonySearchReferences
                     .JeongParkGeemSim2020AdvancedParameterSettingFree
-            ]
+            ] // Complete the sequence before passing its elements to the next operation.
         };
 
     /// <summary>Creates the default configuration for this optimizer.</summary>
@@ -123,7 +123,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
         } // Finish the current indexed update before advancing row.
 
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
-            new OptimizationContext<double[]>(
+            new OptimizationContext<double[]>( // Create shared evaluation, stopping, and progress accounting for continuous vectors.
                 Descriptor,
                 problem, // Pass the problem definition to OptimizationContext<double[]>.
                 solutionCloner, // Pass the solution snapshot policy to OptimizationContext<double[]>.
@@ -137,15 +137,15 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
 
         AdvancedParameterSettingFreeHarmonySearchObjectState state = // Compute the current algorithm state once for the operations that follow.
             BuildState( // Compute the current algorithm state using the operation and inputs below.
-                iteration: 0,
+                iteration: 0, // Supply the iteration value explicitly at this interface boundary.
                 phase: HarmonySearchPhase.Initialization,
                 isRehearsal: true,
                 hms,
                 totalImprovisations: 0,
                 completedBandwidthBlocks: 0,
-                parameters.TargetObjective,
-                hmcr: parameters.RehearsalHarmonyMemoryConsiderationRate,
-                par: parameters.RehearsalPitchAdjustmentRate,
+                parameters.TargetObjective, // Use the configured target objective for this operation.
+                hmcr: parameters.RehearsalHarmonyMemoryConsiderationRate, // Use the configured rehearsal harmony memory consideration rate for this operation.
+                par: parameters.RehearsalPitchAdjustmentRate, // Use the configured rehearsal pitch adjustment rate for this operation.
                 mean: double.NaN,
                 lossStart: null,
                 bandwidthFraction,
@@ -172,7 +172,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
             RequireFiniteObjective(
                 objectiveValues[row]);
 
-            int bestIndex =
+            int bestIndex = // Keep the best index available while comparing subsequent candidates.
                 FindBestIndex(
                     objectiveValues.AsSpan(0, row + 1));
 
@@ -191,11 +191,11 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
                     state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
             if (initializationStop.ShouldStop)
-            {
+            { // Honor the current stop decision before attempting more search work.
                 return context.Complete( // Finalize the run using the stop decision and state supplied below.
                     initializationStop,
                     state); // Supply the algorithm's state snapshot for this lifecycle operation.
-            }
+            } // Keep the termination handling within the positive stop branch.
         } // Finish the current indexed update before advancing row.
 
         double[] candidate = // Allocate storage for the candidate solution before filling its entries.
@@ -218,8 +218,8 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
                     harmonyMemory,
                     objectiveValues, // Pass the objective coordinates to RunOneImprovisation.
                     candidate, // Pass the candidate solution to RunOneImprovisation.
-                    parameters.RehearsalHarmonyMemoryConsiderationRate,
-                    parameters.RehearsalPitchAdjustmentRate,
+                    parameters.RehearsalHarmonyMemoryConsiderationRate, // Use the configured rehearsal harmony memory consideration rate for this operation.
+                    parameters.RehearsalPitchAdjustmentRate, // Use the configured rehearsal pitch adjustment rate for this operation.
                     bandwidthFraction,
                     parameters, // Pass the method-specific settings to RunOneImprovisation.
                     totalImprovisations,
@@ -246,11 +246,11 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
                     state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
             if (rehearsalStop.ShouldStop)
-            {
+            { // Honor the current stop decision before attempting more search work.
                 return context.Complete( // Finalize the run using the stop decision and state supplied below.
                     rehearsalStop,
                     state); // Supply the algorithm's state snapshot for this lifecycle operation.
-            }
+            } // Keep the termination handling within the positive stop branch.
         } // Finish the current indexed update before advancing rehearsal.
 
         if (totalImprovisations >=
@@ -412,12 +412,12 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
             bool isRehearsal,
             int completedBandwidthBlocks,
             double? lossStart)
-    {
-        int bestIndex =
+    { // Prepare the local state needed to produce the result of RunOneImprovisation.
+        int bestIndex = // Keep the best index available while comparing subsequent candidates.
             FindBestIndex(
                 objectiveValues); // Pass the objective coordinates to FindBestIndex.
 
-        int worstIndex =
+        int worstIndex = // Record the worst index for later lookup or update.
             FindWorstIndex(
                 objectiveValues); // Pass the objective coordinates to FindWorstIndex.
 
@@ -427,13 +427,13 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
 
         AdvancedParameterSettingFreeHarmonySearchObjectState state = // Compute the current algorithm state once for the operations that follow.
             BuildState( // Compute the current algorithm state using the operation and inputs below.
-                iteration: totalImprovisations - 1,
+                iteration: totalImprovisations - 1, // Supply the iteration value explicitly at this interface boundary.
                 phase: HarmonySearchPhase.Improvisation,
                 isRehearsal,
                 harmonyMemory.Length,
                 totalImprovisations: totalImprovisations - 1,
                 completedBandwidthBlocks,
-                parameters.TargetObjective,
+                parameters.TargetObjective, // Use the configured target objective for this operation.
                 hmcr,
                 par,
                 currentMean,
@@ -487,13 +487,13 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
 
         return
             BuildState(
-                iteration: totalImprovisations,
+                iteration: totalImprovisations, // Supply the iteration value explicitly at this interface boundary.
                 phase: HarmonySearchPhase.CompletedImprovisation,
                 isRehearsal,
                 harmonyMemory.Length,
                 totalImprovisations,
                 completedBandwidthBlocks,
-                parameters.TargetObjective,
+                parameters.TargetObjective, // Use the configured target objective for this operation.
                 hmcr,
                 par,
                 Mean(objectiveValues),
@@ -502,7 +502,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
                 replacedWorst,
                 objectiveValues[bestIndex], // Capture the indexed entry from the objective coordinates in the state snapshot.
                 objectiveValues[worstIndex]); // Capture the indexed entry from the objective coordinates in the state snapshot.
-    }
+    } // End RunOneImprovisation after resolving its result or failure path.
 
     private static void ImproviseHarmony(
         double[][] harmonyMemory,
@@ -512,7 +512,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
         double bandwidthFraction,
         IBoundedContinuousSearchSpace searchSpace, // Use the bounds and dimension from the supplied continuous representation.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-    {
+    { // Limit intermediate state for ImproviseHarmony to the current operation.
         ReadOnlySpan<double> lower =
             searchSpace.LowerBounds;
 
@@ -527,7 +527,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
 
             if (random.NextDouble() <
                 hmcr)
-            {
+            { // Keep the work that requires this condition separate from its alternative.
                 int source =
                     random.NextInt32( // Select an integer index using the supplied random stream and bounds.
                         harmonyMemory.Length);
@@ -547,7 +547,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
                         ((2.0 * random.NextDouble()) - 1.0) *
                         bandwidth;
                 }
-            }
+            } // Finish the selected case before the common continuation.
             else
             { // Handle the complementary case after the preceding condition failed.
                 value =
@@ -555,7 +555,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
                     random.NextDouble() *
                     (upper[coordinate] -
                      lower[coordinate]); // Use the indexed entry from the lower bound as the reference being subtracted.
-            }
+            } // Finish the alternative path before continuing.
 
             destination[coordinate] =
                 value;
@@ -563,7 +563,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
 
         searchSpace.Clamp(
             destination);
-    }
+    } // Return control to the caller after ImproviseHarmony completes.
 
     private static AdvancedParameterSettingFreeHarmonySearchObjectState
         BuildState(
@@ -583,25 +583,25 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
             double? best,
             double? worst) =>
         new(
-            Iteration: iteration,
+            Iteration: iteration, // Initialize the constructed value using the current iteration index.
             Phase: phase,
             IsRehearsal: isRehearsal,
             HarmonyMemorySize: hms,
             TotalImprovisations: totalImprovisations,
             CompletedAdaptiveBandwidthBlocks: completedBandwidthBlocks,
-            TargetObjective: target,
+            TargetObjective: target, // Initialize the constructed value using the target candidate index.
             HarmonyMemoryConsiderationRate: hmcr,
             PitchAdjustmentRate: par,
-            CurrentHarmonyMemoryMean: mean,
+            CurrentHarmonyMemoryMean: mean, // Initialize the constructed value using the current mean.
             LossStart: lossStart,
             CurrentBandwidthFractionOfRange: bandwidthFraction,
             ReplacedWorstHarmony: replacedWorst,
-            MemoryBestFitness: best,
+            MemoryBestFitness: best, // Initialize the constructed value using the best solution retained so far.
             MemoryWorstFitness: worst);
 
     private static double Mean(
         ReadOnlySpan<double> values)
-    {
+    { // Prepare the local state needed to produce the result of Mean.
         double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
         for (int i = 0;
@@ -615,11 +615,11 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
         return
             sum /
             values.Length;
-    }
+    } // End Mean after resolving its result or failure path.
 
     private static int FindBestIndex(
         ReadOnlySpan<double> values)
-    {
+    { // Prepare the local state needed to produce the result of FindBestIndex.
         int index = 0;
 
         for (int i = 1;
@@ -634,11 +634,11 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
         } // Finish the current indexed update before advancing i.
 
         return index;
-    }
+    } // End FindBestIndex after resolving its result or failure path.
 
     private static int FindWorstIndex(
         ReadOnlySpan<double> values)
-    {
+    { // Prepare the local state needed to produce the result of FindWorstIndex.
         int index = 0;
 
         for (int i = 1;
@@ -653,7 +653,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
         } // Finish the current indexed update before advancing i.
 
         return index;
-    }
+    } // End FindWorstIndex after resolving its result or failure path.
 
     private static void ValidateFinitePositiveSpans(
         IBoundedContinuousSearchSpace searchSpace) // Use the bounds and dimension from the supplied continuous representation.
@@ -683,11 +683,11 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
 
     private static void RequireFiniteObjective(
         double objective)
-    {
+    { // Limit intermediate state for RequireFiniteObjective to the current operation.
         if (!double.IsFinite(objective))
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Object Advanced PSF-HS requires finite objective values.");
         } // Keep the validation failure inside the guard condition.
-    }
+    } // Return control to the caller after RequireFiniteObjective completes.
 } // End the scope of the members that make up AdvancedParameterSettingFreeHarmonySearchObjectOptimizer.

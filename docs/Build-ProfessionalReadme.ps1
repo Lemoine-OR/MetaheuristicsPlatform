@@ -50,7 +50,7 @@ function Write-Utf8NoBomLf(
         $Path,
         $canonical,
         $encoding)
-}
+} # Return control to the caller after Write-Utf8NoBomLf completes.
 
 function Html([string]$Text) { # Encode data before inserting it into HTML.
     if ($null -eq $Text) { # Choose this path based on whether the optional input is available.
@@ -82,9 +82,9 @@ function Shorten(
             $Maximum - 3
         ).TrimEnd() +
         "...")
-}
+} # Return control to the caller after Shorten completes.
 
-function Algorithm-Url([object]$Algorithm) {
+function Algorithm-Url([object]$Algorithm) { # Keep the work and temporary values for Algorithm-Url local to this helper.
     $page = # Hold the rendered page text for the checks or updates below.
         [string]$Algorithm.page
 
@@ -111,14 +111,14 @@ function Algorithm-Url([object]$Algorithm) {
         "https://lemoine-or.github.io/MetaheuristicsPlatform/algorithms/" +
         $slug +
         ".html")
-}
+} # Return control to the caller after Algorithm-Url completes.
 
-function Family-Url([string]$FamilyId) {
+function Family-Url([string]$FamilyId) { # Keep the work and temporary values for Family-Url local to this helper.
     return (
         "docs/pages/families/" +
         $FamilyId +
         ".md")
-}
+} # Return control to the caller after Family-Url completes.
 
 function Add-Line(
     [System.Text.StringBuilder]$Builder,
@@ -137,7 +137,7 @@ function Add-Line(
     $null =
         $Builder.Append(
             "`n")
-}
+} # Return control to the caller after Add-Line completes.
 
 function Add-TwoColumnTextRow(
     [System.Text.StringBuilder]$Builder,
@@ -156,9 +156,9 @@ function Add-TwoColumnTextRow(
         '</td>')
 
     Add-Line $Builder "</tr>"
-}
+} # Return control to the caller after Add-TwoColumnTextRow completes.
 
-function New-AlgorithmCard([object]$Algorithm) {
+function New-AlgorithmCard([object]$Algorithm) { # Keep the work and temporary values for New-AlgorithmCard local to this helper.
     $url =
         Algorithm-Url `
             -Algorithm $Algorithm
@@ -229,7 +229,7 @@ function New-AlgorithmCard([object]$Algorithm) {
         $encodedDoi +
         '">DOI</a></sub>' +
         '</td>')
-}
+} # Return control to the caller after New-AlgorithmCard completes.
 
 function Add-AlgorithmTable(
     [System.Text.StringBuilder]$Builder,
@@ -284,7 +284,7 @@ function Add-AlgorithmTable(
     }
 
     Add-Line $Builder "</table>"
-}
+} # Return control to the caller after Add-AlgorithmTable completes.
 
 function Add-CompactLinks(
     [System.Text.StringBuilder]$Builder,
@@ -312,11 +312,11 @@ function Add-CompactLinks(
 
     Add-Line $Builder (
         @($links) -join "  |  ")
-}
+} # Return control to the caller after Add-CompactLinks completes.
 
-function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) {
+function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) { # Keep the work and temporary values for Get-HistoricalReadmeRequirements local to this helper.
     $docsRoot =
-        Join-Path <# Resolve the path from the specified base and child location. #> `
+        Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
             $RepositoryRoot `
             "docs"
 
@@ -326,7 +326,7 @@ function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) {
                 -LiteralPath $docsRoot `
                 -Filter "Test-*.ps1" `
                 -File |
-            Sort-Object FullName
+            Sort-Object FullName # Make the result order deterministic for display or downstream comparison.
         ) # Finish collecting the inputs for the next operation.
 
     if (@($testScripts).Length -eq 0) { # Check the stated validation precondition.
@@ -389,7 +389,7 @@ function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) {
                                 [System.Management.Automation.Language.ExpandableStringExpressionAst])
                         },
                         $true) |
-                    Sort-Object {
+                    Sort-Object { # Make the result order deterministic for display or downstream comparison.
                         $_.Extent.StartOffset
                     }
                 ) # Finish collecting the inputs for the next operation.
@@ -493,7 +493,7 @@ function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) {
                                     [System.Management.Automation.Language.ExpandableStringExpressionAst])
                             },
                             $true) |
-                        Sort-Object {
+                        Sort-Object { # Make the result order deterministic for display or downstream comparison.
                             $_.Extent.StartOffset
                         }
                     ) # Finish collecting the inputs for the next operation.
@@ -516,10 +516,10 @@ function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) {
     }
 
     $requirements |
-        Sort-Object -Unique
-}
+        Sort-Object -Unique # Make the result order deterministic for display or downstream comparison.
+} # Return control to the caller after Get-HistoricalReadmeRequirements completes.
 
-function New-ScientificComponentCard([object]$Component) {
+function New-ScientificComponentCard([object]$Component) { # Keep the work and temporary values for New-ScientificComponentCard local to this helper.
     $url =
         Html `
             -Text ([string]$Component.Url)
@@ -548,10 +548,10 @@ function New-ScientificComponentCard([object]$Component) {
         '<br><code>' +
         $code +
         '</code>')
-}
+} # Return control to the caller after New-ScientificComponentCard completes.
 
 $catalogPath = # Resolve the catalog path before reading its records.
-    Join-Path <# Resolve the path from the specified base and child location. #> `
+    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
         $Root `
         "docs\algorithm-catalog.json"
 
@@ -1355,7 +1355,7 @@ if (@($missingHistoricalRequirements).Length -ne 0) {
 
     foreach ($requirement in @(
         $missingHistoricalRequirements |
-        Sort-Object -Unique
+        Sort-Object -Unique # Make the result order deterministic for display or downstream comparison.
     )) { # Finish collecting the input list before processing its entries.
         if ($requirement.IndexOf(
                 "`r",
@@ -1534,13 +1534,13 @@ Write-Host (
     "README GENERATOR QUALITY PREFLIGHT GREEN: exact historical structure, 155 clickable algorithm identities, five mandatory clickable titles, dynamic counts, zero trailing whitespace and final Scientific components section are all satisfied.") -ForegroundColor Green
 
 $readmePath =
-    Join-Path <# Resolve the path from the specified base and child location. #> `
+    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
         $Root `
         "README.md"
 
 if ($Check) {
     if (-not (
-        Test-Path `
+        Test-Path <# Check for the expected path before reading or writing it. #> `
             -LiteralPath $readmePath `
             -PathType Leaf
     )) {

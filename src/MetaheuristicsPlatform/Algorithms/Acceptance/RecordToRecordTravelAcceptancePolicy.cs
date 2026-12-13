@@ -30,7 +30,7 @@ public sealed class RecordToRecordTravelAcceptancePolicy : ITrajectoryAcceptance
     public bool ShouldAccept(
         in TrajectoryAcceptanceContext context, // Current, candidate, and best objectives together with the trajectory decision context.
         IRandomSource random) // Run-owned random source available for stochastic acceptance.
-    {
+    { // Prepare the local state needed to produce the result of ShouldAccept.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         double d = TrajectoryObjectiveComparison.ComputeDegradation(
@@ -39,5 +39,5 @@ public sealed class RecordToRecordTravelAcceptancePolicy : ITrajectoryAcceptance
             context.CandidateObjective);
 
         return d <= Deviation;
-    }
+    } // End ShouldAccept after resolving its result or failure path.
 } // End the scope of the members that make up RecordToRecordTravelAcceptancePolicy.

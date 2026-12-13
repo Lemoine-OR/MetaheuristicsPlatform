@@ -56,7 +56,7 @@ public sealed class JadeParameterAdaptationPolicyTests // Group the scenarios th
                 Generation: 1,
                 ActivePopulationSize: populationSize, // Carry the active population size across the search step boundary.
                 FunctionEvaluations: populationSize, // Carry the active population size across the search step boundary.
-                MaximumFunctionEvaluations: null);
+                MaximumFunctionEvaluations: null); // Supply the objective-call accounting for this operation or result.
 
         policy.PrepareGeneration(
             in context, // Carry the context carrying run state and services across the search step boundary.
@@ -65,7 +65,7 @@ public sealed class JadeParameterAdaptationPolicyTests // Group the scenarios th
 
         for (int target = 0; // Index this pass using the active population size as its boundary.
              target < populationSize;
-             target++)
+             target++) // Advance the target candidate index after accounting for the current item.
         { // Process the current item selected by the target index.
             DeControlParameters sampled =
                 buffers.GetTrial(
@@ -122,11 +122,11 @@ public sealed class JadeParameterAdaptationPolicyTests // Group the scenarios th
             new DeGenerationAdaptationContext(
                 Generation: 1,
                 ActivePopulationSize: 2,
-                FunctionEvaluations: 4,
-                MaximumFunctionEvaluations: null);
+                FunctionEvaluations: 4, // Supply the objective-call accounting for this operation or result.
+                MaximumFunctionEvaluations: null); // Supply the objective-call accounting for this operation or result.
 
         DeSelectionFeedback[] feedback =
-            new[]
+            new[] // Build the sequence from the typed elements supplied below.
             { // List the values in the order expected by the receiving operation.
                 new DeSelectionFeedback(
                     0,
@@ -179,11 +179,11 @@ public sealed class JadeParameterAdaptationPolicyTests // Group the scenarios th
             new DeGenerationAdaptationContext(
                 Generation: 1,
                 ActivePopulationSize: 1,
-                FunctionEvaluations: 2,
-                MaximumFunctionEvaluations: null);
+                FunctionEvaluations: 2, // Supply the objective-call accounting for this operation or result.
+                MaximumFunctionEvaluations: null); // Supply the objective-call accounting for this operation or result.
 
         DeSelectionFeedback[] feedback =
-            new[]
+            new[] // Build the sequence from the typed elements supplied below.
             { // List the values in the order expected by the receiving operation.
                 new DeSelectionFeedback(
                     0,

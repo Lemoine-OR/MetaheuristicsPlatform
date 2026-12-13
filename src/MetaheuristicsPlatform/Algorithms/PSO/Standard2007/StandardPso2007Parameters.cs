@@ -37,8 +37,8 @@ public sealed class StandardPso2007Parameters : IMetaheuristicParameters
     } // Return normally once the applicable validation checks have passed.
 
     private static void RequirePositive(double value, string name)
-    {
+    { // Limit intermediate state for RequirePositive to the current operation.
         if (!double.IsFinite(value) || value <= 0.0)
             throw new ArgumentOutOfRangeException(name);
-    }
+    } // Return control to the caller after RequirePositive completes.
 } // End the scope of the members that make up StandardPso2007Parameters.

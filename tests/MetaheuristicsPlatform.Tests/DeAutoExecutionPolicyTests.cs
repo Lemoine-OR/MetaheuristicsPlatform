@@ -70,11 +70,11 @@ public sealed class DeAutoExecutionPolicyTests // Group the scenarios that exerc
             }; // Keep the completed fixture settings together as one input.
 
         if (Environment.ProcessorCount > 1)
-        {
+        { // Apply the case selected by the size of the inputs or current state.
             Assert.True( // Require the predicate below to hold for the resulting state.
                 options.ShouldParallelize(
                     populationSize: 2,
                     dimension: 1));
-        }
+        } // Finish processing the size-dependent case.
     } // End the scenario after all assertions have been evaluated.
 } // End the fixture scope for DeAutoExecutionPolicyTests.

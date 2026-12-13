@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.TS;
+namespace MetaheuristicsPlatform.Algorithms.TS; // Keep tabu search policies and trajectory implementations in the same family.
 
 /// <summary>Computes a stable signature for a visited configuration.</summary>
 /// <typeparam name="TSolution">Solution representation used by the search.</typeparam>

@@ -12,7 +12,7 @@ internal sealed class CmaEsGaussianSampler
     private double _spare;
 
     public double Next(IRandomSource random)
-    {
+    { // Prepare the local state needed to produce the result of Next.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         if (_hasSpare)
@@ -41,7 +41,7 @@ internal sealed class CmaEsGaussianSampler
         } // Keep the validation failure inside the guard condition.
 
         double radius =
-            Math.Sqrt(
+            Math.Sqrt( // Take the square root of the expression assembled below.
                 -2.0 * Math.Log(u1));
 
         double angle =
@@ -55,15 +55,15 @@ internal sealed class CmaEsGaussianSampler
 
         _hasSpare = true;
         return first;
-    }
+    } // End Next after resolving its result or failure path.
 
     public void Fill(
         IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         Span<double> destination)
-    {
+    { // Limit intermediate state for Fill to the current operation.
         for (int i = 0; i < destination.Length; i++) // Visit each element of destination in index order.
         { // Process the current item selected by the i index.
             destination[i] = Next(random);
         } // Finish the current indexed update before advancing i.
-    }
+    } // Return control to the caller after Fill completes.
 } // End the scope of the members that make up CmaEsGaussianSampler.

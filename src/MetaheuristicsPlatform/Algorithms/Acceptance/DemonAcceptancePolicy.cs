@@ -43,7 +43,7 @@ public sealed class DemonAcceptancePolicy : ITrajectoryAcceptancePolicy
     public bool ShouldAccept(
         in TrajectoryAcceptanceContext context, // Current, candidate, and best objectives together with the trajectory decision context.
         IRandomSource random) // Run-owned random source available for stochastic acceptance.
-    {
+    { // Prepare the local state needed to produce the result of ShouldAccept.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
         double energyChange = ComputeEnergyChange(
             context.Sense, // Pass the configured optimization direction to ComputeEnergyChange.
@@ -51,7 +51,7 @@ public sealed class DemonAcceptancePolicy : ITrajectoryAcceptancePolicy
             context.CandidateObjective);
 
         return energyChange <= Credit;
-    }
+    } // End ShouldAccept after resolving its result or failure path.
 
     /// <summary>
     /// Applies the Demon energy balance after a completed attempted transition.

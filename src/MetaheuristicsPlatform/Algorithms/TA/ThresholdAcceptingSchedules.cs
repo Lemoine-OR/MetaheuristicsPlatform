@@ -2,14 +2,14 @@ namespace MetaheuristicsPlatform.Algorithms.TA;
 
 /// <summary>Built-in monotone Threshold Accepting threshold schedules.</summary>
 public enum ThresholdAcceptingScheduleKind // Built-in monotone Threshold Accepting threshold schedules.
-{
+{ // Group the supported values of ThresholdAcceptingScheduleKind.
     /// <summary>Updates the threshold using a linear schedule.</summary>
     Linear = 0, // Updates the threshold using a linear schedule.
     /// <summary>Updates the threshold using a geometric schedule.</summary>
     Geometric = 1, // Updates the threshold using a geometric schedule.
     /// <summary>Uses a caller-supplied sequence of thresholds.</summary>
     Explicit = 2 // Uses a caller-supplied sequence of thresholds.
-}
+} // Close the set of named values used by this enumeration.
 
 /// <summary>Context supplied when a threshold level is completed.</summary>
 public readonly record struct ThresholdAcceptingScheduleContext(

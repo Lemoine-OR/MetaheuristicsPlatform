@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate
 public class AdvancedAdaptiveLargeNeighborhoodSearchBenchmarks // Keep the benchmark operation with the reusable inputs that define its workload.
 { // Keep scenario setup and checks for AdvancedAdaptiveLargeNeighborhoodSearchBenchmarks together.
     private readonly AdaptiveLargeNeighborhoodSearchParameters _parameters =
-        new()
+        new() // Construct the value that holds the method-specific settings.
         { // Supply the configuration values before the constructed object is used.
             SegmentLength = 100,
             ReactionFactor = 0.1,

@@ -182,7 +182,7 @@ public sealed class DifferentialEvolutionOptimizerTests // Group the scenarios t
                 seed, // Pass the seed controlling the stochastic sequence to DeTargetRandomStreams.
                 Xoshiro256StarStarRandomSourceFactory.Instance);
 
-        double best =
+        double best = // Keep the best available while comparing subsequent candidates.
             double.PositiveInfinity;
 
         double[] candidate = // Allocate storage for the candidate solution before filling its entries.
@@ -191,7 +191,7 @@ public sealed class DifferentialEvolutionOptimizerTests // Group the scenarios t
 
         for (int target = 0; // Index this pass using the active population size as its boundary.
              target < populationSize;
-             target++)
+             target++) // Advance the target candidate index after accounting for the current item.
         { // Process the current item selected by the target index.
             problem.SearchSpace.Sample(
                 streams.Get(target),
@@ -217,7 +217,7 @@ public sealed class DifferentialEvolutionOptimizerTests // Group the scenarios t
         EvaluationExecutionMode evaluationMode,
         DeMutationStrategy mutation,
         DeCrossoverStrategy crossover)
-    {
+    { // Prepare the local state needed to produce the result of Run.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
             new DifferentialEvolutionOptimizer();
 
@@ -258,7 +258,7 @@ public sealed class DifferentialEvolutionOptimizerTests // Group the scenarios t
             }, // Keep the completed fixture settings together as one input.
             cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
-    }
+    } // End Run after resolving its result or failure path.
 
     private static ContinuousOptimizationProblem
         CreateSphereProblem() =>
@@ -269,7 +269,7 @@ public sealed class DifferentialEvolutionOptimizerTests // Group the scenarios t
                 5.12), // Apply the same upper endpoint to every decision coordinate.
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
             static position =>
-            {
+            { // Keep the callback's work scoped to the current invocation.
                 double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
                 for (int i = 0;

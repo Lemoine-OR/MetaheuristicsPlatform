@@ -46,7 +46,7 @@ public sealed class DelegateSolutionImprover<TSolution> :
     public bool Improve( // Invokes the supplied improvement callback.
         ref TSolution solution, // Solution passed to the operation.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
-    {
+    { // Prepare the local state needed to produce the result of Improve.
         if (_byRefImprove is not null)
         { // Use the optional input only after verifying that it was supplied.
             return _byRefImprove(
@@ -57,5 +57,5 @@ public sealed class DelegateSolutionImprover<TSolution> :
         return _byValueImprove!(
             solution,
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
-    }
+    } // End Improve after resolving its result or failure path.
 } // End the scope of the members that make up DelegateSolutionImprover.

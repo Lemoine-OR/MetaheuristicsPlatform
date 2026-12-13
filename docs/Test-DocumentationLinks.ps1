@@ -10,7 +10,7 @@ $errors = New-Object System.Collections.Generic.List[string]
 
 $markdownFiles = @(
     Get-ChildItem `
-        -Path (Join-Path $Root "docs") <# Resolve the path from the specified base and child location. #> `
+        -Path (Join-Path $Root "docs") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
         -Recurse `
         -File `
         -Filter "*.md"

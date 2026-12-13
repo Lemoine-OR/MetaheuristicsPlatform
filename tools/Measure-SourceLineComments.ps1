@@ -5,8 +5,8 @@ $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
 $root = Split-Path -Parent $PSScriptRoot
-Push-Location $root
-try {
+Push-Location $root # Use the selected checkout as the base for relative paths in this operation.
+try { # Keep this operation under the cleanup that follows.
     $project = Join-Path $PSScriptRoot 'VerifySourceSyntax/VerifySourceSyntax.csproj'
     & dotnet build $project --nologo -c Release -v:q | Out-Host
     if ($LASTEXITCODE -ne 0) { throw 'Could not build the C# line audit.' }
@@ -67,5 +67,5 @@ try {
     } | ConvertTo-Json -Depth 4
 }
 finally {
-    Pop-Location
-}
+    Pop-Location # Restore the calling location after the checkout-scoped operation.
+} # Finish cleanup before control returns to the caller.

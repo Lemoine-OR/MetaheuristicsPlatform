@@ -4,7 +4,7 @@ using MetaheuristicsPlatform.Algorithms.SA; // Bring the algorithm family under 
 using MetaheuristicsPlatform.Algorithms.TA; // Bring the algorithm family under evaluation into scope.
 using MetaheuristicsPlatform.Algorithms.TS; // Bring the algorithm family under evaluation into scope.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
-using MetaheuristicsPlatform.Neighborhoods;
+using MetaheuristicsPlatform.Neighborhoods; // Use the shared neighborhood definition and candidate enumeration contracts.
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
@@ -107,9 +107,9 @@ public class MissingTrajectoryBenchmarks // Keep the benchmark operation with th
         IMetaheuristic<int, TParameters> optimizer,
         TParameters parameters)
         where TParameters : IMetaheuristicParameters
-    {
+    { // Prepare the local state needed to produce the result of Run.
         return optimizer.Optimize(_problem, parameters, _cloner, _stopping, _options);
-    }
+    } // End Run after resolving its result or failure path.
 
     private static int Initial(IOptimizationProblem<int> problem, IRandomSource random) => InitialSolution;
 
@@ -124,13 +124,13 @@ public class MissingTrajectoryBenchmarks // Keep the benchmark operation with th
         public double Evaluate(int solution) => Objective(solution);
 
         public static double Objective(int solution)
-        {
+        { // Prepare the local state needed to produce the result of Objective.
             // The ring wraps both moves and distance. The bounded ripple creates local minima near the target.
             int distance = Math.Abs(solution - 777); // Compute the computed distance once for the operations that follow.
             distance = Math.Min(distance, DomainSize - distance); // Update the computed distance for the current search step.
             int ripple = ((1031 * solution) % 257) * 32;
             return (distance * distance) + ripple;
-        }
+        } // End Objective after resolving its result or failure path.
     } // End the fixture scope for RuggedRingProblem.
 
     private sealed class RingNeighborhood :
@@ -140,7 +140,7 @@ public class MissingTrajectoryBenchmarks // Keep the benchmark operation with th
         public bool TrySampleMove(in int solution, IRandomSource random, out int move)
         { // Attempt the operation while keeping an explicit outcome for the caller.
             move = Step(random.NextInt32(MoveCount));
-            return true;
+            return true; // Report that the attempted operation succeeded.
         } // Return the outcome after resolving the method's success and failure paths.
 
         public RingEnumerator GetEnumerator(in int solution) => new();
@@ -151,16 +151,16 @@ public class MissingTrajectoryBenchmarks // Keep the benchmark operation with th
         private int _index;
 
         public bool MoveNext(out int move)
-        {
+        { // Prepare the local state needed to produce the result of MoveNext.
             if (_index == MoveCount)
-            {
+            { // Apply the case selected by the size of the inputs or current state.
                 move = default;
                 return false;
-            }
+            } // Finish processing the size-dependent case.
 
             move = Step(_index++);
             return true;
-        }
+        } // End MoveNext after resolving its result or failure path.
     } // End the fixture scope for RingEnumerator.
 
     private sealed class RingMoves : IReversibleMoveOperator<int, int, int>, IMoveObjectiveDeltaEvaluator<int, int>
@@ -175,7 +175,7 @@ public class MissingTrajectoryBenchmarks // Keep the benchmark operation with th
             out double candidateObjective)
         { // Attempt the operation while keeping an explicit outcome for the caller.
             candidateObjective = RuggedRingProblem.Objective(Candidate(solution, move)); // Update the proposed candidate objective for the current search step.
-            return true;
+            return true; // Report that the attempted operation succeeded.
         } // Return the outcome after resolving the method's success and failure paths.
     } // End the fixture scope for RingMoves.
 

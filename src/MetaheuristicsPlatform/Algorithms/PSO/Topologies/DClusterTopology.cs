@@ -139,7 +139,7 @@ public sealed class DClusterTopology : IPsoTopology
         PsoTopologyContext context,
         int first,
         int second)
-    {
+    { // Prepare the local state needed to produce the result of CompareWorstFirst.
         double firstFitness =
             context.GetCurrentFitness(first);
 
@@ -173,5 +173,5 @@ public sealed class DClusterTopology : IPsoTopology
         return comparison != 0
             ? comparison
             : first.CompareTo(second);
-    }
+    } // End CompareWorstFirst after resolving its result or failure path.
 } // End the scope of the members that make up DClusterTopology.

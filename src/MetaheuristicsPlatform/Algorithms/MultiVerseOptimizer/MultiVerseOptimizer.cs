@@ -43,7 +43,7 @@ public sealed class MultiVerseOptimizer : IMetaheuristic<double[], MultiVerseOpt
             double[][] next=CreatePopulation(n,d);Array.Copy(best,next[0],d);ReadOnlySpan<double> lo=searchSpace.LowerBounds,hi=searchSpace.UpperBounds;
             for(int rank=1;rank<n;rank++)
             { // Process the current item selected by the rank index.
-                int sourceIndex=order[rank];Array.Copy(u[sourceIndex],next[rank],d);
+                int sourceIndex=order[rank];Array.Copy(u[sourceIndex],next[rank],d); // Record the source index for later lookup or update.
                 for(int j=0;j<d;j++)
                 { // Process the current item selected by the j index.
                     if(context.Random.NextDouble()<ni[rank]){int donorRank=OriginalRoulette(ni,context.Random);next[rank][j]=u[order[donorRank]][j];}
@@ -55,7 +55,7 @@ public sealed class MultiVerseOptimizer : IMetaheuristic<double[], MultiVerseOpt
             for(int rank=0;rank<n;rank++){u[rank]=next[rank];f[rank]=context.Evaluate(u[rank],state);RequireNonNegative(f[rank]);var stop=context.EvaluateStopping(state);if(stop.ShouldStop)return context.Complete(stop,state);}
             int bi=BestIndex(f);state=new MultiVerseOptimizerState(iteration,MultiVerseOptimizerPhase.CompletedIteration,wep,tdr,f[bi]);context.CompleteIteration(state.BestInflationRate,state);var itStop=context.EvaluateStopping(state);if(itStop.ShouldStop)return context.Complete(itStop,state);
         } // Finish the current indexed update before advancing iteration.
-        return context.Complete(StoppingDecision.Stop("MaximumMVOIterations","The configured MVO iteration limit was reached."),state);
+        return context.Complete(StoppingDecision.Stop("MaximumMVOIterations","The configured MVO iteration limit was reached."),state); // Finalize optimization through the shared context so its accounting is retained.
     } // End the run after its result or stopping path has been resolved.
     private static int OriginalRoulette(double[] normalizedRates,IRandomSource random){double total=0;for(int i=0;i<normalizedRates.Length;i++)total-=normalizedRates[i];if(total==0.0)return 0;double p=random.NextDouble()*total,c=0;for(int i=0;i<normalizedRates.Length;i++){c-=normalizedRates[i];if(c>p)return i;}return 0;}
     private static int BestIndex(ReadOnlySpan<double> f){int b=0;for(int i=1;i<f.Length;i++)if(f[i]<f[b])b=i;return b;}

@@ -29,7 +29,7 @@ public class PsoRuntimeBenchmarks // Keep the benchmark operation with the reusa
 
         for (int particle = 0; // Process the particle at the current swarm index.
              particle < SwarmSize;
-             particle++)
+             particle++) // Advance the index of the particle being processed after accounting for the current item.
         { // Process the current item selected by the particle index.
             Span<double> position =
                 _buffers.GetPosition(particle);
@@ -49,7 +49,7 @@ public class PsoRuntimeBenchmarks // Keep the benchmark operation with the reusa
     { // Enter the measured operation after fixture setup.
         for (int particle = 0; // Process the particle at the current swarm index.
              particle < SwarmSize;
-             particle++)
+             particle++) // Advance the index of the particle being processed after accounting for the current item.
         { // Process the current item selected by the particle index.
             ReadOnlySpan<double> position =
                 _buffers.GetPositionReadOnly(
@@ -80,10 +80,10 @@ public class PsoRuntimeBenchmarks // Keep the benchmark operation with the reusa
                 Mode = PsoExecutionMode.Parallel // Select the behavior branch that this fixture is intended to exercise.
             }, // Keep the completed fixture settings together as one input.
             (start, end) =>
-            {
+            { // Keep the callback's work scoped to the current invocation.
                 for (int particle = start; // Process the particle at the current swarm index.
                      particle < end;
-                     particle++)
+                     particle++) // Advance the index of the particle being processed after accounting for the current item.
                 { // Process the current item selected by the particle index.
                     ReadOnlySpan<double> position =
                         _buffers.GetPositionReadOnly(

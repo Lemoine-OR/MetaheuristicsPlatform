@@ -39,7 +39,7 @@ public sealed class ScatterSearchTests // Group the scenarios that exercise this
             new ClassicalScatterSearchReferenceSetUpdateMethod<int>();
 
         var population = // Allocate storage for the parent population before filling its entries.
-            new[]
+            new[] // Construct the value that holds the parent population.
             { // List the values in the order expected by the receiving operation.
                 Point(0), // Compute the parent population using the operation and inputs below.
                 Point(1), // Compute the parent population using the operation and inputs below.
@@ -73,7 +73,7 @@ public sealed class ScatterSearchTests // Group the scenarios that exercise this
             new PairwiseNewScatterSearchSubsetGenerationMethod<int>();
 
         var referenceSet =
-            new[]
+            new[] // Build the sequence from the typed elements supplied below.
             { // List the values in the order expected by the receiving operation.
                 new ScatterSearchReferencePoint<int>(0, 0, false),
                 new ScatterSearchReferencePoint<int>(1, 1, false),
@@ -188,7 +188,7 @@ public sealed class ScatterSearchTests // Group the scenarios that exercise this
         var combination =
             new DelegateScatterSearchSolutionCombinationMethod<int>(
                 (subset, problem, random) =>
-                {
+                { // Keep the callback's work scoped to the current invocation.
                     trace.Add("combine");
                     return new[] { Average(subset) };
                 });
@@ -269,7 +269,7 @@ public sealed class ScatterSearchTests // Group the scenarios that exercise this
                 (subset, problem, random) =>
                     new[] { subset.Members[0].Solution });
 
-        int improvementCallCount = 0;
+        int improvementCallCount = 0; // Track the improvement call count separately from the candidate data.
 
         var improvement =
             new DelegateScatterSearchImprovementMethod<MutableBox>(
@@ -277,9 +277,9 @@ public sealed class ScatterSearchTests // Group the scenarios that exercise this
                  IOptimizationProblem<MutableBox> problem,
                  IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
                  CancellationToken cancellationToken) => // Receive the cancellation signal owned by the caller.
-                {
+                { // Keep the callback's work scoped to the current invocation.
                     cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
-                    improvementCallCount++;
+                    improvementCallCount++; // Advance the improvement call count before processing the next candidate.
 
                     // The first three calls improve the diversified population.
                     // Mutate only a later, combined candidate so this test isolates
@@ -350,7 +350,7 @@ public sealed class ScatterSearchTests // Group the scenarios that exercise this
             new ClassicalScatterSearchReferenceSetUpdateMethod<int>();
 
         var population = // Allocate storage for the parent population before filling its entries.
-            new[]
+            new[] // Construct the value that holds the parent population.
             { // List the values in the order expected by the receiving operation.
                 Point(0), // Compute the parent population using the operation and inputs below.
                 Point(1), // Compute the parent population using the operation and inputs below.
@@ -437,10 +437,10 @@ public sealed class ScatterSearchTests // Group the scenarios that exercise this
         public int Generate(
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-        {
+        { // Prepare the local state needed to produce the result of Generate.
             _trace.Add("diversify");
             return _values.Dequeue();
-        }
+        } // End Generate after resolving its result or failure path.
     } // End the fixture scope for TraceDiversification.
 
     private sealed class TraceImprovement :
@@ -457,10 +457,10 @@ public sealed class ScatterSearchTests // Group the scenarios that exercise this
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
             CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
-        {
+        { // Limit intermediate state for Improve to the current operation.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
             _trace.Add("improve");
-        }
+        } // Return control to the caller after Improve completes.
     } // End the fixture scope for TraceImprovement.
 
     private sealed class AbsoluteDistance :

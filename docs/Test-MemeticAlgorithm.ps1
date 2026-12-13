@@ -38,7 +38,7 @@ if ([version]([string]$version.version) -lt [version]"0.43.0") { # Check the rep
     throw "Memetic Algorithm validation: expected repository version 0.43.0 or later." # Report that the repository version does not meet the validation requirement.
 } # Continue only for a repository version supported by this check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "src\MetaheuristicsPlatform\Algorithms\GeneticAlgorithm\GenerationalGeneticAlgorithmOptimizer.cs" @( # Resolve this input relative to the repository before testing its content.
         "IGeneticAlgorithmExecutionExtension<TSolution>", # Require this specific source or documentation marker in the checked file.
         "ProcessCompletedGeneration", # Require this specific source or documentation marker in the checked file.
@@ -46,7 +46,7 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "improvementsBeforeGeneration" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "src\MetaheuristicsPlatform\Algorithms\Memetic\MemeticAlgorithmOptimizer.cs" @( # Resolve this input relative to the repository before testing its content.
         "MemeticAlgorithmOptimizer<TSolution>", # Require this specific source or documentation marker in the checked file.
         "MetaheuristicAlgorithmIds.MemeticAlgorithm", # Require this specific source or documentation marker in the checked file.
@@ -55,7 +55,7 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "MemeticGeneticExecutionExtension<TSolution>" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "src\MetaheuristicsPlatform\Algorithms\Memetic\MemeticGeneticExecutionExtension.cs" @( # Resolve this input relative to the repository before testing its content.
         "ILocalSearchProcedure<TSolution>", # Require this specific source or documentation marker in the checked file.
         "ProcessCompletedGeneration", # Require this specific source or documentation marker in the checked file.
@@ -66,7 +66,7 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "_consecutiveNonImprovingGenerations" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "src\MetaheuristicsPlatform\Algorithms\Memetic\MemeticLocalSearchPolicies.cs" @( # Resolve this input relative to the repository before testing its content.
         "EveryOffspringMemeticLocalSearchPolicy", # Require this specific source or documentation marker in the checked file.
         "PeriodicMemeticLocalSearchPolicy", # Require this specific source or documentation marker in the checked file.
@@ -76,7 +76,7 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "RequiresRanking" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "src\MetaheuristicsPlatform\Algorithms\Memetic\MemeticAlgorithmState.cs" @( # Resolve this input relative to the repository before testing its content.
         "LocalSearchInvocations", # Require this specific source or documentation marker in the checked file.
         "SuccessfulLocalSearches", # Require this specific source or documentation marker in the checked file.
@@ -86,7 +86,7 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "LocalSearchSuccessRate" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "src\MetaheuristicsPlatform\Algorithms\Memetic\MemeticLearningPolicies.cs" @( # Resolve this input relative to the repository before testing its content.
         "LamarckianMemeticLearningPolicy", # Require this specific source or documentation marker in the checked file.
         "BaldwinianMemeticLearningPolicy", # Require this specific source or documentation marker in the checked file.
@@ -94,7 +94,7 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "SelectionObjective" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "src\MetaheuristicsPlatform\Algorithms\Memetic\MemeticAlgorithmReferences.cs" @( # Resolve this input relative to the repository before testing its content.
         "Moscato1989", # Require this specific source or documentation marker in the checked file.
         "KrasnogorSmith2005", # Require this specific source or documentation marker in the checked file.
@@ -102,13 +102,13 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "Report 826" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "src\MetaheuristicsPlatform\Catalog\MetaheuristicAlgorithmIds.cs" @( # Resolve this input relative to the repository before testing its content.
         "MemeticAlgorithm", # Require this specific source or documentation marker in the checked file.
         '"memetic-algorithm-moscato-1989"' # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "src\MetaheuristicsPlatform\Catalog\MetaheuristicCatalog.cs" @( # Resolve this input relative to the repository before testing its content.
         '"memetic-algorithm-moscato-1989"', # Require this specific source or documentation marker in the checked file.
         "MemeticAlgorithmOptimizer<TSolution>", # Require this specific source or documentation marker in the checked file.
@@ -116,7 +116,7 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "10.1109/TEVC.2005.850260" # Require the recorded publication DOI to remain present.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "tests\MetaheuristicsPlatform.Tests\MemeticAlgorithmTests.cs" @( # Resolve this input relative to the repository before testing its content.
         "DisabledLocalSearchMatchesGaEvaluationAccounting", # Require this specific source or documentation marker in the checked file.
         "EveryOffspringRunsLocalSearchOnAllGeneratedChildren", # Require this specific source or documentation marker in the checked file.
@@ -159,7 +159,7 @@ foreach ($entry in @($catalog.entries)) { # Process the current catalog entry be
     } # Continue only if this validation guard passes.
 } # Complete the work for the current catalog entry before moving to the next item.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "docs\pages\components\memetic-algorithm-components.md" @( # Resolve this input relative to the repository before testing its content.
         "@page memetic_algorithm_components", # Require this specific source or documentation marker in the checked file.
         "## Executable local-improvement policies", # Require the named section in the checked documentation.
@@ -171,7 +171,7 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "10.1109/TEVC.2005.850260" # Require the recorded publication DOI to remain present.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "docs\pages\algorithms\memetic-algorithm-moscato-1989.md" @( # Resolve this input relative to the repository before testing its content.
         "## General description", # Require an overview of the algorithm.
         "## Technical specifications", # Require the implementation's technical details as a distinct section.
@@ -191,7 +191,7 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "memetic-algorithm-moscato-1989" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "docs\Build-MemeticAlgorithmDocumentation.ps1" @( # Resolve this input relative to the repository before testing its content.
         "Memetic Algorithm Components", # Require this specific source or documentation marker in the checked file.
         "memetic-algorithm-components.html", # Require this specific source or documentation marker in the checked file.
@@ -201,7 +201,7 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "mathjax@3.2.2/es5/tex-chtml.js" # Require the expected MathJax renderer in the generated page.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "README.md" @( # Resolve this input relative to the repository before testing its content.
         "Memetic Algorithm - Moscato", # Require this specific source or documentation marker in the checked file.
         "memetic-algorithm-moscato-1989", # Require this specific source or documentation marker in the checked file.
@@ -223,6 +223,6 @@ foreach ($character in $memeticBuilderSafety.ToCharArray()) {
         throw "Memetic Algorithm validation: builder source must remain ASCII-only for Windows PowerShell 5.1." # Stop before proceeding with invalid or incomplete inputs.
     } # Continue only if this validation guard passes.
 }
-Write-Host <# Emit the validation or build status after its checks complete. #> `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> `
     "Memetic Algorithm validation passed: shared GA engine + 5 local-improvement policies + Lamarckian/Baldwinian learning + exact common evaluation accounting." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

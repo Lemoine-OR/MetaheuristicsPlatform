@@ -2,7 +2,7 @@ using MetaheuristicsPlatform.Algorithms.TS; // Bring the algorithm family under 
 using MetaheuristicsPlatform.Callbacks; // Use the shared hooks for recording optimization progress.
 using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
-using MetaheuristicsPlatform.Neighborhoods;
+using MetaheuristicsPlatform.Neighborhoods; // Use the shared neighborhood definition and candidate enumeration contracts.
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 using MetaheuristicsPlatform.Trajectory.Moves; // Use the platform contracts for proposing, evaluating, and applying moves.
 
@@ -74,12 +74,12 @@ public sealed class ReactiveTabuSearchAdvancedTests // Group the scenarios that 
         TabuSearchRepetitionObservation repetition =
             new(
                 isRepetition: true,
-                previousIteration: 1,
+                previousIteration: 1, // Supply the iteration value explicitly at this interface boundary.
                 cycleLength: 4,
                 visitCount: 2);
 
         var context = new ReactiveTabuTenureContext(
-            iteration: 5,
+            iteration: 5, // Supply the iteration value explicitly at this interface boundary.
             in repetition,
             currentObjective: 3.0,
             bestObjective: 2.0);
@@ -101,7 +101,7 @@ public sealed class ReactiveTabuSearchAdvancedTests // Group the scenarios that 
             maximumTenure: 20,
             increaseFactor: 1.5,
             decreaseFactor: 0.5,
-            decreaseAfterIterationsWithoutRepetition: 3);
+            decreaseAfterIterationsWithoutRepetition: 3); // Supply the iteration value explicitly at this interface boundary.
 
         TabuSearchRepetitionObservation repetition =
             new(true, 0, 2, 2);
@@ -441,7 +441,7 @@ public sealed class ReactiveTabuSearchAdvancedTests // Group the scenarios that 
         var callback =
             new DelegateOptimizationCallback<int>(
                 (in OptimizationEvent<int> e) =>
-                {
+                { // Keep the callback's work scoped to the current invocation.
                     if (e.AlgorithmData is ReactiveTabuSearchState state)
                     {
                         finalState = state;
@@ -518,7 +518,7 @@ public sealed class ReactiveTabuSearchAdvancedTests // Group the scenarios that 
         var callback =
             new DelegateOptimizationCallback<int>(
                 (in OptimizationEvent<int> e) =>
-                {
+                { // Keep the callback's work scoped to the current invocation.
                     if (e.AlgorithmData is ReactiveTabuSearchState state)
                     {
                         finalState = state;
@@ -560,7 +560,7 @@ public sealed class ReactiveTabuSearchAdvancedTests // Group the scenarios that 
         var callback =
             new DelegateOptimizationCallback<int>(
                 (in OptimizationEvent<int> e) =>
-                {
+                { // Keep the callback's work scoped to the current invocation.
                     if (e.AlgorithmData is ReactiveTabuSearchState state)
                     {
                         finalState = state;
@@ -604,7 +604,7 @@ public sealed class ReactiveTabuSearchAdvancedTests // Group the scenarios that 
         var callback =
             new DelegateOptimizationCallback<int>(
                 (in OptimizationEvent<int> e) =>
-                {
+                { // Keep the callback's work scoped to the current invocation.
                     if (e.AlgorithmData is ReactiveTabuSearchState state)
                     {
                         finalState = state;
@@ -709,7 +709,7 @@ public sealed class ReactiveTabuSearchAdvancedTests // Group the scenarios that 
         private int _index;
 
         public bool MoveNext(out StepMove move)
-        {
+        { // Prepare the local state needed to produce the result of MoveNext.
             _index++;
 
             if (_index == 1)
@@ -726,7 +726,7 @@ public sealed class ReactiveTabuSearchAdvancedTests // Group the scenarios that 
 
             move = default;
             return false;
-        }
+        } // End MoveNext after resolving its result or failure path.
     } // End the fixture scope for LineEnumerator.
 
     private sealed class LineNeighborhood :
@@ -759,7 +759,7 @@ public sealed class ReactiveTabuSearchAdvancedTests // Group the scenarios that 
             ref int solution, // Permit the fixture operation to update the integer solution in place.
             in StepMove move)
         { // Apply the proposed operation to the supplied candidate or state.
-            ApplyCount++;
+            ApplyCount++; // Advance the apply count before processing the next candidate.
             LastAppliedDelta = move.Delta;
             solution += move.Delta; // Accumulate this contribution in the solution representation.
         } // End the update before the surrounding search consumes the resulting state.
@@ -768,10 +768,10 @@ public sealed class ReactiveTabuSearchAdvancedTests // Group the scenarios that 
             ref int solution, // Permit the fixture operation to update the integer solution in place.
             in StepMove move,
             in int undo)
-        {
-            UndoCount++;
+        { // Limit intermediate state for Undo to the current operation.
+            UndoCount++; // Advance the undo count before processing the next candidate.
             solution = undo; // Update the solution representation for the current search step.
-        }
+        } // Return control to the caller after Undo completes.
     } // End the fixture scope for CountingMoveOperator.
 
     private sealed class LineAttributeProvider :
@@ -844,7 +844,7 @@ public sealed class ReactiveTabuSearchAdvancedTests // Group the scenarios that 
                 (candidate - _target) *
                 (double)(candidate - _target);
 
-            return true;
+            return true; // Report that the attempted operation succeeded.
         } // Return the outcome after resolving the method's success and failure paths.
     } // End the fixture scope for QuadraticDeltaEvaluator.
 
@@ -862,7 +862,7 @@ public sealed class ReactiveTabuSearchAdvancedTests // Group the scenarios that 
             candidateObjective = // Update the proposed candidate objective for the current search step.
                 Math.Abs(solution + move.Delta);
 
-            return true;
+            return true; // Report that the attempted operation succeeded.
         } // Return the outcome after resolving the method's success and failure paths.
     } // End the fixture scope for AbsoluteValueDeltaEvaluator.
 
@@ -873,8 +873,8 @@ public sealed class ReactiveTabuSearchAdvancedTests // Group the scenarios that 
         public int Count => 0;
 
         public void Advance(long iteration)
-        {
-        }
+        { // Limit intermediate state for Advance to the current operation.
+        } // Return control to the caller after Advance completes.
 
         public bool IsTabu(
             in T attribute,
@@ -884,7 +884,7 @@ public sealed class ReactiveTabuSearchAdvancedTests // Group the scenarios that 
         public void Register(
             in T attribute,
             long tabuUntilIteration)
-        {
-        }
+        { // Limit intermediate state for Register to the current operation.
+        } // Return control to the caller after Register completes.
     } // End the fixture scope for NeverTabuMemory.
 } // End the fixture scope for ReactiveTabuSearchAdvancedTests.

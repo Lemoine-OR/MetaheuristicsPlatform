@@ -5,13 +5,13 @@ namespace MetaheuristicsPlatform.Algorithms.Constructive;
 
 /// <summary>Direction in which the domain-defined GRASP greedy score is better.</summary>
 public enum GraspGreedyScoreSense // Direction in which the domain-defined GRASP greedy score is better.
-{
+{ // Group the supported values of GraspGreedyScoreSense.
     /// <summary>Lower greedy scores are preferred.</summary>
     Minimize = 0, // Lower greedy scores are preferred.
 
     /// <summary>Higher greedy scores are preferred.</summary>
     Maximize = 1 // Higher greedy scores are preferred.
-}
+} // Close the set of named values used by this enumeration.
 
 /// <summary>Allocation-free cursor over constructive GRASP candidates.</summary>
 public interface IGraspCandidateEnumerator<TCandidate>

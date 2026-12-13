@@ -48,7 +48,7 @@ public sealed class GeometricSimulatedAnnealingLargeNeighborhoodAcceptancePolicy
     public bool ShouldAccept( // Decides whether to retain the proposed transition.
         in LargeNeighborhoodAcceptanceContext context, // Search state used by this operation.
         IRandomSource random) // Run-owned random source available to the operation.
-    {
+    { // Prepare the local state needed to produce the result of ShouldAccept.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         double degradation =
@@ -66,5 +66,5 @@ public sealed class GeometricSimulatedAnnealingLargeNeighborhoodAcceptancePolicy
             return false;
 
         return random.NextDouble() < Math.Exp(-degradation / temperature);
-    }
+    } // End ShouldAccept after resolving its result or failure path.
 } // End the scope of the members that make up GeometricSimulatedAnnealingLargeNeighborhoodAcceptancePolicy.

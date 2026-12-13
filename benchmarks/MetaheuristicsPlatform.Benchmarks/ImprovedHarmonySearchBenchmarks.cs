@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate
 public class ImprovedHarmonySearchBenchmarks // Keep the benchmark operation with the reusable inputs that define its workload.
 { // Keep scenario setup and checks for ImprovedHarmonySearchBenchmarks together.
     private readonly ContinuousOptimizationProblem _problem = // Reuse one bounded continuous problem across benchmark invocations.
-        new(
+        new( // Construct the value that holds the problem definition.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 30, // Size this bounded fixture to the required number of coordinates.
                 -5.0, // Apply the same lower endpoint to every decision coordinate.
@@ -19,10 +19,10 @@ public class ImprovedHarmonySearchBenchmarks // Keep the benchmark operation wit
             Sphere); // Use the sum-of-squares objective with its known minimum at the origin.
 
     private readonly ArraySolutionCloner<double> _cloner =
-        new();
+        new(); // Construct the value that holds the solution snapshot policy.
 
     private readonly ImprovedHarmonySearchParameters _parameters =
-        new()
+        new() // Construct the value that holds the method-specific settings.
         { // Supply the configuration values before the constructed object is used.
             HarmonyMemorySize = 20, // Fix the number of retained harmonies in the fixture.
             MaximumImprovisations = 200,

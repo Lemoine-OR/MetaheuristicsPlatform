@@ -99,7 +99,7 @@ public sealed class ClonedTrajectoryStepExecutor<
         OptimizationSense sense, // Direction in which objective values are compared.
         IRandomSource random, // Run-owned random source available to the operation.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
-    {
+    { // Prepare the local state needed to produce the result of Execute.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
@@ -108,7 +108,7 @@ public sealed class ClonedTrajectoryStepExecutor<
             _deltaEvaluator.TryEvaluateCandidateObjective(
                 in solution, // Pass the solution representation to TryEvaluateCandidateObjective.
                 currentObjective, // Pass the incumbent objective to TryEvaluateCandidateObjective.
-                in move,
+                in move, // Pass the existing move by read-only reference without copying its representation.
                 out double deltaCandidateObjective))
         {
             var deltaContext =
@@ -138,7 +138,7 @@ public sealed class ClonedTrajectoryStepExecutor<
                     acceptedCandidate;
             }
 
-            return
+            return // Package this path's result using TrajectoryStepResult.
                 new TrajectoryStepResult(
                     Accepted: accepted,
                     UsedDeltaEvaluation: true,
@@ -189,7 +189,7 @@ public sealed class ClonedTrajectoryStepExecutor<
                 candidate;
         }
 
-        return
+        return // Package this path's result using TrajectoryStepResult.
             new TrajectoryStepResult(
                 Accepted: fullAccepted,
                 UsedDeltaEvaluation: false,
@@ -205,5 +205,5 @@ public sealed class ClonedTrajectoryStepExecutor<
                         : currentObjective,
                 Quality:
                     fullContext.Quality);
-    }
+    } // End Execute after resolving its result or failure path.
 } // End the scope of the members that make up ClonedTrajectoryStepExecutor.

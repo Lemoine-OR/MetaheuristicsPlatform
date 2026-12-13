@@ -46,9 +46,9 @@ New-Item `
     -Path $componentDirectory |
     Out-Null
 
-Copy-Item <# Stage the source artifact at the destination expected by downstream consumers. #> `
+Copy-Item <# Stage the source artifact at the destination expected by downstream consumers. #> <# Stage a copy of the input artifact for the next build or validation step. #> `
     -LiteralPath $catalogPath `
-    -Destination (Join-Path $Site "advanced-scatter-search-catalog.json") <# Resolve the path from the specified base and child location. #> `
+    -Destination (Join-Path $Site "advanced-scatter-search-catalog.json") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
     -Force
 
 $cards = # Accumulate rendered cards before composing the page.
@@ -238,6 +238,6 @@ if(-not $algorithmHtml.Contains(
 
 Write-Utf8 $algorithmPath $algorithmHtml
 
-Write-Host <# Emit the validation or build status after its checks complete. #> `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> `
     "Advanced Scatter Search documentation generated: 5 implemented, 6 reviewed/deferred." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

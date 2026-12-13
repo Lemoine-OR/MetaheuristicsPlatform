@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate
 public class FireflyAlgorithmBenchmarks // Keep the benchmark operation with the reusable inputs that define its workload.
 { // Keep scenario setup and checks for FireflyAlgorithmBenchmarks together.
     private readonly ContinuousOptimizationProblem _problem = // Reuse one bounded continuous problem across benchmark invocations.
-        new(
+        new( // Construct the value that holds the problem definition.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 30, // Size this bounded fixture to the required number of coordinates.
                 -5.0, // Apply the same lower endpoint to every decision coordinate.
@@ -19,10 +19,10 @@ public class FireflyAlgorithmBenchmarks // Keep the benchmark operation with the
             Sphere); // Use the sum-of-squares objective with its known minimum at the origin.
 
     private readonly ArraySolutionCloner<double> _cloner =
-        new();
+        new(); // Construct the value that holds the solution snapshot policy.
 
     private readonly FireflyParameters _parameters =
-        new()
+        new() // Construct the value that holds the method-specific settings.
         { // Supply the configuration values before the constructed object is used.
             PopulationSize = 20, // Fix the initial population size for this scenario.
             MaximumIterations = 20, // Bound the number of search updates this fixture can run.

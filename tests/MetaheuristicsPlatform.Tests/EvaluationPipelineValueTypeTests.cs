@@ -23,7 +23,7 @@ public sealed class EvaluationPipelineValueTypeTests // Group the scenarios that
                         static (
                             ref ValueSolution solution,
                             CancellationToken _) => // Receive the cancellation signal owned by the caller.
-                        {
+                        { // Keep the callback's work scoped to the current invocation.
                             solution = // Update the solution representation for the current search step.
                                 new ValueSolution(
                                     solution.Value + 2);
@@ -35,7 +35,7 @@ public sealed class EvaluationPipelineValueTypeTests // Group the scenarios that
                         static (
                             ref ValueSolution solution,
                             CancellationToken _) => // Receive the cancellation signal owned by the caller.
-                        {
+                        { // Keep the callback's work scoped to the current invocation.
                             solution = // Update the solution representation for the current search step.
                                 new ValueSolution(
                                     solution.Value * 3);
@@ -64,7 +64,7 @@ public sealed class EvaluationPipelineValueTypeTests // Group the scenarios that
     { // Set up the input and exercise the contract under test.
         SolutionMutationDelegate<ValueSolution> repair =
             static (solution, _) =>
-            {
+            { // Keep the callback's work scoped to the current invocation.
                 solution = // Update the solution representation for the current search step.
                     new ValueSolution(
                         solution.Value + 1);
@@ -95,7 +95,7 @@ public sealed class EvaluationPipelineValueTypeTests // Group the scenarios that
                         static (
                             ref ReferenceSolution solution,
                             CancellationToken _) => // Receive the cancellation signal owned by the caller.
-                        {
+                        { // Keep the callback's work scoped to the current invocation.
                             solution = // Update the solution representation for the current search step.
                                 new ReferenceSolution(
                                     solution.Value + 10);

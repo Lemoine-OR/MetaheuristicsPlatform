@@ -13,7 +13,7 @@ public sealed class FrrmabHyperHeuristicOptimizer :
 { // Keep the implementation and owned state for FrrmabHyperHeuristicOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
-        new()
+        new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.FrrmabHyperHeuristic,
             Name = "Fitness-Rate-Rank Multi-Armed Bandit",
@@ -21,10 +21,10 @@ public sealed class FrrmabHyperHeuristicOptimizer :
             SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
             Families = // Group the implementation under the scientific families listed below.
                 MetaheuristicFamily.Other |
-                MetaheuristicFamily.Hybrid,
+                MetaheuristicFamily.Hybrid, // Include hybrid search in the descriptor's family classification.
             Mechanisms = // Record the operational mechanisms exposed in the descriptor.
-                MetaheuristicMechanism.MemoryBased |
-                MetaheuristicMechanism.Adaptive |
+                MetaheuristicMechanism.MemoryBased | // Advertise the algorithm's use of retained search history.
+                MetaheuristicMechanism.Adaptive | // Advertise the algorithm's adaptive update mechanism.
                 MetaheuristicMechanism.Hybrid,
             SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
                 SearchSpaceKind.Continuous | // Include this representation in the descriptor's supported-space mask.
@@ -35,7 +35,7 @@ public sealed class FrrmabHyperHeuristicOptimizer :
                 SearchSpaceKind.Mixed, // Include mixed variable representations in the supported-space mask.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References = // Associate the descriptor with its existing scientific reference records.
-                new[]
+                new[] // Build the sequence from the typed elements supplied below.
                 { // List the values in the order expected by the receiving operation.
                     FrrmabHyperHeuristicOptimizerReferences.Primary
                 } // Keep the array entries together as one ordered input.
@@ -53,7 +53,7 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     { // Enter the optimization pipeline for the supplied problem and controls.
-        ArgumentNullException.ThrowIfNull(domain);
+        ArgumentNullException.ThrowIfNull(domain); // Require a domain before obtaining its objective, operators, or representation.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         parameters.Validate(); // Reject inconsistent search settings before using them.
         HyperHeuristicToolkit.ValidateDomain(domain);
@@ -64,7 +64,7 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
         int evaluations = 0; // Start local evaluation accounting before this operation makes any objective calls.
         HyperHeuristicCandidate current = // Compute the incumbent solution once for the operations that follow.
             HyperHeuristicToolkit.Initialize(domain, random, ref evaluations); // Compute the incumbent solution using the operation and inputs below.
-        HyperHeuristicCandidate best =
+        HyperHeuristicCandidate best = // Keep the best available while comparing subsequent candidates.
             new(current.Solution.Clone(), current.Objective);
         List<string> trace = new(parameters.MaximumIterations);
         int count = domain.Heuristics.Count;
@@ -105,10 +105,10 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
     } // End the run after its result or stopping path has been resolved.
 
     private static int FitnessRateRank(IReadOnlyList<int> pulls, IReadOnlyList<double> rewards, int iteration, double exploration, IRandomSource random)
-    {
+    { // Prepare the local state needed to produce the result of FitnessRateRank.
         for (int i=0;i<pulls.Count;i++) if (pulls[i]==0) return i;
         double[] score = new double[pulls.Count];
         for (int i=0;i<score.Length;i++) score[i]=rewards[i]+exploration*Math.Sqrt(Math.Log(Math.Max(2,iteration+1))/pulls[i]);
         return HyperHeuristicToolkit.BestScoreIndex(score, random);
-    }
+    } // End FitnessRateRank after resolving its result or failure path.
 } // End the scope of the members that make up FrrmabHyperHeuristicOptimizer.

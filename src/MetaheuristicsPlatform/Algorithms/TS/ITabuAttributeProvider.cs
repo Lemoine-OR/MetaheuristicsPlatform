@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.TS;
+namespace MetaheuristicsPlatform.Algorithms.TS; // Keep tabu search policies and trajectory implementations in the same family.
 
 /// <summary>
 /// Maps domain moves to solution attributes used by short-term tabu memory.

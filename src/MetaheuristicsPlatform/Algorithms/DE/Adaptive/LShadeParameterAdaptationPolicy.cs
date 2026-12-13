@@ -85,7 +85,7 @@ public sealed class LShadeParameterAdaptationPolicy :
 
         for (int target = 0; // Process one target candidate per pass of this generation loop.
              target < activePopulationSize;
-             target++)
+             target++) // Advance the target candidate index after accounting for the current item.
         { // Process the current item selected by the target index.
             buffers.SetParent(
                 target, // Pass the target candidate index to SetParent.
@@ -105,7 +105,7 @@ public sealed class LShadeParameterAdaptationPolicy :
         in DeGenerationAdaptationContext context, // Generation state used by the adaptation policy.
         DeParameterBuffers buffers, // Workspace receiving the control parameters.
         DeTargetRandomStreams randomStreams) // Target-owned random streams available to the policy.
-    {
+    { // Limit intermediate state for PrepareGeneration to the current operation.
         ArgumentNullException.ThrowIfNull(buffers);
         ArgumentNullException.ThrowIfNull(randomStreams);
 
@@ -115,12 +115,12 @@ public sealed class LShadeParameterAdaptationPolicy :
 
         for (int target = 0; // Process one target candidate per pass of this generation loop.
              target < context.ActivePopulationSize;
-             target++)
+             target++) // Advance the target candidate index after accounting for the current item.
         { // Process the current item selected by the target index.
             var random = // Compute the caller's random stream once for the operations that follow.
                 randomStreams.Get(target); // Compute the caller's random stream using the operation and inputs below.
 
-            int memoryIndex =
+            int memoryIndex = // Record the memory index for later lookup or update.
                 random.NextInt32( // Select an integer index using the supplied random stream and bounds.
                     _memory.Capacity);
 
@@ -128,9 +128,9 @@ public sealed class LShadeParameterAdaptationPolicy :
 
             if (_memory.IsCrossoverTerminal(
                     memoryIndex))
-            {
+            { // Keep the work that requires this condition separate from its alternative.
                 cr = 0.0;
-            }
+            } // Finish the selected case before the common continuation.
             else
             { // Handle the complementary case after the preceding condition failed.
                 cr =
@@ -142,7 +142,7 @@ public sealed class LShadeParameterAdaptationPolicy :
                             DistributionScale),
                         0.0,
                         1.0);
-            }
+            } // Finish the alternative path before continuing.
 
             double f;
 
@@ -173,7 +173,7 @@ public sealed class LShadeParameterAdaptationPolicy :
                 target, // Pass the target candidate index to SetTrial.
                 in trial); // Pass the proposed trial representation to SetTrial.
         } // Finish the current indexed update before advancing target.
-    }
+    } // Return control to the caller after PrepareGeneration completes.
 
     /// <summary>Consumes selection feedback after a generation finishes.</summary>
     /// <param name="context">State of the completed generation.</param>
@@ -198,13 +198,13 @@ public sealed class LShadeParameterAdaptationPolicy :
                 nameof(feedback));
         } // Continue into the operation only when the guard permits it.
 
-        int successCount = 0;
+        int successCount = 0; // Track the success count separately from the candidate data.
         double totalImprovement = 0.0;
         double maximumSuccessfulCr = 0.0;
 
         for (int target = 0; // Process one target candidate per pass of this generation loop.
              target < context.ActivePopulationSize;
-             target++)
+             target++) // Advance the target candidate index after accounting for the current item.
         { // Process the current item selected by the target index.
             ref readonly DeSelectionFeedback item =
                 ref feedback[target];
@@ -241,13 +241,13 @@ public sealed class LShadeParameterAdaptationPolicy :
                     maximumSuccessfulCr,
                     successful.CrossoverProbability);
 
-            successCount++;
+            successCount++; // Advance the success count before processing the next candidate.
         } // Finish the current indexed update before advancing target.
 
         if (successCount == 0)
-        {
+        { // Apply the case selected by the size of the inputs or current state.
             return;
-        }
+        } // Finish processing the size-dependent case.
 
         if (_memory.IsCrossoverTerminal(
                 _memory.Position) ||
@@ -264,7 +264,7 @@ public sealed class LShadeParameterAdaptationPolicy :
 
         for (int target = 0; // Process one target candidate per pass of this generation loop.
              target < context.ActivePopulationSize;
-             target++)
+             target++) // Advance the target candidate index after accounting for the current item.
         { // Process the current item selected by the target index.
             ref readonly DeSelectionFeedback item =
                 ref feedback[target];

@@ -5,7 +5,7 @@ using MetaheuristicsPlatform.Algorithms.IteratedGreedy; // Bring the algorithm f
 using MetaheuristicsPlatform.Algorithms.Neighborhood; // Bring the algorithm family under evaluation into scope.
 using MetaheuristicsPlatform.Algorithms.ScatterSearch; // Bring the algorithm family under evaluation into scope.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
-using MetaheuristicsPlatform.Neighborhoods;
+using MetaheuristicsPlatform.Neighborhoods; // Use the shared neighborhood definition and candidate enumeration contracts.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 using MetaheuristicsPlatform.Trajectory.Moves; // Use the platform contracts for proposing, evaluating, and applying moves.
@@ -128,7 +128,7 @@ public class MissingConstructiveBenchmarks // Keep the benchmark operation with 
     } // Finish publication of this operation's outcome.
 
     private static int PickBit(int mask, IRandomSource random)
-    {
+    { // Prepare the local state needed to produce the result of PickBit.
         int index = random.NextInt32(BitOperations.PopCount((uint)mask));
         for (int i = 0; i < index; i++)
         { // Process the current item selected by the i index.
@@ -136,15 +136,15 @@ public class MissingConstructiveBenchmarks // Keep the benchmark operation with 
         } // Finish the current indexed update before advancing i.
 
         return mask & -mask;
-    }
+    } // End PickBit after resolving its result or failure path.
 
     private static int GreedyComplete(int partial)
-    {
+    { // Prepare the local state needed to produce the result of GreedyComplete.
         while (BitOperations.PopCount((uint)partial) < SelectionSize)
         { // Perform one pass while the loop condition still permits progress.
             var candidates = new BitEnumerator(ItemMask ^ partial);
-            int bestBit = 0;
-            int bestCost = int.MaxValue;
+            int bestBit = 0; // Keep the best bit available while comparing subsequent candidates.
+            int bestCost = int.MaxValue; // Keep the best cost available while comparing subsequent candidates.
             while (candidates.MoveNext(out int bit))
             { // Perform one pass while the loop condition still permits progress.
                 int cost = SubsetProblem.Cost(partial | bit);
@@ -159,18 +159,18 @@ public class MissingConstructiveBenchmarks // Keep the benchmark operation with 
         } // Return to the condition before attempting another pass.
 
         return partial;
-    }
+    } // End GreedyComplete after resolving its result or failure path.
 
     private static int DestroySubset(
         ref int subset, int destructionSize, IOptimizationProblem<int> problem, IRandomSource random)
-    {
+    { // Prepare the local state needed to produce the result of DestroySubset.
         for (int i = 0; i < destructionSize; i++)
         { // Process the current item selected by the i index.
             subset ^= PickBit(subset, random);
         } // Finish the current indexed update before advancing i.
 
         return destructionSize;
-    }
+    } // End DestroySubset after resolving its result or failure path.
 
     private static void ReconstructSubset(
         ref int subset, in int removedCount, IOptimizationProblem<int> problem, IRandomSource random) =>
@@ -181,17 +181,17 @@ public class MissingConstructiveBenchmarks // Keep the benchmark operation with 
         public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
 
         public double Evaluate(int subset)
-        {
+        { // Prepare the local state needed to produce the result of Evaluate.
             if (BitOperations.PopCount((uint)subset) != SelectionSize)
             { // Stop at the input or state boundary when the preceding guard fails.
                 throw new ArgumentException("Only complete subsets can be evaluated.", nameof(subset));
             } // Continue into the operation only when the guard permits it.
 
             return Cost(subset);
-        }
+        } // End Evaluate after resolving its result or failure path.
 
         public static int Cost(int subset)
-        {
+        { // Prepare the local state needed to produce the result of Cost.
             // Adjacent choices interact, so the greedy scores depend on the partial subset.
             int cost = 1 + 7 * BitOperations.PopCount((uint)(subset & (subset >> 1)));
             var items = new BitEnumerator(subset);
@@ -202,7 +202,7 @@ public class MissingConstructiveBenchmarks // Keep the benchmark operation with 
             } // Return to the condition before attempting another pass.
 
             return cost;
-        }
+        } // End Cost after resolving its result or failure path.
     } // End the fixture scope for SubsetProblem.
 
     private sealed class SubsetConstruction : IGraspConstructionModel<int, int, BitEnumerator>
@@ -229,11 +229,11 @@ public class MissingConstructiveBenchmarks // Keep the benchmark operation with 
         private int _available = available;
 
         public bool MoveNext(out int bit)
-        {
+        { // Prepare the local state needed to produce the result of MoveNext.
             bit = _available & -_available;
             _available ^= bit;
             return bit != 0;
-        }
+        } // End MoveNext after resolving its result or failure path.
     } // End the fixture scope for BitEnumerator.
 
     private struct ExchangeEnumerator(int removals, int additions) : INeighborhoodEnumerator<int>
@@ -243,7 +243,7 @@ public class MissingConstructiveBenchmarks // Keep the benchmark operation with 
         private int _removed;
 
         public bool MoveNext(out int move)
-        {
+        { // Prepare the local state needed to produce the result of MoveNext.
             int added;
             while (!_additions.MoveNext(out added))
             { // Perform one pass while the loop condition still permits progress.
@@ -258,7 +258,7 @@ public class MissingConstructiveBenchmarks // Keep the benchmark operation with 
 
             move = _removed | added;
             return true;
-        }
+        } // End MoveNext after resolving its result or failure path.
     } // End the fixture scope for ExchangeEnumerator.
 
     private sealed class ExchangeNeighborhood :

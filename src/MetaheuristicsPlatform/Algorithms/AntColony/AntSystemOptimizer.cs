@@ -82,9 +82,9 @@ public sealed class AntSystemOptimizer<
             SearchSpaceKind.Mixed, // Include mixed variable representations in the supported-space mask.
         IsStochastic = true, // Indicate that the algorithm consumes a random stream.
         References = // Associate the descriptor with its existing scientific reference records.
-        [
+        [ // Provide the following sequence in the order expected by its consumer.
             AntSystemReferences.DorigoManiezzoColorni1996
-        ]
+        ] // Complete the sequence before passing its elements to the next operation.
     };
 
     /// <summary>Creates the default configuration for this optimizer.</summary>
@@ -128,20 +128,20 @@ public sealed class AntSystemOptimizer<
 
         var pheromones =
             new AntSystemPheromoneMemory<TPheromoneKey>(
-                parameters.InitialPheromone,
-                parameters.EvaporationRate,
+                parameters.InitialPheromone, // Use the configured initial pheromone for this operation.
+                parameters.EvaporationRate, // Use the configured evaporation rate for this operation.
                 _pheromoneKeyComparer);
 
         var state =
             new AntSystemState(
-                IterationsCompleted: 0,
+                IterationsCompleted: 0, // Supply the iteration value explicitly at this interface boundary.
                 AntsConstructed: 0,
                 ConstructionSteps: 0,
-                TransitionEvaluations: 0,
+                TransitionEvaluations: 0, // Supply the objective-call accounting for this operation or result.
                 PheromoneEntries: 0,
                 EvaporationRounds: 0,
                 PheromoneDepositApplications: 0,
-                LastIterationBestObjective: null);
+                LastIterationBestObjective: null); // Supply the iteration value explicitly at this interface boundary.
 
         context.Start(state); // Publish the initial state before advancing the search.
 
@@ -152,13 +152,13 @@ public sealed class AntSystemOptimizer<
 
         for (int iteration = 1; // Index this pass using the configured iteration limit as its boundary.
              iteration <= parameters.MaximumIterations;
-             iteration++)
+             iteration++) // Advance the current iteration index after accounting for the current item.
         { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             var colony =
                 new List<CompletedAnt>(
-                    parameters.AntCount);
+                    parameters.AntCount); // Use the configured ant count for this operation.
 
             double? iterationBest = null;
 
@@ -173,9 +173,9 @@ public sealed class AntSystemOptimizer<
                         problem, // Pass the problem definition to Construct.
                         context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
                         pheromones,
-                        parameters.Alpha,
-                        parameters.Beta,
-                        parameters.MaximumConstructionSteps,
+                        parameters.Alpha, // Use the configured alpha for this operation.
+                        parameters.Beta, // Use the configured beta for this operation.
+                        parameters.MaximumConstructionSteps, // Use the configured maximum construction steps for this operation.
                         cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
                 antsConstructed++;
@@ -246,7 +246,7 @@ public sealed class AntSystemOptimizer<
                         completed.Solution,
                         completed.Objective,
                         ant,
-                        parameters.AntCount,
+                        parameters.AntCount, // Use the configured ant count for this operation.
                         problem); // Pass the problem definition to GetDeposit.
 
                 if (!double.IsFinite(deposit) ||
@@ -282,9 +282,9 @@ public sealed class AntSystemOptimizer<
                 context.EvaluateStopping(state); // Check the configured stopping policy against the current run snapshot.
 
             if (iterationStop.ShouldStop)
-            {
-                return context.Complete(iterationStop, state);
-            }
+            { // Honor the current stop decision before attempting more search work.
+                return context.Complete(iterationStop, state); // Finalize optimization through the shared context so its accounting is retained.
+            } // Keep the termination handling within the positive stop branch.
         } // Finish the current indexed update before advancing iteration.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.

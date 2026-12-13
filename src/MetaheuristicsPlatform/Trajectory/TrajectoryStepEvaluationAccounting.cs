@@ -26,11 +26,11 @@ public static class TrajectoryStepEvaluationAccounting
         ISolutionCloner<TSolution> solutionCloner, // The policy for copying candidate solutions.
         in TSolution currentSolution, // The incumbent solution before applying the candidate step.
         in TrajectoryStepResult step) // The trajectory step being registered.
-    {
+    { // Prepare the local state needed to produce the result of RegisterVisitedStep.
         ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
         ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
 
-        long evaluationIndex =
+        long evaluationIndex = // Record the evaluation index for later lookup or update.
             context.RegisterExternalProbeEvaluation(step.CandidateObjective, step);
 
         if (step.Accepted && context.WouldImprove(step.CandidateObjective))
@@ -45,5 +45,5 @@ public static class TrajectoryStepEvaluationAccounting
         }
 
         return evaluationIndex;
-    }
+    } // End RegisterVisitedStep after resolving its result or failure path.
 } // End the scope of the members that make up TrajectoryStepEvaluationAccounting.

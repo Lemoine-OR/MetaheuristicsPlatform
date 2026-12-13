@@ -10,11 +10,11 @@ function Read-Utf8([string]$Relative) { # Resolve an input relative to the confi
     return [System.IO.File]::ReadAllText((Join-Path $Root $Relative))
 } # Return to the caller after decoding the requested file.
 
-function Get-PropertyValue([object]$Object, [string]$Name) {
+function Get-PropertyValue([object]$Object, [string]$Name) { # Keep the work and temporary values for Get-PropertyValue local to this helper.
     $property = $Object.PSObject.Properties[$Name]
     if ($null -eq $property) { return $null }
     return $property.Value
-}
+} # Return control to the caller after Get-PropertyValue completes.
 
 $requiredFiles = @(
     "src\MetaheuristicsPlatform\Algorithms\Neighborhood\NeighborhoodSearchContracts.cs",

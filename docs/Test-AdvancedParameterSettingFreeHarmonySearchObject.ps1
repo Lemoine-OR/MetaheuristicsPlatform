@@ -140,6 +140,6 @@ if ($page.Contains('\\f') -or
     throw "Object APSF-HS validation: doubled Doxygen/TeX escaping detected." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.
 
-Write-Host <# Emit the validation or build status after its checks complete. #> `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> `
     "Object APSF-HS validation passed: Jeong-Park-Geem-Sim 2020 Equations (7),(8),(9), minimization target semantics and object-only adaptive bandwidth executable." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

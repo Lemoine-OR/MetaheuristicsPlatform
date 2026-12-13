@@ -24,24 +24,24 @@ public sealed class UndirectedGraphBuilder
 
     /// <summary>Adds an undirected edge. Duplicate edges are ignored.</summary>
     public void AddEdge(int first, int second) // Adds an undirected edge. Duplicate edges are ignored.
-    {
+    { // Limit intermediate state for AddEdge to the current operation.
         ValidateNode(first);
         ValidateNode(second);
         _edges.Add(Encode(first, second));
-    }
+    } // Return control to the caller after AddEdge completes.
 
     /// <summary>Adds a self-loop to each node.</summary>
     public void AddSelfLoops() // Adds a self-loop to each node.
-    {
+    { // Limit intermediate state for AddSelfLoops to the current operation.
         for (int i = 0; i < NodeCount; i++)
         { // Process the current item selected by the i index.
             AddEdge(i, i);
         } // Finish the current indexed update before advancing i.
-    }
+    } // Return control to the caller after AddSelfLoops completes.
 
     /// <summary>Adds all pairwise edges in a clique.</summary>
     public void AddClique(ReadOnlySpan<int> nodes, bool includeSelf = false) // Adds all pairwise edges in a clique.
-    {
+    { // Limit intermediate state for AddClique to the current operation.
         for (int i = 0; i < nodes.Length; i++) // Visit each element of nodes in index order.
         { // Process the current item selected by the i index.
             ValidateNode(nodes[i]);
@@ -56,18 +56,18 @@ public sealed class UndirectedGraphBuilder
                 AddEdge(nodes[i], nodes[j]);
             } // Finish the current indexed update before advancing j.
         } // Finish the current indexed update before advancing i.
-    }
+    } // Return control to the caller after AddClique completes.
 
     /// <summary>Builds the immutable CSR graph.</summary>
     public NeighborhoodGraph Build() // Builds the immutable CSR graph.
-    {
+    { // Prepare the local state needed to produce the result of Build.
         List<int>[] adjacency = new List<int>[NodeCount];
         for (int i = 0; i < adjacency.Length; i++) // Visit each element of adjacency in index order.
         { // Process the current item selected by the i index.
             adjacency[i] = [];
         } // Finish the current indexed update before advancing i.
 
-        int selfLoopCount = 0;
+        int selfLoopCount = 0; // Track the self loop count separately from the candidate data.
 
         foreach (ulong encoded in _edges)
         { // Handle the current encoded from the input sequence.
@@ -76,13 +76,13 @@ public sealed class UndirectedGraphBuilder
             adjacency[first].Add(second);
 
             if (first == second)
-            {
-                selfLoopCount++;
-            }
+            { // Keep the work that requires this condition separate from its alternative.
+                selfLoopCount++; // Advance the self loop count before processing the next candidate.
+            } // Finish the selected case before the common continuation.
             else
             { // Handle the complementary case after the preceding condition failed.
                 adjacency[second].Add(first);
-            }
+            } // Finish the alternative path before continuing.
         } // Finish the current encoded before advancing the sequence.
 
         int[] offsets = new int[NodeCount + 1];
@@ -106,26 +106,26 @@ public sealed class UndirectedGraphBuilder
             write += adjacency[i].Count;
         } // Finish the current indexed update before advancing i.
 
-        return new NeighborhoodGraph(
+        return new NeighborhoodGraph( // Package this path's result using NeighborhoodGraph.
             NodeCount,
             offsets,
             neighbors,
             _edges.Count,
             selfLoopCount);
-    }
+    } // End Build after resolving its result or failure path.
 
     internal static ulong Encode(int first, int second)
-    {
+    { // Prepare the local state needed to produce the result of Encode.
         uint a = (uint)Math.Min(first, second);
         uint b = (uint)Math.Max(first, second);
         return ((ulong)a << 32) | b;
-    }
+    } // End Encode after resolving its result or failure path.
 
     internal static void Decode(ulong encoded, out int first, out int second)
-    {
+    { // Limit intermediate state for Decode to the current operation.
         first = (int)(encoded >> 32);
         second = (int)(encoded & uint.MaxValue);
-    }
+    } // Return control to the caller after Decode completes.
 
     private void ValidateNode(int node)
     { // Check the preconditions handled by ValidateNode.

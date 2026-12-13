@@ -80,7 +80,7 @@ public static class TrajectoryObjectiveComparison // Compares trajectory objecti
         OptimizationSense sense, // Direction in which objective values are compared.
         double candidate, // Candidate considered by the operation.
         double current) // The incumbent objective in the comparison.
-    {
+    { // Prepare the local state needed to produce the result of Classify.
         if (IsBetter(
                 sense, // Pass the objective direction to IsBetter.
                 candidate, // Pass the candidate solution to IsBetter.
@@ -100,5 +100,5 @@ public static class TrajectoryObjectiveComparison // Compares trajectory objecti
 
         return
             TrajectoryTransitionQuality.Worsening;
-    }
+    } // End Classify after resolving its result or failure path.
 } // End the scope of the members that make up TrajectoryObjectiveComparison.

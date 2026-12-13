@@ -113,7 +113,7 @@ public sealed class CoreArchitectureConformanceTests // Group the scenarios that
 
     private static OptimizationContext<double> NewContext(MetaheuristicDescriptor descriptor) =>
         new(
-            descriptor,
+            descriptor, // Initialize the constructed value using the implementation descriptor.
             new ScalarProblem(),
             new ImmutableSolutionCloner<double>(),
             new MaxIterationsStoppingCriterion(3),
@@ -124,7 +124,7 @@ public sealed class CoreArchitectureConformanceTests // Group the scenarios that
         MetaheuristicSolutionModel solutionModel,
         MetaheuristicFamily family,
         MetaheuristicMechanism mechanism) =>
-        new()
+        new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = id,
             Name = id,

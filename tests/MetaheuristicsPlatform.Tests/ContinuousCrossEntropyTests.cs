@@ -31,7 +31,7 @@ public sealed class ContinuousCrossEntropyTests // Group the scenarios that exer
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new ContinuousCrossEntropyOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
-                CreateSphere(4),
+                CreateSphere(4), // Use the sphere objective over four decision coordinates.
                 new ContinuousCrossEntropyParameters
                 { // Supply the configuration values before the constructed object is used.
                     SampleCount = 10,
@@ -57,7 +57,7 @@ public sealed class ContinuousCrossEntropyTests // Group the scenarios that exer
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new ContinuousCrossEntropyOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
-                CreateSphere(4),
+                CreateSphere(4), // Use the sphere objective over four decision coordinates.
                 new ContinuousCrossEntropyParameters
                 { // Supply the configuration values before the constructed object is used.
                     SampleCount = 10,
@@ -175,7 +175,7 @@ public sealed class ContinuousCrossEntropyTests // Group the scenarios that exer
 
     private static double Sphere( // Define the sum-of-squares objective used to exercise this optimizer.
         ReadOnlySpan<double> x) // Read the candidate coordinates without copying them for the sphere objective.
-    {
+    { // Prepare the local state needed to produce the result of Sphere.
         double sum = 0.0; // Start the coordinate sum from its additive identity.
 
         for (int i = 0; i < x.Length; i++) // Visit each element of x in index order.
@@ -186,7 +186,7 @@ public sealed class ContinuousCrossEntropyTests // Group the scenarios that exer
         } // Finish the current indexed update before advancing i.
 
         return sum; // Return the contributions accumulated over the input coordinates.
-    }
+    } // End Sphere after resolving its result or failure path.
 
     private sealed class NeverStoppingCriterion : // Provide a fixture policy that leaves termination to the other configured limits.
         IStoppingCriterion

@@ -210,9 +210,9 @@ public sealed class AdvancedIteratedGreedyTests // Group the scenarios that exer
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new IteratedGreedyDestructionSizeContext(
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
-                Iteration: 1,
+                Iteration: 1, // Supply the iteration value explicitly at this interface boundary.
                 BaseDestructionSize: 4,
-                ConsecutiveNonImprovingIterations: stagnation,
+                ConsecutiveNonImprovingIterations: stagnation, // Supply the iteration value explicitly at this interface boundary.
                 CurrentObjective: 10.0,
                 BestObjective: 9.0);
 
@@ -261,7 +261,7 @@ public sealed class AdvancedIteratedGreedyTests // Group the scenarios that exer
             int destructionSize,
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-        {
+        { // Prepare the local state needed to produce the result of Destroy.
             _sizes.Add(
                 destructionSize);
 
@@ -270,7 +270,7 @@ public sealed class AdvancedIteratedGreedyTests // Group the scenarios that exer
 
             return
                 destructionSize;
-        }
+        } // End Destroy after resolving its result or failure path.
     } // End the fixture scope for RecordingDestruction.
 
     private sealed class WorseningConstruction :
@@ -281,10 +281,10 @@ public sealed class AdvancedIteratedGreedyTests // Group the scenarios that exer
             in int removedComponents,
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-        {
+        { // Limit intermediate state for Reconstruct to the current operation.
             partialSolution +=
                 removedComponents + 2;
-        }
+        } // Return control to the caller after Reconstruct completes.
     } // End the fixture scope for WorseningConstruction.
 
     private sealed class ImprovingConstruction :
@@ -295,10 +295,10 @@ public sealed class AdvancedIteratedGreedyTests // Group the scenarios that exer
             in int removedComponents,
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-        {
+        { // Limit intermediate state for Reconstruct to the current operation.
             partialSolution +=
                 removedComponents - 1;
-        }
+        } // Return control to the caller after Reconstruct completes.
     } // End the fixture scope for ImprovingConstruction.
 
     private sealed class TraceDestruction :
@@ -315,11 +315,11 @@ public sealed class AdvancedIteratedGreedyTests // Group the scenarios that exer
             int destructionSize,
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-        {
+        { // Prepare the local state needed to produce the result of Destroy.
             _trace.Add("destroy");
             partialSolution -= destructionSize;
             return destructionSize;
-        }
+        } // End Destroy after resolving its result or failure path.
     } // End the fixture scope for TraceDestruction.
 
     private sealed class TracePartialImprovement :
@@ -337,11 +337,11 @@ public sealed class AdvancedIteratedGreedyTests // Group the scenarios that exer
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
             CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
-        {
+        { // Limit intermediate state for Improve to the current operation.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
             _trace.Add("partial-improve");
             partialSolution--;
-        }
+        } // Return control to the caller after Improve completes.
     } // End the fixture scope for TracePartialImprovement.
 
     private sealed class TraceConstruction :
@@ -358,10 +358,10 @@ public sealed class AdvancedIteratedGreedyTests // Group the scenarios that exer
             in int removedComponents,
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-        {
+        { // Limit intermediate state for Reconstruct to the current operation.
             _trace.Add("reconstruct");
             partialSolution += removedComponents;
-        }
+        } // Return control to the caller after Reconstruct completes.
     } // End the fixture scope for TraceConstruction.
 
     private sealed class CandidateObjectiveAwareStoppingCriterion :
@@ -373,7 +373,7 @@ public sealed class AdvancedIteratedGreedyTests // Group the scenarios that exer
         public StoppingDecision Evaluate( // Implement the checkpoint decision exposed by this fixture's stopping policy.
             in OptimizationState state, // Read the current run snapshot without modifying it.
             OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
-        {
+        { // Prepare the local state needed to produce the result of Evaluate.
             if (state.Evaluations < 2)
                 return StoppingDecision.Continue(Name);
 
@@ -385,6 +385,6 @@ public sealed class AdvancedIteratedGreedyTests // Group the scenarios that exer
             } // Keep the validation failure inside the guard condition.
 
             return StoppingDecision.Stop(Name);
-        }
+        } // End Evaluate after resolving its result or failure path.
     } // End the fixture scope for CandidateObjectiveAwareStoppingCriterion.
 } // End the fixture scope for AdvancedIteratedGreedyTests.

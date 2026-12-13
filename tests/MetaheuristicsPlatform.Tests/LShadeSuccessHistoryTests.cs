@@ -92,11 +92,11 @@ public sealed class LShadeSuccessHistoryTests // Group the scenarios that exerci
             new DeGenerationAdaptationContext(
                 Generation: 1,
                 ActivePopulationSize: 2,
-                FunctionEvaluations: 4,
-                MaximumFunctionEvaluations: 100);
+                FunctionEvaluations: 4, // Supply the objective-call accounting for this operation or result.
+                MaximumFunctionEvaluations: 100); // Supply the objective-call accounting for this operation or result.
 
         DeSelectionFeedback[] feedback =
-            new[]
+            new[] // Build the sequence from the typed elements supplied below.
             { // List the values in the order expected by the receiving operation.
                 new DeSelectionFeedback(
                     0,
@@ -171,11 +171,11 @@ public sealed class LShadeSuccessHistoryTests // Group the scenarios that exerci
             new DeGenerationAdaptationContext(
                 Generation: 1,
                 ActivePopulationSize: 1,
-                FunctionEvaluations: 2,
-                MaximumFunctionEvaluations: 100);
+                FunctionEvaluations: 2, // Supply the objective-call accounting for this operation or result.
+                MaximumFunctionEvaluations: 100); // Supply the objective-call accounting for this operation or result.
 
         DeSelectionFeedback[] feedback =
-            new[]
+            new[] // Build the sequence from the typed elements supplied below.
             { // List the values in the order expected by the receiving operation.
                 new DeSelectionFeedback(
                     0,

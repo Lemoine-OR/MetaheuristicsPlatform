@@ -18,9 +18,9 @@ $timestamp = Get-Date -Format "yyyyMMdd-HHmmss"
 $reportRoot = Join-Path $PSScriptRoot "Reports\PsoCalibration\$timestamp"
 New-Item -ItemType Directory -Force -Path $reportRoot | Out-Null
 
-Push-Location $root
+Push-Location $root # Use the selected checkout as the base for relative paths in this operation.
 
-try {
+try { # Keep this operation under the cleanup that follows.
     Write-Host ""
     Write-Host "=== BUILD RELEASE ===" -ForegroundColor Cyan
     & dotnet build "MetaheuristicsPlatform.sln" -c Release
@@ -74,9 +74,9 @@ try {
     $artifactRoot = Join-Path $root "BenchmarkDotNet.Artifacts"
 
     if (Test-Path $artifactRoot) { # Choose this path based on the path existence check.
-        Copy-Item <# Stage the source artifact at the destination expected by downstream consumers. #> `
+        Copy-Item <# Stage the source artifact at the destination expected by downstream consumers. #> <# Stage a copy of the input artifact for the next build or validation step. #> `
             $artifactRoot `
-            (Join-Path $reportRoot "BenchmarkDotNet.Artifacts") <# Resolve the path from the specified base and child location. #> `
+            (Join-Path $reportRoot "BenchmarkDotNet.Artifacts") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
             -Recurse `
             -Force
     } # Complete the actions selected by the path existence check.
@@ -95,7 +95,7 @@ try {
 
     $machineInfo |
         Set-Content `
-            (Join-Path $reportRoot "machine-info.txt") <# Resolve the path from the specified base and child location. #> `
+            (Join-Path $reportRoot "machine-info.txt") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
             -Encoding utf8
 
     Write-Host ""
@@ -103,5 +103,5 @@ try {
     Write-Host "Report: $reportRoot"
 }
 finally {
-    Pop-Location
-}
+    Pop-Location # Restore the calling location after the checkout-scoped operation.
+} # Finish cleanup before control returns to the caller.

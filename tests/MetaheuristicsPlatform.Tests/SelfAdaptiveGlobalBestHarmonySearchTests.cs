@@ -117,7 +117,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchTests // Group the scenar
         Assert.All( // Apply the property being tested to every returned element.
             callback.CompletedStates,
             state =>
-            {
+            { // Keep the callback's work scoped to the current invocation.
                 Assert.InRange( // Check that the measured value satisfies the fixture's permitted interval.
                     state.HarmonyMemoryConsiderationRate,
                     0.9,
@@ -284,7 +284,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchTests // Group the scenar
                 MetaheuristicAlgorithmIds.SelfAdaptiveGlobalBestHarmonySearch);
 
         string[] ids =
-        [
+        [ // Provide the following sequence in the order expected by its consumer.
             canonical.Descriptor.Id,
             improved.Descriptor.Id,
             globalBest.Descriptor.Id,
@@ -298,7 +298,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchTests // Group the scenar
 
     private static OptimizationResult<double[]> RunDeterministic() => // Run the fixed-input scenario used to verify reproducibility.
         new SelfAdaptiveGlobalBestHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
-            CreateSphere(5),
+            CreateSphere(5), // Use the sphere objective over five decision coordinates.
             new SelfAdaptiveGlobalBestHarmonySearchParameters
             { // Supply the configuration values before the constructed object is used.
                 HarmonyMemorySize = 5, // Fix the number of retained harmonies in the fixture.
@@ -333,7 +333,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchTests // Group the scenar
 
     private static double Sphere( // Define the sum-of-squares objective used to exercise this optimizer.
         ReadOnlySpan<double> x) // Read the candidate coordinates without copying them for the sphere objective.
-    {
+    { // Prepare the local state needed to produce the result of Sphere.
         double sum = 0.0; // Start the coordinate sum from its additive identity.
 
         for (int i = 0; i < x.Length; i++) // Visit each element of x in index order.
@@ -344,7 +344,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchTests // Group the scenar
         } // Finish the current indexed update before advancing i.
 
         return sum; // Return the contributions accumulated over the input coordinates.
-    }
+    } // End Sphere after resolving its result or failure path.
 
     private sealed class NeverStoppingCriterion : // Provide a fixture policy that leaves termination to the other configured limits.
         IStoppingCriterion
@@ -371,7 +371,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchTests // Group the scenar
 
         public void OnEvent(
             in OptimizationEvent<double[]> optimizationEvent)
-        {
+        { // Limit intermediate state for OnEvent to the current operation.
             if (optimizationEvent.AlgorithmData is
                 SelfAdaptiveGlobalBestHarmonySearchState state &&
                 state.Phase ==
@@ -380,6 +380,6 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchTests // Group the scenar
                 CompletedStates.Add(
                     state); // Pass the current algorithm state to Add.
             }
-        }
+        } // Return control to the caller after OnEvent completes.
     } // End the fixture scope for StateCaptureCallback.
 } // End the fixture scope for SelfAdaptiveGlobalBestHarmonySearchTests.

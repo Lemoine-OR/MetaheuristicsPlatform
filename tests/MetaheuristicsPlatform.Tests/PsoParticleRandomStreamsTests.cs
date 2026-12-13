@@ -22,7 +22,7 @@ public sealed class PsoParticleRandomStreamsTests // Group the scenarios that ex
 
         for (int particle = 0; // Process the particle at the current swarm index.
              particle < 10;
-             particle++)
+             particle++) // Advance the index of the particle being processed after accounting for the current item.
         { // Process the current item selected by the particle index.
             for (int draw = 0;
                  draw < 20;

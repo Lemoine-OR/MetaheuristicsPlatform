@@ -13,7 +13,7 @@ public sealed class BiobjectiveMultimodalEaOptimizer :
 { // Keep the implementation and owned state for BiobjectiveMultimodalEaOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
-        new()
+        new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.BiobjectiveMultimodalEa,
             Name = "Bi-Objective Evolutionary Multimodal Optimizer",
@@ -24,7 +24,7 @@ public sealed class BiobjectiveMultimodalEaOptimizer :
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References = // Associate the descriptor with its existing scientific reference records.
-                new[]
+                new[] // Build the sequence from the typed elements supplied below.
                 { // List the values in the order expected by the receiving operation.
                     BiobjectiveMultimodalEaOptimizerReferences.Primary
                 } // Keep the array entries together as one ordered input.
@@ -66,7 +66,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
 
         for (int generation = 0; // Index this pass using the configured generation limit as its boundary.
              generation < parameters.MaximumGenerations;
-             generation++)
+             generation++) // Advance the current generation index after accounting for the current item.
         { // Process the current item selected by the generation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
@@ -91,15 +91,15 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                         second.Position,
                         problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
                         random, // Pass the caller's random stream to SbxChild.
-                        parameters.CrossoverProbability,
-                        parameters.DistributionIndex);
+                        parameters.CrossoverProbability, // Use the configured crossover probability for this operation.
+                        parameters.DistributionIndex); // Use the configured distribution index for this operation.
 
                 MultimodalToolkit.PolynomialMutate(
                     child,
                     problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
                     random, // Pass the caller's random stream to PolynomialMutate.
                     mutationProbability,
-                    parameters.DistributionIndex);
+                    parameters.DistributionIndex); // Use the configured distribution index for this operation.
 
                 offspring.Add(
                     MultimodalToolkit.Evaluate(
@@ -119,16 +119,16 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                     union,
                     parameters.PopulationSize, // Pass the configured population size to BuildBiobjectiveScores.
                     problem, // Pass the problem definition to BuildBiobjectiveScores.
-                    parameters.GradientStep,
+                    parameters.GradientStep, // Use the configured gradient step for this operation.
                     ref evaluations); // Pass the objective-evaluation count to BuildBiobjectiveScores.
         } // Finish the current indexed update before advancing generation.
 
-        return new MultimodalOptimizationResult(
+        return new MultimodalOptimizationResult( // Package this path's result using MultimodalOptimizationResult.
             MultimodalToolkit.ExtractDistinctOptima(
                 population, // Pass the parent population to ExtractDistinctOptima.
                 problem.Sense, // Carry the problem's minimize or maximize direction into this operation.
-                parameters.NicheRadius,
-                parameters.MaximumOptima),
+                parameters.NicheRadius, // Use the configured niche radius for this operation.
+                parameters.MaximumOptima), // Use the configured maximum optima for this operation.
             evaluations, // Pass the objective-evaluation count to MultimodalOptimizationResult.
             parameters.MaximumGenerations, // Pass the configured generation limit to MultimodalOptimizationResult.
             seed); // Pass the seed controlling the stochastic sequence to MultimodalOptimizationResult.
@@ -140,7 +140,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         IContinuousMultimodalOptimizationProblem problem,
         double gradientStep,
         ref int evaluations)
-    {
+    { // Prepare the local state needed to produce the result of BuildBiobjectiveScores.
         double[] gradientNorm =
             new double[candidates.Count];
 
@@ -228,14 +228,14 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         } // Return to the condition before attempting another pass.
 
         return selected;
-    }
+    } // End BuildBiobjectiveScores after resolving its result or failure path.
 
     private static double GradientNorm(
         ReadOnlySpan<double> position,
         IContinuousMultimodalOptimizationProblem problem,
         double relativeStep,
         ref int evaluations)
-    {
+    { // Prepare the local state needed to produce the result of GradientNorm.
         ReadOnlySpan<double> lower =
             problem.SearchSpace.LowerBounds;
 
@@ -290,6 +290,6 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         } // Finish the current indexed update before advancing d.
 
         return Math.Sqrt(squaredNorm);
-    }
+    } // End GradientNorm after resolving its result or failure path.
 
 } // End the scope of the members that make up BiobjectiveMultimodalEaOptimizer.

@@ -1,7 +1,7 @@
 using MetaheuristicsPlatform.Algorithms.Neighborhood; // Bring the algorithm family under evaluation into scope.
 using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
-using MetaheuristicsPlatform.Neighborhoods;
+using MetaheuristicsPlatform.Neighborhoods; // Use the shared neighborhood definition and candidate enumeration contracts.
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 using MetaheuristicsPlatform.Trajectory.Moves; // Use the platform contracts for proposing, evaluating, and applying moves.
 
@@ -215,7 +215,7 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
         private int _index;
 
         public bool MoveNext(out int move)
-        {
+        { // Prepare the local state needed to produce the result of MoveNext.
             if (_index == 0)
             {
                 _index++;
@@ -232,7 +232,7 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
 
             move = default;
             return false;
-        }
+        } // End MoveNext after resolving its result or failure path.
     } // End the fixture scope for StepEnumerator.
 
     private sealed class BoundsApplicability :
@@ -241,10 +241,10 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
         public bool IsApplicable(
             in int solution, // Read the integer fixture state without replacing it.
             in int move)
-        {
+        { // Prepare the local state needed to produce the result of IsApplicable.
             int candidate = solution + move;
             return candidate >= 0 && candidate <= 2;
-        }
+        } // End IsApplicable after resolving its result or failure path.
     } // End the fixture scope for BoundsApplicability.
 
     private sealed class IntMoveOperator :
@@ -328,7 +328,7 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
         } // Complete SingleFeatureEnumerator construction after its initialization steps.
 
         public bool MoveNext(out int feature)
-        {
+        { // Prepare the local state needed to produce the result of MoveNext.
             if (_index >= _count)
             {
                 feature = default;
@@ -338,7 +338,7 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
             feature = _index == 0 ? _first : _second;
             _index++;
             return true;
-        }
+        } // End MoveNext after resolving its result or failure path.
     } // End the fixture scope for SingleFeatureEnumerator.
 
     private sealed class PiecewiseObjectiveDeltaEvaluator :
@@ -352,7 +352,7 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
         { // Attempt the operation while keeping an explicit outcome for the caller.
             candidateObjective = // Update the proposed candidate objective for the current search step.
                 PiecewiseMinProblem.Value(solution + move);
-            return true;
+            return true; // Report that the attempted operation succeeded.
         } // Return the outcome after resolving the method's success and failure paths.
     } // End the fixture scope for PiecewiseObjectiveDeltaEvaluator.
 
@@ -373,7 +373,7 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
             int feature = FeatureFor(candidate);
             penalties.TryGetValue(feature, out int penalty);
             candidatePenaltySum = penalty;
-            return true;
+            return true; // Report that the attempted operation succeeded.
         } // Return the outcome after resolving the method's success and failure paths.
     } // End the fixture scope for SingleFeaturePenaltyDeltaEvaluator.
 
@@ -405,10 +405,10 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
             OptimizationSense.Minimize;
 
         public double Evaluate(int solution)
-        {
+        { // Prepare the local state needed to produce the result of Evaluate.
             FullEvaluations++;
             return PiecewiseMinProblem.Value(solution);
-        }
+        } // End Evaluate after resolving its result or failure path.
     } // End the fixture scope for CountingPiecewiseMinProblem.
 
     private sealed class PiecewiseMaxProblem :

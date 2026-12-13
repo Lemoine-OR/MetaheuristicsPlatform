@@ -177,19 +177,19 @@ internal static class MultimodalToolkit
     public static double Key(
         double objective,
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
-    {
+    { // Prepare the local state needed to produce the result of Key.
         return sense == OptimizationSense.Minimize
             ? objective
             : -objective;
-    }
+    } // End Key after resolving its result or failure path.
 
     public static bool Better(
         double left,
         double right,
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
-    {
+    { // Prepare the local state needed to produce the result of Better.
         return Key(left, sense) < Key(right, sense);
-    }
+    } // End Better after resolving its result or failure path.
 
     public static MultimodalCandidate Evaluate(
         IContinuousMultimodalOptimizationProblem problem,
@@ -197,8 +197,8 @@ internal static class MultimodalToolkit
         ref int evaluations)
     { // Keep the evaluation state and temporary results scoped to this call.
         double objective = problem.Evaluate(position); // Compute the objective value once for the operations that follow.
-        evaluations++;
-        return new MultimodalCandidate(position, objective);
+        evaluations++; // Advance the objective-evaluation count after accounting for the current item.
+        return new MultimodalCandidate(position, objective); // Package this path's result using MultimodalCandidate.
     } // Finish this evaluation path before returning control to the caller.
 
     public static List<MultimodalCandidate> Initialize(
@@ -222,7 +222,7 @@ internal static class MultimodalToolkit
     public static double Distance(
         ReadOnlySpan<double> left,
         ReadOnlySpan<double> right)
-    {
+    { // Prepare the local state needed to produce the result of Distance.
         double sum = 0.0; // Initialize the running sum before accumulating contributions.
         for (int i = 0; i < left.Length; i++) // Visit each element of left in index order.
         { // Process the current item selected by the i index.
@@ -231,14 +231,14 @@ internal static class MultimodalToolkit
         } // Finish the current indexed update before advancing i.
 
         return Math.Sqrt(sum);
-    }
+    } // End Distance after resolving its result or failure path.
 
     public static int ClosestIndex(
         IReadOnlyList<MultimodalCandidate> population,
         ReadOnlySpan<double> position)
-    {
+    { // Prepare the local state needed to produce the result of ClosestIndex.
         int best = 0; // Initialize the best solution retained so far before accumulating contributions.
-        double bestDistance =
+        double bestDistance = // Keep the best distance available while comparing subsequent candidates.
             Distance(population[0].Position, position);
 
         for (int i = 1; i < population.Count; i++)
@@ -254,13 +254,13 @@ internal static class MultimodalToolkit
         } // Finish the current indexed update before advancing i.
 
         return best; // Return the best solution retained so far to the caller.
-    }
+    } // End ClosestIndex after resolving its result or failure path.
 
     public static int[] NearestIndices(
         IReadOnlyList<MultimodalCandidate> population,
         int targetIndex,
         int count)
-    {
+    { // Prepare the local state needed to produce the result of NearestIndices.
         return Enumerable.Range(0, population.Count)
             .Where(index => index != targetIndex)
             .OrderBy(index =>
@@ -269,11 +269,11 @@ internal static class MultimodalToolkit
                     population[index].Position))
             .Take(Math.Min(count, population.Count - 1))
             .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
-    }
+    } // End NearestIndices after resolving its result or failure path.
 
     public static double MedianNearestNeighborDistance(
         IReadOnlyList<MultimodalCandidate> population)
-    {
+    { // Prepare the local state needed to produce the result of MedianNearestNeighborDistance.
         if (population.Count < 2)
             return 0.0;
 
@@ -281,7 +281,7 @@ internal static class MultimodalToolkit
 
         for (int i = 0; i < population.Count; i++)
         { // Process the current item selected by the i index.
-            double best = double.PositiveInfinity;
+            double best = double.PositiveInfinity; // Keep the best available while comparing subsequent candidates.
 
             for (int j = 0; j < population.Count; j++)
             { // Process the current item selected by the j index.
@@ -300,7 +300,7 @@ internal static class MultimodalToolkit
 
         Array.Sort(nearest);
         return nearest[nearest.Length / 2];
-    }
+    } // End MedianNearestNeighborDistance after resolving its result or failure path.
 
     public static double[] SbxChild(
         ReadOnlySpan<double> first,
@@ -309,7 +309,7 @@ internal static class MultimodalToolkit
         IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         double crossoverProbability,
         double distributionIndex)
-    {
+    { // Prepare the local state needed to produce the result of SbxChild.
         double[] child = first.ToArray();
 
         if (random.NextDouble() > crossoverProbability)
@@ -343,7 +343,7 @@ internal static class MultimodalToolkit
         } // Finish the current indexed update before advancing i.
 
         return child;
-    }
+    } // End SbxChild after resolving its result or failure path.
 
     public static void PolynomialMutate(
         Span<double> position,
@@ -351,7 +351,7 @@ internal static class MultimodalToolkit
         IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         double probability,
         double distributionIndex)
-    {
+    { // Limit intermediate state for PolynomialMutate to the current operation.
         ReadOnlySpan<double> lower = space.LowerBounds;
         ReadOnlySpan<double> upper = space.UpperBounds;
 
@@ -371,7 +371,7 @@ internal static class MultimodalToolkit
                         2.0 * u,
                         1.0 / (distributionIndex + 1.0)) - 1.0
                     : 1.0 -
-                      Math.Pow(
+                      Math.Pow( // Apply the specified exponent to the supplied base.
                         2.0 * (1.0 - u),
                         1.0 / (distributionIndex + 1.0));
 
@@ -381,7 +381,7 @@ internal static class MultimodalToolkit
                     lower[i],
                     upper[i]);
         } // Finish the current indexed update before advancing i.
-    }
+    } // Return control to the caller after PolynomialMutate completes.
 
     public static double[] DifferentialTrial(
         IReadOnlyList<MultimodalCandidate> population,
@@ -391,7 +391,7 @@ internal static class MultimodalToolkit
         IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         double differentialWeight,
         double crossoverProbability)
-    {
+    { // Prepare the local state needed to produce the result of DifferentialTrial.
         int[] available =
             pool
                 .Where(index => index != targetIndex)
@@ -453,14 +453,14 @@ internal static class MultimodalToolkit
         } // Finish the current indexed update before advancing d.
 
         return trial; // Return the proposed trial representation to the caller.
-    }
+    } // End DifferentialTrial after resolving its result or failure path.
 
     public static List<MultimodalPoint> ExtractDistinctOptima(
         IReadOnlyList<MultimodalCandidate> population,
         OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         double nicheRadius,
         int maximumOptima)
-    {
+    { // Prepare the local state needed to produce the result of ExtractDistinctOptima.
         List<MultimodalPoint> optima = new();
 
         foreach (MultimodalCandidate candidate in
@@ -485,5 +485,5 @@ internal static class MultimodalToolkit
         } // Finish the current candidate before advancing the sequence.
 
         return optima;
-    }
+    } // End ExtractDistinctOptima after resolving its result or failure path.
 } // End the scope of the members that make up MultimodalToolkit.

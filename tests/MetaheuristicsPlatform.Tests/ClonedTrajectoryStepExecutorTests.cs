@@ -11,7 +11,7 @@ public sealed class ClonedTrajectoryStepExecutorTests // Group the scenarios tha
     [Fact] // Run this scenario once with its fixed fixture.
     public void DeltaRejectedMoveDoesNotClone()
     { // Set up the input and exercise the contract under test.
-        int cloneCount = 0;
+        int cloneCount = 0; // Track the clone count separately from the candidate data.
 
         var executor =
             new ClonedTrajectoryStepExecutor<
@@ -20,8 +20,8 @@ public sealed class ClonedTrajectoryStepExecutorTests // Group the scenarios tha
                 new AddMoveOperator(),
                 (
                     in IntSolution solution) =>
-                {
-                    cloneCount++;
+                { // Keep the callback's work scoped to the current invocation.
+                    cloneCount++; // Advance the clone count before processing the next candidate.
                     return solution; // Return the solution representation to the caller.
                 },
                 static (
@@ -44,8 +44,8 @@ public sealed class ClonedTrajectoryStepExecutorTests // Group the scenarios tha
                 ref solution, // Pass the solution representation to Execute.
                 currentObjective: 10.0,
                 bestObjective: 10.0,
-                in move,
-                iteration: 1,
+                in move, // Pass the existing move by read-only reference without copying its representation.
+                iteration: 1, // Supply the iteration value explicitly at this interface boundary.
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
                 random, // Pass the caller's random stream to Execute.
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
@@ -92,8 +92,8 @@ public sealed class ClonedTrajectoryStepExecutorTests // Group the scenarios tha
                 ref solution, // Pass the solution representation to Execute.
                 currentObjective: 10.0,
                 bestObjective: 10.0,
-                in move,
-                iteration: 1,
+                in move, // Pass the existing move by read-only reference without copying its representation.
+                iteration: 1, // Supply the iteration value explicitly at this interface boundary.
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
                 random, // Pass the caller's random stream to Execute.
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
@@ -148,7 +148,7 @@ public sealed class ClonedTrajectoryStepExecutorTests // Group the scenarios tha
                 currentObjective + // Include the incumbent objective as an additive contribution.
                 move.Delta;
 
-            return true;
+            return true; // Report that the attempted operation succeeded.
         } // Return the outcome after resolving the method's success and failure paths.
     } // End the fixture scope for AddMoveDeltaEvaluator.
 } // End the fixture scope for ClonedTrajectoryStepExecutorTests.

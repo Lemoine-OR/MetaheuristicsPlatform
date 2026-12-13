@@ -25,12 +25,12 @@ Run `pwsh -NoProfile -File tools/Measure-SourceLineComments.ps1` from the reposi
 
 | Source group | Files measured | Code lines | With an inline comment |
 | --- | ---: | ---: | ---: |
-| Library C# | 809 | 66,672 | 29,618 |
-| Test C# | 224 | 30,341 | 18,008 |
-| Benchmark C# | 145 | 10,418 | 8,186 |
+| Library C# | 809 | 66,672 | 33,079 |
+| Test C# | 224 | 30,341 | 18,708 |
+| Benchmark C# | 145 | 10,418 | 8,391 |
 | Tool C# | 2 | 149 | 149 |
-| PowerShell | 196 | 19,470 | 9,580 |
-| **Total** | **1,376** | **127,050** | **65,541**** |
+| PowerShell | 196 | 19,470 | 9,684 |
+| **Total** | **1,376** | **127,050** | **70,011**** |
 
 ### Cross-cutting contracts
 
@@ -93,6 +93,10 @@ This batch adds 15,233 English inline comments in 851 C# and PowerShell files. I
 ### Shared search state, hyper-heuristics, and audit tools
 
 This batch adds 13,461 English same-line comments across 835 tracked C# and PowerShell files. It explains search-state transfers, evaluation and progress bookkeeping, optional-data branches, and fixture setup and assertions. All 24 matched hyper-heuristic test and benchmark fixtures and both C# audit tools now have same-line comments on every code line. The PowerShell pass documents continued commands, output paths, and iteration over validation data. No changes were made to the simulated annealing transition benchmark in the batch where an insertion failed Roslyn's equivalence check. The audit reports 65,541 of 127,050 lines with a same-line comment and 61,509 remaining.
+
+### Search boundaries and fixture inputs
+
+This batch adds 4,470 qualifying same-line English annotations in 658 C# and PowerShell files. It documents search and validation branches, state and result construction, fixture arguments, and script helper and cleanup boundaries. Some script continuation annotations fall outside the same-line metric. The audit reports 70,011 of 127,050 lines with an inline comment and 57,039 remaining.
 
 ## Source equivalence
 

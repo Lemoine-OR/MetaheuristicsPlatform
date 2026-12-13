@@ -20,13 +20,13 @@ public static class EvaluationExecutionPolicy
         EvaluationCharacteristics characteristics, // Problem capability and relative cost information.
         EvaluationExecutionOptions options, // Requested mode and execution limits.
         int processorCount) // Number of processors available to the policy.
-    {
+    { // Prepare the local state needed to produce the result of ShouldParallelize.
         if (candidateCount <= 1 ||
             processorCount <= 1 ||
             !characteristics.SupportsParallelEvaluation)
-        {
+        { // Apply the case selected by the size of the inputs or current state.
             return false;
-        }
+        } // Finish processing the size-dependent case.
 
         options.Validate();
 
@@ -42,7 +42,7 @@ public static class EvaluationExecutionPolicy
                     processorCount),
             _ => throw new ArgumentOutOfRangeException() // Use this fallback for modes that have no more specific branch.
         };
-    }
+    } // End ShouldParallelize after resolving its result or failure path.
 
     /// <summary>Uses the objective-cost hint and a workload estimate to choose automatic scheduling.</summary>
     /// <param name="candidateCount">Number of independent candidate evaluations.</param>
@@ -56,13 +56,13 @@ public static class EvaluationExecutionPolicy
         int representationDimension, // Dimension of the candidate representation. The workload estimate uses at least one.
         EvaluationCharacteristics characteristics, // Parallel capability and relative evaluation cost declared by the problem.
         int processorCount) // Number of processors available to the policy.
-    {
+    { // Prepare the local state needed to produce the result of ShouldAutoParallelize.
         if (candidateCount <= 1 ||
             processorCount <= 1 ||
             !characteristics.SupportsParallelEvaluation)
-        {
+        { // Apply the case selected by the size of the inputs or current state.
             return false;
-        }
+        } // Finish processing the size-dependent case.
 
         // Widen before multiplication so the workload estimate survives large batches or dimensions.
         long work =
@@ -95,14 +95,14 @@ public static class EvaluationExecutionPolicy
 
             _ => false // Use this fallback for modes that have no more specific branch.
         };
-    }
+    } // End ShouldAutoParallelize after resolving its result or failure path.
 
     // Require both enough candidates to distribute and enough estimated work to amortize scheduling.
     private static bool PsoLikeCheapWorkRule(
         int candidateCount,
         long work,
         int processorCount)
-    {
+    { // Prepare the local state needed to produce the result of PsoLikeCheapWorkRule.
         int minimumCandidates =
             Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                 16,
@@ -116,5 +116,5 @@ public static class EvaluationExecutionPolicy
         return
             candidateCount >= minimumCandidates &&
             work >= minimumWork;
-    }
+    } // End PsoLikeCheapWorkRule after resolving its result or failure path.
 } // End the scope of the members that make up EvaluationExecutionPolicy.

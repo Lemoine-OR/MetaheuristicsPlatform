@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.TS;
+namespace MetaheuristicsPlatform.Algorithms.TS; // Keep tabu search policies and trajectory implementations in the same family.
 
 /// <summary>
 /// Expiration-based attribute memory with ordered removal of expired entries.
@@ -40,7 +40,7 @@ public sealed class ExpirationTabuMemory<TAttribute> :
     /// <summary>Advances memory to the supplied search iteration.</summary>
     /// <param name="iteration">Current iteration used to expire obsolete restrictions.</param>
     public void Advance(long iteration) // Advances memory to the supplied search iteration.
-    {
+    { // Limit intermediate state for Advance to the current operation.
         while (_expirations.TryPeek(
                    out ExpirationEntry entry,
                    out long expiration) &&
@@ -54,7 +54,7 @@ public sealed class ExpirationTabuMemory<TAttribute> :
                 _tabuUntil.Remove(entry.Attribute);
             }
         } // Return to the condition before attempting another pass.
-    }
+    } // Return control to the caller after Advance completes.
 
     /// <summary>Checks whether an attribute is forbidden at a search iteration.</summary>
     /// <param name="attribute">Domain attribute to look up.</param>
@@ -63,20 +63,20 @@ public sealed class ExpirationTabuMemory<TAttribute> :
     public bool IsTabu( // Checks whether an attribute is forbidden at a search iteration.
         in TAttribute attribute, // Domain attribute to look up.
         long iteration) // Search iteration at which to test the restriction.
-    {
+    { // Prepare the local state needed to produce the result of IsTabu.
         if (!_tabuUntil.TryGetValue(attribute, out long tabuUntilIteration))
         {
-            return false;
+            return false; // Report that the tested condition fails on this path.
         }
 
         if (tabuUntilIteration >= iteration)
         {
-            return true;
+            return true; // Report that the tested condition holds on this path.
         }
 
         _tabuUntil.Remove(attribute);
-        return false;
-    }
+        return false; // Report that the tested condition fails on this path.
+    } // End IsTabu after resolving its result or failure path.
 
     /// <summary>Registers a tabu restriction for one domain attribute.</summary>
     /// <param name="attribute">Domain attribute to forbid.</param>
@@ -84,7 +84,7 @@ public sealed class ExpirationTabuMemory<TAttribute> :
     public void Register( // Registers a tabu restriction for one domain attribute.
         in TAttribute attribute, // Domain attribute to forbid.
         long tabuUntilIteration) // Iteration boundary stored for the restriction.
-    {
+    { // Limit intermediate state for Register to the current operation.
         if (tabuUntilIteration < 0)
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(tabuUntilIteration));
@@ -94,7 +94,7 @@ public sealed class ExpirationTabuMemory<TAttribute> :
         _expirations.Enqueue(
             new ExpirationEntry(attribute, tabuUntilIteration),
             tabuUntilIteration);
-    }
+    } // Return control to the caller after Register completes.
 
     private readonly struct ExpirationEntry
     { // Keep the implementation and owned state for ExpirationEntry within this type.

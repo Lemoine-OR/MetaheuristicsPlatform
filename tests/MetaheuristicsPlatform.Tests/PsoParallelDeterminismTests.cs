@@ -30,7 +30,7 @@ public sealed class PsoParallelDeterminismTests // Group the scenarios that exer
         PsoExecutionMode mode,
         int swarmSize,
         int dimension) // Use the coordinate count of the representation processed by this operation.
-    {
+    { // Prepare the local state needed to produce the result of Run.
         var streams =
             new PsoParticleRandomStreams(
                 swarmSize, // Pass the number of particles in the swarm to PsoParticleRandomStreams.
@@ -49,10 +49,10 @@ public sealed class PsoParallelDeterminismTests // Group the scenarios that exer
                 MaxDegreeOfParallelism = 4
             }, // Keep the completed fixture settings together as one input.
             (start, end) =>
-            {
+            { // Keep the callback's work scoped to the current invocation.
                 for (int particle = start; // Process the particle at the current swarm index.
                      particle < end;
-                     particle++)
+                     particle++) // Advance the index of the particle being processed after accounting for the current item.
                 { // Process the current item selected by the particle index.
                     IRandomSource random = // Resolve the random source used by the operations that follow.
                         streams.Get(particle); // Compute the caller's random stream using the operation and inputs below.
@@ -72,5 +72,5 @@ public sealed class PsoParallelDeterminismTests // Group the scenarios that exer
             TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         return result;
-    }
+    } // End Run after resolving its result or failure path.
 } // End the fixture scope for PsoParallelDeterminismTests.

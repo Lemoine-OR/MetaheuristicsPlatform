@@ -14,7 +14,7 @@ public sealed class GreaOptimizer :
 { // Keep the implementation and owned state for GreaOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
-        new()
+        new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.Grea,
             Name = "Grid-Based Evolutionary Algorithm",
@@ -64,14 +64,14 @@ public sealed class GreaOptimizer :
 
         for (int generation = 0; // Index this pass using the configured generation limit as its boundary.
              generation < parameters.MaximumGenerations;
-             generation++)
+             generation++) // Advance the current generation index after accounting for the current item.
         { // Process the current item selected by the generation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             AssignGridFitness(
                 population, // Supply the parent population to the evaluation operation.
-                parameters.GridDivisions,
-                problem.ObjectiveSenses);
+                parameters.GridDivisions, // Use the configured grid divisions for this operation.
+                problem.ObjectiveSenses); // Compare each objective in the direction specified by the problem.
 
             List<MoCandidate> offspring =
                 new(parameters.PopulationSize);
@@ -97,15 +97,15 @@ public sealed class GreaOptimizer :
                         second.Position,
                         problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
                         random, // Pass the caller's random stream to SbxChild.
-                        parameters.CrossoverProbability,
-                        parameters.DistributionIndex);
+                        parameters.CrossoverProbability, // Use the configured crossover probability for this operation.
+                        parameters.DistributionIndex); // Use the configured distribution index for this operation.
 
                 MultiobjectiveToolkit.PolynomialMutate(
                     child,
                     problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
                     random, // Pass the caller's random stream to PolynomialMutate.
                     mutationProbability,
-                    parameters.DistributionIndex);
+                    parameters.DistributionIndex); // Use the configured distribution index for this operation.
 
                 problem.SearchSpace.Clamp(child);
 
@@ -126,11 +126,11 @@ public sealed class GreaOptimizer :
                 EnvironmentalSelection(
                     union,
                     parameters.PopulationSize, // Use the configured population size when determining the next selection.
-                    parameters.GridDivisions,
-                    problem.ObjectiveSenses);
+                    parameters.GridDivisions, // Use the configured grid divisions for this operation.
+                    problem.ObjectiveSenses); // Compare each objective in the direction specified by the problem.
         } // Finish the current indexed update before advancing generation.
 
-        return new MultiobjectiveOptimizationResult(
+        return new MultiobjectiveOptimizationResult( // Package this path's result using MultiobjectiveOptimizationResult.
             MultiobjectiveToolkit.ResultFront(
                 population, // Pass the parent population to ResultFront.
                 problem.ObjectiveSenses),
@@ -143,7 +143,7 @@ public sealed class GreaOptimizer :
         IReadOnlyList<MoCandidate> population,
         int divisions,
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
-    {
+    { // Limit intermediate state for AssignGridFitness to the current operation.
         Dictionary<string, int> density = new();
         string[] cells = new string[population.Count];
         int[] gridRanks = new int[population.Count];
@@ -161,7 +161,7 @@ public sealed class GreaOptimizer :
 
             for (int objective = 0;
                  objective < normalized.Length;
-                 objective++)
+                 objective++) // Advance the objective value after accounting for the current item.
             { // Process the current item selected by the objective index.
                 coordinates[objective] = // Write the indexed entry from the coordinate values into its indexed slot.
                     Math.Clamp( // Project the value into the lower and upper limits supplied below.
@@ -207,14 +207,14 @@ public sealed class GreaOptimizer :
                         1) +
                 1e-6 * convergence;
         } // Finish the current indexed update before advancing i.
-    }
+    } // Return control to the caller after AssignGridFitness completes.
 
     private static List<MoCandidate> EnvironmentalSelection(
         IReadOnlyList<MoCandidate> union,
         int size,
         int divisions,
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
-    {
+    { // Prepare the local state needed to produce the result of EnvironmentalSelection.
         List<MoCandidate> working =
             union
                 .Select(MultiobjectiveToolkit.Clone)
@@ -234,5 +234,5 @@ public sealed class GreaOptimizer :
             .ThenBy(candidate => candidate.Fitness)
             .Take(size)
             .ToList(); // Materialize the sequence for stable indexed access or local changes.
-    }
+    } // End EnvironmentalSelection after resolving its result or failure path.
 } // End the scope of the members that make up GreaOptimizer.

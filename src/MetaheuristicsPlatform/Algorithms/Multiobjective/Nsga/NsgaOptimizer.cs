@@ -14,7 +14,7 @@ public sealed class NsgaOptimizer :
 { // Keep the implementation and owned state for NsgaOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
-        new()
+        new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.Nsga,
             Name = "Nondominated Sorting Genetic Algorithm",
@@ -64,15 +64,15 @@ public sealed class NsgaOptimizer :
 
         for (int generation = 0; // Index this pass using the configured generation limit as its boundary.
              generation < parameters.MaximumGenerations;
-             generation++)
+             generation++) // Advance the current generation index after accounting for the current item.
         { // Process the current item selected by the generation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             AssignSharedRankFitness(
                 population, // Supply the parent population to the evaluation operation.
                 problem.ObjectiveSenses,
-                parameters.SharingRadius,
-                parameters.SharingAlpha);
+                parameters.SharingRadius, // Use the configured sharing radius for this operation.
+                parameters.SharingAlpha); // Use the configured sharing alpha for this operation.
 
             List<MoCandidate> offspring =
                 new(parameters.PopulationSize);
@@ -98,15 +98,15 @@ public sealed class NsgaOptimizer :
                         second.Position,
                         problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
                         random, // Pass the caller's random stream to SbxChild.
-                        parameters.CrossoverProbability,
-                        parameters.DistributionIndex);
+                        parameters.CrossoverProbability, // Use the configured crossover probability for this operation.
+                        parameters.DistributionIndex); // Use the configured distribution index for this operation.
 
                 MultiobjectiveToolkit.PolynomialMutate(
                     child,
                     problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
                     random, // Pass the caller's random stream to PolynomialMutate.
                     mutationProbability,
-                    parameters.DistributionIndex);
+                    parameters.DistributionIndex); // Use the configured distribution index for this operation.
 
                 problem.SearchSpace.Clamp(child);
 
@@ -120,7 +120,7 @@ public sealed class NsgaOptimizer :
             population = offspring; // Update the parent population for the current search step.
         } // Finish the current indexed update before advancing generation.
 
-        return new MultiobjectiveOptimizationResult(
+        return new MultiobjectiveOptimizationResult( // Package this path's result using MultiobjectiveOptimizationResult.
             MultiobjectiveToolkit.ResultFront(
                 population, // Pass the parent population to ResultFront.
                 problem.ObjectiveSenses),
@@ -134,7 +134,7 @@ public sealed class NsgaOptimizer :
         IReadOnlyList<OptimizationSense> senses, // Carry one optimization direction per objective coordinate.
         double radius,
         double alpha)
-    {
+    { // Limit intermediate state for AssignSharedRankFitness to the current operation.
         List<List<MoCandidate>> fronts =
             MultiobjectiveToolkit.SortFronts(
                 population, // Pass the parent population to SortFronts.
@@ -148,7 +148,7 @@ public sealed class NsgaOptimizer :
 
             foreach (MoCandidate candidate in front)
             { // Handle the current candidate from the input sequence.
-                double nicheCount = 0.0;
+                double nicheCount = 0.0; // Track the niche count separately from the candidate data.
 
                 foreach (MoCandidate other in front)
                 { // Handle the current other from the input sequence.
@@ -162,7 +162,7 @@ public sealed class NsgaOptimizer :
                     if (distance < radius)
                         nicheCount +=
                             1.0 -
-                            Math.Pow(
+                            Math.Pow( // Apply the specified exponent to the supplied base.
                                 distance / radius,
                                 alpha);
                 } // Finish the current other before advancing the sequence.
@@ -179,5 +179,5 @@ public sealed class NsgaOptimizer :
                         1e-12);
             } // Finish the current candidate before advancing the sequence.
         } // Finish the current indexed update before advancing rank.
-    }
+    } // Return control to the caller after AssignSharedRankFitness completes.
 } // End the scope of the members that make up NsgaOptimizer.

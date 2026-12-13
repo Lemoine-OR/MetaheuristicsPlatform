@@ -127,7 +127,7 @@ public sealed class PsoStaticTopologyTests // Group the scenarios that exercise 
 
     private static PsoTopologyContext Context(int swarmSize) =>
         new(
-            swarmSize,
-            iteration: 0,
+            swarmSize, // Initialize the constructed value using the number of particles in the swarm.
+            iteration: 0, // Supply the iteration value explicitly at this interface boundary.
             OptimizationSense.Minimize);
 } // End the fixture scope for PsoStaticTopologyTests.

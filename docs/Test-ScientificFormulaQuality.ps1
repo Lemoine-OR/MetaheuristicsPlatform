@@ -39,7 +39,7 @@ function Assert-BalancedBraces(
     if ($depth -ne 0) { # Check the stated validation precondition.
         throw "Scientific formula quality: '$Id/$Field' has unbalanced braces." # Stop before proceeding with invalid or incomplete inputs.
     } # Continue only if this validation guard passes.
-}
+} # Return control to the caller after Assert-BalancedBraces completes.
 
 function Assert-TeXContent(
     [string]$Id,
@@ -84,9 +84,9 @@ function Assert-TeXContent(
             throw "Scientific formula quality: '$Id/$Field' contains pseudo-mathematics: $Formula" # Stop before proceeding with invalid or incomplete inputs.
         } # Continue only if this validation guard passes.
     }
-}
+} # Return control to the caller after Assert-TeXContent completes.
 
-function Get-MarkdownApiExample([string]$RelativePage) {
+function Get-MarkdownApiExample([string]$RelativePage) { # Keep the work and temporary values for Get-MarkdownApiExample local to this helper.
     $text = Read-Utf8 $RelativePage
 
     $section = [regex]::Match(
@@ -106,7 +106,7 @@ function Get-MarkdownApiExample([string]$RelativePage) {
     } # Continue only if this validation guard passes.
 
     return $code.Groups["code"].Value.Trim()
-}
+} # Return control to the caller after Get-MarkdownApiExample completes.
 
 $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     (Read-Utf8 "docs\algorithm-catalog.json") |

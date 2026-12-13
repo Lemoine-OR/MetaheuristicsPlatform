@@ -64,7 +64,7 @@ public sealed class PaesOptimizer : IMultiobjectiveOptimizer<PaesParameters>
             }
             MultiobjectiveToolkit.InsertGridArchive(archive, current, parameters.ArchiveSize, parameters.GridDivisions, problem.ObjectiveSenses, random);
         } // Finish the current indexed update before advancing iteration.
-        return new MultiobjectiveOptimizationResult(
+        return new MultiobjectiveOptimizationResult( // Package this path's result using MultiobjectiveOptimizationResult.
             MultiobjectiveToolkit.ResultFront(archive, problem.ObjectiveSenses),
             evaluations, parameters.MaximumIterations, seed); // Pass the objective-evaluation count to MultiobjectiveOptimizationResult.
     } // End the run after its result or stopping path has been resolved.

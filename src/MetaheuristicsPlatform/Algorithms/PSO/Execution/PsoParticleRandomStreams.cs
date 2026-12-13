@@ -38,7 +38,7 @@ public sealed class PsoParticleRandomStreams
 
         for (int particle = 0; // Index this pass using the number of particles in the swarm as its boundary.
              particle < swarmSize;
-             particle++)
+             particle++) // Advance the index of the particle being processed after accounting for the current item.
         { // Process the current item selected by the particle index.
             ulong streamSeed =
                 RandomStreamSeed.Derive(

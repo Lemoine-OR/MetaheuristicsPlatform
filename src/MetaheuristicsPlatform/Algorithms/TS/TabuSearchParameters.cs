@@ -1,24 +1,24 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.TS;
+namespace MetaheuristicsPlatform.Algorithms.TS; // Keep tabu search policies and trajectory implementations in the same family.
 
 /// <summary>Selects how tabu tenure is determined when using a built-in policy.</summary>
 public enum TabuTenurePolicyKind // Selects how tabu tenure is determined when using a built-in policy.
-{
+{ // Group the supported values of TabuTenurePolicyKind.
     /// <summary>Uses a constant tenure for tabu registrations.</summary>
     Fixed = 0, // Uses a constant tenure for tabu registrations.
     /// <summary>Samples the tenure from a uniform range.</summary>
     UniformRandom = 1 // Samples the tenure from a uniform range.
-}
+} // Close the set of named values used by this enumeration.
 
 /// <summary>Selects the default rule for overriding tabu restrictions.</summary>
 public enum TabuAspirationCriterionKind // Selects the default rule for overriding tabu restrictions.
-{
+{ // Group the supported values of TabuAspirationCriterionKind.
     /// <summary>Allows a tabu proposal to override its restriction when it improves the best recorded objective.</summary>
     BestSoFar = 0, // Allows a tabu proposal to override its restriction when it improves the best recorded objective.
     /// <summary>Applies tabu restrictions without an aspiration override.</summary>
     None = 1 // Applies tabu restrictions without an aspiration override.
-}
+} // Close the set of named values used by this enumeration.
 
 /// <summary>
 /// Parameters for the generic short-term-memory Tabu Search engine.

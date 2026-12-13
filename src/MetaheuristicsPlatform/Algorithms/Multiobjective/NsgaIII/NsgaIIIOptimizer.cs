@@ -60,7 +60,7 @@ public sealed class NsgaIIIOptimizer : IMultiobjectiveOptimizer<NsgaIIIParameter
             combined.AddRange(children);
             population = Select(combined, parameters.PopulationSize, problem.ObjectiveSenses, references, random); // Update the parent population for the current search step.
         } // Finish the current indexed update before advancing generation.
-        return new MultiobjectiveOptimizationResult(
+        return new MultiobjectiveOptimizationResult( // Package this path's result using MultiobjectiveOptimizationResult.
             MultiobjectiveToolkit.ResultFront(population, problem.ObjectiveSenses),
             evaluations, parameters.MaximumGenerations, seed); // Pass the objective-evaluation count to MultiobjectiveOptimizationResult.
     } // End the run after its result or stopping path has been resolved.
@@ -82,7 +82,7 @@ public sealed class NsgaIIIOptimizer : IMultiobjectiveOptimizer<NsgaIIIParameter
             { // Handle the complementary case after the preceding condition failed.
                 lastFront = front;
                 break;
-            }
+            } // Finish the alternative path before continuing.
         } // Finish the current front before advancing the sequence.
         if (lastFront is null || selected.Count == size)
             return selected.Take(size).ToList();
@@ -96,7 +96,7 @@ public sealed class NsgaIIIOptimizer : IMultiobjectiveOptimizer<NsgaIIIParameter
             var item = ReferenceDirectionUtilities.Associate(normalized[i], references);
             association[pool[i]] = item;
         } // Finish the current indexed update before advancing i.
-        int[] nicheCount = new int[references.Length];
+        int[] nicheCount = new int[references.Length]; // Track the niche count separately from the candidate data.
         foreach (MoCandidate candidate in selected)
             nicheCount[association[candidate].Reference]++;
         List<MoCandidate> remaining = new(lastFront);

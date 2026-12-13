@@ -528,7 +528,7 @@ public static class MetaheuristicFactory
         Func<TAlgorithm> factory, // The function invoked to create an algorithm instance.
         bool replace = false) // Whether an existing factory registration may be replaced.
         where TAlgorithm : class
-    {
+    { // Limit intermediate state for Register to the current operation.
         ArgumentException.ThrowIfNullOrWhiteSpace(id);
         ArgumentNullException.ThrowIfNull(factory);
 
@@ -552,7 +552,7 @@ public static class MetaheuristicFactory
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 $"A factory is already registered for algorithm id '{id}'.");
         } // Continue into the operation only when the guard permits it.
-    }
+    } // Return control to the caller after Register completes.
 
     /// <summary>Instantiates the optimizer associated with the catalog identifier.</summary>
     /// <typeparam name="TAlgorithm">The type produced by the registered factory.</typeparam>
@@ -596,7 +596,7 @@ public static class MetaheuristicFactory
     private static void RegisterAssemblyType(
         string id,
         string fullTypeName)
-    {
+    { // Limit intermediate state for RegisterAssemblyType to the current operation.
         Type? type =
             typeof(MetaheuristicFactory)
                 .Assembly
@@ -618,5 +618,5 @@ public static class MetaheuristicFactory
                 Activator.CreateInstance(type) ??
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     $"Unable to instantiate '{fullTypeName}'."));
-    }
+    } // Return control to the caller after RegisterAssemblyType completes.
 } // End the scope of the members that make up MetaheuristicFactory.

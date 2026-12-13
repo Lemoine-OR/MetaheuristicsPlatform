@@ -273,7 +273,7 @@ public sealed class ParameterSettingFreeHarmonySearchTests // Group the scenario
     public void FactoryCreatesSixDistinctHarmonySearchIdentities()
     { // Set up the input and exercise the contract under test.
         string[] ids =
-        [
+        [ // Provide the following sequence in the order expected by its consumer.
             MetaheuristicFactory
                 .Create<HarmonySearchOptimizer>(
                     MetaheuristicAlgorithmIds.HarmonySearch)
@@ -308,7 +308,7 @@ public sealed class ParameterSettingFreeHarmonySearchTests // Group the scenario
 
     private static OptimizationResult<double[]> RunDeterministic() => // Run the fixed-input scenario used to verify reproducibility.
         new ParameterSettingFreeHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
-            CreateSphere(5),
+            CreateSphere(5), // Use the sphere objective over five decision coordinates.
             new ParameterSettingFreeHarmonySearchParameters
             { // Supply the configuration values before the constructed object is used.
                 HarmonyMemorySize = 10, // Fix the number of retained harmonies in the fixture.
@@ -349,12 +349,12 @@ public sealed class ParameterSettingFreeHarmonySearchTests // Group the scenario
                 1, // Size this bounded fixture to the required number of coordinates.
                 -10.0, // Apply the same lower endpoint to every decision coordinate.
                 10.0), // Apply the same upper endpoint to every decision coordinate.
-            sense,
+            sense, // Initialize the constructed value using the objective direction.
             static x => x[0]);
 
     private static double Sphere( // Define the sum-of-squares objective used to exercise this optimizer.
         ReadOnlySpan<double> x) // Read the candidate coordinates without copying them for the sphere objective.
-    {
+    { // Prepare the local state needed to produce the result of Sphere.
         double sum = 0.0; // Start the coordinate sum from its additive identity.
 
         for (int i = 0;
@@ -367,7 +367,7 @@ public sealed class ParameterSettingFreeHarmonySearchTests // Group the scenario
         } // Finish the current indexed update before advancing i.
 
         return sum; // Return the contributions accumulated over the input coordinates.
-    }
+    } // End Sphere after resolving its result or failure path.
 
     private sealed class NeverStoppingCriterion : // Provide a fixture policy that leaves termination to the other configured limits.
         IStoppingCriterion
@@ -394,7 +394,7 @@ public sealed class ParameterSettingFreeHarmonySearchTests // Group the scenario
 
         public void OnEvent(
             in OptimizationEvent<double[]> optimizationEvent)
-        {
+        { // Limit intermediate state for OnEvent to the current operation.
             if (optimizationEvent.AlgorithmData is
                 ParameterSettingFreeHarmonySearchState state &&
                 state.Phase ==
@@ -403,6 +403,6 @@ public sealed class ParameterSettingFreeHarmonySearchTests // Group the scenario
                 CompletedStates.Add(
                     state); // Pass the current algorithm state to Add.
             }
-        }
+        } // Return control to the caller after OnEvent completes.
     } // End the fixture scope for StateCaptureCallback.
 } // End the fixture scope for ParameterSettingFreeHarmonySearchTests.

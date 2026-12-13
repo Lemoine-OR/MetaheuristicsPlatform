@@ -32,7 +32,7 @@ public sealed class TrajectoryAcceptanceLargeNeighborhoodAdapter :
     public bool ShouldAccept( // Decides whether to retain the proposed transition.
         in LargeNeighborhoodAcceptanceContext context, // Search state used by this operation.
         IRandomSource random) // Run-owned random source available to the operation.
-    {
+    { // Prepare the local state needed to produce the result of ShouldAccept.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         var trajectoryContext =
@@ -47,7 +47,7 @@ public sealed class TrajectoryAcceptanceLargeNeighborhoodAdapter :
             _policy.ShouldAccept(
                 in trajectoryContext,
                 random); // Pass the caller's random stream to ShouldAccept.
-    }
+    } // End ShouldAccept after resolving its result or failure path.
 } // End the scope of the members that make up TrajectoryAcceptanceLargeNeighborhoodAdapter.
 
 /// <summary>Convenience constructors for acceptance criteria studied in advanced ALNS.</summary>

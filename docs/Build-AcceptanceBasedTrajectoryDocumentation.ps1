@@ -18,7 +18,7 @@ $catalogPath=Join-Path $Root "docs\acceptance-based-trajectory-catalog.json"
 $catalog=[System.IO.File]::ReadAllText($catalogPath,[System.Text.Encoding]::UTF8)|ConvertFrom-Json
 $componentDirectory=Join-Path $Site "components" # Resolve the destination for generated component documentation.
 New-Item -ItemType Directory -Force -Path $componentDirectory|Out-Null
-Copy-Item $catalogPath (Join-Path $Site "acceptance-based-trajectory-catalog.json") -Force
+Copy-Item $catalogPath (Join-Path $Site "acceptance-based-trajectory-catalog.json") -Force # Stage a copy of the input artifact for the next build or validation step.
 
 $implementedCount=@($catalog.entries|Where-Object { [string]$_.status -eq "implemented" }).Count
 $deferredCount=@($catalog.entries|Where-Object { [string]$_.status -ne "implemented" }).Count

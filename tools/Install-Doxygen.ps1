@@ -14,7 +14,7 @@ choco install doxygen.install -y --no-progress
 if (-not (Get-Command doxygen -ErrorAction SilentlyContinue)) {
     $possible =
         Get-ChildItem "C:\ProgramData\chocolatey\lib" -Recurse -File -Filter "doxygen.exe" -ErrorAction SilentlyContinue |
-        Select-Object -First 1
+        Select-Object -First 1 # Select the properties or entries needed by the next operation.
 
     if ($null -eq $possible) { # Check the stated validation precondition.
         throw "Doxygen installation completed but doxygen.exe could not be found." # Stop before proceeding with invalid or incomplete inputs.

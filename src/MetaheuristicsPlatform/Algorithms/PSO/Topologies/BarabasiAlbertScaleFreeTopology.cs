@@ -88,7 +88,7 @@ public sealed class BarabasiAlbertScaleFreeTopology : IPsoTopology
 
         for (int node = InitialCliqueSize; node < n; node++)
         { // Process the current item selected by the node index.
-            int targetCount = Math.Min(EdgesPerNewNode, node);
+            int targetCount = Math.Min(EdgesPerNewNode, node); // Track the target count separately from the candidate data.
             HashSet<int> selected = [];
 
             while (selected.Count < targetCount)
@@ -136,9 +136,9 @@ public sealed class BarabasiAlbertScaleFreeTopology : IPsoTopology
         for (int i = 0; i < exclusiveUpperBound; i++)
         { // Process the current item selected by the i index.
             if (excluded.Contains(i))
-            {
+            { // Apply the operation only to entries that satisfy the membership check.
                 continue; // Leave this item out when it fails the membership criterion above.
-            }
+            } // Keep the membership-dependent work within this branch.
 
             cumulative += Math.Max(1, degrees[i]);
             if (draw < cumulative)

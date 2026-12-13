@@ -56,7 +56,7 @@ public sealed class OptimizationContextExternalEvaluationTests // Group the scen
                     MetaheuristicSolutionModel.Population
             }; // Keep the completed fixture settings together as one input.
 
-        return new OptimizationContext<double[]>(
+        return new OptimizationContext<double[]>( // Package this path's result using OptimizationContext<double[]>.
             descriptor, // Pass the implementation descriptor to OptimizationContext<double[]>.
             new ArrayProblem(),
             new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.

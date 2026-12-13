@@ -71,13 +71,13 @@ public sealed class TsallisStarioloGeneralizedCoolingSchedule :
         }
 
         double numerator =
-            Math.Pow(
+            Math.Pow( // Apply the specified exponent to the supplied base.
                 2.0,
                 qMinusOne) -
             1.0;
 
         double denominator =
-            Math.Pow(
+            Math.Pow( // Apply the specified exponent to the supplied base.
                 1.0 +
                 artificialTime,
                 qMinusOne) -

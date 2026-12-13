@@ -68,7 +68,7 @@ public sealed class CmaEsTests // Group the scenarios that exercise this feature
 
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             optimizer.Optimize( // Exercise the configured search through its usual entry point.
-                CreateSphere(4),
+                CreateSphere(4), // Use the sphere objective over four decision coordinates.
                 new CmaEsParameters
                 { // Supply the configuration values before the constructed object is used.
                     PopulationSize = 8, // Fix the initial population size for this scenario.
@@ -170,7 +170,7 @@ public sealed class CmaEsTests // Group the scenarios that exercise this feature
 
     private static OptimizationResult<double[]> RunDeterministic() => // Run the fixed-input scenario used to verify reproducibility.
         new CmaEsOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
-            CreateSphere(5),
+            CreateSphere(5), // Use the sphere objective over five decision coordinates.
             new CmaEsParameters
             { // Supply the configuration values before the constructed object is used.
                 PopulationSize = 10, // Fix the initial population size for this scenario.
@@ -196,7 +196,7 @@ public sealed class CmaEsTests // Group the scenarios that exercise this feature
 
     private static double Sphere( // Define the sum-of-squares objective used to exercise this optimizer.
         ReadOnlySpan<double> x) // Read the candidate coordinates without copying them for the sphere objective.
-    {
+    { // Prepare the local state needed to produce the result of Sphere.
         double sum = 0.0; // Start the coordinate sum from its additive identity.
 
         for (int i = 0; i < x.Length; i++) // Visit each element of x in index order.
@@ -205,7 +205,7 @@ public sealed class CmaEsTests // Group the scenarios that exercise this feature
         } // Finish the current indexed update before advancing i.
 
         return sum; // Return the contributions accumulated over the input coordinates.
-    }
+    } // End Sphere after resolving its result or failure path.
 
     private sealed class NeverStoppingCriterion : // Provide a fixture policy that leaves termination to the other configured limits.
         IStoppingCriterion

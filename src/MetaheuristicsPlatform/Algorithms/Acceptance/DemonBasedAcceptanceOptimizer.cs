@@ -1,7 +1,7 @@
 using MetaheuristicsPlatform.Callbacks; // Use the shared hooks for recording optimization progress.
 using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
-using MetaheuristicsPlatform.Neighborhoods;
+using MetaheuristicsPlatform.Neighborhoods; // Use the shared neighborhood definition and candidate enumeration contracts.
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 using MetaheuristicsPlatform.Trajectory;
 using MetaheuristicsPlatform.Trajectory.Moves; // Use the platform contracts for proposing, evaluating, and applying moves.
@@ -93,8 +93,8 @@ public sealed class DemonBasedAcceptanceOptimizer<TSolution,TMove,TUndo> :
         var initialState = new DemonAcceptanceState(
             double.NaN,
             problem.Sense.WorstValue(),
-            parameters.InitialCredit,
-            parameters.InitialCredit,
+            parameters.InitialCredit, // Use the configured initial credit for this operation.
+            parameters.InitialCredit, // Use the configured initial credit for this operation.
             0,0,0,0,0,0,0,0);
 
         context.Start(initialState);
@@ -157,7 +157,7 @@ public sealed class DemonBasedAcceptanceOptimizer<TSolution,TMove,TUndo> :
                 ref solution, // Pass the solution representation to Execute.
                 current, // Pass the incumbent solution to Execute.
                 context.State.BestFitness, // Use the best objective recorded by the shared run context at this checkpoint.
-                in move,
+                in move, // Pass the existing move by read-only reference without copying its representation.
                 transition,
                 problem.Sense, // Carry the problem's minimize or maximize direction into this operation.
                 context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
@@ -194,8 +194,8 @@ public sealed class DemonBasedAcceptanceOptimizer<TSolution,TMove,TUndo> :
         in TrajectoryStatisticsAccumulator statistics,
         int failures) =>
         new(
-            current,
-            best,
+            current, // Initialize the constructed value using the incumbent solution.
+            best, // Initialize the constructed value using the best solution retained so far.
             policy.Credit,
             policy.InitialCredit,
             statistics.Attempts,

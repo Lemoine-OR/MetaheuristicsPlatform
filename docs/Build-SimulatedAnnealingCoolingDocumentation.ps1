@@ -44,9 +44,9 @@ $componentDirectory = # Resolve the destination for generated component document
     Join-Path $Site "components" # Place component pages under the generated site root.
 New-Item -ItemType Directory -Force -Path $componentDirectory | Out-Null
 
-Copy-Item <# Stage the source artifact at the destination expected by downstream consumers. #> `
+Copy-Item <# Stage the source artifact at the destination expected by downstream consumers. #> <# Stage a copy of the input artifact for the next build or validation step. #> `
     -LiteralPath $catalogPath `
-    -Destination (Join-Path $Site "sa-cooling-catalog.json") <# Resolve the path from the specified base and child location. #> `
+    -Destination (Join-Path $Site "sa-cooling-catalog.json") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
     -Force
 
 $cards = New-Object System.Collections.Generic.List[string] # Accumulate rendered cards before composing the page.

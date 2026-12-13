@@ -14,13 +14,13 @@ public sealed class BareBonesParticleSwarmOptimizer :
 { // Keep the implementation and owned state for BareBonesParticleSwarmOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
-        new()
+        new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.BareBonesParticleSwarm,
             Name = "Bare Bones Particle Swarm",
             Acronym = "BBPSO",
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
-            Families = MetaheuristicFamily.SwarmIntelligence,
+            Families = MetaheuristicFamily.SwarmIntelligence, // Classify the implementation as a swarm intelligence method.
             Mechanisms = MetaheuristicMechanism.Swarm,
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
@@ -91,7 +91,7 @@ public sealed class BareBonesParticleSwarmOptimizer :
         { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-            int globalBestIndex = BestIndex(personalBestFitness, problem.Sense);
+            int globalBestIndex = BestIndex(personalBestFitness, problem.Sense); // Record the global best index for later lookup or update.
             Array.Copy(personalBest[globalBestIndex], globalBest, dimension);
 
             state = new BareBonesPsoState( // Update the current algorithm state for the current search step.
@@ -143,10 +143,10 @@ public sealed class BareBonesParticleSwarmOptimizer :
     } // End the run after its result or stopping path has been resolved.
 
     private static double NextStandardNormal(double u1, double u2)
-    {
+    { // Prepare the local state needed to produce the result of NextStandardNormal.
         double safeU1 = Math.Max(u1, double.Epsilon);
         return Math.Sqrt(-2.0 * Math.Log(safeU1)) * Math.Cos(2.0 * Math.PI * u2);
-    }
+    } // End NextStandardNormal after resolving its result or failure path.
 
     private static double[][] CreateMatrix(int rows, int columns)
     { // Prepare the inputs and configuration assembled by CreateMatrix.
@@ -156,16 +156,16 @@ public sealed class BareBonesParticleSwarmOptimizer :
     } // Finish construction before returning the requested component or value.
 
     private static int BestIndex(ReadOnlySpan<double> values, OptimizationSense sense)
-    {
+    { // Prepare the local state needed to produce the result of BestIndex.
         int best = 0; // Initialize the best solution retained so far before accumulating contributions.
         for (int i = 1; i < values.Length; i++)
             if (sense.IsBetter(values[i], values[best])) best = i;
         return best; // Return the best solution retained so far to the caller.
-    }
+    } // End BestIndex after resolving its result or failure path.
 
     private static void RequireFinite(double value)
-    {
+    { // Limit intermediate state for RequireFinite to the current operation.
         if (!double.IsFinite(value)) // Guard against NaN or infinite values before subsequent numerical work.
             throw new InvalidOperationException("Bare Bones PSO requires finite objective values.");
-    }
+    } // Return control to the caller after RequireFinite completes.
 } // End the scope of the members that make up BareBonesParticleSwarmOptimizer.

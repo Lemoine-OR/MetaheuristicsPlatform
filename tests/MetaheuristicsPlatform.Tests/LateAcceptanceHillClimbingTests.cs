@@ -1,7 +1,7 @@
 using MetaheuristicsPlatform.Algorithms.Acceptance; // Bring the algorithm family under evaluation into scope.
 using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
-using MetaheuristicsPlatform.Neighborhoods;
+using MetaheuristicsPlatform.Neighborhoods; // Use the shared neighborhood definition and candidate enumeration contracts.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 using MetaheuristicsPlatform.Trajectory.Acceptance;
@@ -153,7 +153,7 @@ public sealed class LateAcceptanceHillClimbingTests // Group the scenarios that 
         public bool TrySampleMove(in int solution, IRandomSource random, out int move)
         { // Attempt the operation while keeping an explicit outcome for the caller.
             move = _move;
-            return true;
+            return true; // Report that the attempted operation succeeded.
         } // Return the outcome after resolving the method's success and failure paths.
     } // End the fixture scope for ConstantMove.
 
@@ -171,10 +171,10 @@ public sealed class LateAcceptanceHillClimbingTests // Group the scenarios that 
         } // End the update before the surrounding search consumes the resulting state.
 
         public void Undo(ref int solution, in int move, in int undo)
-        {
+        { // Limit intermediate state for Undo to the current operation.
             UndoCalls++;
             solution = undo; // Update the solution representation for the current search step.
-        }
+        } // Return control to the caller after Undo completes.
     } // End the fixture scope for CountingIntMoveOperator.
 
     private sealed class IntDelta : IMoveObjectiveDeltaEvaluator<int,int>
@@ -186,7 +186,7 @@ public sealed class LateAcceptanceHillClimbingTests // Group the scenarios that 
             out double candidateObjective)
         { // Attempt the operation while keeping an explicit outcome for the caller.
             candidateObjective = solution + move; // Update the proposed candidate objective for the current search step.
-            return true;
+            return true; // Report that the attempted operation succeeded.
         } // Return the outcome after resolving the method's success and failure paths.
     } // End the fixture scope for IntDelta.
 
@@ -197,10 +197,10 @@ public sealed class LateAcceptanceHillClimbingTests // Group the scenarios that 
 
         public ulong NextUInt64() => 0UL;
         public double NextDouble()
-        {
+        { // Prepare the local state needed to produce the result of NextDouble.
             NextDoubleCalls++;
             return 0.0;
-        }
+        } // End NextDouble after resolving its result or failure path.
 
         public int NextInt32(int exclusiveMax) => 0;
         public int NextInt32(int inclusiveMin, int exclusiveMax) => inclusiveMin;

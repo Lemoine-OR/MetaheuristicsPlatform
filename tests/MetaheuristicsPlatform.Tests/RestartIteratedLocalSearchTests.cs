@@ -99,7 +99,7 @@ public sealed class RestartIteratedLocalSearchTests // Group the scenarios that 
     public void CatalogContainsRestartAndIlsStableIds()
     { // Set up the input and exercise the contract under test.
         string[] ids =
-        [
+        [ // Provide the following sequence in the order expected by its consumer.
             "multi-start-local-search",
             "iterated-local-search-lourenco-martin-stutzle"
         ];
@@ -131,7 +131,7 @@ public sealed class RestartIteratedLocalSearchTests // Group the scenarios that 
             new IdentityLocalSearch(),
             new DelegateSolutionPerturbation<int>(
                 static (ref int solution, IOptimizationProblem<int> _, MetaheuristicsPlatform.Random.IRandomSource __) =>
-                    solution++));
+                    solution++)); // Advance the solution representation after accounting for the current item.
 
         Assert.Contains( // Require the collection or text to contain the expected evidence.
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
@@ -167,7 +167,7 @@ public sealed class RestartIteratedLocalSearchTests // Group the scenarios that 
             ISolutionCloner<int> solutionCloner,
             CancellationToken cancellationToken) => // Receive the cancellation signal owned by the caller.
             new(
-                currentFitness,
+                currentFitness, // Initialize the constructed value using the current fitness.
                 acceptedMoves: 0,
                 localOptimum: true, // Supply the fixture's local-optimum flag to the returned procedure result.
                 StoppingDecision.Continue("LocalOptimum"));
@@ -181,11 +181,11 @@ public sealed class RestartIteratedLocalSearchTests // Group the scenarios that 
             OptimizationContext<int> context,
             ISolutionCloner<int> solutionCloner,
             CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
-        {
+        { // Prepare the local state needed to produce the result of Improve.
             int localOptimum = solution >= 6 ? 10 : 0;
             if (solution == localOptimum)
             {
-                return new LocalSearchProcedureResult(
+                return new LocalSearchProcedureResult( // Return the local-search outcome and its accounting through the common result contract.
                     currentFitness, // Pass the current fitness to LocalSearchProcedureResult.
                     0,
                     localOptimum: true, // Supply the fixture's local-optimum flag to the returned procedure result.
@@ -194,12 +194,12 @@ public sealed class RestartIteratedLocalSearchTests // Group the scenarios that 
 
             solution = localOptimum; // Update the solution representation for the current search step.
             double fitness = context.Evaluate(solution); // Compute the fitness data once for the operations that follow.
-            return new LocalSearchProcedureResult(
+            return new LocalSearchProcedureResult( // Return the local-search outcome and its accounting through the common result contract.
                 fitness, // Pass the fitness data to LocalSearchProcedureResult.
                 1,
                 localOptimum: true, // Supply the fixture's local-optimum flag to the returned procedure result.
                 StoppingDecision.Continue("LocalOptimum"));
-        }
+        } // End Improve after resolving its result or failure path.
     } // End the fixture scope for TwoBasinLocalSearch.
 
     private sealed class QuadraticProblem : IOptimizationProblem<int>

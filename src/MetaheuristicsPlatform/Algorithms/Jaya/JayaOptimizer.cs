@@ -14,7 +14,7 @@ public sealed class JayaOptimizer :
 { // Keep the implementation and owned state for JayaOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
-        new()
+        new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.Jaya,
             Name = "Jaya Algorithm",
@@ -91,8 +91,8 @@ public sealed class JayaOptimizer :
         { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-            int bestIndex = BestIndex(objectives, problem.Sense);
-            int worstIndex = WorstIndex(objectives, problem.Sense);
+            int bestIndex = BestIndex(objectives, problem.Sense); // Keep the best index available while comparing subsequent candidates.
+            int worstIndex = WorstIndex(objectives, problem.Sense); // Record the worst index for later lookup or update.
             Array.Copy(population[bestIndex], best, dimension);
             Array.Copy(population[worstIndex], worst, dimension);
 
@@ -143,7 +143,7 @@ public sealed class JayaOptimizer :
             context.CompleteIteration(state.BestFitness, state);
             StoppingDecision iterationStop = context.EvaluateStopping(state);
             if (iterationStop.ShouldStop)
-                return context.Complete(iterationStop, state);
+                return context.Complete(iterationStop, state); // Finalize optimization through the shared context so its accounting is retained.
         } // Finish the current indexed update before advancing iteration.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
@@ -161,24 +161,24 @@ public sealed class JayaOptimizer :
     } // Finish construction before returning the requested component or value.
 
     private static int BestIndex(ReadOnlySpan<double> values, OptimizationSense sense)
-    {
+    { // Prepare the local state needed to produce the result of BestIndex.
         int index = 0;
         for (int i = 1; i < values.Length; i++)
             if (sense.IsBetter(values[i], values[index])) index = i;
         return index;
-    }
+    } // End BestIndex after resolving its result or failure path.
 
     private static int WorstIndex(ReadOnlySpan<double> values, OptimizationSense sense)
-    {
+    { // Prepare the local state needed to produce the result of WorstIndex.
         int index = 0;
         for (int i = 1; i < values.Length; i++)
             if (sense.IsBetter(values[index], values[i])) index = i;
         return index;
-    }
+    } // End WorstIndex after resolving its result or failure path.
 
     private static void RequireFinite(double value)
-    {
+    { // Limit intermediate state for RequireFinite to the current operation.
         if (!double.IsFinite(value)) // Guard against NaN or infinite values before subsequent numerical work.
             throw new InvalidOperationException("Jaya requires finite objective values.");
-    }
+    } // Return control to the caller after RequireFinite completes.
 } // End the scope of the members that make up JayaOptimizer.

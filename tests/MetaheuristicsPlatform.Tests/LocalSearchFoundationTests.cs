@@ -1,7 +1,7 @@
 using MetaheuristicsPlatform.Algorithms.Neighborhood; // Bring the algorithm family under evaluation into scope.
 using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
-using MetaheuristicsPlatform.Neighborhoods;
+using MetaheuristicsPlatform.Neighborhoods; // Use the shared neighborhood definition and candidate enumeration contracts.
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 using MetaheuristicsPlatform.Trajectory.Moves; // Use the platform contracts for proposing, evaluating, and applying moves.
 
@@ -168,7 +168,7 @@ public sealed class LocalSearchFoundationTests // Group the scenarios that exerc
     public void CatalogContainsBothLocalSearchCoreIds()
     { // Set up the input and exercise the contract under test.
         string[] ids =
-        [
+        [ // Provide the following sequence in the order expected by its consumer.
             "local-search-best-improvement",
             "local-search-first-improvement"
         ];
@@ -184,7 +184,7 @@ public sealed class LocalSearchFoundationTests // Group the scenarios that exerc
     [Fact] // Run this scenario once with its fixed fixture.
     public void LocalSearchDescriptorsRemainDistinct()
     { // Set up the input and exercise the contract under test.
-        var best = new BestImprovementLocalSearchOptimizer<int, StepMove, int, LineEnumerator>(
+        var best = new BestImprovementLocalSearchOptimizer<int, StepMove, int, LineEnumerator>( // Keep the best available while comparing subsequent candidates.
             Initial(0), new LineNeighborhood(), new StepMoveOperator(), new QuadraticDelta(1)); // Compute the best solution retained so far using the operation and inputs below.
         var first = new FirstImprovementLocalSearchOptimizer<int, StepMove, int, LineEnumerator>(
             Initial(0), new LineNeighborhood(), new StepMoveOperator(), new QuadraticDelta(1));
@@ -219,7 +219,7 @@ public sealed class LocalSearchFoundationTests // Group the scenarios that exerc
         private int _index;
 
         public bool MoveNext(out StepMove move)
-        {
+        { // Prepare the local state needed to produce the result of MoveNext.
             _index++;
             if (_index == 1)
             {
@@ -233,7 +233,7 @@ public sealed class LocalSearchFoundationTests // Group the scenarios that exerc
             }
             move = default;
             return false;
-        }
+        } // End MoveNext after resolving its result or failure path.
     } // End the fixture scope for LineEnumerator.
 
     private sealed class LineNeighborhood : IEnumeratedNeighborhood<int, StepMove, LineEnumerator>
@@ -246,7 +246,7 @@ public sealed class LocalSearchFoundationTests // Group the scenarios that exerc
         private int _index;
 
         public bool MoveNext(out StepMove move)
-        {
+        { // Prepare the local state needed to produce the result of MoveNext.
             _index++;
             if (_index == 1)
             {
@@ -260,7 +260,7 @@ public sealed class LocalSearchFoundationTests // Group the scenarios that exerc
             }
             move = default;
             return false;
-        }
+        } // End MoveNext after resolving its result or failure path.
     } // End the fixture scope for TwoStepEnumerator.
 
     private sealed class TwoStepNeighborhood : IEnumeratedNeighborhood<int, StepMove, TwoStepEnumerator>
@@ -277,15 +277,15 @@ public sealed class LocalSearchFoundationTests // Group the scenarios that exerc
 
         public void Apply(ref int solution, in StepMove move)
         { // Apply the proposed operation to the supplied candidate or state.
-            ApplyCount++;
+            ApplyCount++; // Advance the apply count before processing the next candidate.
             solution += move.Delta; // Accumulate this contribution in the solution representation.
         } // End the update before the surrounding search consumes the resulting state.
 
         public void Undo(ref int solution, in StepMove move, in int undo)
-        {
-            UndoCount++;
+        { // Limit intermediate state for Undo to the current operation.
+            UndoCount++; // Advance the undo count before processing the next candidate.
             solution = undo; // Update the solution representation for the current search step.
-        }
+        } // Return control to the caller after Undo completes.
     } // End the fixture scope for StepMoveOperator.
 
     private sealed class QuadraticDelta : IMoveObjectiveDeltaEvaluator<int, StepMove>
@@ -301,7 +301,7 @@ public sealed class LocalSearchFoundationTests // Group the scenarios that exerc
         { // Attempt the operation while keeping an explicit outcome for the caller.
             int x = solution + move.Delta;
             candidateObjective = (x - _target) * (double)(x - _target); // Update the proposed candidate objective for the current search step.
-            return true;
+            return true; // Report that the attempted operation succeeded.
         } // Return the outcome after resolving the method's success and failure paths.
     } // End the fixture scope for QuadraticDelta.
 
@@ -336,7 +336,7 @@ public sealed class LocalSearchFoundationTests // Group the scenarios that exerc
         { // Attempt the operation while keeping an explicit outcome for the caller.
             int x = solution + move.Delta;
             candidateObjective = -(x - _target) * (double)(x - _target); // Update the proposed candidate objective for the current search step.
-            return true;
+            return true; // Report that the attempted operation succeeded.
         } // Return the outcome after resolving the method's success and failure paths.
     } // End the fixture scope for PeakDelta.
 } // End the fixture scope for LocalSearchFoundationTests.

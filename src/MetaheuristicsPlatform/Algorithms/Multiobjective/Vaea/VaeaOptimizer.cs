@@ -14,7 +14,7 @@ public sealed class VaeaOptimizer :
 { // Keep the implementation and owned state for VaeaOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
-        new()
+        new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.Vaea,
             Name = "Vector Angle-Based Evolutionary Algorithm",
@@ -64,13 +64,13 @@ public sealed class VaeaOptimizer :
 
         for (int generation = 0; // Index this pass using the configured generation limit as its boundary.
              generation < parameters.MaximumGenerations;
-             generation++)
+             generation++) // Advance the current generation index after accounting for the current item.
         { // Process the current item selected by the generation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             MultiobjectiveToolkit.SortFronts(
                 population, // Pass the parent population to SortFronts.
-                problem.ObjectiveSenses);
+                problem.ObjectiveSenses); // Compare each objective in the direction specified by the problem.
 
             List<MoCandidate> offspring =
                 new(parameters.PopulationSize);
@@ -94,15 +94,15 @@ public sealed class VaeaOptimizer :
                         second.Position,
                         problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
                         random, // Pass the caller's random stream to SbxChild.
-                        parameters.CrossoverProbability,
-                        parameters.DistributionIndex);
+                        parameters.CrossoverProbability, // Use the configured crossover probability for this operation.
+                        parameters.DistributionIndex); // Use the configured distribution index for this operation.
 
                 MultiobjectiveToolkit.PolynomialMutate(
                     child,
                     problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
                     random, // Pass the caller's random stream to PolynomialMutate.
                     mutationProbability,
-                    parameters.DistributionIndex);
+                    parameters.DistributionIndex); // Use the configured distribution index for this operation.
 
                 problem.SearchSpace.Clamp(child);
 
@@ -123,10 +123,10 @@ public sealed class VaeaOptimizer :
                 Select(
                     union,
                     parameters.PopulationSize, // Use the configured population size when determining the next selection.
-                    problem.ObjectiveSenses);
+                    problem.ObjectiveSenses); // Compare each objective in the direction specified by the problem.
         } // Finish the current indexed update before advancing generation.
 
-        return new MultiobjectiveOptimizationResult(
+        return new MultiobjectiveOptimizationResult( // Package this path's result using MultiobjectiveOptimizationResult.
             MultiobjectiveToolkit.ResultFront(
                 population, // Pass the parent population to ResultFront.
                 problem.ObjectiveSenses),
@@ -150,10 +150,10 @@ public sealed class VaeaOptimizer :
         foreach (List<MoCandidate> front in fronts)
         { // Handle the current front from the input sequence.
             if (selected.Count + front.Count <= size)
-            {
+            { // Apply the case selected by the size of the inputs or current state.
                 selected.AddRange(front);
                 continue;
-            }
+            } // Finish processing the size-dependent case.
 
             int needed =
                 size -
@@ -179,7 +179,7 @@ public sealed class VaeaOptimizer :
         IReadOnlyList<MoCandidate> population,
         IReadOnlyList<OptimizationSense> senses, // Carry one optimization direction per objective coordinate.
         int needed)
-    {
+    { // Prepare the local state needed to produce the result of AngleSelection.
         List<MoCandidate> pool =
             front.ToList();
 
@@ -194,7 +194,7 @@ public sealed class VaeaOptimizer :
         for (int objective = 0;
              objective < objectives &&
              chosen.Count < needed;
-             objective++)
+             objective++) // Advance the objective value after accounting for the current item.
         { // Process the current item selected by the objective index.
             int index = objective;
 
@@ -218,8 +218,8 @@ public sealed class VaeaOptimizer :
         while (chosen.Count < needed &&
                pool.Count > 0)
         { // Perform one pass while the loop condition still permits progress.
-            int bestIndex = 0;
-            double bestAngle =
+            int bestIndex = 0; // Keep the best index available while comparing subsequent candidates.
+            double bestAngle = // Keep the best angle available while comparing subsequent candidates.
                 double.NegativeInfinity;
 
             for (int i = 0; i < pool.Count; i++)
@@ -276,5 +276,5 @@ public sealed class VaeaOptimizer :
         } // Return to the condition before attempting another pass.
 
         return chosen;
-    }
+    } // End AngleSelection after resolving its result or failure path.
 } // End the scope of the members that make up VaeaOptimizer.

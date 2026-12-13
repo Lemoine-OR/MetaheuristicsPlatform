@@ -32,6 +32,6 @@ public sealed class DifferentialEvolutionParametersTests // Group the scenarios 
             }; // Keep the completed fixture settings together as one input.
 
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
-            parameters.Validate);
+            parameters.Validate); // Use the configured validate for this operation.
     } // End the scenario after all assertions have been evaluated.
 } // End the fixture scope for DifferentialEvolutionParametersTests.

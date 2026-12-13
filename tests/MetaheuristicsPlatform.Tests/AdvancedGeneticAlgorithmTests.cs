@@ -10,7 +10,7 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
     public void ComponentIdsAreStableAndDistinct()
     { // Set up the input and exercise the contract under test.
         string[] ids =
-        [
+        [ // Provide the following sequence in the order expected by its consumer.
             GeneticAlgorithmComponentIds.TournamentSelection,
             GeneticAlgorithmComponentIds.TruncationSelection,
             GeneticAlgorithmComponentIds.LinearRankingSelection,
@@ -610,46 +610,46 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
             (ulong)NextInt32(int.MaxValue);
 
         public double NextDouble()
-        {
+        { // Prepare the local state needed to produce the result of NextDouble.
             double value =
                 _doubles[_doubleIndex % _doubles.Length];
 
-            _doubleIndex++;
+            _doubleIndex++; // Advance the double index before processing the next candidate.
 
             if (value < 0.0 || value >= 1.0)
                 throw new InvalidOperationException("Scripted double must be in [0,1).");
 
             return value;
-        }
+        } // End NextDouble after resolving its result or failure path.
 
         public int NextInt32(
             int exclusiveMax)
-        {
+        { // Prepare the local state needed to produce the result of NextInt32.
             if (exclusiveMax <= 0)
                 throw new ArgumentOutOfRangeException(nameof(exclusiveMax));
 
             int raw =
                 _ints[_intIndex % _ints.Length];
 
-            _intIndex++;
+            _intIndex++; // Advance the int index before processing the next candidate.
 
             int value = raw % exclusiveMax;
             if (value < 0)
                 value += exclusiveMax;
 
             return value;
-        }
+        } // End NextInt32 after resolving its result or failure path.
 
         public int NextInt32(
             int inclusiveMin,
             int exclusiveMax)
-        {
+        { // Prepare the local state needed to produce the result of NextInt32.
             if (exclusiveMax <= inclusiveMin)
                 throw new ArgumentOutOfRangeException(nameof(exclusiveMax));
 
             return inclusiveMin +
                 NextInt32(exclusiveMax - inclusiveMin);
-        }
+        } // End NextInt32 after resolving its result or failure path.
 
         public void Fill(Span<byte> buffer) =>
             buffer.Clear();

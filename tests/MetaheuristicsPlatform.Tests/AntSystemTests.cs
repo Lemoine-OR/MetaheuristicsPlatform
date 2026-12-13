@@ -121,7 +121,7 @@ public sealed class AntSystemTests // Group the scenarios that exercise this fea
             CreateOptimizer();
 
         AntSystemParameters parameters =
-            new()
+            new() // Construct the value that holds the method-specific settings.
             { // Supply the configuration values before the constructed object is used.
                 AntCount = 8,
                 MaximumIterations = 5, // Bound the number of search updates this fixture can run.
@@ -266,7 +266,7 @@ public sealed class AntSystemTests // Group the scenarios that exercise this fea
         private int _index;
 
         public bool MoveNext(out int component)
-        {
+        { // Prepare the local state needed to produce the result of MoveNext.
             _index++;
 
             if (_index <= 3)
@@ -277,17 +277,17 @@ public sealed class AntSystemTests // Group the scenarios that exercise this fea
 
             component = default;
             return false;
-        }
+        } // End MoveNext after resolving its result or failure path.
     } // End the fixture scope for ThreeCandidateEnumerator.
 
     private readonly struct EmptyCandidateEnumerator :
         IAntColonyCandidateEnumerator<int>
     { // Keep scenario setup and checks for EmptyCandidateEnumerator together.
         public bool MoveNext(out int component)
-        {
+        { // Prepare the local state needed to produce the result of MoveNext.
             component = default;
             return false;
-        }
+        } // End MoveNext after resolving its result or failure path.
     } // End the fixture scope for EmptyCandidateEnumerator.
 
     private sealed class SumToTargetConstructionModel :

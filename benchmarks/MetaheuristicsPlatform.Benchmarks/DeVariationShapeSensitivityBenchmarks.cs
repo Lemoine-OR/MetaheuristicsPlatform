@@ -47,7 +47,7 @@ public class DeVariationShapeSensitivityBenchmarks // Keep the benchmark operati
                     5.12), // Apply the same upper endpoint to every decision coordinate.
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
                 static position =>
-                {
+                { // Keep the callback's work scoped to the current invocation.
                     double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
                     for (int i = 0;
@@ -80,7 +80,7 @@ public class DeVariationShapeSensitivityBenchmarks // Keep the benchmark operati
 
     private double Run(
         DeExecutionMode variationMode)
-    {
+    { // Prepare the local state needed to produce the result of Run.
         OptimizationResult<double[]> result =
             _optimizer.Optimize(
                 _problem, // Supply the objective, search space, and optimization sense for this run.
@@ -117,5 +117,5 @@ public class DeVariationShapeSensitivityBenchmarks // Keep the benchmark operati
                 });
 
         return result.BestFitness; // Return the best recorded fitness to the caller.
-    }
+    } // End Run after resolving its result or failure path.
 } // End the fixture scope for DeVariationShapeSensitivityBenchmarks.

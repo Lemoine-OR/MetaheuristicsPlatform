@@ -15,7 +15,7 @@ internal static class PsoNeighborhoodGuideCache
         IPsoTopology topology,
         PsoExecutionOptions execution,
         CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
-    {
+    { // Limit intermediate state for Fill to the current operation.
         if (guides.Length != context.SwarmSize)
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
@@ -31,7 +31,7 @@ internal static class PsoNeighborhoodGuideCache
 
             for (int particle = 1; // Process the particle at the current swarm index.
                  particle < context.SwarmSize;
-                 particle++)
+                 particle++) // Advance the index of the particle being processed after accounting for the current item.
             { // Process the current item selected by the particle index.
                 double fitness = // Compute the fitness data once for the operations that follow.
                     context.GetPersonalBestFitness( // Compute the fitness data using the operation and inputs below.
@@ -58,10 +58,10 @@ internal static class PsoNeighborhoodGuideCache
             context.Dimension, // Pass the number of decision coordinates to ForParticles.
             execution,
             (start, end) =>
-            {
+            { // Keep the callback's work scoped to the current invocation.
                 for (int particle = start; // Process the particle at the current swarm index.
                      particle < end;
-                     particle++)
+                     particle++) // Advance the index of the particle being processed after accounting for the current item.
                 { // Process the current item selected by the particle index.
                     guides[particle] =
                         BestNeighborhoodGuideSelector.Select(
@@ -70,5 +70,5 @@ internal static class PsoNeighborhoodGuideCache
                 } // Finish the current indexed update before advancing particle.
             },
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
-    }
+    } // Return control to the caller after Fill completes.
 } // End the scope of the members that make up PsoNeighborhoodGuideCache.

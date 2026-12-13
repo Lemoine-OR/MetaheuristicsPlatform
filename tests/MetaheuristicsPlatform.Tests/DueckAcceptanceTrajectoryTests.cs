@@ -1,7 +1,7 @@
 using MetaheuristicsPlatform.Algorithms.Acceptance; // Bring the algorithm family under evaluation into scope.
 using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
-using MetaheuristicsPlatform.Neighborhoods;
+using MetaheuristicsPlatform.Neighborhoods; // Use the shared neighborhood definition and candidate enumeration contracts.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 using MetaheuristicsPlatform.Trajectory.Acceptance;
@@ -207,7 +207,7 @@ public sealed class DueckAcceptanceTrajectoryTests // Group the scenarios that e
         public bool TrySampleMove(in int solution,IRandomSource random,out int move)
         { // Attempt the operation while keeping an explicit outcome for the caller.
             move = _move;
-            return true;
+            return true; // Report that the attempted operation succeeded.
         } // Return the outcome after resolving the method's success and failure paths.
     } // End the fixture scope for ConstantMove.
 
@@ -220,7 +220,7 @@ public sealed class DueckAcceptanceTrajectoryTests // Group the scenarios that e
         { // Attempt the operation while keeping an explicit outcome for the caller.
             if (_index >= _moves.Length) { move = default; return false; }
             move = _moves[_index++];
-            return true;
+            return true; // Report that the attempted operation succeeded.
         } // Return the outcome after resolving the method's success and failure paths.
     } // End the fixture scope for SequenceMoves.
 
@@ -239,7 +239,7 @@ public sealed class DueckAcceptanceTrajectoryTests // Group the scenarios that e
             in int solution,double currentObjective,in int move,out double candidateObjective)
         { // Attempt the operation while keeping an explicit outcome for the caller.
             candidateObjective = solution + move; // Update the proposed candidate objective for the current search step.
-            return true;
+            return true; // Report that the attempted operation succeeded.
         } // Return the outcome after resolving the method's success and failure paths.
     } // End the fixture scope for IntDelta.
 

@@ -69,8 +69,8 @@ public sealed class RingTopology : IPsoTopology
     } // Finish construction before returning the requested component or value.
 
     private static int Mod(int value, int modulus)
-    {
+    { // Prepare the local state needed to produce the result of Mod.
         int result = value % modulus;
         return result < 0 ? result + modulus : result;
-    }
+    } // End Mod after resolving its result or failure path.
 } // End the scope of the members that make up RingTopology.

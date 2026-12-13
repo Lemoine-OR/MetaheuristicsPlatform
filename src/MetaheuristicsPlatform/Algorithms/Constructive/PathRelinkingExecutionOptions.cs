@@ -2,7 +2,7 @@ namespace MetaheuristicsPlatform.Algorithms.Constructive;
 
 /// <summary>Direction policy used to connect two elite solutions.</summary>
 public enum PathRelinkingDirectionStrategy // Direction policy used to connect two elite solutions.
-{
+{ // Group the supported values of PathRelinkingDirectionStrategy.
     /// <summary>Start at the newly generated solution and move toward the elite guide.</summary>
     Forward = 0, // Start at the newly generated solution and move toward the elite guide.
 
@@ -14,11 +14,11 @@ public enum PathRelinkingDirectionStrategy // Direction policy used to connect t
 
     /// <summary>Alternately advance the two endpoints until the paths meet.</summary>
     Mixed = 3 // Alternately advance the two endpoints until the paths meet.
-}
+} // Close the set of named values used by this enumeration.
 
 /// <summary>Move-selection policy inside a target-directed restricted neighborhood.</summary>
 public enum PathRelinkingMoveSelectionStrategy // Move-selection policy inside a target-directed restricted neighborhood.
-{
+{ // Group the supported values of PathRelinkingMoveSelectionStrategy.
     /// <summary>Select the best objective move at each path position.</summary>
     Greedy = 0, // Select the best objective move at each path position.
 
@@ -27,7 +27,7 @@ public enum PathRelinkingMoveSelectionStrategy // Move-selection policy inside a
     /// sample one eligible move uniformly.
     /// </summary>
     GreedyRandomizedAdaptive = 1
-}
+} // Close the set of named values used by this enumeration.
 
 /// <summary>
 /// Orthogonal execution policies for path relinking. Truncation is represented by

@@ -15,7 +15,7 @@ public sealed class SeparableCmaEsOptimizer :
 { // Keep the implementation and owned state for SeparableCmaEsOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
-        new()
+        new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.SeparableCmaEs,
             Name = "Separable CMA-ES",
@@ -24,15 +24,15 @@ public sealed class SeparableCmaEsOptimizer :
             Families = MetaheuristicFamily.Evolutionary, // Classify the algorithm by its use of evolutionary search mechanisms.
             Mechanisms = // Record the operational mechanisms exposed in the descriptor.
                 MetaheuristicMechanism.EvolutionaryOperators |
-                MetaheuristicMechanism.Adaptive |
+                MetaheuristicMechanism.Adaptive | // Advertise the algorithm's adaptive update mechanism.
                 MetaheuristicMechanism.MemoryBased,
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References = // Associate the descriptor with its existing scientific reference records.
-            [
+            [ // Provide the following sequence in the order expected by its consumer.
                 CmaEsReferences.RosHansen2008,
                 CmaEsReferences.HansenOstermeier2001
-            ]
+            ] // Complete the sequence before passing its elements to the next operation.
         };
 
     /// <summary>Creates the default configuration for this optimizer.</summary>

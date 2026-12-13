@@ -1,5 +1,5 @@
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
-using MetaheuristicsPlatform.Neighborhoods;
+using MetaheuristicsPlatform.Neighborhoods; // Use the shared neighborhood definition and candidate enumeration contracts.
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 using MetaheuristicsPlatform.Trajectory.Moves; // Use the platform contracts for proposing, evaluating, and applying moves.
 
@@ -72,7 +72,7 @@ public sealed class MoveLocalSearchProcedure<
         OptimizationContext<TSolution> context, // Search state used by this operation.
         ISolutionCloner<TSolution> solutionCloner, // The policy for copying candidate solutions.
         CancellationToken cancellationToken) // Token the operation may observe for cancellation.
-    {
+    { // Prepare the local state needed to produce the result of Improve.
         ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
         ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
 
@@ -86,7 +86,7 @@ public sealed class MoveLocalSearchProcedure<
             bool selected = false;
             TMove selectedMove = default!;
             double selectedFitness = currentFitness;
-            long selectedEvaluationIndex = 0;
+            long selectedEvaluationIndex = 0; // Record the selected evaluation index for later lookup or update.
 
             while (enumerator.MoveNext(out TMove move))
             { // Perform one pass while the loop condition still permits progress.
@@ -104,18 +104,18 @@ public sealed class MoveLocalSearchProcedure<
                     currentFitness, // Supply the current fitness to the evaluation operation.
                     in move);
 
-                long evaluationIndex =
+                long evaluationIndex = // Record the evaluation index for later lookup or update.
                     context.RegisterExternalProbeEvaluation(candidateFitness);
 
                 StoppingDecision probeStop = context.EvaluateStopping();
                 if (probeStop.ShouldStop)
-                {
-                    return new LocalSearchProcedureResult(
+                { // Honor the current stop decision before attempting more search work.
+                    return new LocalSearchProcedureResult( // Return the local-search outcome and its accounting through the common result contract.
                         currentFitness, // Pass the current fitness to LocalSearchProcedureResult.
                         acceptedMoves, // Pass the accepted-move count to LocalSearchProcedureResult.
                         localOptimum: false,
                         probeStop);
-                }
+                } // Keep the termination handling within the positive stop branch.
 
                 if (!context.Problem.Sense.IsBetter(candidateFitness, currentFitness))
                 { // Enter the replacement path only for a better objective under the configured sense.
@@ -143,7 +143,7 @@ public sealed class MoveLocalSearchProcedure<
 
             if (!selected)
             {
-                return new LocalSearchProcedureResult(
+                return new LocalSearchProcedureResult( // Return the local-search outcome and its accounting through the common result contract.
                     currentFitness, // Pass the current fitness to LocalSearchProcedureResult.
                     acceptedMoves, // Pass the accepted-move count to LocalSearchProcedureResult.
                     localOptimum: true,
@@ -152,7 +152,7 @@ public sealed class MoveLocalSearchProcedure<
 
             _moveOperator.Apply(ref solution, in selectedMove);
             currentFitness = selectedFitness; // Update the current fitness for the current search step.
-            acceptedMoves++;
+            acceptedMoves++; // Advance the accepted-move count after accounting for the current item.
 
             if (context.WouldImprove(currentFitness))
             {
@@ -167,21 +167,21 @@ public sealed class MoveLocalSearchProcedure<
 
             StoppingDecision stepStop = context.EvaluateStopping();
             if (stepStop.ShouldStop)
-            {
-                return new LocalSearchProcedureResult(
+            { // Honor the current stop decision before attempting more search work.
+                return new LocalSearchProcedureResult( // Return the local-search outcome and its accounting through the common result contract.
                     currentFitness, // Pass the current fitness to LocalSearchProcedureResult.
                     acceptedMoves, // Pass the accepted-move count to LocalSearchProcedureResult.
                     localOptimum: false,
                     stepStop);
-            }
+            } // Keep the termination handling within the positive stop branch.
         } // Return to the condition before attempting another pass.
 
-        return new LocalSearchProcedureResult(
+        return new LocalSearchProcedureResult( // Return the local-search outcome and its accounting through the common result contract.
             currentFitness, // Pass the current fitness to LocalSearchProcedureResult.
             acceptedMoves, // Pass the accepted-move count to LocalSearchProcedureResult.
             localOptimum: false,
             StoppingDecision.Continue("MaximumAcceptedMoves"));
-    }
+    } // End Improve after resolving its result or failure path.
 
     private double EvaluateCandidate(
         IOptimizationProblem<TSolution> problem,
@@ -193,7 +193,7 @@ public sealed class MoveLocalSearchProcedure<
             _deltaEvaluator.TryEvaluateCandidateObjective(
                 in solution, // Pass the solution representation to TryEvaluateCandidateObjective.
                 currentFitness, // Pass the current fitness to TryEvaluateCandidateObjective.
-                in move,
+                in move, // Pass the existing move by read-only reference without copying its representation.
                 out double candidateFitness))
         {
             return candidateFitness; // Return the proposed fitness to the caller.

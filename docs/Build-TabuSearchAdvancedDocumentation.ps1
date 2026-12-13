@@ -35,7 +35,7 @@ function Get-OptionalPropertyString(
     } # Complete the actions selected by whether the optional input is available.
 
     return [string]$property.Value
-}
+} # Return control to the caller after Get-OptionalPropertyString completes.
 
 $catalogPath = # Resolve the catalog path before reading its records.
     Join-Path $Root "docs\ts-memory-control-catalog.json"
@@ -63,9 +63,9 @@ $componentDirectory = # Resolve the destination for generated component document
 
 New-Item -ItemType Directory -Force -Path $componentDirectory | Out-Null
 
-Copy-Item <# Stage the source artifact at the destination expected by downstream consumers. #> `
+Copy-Item <# Stage the source artifact at the destination expected by downstream consumers. #> <# Stage a copy of the input artifact for the next build or validation step. #> `
     -LiteralPath $catalogPath `
-    -Destination (Join-Path $Site "ts-memory-control-catalog.json") <# Resolve the path from the specified base and child location. #> `
+    -Destination (Join-Path $Site "ts-memory-control-catalog.json") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
     -Force
 
 $cards = # Accumulate rendered cards before composing the page.

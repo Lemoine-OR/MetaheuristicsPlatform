@@ -35,7 +35,7 @@ public sealed class DePopulationBuffers
         PopulationSize = populationSize;
         Dimension = dimension;
 
-        int vectorCount =
+        int vectorCount = // Track the vector count separately from the candidate data.
             checked(
                 populationSize *
                 dimension); // Use the number of decision coordinates in the multiplicative term.
@@ -93,10 +93,10 @@ public sealed class DePopulationBuffers
     public void SetFitness(
         int target, // Index of the target whose state is updated.
         double value) // Value supplied to the operation.
-    {
+    { // Limit intermediate state for SetFitness to the current operation.
         ValidateTarget(target);
         _fitness[target] = value; // Write the indexed entry from the fitness data into its indexed slot.
-    }
+    } // Return control to the caller after SetFitness completes.
 
     /// <summary>Reads the trial fitness at a target index.</summary>
     /// <param name="target">The zero-based target index in the population.</param>
@@ -116,10 +116,10 @@ public sealed class DePopulationBuffers
     public void SetTrialFitness(
         int target, // Index of the target whose state is updated.
         double value) // Value supplied to the operation.
-    {
+    { // Limit intermediate state for SetTrialFitness to the current operation.
         ValidateTarget(target);
         _trialFitness[target] = value; // Write the indexed entry from the proposed fitness into its indexed slot.
-    }
+    } // Return control to the caller after SetTrialFitness completes.
 
     /// <summary>Exposes the parent coordinates stored at a target index.</summary>
     /// <param name="target">The zero-based target index in the population.</param>

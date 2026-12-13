@@ -50,8 +50,8 @@ public sealed class LShadeParameterAndScheduleTests // Group the scenarios that 
                 initialPopulationSize: 180,
                 currentPopulationSize: 180,
                 minimumPopulationSize: 4,
-                functionEvaluations: 0,
-                maximumFunctionEvaluations: 100_000));
+                functionEvaluations: 0, // Supply the objective-call accounting for this operation or result.
+                maximumFunctionEvaluations: 100_000)); // Supply the objective-call accounting for this operation or result.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             92, // Supply the expected value from the fixture's contract.
@@ -59,8 +59,8 @@ public sealed class LShadeParameterAndScheduleTests // Group the scenarios that 
                 initialPopulationSize: 180,
                 currentPopulationSize: 180,
                 minimumPopulationSize: 4,
-                functionEvaluations: 50_000,
-                maximumFunctionEvaluations: 100_000));
+                functionEvaluations: 50_000, // Supply the objective-call accounting for this operation or result.
+                maximumFunctionEvaluations: 100_000)); // Supply the objective-call accounting for this operation or result.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             4, // Supply the expected value from the fixture's contract.
@@ -68,8 +68,8 @@ public sealed class LShadeParameterAndScheduleTests // Group the scenarios that 
                 initialPopulationSize: 180,
                 currentPopulationSize: 180,
                 minimumPopulationSize: 4,
-                functionEvaluations: 100_000,
-                maximumFunctionEvaluations: 100_000));
+                functionEvaluations: 100_000, // Supply the objective-call accounting for this operation or result.
+                maximumFunctionEvaluations: 100_000)); // Supply the objective-call accounting for this operation or result.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -84,7 +84,7 @@ public sealed class LShadeParameterAndScheduleTests // Group the scenarios that 
                 initialPopulationSize: 180,
                 currentPopulationSize: 20,
                 minimumPopulationSize: 4,
-                functionEvaluations: 20_000,
-                maximumFunctionEvaluations: 100_000));
+                functionEvaluations: 20_000, // Supply the objective-call accounting for this operation or result.
+                maximumFunctionEvaluations: 100_000)); // Supply the objective-call accounting for this operation or result.
     } // End the scenario after all assertions have been evaluated.
 } // End the fixture scope for LShadeParameterAndScheduleTests.

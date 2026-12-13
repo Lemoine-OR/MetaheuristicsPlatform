@@ -17,7 +17,7 @@ public static class SpeciesPartitioner // Groups particles into species using a 
         ReadOnlySpan<double> personalBestFitness, // The objective values at the personal best positions.
         OptimizationSense sense, // Direction in which objective values are compared.
         double speciesRadius) // The distance limit used to assign a particle to a species seed.
-    {
+    { // Prepare the local state needed to produce the result of AssignSpeciesSeeds.
         ArgumentNullException.ThrowIfNull(personalBestPositions);
 
         if (personalBestPositions.Count != personalBestFitness.Length ||
@@ -34,7 +34,7 @@ public static class SpeciesPartitioner // Groups particles into species using a 
         Array.Sort(
             order,
             (left, right) =>
-            {
+            { // Keep the callback's work scoped to the current invocation.
                 double a = sortableFitness[left];
                 double b = sortableFitness[right];
 
@@ -65,10 +65,10 @@ public static class SpeciesPartitioner // Groups particles into species using a 
         } // Finish the current candidateSeed before advancing the sequence.
 
         return seedForParticle;
-    }
+    } // End AssignSpeciesSeeds after resolving its result or failure path.
 
     private static double SquaredDistance(double[] left, double[] right)
-    {
+    { // Prepare the local state needed to produce the result of SquaredDistance.
         if (left.Length != right.Length)
             throw new ArgumentException("Species positions must have the same dimension.");
 
@@ -81,5 +81,5 @@ public static class SpeciesPartitioner // Groups particles into species using a 
         } // Finish the current indexed update before advancing d.
 
         return sum; // Return the running sum to the caller.
-    }
+    } // End SquaredDistance after resolving its result or failure path.
 } // End the scope of the members that make up SpeciesPartitioner.

@@ -33,7 +33,7 @@ public class DeEndToEndCalibrationBenchmarks // Keep the benchmark operation wit
                     5.12), // Apply the same upper endpoint to every decision coordinate.
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
                 static position =>
-                {
+                { // Keep the callback's work scoped to the current invocation.
                     double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
                     for (int i = 0;
@@ -69,7 +69,7 @@ public class DeEndToEndCalibrationBenchmarks // Keep the benchmark operation wit
     private double Run(
         DeExecutionMode variationMode,
         EvaluationExecutionMode evaluationMode)
-    {
+    { // Prepare the local state needed to produce the result of Run.
         OptimizationResult<double[]> result =
             _optimizer.Optimize(
                 _problem, // Supply the objective, search space, and optimization sense for this run.
@@ -106,5 +106,5 @@ public class DeEndToEndCalibrationBenchmarks // Keep the benchmark operation wit
                 });
 
         return result.BestFitness; // Return the best recorded fitness to the caller.
-    }
+    } // End Run after resolving its result or failure path.
 } // End the fixture scope for DeEndToEndCalibrationBenchmarks.

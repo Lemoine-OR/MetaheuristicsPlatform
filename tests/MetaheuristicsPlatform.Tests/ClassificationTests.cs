@@ -13,7 +13,7 @@ public sealed class ClassificationTests // Group the scenarios that exercise thi
             Name = "Particle Swarm Optimization",
             Acronym = "PSO",
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
-            Families = MetaheuristicFamily.SwarmIntelligence,
+            Families = MetaheuristicFamily.SwarmIntelligence, // Classify the implementation as a swarm intelligence method.
             Mechanisms = MetaheuristicMechanism.Swarm | MetaheuristicMechanism.Adaptive,
             SearchSpaces = SearchSpaceKind.Continuous | SearchSpaceKind.Binary,
             IsStochastic = true

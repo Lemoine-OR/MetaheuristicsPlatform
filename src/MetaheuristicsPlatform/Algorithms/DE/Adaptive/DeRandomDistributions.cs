@@ -46,7 +46,7 @@ public static class DeRandomDistributions
             random.NextDouble();
 
         double radius =
-            Math.Sqrt(
+            Math.Sqrt( // Take the square root of the expression assembled below.
                 -2.0 * Math.Log(u1));
 
         double z =

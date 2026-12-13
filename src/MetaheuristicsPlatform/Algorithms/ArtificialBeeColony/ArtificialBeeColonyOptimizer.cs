@@ -16,21 +16,21 @@ public sealed class ArtificialBeeColonyOptimizer :
 { // Keep the implementation and owned state for ArtificialBeeColonyOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
-        new()
+        new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.ArtificialBeeColony,
             Name = "Artificial Bee Colony",
             Acronym = "ABC",
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
-            Families = MetaheuristicFamily.SwarmIntelligence,
+            Families = MetaheuristicFamily.SwarmIntelligence, // Classify the implementation as a swarm intelligence method.
             Mechanisms = MetaheuristicMechanism.Swarm,
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References = // Associate the descriptor with its existing scientific reference records.
-            [
+            [ // Provide the following sequence in the order expected by its consumer.
                 ArtificialBeeColonyReferences.KarabogaBasturk2007,
                 ArtificialBeeColonyReferences.KarabogaBasturk2008
-            ]
+            ] // Complete the sequence before passing its elements to the next operation.
         };
 
     /// <summary>Creates the default configuration for this optimizer.</summary>
@@ -78,7 +78,7 @@ public sealed class ArtificialBeeColonyOptimizer :
                 "Artificial Bee Colony requires a positive search-space dimension.");
         } // Continue into the operation only when the guard permits it.
 
-        int sourceCount =
+        int sourceCount = // Track the source count separately from the candidate data.
             parameters.FoodSourceCount;
 
         int abandonmentLimit =
@@ -109,7 +109,7 @@ public sealed class ArtificialBeeColonyOptimizer :
         } // Finish the current indexed update before advancing i.
 
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
-            new OptimizationContext<double[]>(
+            new OptimizationContext<double[]>( // Create shared evaluation, stopping, and progress accounting for continuous vectors.
                 Descriptor,
                 problem, // Pass the problem definition to OptimizationContext<double[]>.
                 solutionCloner, // Pass the solution snapshot policy to OptimizationContext<double[]>.
@@ -119,7 +119,7 @@ public sealed class ArtificialBeeColonyOptimizer :
                 cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         ArtificialBeeColonyState state =
-            new(
+            new( // Construct the value that holds the current algorithm state.
                 Cycle: 0,
                 Phase: ArtificialBeeColonyPhase.Initialization,
                 FoodSourceCount: sourceCount,
@@ -283,7 +283,7 @@ public sealed class ArtificialBeeColonyOptimizer :
                 } // Keep the early return scoped to a positive stop decision.
             } // Finish the current indexed update before advancing onlooker.
 
-            int scoutIndex =
+            int scoutIndex = // Record the scout index for later lookup or update.
                 FindAbandonedSource(
                     trials, // Pass the trial population to FindAbandonedSource.
                     abandonmentLimit);
@@ -350,11 +350,11 @@ public sealed class ArtificialBeeColonyOptimizer :
                     state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
             if (cycleStop.ShouldStop)
-            {
+            { // Honor the current stop decision before attempting more search work.
                 return context.Complete( // Finalize the run using the stop decision and state supplied below.
                     cycleStop,
                     state); // Supply the algorithm's state snapshot for this lifecycle operation.
-            }
+            } // Keep the termination handling within the positive stop branch.
         } // Finish the current indexed update before advancing cycle.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
@@ -393,8 +393,8 @@ public sealed class ArtificialBeeColonyOptimizer :
         double[] candidate,
         IBoundedContinuousSearchSpace searchSpace, // Use the bounds and dimension from the supplied continuous representation.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-    {
-        int sourceCount =
+    { // Limit intermediate state for BuildNeighborCandidate to the current operation.
+        int sourceCount = // Track the source count separately from the candidate data.
             sources.Length;
 
         int dimension =
@@ -431,7 +431,7 @@ public sealed class ArtificialBeeColonyOptimizer :
 
         searchSpace.Clamp(
             candidate.AsSpan());
-    }
+    } // Return control to the caller after BuildNeighborCandidate completes.
 
     private static void GreedySelection(
         OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
@@ -440,8 +440,8 @@ public sealed class ArtificialBeeColonyOptimizer :
         ref int trialCount,
         double[] candidate,
         double candidateObjective)
-    {
-        if (sense.IsBetter(
+    { // Limit intermediate state for GreedySelection to the current operation.
+        if (sense.IsBetter( // Use the optimization direction to decide whether the proposed value improves the reference.
             candidateObjective, // Pass the proposed candidate objective to IsBetter.
             sourceObjective))
         { // Enter the replacement path only for a better objective under the configured sense.
@@ -458,17 +458,17 @@ public sealed class ArtificialBeeColonyOptimizer :
         else
         { // Handle the complementary case after the preceding condition failed.
             if (trialCount < int.MaxValue)
-            {
-                trialCount++;
-            }
-        }
-    }
+            { // Apply the case selected by the size of the inputs or current state.
+                trialCount++; // Advance the trial count before processing the next candidate.
+            } // Finish processing the size-dependent case.
+        } // Finish the alternative path before continuing.
+    } // Return control to the caller after GreedySelection completes.
 
     private static void BuildSelectionWeights(
         ReadOnlySpan<double> objectiveValues,
         OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         Span<double> weights)
-    {
+    { // Limit intermediate state for BuildSelectionWeights to the current operation.
         double maxFitness = 0.0;
 
         for (int i = 0;
@@ -491,10 +491,10 @@ public sealed class ArtificialBeeColonyOptimizer :
 
         if (!double.IsFinite(maxFitness) ||
             maxFitness <= 0.0)
-        {
+        { // Handle the relevant numerical validity case before proceeding.
             weights.Fill(1.0);
             return;
-        }
+        } // Finish handling numerical validity before rejoining the common path.
 
         double scaledSum = 0.0;
 
@@ -511,15 +511,15 @@ public sealed class ArtificialBeeColonyOptimizer :
 
         if (!double.IsFinite(scaledSum) ||
             scaledSum <= 0.0)
-        {
+        { // Handle the relevant numerical validity case before proceeding.
             weights.Fill(1.0);
-        }
-    }
+        } // Finish handling numerical validity before rejoining the common path.
+    } // Return control to the caller after BuildSelectionWeights completes.
 
     private static double CanonicalFitness(
         double objective,
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
-    {
+    { // Prepare the local state needed to produce the result of CanonicalFitness.
         double cost =
             sense == OptimizationSense.Minimize
                 ? objective
@@ -535,7 +535,7 @@ public sealed class ArtificialBeeColonyOptimizer :
         return
             1.0 +
             Math.Abs(cost);
-    }
+    } // End CanonicalFitness after resolving its result or failure path.
 
     private static int SelectSource(
         ReadOnlySpan<double> weights,
@@ -553,10 +553,10 @@ public sealed class ArtificialBeeColonyOptimizer :
 
         if (!double.IsFinite(sum) ||
             sum <= 0.0)
-        {
+        { // Handle the relevant numerical validity case before proceeding.
             return random.NextInt32(
                 weights.Length);
-        }
+        } // Finish handling numerical validity before rejoining the common path.
 
         double threshold =
             random.NextDouble() * // Compute the decision threshold using the operation and inputs below.
@@ -583,9 +583,9 @@ public sealed class ArtificialBeeColonyOptimizer :
     private static int FindAbandonedSource(
         ReadOnlySpan<int> trials,
         int limit)
-    {
-        int bestIndex = -1;
-        int bestTrials = limit - 1;
+    { // Prepare the local state needed to produce the result of FindAbandonedSource.
+        int bestIndex = -1; // Keep the best index available while comparing subsequent candidates.
+        int bestTrials = limit - 1; // Keep the best trials available while comparing subsequent candidates.
 
         for (int i = 0;
              i < trials.Length;
@@ -601,7 +601,7 @@ public sealed class ArtificialBeeColonyOptimizer :
         } // Finish the current indexed update before advancing i.
 
         return bestIndex;
-    }
+    } // End FindAbandonedSource after resolving its result or failure path.
 
     private static double? UpdateBest(
         OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
@@ -621,11 +621,11 @@ public sealed class ArtificialBeeColonyOptimizer :
 
     private static void RequireFinite(
         double objective)
-    {
+    { // Limit intermediate state for RequireFinite to the current operation.
         if (!double.IsFinite(objective))
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Artificial Bee Colony requires finite objective values.");
         } // Keep the validation failure inside the guard condition.
-    }
+    } // Return control to the caller after RequireFinite completes.
 } // End the scope of the members that make up ArtificialBeeColonyOptimizer.

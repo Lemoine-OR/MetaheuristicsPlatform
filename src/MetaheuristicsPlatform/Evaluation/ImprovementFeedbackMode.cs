@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Evaluation;
 /// Determines whether and how an improved phenotype affects the candidate representation.
 /// </summary>
 public enum ImprovementFeedbackMode
-{
+{ // Group the supported values of ImprovementFeedbackMode.
     /// <summary>No improvement stage is executed.</summary>
     None = 0, // No improvement stage is executed.
 
@@ -17,4 +17,4 @@ public enum ImprovementFeedbackMode
     /// Improvement affects evaluated fitness and is projected back into the candidate.
     /// </summary>
     Lamarckian = 2 // Improvement affects evaluated fitness and is projected back into the candidate.
-}
+} // Close the set of named values used by this enumeration.

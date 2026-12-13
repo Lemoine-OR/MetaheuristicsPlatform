@@ -184,12 +184,12 @@ public sealed class IteratedGreedyTests // Group the scenarios that exercise thi
         public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
 
         public double Evaluate(int solution)
-        {
+        { // Prepare the local state needed to produce the result of Evaluate.
             if (solution < 0) // Handle a negative value for the solution representation.
                 throw new InvalidOperationException("A partial solution was evaluated.");
 
             return solution; // Return the solution representation to the caller.
-        }
+        } // End Evaluate after resolving its result or failure path.
     } // End the fixture scope for RejectPartialProblem.
 
     private sealed class ConstantInitial : INeighborhoodSearchInitialSolutionGenerator<int>
@@ -214,11 +214,11 @@ public sealed class IteratedGreedyTests // Group the scenarios that exercise thi
             int destructionSize,
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-        {
+        { // Prepare the local state needed to produce the result of Destroy.
             _trace.Add($"destroy:{destructionSize}");
             partialSolution -= destructionSize;
             return destructionSize;
-        }
+        } // End Destroy after resolving its result or failure path.
     } // End the fixture scope for RecordingDestruction.
 
     private sealed class ImprovingConstruction : IIteratedGreedyConstruction<int,int>
@@ -232,10 +232,10 @@ public sealed class IteratedGreedyTests // Group the scenarios that exercise thi
             in int removedComponents,
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-        {
+        { // Limit intermediate state for Reconstruct to the current operation.
             _trace.Add($"construct:{removedComponents}");
             partialSolution += removedComponents - 1;
-        }
+        } // Return control to the caller after Reconstruct completes.
     } // End the fixture scope for ImprovingConstruction.
 
     private sealed class WorseningConstruction : IIteratedGreedyConstruction<int,int>
@@ -245,9 +245,9 @@ public sealed class IteratedGreedyTests // Group the scenarios that exercise thi
             in int removedComponents,
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-        {
+        { // Limit intermediate state for Reconstruct to the current operation.
             partialSolution += removedComponents + 2;
-        }
+        } // Return control to the caller after Reconstruct completes.
     } // End the fixture scope for WorseningConstruction.
 
     private sealed class SentinelDestruction : IIteratedGreedyDestruction<int,int>
@@ -257,10 +257,10 @@ public sealed class IteratedGreedyTests // Group the scenarios that exercise thi
             int destructionSize,
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-        {
+        { // Prepare the local state needed to produce the result of Destroy.
             partialSolution = -999;
             return 9;
-        }
+        } // End Destroy after resolving its result or failure path.
     } // End the fixture scope for SentinelDestruction.
 
     private sealed class SentinelConstruction : IIteratedGreedyConstruction<int,int>
@@ -270,9 +270,9 @@ public sealed class IteratedGreedyTests // Group the scenarios that exercise thi
             in int removedComponents,
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-        {
+        { // Limit intermediate state for Reconstruct to the current operation.
             partialSolution = removedComponents;
-        }
+        } // Return control to the caller after Reconstruct completes.
     } // End the fixture scope for SentinelConstruction.
 
     private sealed class DecrementLocalSearch : ILocalSearchProcedure<int>
@@ -285,18 +285,18 @@ public sealed class IteratedGreedyTests // Group the scenarios that exercise thi
             OptimizationContext<int> context,
             ISolutionCloner<int> solutionCloner,
             CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
-        {
+        { // Prepare the local state needed to produce the result of Improve.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
             Invocations++;
             solution--;
             double fitness = context.Evaluate(solution); // Compute the fitness data once for the operations that follow.
 
-            return new LocalSearchProcedureResult(
+            return new LocalSearchProcedureResult( // Return the local-search outcome and its accounting through the common result contract.
                 fitness, // Pass the fitness data to LocalSearchProcedureResult.
                 1,
                 false,
                 StoppingDecision.Continue("TestLocalSearch"));
-        }
+        } // End Improve after resolving its result or failure path.
     } // End the fixture scope for DecrementLocalSearch.
 
     private sealed class FixedRandomSource : IRandomSource
@@ -311,10 +311,10 @@ public sealed class IteratedGreedyTests // Group the scenarios that exercise thi
         public ulong NextUInt64() => 0UL;
 
         public double NextDouble()
-        {
+        { // Prepare the local state needed to produce the result of NextDouble.
             NextDoubleCalls++;
             return _nextDouble;
-        }
+        } // End NextDouble after resolving its result or failure path.
 
         public int NextInt32(int exclusiveMax) => 0;
 

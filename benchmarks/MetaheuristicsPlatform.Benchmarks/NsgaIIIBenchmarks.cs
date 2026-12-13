@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate
 public class NsgaIIIBenchmarks // Keep the benchmark operation with the reusable inputs that define its workload.
 { // Keep scenario setup and checks for NsgaIIIBenchmarks together.
     private readonly ContinuousMultiobjectiveOptimizationProblem _problem = // Share one fixed multiobjective problem across benchmark invocations.
-        new(
+        new( // Construct the value that holds the problem definition.
             BoundedContinuousSearchSpace.Uniform(6, 0.0, 1.0), // Use six decision coordinates in the unit interval.
             new[] { OptimizationSense.Minimize, OptimizationSense.Minimize },
             static (ReadOnlySpan<double> x, Span<double> f) => // Read the decision vector and write objective values directly into the caller's buffer.

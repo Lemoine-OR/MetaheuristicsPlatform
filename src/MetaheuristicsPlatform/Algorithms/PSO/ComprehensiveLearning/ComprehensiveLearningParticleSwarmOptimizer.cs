@@ -14,13 +14,13 @@ public sealed class ComprehensiveLearningParticleSwarmOptimizer :
 { // Keep the implementation and owned state for ComprehensiveLearningParticleSwarmOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
-        new()
+        new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.ComprehensiveLearningParticleSwarm,
             Name = "Comprehensive Learning Particle Swarm Optimizer",
             Acronym = "CLPSO",
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
-            Families = MetaheuristicFamily.SwarmIntelligence,
+            Families = MetaheuristicFamily.SwarmIntelligence, // Classify the implementation as a swarm intelligence method.
             Mechanisms = MetaheuristicMechanism.Swarm | MetaheuristicMechanism.Adaptive,
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
@@ -115,10 +115,10 @@ public sealed class ComprehensiveLearningParticleSwarmOptimizer :
                 ComprehensiveLearningPsoSchedule.InertiaWeight(
                     iteration - 1,
                     parameters.MaximumIterations, // Pass the configured iteration limit to InertiaWeight.
-                    parameters.InitialInertiaWeight,
-                    parameters.FinalInertiaWeight);
+                    parameters.InitialInertiaWeight, // Use the configured initial inertia weight for this operation.
+                    parameters.FinalInertiaWeight); // Use the configured final inertia weight for this operation.
 
-            int bestIndex = BestIndex(personalBestFitness, problem.Sense);
+            int bestIndex = BestIndex(personalBestFitness, problem.Sense); // Keep the best index available while comparing subsequent candidates.
             state = new ComprehensiveLearningPsoState( // Update the current algorithm state for the current search step.
                 iteration - 1, n, personalBestFitness[bestIndex]);
 
@@ -157,7 +157,7 @@ public sealed class ComprehensiveLearningParticleSwarmOptimizer :
                 else
                 { // Handle the complementary case after the preceding condition failed.
                     stagnation[particle]++;
-                }
+                } // Finish the alternative path before continuing.
 
                 StoppingDecision stop = context.EvaluateStopping(state); // Check whether the current evaluation counters or state require termination.
                 if (stop.ShouldStop) return context.Complete(stop, state);
@@ -184,7 +184,7 @@ public sealed class ComprehensiveLearningParticleSwarmOptimizer :
         OptimizationContext<double[]> context,
         int swarmSize,
         int dimension) // Use the coordinate count of the representation processed by this operation.
-    {
+    { // Limit intermediate state for RefreshExemplars to the current operation.
         double pc =
             ComprehensiveLearningPsoSchedule.LearningProbability(
                 particle, swarmSize); // Pass the index of the particle being processed to LearningProbability.
@@ -194,7 +194,7 @@ public sealed class ComprehensiveLearningParticleSwarmOptimizer :
         for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
         { // Process the current item selected by the d index.
             if (context.Random.NextDouble() < pc)
-            {
+            { // Keep the work that requires this condition separate from its alternative.
                 int first = RandomOtherParticle(particle, swarmSize, context);
                 int second = RandomOtherParticle(particle, swarmSize, context);
                 while (second == first)
@@ -208,11 +208,11 @@ public sealed class ComprehensiveLearningParticleSwarmOptimizer :
                         : second;
 
                 learnsFromOther = true;
-            }
+            } // Finish the selected case before the common continuation.
             else
             { // Handle the complementary case after the preceding condition failed.
                 destination[d] = particle;
-            }
+            } // Finish the alternative path before continuing.
         } // Finish the current indexed update before advancing d.
 
         if (!learnsFromOther)
@@ -232,13 +232,13 @@ public sealed class ComprehensiveLearningParticleSwarmOptimizer :
                     ? first
                     : second;
         }
-    }
+    } // Return control to the caller after RefreshExemplars completes.
 
     private static int RandomOtherParticle(
         int particle,
         int swarmSize,
         OptimizationContext<double[]> context)
-    {
+    { // Prepare the local state needed to produce the result of RandomOtherParticle.
         int candidate;
         do
         { // Attempt the work before checking whether another pass is needed.
@@ -248,7 +248,7 @@ public sealed class ComprehensiveLearningParticleSwarmOptimizer :
         while (candidate == particle);
 
         return candidate; // Return the candidate solution to the caller.
-    }
+    } // End RandomOtherParticle after resolving its result or failure path.
 
     private static double[][] CreateMatrix(int rows, int columns)
     { // Prepare the inputs and configuration assembled by CreateMatrix.
@@ -265,16 +265,16 @@ public sealed class ComprehensiveLearningParticleSwarmOptimizer :
     } // Finish construction before returning the requested component or value.
 
     private static int BestIndex(ReadOnlySpan<double> values, OptimizationSense sense)
-    {
+    { // Prepare the local state needed to produce the result of BestIndex.
         int best = 0; // Initialize the best solution retained so far before accumulating contributions.
         for (int i = 1; i < values.Length; i++)
             if (sense.IsBetter(values[i], values[best])) best = i;
         return best; // Return the best solution retained so far to the caller.
-    }
+    } // End BestIndex after resolving its result or failure path.
 
     private static void RequireFinite(double value)
-    {
+    { // Limit intermediate state for RequireFinite to the current operation.
         if (!double.IsFinite(value)) // Guard against NaN or infinite values before subsequent numerical work.
             throw new InvalidOperationException("CLPSO requires finite objective values.");
-    }
+    } // Return control to the caller after RequireFinite completes.
 } // End the scope of the members that make up ComprehensiveLearningParticleSwarmOptimizer.

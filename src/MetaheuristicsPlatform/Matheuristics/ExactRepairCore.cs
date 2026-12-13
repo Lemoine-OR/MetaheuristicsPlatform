@@ -6,18 +6,18 @@ namespace MetaheuristicsPlatform.Matheuristics;
 
 /// <summary>Specifies the domain category of a subproblem variable.</summary>
 public enum MatheuristicVariableKind // Specifies the domain category of a subproblem variable.
-{
+{ // Group the supported values of MatheuristicVariableKind.
     /// <summary>Allows real-valued values within the variable bounds.</summary>
     Continuous = 0, // Allows real-valued values within the variable bounds.
     /// <summary>Restricts the variable to integer values.</summary>
     Integer = 1, // Restricts the variable to integer values.
     /// <summary>Restricts the variable to zero or one.</summary>
     Binary = 2 // Restricts the variable to zero or one.
-}
+} // Close the set of named values used by this enumeration.
 
 /// <summary>Specifies the objective used by an exact or relaxation subproblem.</summary>
 public enum MatheuristicSolveMode // Specifies the objective used by an exact or relaxation subproblem.
-{
+{ // Group the supported values of MatheuristicSolveMode.
     /// <summary>Solves the subproblem using the original objective.</summary>
     OriginalObjective = 0, // Solves the subproblem using the original objective.
     /// <summary>Solves the subproblem using distance to the target.</summary>
@@ -26,7 +26,7 @@ public enum MatheuristicSolveMode // Specifies the objective used by an exact or
     WeightedDistanceAndObjective = 2, // Combines target distance and the original objective using weights.
     /// <summary>Uses proximity to the reference point as the subproblem objective.</summary>
     ProximityToReference = 3 // Uses proximity to the reference point as the subproblem objective.
-}
+} // Close the set of named values used by this enumeration.
 
 /// <summary>Stores the lower and upper limits of a matheuristic variable.</summary>
 /// <param name="Lower">Lower bound for the variable.</param>
@@ -128,10 +128,10 @@ public sealed class MatheuristicSolveResult // Records the outcome of an exact o
     /// <param name="exploredNodes">The number of explored solver nodes associated with the outcome.</param>
     /// <returns>The successful solve result with its search effort.</returns>
     public static MatheuristicSolveResult FromPoint(MatheuristicPoint point, int exploredNodes = 0) // Builds an exact-repair outcome with a feasible point.
-    {
+    { // Prepare the local state needed to produce the result of FromPoint.
         ArgumentNullException.ThrowIfNull(point);
-        return new MatheuristicSolveResult(true, point, exploredNodes);
-    }
+        return new MatheuristicSolveResult(true, point, exploredNodes); // Package this path's result using MatheuristicSolveResult.
+    } // End FromPoint after resolving its result or failure path.
 } // End the scope of the members that make up MatheuristicSolveResult.
 
 /// <summary>Supplies problem data and solver operations needed by an exact-repair matheuristic.</summary>
@@ -256,7 +256,7 @@ internal static class ExactRepairToolkit
 
     public static void ValidateDomain(IExactRepairMatheuristicDomain domain)
     { // Check the preconditions handled by ValidateDomain.
-        ArgumentNullException.ThrowIfNull(domain);
+        ArgumentNullException.ThrowIfNull(domain); // Require a domain before obtaining its objective, operators, or representation.
         ArgumentNullException.ThrowIfNull(domain.VariableKinds);
 
         if (domain.VariableKinds.Count == 0)
@@ -279,7 +279,7 @@ internal static class ExactRepairToolkit
         ExactRepairRequest request, // Receive the subproblem objective and restrictions imposed by the caller.
         CancellationToken cancellationToken, // Receive the cancellation signal owned by the caller.
         ref int relaxationSolves)
-    {
+    { // Prepare the local state needed to produce the result of SolveRelaxation.
         cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
         ValidateRequest(domain, request);
 
@@ -303,14 +303,14 @@ internal static class ExactRepairToolkit
         }
 
         return result;
-    }
+    } // End SolveRelaxation after resolving its result or failure path.
 
     public static MatheuristicSolveResult SolveExact(
         IExactRepairMatheuristicDomain domain,
         ExactRepairRequest request, // Receive the subproblem objective and restrictions imposed by the caller.
         CancellationToken cancellationToken, // Receive the cancellation signal owned by the caller.
         ref int exactSolves)
-    {
+    { // Prepare the local state needed to produce the result of SolveExact.
         cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
         ValidateRequest(domain, request);
 
@@ -329,12 +329,12 @@ internal static class ExactRepairToolkit
         }
 
         return result;
-    }
+    } // End SolveExact after resolving its result or failure path.
 
     public static MatheuristicPoint RoundRelaxation(
         IExactRepairMatheuristicDomain domain,
         MatheuristicPoint relaxation)
-    {
+    { // Prepare the local state needed to produce the result of RoundRelaxation.
         double[] values = relaxation.Values.ToArray(); // Compute the coordinate values once for the operations that follow.
 
         for (int index = 0; index < values.Length; index++) // Visit each element of values in index order.
@@ -358,11 +358,11 @@ internal static class ExactRepairToolkit
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Rounded objective must be finite.");
 
-        return new MatheuristicPoint(
+        return new MatheuristicPoint( // Package this path's result using MatheuristicPoint.
             values, // Pass the coordinate values to MatheuristicPoint.
             objective, // Pass the objective value to MatheuristicPoint.
             domain.IsIntegerFeasible(values));
-    }
+    } // End RoundRelaxation after resolving its result or failure path.
 
     public static bool Better(
         MatheuristicPoint candidate,
@@ -383,7 +383,7 @@ internal static class ExactRepairToolkit
     public static double AbsoluteDistance(
         IReadOnlyList<double> first,
         IReadOnlyList<double> second)
-    {
+    { // Prepare the local state needed to produce the result of AbsoluteDistance.
         if (first.Count != second.Count)
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Distance vectors must have the same dimension.");
@@ -394,13 +394,13 @@ internal static class ExactRepairToolkit
             distance += Math.Abs(first[index] - second[index]); // Accumulate this contribution in the computed distance.
 
         return distance; // Return the distance after accumulating the contributions from the compared inputs.
-    }
+    } // End AbsoluteDistance after resolving its result or failure path.
 
     public static int HammingDistance(
         IReadOnlyList<double> first,
         IReadOnlyList<double> second,
         IReadOnlyList<MatheuristicVariableKind> kinds)
-    {
+    { // Prepare the local state needed to produce the result of HammingDistance.
         if (first.Count != second.Count ||
             first.Count != kinds.Count)
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
@@ -414,11 +414,11 @@ internal static class ExactRepairToolkit
                 continue;
 
             if ((first[index] >= 0.5) != (second[index] >= 0.5))
-                distance++;
+                distance++; // Advance the computed distance after accounting for the current item.
         } // Finish the current indexed update before advancing index.
 
         return distance; // Return the distance after accumulating the contributions from the compared inputs.
-    }
+    } // End HammingDistance after resolving its result or failure path.
 
     public static int[] BinaryIndices(IExactRepairMatheuristicDomain domain) =>
         Enumerable.Range(0, domain.VariableKinds.Count)
@@ -440,12 +440,12 @@ internal static class ExactRepairToolkit
         int iterations,
         ulong seed) =>
         new(
-            best,
+            best, // Initialize the constructed value using the best solution retained so far.
             trace,
             exactSolves,
             relaxationSolves,
-            iterations,
-            seed);
+            iterations, // Initialize the constructed value using the iteration count.
+            seed); // Initialize the constructed value using the seed controlling the stochastic sequence.
 
     private static void ValidatePoint(
         IExactRepairMatheuristicDomain domain,

@@ -88,7 +88,7 @@ public static class AdaptiveLargeNeighborhoodAdaptation // Tracks scores and wei
         bool improvesCurrent, // Whether the candidate improves the incumbent objective.
         bool accepted, // Whether the candidate was accepted.
         AdaptiveLargeNeighborhoodSearchParameters parameters) // Settings supplied to the session.
-    {
+    { // Prepare the local state needed to produce the result of DetermineReward.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
 
         if (!isNovel) return 0.0;
@@ -96,5 +96,5 @@ public static class AdaptiveLargeNeighborhoodAdaptation // Tracks scores and wei
         if (accepted && improvesCurrent) return parameters.ImprovingReward;
         if (accepted) return parameters.AcceptedReward;
         return 0.0;
-    }
+    } // End DetermineReward after resolving its result or failure path.
 } // End the scope of the members that make up AdaptiveLargeNeighborhoodAdaptation.

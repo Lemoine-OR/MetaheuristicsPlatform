@@ -68,7 +68,7 @@ public sealed class BestNeighborhoodGuideSelectorTests // Group the scenarios th
                     sense), // Pass the objective direction to PsoTopologyContext.
                 new Xoshiro256StarStarRandomSource(1UL));
 
-        return new PsoSocialContext(
+        return new PsoSocialContext( // Package this path's result using PsoSocialContext.
             positions, // Pass the particle coordinates to PsoSocialContext.
             personalBest, // Pass the particle's historical best state to PsoSocialContext.
             fitness, // Pass the fitness data to PsoSocialContext.

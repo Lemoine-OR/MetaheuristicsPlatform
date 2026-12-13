@@ -7,11 +7,11 @@ param( # Allow callers to select the inputs used by the documentation script.
 $ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
-function Join-Chars([int[]]$Codes) {
+function Join-Chars([int[]]$Codes) { # Keep the work and temporary values for Join-Chars local to this helper.
     $builder = New-Object System.Text.StringBuilder
     foreach ($code in $Codes) { [void]$builder.Append([char]$code) }
     return $builder.ToString()
-}
+} # Return control to the caller after Join-Chars completes.
 
 $badPatterns = @(
     (Join-Chars @(0x00C2,0x00B7)),

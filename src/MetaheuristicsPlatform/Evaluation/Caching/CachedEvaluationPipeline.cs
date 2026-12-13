@@ -117,13 +117,13 @@ public sealed class CachedEvaluationPipeline<TCandidate, TSolution, TKey> :
                         cancellationToken)); // Supply the caller's cancellation signal to the evaluation operation.
 
         if (lookup.IsHit)
-        {
+        { // Keep the work that requires this condition separate from its alternative.
             _metricsSink?.RecordCacheHit();
-        }
+        } // Finish the selected case before the common continuation.
         else
         { // Handle the complementary case after the preceding condition failed.
             _metricsSink?.RecordCacheMiss();
-        }
+        } // Finish the alternative path before continuing.
 
         EvaluationCacheEntry<TCandidate, TSolution> entry =
             lookup.Value;
@@ -141,7 +141,7 @@ public sealed class CachedEvaluationPipeline<TCandidate, TSolution, TKey> :
             _solutionCloner.Clone(
                 entry.SolutionSnapshot);
 
-        return new EvaluationPipelineResult<TSolution>(
+        return new EvaluationPipelineResult<TSolution>( // Package this path's result using EvaluationPipelineResult<TSolution>.
             entry.Fitness,
             returnedSolution,
             entry.WasRepaired,
@@ -184,7 +184,7 @@ public sealed class CachedEvaluationPipeline<TCandidate, TSolution, TKey> :
                     workingCandidate)
                 : default!;
 
-        return new EvaluationCacheEntry<TCandidate, TSolution>(
+        return new EvaluationCacheEntry<TCandidate, TSolution>( // Package this path's result using EvaluationCacheEntry<TCandidate, TSolution>.
             result.Fitness,
             solutionSnapshot,
             candidateSnapshot,

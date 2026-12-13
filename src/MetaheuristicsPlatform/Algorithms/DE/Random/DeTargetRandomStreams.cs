@@ -36,7 +36,7 @@ public sealed class DeTargetRandomStreams
 
         for (int target = 0; // Index this pass using the active population size as its boundary.
              target < populationSize;
-             target++)
+             target++) // Advance the target candidate index after accounting for the current item.
         { // Process the current item selected by the target index.
             ulong streamSeed =
                 RandomStreamSeed.Derive(

@@ -126,7 +126,7 @@ public sealed class PraisRibeiroReactiveAlphaController
     public void Observe(
         int alphaIndex,
         double objective)
-    {
+    { // Limit intermediate state for Observe to the current operation.
         if ((uint)alphaIndex >= (uint)_alphas.Length)
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(alphaIndex));
@@ -142,15 +142,15 @@ public sealed class PraisRibeiroReactiveAlphaController
         long count = ++_counts[alphaIndex];
 
         if (count == 1)
-        {
+        { // Keep the work that requires this condition separate from its alternative.
             _distinctObserved++;
             _means[alphaIndex] = objective;
-        }
+        } // Finish the selected case before the common continuation.
         else
         { // Handle the complementary case after the preceding condition failed.
             _means[alphaIndex] +=
                 (objective - _means[alphaIndex]) / count;
-        }
+        } // Finish the alternative path before continuing.
 
         if (!_hasBest ||
             _sense.IsBetter(
@@ -165,13 +165,13 @@ public sealed class PraisRibeiroReactiveAlphaController
 
         if ((_observations % _probabilityUpdatePeriod) == 0 &&
             _distinctObserved == _alphas.Length)
-        {
+        { // Apply the case selected by the size of the inputs or current state.
             RecomputeProbabilities();
-        }
-    }
+        } // Finish processing the size-dependent case.
+    } // Return control to the caller after Observe completes.
 
     private void RecomputeProbabilities()
-    {
+    { // Limit intermediate state for RecomputeProbabilities to the current operation.
         if (!_hasBest)
         {
             return;
@@ -225,5 +225,5 @@ public sealed class PraisRibeiroReactiveAlphaController
         } // Finish the current indexed update before advancing i.
 
         _probabilityUpdates++;
-    }
+    } // Return control to the caller after RecomputeProbabilities completes.
 } // End the scope of the members that make up PraisRibeiroReactiveAlphaController.

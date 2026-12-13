@@ -200,9 +200,9 @@ public sealed class PsoInfluencePolicyTests // Group the scenarios that exercise
 
         double[] fitness =
         { // Initialize array storage in representation order.
-            2.0,
-            1.0,
-            3.0
+            2.0, // Set the fixture entry at index 0 in the fitness data.
+            1.0, // Set the fixture entry at index 1 in the fitness data.
+            3.0 // Set the fixture entry at index 2 in the fitness data.
         }; // Complete the ordered fixture data before the next operation.
 
         var topology =
@@ -217,7 +217,7 @@ public sealed class PsoInfluencePolicyTests // Group the scenarios that exercise
                     OptimizationSense.Minimize),
                 new Xoshiro256StarStarRandomSource(1UL));
 
-        return new PsoSocialContext(
+        return new PsoSocialContext( // Package this path's result using PsoSocialContext.
             positions, // Pass the particle coordinates to PsoSocialContext.
             personalBest, // Pass the particle's historical best state to PsoSocialContext.
             fitness, // Pass the fitness data to PsoSocialContext.
@@ -242,7 +242,7 @@ public sealed class PsoInfluencePolicyTests // Group the scenarios that exercise
         public int NextInt32(
             int inclusiveMin,
             int exclusiveMax)
-        {
+        { // Prepare the local state needed to produce the result of NextInt32.
             if (inclusiveMin >= exclusiveMax)
             { // Stop at the input or state boundary when the preceding guard fails.
                 throw new ArgumentOutOfRangeException(nameof(exclusiveMax));
@@ -250,7 +250,7 @@ public sealed class PsoInfluencePolicyTests // Group the scenarios that exercise
 
             return inclusiveMin +
                 ((exclusiveMax - inclusiveMin) / 2);
-        }
+        } // End NextInt32 after resolving its result or failure path.
 
         public void Fill(Span<byte> buffer) =>
             buffer.Fill(128);

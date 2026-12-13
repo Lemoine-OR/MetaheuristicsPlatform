@@ -1,7 +1,7 @@
 using MetaheuristicsPlatform.Callbacks; // Use the shared hooks for recording optimization progress.
 using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
-using MetaheuristicsPlatform.Neighborhoods;
+using MetaheuristicsPlatform.Neighborhoods; // Use the shared neighborhood definition and candidate enumeration contracts.
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 using MetaheuristicsPlatform.Trajectory;
 using MetaheuristicsPlatform.Trajectory.Moves; // Use the platform contracts for proposing, evaluating, and applying moves.
@@ -85,7 +85,7 @@ public sealed class ThresholdAcceptingOptimizer<
 
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
-        new()
+        new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id =
                 "threshold-accepting-dueck-scheuer-1990",
@@ -111,10 +111,10 @@ public sealed class ThresholdAcceptingOptimizer<
             IsStochastic =
                 true,
             References = // Associate the descriptor with its existing scientific reference records.
-            [
+            [ // Provide the following sequence in the order expected by its consumer.
                 ThresholdAcceptingReferences.DueckScheuer1990,
                 ThresholdAcceptingReferences.WinkerFang1997
-            ]
+            ] // Complete the sequence before passing its elements to the next operation.
         };
 
     /// <summary>Creates the default configuration for this optimizer.</summary>
@@ -215,9 +215,9 @@ public sealed class ThresholdAcceptingOptimizer<
                     0,
                 WorseningTransitions:
                     0,
-                DeltaEvaluations:
+                DeltaEvaluations: // Supply the objective-call accounting for this operation or result.
                     0,
-                FullEvaluations:
+                FullEvaluations: // Supply the objective-call accounting for this operation or result.
                     0,
                 ConsecutiveSamplingFailures:
                     0);
@@ -263,7 +263,7 @@ public sealed class ThresholdAcceptingOptimizer<
                     state); // Supply the algorithm's state snapshot for this lifecycle operation.
         }
 
-        long transitionIndex = 0;
+        long transitionIndex = 0; // Record the transition index for later lookup or update.
 
         while (true)
         { // Perform one pass while the loop condition still permits progress.
@@ -313,7 +313,7 @@ public sealed class ThresholdAcceptingOptimizer<
             }
 
             consecutiveSamplingFailures = 0;
-            transitionIndex++;
+            transitionIndex++; // Advance the transition index before processing the next candidate.
 
             acceptancePolicy.SetThreshold(
                 threshold); // Pass the decision threshold to SetThreshold.
@@ -323,7 +323,7 @@ public sealed class ThresholdAcceptingOptimizer<
                     ref solution, // Pass the solution representation to Execute.
                     currentObjective, // Pass the incumbent objective to Execute.
                     context.State.BestFitness, // Use the best objective recorded by the shared run context at this checkpoint.
-                    in move,
+                    in move, // Pass the existing move by read-only reference without copying its representation.
                     transitionIndex,
                     problem.Sense, // Carry the problem's minimize or maximize direction into this operation.
                     context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
@@ -356,7 +356,7 @@ public sealed class ThresholdAcceptingOptimizer<
                             statistics.Attempts,
                         AcceptedTransitions:
                             statistics.Accepted,
-                        InitialThreshold:
+                        InitialThreshold: // Use the configured initial threshold for this operation.
                             parameters.InitialThreshold,
                         CurrentThreshold: // Pass the decision threshold to ThresholdAcceptingScheduleContext.
                             threshold);
@@ -381,7 +381,7 @@ public sealed class ThresholdAcceptingOptimizer<
                 threshold = // Update the decision threshold for the current search step.
                     Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                         nextThreshold,
-                        parameters.MinimumThreshold);
+                        parameters.MinimumThreshold); // Use the configured minimum threshold for this operation.
 
                 transitionsInLevel = 0;
             }
@@ -435,9 +435,9 @@ public sealed class ThresholdAcceptingOptimizer<
         in TrajectoryStatisticsAccumulator statistics,
         int consecutiveSamplingFailures) =>
         new(
-            currentObjective,
-            bestObjective,
-            threshold,
+            currentObjective, // Initialize the constructed value using the incumbent objective.
+            bestObjective, // Initialize the constructed value using the best objective recorded so far.
+            threshold, // Initialize the constructed value using the decision threshold.
             thresholdLevel,
             transitionsInLevel,
             statistics.Attempts,

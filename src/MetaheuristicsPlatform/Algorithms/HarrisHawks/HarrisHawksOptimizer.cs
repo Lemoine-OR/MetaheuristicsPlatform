@@ -18,13 +18,13 @@ public sealed class HarrisHawksOptimizer :
 
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
-        new()
+        new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.HarrisHawksOptimization,
             Name = "Harris Hawks Optimization",
             Acronym = "HHO",
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
-            Families = MetaheuristicFamily.SwarmIntelligence,
+            Families = MetaheuristicFamily.SwarmIntelligence, // Classify the implementation as a swarm intelligence method.
             Mechanisms = MetaheuristicMechanism.Swarm,
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
@@ -111,11 +111,11 @@ public sealed class HarrisHawksOptimizer :
 
         for (int iteration = 1; // Index this pass using the configured iteration limit as its boundary.
              iteration <= parameters.MaximumIterations;
-             iteration++)
+             iteration++) // Advance the current iteration index after accounting for the current item.
         { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-            int rabbitIndex = BestIndex(objectives, problem.Sense);
+            int rabbitIndex = BestIndex(objectives, problem.Sense); // Record the rabbit index for later lookup or update.
             double[] rabbit = (double[])hawks[rabbitIndex].Clone();
             double rabbitFitness = objectives[rabbitIndex];
 
@@ -140,12 +140,12 @@ public sealed class HarrisHawksOptimizer :
                 double candidateObjective;
 
                 if (absoluteEnergy >= 1.0)
-                {
+                { // Keep the work that requires this condition separate from its alternative.
                     double q = context.Random.NextDouble();
-                    int randomIndex = context.Random.NextInt32(n);
+                    int randomIndex = context.Random.NextInt32(n); // Record the random index for later lookup or update.
 
                     if (q < 0.5)
-                    {
+                    { // Keep the work that requires this condition separate from its alternative.
                         double r1 = context.Random.NextDouble();
                         double r2 = context.Random.NextDouble();
 
@@ -158,7 +158,7 @@ public sealed class HarrisHawksOptimizer :
                                     hawks[randomIndex][d] -
                                     2.0 * r2 * hawks[i][d]);
                         } // Finish the current indexed update before advancing d.
-                    }
+                    } // Finish the selected case before the common continuation.
                     else
                     { // Handle the complementary case after the preceding condition failed.
                         MeanPosition(hawks, mean);
@@ -175,20 +175,20 @@ public sealed class HarrisHawksOptimizer :
                                 (rabbit[d] - mean[d]) -
                                 r3 * homeRangeSample;
                         } // Finish the current indexed update before advancing d.
-                    }
+                    } // Finish the alternative path before continuing.
 
                     searchSpace.Clamp(candidate);
                     candidateObjective = context.Evaluate(candidate, state); // Update the proposed candidate objective for the current search step.
                     RequireFinite(candidateObjective);
                     Array.Copy(candidate, hawks[i], dimension);
                     objectives[i] = candidateObjective; // Write the indexed entry from the objective coordinates into its indexed slot.
-                }
+                } // Finish the selected case before the common continuation.
                 else
                 { // Handle the complementary case after the preceding condition failed.
                     double r = context.Random.NextDouble();
 
                     if (r >= 0.5 && absoluteEnergy < 0.5)
-                    {
+                    { // Keep the work that requires this condition separate from its alternative.
                         for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
                         { // Process the current item selected by the d index.
                             candidate[d] = // Write the indexed entry from the candidate solution into its indexed slot.
@@ -202,9 +202,9 @@ public sealed class HarrisHawksOptimizer :
                         RequireFinite(candidateObjective);
                         Array.Copy(candidate, hawks[i], dimension);
                         objectives[i] = candidateObjective; // Write the indexed entry from the objective coordinates into its indexed slot.
-                    }
+                    } // Finish the selected case before the common continuation.
                     else if (r >= 0.5)
-                    {
+                    { // Keep the work that requires this condition separate from its alternative.
                         double jumpStrength =
                             2.0 *
                             (1.0 - context.Random.NextDouble());
@@ -224,7 +224,7 @@ public sealed class HarrisHawksOptimizer :
                         RequireFinite(candidateObjective);
                         Array.Copy(candidate, hawks[i], dimension);
                         objectives[i] = candidateObjective; // Write the indexed entry from the objective coordinates into its indexed slot.
-                    }
+                    } // Finish the selected case before the common continuation.
                     else
                     { // Handle the complementary case after the preceding condition failed.
                         double jumpStrength =
@@ -232,7 +232,7 @@ public sealed class HarrisHawksOptimizer :
                             (1.0 - context.Random.NextDouble());
 
                         if (absoluteEnergy >= 0.5)
-                        {
+                        { // Keep the work that requires this condition separate from its alternative.
                             for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
                             { // Process the current item selected by the d index.
                                 candidate[d] = // Write the indexed entry from the candidate solution into its indexed slot.
@@ -242,7 +242,7 @@ public sealed class HarrisHawksOptimizer :
                                         jumpStrength * rabbit[d] -
                                         hawks[i][d]);
                             } // Finish the current indexed update before advancing d.
-                        }
+                        } // Finish the selected case before the common continuation.
                         else
                         { // Handle the complementary case after the preceding condition failed.
                             MeanPosition(hawks, mean);
@@ -256,7 +256,7 @@ public sealed class HarrisHawksOptimizer :
                                         jumpStrength * rabbit[d] -
                                         mean[d]); // Use the indexed entry from the current mean as the reference being subtracted.
                             } // Finish the current indexed update before advancing d.
-                        }
+                        } // Finish the alternative path before continuing.
 
                         searchSpace.Clamp(candidate);
                         candidateObjective = context.Evaluate(candidate, state); // Update the proposed candidate objective for the current search step.
@@ -267,7 +267,7 @@ public sealed class HarrisHawksOptimizer :
                             state with { RapidDiveEvaluations = rapidDiveEvaluations });
 
                         if (firstDiveStop.ShouldStop)
-                            return context.Complete(firstDiveStop, state);
+                            return context.Complete(firstDiveStop, state); // Finalize optimization through the shared context so its accounting is retained.
 
                         if (problem.Sense.IsBetter(candidateObjective, objectives[i]))
                         { // Enter the replacement path only for a better objective under the configured sense.
@@ -295,9 +295,9 @@ public sealed class HarrisHawksOptimizer :
                                 Array.Copy(secondCandidate, hawks[i], dimension);
                                 objectives[i] = secondObjective; // Write the indexed entry from the objective coordinates into its indexed slot.
                             } // Keep the improvement update within the successful comparison branch.
-                        }
-                    }
-                }
+                        } // Finish the alternative path before continuing.
+                    } // Finish the alternative path before continuing.
+                } // Finish the alternative path before continuing.
 
                 state = state with // Update the current algorithm state for the current search step.
                 {
@@ -323,7 +323,7 @@ public sealed class HarrisHawksOptimizer :
 
             StoppingDecision iterationStop = context.EvaluateStopping(state);
             if (iterationStop.ShouldStop)
-                return context.Complete(iterationStop, state);
+                return context.Complete(iterationStop, state); // Finalize optimization through the shared context so its accounting is retained.
         } // Finish the current indexed update before advancing iteration.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
@@ -334,22 +334,22 @@ public sealed class HarrisHawksOptimizer :
     } // End the run after its result or stopping path has been resolved.
 
     private static double LevyStep(IRandomSource random)
-    {
+    { // Prepare the local state needed to produce the result of LevyStep.
         double u = MantegnaSigmaBeta15 * StandardNormal(random);
         double v = StandardNormal(random);
         double denominator = Math.Pow(Math.Max(Math.Abs(v), 1e-15), 2.0 / 3.0);
         return u / denominator;
-    }
+    } // End LevyStep after resolving its result or failure path.
 
     private static double StandardNormal(IRandomSource random)
-    {
+    { // Prepare the local state needed to produce the result of StandardNormal.
         double u1 = Math.Max(random.NextDouble(), 1e-15);
         double u2 = random.NextDouble();
         return Math.Sqrt(-2.0 * Math.Log(u1)) * Math.Cos(2.0 * Math.PI * u2);
-    }
+    } // End StandardNormal after resolving its result or failure path.
 
     private static void MeanPosition(double[][] population, double[] destination)
-    {
+    { // Limit intermediate state for MeanPosition to the current operation.
         Array.Clear(destination, 0, destination.Length);
 
         for (int i = 0; i < population.Length; i++) // Visit each element of population in index order.
@@ -360,7 +360,7 @@ public sealed class HarrisHawksOptimizer :
 
         for (int d = 0; d < destination.Length; d++) // Visit each element of destination in index order.
             destination[d] /= population.Length;
-    }
+    } // Return control to the caller after MeanPosition completes.
 
     private static double[][] CreatePopulation(int count, int dimension)
     { // Prepare the inputs and configuration assembled by CreatePopulation.
@@ -371,7 +371,7 @@ public sealed class HarrisHawksOptimizer :
     } // Finish construction before returning the requested component or value.
 
     private static int BestIndex(ReadOnlySpan<double> values, OptimizationSense sense)
-    {
+    { // Prepare the local state needed to produce the result of BestIndex.
         int best = 0; // Initialize the best solution retained so far before accumulating contributions.
         for (int i = 1; i < values.Length; i++)
         { // Process the current item selected by the i index.
@@ -379,11 +379,11 @@ public sealed class HarrisHawksOptimizer :
                 best = i; // Update the best solution retained so far for the current search step.
         } // Finish the current indexed update before advancing i.
         return best; // Return the best solution retained so far to the caller.
-    }
+    } // End BestIndex after resolving its result or failure path.
 
     private static void RequireFinite(double value)
-    {
+    { // Limit intermediate state for RequireFinite to the current operation.
         if (!double.IsFinite(value)) // Guard against NaN or infinite values before subsequent numerical work.
             throw new InvalidOperationException("HHO requires finite objective values.");
-    }
+    } // Return control to the caller after RequireFinite completes.
 } // End the scope of the members that make up HarrisHawksOptimizer.

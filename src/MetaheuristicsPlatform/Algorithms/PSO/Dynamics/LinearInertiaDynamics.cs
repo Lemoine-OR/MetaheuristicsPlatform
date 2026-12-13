@@ -70,8 +70,8 @@ public sealed class LinearInertiaDynamics :
             ((FinalWeight - InitialWeight) *
                 progress);
 
-        return new(
-            weight,
+        return new( // Package the values below in the result type declared by this method.
+            weight, // Initialize the constructed value using the configured weight data.
             1.0);
     } // End the lookup after resolving the requested value or its failure path.
 } // End the scope of the members that make up LinearInertiaDynamics.

@@ -98,14 +98,14 @@ public sealed class PeriodicMemeticLocalSearchPolicy :
     public MemeticLocalSearchDecision Decide( // Computes the policy decision from the current state and run-owned random source.
         in MemeticLocalSearchCandidateContext context, // Search state used by this operation.
         IRandomSource random) // Run-owned random source available to the operation.
-    {
+    { // Prepare the local state needed to produce the result of Decide.
         bool apply =
             context.Generation % Period == 0;
 
-        return new(
+        return new( // Package the values below in the result type declared by this method.
             apply,
             apply ? 1.0 : 0.0);
-    }
+    } // End Decide after resolving its result or failure path.
 } // End the scope of the members that make up PeriodicMemeticLocalSearchPolicy.
 
 /// <summary>Applies local search independently with a fixed probability.</summary>
@@ -146,17 +146,17 @@ public sealed class ProbabilisticMemeticLocalSearchPolicy :
     public MemeticLocalSearchDecision Decide( // Computes the policy decision from the current state and run-owned random source.
         in MemeticLocalSearchCandidateContext context, // Search state used by this operation.
         IRandomSource random) // Run-owned random source available to the operation.
-    {
+    { // Prepare the local state needed to produce the result of Decide.
         if (Probability <= 0.0)
-            return new(false, 0.0);
+            return new(false, 0.0); // Package the values below in the result type declared by this method.
 
         if (Probability >= 1.0)
-            return new(true, 1.0);
+            return new(true, 1.0); // Package the values below in the result type declared by this method.
 
-        return new(
+        return new( // Package the values below in the result type declared by this method.
             random.NextDouble() < Probability,
             Probability);
-    }
+    } // End Decide after resolving its result or failure path.
 } // End the scope of the members that make up ProbabilisticMemeticLocalSearchPolicy.
 
 /// <summary>
@@ -200,7 +200,7 @@ public sealed class TopFractionMemeticLocalSearchPolicy :
     public MemeticLocalSearchDecision Decide( // Computes the policy decision from the current state and run-owned random source.
         in MemeticLocalSearchCandidateContext context, // Search state used by this operation.
         IRandomSource random) // Run-owned random source available to the operation.
-    {
+    { // Prepare the local state needed to produce the result of Decide.
         int selected =
             Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                 1,
@@ -211,10 +211,10 @@ public sealed class TopFractionMemeticLocalSearchPolicy :
         bool apply =
             context.OffspringRank < selected;
 
-        return new(
+        return new( // Package the values below in the result type declared by this method.
             apply,
             apply ? 1.0 : 0.0);
-    }
+    } // End Decide after resolving its result or failure path.
 } // End the scope of the members that make up TopFractionMemeticLocalSearchPolicy.
 
 /// <summary>
@@ -284,7 +284,7 @@ public sealed class StagnationAdaptiveMemeticLocalSearchPolicy :
     public MemeticLocalSearchDecision Decide( // Computes the policy decision from the current state and run-owned random source.
         in MemeticLocalSearchCandidateContext context, // Search state used by this operation.
         IRandomSource random) // Run-owned random source available to the operation.
-    {
+    { // Prepare the local state needed to produce the result of Decide.
         double pressure =
             Math.Min( // Choose the smaller operand, preserving the upper bound encoded by the comparison.
                 1.0,
@@ -297,13 +297,13 @@ public sealed class StagnationAdaptiveMemeticLocalSearchPolicy :
             pressure;
 
         if (probability <= 0.0)
-            return new(false, 0.0);
+            return new(false, 0.0); // Package the values below in the result type declared by this method.
 
         if (probability >= 1.0)
-            return new(true, 1.0);
+            return new(true, 1.0); // Package the values below in the result type declared by this method.
 
-        return new(
+        return new( // Package the values below in the result type declared by this method.
             random.NextDouble() < probability,
             probability);
-    }
+    } // End Decide after resolving its result or failure path.
 } // End the scope of the members that make up StagnationAdaptiveMemeticLocalSearchPolicy.

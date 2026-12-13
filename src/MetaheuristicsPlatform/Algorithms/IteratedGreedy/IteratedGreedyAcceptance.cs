@@ -52,7 +52,7 @@ public sealed class ImprovingOnlyIteratedGreedyAcceptancePolicy :
     public bool ShouldAccept(
         in IteratedGreedyAcceptanceContext context, // Search state used by this operation.
         IRandomSource random) // Run-owned random source available to the operation.
-    {
+    { // Prepare the local state needed to produce the result of ShouldAccept.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         return
@@ -61,7 +61,7 @@ public sealed class ImprovingOnlyIteratedGreedyAcceptancePolicy :
                 context.Sense, // Pass the configured optimization direction to IsBetter.
                 context.CandidateObjective,
                 context.CurrentObjective);
-    }
+    } // End ShouldAccept after resolving its result or failure path.
 } // End the scope of the members that make up ImprovingOnlyIteratedGreedyAcceptancePolicy.
 
 /// <summary>
@@ -93,14 +93,14 @@ public sealed class ConstantTemperatureIteratedGreedyAcceptancePolicy :
     public bool ShouldAccept(
         in IteratedGreedyAcceptanceContext context, // Search state used by this operation.
         IRandomSource random) // Run-owned random source available to the operation.
-    {
+    { // Prepare the local state needed to produce the result of ShouldAccept.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         if (!double.IsFinite(context.CandidateObjective) ||
             !double.IsFinite(context.CurrentObjective))
-        {
+        { // Handle the relevant numerical validity case before proceeding.
             return false;
-        }
+        } // Finish handling numerical validity before rejoining the common path.
 
         if (TrajectoryObjectiveComparison.IsBetter(
                 context.Sense, // Pass the configured optimization direction to IsBetter.
@@ -117,5 +117,5 @@ public sealed class ConstantTemperatureIteratedGreedyAcceptancePolicy :
             Math.Exp(-context.Degradation / Temperature);
 
         return random.NextDouble() < probability;
-    }
+    } // End ShouldAccept after resolving its result or failure path.
 } // End the scope of the members that make up ConstantTemperatureIteratedGreedyAcceptancePolicy.

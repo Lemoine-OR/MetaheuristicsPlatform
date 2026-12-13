@@ -78,11 +78,11 @@ public sealed class RandomConnectedTopology : IPsoTopology
     } // Finish construction before returning the requested component or value.
 
     private static void Shuffle(int[] values, IRandomSource random)
-    {
+    { // Limit intermediate state for Shuffle to the current operation.
         for (int i = values.Length - 1; i > 0; i--)
         { // Process the current item selected by the i index.
             int j = random.NextInt32(i + 1);
             (values[i], values[j]) = (values[j], values[i]);
         } // Finish the current indexed update before advancing i.
-    }
+    } // Return control to the caller after Shuffle completes.
 } // End the scope of the members that make up RandomConnectedTopology.

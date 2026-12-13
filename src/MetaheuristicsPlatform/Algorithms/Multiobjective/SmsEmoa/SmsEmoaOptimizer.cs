@@ -61,10 +61,10 @@ public sealed class SmsEmoaOptimizer : IMultiobjectiveOptimizer<SmsEmoaParameter
                     .OrderBy(index => HypervolumeUtilities.Contribution(worstFront, index, problem.ObjectiveSenses))
                     .First();
                 removeIndex = population.IndexOf(worstFront[local]);
-            }
+            } // Finish the alternative path before continuing.
             population.RemoveAt(removeIndex);
         } // Finish the current indexed update before advancing iteration.
-        return new MultiobjectiveOptimizationResult(
+        return new MultiobjectiveOptimizationResult( // Package this path's result using MultiobjectiveOptimizationResult.
             MultiobjectiveToolkit.ResultFront(population, problem.ObjectiveSenses),
             evaluations, parameters.MaximumIterations, seed); // Pass the objective-evaluation count to MultiobjectiveOptimizationResult.
     } // End the run after its result or stopping path has been resolved.

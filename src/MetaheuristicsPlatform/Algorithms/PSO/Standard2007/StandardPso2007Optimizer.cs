@@ -16,13 +16,13 @@ public sealed class StandardPso2007Optimizer :
 { // Keep the implementation and owned state for StandardPso2007Optimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
-        new()
+        new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.StandardParticleSwarm2007,
             Name = "Standard Particle Swarm Optimization 2007",
             Acronym = "SPSO-2007",
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
-            Families = MetaheuristicFamily.SwarmIntelligence,
+            Families = MetaheuristicFamily.SwarmIntelligence, // Classify the implementation as a swarm intelligence method.
             Mechanisms = MetaheuristicMechanism.Swarm,
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
@@ -110,7 +110,7 @@ public sealed class StandardPso2007Optimizer :
         { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-            int globalBestIndex = BestIndex(personalBestFitness, problem.Sense);
+            int globalBestIndex = BestIndex(personalBestFitness, problem.Sense); // Record the global best index for later lookup or update.
             double globalBestFitness = personalBestFitness[globalBestIndex];
 
             state = new StandardPso2007State( // Update the current algorithm state for the current search step.
@@ -181,7 +181,7 @@ public sealed class StandardPso2007Optimizer :
         bool[][] informs,
         int informingAttempts,
         OptimizationContext<double[]> context)
-    {
+    { // Limit intermediate state for RandomizeInformerGraph to the current operation.
         int n = informs.Length;
 
         for (int source = 0; source < n; source++)
@@ -197,27 +197,27 @@ public sealed class StandardPso2007Optimizer :
                 informs[source][target] = true;
             } // Finish the current indexed update before advancing attempt.
         } // Finish the current indexed update before advancing source.
-    }
+    } // Return control to the caller after RandomizeInformerGraph completes.
 
     private static int NextIndex(
         OptimizationContext<double[]> context,
         int count)
-    {
+    { // Prepare the local state needed to produce the result of NextIndex.
         int index =
             (int)(context.Random.NextDouble() * count);
 
         return index >= count
             ? count - 1
             : index;
-    }
+    } // End NextIndex after resolving its result or failure path.
 
     private static int BestInformerForTarget(
         int target,
         bool[][] informs,
         ReadOnlySpan<double> personalBestFitness,
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
-    {
-        int best = target;
+    { // Prepare the local state needed to produce the result of BestInformerForTarget.
+        int best = target; // Keep the best available while comparing subsequent candidates.
         bool found = false;
 
         for (int source = 0; source < informs.Length; source++) // Visit each element of informs in index order.
@@ -236,7 +236,7 @@ public sealed class StandardPso2007Optimizer :
         } // Finish the current indexed update before advancing source.
 
         return best; // Return the best solution retained so far to the caller.
-    }
+    } // End BestInformerForTarget after resolving its result or failure path.
 
     private static bool[][] CreateInformerGraph(int swarmSize)
     { // Prepare the inputs and configuration assembled by CreateInformerGraph.
@@ -257,17 +257,17 @@ public sealed class StandardPso2007Optimizer :
     } // Finish construction before returning the requested component or value.
 
     private static int BestIndex(ReadOnlySpan<double> values, OptimizationSense sense)
-    {
+    { // Prepare the local state needed to produce the result of BestIndex.
         int best = 0; // Initialize the best solution retained so far before accumulating contributions.
         for (int i = 1; i < values.Length; i++)
             if (sense.IsBetter(values[i], values[best]))
                 best = i; // Update the best solution retained so far for the current search step.
         return best; // Return the best solution retained so far to the caller.
-    }
+    } // End BestIndex after resolving its result or failure path.
 
     private static void RequireFinite(double value)
-    {
+    { // Limit intermediate state for RequireFinite to the current operation.
         if (!double.IsFinite(value)) // Guard against NaN or infinite values before subsequent numerical work.
             throw new InvalidOperationException("SPSO-2007 requires finite objective values.");
-    }
+    } // Return control to the caller after RequireFinite completes.
 } // End the scope of the members that make up StandardPso2007Optimizer.

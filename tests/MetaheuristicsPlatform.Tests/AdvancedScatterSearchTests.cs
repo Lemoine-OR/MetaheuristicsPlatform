@@ -95,7 +95,7 @@ public sealed class AdvancedScatterSearchTests // Group the scenarios that exerc
 
         updater.Initialize(
             referenceSet,
-            new[]
+            new[] // Build the sequence from the typed elements supplied below.
             { // List the values in the order expected by the receiving operation.
                 Point(0),
                 Point(1),
@@ -154,7 +154,7 @@ public sealed class AdvancedScatterSearchTests // Group the scenarios that exerc
         bool rebuilt =
             rebuilder.TryRebuild(
                 referenceSet,
-                new[]
+                new[] // Build the sequence from the typed elements supplied below.
                 { // List the values in the order expected by the receiving operation.
                     Point(50),
                     Point(100),
@@ -184,7 +184,7 @@ public sealed class AdvancedScatterSearchTests // Group the scenarios that exerc
         var combination =
             new DelegateScatterSearchSolutionCombinationMethod<int>(
                 (subset, problem, random) =>
-                {
+                { // Keep the callback's work scoped to the current invocation.
                     combinationCalls.Add(
                         subset.Members
                             .Select(static point => point.Solution)
@@ -273,7 +273,7 @@ public sealed class AdvancedScatterSearchTests // Group the scenarios that exerc
         bool rebuilt =
             rebuilder.TryRebuild(
                 referenceSet,
-                new[]
+                new[] // Build the sequence from the typed elements supplied below.
                 { // List the values in the order expected by the receiving operation.
                     Point(200),
                     Point(300),
@@ -294,7 +294,7 @@ public sealed class AdvancedScatterSearchTests // Group the scenarios that exerc
     private static List<ScatterSearchReferencePoint<int>> BuildReferenceSet(
         IScatterSearchReferenceSetUpdateMethod<int> updater,
         params int[] values)
-    {
+    { // Prepare the local state needed to produce the result of BuildReferenceSet.
         var referenceSet =
             new List<ScatterSearchReferencePoint<int>>();
 
@@ -308,7 +308,7 @@ public sealed class AdvancedScatterSearchTests // Group the scenarios that exerc
             new ImmutableSolutionCloner<int>());
 
         return referenceSet;
-    }
+    } // End BuildReferenceSet after resolving its result or failure path.
 
     private static ScatterSearchReferencePoint<int> Point(
         int value) =>

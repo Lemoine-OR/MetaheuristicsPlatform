@@ -196,7 +196,7 @@ public sealed class PsoSocialContext
 
         for (int particle = 0; // Process the particle at the current swarm index.
              particle < SwarmSize;
-             particle++)
+             particle++) // Advance the index of the particle being processed after accounting for the current item.
         { // Process the current item selected by the particle index.
             double[] position =
                 positions[particle] ??
@@ -284,10 +284,10 @@ public sealed class PsoSocialContext
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private int Offset(int particle)
-    {
+    { // Prepare the local state needed to produce the result of Offset.
         ValidateParticle(particle);
         return particle * Dimension;
-    }
+    } // End Offset after resolving its result or failure path.
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private void ValidateParticle(int particle)

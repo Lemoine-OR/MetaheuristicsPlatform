@@ -66,7 +66,7 @@ public sealed class LargeNeighborhoodSearchOptimizer<TSolution,TRemoved> :
 
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
-        new()
+        new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.LargeNeighborhoodSearch,
             Name = "Large Neighborhood Search - Shaw",
@@ -85,10 +85,10 @@ public sealed class LargeNeighborhoodSearchOptimizer<TSolution,TRemoved> :
                 SearchSpaceKind.Mixed, // Include mixed variable representations in the supported-space mask.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References = // Associate the descriptor with its existing scientific reference records.
-            [
+            [ // Provide the following sequence in the order expected by its consumer.
                 LargeNeighborhoodSearchReferences.Shaw1998,
                 LargeNeighborhoodSearchReferences.PisingerRopke2010
-            ]
+            ] // Complete the sequence before passing its elements to the next operation.
         };
 
     /// <summary>Creates the default configuration for this optimizer.</summary>
@@ -142,7 +142,7 @@ public sealed class LargeNeighborhoodSearchOptimizer<TSolution,TRemoved> :
                 double.NaN,
                 problem.Sense.WorstValue(),
                 double.NaN,
-                parameters.DestructionSize,
+                parameters.DestructionSize, // Use the configured destruction size for this operation.
                 destroyInvocations,
                 repairInvocations,
                 acceptedCandidates,
@@ -169,7 +169,7 @@ public sealed class LargeNeighborhoodSearchOptimizer<TSolution,TRemoved> :
                 currentObjective, // Record the current incumbent objective in the progress snapshot.
                 context.State.BestFitness, // Use the best objective recorded by the shared run context at this checkpoint.
                 currentObjective, // Record the current incumbent objective in the progress snapshot.
-                parameters.DestructionSize,
+                parameters.DestructionSize, // Use the configured destruction size for this operation.
                 destroyInvocations,
                 repairInvocations,
                 acceptedCandidates,
@@ -188,7 +188,7 @@ public sealed class LargeNeighborhoodSearchOptimizer<TSolution,TRemoved> :
 
         for (int iteration = 1; // Index this pass using the configured iteration limit as its boundary.
              iteration <= parameters.MaximumIterations;
-             iteration++)
+             iteration++) // Advance the current iteration index after accounting for the current item.
         { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
@@ -199,7 +199,7 @@ public sealed class LargeNeighborhoodSearchOptimizer<TSolution,TRemoved> :
             TRemoved removed =
                 _destroy.Destroy(
                     ref candidate, // Pass the candidate solution to Destroy.
-                    parameters.DestructionSize,
+                    parameters.DestructionSize, // Use the configured destruction size for this operation.
                     problem, // Pass the problem definition to Destroy.
                     context.Random); // Use the run-owned random stream instead of drawing from unrelated state.
 
@@ -219,7 +219,7 @@ public sealed class LargeNeighborhoodSearchOptimizer<TSolution,TRemoved> :
                     currentObjective, // Record the current incumbent objective in the progress snapshot.
                     context.State.BestFitness, // Use the best objective recorded by the shared run context at this checkpoint.
                     double.NaN,
-                    parameters.DestructionSize,
+                    parameters.DestructionSize, // Use the configured destruction size for this operation.
                     destroyInvocations,
                     repairInvocations,
                     acceptedCandidates,
@@ -239,7 +239,7 @@ public sealed class LargeNeighborhoodSearchOptimizer<TSolution,TRemoved> :
                     currentObjective, // Record the current incumbent objective in the progress snapshot.
                     context.State.BestFitness, // Use the best objective recorded by the shared run context at this checkpoint.
                     candidateObjective, // Capture the proposed candidate objective in the state snapshot.
-                    parameters.DestructionSize,
+                    parameters.DestructionSize, // Use the configured destruction size for this operation.
                     destroyInvocations,
                     repairInvocations,
                     acceptedCandidates,
@@ -269,7 +269,7 @@ public sealed class LargeNeighborhoodSearchOptimizer<TSolution,TRemoved> :
             if (_acceptance.ShouldAccept(
                     in acceptanceContext,
                     context.Random)) // Use the run-owned random stream instead of drawing from unrelated state.
-            {
+            { // Keep the work that requires this condition separate from its alternative.
                 current = // Update the incumbent solution for the current search step.
                     candidate;
 
@@ -277,11 +277,11 @@ public sealed class LargeNeighborhoodSearchOptimizer<TSolution,TRemoved> :
                     candidateObjective;
 
                 acceptedCandidates++;
-            }
+            } // Finish the selected case before the common continuation.
             else
             { // Handle the complementary case after the preceding condition failed.
                 rejectedCandidates++;
-            }
+            } // Finish the alternative path before continuing.
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                 CreateState(
@@ -289,7 +289,7 @@ public sealed class LargeNeighborhoodSearchOptimizer<TSolution,TRemoved> :
                     currentObjective, // Record the current incumbent objective in the progress snapshot.
                     context.State.BestFitness, // Use the best objective recorded by the shared run context at this checkpoint.
                     candidateObjective, // Capture the proposed candidate objective in the state snapshot.
-                    parameters.DestructionSize,
+                    parameters.DestructionSize, // Use the configured destruction size for this operation.
                     destroyInvocations,
                     repairInvocations,
                     acceptedCandidates,
@@ -330,8 +330,8 @@ public sealed class LargeNeighborhoodSearchOptimizer<TSolution,TRemoved> :
         long rejectedCandidates) =>
         new(
             iterationsCompleted,
-            currentObjective,
-            bestObjective,
+            currentObjective, // Initialize the constructed value using the incumbent objective.
+            bestObjective, // Initialize the constructed value using the best objective recorded so far.
             lastCandidateObjective,
             destructionSize,
             destroyInvocations,
@@ -341,11 +341,11 @@ public sealed class LargeNeighborhoodSearchOptimizer<TSolution,TRemoved> :
 
     private static void RequireFiniteObjective(
         double objective)
-    {
+    { // Limit intermediate state for RequireFiniteObjective to the current operation.
         if (!double.IsFinite(objective))
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Large Neighborhood Search requires finite objective values.");
         } // Keep the validation failure inside the guard condition.
-    }
+    } // Return control to the caller after RequireFiniteObjective completes.
 } // End the scope of the members that make up LargeNeighborhoodSearchOptimizer.

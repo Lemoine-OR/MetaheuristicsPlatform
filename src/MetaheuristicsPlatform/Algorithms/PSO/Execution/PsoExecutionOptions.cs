@@ -53,14 +53,14 @@ public sealed class PsoExecutionOptions
     public bool ShouldParallelize( // Decides whether to dispatch the iteration concurrently under the execution policy.
         int particleCount, // The number of particles in the swarm.
         int dimension) // The number of coordinates in each candidate.
-    {
+    { // Prepare the local state needed to produce the result of ShouldParallelize.
         Validate();
 
         if (particleCount <= 1 ||
             Environment.ProcessorCount <= 1)
-        {
+        { // Apply the case selected by the size of the inputs or current state.
             return false;
-        }
+        } // Finish processing the size-dependent case.
 
         return Mode switch
         { // Choose an outcome according to the incoming mode or category.
@@ -76,5 +76,5 @@ public sealed class PsoExecutionOptions
                         Environment.ProcessorCount),
             _ => throw new ArgumentOutOfRangeException() // Use this fallback for modes that have no more specific branch.
         };
-    }
+    } // End ShouldParallelize after resolving its result or failure path.
 } // End the scope of the members that make up PsoExecutionOptions.

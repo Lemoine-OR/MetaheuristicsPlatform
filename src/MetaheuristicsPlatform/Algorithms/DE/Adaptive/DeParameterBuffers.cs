@@ -71,7 +71,7 @@ public sealed class DeParameterBuffers
     { // Resolve the requested value from the available inputs and state.
         ValidateTarget(target);
 
-        return new DeControlParameters(
+        return new DeControlParameters( // Package this path's result using DeControlParameters.
             _parentF[target],
             _parentCr[target]);
     } // End the lookup after resolving the requested value or its failure path.
@@ -84,7 +84,7 @@ public sealed class DeParameterBuffers
     { // Resolve the requested value from the available inputs and state.
         ValidateTarget(target);
 
-        return new DeControlParameters(
+        return new DeControlParameters( // Package this path's result using DeControlParameters.
             _trialF[target],
             _trialCr[target]);
     } // End the lookup after resolving the requested value or its failure path.
@@ -96,7 +96,7 @@ public sealed class DeParameterBuffers
     public void SetParent(
         int target, // The zero-based target index in the population.
         in DeControlParameters parameters) // Settings supplied to the session.
-    {
+    { // Limit intermediate state for SetParent to the current operation.
         ValidateTarget(target);
 
         _parentF[target] =
@@ -104,7 +104,7 @@ public sealed class DeParameterBuffers
 
         _parentCr[target] =
             parameters.CrossoverProbability;
-    }
+    } // Return control to the caller after SetParent completes.
 
     /// <summary>Stores the control parameters used to generate a trial.</summary>
     /// <param name="target">The zero-based target index in the population.</param>
@@ -113,7 +113,7 @@ public sealed class DeParameterBuffers
     public void SetTrial(
         int target, // The zero-based target index in the population.
         in DeControlParameters parameters) // Settings supplied to the session.
-    {
+    { // Limit intermediate state for SetTrial to the current operation.
         ValidateTarget(target);
 
         _trialF[target] =
@@ -121,13 +121,13 @@ public sealed class DeParameterBuffers
 
         _trialCr[target] =
             parameters.CrossoverProbability;
-    }
+    } // Return control to the caller after SetTrial completes.
 
     /// <summary>Promotes a trial&apos;s control parameters to the parent slot.</summary>
     /// <param name="target">The zero-based target index in the population.</param>
     [MethodImpl(MethodImplOptions.AggressiveInlining)] // Promotes a trial's control parameters to the parent slot.
     public void AcceptTrial(int target)
-    {
+    { // Limit intermediate state for AcceptTrial to the current operation.
         ValidateTarget(target);
 
         _parentF[target] =
@@ -135,7 +135,7 @@ public sealed class DeParameterBuffers
 
         _parentCr[target] =
             _trialCr[target];
-    }
+    } // Return control to the caller after AcceptTrial completes.
 
     private void ValidateTarget(int target)
     { // Check the preconditions handled by ValidateTarget.

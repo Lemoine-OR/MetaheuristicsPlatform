@@ -102,7 +102,7 @@ public sealed class V1PublicApiFreezeTests // Group the scenarios that exercise 
     } // End the scenario after all assertions have been evaluated.
 
     private static string FindRepositoryRoot()
-    {
+    { // Prepare the local state needed to produce the result of FindRepositoryRoot.
         DirectoryInfo? directory =
             new DirectoryInfo(AppContext.BaseDirectory);
 
@@ -119,5 +119,5 @@ public sealed class V1PublicApiFreezeTests // Group the scenarios that exercise 
 
         throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
             "Unable to locate the MetaheuristicsPlatform repository root.");
-    }
+    } // End FindRepositoryRoot after resolving its result or failure path.
 } // End the fixture scope for V1PublicApiFreezeTests.

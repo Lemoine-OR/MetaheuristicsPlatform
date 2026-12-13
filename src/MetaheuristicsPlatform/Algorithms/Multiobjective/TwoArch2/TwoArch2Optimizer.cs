@@ -14,7 +14,7 @@ public sealed class TwoArch2Optimizer :
 { // Keep the implementation and owned state for TwoArch2Optimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
-        new()
+        new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.TwoArch2,
             Name = "Two_Arch2",
@@ -60,16 +60,16 @@ public sealed class TwoArch2Optimizer :
         List<MoCandidate> convergenceArchive =
             UpdateConvergenceArchive(
                 population, // Pass the parent population to UpdateConvergenceArchive.
-                parameters.ConvergenceArchiveSize,
-                problem.ObjectiveSenses);
+                parameters.ConvergenceArchiveSize, // Use the configured convergence archive size for this operation.
+                problem.ObjectiveSenses); // Compare each objective in the direction specified by the problem.
 
         List<MoCandidate> diversityArchive =
             UpdateDiversityArchive(
                 population, // Pass the parent population to UpdateDiversityArchive.
                 convergenceArchive,
-                parameters.DiversityArchiveSize,
-                parameters.DiversityNormExponent,
-                problem.ObjectiveSenses);
+                parameters.DiversityArchiveSize, // Use the configured diversity archive size for this operation.
+                parameters.DiversityNormExponent, // Use the configured diversity norm exponent for this operation.
+                problem.ObjectiveSenses); // Compare each objective in the direction specified by the problem.
 
         double mutationProbability =
             parameters.MutationProbability < 0
@@ -78,7 +78,7 @@ public sealed class TwoArch2Optimizer :
 
         for (int generation = 0; // Index this pass using the configured generation limit as its boundary.
              generation < parameters.MaximumGenerations;
-             generation++)
+             generation++) // Advance the current generation index after accounting for the current item.
         { // Process the current item selected by the generation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
@@ -92,7 +92,7 @@ public sealed class TwoArch2Optimizer :
 
             MultiobjectiveToolkit.SortFronts(
                 mating,
-                problem.ObjectiveSenses);
+                problem.ObjectiveSenses); // Compare each objective in the direction specified by the problem.
 
             List<MoCandidate> offspring =
                 new(parameters.PopulationSize);
@@ -116,15 +116,15 @@ public sealed class TwoArch2Optimizer :
                         second.Position,
                         problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
                         random, // Pass the caller's random stream to SbxChild.
-                        parameters.CrossoverProbability,
-                        parameters.DistributionIndex);
+                        parameters.CrossoverProbability, // Use the configured crossover probability for this operation.
+                        parameters.DistributionIndex); // Use the configured distribution index for this operation.
 
                 MultiobjectiveToolkit.PolynomialMutate(
                     child,
                     problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
                     random, // Pass the caller's random stream to PolynomialMutate.
                     mutationProbability,
-                    parameters.DistributionIndex);
+                    parameters.DistributionIndex); // Use the configured distribution index for this operation.
 
                 problem.SearchSpace.Clamp(child);
 
@@ -148,16 +148,16 @@ public sealed class TwoArch2Optimizer :
             convergenceArchive =
                 UpdateConvergenceArchive(
                     union,
-                    parameters.ConvergenceArchiveSize,
-                    problem.ObjectiveSenses);
+                    parameters.ConvergenceArchiveSize, // Use the configured convergence archive size for this operation.
+                    problem.ObjectiveSenses); // Compare each objective in the direction specified by the problem.
 
             diversityArchive =
                 UpdateDiversityArchive(
                     union,
                     convergenceArchive,
-                    parameters.DiversityArchiveSize,
-                    parameters.DiversityNormExponent,
-                    problem.ObjectiveSenses);
+                    parameters.DiversityArchiveSize, // Use the configured diversity archive size for this operation.
+                    parameters.DiversityNormExponent, // Use the configured diversity norm exponent for this operation.
+                    problem.ObjectiveSenses); // Compare each objective in the direction specified by the problem.
 
             population = offspring; // Update the parent population for the current search step.
         } // Finish the current indexed update before advancing generation.
@@ -170,7 +170,7 @@ public sealed class TwoArch2Optimizer :
         final.AddRange(convergenceArchive);
         final.AddRange(diversityArchive);
 
-        return new MultiobjectiveOptimizationResult(
+        return new MultiobjectiveOptimizationResult( // Package this path's result using MultiobjectiveOptimizationResult.
             MultiobjectiveToolkit.ResultFront(
                 final,
                 problem.ObjectiveSenses),
@@ -245,8 +245,8 @@ public sealed class TwoArch2Optimizer :
         while (selected.Count < size &&
                pool.Count > 0)
         { // Perform one pass while the loop condition still permits progress.
-            int bestIndex = 0;
-            double bestDistance =
+            int bestIndex = 0; // Keep the best index available while comparing subsequent candidates.
+            double bestDistance = // Keep the best distance available while comparing subsequent candidates.
                 double.NegativeInfinity;
 
             for (int i = 0; i < pool.Count; i++)
@@ -275,16 +275,16 @@ public sealed class TwoArch2Optimizer :
 
                     for (int objective = 0;
                          objective < direction.Length;
-                         objective++)
+                         objective++) // Advance the objective value after accounting for the current item.
                         lp +=
-                            Math.Pow(
+                            Math.Pow( // Apply the specified exponent to the supplied base.
                                 Math.Abs(
                                     direction[objective] -
                                     other[objective]),
                                 exponent);
 
                     lp =
-                        Math.Pow(
+                        Math.Pow( // Apply the specified exponent to the supplied base.
                             lp,
                             1.0 / exponent);
 

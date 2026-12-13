@@ -61,11 +61,11 @@ internal sealed class AntSystemPheromoneMemory<TKey>
     public double Get(TKey key)
     { // Resolve the requested value from the available inputs and state.
         if (_entries.TryGetValue(key, out Entry entry))
-        {
+        { // Use the lookup result only on the path that found a stored value.
             entry = Materialize(entry);
             _entries[key] = entry;
             return entry.Value;
-        }
+        } // Finish handling the existing entry before leaving the lookup branch.
 
         double value =
             Bound(Decay(_initialPheromone, _evaporationRounds));
@@ -81,7 +81,7 @@ internal sealed class AntSystemPheromoneMemory<TKey>
         _evaporationRounds++;
 
     public void Deposit(TKey key, double amount)
-    {
+    { // Limit intermediate state for Deposit to the current operation.
         if (!double.IsFinite(amount) || amount < 0.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException(nameof(amount));
@@ -89,10 +89,10 @@ internal sealed class AntSystemPheromoneMemory<TKey>
 
         double current = Get(key); // Compute the incumbent solution once for the operations that follow.
         Set(key, current + amount);
-    }
+    } // Return control to the caller after Deposit completes.
 
     public void Set(TKey key, double value)
-    {
+    { // Limit intermediate state for Set to the current operation.
         if (!double.IsFinite(value) || value <= 0.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
@@ -103,7 +103,7 @@ internal sealed class AntSystemPheromoneMemory<TKey>
             new Entry(
                 Bound(value),
                 _evaporationRounds);
-    }
+    } // Return control to the caller after Set completes.
 
     public void Reset()
     { // Remove prior operation state before it can affect subsequent work.
@@ -112,7 +112,7 @@ internal sealed class AntSystemPheromoneMemory<TKey>
     } // Complete the reset before another operation uses this state.
 
     private Entry Materialize(Entry entry)
-    {
+    { // Prepare the local state needed to produce the result of Materialize.
         int rounds =
             _evaporationRounds -
             entry.LastEvaporationRound;
@@ -122,13 +122,13 @@ internal sealed class AntSystemPheromoneMemory<TKey>
             return entry;
         }
 
-        return new Entry(
+        return new Entry( // Package this path's result using Entry.
             Bound(Decay(entry.Value, rounds)),
             _evaporationRounds);
-    }
+    } // End Materialize after resolving its result or failure path.
 
     private double Decay(double value, int rounds)
-    {
+    { // Prepare the local state needed to produce the result of Decay.
         if (rounds <= 0)
         {
             return value;
@@ -136,7 +136,7 @@ internal sealed class AntSystemPheromoneMemory<TKey>
 
         return value *
             Math.Pow(_retention, rounds);
-    }
+    } // End Decay after resolving its result or failure path.
 
     private double Bound(double value) =>
         Clamp(

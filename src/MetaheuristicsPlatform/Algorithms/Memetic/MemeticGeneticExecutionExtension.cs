@@ -75,26 +75,26 @@ internal sealed class MemeticGeneticExecutionExtension<TSolution> :
         OptimizationContext<TSolution> context,
         ISolutionCloner<TSolution> solutionCloner,
         CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
-    {
+    { // Prepare the local state needed to produce the result of ProcessCompletedGeneration.
         ArgumentNullException.ThrowIfNull(nextPopulation);
         ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
         ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
 
-        int firstOffspringIndex =
+        int firstOffspringIndex = // Record the first offspring index for later lookup or update.
             Math.Clamp( // Project the value into the lower and upper limits supplied below.
                 state.EliteCount,
                 0,
                 nextPopulation.Count);
 
-        int offspringCount =
+        int offspringCount = // Track the offspring count separately from the candidate data.
             nextPopulation.Count -
             firstOffspringIndex;
 
         if (offspringCount <= 0)
-        {
+        { // Apply the case selected by the size of the inputs or current state.
             return StoppingDecision.Continue(
                 "NoMemeticOffspring");
-        }
+        } // Finish processing the size-dependent case.
 
         int[]? ranks = null;
 
@@ -121,7 +121,7 @@ internal sealed class MemeticGeneticExecutionExtension<TSolution> :
             GeneticPopulationMember<TSolution> member =
                 nextPopulation[index];
 
-            int offspringIndex =
+            int offspringIndex = // Record the offspring index for later lookup or update.
                 index -
                 firstOffspringIndex;
 
@@ -197,7 +197,7 @@ internal sealed class MemeticGeneticExecutionExtension<TSolution> :
 
                 if (double.IsFinite(member.Objective) &&
                     double.IsFinite(localResult.Fitness))
-                {
+                { // Handle the relevant numerical validity case before proceeding.
                     _cumulativeLocalSearchGain +=
                         context.Problem.Sense ==
                         OptimizationSense.Minimize // Treat lower objective values as preferable.
@@ -205,7 +205,7 @@ internal sealed class MemeticGeneticExecutionExtension<TSolution> :
                               localResult.Fitness
                             : localResult.Fitness -
                               member.Objective;
-                }
+                } // Finish handling numerical validity before rejoining the common path.
             }
 
             var learningContext =
@@ -233,9 +233,9 @@ internal sealed class MemeticGeneticExecutionExtension<TSolution> :
                     learningDecision.SelectionObjective);
 
             if (localResult.StoppingDecision.ShouldStop)
-            {
+            { // Honor the current stop decision before attempting more search work.
                 return localResult.StoppingDecision;
-            }
+            } // Keep the termination handling within the positive stop branch.
 
             StoppingDecision stop = // Retain the stopping outcome for the current checkpoint.
                 context.EvaluateStopping( // Consult the run's stop policy at this checkpoint.
@@ -247,26 +247,26 @@ internal sealed class MemeticGeneticExecutionExtension<TSolution> :
 
         return StoppingDecision.Continue(
             "MemeticGenerationImproved");
-    }
+    } // End ProcessCompletedGeneration after resolving its result or failure path.
 
     public void CompleteGeneration(
         bool improvedGlobalBest)
     { // Resolve the final state and accounting for this operation.
         if (improvedGlobalBest)
-        {
+        { // Keep the work that requires this condition separate from its alternative.
             _consecutiveNonImprovingGenerations = 0;
-        }
+        } // Finish the selected case before the common continuation.
         else
         { // Handle the complementary case after the preceding condition failed.
             _consecutiveNonImprovingGenerations++;
-        }
+        } // Finish the alternative path before continuing.
     } // Finish publication of this operation's outcome.
 
     private static int[] BuildOffspringRanks(
         IReadOnlyList<GeneticPopulationMember<TSolution>> population,
         int firstOffspringIndex,
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
-    {
+    { // Prepare the local state needed to produce the result of BuildOffspringRanks.
         int[] indices = // Compute the selected indices once for the operations that follow.
             Enumerable // Compute the selected indices using the operation and inputs below.
                 .Range(
@@ -295,20 +295,20 @@ internal sealed class MemeticGeneticExecutionExtension<TSolution> :
         } // Finish the current indexed update before advancing rank.
 
         return ranks;
-    }
+    } // End BuildOffspringRanks after resolving its result or failure path.
 
     private static double BestObjective(
         IReadOnlyList<GeneticPopulationMember<TSolution>> population,
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
-    {
-        double best =
+    { // Prepare the local state needed to produce the result of BestObjective.
+        double best = // Keep the best available while comparing subsequent candidates.
             population[0].Objective;
 
         for (int index = 1;
              index < population.Count;
              index++)
         { // Process the current item selected by the index index.
-            if (sense.IsBetter(
+            if (sense.IsBetter( // Use the optimization direction to decide whether the proposed value improves the reference.
                     population[index].Objective,
                     best)) // Pass the best solution retained so far to IsBetter.
             { // Enter the replacement path only for a better objective under the configured sense.
@@ -318,13 +318,13 @@ internal sealed class MemeticGeneticExecutionExtension<TSolution> :
         } // Finish the current indexed update before advancing index.
 
         return best; // Return the best solution retained so far to the caller.
-    }
+    } // End BestObjective after resolving its result or failure path.
 
     private static int CompareObjectives(
         double left,
         double right,
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
-    {
+    { // Prepare the local state needed to produce the result of CompareObjectives.
         if (sense.IsBetter(left, right))
             return -1;
 
@@ -332,5 +332,5 @@ internal sealed class MemeticGeneticExecutionExtension<TSolution> :
             return 1;
 
         return 0;
-    }
+    } // End CompareObjectives after resolving its result or failure path.
 } // End the scope of the members that make up MemeticGeneticExecutionExtension.

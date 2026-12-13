@@ -1,7 +1,7 @@
 using MetaheuristicsPlatform.Algorithms.TA; // Bring the algorithm family under evaluation into scope.
 using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
-using MetaheuristicsPlatform.Neighborhoods;
+using MetaheuristicsPlatform.Neighborhoods; // Use the shared neighborhood definition and candidate enumeration contracts.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 using MetaheuristicsPlatform.Trajectory.Acceptance;
@@ -189,7 +189,7 @@ public sealed class ThresholdAcceptingTests // Group the scenarios that exercise
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentException>(() =>
             new ExplicitThresholdSchedule(
-                new[]
+                new[] // Build the sequence from the typed elements supplied below.
                 { // List the values in the order expected by the receiving operation.
                     1.0,
                     1.1,
@@ -198,7 +198,7 @@ public sealed class ThresholdAcceptingTests // Group the scenarios that exercise
 
         var schedule =
             new ExplicitThresholdSchedule(
-                new[]
+                new[] // Build the sequence from the typed elements supplied below.
                 { // List the values in the order expected by the receiving operation.
                     0.8,
                     0.3,
@@ -432,7 +432,7 @@ public sealed class ThresholdAcceptingTests // Group the scenarios that exercise
             move =
                 _move;
 
-            return true;
+            return true; // Report that the attempted operation succeeded.
         } // Return the outcome after resolving the method's success and failure paths.
     } // End the fixture scope for ConstantMoveNeighborhood.
 
@@ -461,11 +461,11 @@ public sealed class ThresholdAcceptingTests // Group the scenarios that exercise
             ref int solution, // Permit the fixture operation to update the integer solution in place.
             in int move,
             in int undo)
-        {
+        { // Limit intermediate state for Undo to the current operation.
             UndoCalls++;
             solution = // Update the solution representation for the current search step.
                 undo;
-        }
+        } // Return control to the caller after Undo completes.
     } // End the fixture scope for CountingIntMoveOperator.
 
     private sealed class IntDeltaEvaluator :
@@ -481,7 +481,7 @@ public sealed class ThresholdAcceptingTests // Group the scenarios that exercise
                 solution + // Include the solution representation as an additive contribution.
                 move;
 
-            return true;
+            return true; // Report that the attempted operation succeeded.
         } // Return the outcome after resolving the method's success and failure paths.
     } // End the fixture scope for IntDeltaEvaluator.
 
@@ -496,10 +496,10 @@ public sealed class ThresholdAcceptingTests // Group the scenarios that exercise
             0UL;
 
         public double NextDouble()
-        {
+        { // Prepare the local state needed to produce the result of NextDouble.
             NextDoubleCalls++;
             return 0.0;
-        }
+        } // End NextDouble after resolving its result or failure path.
 
         public int NextInt32(
             int exclusiveMax) =>

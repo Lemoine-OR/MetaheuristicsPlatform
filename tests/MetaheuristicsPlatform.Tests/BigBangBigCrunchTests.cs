@@ -34,7 +34,7 @@ public sealed class BBBCScientificTests // Group the scenarios that exercise thi
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new BigBangBigCrunchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
-                CreateSphere(4),
+                CreateSphere(4), // Use the sphere objective over four decision coordinates.
                 new BigBangBigCrunchParameters { PopulationSize = 6, MaximumIterations = 1 }, // Bound the search effort so the fixture exercises a small, known run.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
@@ -67,7 +67,7 @@ public sealed class BBBCScientificTests // Group the scenarios that exercise thi
 
     private static OptimizationResult<double[]> Run(ulong seed) => // Run the fixture with a caller-selected seed to make controlled comparisons possible.
         new BigBangBigCrunchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
-            CreateSphere(5),
+            CreateSphere(5), // Use the sphere objective over five decision coordinates.
             new BigBangBigCrunchParameters { PopulationSize = 6, MaximumIterations = 2 }, // Bound the search effort so the fixture exercises a small, known run.
             new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
             new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
@@ -81,11 +81,11 @@ public sealed class BBBCScientificTests // Group the scenarios that exercise thi
         new(BoundedContinuousSearchSpace.Uniform(dimension, -5.0, 5.0), OptimizationSense.Minimize, Sphere);
 
     private static double Sphere(ReadOnlySpan<double> x) // Provide the sum-of-squares objective used by the bounded-vector fixture.
-    {
+    { // Prepare the local state needed to produce the result of Sphere.
         double sum = 0.0; // Start the coordinate sum from its additive identity.
         for (int i = 0; i < x.Length; i++) sum += x[i] * x[i]; // Accumulate one squared term per coordinate of the sphere objective.
         return sum; // Return the contributions accumulated over the input coordinates.
-    }
+    } // End Sphere after resolving its result or failure path.
 
     private sealed class NeverStoppingCriterion : IStoppingCriterion // Provide a fixture policy that leaves termination to the other configured limits.
     { // Keep scenario setup and checks for NeverStoppingCriterion together.

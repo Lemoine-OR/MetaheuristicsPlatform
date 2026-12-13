@@ -13,7 +13,7 @@ public sealed class KernelPumpMatheuristicOptimizer :
 { // Keep the implementation and owned state for KernelPumpMatheuristicOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
-        new()
+        new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.KernelPumpMatheuristic,
             Name = "Kernel Pump",
@@ -21,10 +21,10 @@ public sealed class KernelPumpMatheuristicOptimizer :
             SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
             Families = // Group the implementation under the scientific families listed below.
                 MetaheuristicFamily.Other |
-                MetaheuristicFamily.Hybrid,
+                MetaheuristicFamily.Hybrid, // Include hybrid search in the descriptor's family classification.
             Mechanisms = // Record the operational mechanisms exposed in the descriptor.
                 MetaheuristicMechanism.Hybrid |
-                MetaheuristicMechanism.Adaptive |
+                MetaheuristicMechanism.Adaptive | // Advertise the algorithm's adaptive update mechanism.
                 MetaheuristicMechanism.Decomposition,
             SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
                 SearchSpaceKind.Continuous | // Include this representation in the descriptor's supported-space mask.
@@ -34,7 +34,7 @@ public sealed class KernelPumpMatheuristicOptimizer :
                 SearchSpaceKind.Mixed, // Include mixed variable representations in the supported-space mask.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References = // Associate the descriptor with its existing scientific reference records.
-                new[]
+                new[] // Build the sequence from the typed elements supplied below.
                 { // List the values in the order expected by the receiving operation.
                     KernelPumpMatheuristicOptimizerReferences.Primary
                 } // Keep the array entries together as one ordered input.
@@ -52,7 +52,7 @@ public sealed class KernelPumpMatheuristicOptimizer :
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     { // Enter the optimization pipeline for the supplied problem and controls.
-        ArgumentNullException.ThrowIfNull(domain);
+        ArgumentNullException.ThrowIfNull(domain); // Require a domain before obtaining its objective, operators, or representation.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         parameters.Validate(); // Reject inconsistent search settings before using them.
         ExactRepairToolkit.ValidateDomain(domain);
@@ -87,7 +87,7 @@ public sealed class KernelPumpMatheuristicOptimizer :
             BuildKernelPumpBuckets(
                 domain,
                 relaxation,
-                parameters.BucketCount,
+                parameters.BucketCount, // Use the configured bucket count for this operation.
                 out HashSet<int> kernel);
 
         int iteration = 0; // Initialize the current iteration index before accumulating contributions.
@@ -117,7 +117,7 @@ public sealed class KernelPumpMatheuristicOptimizer :
                         best = target; // Update the best solution retained so far for the current search step.
 
                     trace.Add("kernel-pump-feasible");
-                    iteration++;
+                    iteration++; // Advance the current iteration index after accounting for the current item.
                     return ExactRepairToolkit.Result(
                         best, // Pass the best solution retained so far to Result.
                         trace,
@@ -141,7 +141,7 @@ public sealed class KernelPumpMatheuristicOptimizer :
                         ref relaxationSolves);
 
                 trace.Add("kernel-pump-projection");
-                iteration++;
+                iteration++; // Advance the current iteration index after accounting for the current item.
 
                 if (!projected.HasSolution)
                     break;
@@ -192,7 +192,7 @@ public sealed class KernelPumpMatheuristicOptimizer :
         MatheuristicPoint relaxation,
         int bucketCount,
         out HashSet<int> kernel)
-    {
+    { // Prepare the local state needed to produce the result of BuildKernelPumpBuckets.
         int[] binary =
             ExactRepairToolkit.BinaryIndices(domain);
 
@@ -213,13 +213,13 @@ public sealed class KernelPumpMatheuristicOptimizer :
                 .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
         if (ranked.Length == 0)
-        {
+        { // Apply the case selected by the size of the inputs or current state.
             kernel = new HashSet<int>();
-            return new List<int[]>
+            return new List<int[]> // Package this path's result using List<int[]>.
             { // Supply the configuration values before the constructed object is used.
                 Array.Empty<int>()
             };
-        }
+        } // Finish processing the size-dependent case.
 
         int bucketSize =
             Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
@@ -251,5 +251,5 @@ public sealed class KernelPumpMatheuristicOptimizer :
             buckets.Add(Array.Empty<int>());
 
         return buckets;
-    }
+    } // End BuildKernelPumpBuckets after resolving its result or failure path.
 } // End the scope of the members that make up KernelPumpMatheuristicOptimizer.

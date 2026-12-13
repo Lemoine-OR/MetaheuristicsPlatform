@@ -36,7 +36,7 @@ public class PsoSocialTopologyCalibrationBenchmarks // Keep the benchmark operat
                 5.12), // Apply the same upper endpoint to every decision coordinate.
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
             static position =>
-            {
+            { // Keep the callback's work scoped to the current invocation.
                 double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
                 for (int i = 0; i < position.Length; i++) // Visit each element of position in index order.
@@ -100,7 +100,7 @@ public class PsoSocialTopologyCalibrationBenchmarks // Keep the benchmark operat
         int swarmSize,
         IPsoTopology topology,
         IPsoInfluencePolicy influence)
-    {
+    { // Prepare the local state needed to produce the result of Run.
         var parameters = new PsoParameters
         { // Supply the configuration values before the constructed object is used.
             SwarmSize = swarmSize,
@@ -122,5 +122,5 @@ public class PsoSocialTopologyCalibrationBenchmarks // Keep the benchmark operat
             new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
             _stopping,
             _runtime);
-    }
+    } // End Run after resolving its result or failure path.
 } // End the fixture scope for PsoSocialTopologyCalibrationBenchmarks.

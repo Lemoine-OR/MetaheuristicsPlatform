@@ -130,7 +130,7 @@ public sealed class WeightedFullyInformedInfluencePolicy : IPsoInfluencePolicy
 
         for (int informerIndex = 0;
              informerIndex < informers.Length;
-             informerIndex++)
+             informerIndex++) // Advance the informer index before processing the next candidate.
         { // Process the current item selected by the informerIndex index.
             double normalizedCoefficient =
                 TotalAccelerationCoefficient *

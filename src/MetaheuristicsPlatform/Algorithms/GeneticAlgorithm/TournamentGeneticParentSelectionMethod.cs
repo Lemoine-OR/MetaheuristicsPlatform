@@ -44,17 +44,17 @@ public sealed class TournamentGeneticParentSelectionMethod<TSolution> :
                 nameof(population));
         } // Continue into the operation only when the guard permits it.
 
-        int bestIndex =
+        int bestIndex = // Keep the best index available while comparing subsequent candidates.
             random.NextInt32(population.Count);
 
         for (int draw = 1;
              draw < TournamentSize;
              draw++)
         { // Process the current item selected by the draw index.
-            int challengerIndex =
+            int challengerIndex = // Record the challenger index for later lookup or update.
                 random.NextInt32(population.Count);
 
-            if (sense.IsBetter(
+            if (sense.IsBetter( // Use the optimization direction to decide whether the proposed value improves the reference.
                     population[challengerIndex].Objective,
                     population[bestIndex].Objective))
             { // Enter the replacement path only for a better objective under the configured sense.

@@ -20,7 +20,7 @@ public class MemeticAlgorithmBenchmarks // Keep the benchmark operation with the
     private readonly ImmutableSolutionCloner<int> _cloner = new();
 
     private readonly GeneticAlgorithmParameters _gaParameters =
-        new()
+        new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             PopulationSize = 32, // Fix the initial population size for this scenario.
             MaximumGenerations = 5, // Bound the number of generations used by this verification workload.
@@ -30,7 +30,7 @@ public class MemeticAlgorithmBenchmarks // Keep the benchmark operation with the
         }; // Keep the completed fixture settings together as one input.
 
     private readonly MemeticAlgorithmParameters _memeticParameters =
-        new()
+        new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             GeneticAlgorithm =
                 new GeneticAlgorithmParameters
@@ -144,17 +144,17 @@ public class MemeticAlgorithmBenchmarks // Keep the benchmark operation with the
             OptimizationContext<int> context,
             ISolutionCloner<int> solutionCloner,
             CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
-        {
+        { // Prepare the local state needed to produce the result of Improve.
             solution--;
 
             double objective = // Keep the candidate's scalar objective for the comparison or update below.
                 context.Evaluate(solution); // Compute the objective value using the operation and inputs below.
 
-            return new LocalSearchProcedureResult(
+            return new LocalSearchProcedureResult( // Return the local-search outcome and its accounting through the common result contract.
                 objective, // Pass the objective value to LocalSearchProcedureResult.
                 acceptedMoves: 1,
                 localOptimum: true, // Supply the fixture's local-optimum flag to the returned procedure result.
                 context.EvaluateStopping());
-        }
+        } // End Improve after resolving its result or failure path.
     } // End the fixture scope for OneStepLocalSearch.
 } // End the fixture scope for MemeticAlgorithmBenchmarks.

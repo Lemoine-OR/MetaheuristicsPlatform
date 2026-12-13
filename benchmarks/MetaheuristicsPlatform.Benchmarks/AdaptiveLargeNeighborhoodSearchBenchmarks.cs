@@ -14,7 +14,7 @@ public class AdaptiveLargeNeighborhoodSearchBenchmarks // Keep the benchmark ope
     private readonly AdaptiveLargeNeighborhoodSearchOptimizer<int,int> _optimizer =
         new(
             new ConstantInitial(),
-            new[]
+            new[] // Build the sequence from the typed elements supplied below.
             { // List the values in the order expected by the receiving operation.
                 new AdaptiveLargeNeighborhoodDestroyOperator<int,int>(
                     "destroy-a",
@@ -23,7 +23,7 @@ public class AdaptiveLargeNeighborhoodSearchBenchmarks // Keep the benchmark ope
                     "destroy-b",
                     new SyntheticDestroy(2))
             }, // Complete the ordered fixture data before the next operation.
-            new[]
+            new[] // Build the sequence from the typed elements supplied below.
             { // List the values in the order expected by the receiving operation.
                 new AdaptiveLargeNeighborhoodRepairOperator<int,int>(
                     "repair-a",
@@ -35,7 +35,7 @@ public class AdaptiveLargeNeighborhoodSearchBenchmarks // Keep the benchmark ope
             EqualityComparer<int>.Default);
 
     private readonly AdaptiveLargeNeighborhoodSearchParameters _parameters =
-        new()
+        new() // Construct the value that holds the method-specific settings.
         { // Supply the configuration values before the constructed object is used.
             DestructionSize = 16,
             MaximumIterations = 500, // Bound the number of search updates this fixture can run.
@@ -86,7 +86,7 @@ public class AdaptiveLargeNeighborhoodSearchBenchmarks // Keep the benchmark ope
             int destructionSize,
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-        {
+        { // Prepare the local state needed to produce the result of Destroy.
             int removed =
                 destructionSize +
                 _bias +
@@ -94,7 +94,7 @@ public class AdaptiveLargeNeighborhoodSearchBenchmarks // Keep the benchmark ope
 
             partialSolution -= removed;
             return removed;
-        }
+        } // End Destroy after resolving its result or failure path.
     } // End the fixture scope for SyntheticDestroy.
 
     private sealed class SyntheticRepair :

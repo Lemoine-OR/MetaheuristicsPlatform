@@ -122,7 +122,7 @@ public sealed class LShadeOptimizerTests // Group the scenarios that exercise th
         ulong seed,
         DeExecutionMode variationMode,
         EvaluationExecutionMode evaluationMode)
-    {
+    { // Prepare the local state needed to produce the result of Run.
         return new LShadeOptimizer() // Include creation of the concrete search object in the measured invocation.
             .Optimize( // Measure or verify the production search with the configured fixture.
                 CreateSphereProblem(),
@@ -151,7 +151,7 @@ public sealed class LShadeOptimizerTests // Group the scenarios that exercise th
                 }, // Keep the completed fixture settings together as one input.
                 cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                     TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
-    }
+    } // End Run after resolving its result or failure path.
 
     private static ContinuousOptimizationProblem
         CreateSphereProblem() =>
@@ -162,7 +162,7 @@ public sealed class LShadeOptimizerTests // Group the scenarios that exercise th
                 5.12), // Apply the same upper endpoint to every decision coordinate.
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
             static position =>
-            {
+            { // Keep the callback's work scoped to the current invocation.
                 double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
                 for (int i = 0;

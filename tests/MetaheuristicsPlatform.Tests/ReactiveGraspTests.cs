@@ -244,14 +244,14 @@ public sealed class ReactiveGraspTests // Group the scenarios that exercise this
             double alpha,
             int maximumConstructionSteps,
             CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
-        {
+        { // Prepare the local state needed to produce the result of Construct.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-            return new GraspConstructionResult<int>(
+            return new GraspConstructionResult<int>( // Package this path's result using GraspConstructionResult<int>.
                 Solution: 10,
                 ConstructionSteps: 1,
-                GreedyScoreEvaluations: 1);
-        }
+                GreedyScoreEvaluations: 1); // Supply the objective-call accounting for this operation or result.
+        } // End Construct after resolving its result or failure path.
     } // End the fixture scope for PositiveFixedConstructionProcedure.
 
     private sealed class NoOpLocalSearchProcedure :
@@ -263,15 +263,15 @@ public sealed class ReactiveGraspTests // Group the scenarios that exercise this
             OptimizationContext<int> context,
             ISolutionCloner<int> solutionCloner,
             CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
-        {
+        { // Prepare the local state needed to produce the result of Improve.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-            return new LocalSearchProcedureResult(
+            return new LocalSearchProcedureResult( // Return the local-search outcome and its accounting through the common result contract.
                 currentFitness, // Pass the current fitness to LocalSearchProcedureResult.
                 acceptedMoves: 0,
                 localOptimum: true, // Supply the fixture's local-optimum flag to the returned procedure result.
                 StoppingDecision.Continue("NoOpLocalSearch"));
-        }
+        } // End Improve after resolving its result or failure path.
     } // End the fixture scope for NoOpLocalSearchProcedure.
 
     private sealed class FixedDoubleRandomSource :

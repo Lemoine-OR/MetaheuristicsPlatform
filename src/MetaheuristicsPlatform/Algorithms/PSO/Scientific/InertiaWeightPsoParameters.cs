@@ -30,8 +30,8 @@ public sealed class InertiaWeightPsoParameters : IMetaheuristicParameters
     } // Return normally once the applicable validation checks have passed.
 
     private static void RequireFiniteNonNegative(double value, string name)
-    {
+    { // Limit intermediate state for RequireFiniteNonNegative to the current operation.
         if (!double.IsFinite(value) || value < 0.0)
             throw new ArgumentOutOfRangeException(name);
-    }
+    } // Return control to the caller after RequireFiniteNonNegative completes.
 } // End the scope of the members that make up InertiaWeightPsoParameters.

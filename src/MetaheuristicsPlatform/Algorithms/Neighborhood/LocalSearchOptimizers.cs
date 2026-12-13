@@ -1,7 +1,7 @@
 using MetaheuristicsPlatform.Callbacks; // Use the shared hooks for recording optimization progress.
 using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
-using MetaheuristicsPlatform.Neighborhoods;
+using MetaheuristicsPlatform.Neighborhoods; // Use the shared neighborhood definition and candidate enumeration contracts.
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 using MetaheuristicsPlatform.Trajectory.Moves; // Use the platform contracts for proposing, evaluating, and applying moves.
 
@@ -89,7 +89,7 @@ public abstract class LocalSearchOptimizerBase<
 
         StoppingDecision stop = context.EvaluateStopping(); // Check whether the current evaluation counters or state require termination.
         if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
-            return context.Complete(stop);
+            return context.Complete(stop); // Finalize optimization through the shared context so its accounting is retained.
 
         var procedure = new MoveLocalSearchProcedure<TSolution, TMove, TUndo, TEnumerator>(
             _neighborhood,
@@ -97,7 +97,7 @@ public abstract class LocalSearchOptimizerBase<
             _selectionPolicy,
             _deltaEvaluator,
             _moveApplicability,
-            parameters.MaximumAcceptedMoves);
+            parameters.MaximumAcceptedMoves); // Use the configured maximum accepted moves for this operation.
 
         LocalSearchProcedureResult result = procedure.Improve(
             ref solution, // Pass the solution representation to Improve.
@@ -107,13 +107,13 @@ public abstract class LocalSearchOptimizerBase<
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         if (result.StoppingDecision.ShouldStop)
-            return context.Complete(result.StoppingDecision);
+            return context.Complete(result.StoppingDecision); // Finalize optimization through the shared context so its accounting is retained.
 
         string criterion = result.IsLocalOptimum ? "LocalOptimum" : "MaximumAcceptedMoves";
         string message = result.IsLocalOptimum
             ? "No strictly improving move remains in the configured neighborhood."
             : "The configured accepted-move limit was reached.";
-        return context.Complete(StoppingDecision.Stop(criterion, message));
+        return context.Complete(StoppingDecision.Stop(criterion, message)); // Finalize optimization through the shared context so its accounting is retained.
     } // End the run after its result or stopping path has been resolved.
 } // End the scope of the members that make up LocalSearchOptimizerBase.
 

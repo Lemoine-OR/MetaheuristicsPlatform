@@ -3,11 +3,11 @@ param([string]$Root = (Split-Path -Parent $PSScriptRoot)) # Default to the repos
 $ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
-function Read-Utf8File([string]$Relative) {
+function Read-Utf8File([string]$Relative) { # Keep the work and temporary values for Read-Utf8File local to this helper.
     $p=Join-Path $Root $Relative
     if(-not(Test-Path -LiteralPath $p -PathType Leaf)){throw "DHS validation: missing '$Relative'."}
     return [System.IO.File]::ReadAllText($p,[System.Text.Encoding]::UTF8)
-}
+} # Return control to the caller after Read-Utf8File completes.
 $optimizer=Read-Utf8File "src\\MetaheuristicsPlatform\\Algorithms\\HarmonySearch\\DifferentialHarmonySearchOptimizer.cs"
 $parameters=Read-Utf8File "src\\MetaheuristicsPlatform\\Algorithms\\HarmonySearch\\DifferentialHarmonySearchParameters.cs"
 $tests=Read-Utf8File "tests\\MetaheuristicsPlatform.Tests\\DifferentialHarmonySearchTests.cs"

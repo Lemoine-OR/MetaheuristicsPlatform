@@ -33,7 +33,7 @@ public sealed class CompositeOptimizationCallback<TSolution> : IOptimizationCall
 
     /// <inheritdoc />
     public void OnEvent(in OptimizationEvent<TSolution> optimizationEvent)
-    {
+    { // Limit intermediate state for OnEvent to the current operation.
         OptimizationCallbackEvents eventFlag = optimizationEvent.Kind.ToCallbackFlag();
 
         foreach (IOptimizationCallback<TSolution> callback in _callbacks)
@@ -43,5 +43,5 @@ public sealed class CompositeOptimizationCallback<TSolution> : IOptimizationCall
                 callback.OnEvent(in optimizationEvent);
             }
         } // Finish the current callback before advancing the sequence.
-    }
+    } // Return control to the caller after OnEvent completes.
 } // End the scope of the members that make up CompositeOptimizationCallback.

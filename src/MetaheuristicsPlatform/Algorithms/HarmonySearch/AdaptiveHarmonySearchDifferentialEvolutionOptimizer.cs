@@ -15,7 +15,7 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
 { // Keep the implementation and owned state for AdaptiveHarmonySearchDifferentialEvolutionOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
-        new()
+        new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.AdaptiveHarmonySearchDifferentialEvolution,
             Name = "Adaptive Harmony Search with Differential Evolution",
@@ -23,8 +23,8 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
             Families = MetaheuristicFamily.Other,
             Mechanisms = // Record the operational mechanisms exposed in the descriptor.
-                MetaheuristicMechanism.MemoryBased |
-                MetaheuristicMechanism.Adaptive |
+                MetaheuristicMechanism.MemoryBased | // Advertise the algorithm's use of retained search history.
+                MetaheuristicMechanism.Adaptive | // Advertise the algorithm's adaptive update mechanism.
                 MetaheuristicMechanism.Hybrid,
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
@@ -75,7 +75,7 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
         int dimension = searchSpace.Dimension;
         int maximumHms =
             Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
-                parameters.MinimumHarmonyMemorySize,
+                parameters.MinimumHarmonyMemorySize, // Use the configured minimum harmony memory size for this operation.
                 parameters.MaximumHarmonyMemorySizePerDimension * dimension);
 
         int initialHms = Math.Max(parameters.HarmonyMemorySize, maximumHms);
@@ -87,7 +87,7 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
         } // Finish the current indexed update before advancing i.
 
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
-            new OptimizationContext<double[]>(
+            new OptimizationContext<double[]>( // Create shared evaluation, stopping, and progress accounting for continuous vectors.
                 Descriptor,
                 problem, // Pass the problem definition to OptimizationContext<double[]>.
                 solutionCloner, // Pass the solution snapshot policy to OptimizationContext<double[]>.
@@ -97,15 +97,15 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
                 cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         HarmonySearchState state =
-            new(
-                Iteration: 0,
+            new( // Construct the value that holds the current algorithm state.
+                Iteration: 0, // Supply the iteration value explicitly at this interface boundary.
                 Phase: HarmonySearchPhase.Initialization,
                 HarmonyMemorySize: initialHms,
                 TotalImprovisations: 0,
                 ReplacedWorstHarmony: false,
-                HarmonyMemoryConsiderationRate: parameters.HarmonyMemoryConsiderationRate,
-                PitchAdjustmentRate: parameters.InitialPitchAdjustmentRateMean,
-                PitchAdjustmentBandwidth: parameters.PitchAdjustmentBandwidth,
+                HarmonyMemoryConsiderationRate: parameters.HarmonyMemoryConsiderationRate, // Use the configured harmony memory consideration rate for this operation.
+                PitchAdjustmentRate: parameters.InitialPitchAdjustmentRateMean, // Use the configured initial pitch adjustment rate mean for this operation.
+                PitchAdjustmentBandwidth: parameters.PitchAdjustmentBandwidth, // Use the configured pitch adjustment bandwidth for this operation.
                 MemoryBestFitness: null,
                 MemoryWorstFitness: null);
         context.Start(state); // Publish the initial state before advancing the search.
@@ -120,9 +120,9 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
 
             StoppingDecision initStop = context.EvaluateStopping(state);
             if (initStop.ShouldStop)
-            {
-                return context.Complete(initStop, state);
-            }
+            { // Honor the current stop decision before attempting more search work.
+                return context.Complete(initStop, state); // Finalize optimization through the shared context so its accounting is retained.
+            } // Keep the termination handling within the positive stop branch.
         } // Finish the current indexed update before advancing i.
 
         int activeHms = initialHms;
@@ -153,14 +153,14 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                 new HarmonySearchState(
-                    Iteration: improvisation - 1,
+                    Iteration: improvisation - 1, // Supply the iteration value explicitly at this interface boundary.
                     Phase: HarmonySearchPhase.Improvisation,
                     HarmonyMemorySize: activeHms,
                     TotalImprovisations: improvisation - 1,
                     ReplacedWorstHarmony: false,
-                    HarmonyMemoryConsiderationRate: parameters.HarmonyMemoryConsiderationRate,
+                    HarmonyMemoryConsiderationRate: parameters.HarmonyMemoryConsiderationRate, // Use the configured harmony memory consideration rate for this operation.
                     PitchAdjustmentRate: par,
-                    PitchAdjustmentBandwidth: parameters.PitchAdjustmentBandwidth,
+                    PitchAdjustmentBandwidth: parameters.PitchAdjustmentBandwidth, // Use the configured pitch adjustment bandwidth for this operation.
                     MemoryBestFitness: fitness[best], // Capture the indexed entry from the fitness data in the state snapshot.
                     MemoryWorstFitness: fitness[worst]); // Capture the indexed entry from the fitness data in the state snapshot.
 
@@ -169,10 +169,10 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
                 activeHms,
                 candidate, // Pass the candidate solution to Improvise.
                 best, // Pass the best solution retained so far to Improvise.
-                parameters.HarmonyMemoryConsiderationRate,
+                parameters.HarmonyMemoryConsiderationRate, // Use the configured harmony memory consideration rate for this operation.
                 par,
                 scale,
-                parameters.PitchAdjustmentBandwidth,
+                parameters.PitchAdjustmentBandwidth, // Use the configured pitch adjustment bandwidth for this operation.
                 searchSpace, // Pass the search-space representation and bounds to Improvise.
                 context.Random); // Use the run-owned random stream instead of drawing from unrelated state.
 
@@ -194,13 +194,13 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
 
             if (improvisation % parameters.LearningPeriod == 0 &&
                 successfulDelta.Count > 0)
-            {
+            { // Apply the case selected by the size of the inputs or current state.
                 parMean = WeightedLehmerMean(successfulPar, successfulDelta);
                 fMean = WeightedLehmerMean(successfulF, successfulDelta);
                 successfulPar.Clear();
                 successfulF.Clear();
                 successfulDelta.Clear();
-            }
+            } // Finish processing the size-dependent case.
 
             int targetHms =
                 (int)Math.Round(
@@ -212,7 +212,7 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
             targetHms =
                 Math.Clamp( // Project the value into the lower and upper limits supplied below.
                     targetHms,
-                    parameters.MinimumHarmonyMemorySize,
+                    parameters.MinimumHarmonyMemorySize, // Use the configured minimum harmony memory size for this operation.
                     maximumHms);
 
             while (activeHms > targetHms)
@@ -232,14 +232,14 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                 new HarmonySearchState(
-                    Iteration: improvisation,
+                    Iteration: improvisation, // Supply the iteration value explicitly at this interface boundary.
                     Phase: HarmonySearchPhase.CompletedImprovisation,
                     HarmonyMemorySize: activeHms,
                     TotalImprovisations: improvisation,
                     ReplacedWorstHarmony: replaced,
-                    HarmonyMemoryConsiderationRate: parameters.HarmonyMemoryConsiderationRate,
+                    HarmonyMemoryConsiderationRate: parameters.HarmonyMemoryConsiderationRate, // Use the configured harmony memory consideration rate for this operation.
                     PitchAdjustmentRate: par,
-                    PitchAdjustmentBandwidth: parameters.PitchAdjustmentBandwidth,
+                    PitchAdjustmentBandwidth: parameters.PitchAdjustmentBandwidth, // Use the configured pitch adjustment bandwidth for this operation.
                     MemoryBestFitness: fitness[best], // Capture the indexed entry from the fitness data in the state snapshot.
                     MemoryWorstFitness: fitness[worst]); // Capture the indexed entry from the fitness data in the state snapshot.
 
@@ -269,7 +269,7 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
         double bandwidth,
         IBoundedContinuousSearchSpace searchSpace, // Use the bounds and dimension from the supplied continuous representation.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-    {
+    { // Limit intermediate state for Improvise to the current operation.
         ReadOnlySpan<double> lower = searchSpace.LowerBounds;
         ReadOnlySpan<double> upper = searchSpace.UpperBounds;
 
@@ -278,7 +278,7 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
         for (int i = 0; i < candidate.Length; i++) // Visit each element of candidate in index order.
         { // Process the current item selected by the i index.
             if (random.NextDouble() < hmcr)
-            {
+            { // Keep the work that requires this condition separate from its alternative.
                 candidate[i] = // Load the indexed entry from the candidate solution from the selected buffer position.
                     memory[random.NextInt32(activeHms)][i];
 
@@ -292,17 +292,17 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
                          (memory[r[2]][i] - memory[r[3]][i])) +
                         (((2.0 * random.NextDouble()) - 1.0) * bandwidth);
                 }
-            }
+            } // Finish the selected case before the common continuation.
             else
             { // Handle the complementary case after the preceding condition failed.
                 candidate[i] = // Write the indexed entry from the candidate solution into its indexed slot.
                     lower[i] + // Include the indexed entry from the lower bound as an additive contribution.
                     random.NextDouble() * (upper[i] - lower[i]);
-            }
+            } // Finish the alternative path before continuing.
         } // Finish the current indexed update before advancing i.
 
         searchSpace.Clamp(candidate);
-    }
+    } // Return control to the caller after Improvise completes.
 
     private static int[] SelectFourDistinct(
         int count,
@@ -342,17 +342,17 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
         IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         double mean,
         double standardDeviation)
-    {
+    { // Prepare the local state needed to produce the result of NextGaussian.
         double u1 = Math.Max(random.NextDouble(), double.Epsilon);
         double u2 = random.NextDouble();
         double z =
             Math.Sqrt(-2.0 * Math.Log(u1)) *
             Math.Cos(2.0 * Math.PI * u2);
         return mean + (standardDeviation * z);
-    }
+    } // End NextGaussian after resolving its result or failure path.
 
     private static double ClampAdaptiveSample(double value)
-    {
+    { // Prepare the local state needed to produce the result of ClampAdaptiveSample.
         if (value > 1.0)
         {
             return 1.0;
@@ -362,12 +362,12 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
             return 0.001;
         }
         return value;
-    }
+    } // End ClampAdaptiveSample after resolving its result or failure path.
 
     private static double WeightedLehmerMean(
         IReadOnlyList<double> samples,
         IReadOnlyList<double> improvements)
-    {
+    { // Prepare the local state needed to produce the result of WeightedLehmerMean.
         double improvementTotal = improvements.Sum();
         if (!(improvementTotal > 0.0))
         {
@@ -386,10 +386,10 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
         return denominator > 0.0
             ? numerator / denominator
             : samples.Average();
-    }
+    } // End WeightedLehmerMean after resolving its result or failure path.
 
     private static int FindBestIndex(double[] values, int count)
-    {
+    { // Prepare the local state needed to produce the result of FindBestIndex.
         int index = 0;
         for (int i = 1; i < count; i++)
         { // Process the current item selected by the i index.
@@ -399,10 +399,10 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
             } // Finish this branch before rejoining the enclosing control flow.
         } // Finish the current indexed update before advancing i.
         return index;
-    }
+    } // End FindBestIndex after resolving its result or failure path.
 
     private static int FindWorstIndex(double[] values, int count)
-    {
+    { // Prepare the local state needed to produce the result of FindWorstIndex.
         int index = 0;
         for (int i = 1; i < count; i++)
         { // Process the current item selected by the i index.
@@ -412,14 +412,14 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
             } // Finish this branch before rejoining the enclosing control flow.
         } // Finish the current indexed update before advancing i.
         return index;
-    }
+    } // End FindWorstIndex after resolving its result or failure path.
 
     private static void RequireFiniteObjective(double value)
-    {
+    { // Limit intermediate state for RequireFiniteObjective to the current operation.
         if (!double.IsFinite(value)) // Guard against NaN or infinite values before subsequent numerical work.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "aHSDE requires finite objective values.");
         } // Keep the validation failure inside the guard condition.
-    }
+    } // Return control to the caller after RequireFiniteObjective completes.
 } // End the scope of the members that make up AdaptiveHarmonySearchDifferentialEvolutionOptimizer.

@@ -208,7 +208,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests // Group the scenarios 
             () => // Defer the invalid call until the assertion can observe its exception.
                 new AdaptiveLargeNeighborhoodSearchOptimizer<int,int>(
                     new ConstantInitial(10),
-                    new[]
+                    new[] // Build the sequence from the typed elements supplied below.
                     { // List the values in the order expected by the receiving operation.
                         new AdaptiveLargeNeighborhoodDestroyOperator<int,int>(
                             "same",
@@ -217,7 +217,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests // Group the scenarios 
                             "same",
                             destroy)
                     }, // Complete the ordered fixture data before the next operation.
-                    new[]
+                    new[] // Build the sequence from the typed elements supplied below.
                     { // List the values in the order expected by the receiving operation.
                         new AdaptiveLargeNeighborhoodRepairOperator<int,int>(
                             "repair",
@@ -263,13 +263,13 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests // Group the scenarios 
             ImprovingRepair repair) =>
         new(
             new ConstantInitial(10),
-            new[]
+            new[] // Build the sequence from the typed elements supplied below.
             { // List the values in the order expected by the receiving operation.
                 new AdaptiveLargeNeighborhoodDestroyOperator<int,int>(
                     "destroy",
                     destroy)
             }, // Complete the ordered fixture data before the next operation.
-            new[]
+            new[] // Build the sequence from the typed elements supplied below.
             { // List the values in the order expected by the receiving operation.
                 new AdaptiveLargeNeighborhoodRepairOperator<int,int>(
                     "repair",
@@ -278,11 +278,11 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests // Group the scenarios 
             EqualityComparer<int>.Default);
 
     private static OptimizationResult<int> RunSeeded()
-    {
+    { // Prepare the local state needed to produce the result of RunSeeded.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
             new AdaptiveLargeNeighborhoodSearchOptimizer<int,int>(
                 new ConstantInitial(20),
-                new[]
+                new[] // Build the sequence from the typed elements supplied below.
                 { // List the values in the order expected by the receiving operation.
                     new AdaptiveLargeNeighborhoodDestroyOperator<int,int>(
                         "d1",
@@ -291,7 +291,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests // Group the scenarios 
                         "d2",
                         new RandomDestroy(1))
                 }, // Complete the ordered fixture data before the next operation.
-                new[]
+                new[] // Build the sequence from the typed elements supplied below.
                 { // List the values in the order expected by the receiving operation.
                     new AdaptiveLargeNeighborhoodRepairOperator<int,int>(
                         "r1",
@@ -317,7 +317,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests // Group the scenarios 
             new OptimizationOptions { Seed = 20260822UL }, // Control the input random stream so repeated runs can be compared.
             cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
-    }
+    } // End RunSeeded after resolving its result or failure path.
 
     private sealed class MinProblem : IOptimizationProblem<int>
     { // Keep scenario setup and checks for MinProblem together.
@@ -354,11 +354,11 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests // Group the scenarios 
             int destructionSize,
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-        {
+        { // Prepare the local state needed to produce the result of Destroy.
             Calls++;
             partialSolution -= destructionSize;
             return destructionSize;
-        }
+        } // End Destroy after resolving its result or failure path.
     } // End the fixture scope for CountingDestroy.
 
     private sealed class ImprovingRepair :
@@ -392,7 +392,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests // Group the scenarios 
             int destructionSize,
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-        {
+        { // Prepare the local state needed to produce the result of Destroy.
             int removed =
                 destructionSize +
                 _bias +
@@ -400,7 +400,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests // Group the scenarios 
 
             partialSolution -= removed;
             return removed;
-        }
+        } // End Destroy after resolving its result or failure path.
     } // End the fixture scope for RandomDestroy.
 
     private sealed class RandomRepair :
@@ -447,32 +447,32 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests // Group the scenarios 
         public ulong NextUInt64() => 0UL;
 
         public double NextDouble()
-        {
+        { // Prepare the local state needed to produce the result of NextDouble.
             NextDoubleCalls++;
             return _nextDouble;
-        }
+        } // End NextDouble after resolving its result or failure path.
 
         public int NextInt32(int exclusiveMax)
-        {
+        { // Prepare the local state needed to produce the result of NextInt32.
             if (exclusiveMax <= 0)
                 throw new ArgumentOutOfRangeException(nameof(exclusiveMax));
 
             return 0;
-        }
+        } // End NextInt32 after resolving its result or failure path.
 
         public int NextInt32(
             int inclusiveMin,
             int exclusiveMax)
-        {
+        { // Prepare the local state needed to produce the result of NextInt32.
             if (inclusiveMin >= exclusiveMax)
                 throw new ArgumentOutOfRangeException(nameof(exclusiveMax));
 
             return inclusiveMin;
-        }
+        } // End NextInt32 after resolving its result or failure path.
 
         public void Fill(Span<byte> buffer)
-        {
+        { // Limit intermediate state for Fill to the current operation.
             buffer.Clear();
-        }
+        } // Return control to the caller after Fill completes.
     } // End the fixture scope for CountingRandomSource.
 } // End the fixture scope for AdaptiveLargeNeighborhoodSearchTests.

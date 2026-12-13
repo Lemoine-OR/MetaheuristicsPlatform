@@ -56,7 +56,7 @@ function Resolve-NativeExecutable(
     } # Continue only with the expected number of matches.
 
     return [string]$resolvedPaths[0]
-}
+} # Return control to the caller after Resolve-NativeExecutable completes.
 
 function Resolve-RepositoryCommit(
     [Parameter(Mandatory = $true)]
@@ -96,7 +96,7 @@ function Resolve-RepositoryCommit(
     $gitProcess.StartInfo =
         $gitStartInfo
 
-    try {
+    try { # Keep this operation under the cleanup that follows.
         if (-not $gitProcess.Start()) { # Check the stated validation precondition.
             throw "Unable to start git.exe for release commit proof." # Stop before proceeding with invalid or incomplete inputs.
         } # Continue only if this validation guard passes.
@@ -136,8 +136,8 @@ function Resolve-RepositoryCommit(
     }
     finally {
         $gitProcess.Dispose()
-    }
-}
+    } # Finish cleanup before control returns to the caller.
+} # Return control to the caller after Resolve-RepositoryCommit completes.
 
 $rootFull =
     [System.IO.Path]::GetFullPath($Root)
@@ -175,12 +175,12 @@ $documentationZip =
     Join-Path $release "MetaheuristicsPlatform-$releaseVersion-documentation.zip"
 
 Compress-Archive `
-    -Path (Join-Path $binaryRoot "*") <# Resolve the path from the specified base and child location. #> `
+    -Path (Join-Path $binaryRoot "*") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
     -DestinationPath $binaryZip `
     -Force
 
 Compress-Archive `
-    -Path (Join-Path $rootFull "Documentation\site\*") <# Resolve the path from the specified base and child location. #> `
+    -Path (Join-Path $rootFull "Documentation\site\*") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
     -DestinationPath $documentationZip `
     -Force
 

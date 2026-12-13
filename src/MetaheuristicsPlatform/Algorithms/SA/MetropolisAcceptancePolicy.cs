@@ -52,7 +52,7 @@ public sealed class MetropolisAcceptancePolicy :
     /// <exception cref="ArgumentOutOfRangeException">The temperature is nonfinite or nonpositive.</exception>
     public void SetTemperature( // Sets the effective temperature for subsequent acceptance decisions.
         double temperature) // New finite, strictly positive temperature in objective units.
-    {
+    { // Limit intermediate state for SetTemperature to the current operation.
         if (!double.IsFinite(temperature) ||
             temperature <= 0.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
@@ -62,7 +62,7 @@ public sealed class MetropolisAcceptancePolicy :
 
         Temperature =
             temperature;
-    }
+    } // Return control to the caller after SetTemperature completes.
 
     /// <summary>Accepts a non-worsening transition or samples the Metropolis rule for a worsening one.</summary>
     /// <param name="context">Supplies the transition quality, objective sense, and two objective values.</param>
@@ -74,7 +74,7 @@ public sealed class MetropolisAcceptancePolicy :
     public bool ShouldAccept( // Accepts a non-worsening transition or samples the Metropolis rule for a worsening one.
         in TrajectoryAcceptanceContext context, // Supplies the transition quality, objective sense, and two objective values.
         IRandomSource random) // Run-owned source for the uniform draw on a worsening transition.
-    {
+    { // Prepare the local state needed to produce the result of ShouldAccept.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         // Skipping the draw here keeps the stream aligned with the worsening decisions.
@@ -100,7 +100,7 @@ public sealed class MetropolisAcceptancePolicy :
         return
             random.NextDouble() <
             probability;
-    }
+    } // End ShouldAccept after resolving its result or failure path.
 
     /// <summary>Computes the objective loss in the direction opposite to improvement.</summary>
     /// <param name="sense">Whether smaller or larger objective values are preferred.</param>
@@ -130,7 +130,7 @@ public sealed class MetropolisAcceptancePolicy :
     public static double AcceptanceProbability(
         double degradation, // Finite, nonnegative objective loss.
         double temperature) // Finite, positive effective temperature in the same units as the loss.
-    {
+    { // Prepare the local state needed to produce the result of AcceptanceProbability.
         if (!double.IsFinite(degradation) ||
             degradation < 0.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
@@ -155,5 +155,5 @@ public sealed class MetropolisAcceptancePolicy :
             Math.Exp(
                 -degradation /
                 temperature); // Use the current temperature as the normalization divisor.
-    }
+    } // End AcceptanceProbability after resolving its result or failure path.
 } // End the scope of the members that make up MetropolisAcceptancePolicy.

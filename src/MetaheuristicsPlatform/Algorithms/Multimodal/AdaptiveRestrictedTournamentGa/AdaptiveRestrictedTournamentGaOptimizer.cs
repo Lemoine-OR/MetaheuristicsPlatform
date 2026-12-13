@@ -13,7 +13,7 @@ public sealed class AdaptiveRestrictedTournamentGaOptimizer :
 { // Keep the implementation and owned state for AdaptiveRestrictedTournamentGaOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
-        new()
+        new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.AdaptiveRestrictedTournamentGa,
             Name = "Adaptive Restricted Tournament Selection Genetic Algorithm",
@@ -24,7 +24,7 @@ public sealed class AdaptiveRestrictedTournamentGaOptimizer :
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References = // Associate the descriptor with its existing scientific reference records.
-                new[]
+                new[] // Build the sequence from the typed elements supplied below.
                 { // List the values in the order expected by the receiving operation.
                     AdaptiveRestrictedTournamentGaOptimizerReferences.Primary
                 } // Keep the array entries together as one ordered input.
@@ -64,13 +64,13 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
 
         for (int generation = 0; // Index this pass using the configured generation limit as its boundary.
              generation < parameters.MaximumGenerations;
-             generation++)
+             generation++) // Advance the current generation index after accounting for the current item.
         { // Process the current item selected by the generation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             int window =
                 Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
-                    parameters.MinimumTournamentWindow,
+                    parameters.MinimumTournamentWindow, // Use the configured minimum tournament window for this operation.
                     Math.Min( // Choose the smaller operand, preserving the upper bound encoded by the comparison.
                         population.Count,
                         (int)Math.Ceiling(
@@ -82,7 +82,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
 
             for (int childIndex = 0; // Index this pass using the configured population size as its boundary.
                  childIndex < parameters.PopulationSize;
-                 childIndex++)
+                 childIndex++) // Advance the child index before processing the next candidate.
             { // Process the current item selected by the childIndex index.
                 MultimodalCandidate first =
                     population[random.NextInt32(population.Count)];
@@ -96,15 +96,15 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                         second.Position,
                         problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
                         random, // Pass the caller's random stream to SbxChild.
-                        parameters.CrossoverProbability,
-                        parameters.DistributionIndex);
+                        parameters.CrossoverProbability, // Use the configured crossover probability for this operation.
+                        parameters.DistributionIndex); // Use the configured distribution index for this operation.
 
                 MultimodalToolkit.PolynomialMutate(
                     child,
                     problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
                     random, // Pass the caller's random stream to PolynomialMutate.
                     mutationProbability,
-                    parameters.DistributionIndex);
+                    parameters.DistributionIndex); // Use the configured distribution index for this operation.
 
                 MultimodalCandidate offspring =
                     MultimodalToolkit.Evaluate(
@@ -127,12 +127,12 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
             } // Finish the current indexed update before advancing childIndex.
         } // Finish the current indexed update before advancing generation.
 
-        return new MultimodalOptimizationResult(
+        return new MultimodalOptimizationResult( // Package this path's result using MultimodalOptimizationResult.
             MultimodalToolkit.ExtractDistinctOptima(
                 population, // Pass the parent population to ExtractDistinctOptima.
                 problem.Sense, // Carry the problem's minimize or maximize direction into this operation.
-                parameters.NicheRadius,
-                parameters.MaximumOptima),
+                parameters.NicheRadius, // Use the configured niche radius for this operation.
+                parameters.MaximumOptima), // Use the configured maximum optima for this operation.
             evaluations, // Pass the objective-evaluation count to MultimodalOptimizationResult.
             parameters.MaximumGenerations, // Pass the configured generation limit to MultimodalOptimizationResult.
             seed); // Pass the seed controlling the stochastic sequence to MultimodalOptimizationResult.
@@ -143,11 +143,11 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         ReadOnlySpan<double> offspring,
         int window,
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-    {
+    { // Prepare the local state needed to produce the result of AdaptiveRestrictedCompetitor.
         int best = // Compute the best solution retained so far once for the operations that follow.
             random.NextInt32(population.Count); // Compute the best solution retained so far using the operation and inputs below.
 
-        double bestDistance =
+        double bestDistance = // Keep the best distance available while comparing subsequent candidates.
             MultimodalToolkit.Distance(
                 population[best].Position,
                 offspring);
@@ -170,5 +170,5 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         } // Finish the current indexed update before advancing i.
 
         return best; // Return the best solution retained so far to the caller.
-    }
+    } // End AdaptiveRestrictedCompetitor after resolving its result or failure path.
 } // End the scope of the members that make up AdaptiveRestrictedTournamentGaOptimizer.

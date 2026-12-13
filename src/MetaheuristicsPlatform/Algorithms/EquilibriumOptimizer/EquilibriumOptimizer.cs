@@ -40,7 +40,7 @@ public sealed class EquilibriumOptimizer : IMetaheuristic<double[], EquilibriumO
             } // Finish the current indexed update before advancing i.
             UpdatePool(x,f,eq,eqF,problem.Sense);state=new EquilibriumOptimizerState(iteration,EquilibriumOptimizerPhase.CompletedIteration,Best(eqF,problem.Sense));context.CompleteIteration(state.BestFitness,state);var itStop=context.EvaluateStopping(state);if(itStop.ShouldStop)return context.Complete(itStop,state);
         } // Finish the current indexed update before advancing iteration.
-        return context.Complete(StoppingDecision.Stop("MaximumEOIterations","The configured EO iteration limit was reached."),state);
+        return context.Complete(StoppingDecision.Stop("MaximumEOIterations","The configured EO iteration limit was reached."),state); // Finalize optimization through the shared context so its accounting is retained.
     } // End the run after its result or stopping path has been resolved.
     private static void UpdatePool(double[][] x,double[] f,double[][] eq,double[] eqF,OptimizationSense sense)
     { // Keep the intermediate state for UpdatePool local to this update.

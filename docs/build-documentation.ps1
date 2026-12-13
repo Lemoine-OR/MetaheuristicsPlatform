@@ -23,7 +23,7 @@ function Write-Utf8([string]$path, [string]$content) { # Define the text writer 
         [System.Text.UTF8Encoding]::new($false))
 } # Finish writing the generated text before continuing with downstream checks.
 
-function Get-MarkdownApiExample([string]$RelativePage) {
+function Get-MarkdownApiExample([string]$RelativePage) { # Keep the work and temporary values for Get-MarkdownApiExample local to this helper.
     $path = Join-Path $Root $RelativePage
 
     if (-not (Test-Path -LiteralPath $path)) { # Report a missing input before attempting to open it.
@@ -54,8 +54,8 @@ function Get-MarkdownApiExample([string]$RelativePage) {
     } # Continue only if this validation guard passes.
 
     return $code.Groups["code"].Value.Trim()
-}
-function Get-DoxygenPageFile([string]$RelativePage) {
+} # Return control to the caller after Get-MarkdownApiExample completes.
+function Get-DoxygenPageFile([string]$RelativePage) { # Keep the work and temporary values for Get-DoxygenPageFile local to this helper.
     $path = Join-Path $Root $RelativePage
 
     if (-not (Test-Path -LiteralPath $path)) { # Report a missing input before attempting to open it.
@@ -92,7 +92,7 @@ function Get-DoxygenPageFile([string]$RelativePage) {
     }
 
     return 'md_' + $relative.Replace('/', '_2') + '.html'
-}
+} # Return control to the caller after Get-DoxygenPageFile completes.
 function PageShell(
     [string]$title,
     [string]$body,
@@ -133,7 +133,7 @@ $body
 <footer><div class="wrap">MetaheuristicsPlatform &middot; Lemoine-OR Algorithms &middot; Clean. Scientific. Open.</div></footer>
 </body></html>
 "@
-}
+} # Return control to the caller after PageShell completes.
 
 & (Join-Path $Root "docs\Test-DocumentationParity.ps1") -Root $Root
 
@@ -155,11 +155,11 @@ New-Item -ItemType Directory -Force -Path (Join-Path $site "assets") | Out-Null
 New-Item -ItemType Directory -Force -Path (Join-Path $site "algorithms") | Out-Null
 New-Item -ItemType Directory -Force -Path (Join-Path $site "families") | Out-Null
 
-Copy-Item (Join-Path $Root "docs\portal\site.css") (Join-Path $site "assets\site.css") -Force
-Copy-Item (Join-Path $Root "docs\assets\metaheuristicsplatform-logo.svg") (Join-Path $site "assets\metaheuristicsplatform-logo.svg") -Force
-Copy-Item (Join-Path $Root "docs\assets\metaheuristicsplatform-favicon.svg") (Join-Path $site "assets\metaheuristicsplatform-favicon.svg") -Force
-Copy-Item (Join-Path $Root "docs\assets\algorithms-icon.svg") (Join-Path $site "assets\algorithms-icon.svg") -Force
-Copy-Item (Join-Path $Root "docs\algorithm-catalog.json") (Join-Path $site "algorithm-catalog.json") -Force
+Copy-Item (Join-Path $Root "docs\portal\site.css") (Join-Path $site "assets\site.css") -Force # Stage a copy of the input artifact for the next build or validation step.
+Copy-Item (Join-Path $Root "docs\assets\metaheuristicsplatform-logo.svg") (Join-Path $site "assets\metaheuristicsplatform-logo.svg") -Force # Stage a copy of the input artifact for the next build or validation step.
+Copy-Item (Join-Path $Root "docs\assets\metaheuristicsplatform-favicon.svg") (Join-Path $site "assets\metaheuristicsplatform-favicon.svg") -Force # Stage a copy of the input artifact for the next build or validation step.
+Copy-Item (Join-Path $Root "docs\assets\algorithms-icon.svg") (Join-Path $site "assets\algorithms-icon.svg") -Force # Stage a copy of the input artifact for the next build or validation step.
+Copy-Item (Join-Path $Root "docs\algorithm-catalog.json") (Join-Path $site "algorithm-catalog.json") -Force # Stage a copy of the input artifact for the next build or validation step.
 
 $familyCards = New-Object System.Collections.Generic.List[string]
 foreach ($family in @($catalog.families)) { # Process the current scientific family before advancing the input collection.
@@ -296,8 +296,8 @@ else {
 
     $doxygenOutput = @()
 
-    Push-Location (Join-Path $Root "docs")
-    try {
+    Push-Location (Join-Path $Root "docs") # Use the selected checkout as the base for relative paths in this operation.
+    try { # Keep this operation under the cleanup that follows.
         & $doxygen.Source "Doxyfile" 2>&1 |
             Tee-Object -Variable doxygenOutput |
             Out-Host
@@ -305,8 +305,8 @@ else {
         $doxygenExitCode = $LASTEXITCODE
     }
     finally {
-        Pop-Location
-    }
+        Pop-Location # Restore the calling location after the checkout-scoped operation.
+    } # Finish cleanup before control returns to the caller.
 
     $doxygenText =
         @($doxygenOutput |
@@ -345,7 +345,7 @@ else {
         throw "Doxygen did not produce Documentation/doxygen/html." # Report the missing path as a validation failure.
     } # Continue only after the required path has been found.
 
-    Copy-Item $doxygenHtml (Join-Path $site "api") -Recurse -Force
+    Copy-Item $doxygenHtml (Join-Path $site "api") -Recurse -Force # Stage a copy of the input artifact for the next build or validation step.
 }
 
 & (Join-Path $Root "docs\Build-SimulatedAnnealingCoolingDocumentation.ps1") -Root $Root -Site $site

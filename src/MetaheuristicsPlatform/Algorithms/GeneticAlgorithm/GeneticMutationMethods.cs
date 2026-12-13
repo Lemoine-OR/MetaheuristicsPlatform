@@ -31,7 +31,7 @@ public sealed class BitFlipGeneticMutationMethod :
         bool[] solution, // Solution passed to the operation.
         IOptimizationProblem<bool[]> problem, // Problem supplying the objective and any domain-specific constraints.
         IRandomSource random) // Run-owned random source available to the operation.
-    {
+    { // Prepare the local state needed to produce the result of Mutate.
         ArgumentNullException.ThrowIfNull(solution);
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
@@ -44,7 +44,7 @@ public sealed class BitFlipGeneticMutationMethod :
         } // Finish the current indexed update before advancing index.
 
         return solution; // Return the solution representation to the caller.
-    }
+    } // End Mutate after resolving its result or failure path.
 
     internal static void ValidateProbability(
         double probability,
@@ -132,7 +132,7 @@ public sealed class IntegerRandomResetGeneticMutationMethod :
         int[] solution, // Solution passed to the operation.
         IOptimizationProblem<int[]> problem, // Problem supplying the objective and any domain-specific constraints.
         IRandomSource random) // Run-owned random source available to the operation.
-    {
+    { // Prepare the local state needed to produce the result of Mutate.
         ArgumentNullException.ThrowIfNull(solution);
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
@@ -177,7 +177,7 @@ public sealed class IntegerRandomResetGeneticMutationMethod :
         } // Finish the current indexed update before advancing index.
 
         return solution; // Return the solution representation to the caller.
-    }
+    } // End Mutate after resolving its result or failure path.
 } // End the scope of the members that make up IntegerRandomResetGeneticMutationMethod.
 
 /// <summary>Swaps two distinct positions in an array once per mutation invocation.</summary>
@@ -193,7 +193,7 @@ public sealed class SwapGeneticMutationMethod<T> :
         T[] solution, // Solution passed to the operation.
         IOptimizationProblem<T[]> problem, // Problem supplying the objective and any domain-specific constraints.
         IRandomSource random) // Run-owned random source available to the operation.
-    {
+    { // Prepare the local state needed to produce the result of Mutate.
         ArgumentNullException.ThrowIfNull(solution);
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
@@ -210,7 +210,7 @@ public sealed class SwapGeneticMutationMethod<T> :
             (solution[second], solution[first]);
 
         return solution; // Return the solution representation to the caller.
-    }
+    } // End Mutate after resolving its result or failure path.
 } // End the scope of the members that make up SwapGeneticMutationMethod.
 
 /// <summary>Reverses one non-empty contiguous segment once per mutation invocation.</summary>
@@ -226,7 +226,7 @@ public sealed class InversionGeneticMutationMethod<T> :
         T[] solution, // Solution passed to the operation.
         IOptimizationProblem<T[]> problem, // Problem supplying the objective and any domain-specific constraints.
         IRandomSource random) // Run-owned random source available to the operation.
-    {
+    { // Prepare the local state needed to produce the result of Mutate.
         ArgumentNullException.ThrowIfNull(solution);
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
@@ -251,7 +251,7 @@ public sealed class InversionGeneticMutationMethod<T> :
         } // Return to the condition before attempting another pass.
 
         return solution; // Return the solution representation to the caller.
-    }
+    } // End Mutate after resolving its result or failure path.
 } // End the scope of the members that make up InversionGeneticMutationMethod.
 
 /// <summary>
@@ -305,7 +305,7 @@ public sealed class BoundedGaussianGeneticMutationMethod :
         double[] solution, // Solution passed to the operation.
         IOptimizationProblem<double[]> problem, // Problem supplying the objective and any domain-specific constraints.
         IRandomSource random) // Run-owned random source available to the operation.
-    {
+    { // Prepare the local state needed to produce the result of Mutate.
         RealMutationUtilities.ValidateSolution(
             solution, // Pass the solution representation to ValidateSolution.
             _lowerBounds,
@@ -336,7 +336,7 @@ public sealed class BoundedGaussianGeneticMutationMethod :
         } // Finish the current indexed update before advancing index.
 
         return solution; // Return the solution representation to the caller.
-    }
+    } // End Mutate after resolving its result or failure path.
 } // End the scope of the members that make up BoundedGaussianGeneticMutationMethod.
 
 /// <summary>Bounded polynomial mutation for real vectors.</summary>
@@ -388,7 +388,7 @@ public sealed class BoundedPolynomialGeneticMutationMethod :
         double[] solution, // Solution passed to the operation.
         IOptimizationProblem<double[]> problem, // Problem supplying the objective and any domain-specific constraints.
         IRandomSource random) // Run-owned random source available to the operation.
-    {
+    { // Prepare the local state needed to produce the result of Mutate.
         RealMutationUtilities.ValidateSolution(
             solution, // Pass the solution representation to ValidateSolution.
             _lowerBounds,
@@ -422,7 +422,7 @@ public sealed class BoundedPolynomialGeneticMutationMethod :
             double deltaQ;
 
             if (randomValue <= 0.5)
-            {
+            { // Keep the work that requires this condition separate from its alternative.
                 double xy = 1.0 - delta1;
                 double term =
                     2.0 * randomValue +
@@ -431,7 +431,7 @@ public sealed class BoundedPolynomialGeneticMutationMethod :
 
                 deltaQ =
                     Math.Pow(term, mutationPower) - 1.0;
-            }
+            } // Finish the selected case before the common continuation.
             else
             { // Handle the complementary case after the preceding condition failed.
                 double xy = 1.0 - delta2;
@@ -442,7 +442,7 @@ public sealed class BoundedPolynomialGeneticMutationMethod :
 
                 deltaQ =
                     1.0 - Math.Pow(term, mutationPower);
-            }
+            } // Finish the alternative path before continuing.
 
             solution[index] = // Write the indexed entry from the solution representation into its indexed slot.
                 Math.Clamp( // Project the value into the lower and upper limits supplied below.
@@ -452,7 +452,7 @@ public sealed class BoundedPolynomialGeneticMutationMethod :
         } // Finish the current indexed update before advancing index.
 
         return solution; // Return the solution representation to the caller.
-    }
+    } // End Mutate after resolving its result or failure path.
 } // End the scope of the members that make up BoundedPolynomialGeneticMutationMethod.
 
 internal static class RealMutationUtilities
@@ -522,11 +522,11 @@ internal static class RealMutationUtilities
 
     public static double NextStandardNormal(
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-    {
+    { // Prepare the local state needed to produce the result of NextStandardNormal.
         double u1 = 1.0 - random.NextDouble();
         double u2 = random.NextDouble();
 
         return Math.Sqrt(-2.0 * Math.Log(u1)) *
                Math.Cos(2.0 * Math.PI * u2);
-    }
+    } // End NextStandardNormal after resolving its result or failure path.
 } // End the scope of the members that make up RealMutationUtilities.

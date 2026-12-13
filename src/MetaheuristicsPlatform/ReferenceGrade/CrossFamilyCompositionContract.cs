@@ -2,7 +2,7 @@ namespace MetaheuristicsPlatform.ReferenceGrade;
 
 /// <summary>Identifies the responsibility of an algorithm component in a composition.</summary>
 public enum ReferenceCompositionRole // Identifies the responsibility of an algorithm component in a composition.
-{
+{ // Group the supported values of ReferenceCompositionRole.
     /// <summary>Assigns the main search role to a composition node.</summary>
     PrimarySearch = 0, // Assigns the main search role to a composition node.
     /// <summary>Assigns the construction role to a composition node.</summary>
@@ -17,7 +17,7 @@ public enum ReferenceCompositionRole // Identifies the responsibility of an algo
     Repair = 5, // Assigns the repair role to a composition node.
     /// <summary>Assigns the exact repair role to a composition node.</summary>
     ExactRepair = 6 // Assigns the exact repair role to a composition node.
-}
+} // Close the set of named values used by this enumeration.
 
 /// <summary>Represents one algorithm role in a composition graph.</summary>
 /// <param name="NodeId">Identifier of the node within the composition graph.</param>
@@ -98,7 +98,7 @@ public sealed class CrossFamilyCompositionContract // Describes a directed compo
         IReadOnlyDictionary<string, List<string>> graph,
         HashSet<string> visiting,
         HashSet<string> visited)
-    {
+    { // Limit intermediate state for Visit to the current operation.
         if (visited.Contains(id))
             return;
         if (!visiting.Add(id))
@@ -110,5 +110,5 @@ public sealed class CrossFamilyCompositionContract // Describes a directed compo
 
         visiting.Remove(id);
         visited.Add(id);
-    }
+    } // Return control to the caller after Visit completes.
 } // End the scope of the members that make up CrossFamilyCompositionContract.

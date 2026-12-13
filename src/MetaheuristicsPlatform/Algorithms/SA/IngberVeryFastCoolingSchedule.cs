@@ -58,7 +58,7 @@ public sealed class IngberVeryFastCoolingSchedule :
             context.CompletedTemperatureLevels;
 
         double exponent =
-            Math.Pow(
+            Math.Pow( // Apply the specified exponent to the supplied base.
                 annealingTime,
                 1.0 / Dimension);
 

@@ -14,13 +14,13 @@ public sealed class ConstrictionParticleSwarmOptimizer :
 { // Keep the implementation and owned state for ConstrictionParticleSwarmOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
-        new()
+        new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.ConstrictionParticleSwarm,
             Name = "Clerc-Kennedy Constriction Particle Swarm",
             Acronym = "CKPSO",
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
-            Families = MetaheuristicFamily.SwarmIntelligence,
+            Families = MetaheuristicFamily.SwarmIntelligence, // Classify the implementation as a swarm intelligence method.
             Mechanisms = MetaheuristicMechanism.Swarm,
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
@@ -56,11 +56,11 @@ public sealed class ConstrictionParticleSwarmOptimizer :
             Descriptor,
             "Clerc-Kennedy-2002-constriction",
             problem, // Supply the objective, search space, and optimization sense for this run.
-            parameters.SwarmSize,
+            parameters.SwarmSize, // Use the configured swarm size for this operation.
             parameters.MaximumIterations, // Pass the configured iteration limit to Optimize.
-            parameters.CognitiveCoefficient,
-            parameters.SocialCoefficient,
-            parameters.InitialVelocityRangeFraction,
+            parameters.CognitiveCoefficient, // Use the configured cognitive coefficient for this operation.
+            parameters.SocialCoefficient, // Use the configured social coefficient for this operation.
+            parameters.InitialVelocityRangeFraction, // Use the configured initial velocity range fraction for this operation.
             new ClercKennedyConstrictionDynamics(parameters.Phi, parameters.Kappa),
             solutionCloner, // Use the selected cloning policy when a solution snapshot must be retained.
             stoppingCriterion, // Evaluate this caller-supplied policy at the optimizer's stopping checkpoints.

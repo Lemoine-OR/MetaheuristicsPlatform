@@ -65,7 +65,7 @@ public sealed class AartsVanLaarhovenStatisticalCoolingSchedule :
 
     private static double RequireStandardDeviation(
         in SimulatedAnnealingCoolingContext context)
-    {
+    { // Prepare the local state needed to produce the result of RequireStandardDeviation.
         if (context.LevelObjectiveSamples < 2)
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
@@ -83,9 +83,9 @@ public sealed class AartsVanLaarhovenStatisticalCoolingSchedule :
         } // Keep the validation failure inside the guard condition.
 
         return
-            Math.Sqrt(
+            Math.Sqrt( // Take the square root of the expression assembled below.
                 Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                     0.0,
                     variance));
-    }
+    } // End RequireStandardDeviation after resolving its result or failure path.
 } // End the scope of the members that make up AartsVanLaarhovenStatisticalCoolingSchedule.

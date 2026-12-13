@@ -2,14 +2,14 @@ namespace MetaheuristicsPlatform.Algorithms.HarmonySearch; // Group the methods 
 
 /// <summary>Identifies the algorithm phase reported by a search checkpoint.</summary>
 public enum HarmonySearchPhase // Identifies the algorithm phase reported by a search checkpoint.
-{
+{ // Group the supported values of HarmonySearchPhase.
     /// <summary>Initializes the search state before the main search loop.</summary>
     Initialization = 0, // Initializes the search state before the main search loop.
     /// <summary>Constructs a candidate harmony.</summary>
     Improvisation = 1, // Constructs a candidate harmony.
     /// <summary>Reports the state after one harmony has been improvised.</summary>
     CompletedImprovisation = 2 // Reports the state after one harmony has been improvised.
-}
+} // Close the set of named values used by this enumeration.
 
 /// <summary>Captures observables reported at an algorithm checkpoint.</summary>
 /// <param name="Iteration">Iteration index recorded at the checkpoint.</param>

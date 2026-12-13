@@ -2,12 +2,12 @@ namespace MetaheuristicsPlatform.Algorithms.Memetic;
 
 /// <summary>Inheritance semantics after individual local learning.</summary>
 public enum MemeticLearningMode // Inheritance semantics after individual local learning.
-{
+{ // Group the supported values of MemeticLearningMode.
     /// <summary>Writes the local improvement back into the candidate representation.</summary>
     Lamarckian = 0, // Writes the local improvement back into the candidate representation.
     /// <summary>Uses the improved evaluation while preserving the original candidate representation.</summary>
     Baldwinian = 1 // Uses the improved evaluation while preserving the original candidate representation.
-}
+} // Close the set of named values used by this enumeration.
 
 /// <summary>Information exposed to the learning policy after local search.</summary>
 public readonly record struct MemeticLearningContext(

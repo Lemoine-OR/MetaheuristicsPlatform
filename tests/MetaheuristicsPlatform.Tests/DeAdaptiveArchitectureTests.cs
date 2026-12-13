@@ -50,7 +50,7 @@ public sealed class DeAdaptiveArchitectureTests // Group the scenarios that exer
 
         for (int target = 0; // Process one target candidate per pass of this generation loop.
              target < 8;
-             target++)
+             target++) // Advance the target candidate index after accounting for the current item.
         { // Process the current item selected by the target index.
             Assert.Equal( // Compare the observed result with the value required by this scenario.
                 new DeControlParameters(0.7, 0.9), // Supply the expected value from the fixture's contract.
@@ -94,8 +94,8 @@ public sealed class DeAdaptiveArchitectureTests // Group the scenarios that exer
             new DeGenerationAdaptationContext(
                 Generation: 1,
                 ActivePopulationSize: 4,
-                FunctionEvaluations: 8,
-                MaximumFunctionEvaluations: 100);
+                FunctionEvaluations: 8, // Supply the objective-call accounting for this operation or result.
+                MaximumFunctionEvaluations: 100); // Supply the objective-call accounting for this operation or result.
 
         policy.PrepareGeneration(
             in context, // Carry the context carrying run state and services across the search step boundary.
@@ -118,8 +118,8 @@ public sealed class DeAdaptiveArchitectureTests // Group the scenarios that exer
                 InitialPopulationSize: 100,
                 CurrentPopulationSize: 100,
                 MinimumPopulationSize: 4,
-                FunctionEvaluations: 0,
-                MaximumFunctionEvaluations: 1000);
+                FunctionEvaluations: 0, // Supply the objective-call accounting for this operation or result.
+                MaximumFunctionEvaluations: 1000); // Supply the objective-call accounting for this operation or result.
 
         var middle =
             start with
@@ -201,7 +201,7 @@ public sealed class DeAdaptiveArchitectureTests // Group the scenarios that exer
              i++)
         { // Process the current item selected by the i index.
             double[] vector =
-                new[]
+                new[] // Build the sequence from the typed elements supplied below.
                 { // List the values in the order expected by the receiving operation.
                     (double)i,
                     i + 1.0,

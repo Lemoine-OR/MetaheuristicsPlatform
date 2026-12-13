@@ -12,7 +12,7 @@ public sealed class PairwiseNewScatterSearchSubsetGenerationMethod<TSolution> :
     /// <returns>The subsets selected for combination.</returns>
     public IReadOnlyList<ScatterSearchSubset<TSolution>> Generate( // Generates subsets from the current reference set.
         IReadOnlyList<ScatterSearchReferencePoint<TSolution>> referenceSet) // Reference set used or updated by the operation.
-    {
+    { // Prepare the local state needed to produce the result of Generate.
         ArgumentNullException.ThrowIfNull(referenceSet);
 
         var subsets =
@@ -30,7 +30,7 @@ public sealed class PairwiseNewScatterSearchSubsetGenerationMethod<TSolution> :
 
                 subsets.Add(
                     new ScatterSearchSubset<TSolution>(
-                        new[]
+                        new[] // Build the sequence from the typed elements supplied below.
                         { // List the values in the order expected by the receiving operation.
                             referenceSet[i],
                             referenceSet[j]
@@ -39,5 +39,5 @@ public sealed class PairwiseNewScatterSearchSubsetGenerationMethod<TSolution> :
         } // Finish the current indexed update before advancing i.
 
         return subsets;
-    }
+    } // End Generate after resolving its result or failure path.
 } // End the scope of the members that make up PairwiseNewScatterSearchSubsetGenerationMethod.

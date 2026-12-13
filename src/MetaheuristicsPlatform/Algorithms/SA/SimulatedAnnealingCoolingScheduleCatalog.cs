@@ -10,7 +10,7 @@ public static class SimulatedAnnealingCoolingScheduleCatalog
     private static readonly ReadOnlyCollection<
         SimulatedAnnealingCoolingScheduleDescriptor> Entries =
         Array.AsReadOnly(
-            new[]
+            new[] // Build the sequence from the typed elements supplied below.
             { // List the values in the order expected by the receiving operation.
                 new SimulatedAnnealingCoolingScheduleDescriptor(
                     SimulatedAnnealingCoolingScheduleIds.Geometric,

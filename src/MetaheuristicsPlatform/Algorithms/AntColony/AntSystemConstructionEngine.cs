@@ -42,7 +42,7 @@ internal sealed class AntSystemConstructionEngine<
         CancellationToken cancellationToken, // Receive the cancellation signal owned by the caller.
         double exploitationProbability = 0.0,
         Action<TPheromoneKey>? selectedKeyUpdate = null)
-    {
+    { // Prepare the local state needed to produce the result of Construct.
         if (!double.IsFinite(exploitationProbability) ||
             exploitationProbability < 0.0 ||
             exploitationProbability > 1.0)
@@ -134,7 +134,7 @@ internal sealed class AntSystemConstructionEngine<
 
             if (exploitationProbability > 0.0 &&
                 random.NextDouble() < exploitationProbability)
-            {
+            { // Keep the work that requires this condition separate from its alternative.
                 selectedIndex = 0;
 
                 for (int i = 1; i < logWeights.Count; i++)
@@ -144,7 +144,7 @@ internal sealed class AntSystemConstructionEngine<
                         selectedIndex = i;
                     }
                 } // Finish the current indexed update before advancing i.
-            }
+            } // Finish the selected case before the common continuation.
             else
             { // Handle the complementary case after the preceding condition failed.
                 // Gumbel-max is exactly equivalent to proportional categorical
@@ -176,7 +176,7 @@ internal sealed class AntSystemConstructionEngine<
                         selectedIndex = i;
                     }
                 } // Finish the current indexed update before advancing i.
-            }
+            } // Finish the alternative path before continuing.
 
             TComponent selectedComponent =
                 components[selectedIndex];
@@ -194,10 +194,10 @@ internal sealed class AntSystemConstructionEngine<
             steps++;
         } // Return to the condition before attempting another pass.
 
-        return new AntColonyConstructionResult<TSolution, TPheromoneKey>(
+        return new AntColonyConstructionResult<TSolution, TPheromoneKey>( // Package this path's result using AntColonyConstructionResult<TSolution, TPheromoneKey>.
             solution, // Pass the solution representation to AntColonyConstructionResult<TSolution, TPheromoneKey>.
             path,
             steps,
             transitionEvaluations);
-    }
+    } // End Construct after resolving its result or failure path.
 } // End the scope of the members that make up AntSystemConstructionEngine.

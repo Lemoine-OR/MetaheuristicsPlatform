@@ -28,7 +28,7 @@ internal sealed class DeFitnessIndexComparer :
     public int Compare(
         int left,
         int right)
-    {
+    { // Prepare the local state needed to produce the result of Compare.
         if (left == right)
         {
             return 0;
@@ -55,5 +55,5 @@ internal sealed class DeFitnessIndexComparer :
         } // Keep the improvement update within the successful comparison branch.
 
         return left.CompareTo(right);
-    }
+    } // End Compare after resolving its result or failure path.
 } // End the scope of the members that make up DeFitnessIndexComparer.

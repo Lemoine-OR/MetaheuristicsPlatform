@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.TS;
+namespace MetaheuristicsPlatform.Algorithms.TS; // Keep tabu search policies and trajectory implementations in the same family.
 
 /// <summary>
 /// Hash-based memory of previously visited configuration signatures.
@@ -35,14 +35,14 @@ public sealed class ConfigurationRepetitionMemory
     public TabuSearchRepetitionObservation Observe( // Records the iteration of a configuration signature and compares it with its previous occurrence.
         ulong signature, // The identity of the observed configuration.
         long iteration) // Search iteration at which this operation is invoked.
-    {
+    { // Prepare the local state needed to produce the result of Observe.
         if (iteration < 0) // Handle a negative value for the current iteration index.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(iteration));
         } // Continue into the operation only when the guard permits it.
 
         if (_entries.TryGetValue(signature, out Entry previous))
-        {
+        { // Use the lookup result only on the path that found a stored value.
             long cycleLength = iteration - previous.LastIteration;
             if (cycleLength <= 0)
             { // Stop at the input or state boundary when the preceding guard fails.
@@ -53,21 +53,21 @@ public sealed class ConfigurationRepetitionMemory
             long visits = checked(previous.VisitCount + 1);
             _entries[signature] = new Entry(iteration, visits);
 
-            return new TabuSearchRepetitionObservation(
+            return new TabuSearchRepetitionObservation( // Package this path's result using TabuSearchRepetitionObservation.
                 isRepetition: true,
-                previousIteration: previous.LastIteration,
+                previousIteration: previous.LastIteration, // Supply the iteration value explicitly at this interface boundary.
                 cycleLength,
                 visitCount: visits);
-        }
+        } // Finish handling the existing entry before leaving the lookup branch.
 
         _entries.Add(signature, new Entry(iteration, 1));
 
-        return new TabuSearchRepetitionObservation(
+        return new TabuSearchRepetitionObservation( // Package this path's result using TabuSearchRepetitionObservation.
             isRepetition: false,
-            previousIteration: -1,
+            previousIteration: -1, // Supply the iteration value explicitly at this interface boundary.
             cycleLength: 0,
             visitCount: 1);
-    }
+    } // End Observe after resolving its result or failure path.
 
     /// <summary>Discards the stored observations and resets the memory.</summary>
     public void Clear() => _entries.Clear(); // Discards the stored observations and resets the memory.

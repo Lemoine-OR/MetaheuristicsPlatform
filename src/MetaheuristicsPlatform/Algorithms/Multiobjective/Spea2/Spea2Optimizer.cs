@@ -14,7 +14,7 @@ public sealed class Spea2Optimizer :
 { // Keep the implementation and owned state for Spea2Optimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
-        new()
+        new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.Spea2,
             Name = "Strength Pareto Evolutionary Algorithm 2",
@@ -65,7 +65,7 @@ public sealed class Spea2Optimizer :
 
         for (int generation = 0; // Index this pass using the configured generation limit as its boundary.
              generation < parameters.MaximumGenerations;
-             generation++)
+             generation++) // Advance the current generation index after accounting for the current item.
         { // Process the current item selected by the generation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
@@ -77,17 +77,17 @@ public sealed class Spea2Optimizer :
 
             AssignFitness(
                 union,
-                problem.ObjectiveSenses);
+                problem.ObjectiveSenses); // Compare each objective in the direction specified by the problem.
 
             archive = // Update the donor or solution archive for the current search step.
                 EnvironmentalSelection(
                     union,
-                    parameters.ArchiveSize,
-                    problem.ObjectiveSenses);
+                    parameters.ArchiveSize, // Use the configured archive size for this operation.
+                    problem.ObjectiveSenses); // Compare each objective in the direction specified by the problem.
 
             AssignFitness(
                 archive, // Supply the donor or solution archive to the evaluation operation.
-                problem.ObjectiveSenses);
+                problem.ObjectiveSenses); // Compare each objective in the direction specified by the problem.
 
             List<MoCandidate> offspring =
                 new(parameters.PopulationSize);
@@ -113,15 +113,15 @@ public sealed class Spea2Optimizer :
                         second.Position,
                         problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
                         random, // Pass the caller's random stream to SbxChild.
-                        parameters.CrossoverProbability,
-                        parameters.DistributionIndex);
+                        parameters.CrossoverProbability, // Use the configured crossover probability for this operation.
+                        parameters.DistributionIndex); // Use the configured distribution index for this operation.
 
                 MultiobjectiveToolkit.PolynomialMutate(
                     child,
                     problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
                     random, // Pass the caller's random stream to PolynomialMutate.
                     mutationProbability,
-                    parameters.DistributionIndex);
+                    parameters.DistributionIndex); // Use the configured distribution index for this operation.
 
                 problem.SearchSpace.Clamp(child);
 
@@ -135,7 +135,7 @@ public sealed class Spea2Optimizer :
             population = offspring; // Update the parent population for the current search step.
         } // Finish the current indexed update before advancing generation.
 
-        return new MultiobjectiveOptimizationResult(
+        return new MultiobjectiveOptimizationResult( // Package this path's result using MultiobjectiveOptimizationResult.
             MultiobjectiveToolkit.ResultFront(
                 archive, // Pass the donor or solution archive to ResultFront.
                 problem.ObjectiveSenses),
@@ -147,7 +147,7 @@ public sealed class Spea2Optimizer :
     private static void AssignFitness(
         IReadOnlyList<MoCandidate> candidates,
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
-    {
+    { // Limit intermediate state for AssignFitness to the current operation.
         int n = candidates.Count;
         int[] strength = new int[n];
 
@@ -221,13 +221,13 @@ public sealed class Spea2Optimizer :
             candidates[i].Fitness =
                 raw + density;
         } // Finish the current indexed update before advancing i.
-    }
+    } // Return control to the caller after AssignFitness completes.
 
     private static List<MoCandidate> EnvironmentalSelection(
         IReadOnlyList<MoCandidate> union,
         int archiveSize,
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
-    {
+    { // Prepare the local state needed to produce the result of EnvironmentalSelection.
         List<MoCandidate> selected =
             union
                 .Where(candidate => candidate.Fitness < 1.0)
@@ -241,7 +241,7 @@ public sealed class Spea2Optimizer :
                 senses); // Pass the directions for the objective coordinates to TruncateByNearestNeighbor.
 
         if (selected.Count < archiveSize)
-        {
+        { // Apply the case selected by the size of the inputs or current state.
             IEnumerable<MoCandidate> remaining =
                 union
                     .Where(candidate => candidate.Fitness >= 1.0)
@@ -256,8 +256,8 @@ public sealed class Spea2Optimizer :
                     MultiobjectiveToolkit.Clone(
                         candidate)); // Pass the candidate solution to Clone.
             } // Finish the current candidate before advancing the sequence.
-        }
+        } // Finish processing the size-dependent case.
 
         return selected;
-    }
+    } // End EnvironmentalSelection after resolving its result or failure path.
 } // End the scope of the members that make up Spea2Optimizer.

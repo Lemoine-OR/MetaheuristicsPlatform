@@ -45,7 +45,7 @@ public sealed class ConvergenceTraceCallback<TSolution> : IOptimizationCallback<
 
     /// <inheritdoc />
     public void OnEvent(in OptimizationEvent<TSolution> optimizationEvent)
-    {
+    { // Limit intermediate state for OnEvent to the current operation.
         if (!optimizationEvent.State.HasBestSolution)
         {
             return;
@@ -54,9 +54,9 @@ public sealed class ConvergenceTraceCallback<TSolution> : IOptimizationCallback<
         lock (_gate)
         { // Keep the critical section under the acquired lock.
             if (_maxPoints.HasValue && _points.Count >= _maxPoints.Value)
-            {
+            { // Apply the case selected by the size of the inputs or current state.
                 return;
-            }
+            } // Finish processing the size-dependent case.
 
             _points.Add(new ConvergencePoint(
                 optimizationEvent.Kind,
@@ -66,5 +66,5 @@ public sealed class ConvergenceTraceCallback<TSolution> : IOptimizationCallback<
                 optimizationEvent.State.BestFitness, // Pass the best recorded fitness to ConvergencePoint.
                 optimizationEvent.CurrentFitness));
         } // Release exclusive access after the protected work.
-    }
+    } // Return control to the caller after OnEvent completes.
 } // End the scope of the members that make up ConvergenceTraceCallback.

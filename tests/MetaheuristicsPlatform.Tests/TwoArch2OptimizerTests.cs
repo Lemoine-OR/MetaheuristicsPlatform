@@ -47,7 +47,7 @@ public sealed class TwoArch2OptimizerTests // Group the scenarios that exercise 
     { // Assemble the fixture supplied by CreateProblem.
         return new ContinuousMultiobjectiveOptimizationProblem( // Combine the bounded representation, objective directions, and evaluator in one fixture.
             BoundedContinuousSearchSpace.Uniform(4, 0.0, 1.0), // Use four decision coordinates in the unit interval.
-            new[]
+            new[] // Build the sequence from the typed elements supplied below.
             { // List the values in the order expected by the receiving operation.
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
                 OptimizationSense.Minimize // Treat lower objective values as preferable.

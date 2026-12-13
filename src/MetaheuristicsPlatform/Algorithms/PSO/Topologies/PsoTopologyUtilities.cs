@@ -8,12 +8,12 @@ internal static class PsoTopologyUtilities
     internal static void AddOptionalSelfLoops(
         UndirectedGraphBuilder builder,
         bool includeSelf)
-    {
+    { // Limit intermediate state for AddOptionalSelfLoops to the current operation.
         if (includeSelf)
         {
             builder.AddSelfLoops();
         }
-    }
+    } // Return control to the caller after AddOptionalSelfLoops completes.
 
     internal static void ValidateSwarm(
         PsoTopologyContext context,

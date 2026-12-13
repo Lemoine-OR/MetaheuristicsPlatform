@@ -2,7 +2,7 @@ namespace MetaheuristicsPlatform.Algorithms.ArtificialBeeColony;
 
 /// <summary>Canonical ABC lifecycle phase.</summary>
 public enum ArtificialBeeColonyPhase // Canonical ABC lifecycle phase.
-{
+{ // Group the supported values of ArtificialBeeColonyPhase.
     /// <summary>Initializes the search state before the main search loop.</summary>
     Initialization = 0, // Initializes the search state before the main search loop.
     /// <summary>Explores neighbors of the food sources assigned to employed bees.</summary>
@@ -13,7 +13,7 @@ public enum ArtificialBeeColonyPhase // Canonical ABC lifecycle phase.
     Scout = 3, // Replaces abandoned food sources during the scout phase.
     /// <summary>Reports the state after the colony cycle finishes.</summary>
     CompletedCycle = 4 // Reports the state after the colony cycle finishes.
-}
+} // Close the set of named values used by this enumeration.
 
 /// <summary>Observable state of the Artificial Bee Colony optimizer.</summary>
 public sealed record ArtificialBeeColonyState(

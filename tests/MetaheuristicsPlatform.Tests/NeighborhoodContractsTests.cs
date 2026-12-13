@@ -1,4 +1,4 @@
-using MetaheuristicsPlatform.Neighborhoods;
+using MetaheuristicsPlatform.Neighborhoods; // Use the shared neighborhood definition and candidate enumeration contracts.
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
@@ -55,7 +55,7 @@ public sealed class NeighborhoodContractsTests // Group the scenarios that exerc
 
         public bool MoveNext(
             out int move)
-        {
+        { // Prepare the local state needed to produce the result of MoveNext.
             switch (_position++)
             { // Dispatch the work using the requested mode or representation.
                 case 0:
@@ -70,6 +70,6 @@ public sealed class NeighborhoodContractsTests // Group the scenarios that exerc
                     move = default;
                     return false;
             } // Rejoin the common path after the selected case finishes.
-        }
+        } // End MoveNext after resolving its result or failure path.
     } // End the fixture scope for IntegerMoveEnumerator.
 } // End the fixture scope for NeighborhoodContractsTests.

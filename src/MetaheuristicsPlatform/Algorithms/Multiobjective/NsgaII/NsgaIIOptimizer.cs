@@ -13,7 +13,7 @@ public sealed class NsgaIIOptimizer :
 { // Keep the implementation and owned state for NsgaIIOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
-        new()
+        new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.NsgaII,
             Name = "NSGA-II",
@@ -24,7 +24,7 @@ public sealed class NsgaIIOptimizer :
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References = // Associate the descriptor with its existing scientific reference records.
-                new[]
+                new[] // Build the sequence from the typed elements supplied below.
                 { // List the values in the order expected by the receiving operation.
                     NsgaIIReferences.DebPratapAgarwalMeyarivan2002
                 } // Keep the array entries together as one ordered input.
@@ -62,7 +62,7 @@ public sealed class NsgaIIOptimizer :
 
         MultiobjectiveToolkit.SortFronts(
             population, // Pass the parent population to SortFronts.
-            problem.ObjectiveSenses);
+            problem.ObjectiveSenses); // Compare each objective in the direction specified by the problem.
 
         double mutationProbability =
             parameters.MutationProbability < 0.0
@@ -71,7 +71,7 @@ public sealed class NsgaIIOptimizer :
 
         for (int generation = 0; // Index this pass using the configured generation limit as its boundary.
              generation < parameters.MaximumGenerations;
-             generation++)
+             generation++) // Advance the current generation index after accounting for the current item.
         { // Process the current item selected by the generation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
@@ -97,15 +97,15 @@ public sealed class NsgaIIOptimizer :
                         secondParent.Position,
                         problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
                         random, // Pass the caller's random stream to SbxChild.
-                        parameters.CrossoverProbability,
-                        parameters.CrossoverDistributionIndex);
+                        parameters.CrossoverProbability, // Use the configured crossover probability for this operation.
+                        parameters.CrossoverDistributionIndex); // Use the configured crossover distribution index for this operation.
 
                 MultiobjectiveToolkit.PolynomialMutate(
                     child,
                     problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
                     random, // Pass the caller's random stream to PolynomialMutate.
                     mutationProbability,
-                    parameters.MutationDistributionIndex);
+                    parameters.MutationDistributionIndex); // Use the configured mutation distribution index for this operation.
 
                 problem.SearchSpace.Clamp(child);
 
@@ -128,10 +128,10 @@ public sealed class NsgaIIOptimizer :
                 MultiobjectiveToolkit.NsgaEnvironmentalSelection(
                     combined,
                     parameters.PopulationSize, // Use the configured population size when determining the next selection.
-                    problem.ObjectiveSenses);
+                    problem.ObjectiveSenses); // Compare each objective in the direction specified by the problem.
         } // Finish the current indexed update before advancing generation.
 
-        return new MultiobjectiveOptimizationResult(
+        return new MultiobjectiveOptimizationResult( // Package this path's result using MultiobjectiveOptimizationResult.
             MultiobjectiveToolkit.ResultFront(
                 population, // Pass the parent population to ResultFront.
                 problem.ObjectiveSenses),

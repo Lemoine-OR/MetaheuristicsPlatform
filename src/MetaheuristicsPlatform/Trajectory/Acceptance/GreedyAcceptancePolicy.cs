@@ -26,7 +26,7 @@ public sealed class GreedyAcceptancePolicy :
     public bool ShouldAccept( // Decides whether to retain the proposed transition.
         in TrajectoryAcceptanceContext context, // Current, candidate, and best objectives together with the trajectory decision context.
         IRandomSource random) // Run-owned random source available for stochastic acceptance.
-    {
+    { // Prepare the local state needed to produce the result of ShouldAccept.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         return context.Quality switch
@@ -43,5 +43,5 @@ public sealed class GreedyAcceptancePolicy :
             _ => // Use this fallback for modes that have no more specific branch.
                 throw new ArgumentOutOfRangeException()
         };
-    }
+    } // End ShouldAccept after resolving its result or failure path.
 } // End the scope of the members that make up GreedyAcceptancePolicy.

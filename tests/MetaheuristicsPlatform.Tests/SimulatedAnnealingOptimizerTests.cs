@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Algorithms.SA; // Bring the algorithm family under evaluation into scope.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
-using MetaheuristicsPlatform.Neighborhoods;
+using MetaheuristicsPlatform.Neighborhoods; // Use the shared neighborhood definition and candidate enumeration contracts.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 using MetaheuristicsPlatform.Trajectory.Moves; // Use the platform contracts for proposing, evaluating, and applying moves.
@@ -167,7 +167,7 @@ public sealed class SimulatedAnnealingOptimizerTests // Group the scenarios that
                     ? new AddMove(-1)
                     : new AddMove(+1);
 
-            return true;
+            return true; // Report that the attempted operation succeeded.
         } // Return the outcome after resolving the method's success and failure paths.
     } // End the fixture scope for TowardZeroNeighborhood.
 
@@ -196,11 +196,11 @@ public sealed class SimulatedAnnealingOptimizerTests // Group the scenarios that
             ref IntSolution solution,
             in AddMove move,
             in int undo)
-        {
+        { // Limit intermediate state for Undo to the current operation.
             solution = // Update the solution representation for the current search step.
                 new IntSolution(
                     undo);
-        }
+        } // Return control to the caller after Undo completes.
     } // End the fixture scope for AddMoveOperator.
 
     private sealed class QuadraticDeltaEvaluator :
@@ -222,7 +222,7 @@ public sealed class SimulatedAnnealingOptimizerTests // Group the scenarios that
                 (double)value *
                 value;
 
-            return true;
+            return true; // Report that the attempted operation succeeded.
         } // Return the outcome after resolving the method's success and failure paths.
     } // End the fixture scope for QuadraticDeltaEvaluator.
 } // End the fixture scope for SimulatedAnnealingOptimizerTests.

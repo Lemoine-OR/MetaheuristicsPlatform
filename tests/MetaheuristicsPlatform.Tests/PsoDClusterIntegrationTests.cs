@@ -22,7 +22,7 @@ public sealed class PsoDClusterIntegrationTests // Group the scenarios that exer
                     5.0), // Apply the same upper endpoint to every decision coordinate.
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
                 static position =>
-                {
+                { // Keep the callback's work scoped to the current invocation.
                     double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
                     for (int i = 0;

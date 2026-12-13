@@ -29,7 +29,7 @@ public sealed class EvaluationPipelineMetrics :
     /// <param name="measurement">Measurements captured for one evaluation.</param>
     public void RecordEvaluation( // Records measurements associated with a completed evaluation.
         in EvaluationPipelineMeasurement measurement) // Measurements captured for one evaluation.
-    {
+    { // Limit intermediate state for RecordEvaluation to the current operation.
         Interlocked.Increment(
             ref _evaluationCount);
 
@@ -81,7 +81,7 @@ public sealed class EvaluationPipelineMetrics :
 
         Interlocked.Increment(
             ref _totalLatencyBuckets[bucket]);
-    }
+    } // Return control to the caller after RecordEvaluation completes.
 
     /// <summary>Records a request that reused an evaluation cache entry.</summary>
     public void RecordCacheHit() => // Records a request that reused an evaluation cache entry.
@@ -139,7 +139,7 @@ public sealed class EvaluationPipelineMetrics :
                     ref _totalLatencyBuckets[i]);
         } // Finish the current indexed update before advancing i.
 
-        return new EvaluationLatencyHistogramSnapshot(
+        return new EvaluationLatencyHistogramSnapshot( // Package this path's result using EvaluationLatencyHistogramSnapshot.
             copy);
     } // End the lookup after resolving the requested value or its failure path.
 

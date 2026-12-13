@@ -49,10 +49,10 @@ public static class EvaluationPipelineBatchExecutor
             pipeline.EvaluationCharacteristics,
             executionOptions, // Pass the configured execution controls to ForCandidates.
             (start, end) =>
-            {
+            { // Keep the callback's work scoped to the current invocation.
                 for (int candidateIndex = start;
                      candidateIndex < end;
-                     candidateIndex++)
+                     candidateIndex++) // Advance the candidate index before processing the next candidate.
                 { // Process the current item selected by the candidateIndex index.
                     ref TCandidate candidate =
                         ref candidates[candidateIndex];

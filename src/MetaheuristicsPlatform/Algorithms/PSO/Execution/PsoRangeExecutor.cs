@@ -19,7 +19,7 @@ public static class PsoRangeExecutor
         PsoExecutionOptions options, // The execution options that govern range dispatch.
         PsoParticleRangeAction action, // The operation to invoke for each index in the range.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
-    {
+    { // Limit intermediate state for ForParticles to the current operation.
         if (particleCount <= 0) // Handle the case where the number of particles in the swarm has no positive value.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
@@ -38,14 +38,14 @@ public static class PsoRangeExecutor
         if (!options.ShouldParallelize(
                 particleCount, // Pass the number of particles in the swarm to ShouldParallelize.
                 dimension)) // Pass the number of decision coordinates to ShouldParallelize.
-        {
+        { // Apply the case selected by the size of the inputs or current state.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
             action(0, particleCount);
             return;
-        }
+        } // Finish processing the size-dependent case.
 
         ForParticlesParallel(particleCount, options, action, cancellationToken);
-    }
+    } // Return control to the caller after ForParticles completes.
 
     // Create the range closure only after the caller has selected parallel execution.
     private static void ForParticlesParallel(
@@ -53,7 +53,7 @@ public static class PsoRangeExecutor
         PsoExecutionOptions options,
         PsoParticleRangeAction action,
         CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
-    {
+    { // Limit intermediate state for ForParticlesParallel to the current operation.
         int maxWorkers =
             options.MaxDegreeOfParallelism > 0
                 ? Math.Min(
@@ -63,7 +63,7 @@ public static class PsoRangeExecutor
                     Environment.ProcessorCount,
                     particleCount); // Pass the number of particles in the swarm to Min.
 
-        int requestedRangeCount =
+        int requestedRangeCount = // Track the requested range count separately from the candidate data.
             Math.Min( // Choose the smaller operand, preserving the upper bound encoded by the comparison.
                 particleCount, // Pass the number of particles in the swarm to Min.
                 checked(
@@ -77,7 +77,7 @@ public static class PsoRangeExecutor
                     requestedRangeCount - 1) /
                 requestedRangeCount);
 
-        int actualRangeCount =
+        int actualRangeCount = // Track the actual range count separately from the candidate data.
             (particleCount +
                 rangeSize - 1) /
             rangeSize;
@@ -97,7 +97,7 @@ public static class PsoRangeExecutor
             actualRangeCount,
             parallelOptions,
             rangeIndex =>
-            {
+            { // Keep the callback's work scoped to the current invocation.
                 int start =
                     rangeIndex *
                     rangeSize;
@@ -109,7 +109,7 @@ public static class PsoRangeExecutor
 
                 action(start, end);
             });
-    }
+    } // Return control to the caller after ForParticlesParallel completes.
 
     /// <summary>
     /// Tight sequential range helper used by kernels and benchmarks.
@@ -119,12 +119,12 @@ public static class PsoRangeExecutor
         int startInclusive,
         int endExclusive,
         Action<int> particleAction)
-    {
+    { // Limit intermediate state for Sequential to the current operation.
         for (int particle = startInclusive; // Process the particle at the current swarm index.
              particle < endExclusive;
-             particle++)
+             particle++) // Advance the index of the particle being processed after accounting for the current item.
         { // Process the current item selected by the particle index.
             particleAction(particle);
         } // Finish the current indexed update before advancing particle.
-    }
+    } // Return control to the caller after Sequential completes.
 } // End the scope of the members that make up PsoRangeExecutor.

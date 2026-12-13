@@ -78,7 +78,7 @@ public static class ReferenceGradeStabilityGate // Runs consistency checks over 
             "scientific-reference-integrity"
         };
 
-        return new ReferenceGradeGateReport(
+        return new ReferenceGradeGateReport( // Package this path's result using ReferenceGradeGateReport.
             true,
             checks,
             provenance,

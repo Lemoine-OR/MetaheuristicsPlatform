@@ -30,7 +30,7 @@ public class JadeBenchmarks // Keep the benchmark operation with the reusable in
                     5.12), // Apply the same upper endpoint to every decision coordinate.
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
                 static position =>
-                {
+                { // Keep the callback's work scoped to the current invocation.
                     double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
                     for (int i = 0;
@@ -60,7 +60,7 @@ public class JadeBenchmarks // Keep the benchmark operation with the reusable in
         Run(useArchive: true);
 
     private double Run(bool useArchive)
-    {
+    { // Prepare the local state needed to produce the result of Run.
         OptimizationResult<double[]> result =
             new JadeOptimizer()
                 .Optimize( // Measure or verify the production search with the configured fixture.
@@ -80,5 +80,5 @@ public class JadeBenchmarks // Keep the benchmark operation with the reusable in
                     });
 
         return result.BestFitness; // Return the best recorded fitness to the caller.
-    }
+    } // End Run after resolving its result or failure path.
 } // End the fixture scope for JadeBenchmarks.

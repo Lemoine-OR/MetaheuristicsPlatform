@@ -13,7 +13,7 @@ internal static class CmaEsSymmetricEigenSolver
         double minimumEigenvalue,
         Span<double> eigenvectors,
         Span<double> axisScales)
-    {
+    { // Prepare the local state needed to produce the result of Decompose.
         if (dimension <= 0) // Reject a representation with no usable decision coordinates.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(dimension));
@@ -74,7 +74,7 @@ internal static class CmaEsSymmetricEigenSolver
                     double aqq = a[qq];
 
                     double scale =
-                        Math.Sqrt(
+                        Math.Sqrt( // Take the square root of the expression assembled below.
                             Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                                 minimumEigenvalue,
                                 Math.Abs(app * aqq)));
@@ -203,13 +203,13 @@ internal static class CmaEsSymmetricEigenSolver
         return
             maxEigenvalue /
             minEigenvalue;
-    }
+    } // End Decompose after resolving its result or failure path.
 
     public static void ReconstructPositiveDefinite(
         ReadOnlySpan<double> eigenvectors,
         ReadOnlySpan<double> axisScales,
         Span<double> matrix)
-    {
+    { // Limit intermediate state for ReconstructPositiveDefinite to the current operation.
         int dimension =
             axisScales.Length;
 
@@ -265,14 +265,14 @@ internal static class CmaEsSymmetricEigenSolver
                 } // Finish the current indexed update before advancing other.
             } // Finish the current indexed update before advancing row.
         } // Finish the current indexed update before advancing column.
-    }
+    } // Return control to the caller after ReconstructPositiveDefinite completes.
 
     public static void Transform(
         ReadOnlySpan<double> eigenvectors,
         ReadOnlySpan<double> axisScales,
         ReadOnlySpan<double> standardNormal,
         Span<double> destination)
-    {
+    { // Limit intermediate state for Transform to the current operation.
         int dimension =
             axisScales.Length;
 
@@ -305,7 +305,7 @@ internal static class CmaEsSymmetricEigenSolver
                     scaled;
             } // Finish the current indexed update before advancing row.
         } // Finish the current indexed update before advancing column.
-    }
+    } // Return control to the caller after Transform completes.
 
     public static void ApplyInverseSquareRoot(
         ReadOnlySpan<double> eigenvectors,

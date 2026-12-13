@@ -13,7 +13,7 @@ public sealed class FuzzyClusteringNichingGaOptimizer :
 { // Keep the implementation and owned state for FuzzyClusteringNichingGaOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
-        new()
+        new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.FuzzyClusteringNichingGa,
             Name = "Fuzzy-Clustering Niching Genetic Algorithm",
@@ -24,7 +24,7 @@ public sealed class FuzzyClusteringNichingGaOptimizer :
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References = // Associate the descriptor with its existing scientific reference records.
-                new[]
+                new[] // Build the sequence from the typed elements supplied below.
                 { // List the values in the order expected by the receiving operation.
                     FuzzyClusteringNichingGaOptimizerReferences.Primary
                 } // Keep the array entries together as one ordered input.
@@ -67,7 +67,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
 
     for (int generation = 0; // Index this pass using the configured generation limit as its boundary.
          generation < parameters.MaximumGenerations;
-         generation++)
+         generation++) // Advance the current generation index after accounting for the current item.
     { // Process the current item selected by the generation index.
         cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
@@ -92,15 +92,15 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                     second.Position,
                     problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
                     random, // Pass the caller's random stream to SbxChild.
-                    parameters.CrossoverProbability,
-                    parameters.DistributionIndex);
+                    parameters.CrossoverProbability, // Use the configured crossover probability for this operation.
+                    parameters.DistributionIndex); // Use the configured distribution index for this operation.
 
             MultimodalToolkit.PolynomialMutate(
                 child,
                 problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
                 random, // Pass the caller's random stream to PolynomialMutate.
                 mutationProbability,
-                parameters.DistributionIndex);
+                parameters.DistributionIndex); // Use the configured distribution index for this operation.
 
             offspring.Add(
                 MultimodalToolkit.Evaluate(
@@ -119,12 +119,12 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
             SelectByFuzzyClusters(union, parameters.PopulationSize, parameters.ClusterCount, parameters.Fuzziness, problem.Sense);
     } // Finish the current indexed update before advancing generation.
 
-    return new MultimodalOptimizationResult(
+    return new MultimodalOptimizationResult( // Package this path's result using MultimodalOptimizationResult.
         MultimodalToolkit.ExtractDistinctOptima(
             population, // Pass the parent population to ExtractDistinctOptima.
             problem.Sense, // Carry the problem's minimize or maximize direction into this operation.
-            parameters.NicheRadius,
-            parameters.MaximumOptima),
+            parameters.NicheRadius, // Use the configured niche radius for this operation.
+            parameters.MaximumOptima), // Use the configured maximum optima for this operation.
         evaluations, // Pass the objective-evaluation count to MultimodalOptimizationResult.
         parameters.MaximumGenerations, // Pass the configured generation limit to MultimodalOptimizationResult.
         seed); // Pass the seed controlling the stochastic sequence to MultimodalOptimizationResult.
@@ -189,7 +189,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         IReadOnlyList<MultimodalCandidate> population,
         int clusterCount,
         double fuzziness)
-    {
+    { // Prepare the local state needed to produce the result of FuzzyClusterAssignment.
         double[][] centers =
             population
                 .Take(clusterCount)
@@ -228,7 +228,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                             1e-12);
 
                     memberships[c] =
-                        Math.Pow(
+                        Math.Pow( // Apply the specified exponent to the supplied base.
                             1.0 / distance,
                             2.0 / (fuzziness - 1.0));
 
@@ -236,7 +236,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                 } // Finish the current indexed update before advancing c.
 
                 int best = 0; // Initialize the best solution retained so far before accumulating contributions.
-                double bestMembership = -1.0;
+                double bestMembership = -1.0; // Keep the best membership available while comparing subsequent candidates.
 
                 for (int c = 0; c < clusterCount; c++)
                 { // Process the current item selected by the c index.
@@ -278,6 +278,6 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         } // Finish the current indexed update before advancing iteration.
 
         return assignment;
-    }
+    } // End FuzzyClusterAssignment after resolving its result or failure path.
 
 } // End the scope of the members that make up FuzzyClusteringNichingGaOptimizer.

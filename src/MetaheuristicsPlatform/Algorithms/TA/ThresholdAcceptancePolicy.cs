@@ -31,7 +31,7 @@ public sealed class ThresholdAcceptancePolicy :
     /// <summary>Updates the active non-negative threshold.</summary>
     public void SetThreshold( // Updates the active non-negative threshold.
         double threshold)
-    {
+    { // Limit intermediate state for SetThreshold to the current operation.
         if (!double.IsFinite(threshold) ||
             threshold < 0.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
@@ -41,14 +41,14 @@ public sealed class ThresholdAcceptancePolicy :
 
         Threshold =
             threshold;
-    }
+    } // Return control to the caller after SetThreshold completes.
 
     /// <inheritdoc />
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool ShouldAccept(
         in TrajectoryAcceptanceContext context,
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-    {
+    { // Prepare the local state needed to produce the result of ShouldAccept.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         if (context.Quality !=
@@ -66,5 +66,5 @@ public sealed class ThresholdAcceptancePolicy :
         return
             degradation <=
             Threshold;
-    }
+    } // End ShouldAccept after resolving its result or failure path.
 } // End the scope of the members that make up ThresholdAcceptancePolicy.

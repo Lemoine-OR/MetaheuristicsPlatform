@@ -37,7 +37,7 @@ public sealed class CanonicalGraspConstructionProcedure<
         double alpha,
         int maximumConstructionSteps,
         CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
-    {
+    { // Prepare the local state needed to produce the result of Construct.
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
@@ -129,7 +129,7 @@ public sealed class CanonicalGraspConstructionProcedure<
 
             bool selected = false;
             TCandidate selectedCandidate = default!;
-            int restrictedCandidateCount = 0;
+            int restrictedCandidateCount = 0; // Track the restricted candidate count separately from the candidate data.
 
             while (selectionEnumerator.MoveNext(out TCandidate candidate))
             { // Perform one pass while the loop condition still permits progress.
@@ -157,13 +157,13 @@ public sealed class CanonicalGraspConstructionProcedure<
                     continue;
                 }
 
-                restrictedCandidateCount++;
+                restrictedCandidateCount++; // Advance the restricted candidate count before processing the next candidate.
 
                 if (random.NextInt32(restrictedCandidateCount) == 0)
-                {
+                { // Apply the case selected by the size of the inputs or current state.
                     selected = true;
                     selectedCandidate = candidate;
-                }
+                } // Finish processing the size-dependent case.
             } // Return to the condition before attempting another pass.
 
             if (!selected)
@@ -180,11 +180,11 @@ public sealed class CanonicalGraspConstructionProcedure<
             constructionSteps++;
         } // Return to the condition before attempting another pass.
 
-        return new GraspConstructionResult<TSolution>(
+        return new GraspConstructionResult<TSolution>( // Package this path's result using GraspConstructionResult<TSolution>.
             solution, // Pass the solution representation to GraspConstructionResult<TSolution>.
             constructionSteps,
             scoreEvaluations);
-    }
+    } // End Construct after resolving its result or failure path.
 
     private static bool IsBetter(
         double left,

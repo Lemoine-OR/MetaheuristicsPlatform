@@ -17,7 +17,7 @@ public sealed class PsoRangeExecutorTests // Group the scenarios that exercise t
                 Mode = PsoExecutionMode.Sequential // Select the behavior branch that this fixture is intended to exercise.
             }, // Keep the completed fixture settings together as one input.
             (start, end) =>
-            {
+            { // Keep the callback's work scoped to the current invocation.
                 for (int i = start; i < end; i++)
                 { // Process the current item selected by the i index.
                     visits[i]++;
@@ -44,7 +44,7 @@ public sealed class PsoRangeExecutorTests // Group the scenarios that exercise t
                 MaxDegreeOfParallelism = 4
             }, // Keep the completed fixture settings together as one input.
             (start, end) =>
-            {
+            { // Keep the callback's work scoped to the current invocation.
                 for (int i = start; i < end; i++)
                 { // Process the current item selected by the i index.
                     Interlocked.Increment(

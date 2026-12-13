@@ -13,7 +13,7 @@ public sealed class LateAcceptanceCrossDomainHyperHeuristicOptimizer :
 { // Keep the implementation and owned state for LateAcceptanceCrossDomainHyperHeuristicOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
-        new()
+        new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.LateAcceptanceCrossDomainHyperHeuristic,
             Name = "Late-Acceptance Cross-Domain Selection Hyper-Heuristic",
@@ -21,10 +21,10 @@ public sealed class LateAcceptanceCrossDomainHyperHeuristicOptimizer :
             SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
             Families = // Group the implementation under the scientific families listed below.
                 MetaheuristicFamily.Other |
-                MetaheuristicFamily.Hybrid,
+                MetaheuristicFamily.Hybrid, // Include hybrid search in the descriptor's family classification.
             Mechanisms = // Record the operational mechanisms exposed in the descriptor.
-                MetaheuristicMechanism.MemoryBased |
-                MetaheuristicMechanism.Adaptive |
+                MetaheuristicMechanism.MemoryBased | // Advertise the algorithm's use of retained search history.
+                MetaheuristicMechanism.Adaptive | // Advertise the algorithm's adaptive update mechanism.
                 MetaheuristicMechanism.Hybrid,
             SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
                 SearchSpaceKind.Continuous | // Include this representation in the descriptor's supported-space mask.
@@ -35,7 +35,7 @@ public sealed class LateAcceptanceCrossDomainHyperHeuristicOptimizer :
                 SearchSpaceKind.Mixed, // Include mixed variable representations in the supported-space mask.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References = // Associate the descriptor with its existing scientific reference records.
-                new[]
+                new[] // Build the sequence from the typed elements supplied below.
                 { // List the values in the order expected by the receiving operation.
                     LateAcceptanceCrossDomainHyperHeuristicOptimizerReferences.Primary
                 } // Keep the array entries together as one ordered input.
@@ -53,7 +53,7 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     { // Enter the optimization pipeline for the supplied problem and controls.
-        ArgumentNullException.ThrowIfNull(domain);
+        ArgumentNullException.ThrowIfNull(domain); // Require a domain before obtaining its objective, operators, or representation.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         parameters.Validate(); // Reject inconsistent search settings before using them.
         HyperHeuristicToolkit.ValidateDomain(domain);
@@ -64,7 +64,7 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
         int evaluations = 0; // Start local evaluation accounting before this operation makes any objective calls.
         HyperHeuristicCandidate current = // Compute the incumbent solution once for the operations that follow.
             HyperHeuristicToolkit.Initialize(domain, random, ref evaluations); // Compute the incumbent solution using the operation and inputs below.
-        HyperHeuristicCandidate best =
+        HyperHeuristicCandidate best = // Keep the best available while comparing subsequent candidates.
             new(current.Solution.Clone(), current.Objective);
         List<string> trace = new(parameters.MaximumIterations);
         int count = domain.Heuristics.Count;
@@ -109,11 +109,11 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
     } // End the run after its result or stopping path has been resolved.
 
     private static bool LateAcceptance(double candidate, double current, double historical)
-    {
+    { // Prepare the local state needed to produce the result of LateAcceptance.
         return candidate <= current || candidate <= historical;
-    }
+    } // End LateAcceptance after resolving its result or failure path.
     private static int ChoiceFunctionSelect(IReadOnlyList<double> scores, IReadOnlyList<int> lastUsed, int iteration, double recency, IRandomSource random)
-    {
+    { // Prepare the local state needed to produce the result of ChoiceFunctionSelect.
         double[] values = new double[scores.Count]; // Allocate storage for the coordinate values before filling its entries.
         for (int i = 0; i < values.Length; i++) // Visit each element of values in index order.
         { // Process the current item selected by the i index.
@@ -121,5 +121,5 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
             values[i] = scores[i] + recency * age; // Write the indexed entry from the coordinate values into its indexed slot.
         } // Finish the current indexed update before advancing i.
         return HyperHeuristicToolkit.BestScoreIndex(values, random);
-    }
+    } // End ChoiceFunctionSelect after resolving its result or failure path.
 } // End the scope of the members that make up LateAcceptanceCrossDomainHyperHeuristicOptimizer.

@@ -47,7 +47,7 @@ public class PsoParallelShapeSensitivityBenchmarks // Keep the benchmark operati
                     5.12), // Apply the same upper endpoint to every decision coordinate.
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
                 static position =>
-                {
+                { // Keep the callback's work scoped to the current invocation.
                     double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
                     for (int i = 0; i < position.Length; i++) // Visit each element of position in index order.
@@ -80,7 +80,7 @@ public class PsoParallelShapeSensitivityBenchmarks // Keep the benchmark operati
         Run(_parallel);
 
     private PsoParameters Create(PsoExecutionMode mode) =>
-        new()
+        new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             SwarmSize = _swarmSize,
             Topology = new FullyConnectedTopology(),

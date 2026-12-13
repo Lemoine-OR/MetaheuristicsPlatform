@@ -289,10 +289,10 @@ public sealed class AdvancedVariableNeighborhoodSearchTests // Group the scenari
             ref int solution, // Permit the fixture operation to update the integer solution in place.
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             MetaheuristicsPlatform.Random.IRandomSource random)
-        {
+        { // Limit intermediate state for Perturb to the current operation.
             Calls++;
             _action(ref solution);
-        }
+        } // Return control to the caller after Perturb completes.
     } // End the fixture scope for CountingPerturbation.
 
     private sealed class ConditionalLocalSearch : ILocalSearchProcedure<int>
@@ -312,10 +312,10 @@ public sealed class AdvancedVariableNeighborhoodSearchTests // Group the scenari
             OptimizationContext<int> context,
             ISolutionCloner<int> solutionCloner,
             CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
-        {
+        { // Prepare the local state needed to produce the result of Improve.
             if (solution != _from)
             {
-                return new LocalSearchProcedureResult(
+                return new LocalSearchProcedureResult( // Return the local-search outcome and its accounting through the common result contract.
                     currentFitness, // Pass the current fitness to LocalSearchProcedureResult.
                     0,
                     localOptimum: true, // Supply the fixture's local-optimum flag to the returned procedure result.
@@ -326,7 +326,7 @@ public sealed class AdvancedVariableNeighborhoodSearchTests // Group the scenari
 
             if (!context.Problem.Sense.IsBetter(candidateFitness, currentFitness))
             { // Enter the replacement path only for a better objective under the configured sense.
-                return new LocalSearchProcedureResult(
+                return new LocalSearchProcedureResult( // Return the local-search outcome and its accounting through the common result contract.
                     currentFitness, // Pass the current fitness to LocalSearchProcedureResult.
                     0,
                     localOptimum: true, // Supply the fixture's local-optimum flag to the returned procedure result.
@@ -335,12 +335,12 @@ public sealed class AdvancedVariableNeighborhoodSearchTests // Group the scenari
 
             solution = _to; // Update the solution representation for the current search step.
 
-            return new LocalSearchProcedureResult(
+            return new LocalSearchProcedureResult( // Return the local-search outcome and its accounting through the common result contract.
                 candidateFitness, // Pass the proposed fitness to LocalSearchProcedureResult.
                 1,
                 localOptimum: true, // Supply the fixture's local-optimum flag to the returned procedure result.
                 StoppingDecision.Continue("LocalOptimum"));
-        }
+        } // End Improve after resolving its result or failure path.
     } // End the fixture scope for ConditionalLocalSearch.
 
     private sealed class IdentityLocalSearch : ILocalSearchProcedure<int>
@@ -352,7 +352,7 @@ public sealed class AdvancedVariableNeighborhoodSearchTests // Group the scenari
             ISolutionCloner<int> solutionCloner,
             CancellationToken cancellationToken) => // Receive the cancellation signal owned by the caller.
             new(
-                currentFitness,
+                currentFitness, // Initialize the constructed value using the current fitness.
                 acceptedMoves: 0,
                 localOptimum: true, // Supply the fixture's local-optimum flag to the returned procedure result.
                 StoppingDecision.Continue("LocalOptimum"));

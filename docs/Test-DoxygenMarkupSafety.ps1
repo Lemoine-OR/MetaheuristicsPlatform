@@ -18,7 +18,7 @@ function Get-DocumentationTextWithoutCodeFences(
         $text,
         '(?ms)```.*?```',
         '')
-}
+} # Return control to the caller after Get-DocumentationTextWithoutCodeFences completes.
 
 function Get-InvalidDoxygenMathEscapes(
     [string]$Text) {
@@ -48,7 +48,7 @@ function Get-InvalidDoxygenMathEscapes(
     }
 
     return @($found)
-}
+} # Return control to the caller after Get-InvalidDoxygenMathEscapes completes.
 
 # Regression self-tests:
 # single command backslashes + a genuine TeX line break are valid.
@@ -72,7 +72,7 @@ $files =
     ) +
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         Get-ChildItem `
-            -LiteralPath (Join-Path $Root "docs\pages") <# Resolve the path from the specified base and child location. #> `
+            -LiteralPath (Join-Path $Root "docs\pages") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
             -Recurse `
             -File `
             -Filter "*.md" |
@@ -108,6 +108,6 @@ foreach ($path in $files) { # Process the current source or artifact path before
     } # Complete the actions selected by the number of matches.
 } # Complete the work for the current source or artifact path before moving to the next item.
 
-Write-Host <# Emit the validation or build status after its checks complete. #> `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> `
     "Doxygen markup safety passed: command backslashes are canonical and TeX line breaks remain valid." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

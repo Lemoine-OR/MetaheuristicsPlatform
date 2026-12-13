@@ -14,13 +14,13 @@ public sealed class CrowSearchOptimizer :
 { // Keep the implementation and owned state for CrowSearchOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
-        new()
+        new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.CrowSearch,
             Name = "Crow Search Algorithm",
             Acronym = "CSA",
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
-            Families = MetaheuristicFamily.SwarmIntelligence,
+            Families = MetaheuristicFamily.SwarmIntelligence, // Classify the implementation as a swarm intelligence method.
             Mechanisms = MetaheuristicMechanism.Swarm | MetaheuristicMechanism.MemoryBased,
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
@@ -110,7 +110,7 @@ public sealed class CrowSearchOptimizer :
 
                 double awarenessDraw = context.Random.NextDouble();
                 if (awarenessDraw >= parameters.AwarenessProbability)
-                {
+                { // Keep the work that requires this condition separate from its alternative.
                     double r = context.Random.NextDouble();
                     for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
                     { // Process the current item selected by the d index.
@@ -119,12 +119,12 @@ public sealed class CrowSearchOptimizer :
                             r * parameters.FlightLength *
                             (memories[followedCrow][d] - positions[i][d]);
                     } // Finish the current indexed update before advancing d.
-                }
+                } // Finish the selected case before the common continuation.
                 else
                 { // Handle the complementary case after the preceding condition failed.
                     searchSpace.Sample(context.Random, nextPositions[i]);
                     randomRelocations++;
-                }
+                } // Finish the alternative path before continuing.
 
                 searchSpace.Clamp(nextPositions[i]);
                 nextObjectives[i] = context.Evaluate(nextPositions[i], state);
@@ -144,7 +144,7 @@ public sealed class CrowSearchOptimizer :
             (positions, nextPositions) = (nextPositions, positions);
             (objectives, nextObjectives) = (nextObjectives, objectives);
 
-            double bestMemory = BestObjective(memoryObjectives, problem.Sense);
+            double bestMemory = BestObjective(memoryObjectives, problem.Sense); // Keep the best memory available while comparing subsequent candidates.
             state = new CrowSearchState( // Update the current algorithm state for the current search step.
                 iteration, // Capture the current iteration index in the state snapshot.
                 CrowSearchPhase.CompletedIteration,
@@ -155,7 +155,7 @@ public sealed class CrowSearchOptimizer :
             context.CompleteIteration(bestMemory, state);
             StoppingDecision iterationStop = context.EvaluateStopping(state);
             if (iterationStop.ShouldStop)
-                return context.Complete(iterationStop, state);
+                return context.Complete(iterationStop, state); // Finalize optimization through the shared context so its accounting is retained.
         } // Finish the current indexed update before advancing iteration.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
@@ -173,16 +173,16 @@ public sealed class CrowSearchOptimizer :
     } // Finish construction before returning the requested component or value.
 
     private static double BestObjective(ReadOnlySpan<double> values, OptimizationSense sense)
-    {
+    { // Prepare the local state needed to produce the result of BestObjective.
         double best = values[0]; // Read the best solution retained so far from the relevant indexed position.
         for (int i = 1; i < values.Length; i++)
             if (sense.IsBetter(values[i], best)) best = values[i];
         return best; // Return the best solution retained so far to the caller.
-    }
+    } // End BestObjective after resolving its result or failure path.
 
     private static void RequireFinite(double value)
-    {
+    { // Limit intermediate state for RequireFinite to the current operation.
         if (!double.IsFinite(value)) // Guard against NaN or infinite values before subsequent numerical work.
             throw new InvalidOperationException("CSA requires finite objective values.");
-    }
+    } // Return control to the caller after RequireFinite completes.
 } // End the scope of the members that make up CrowSearchOptimizer.

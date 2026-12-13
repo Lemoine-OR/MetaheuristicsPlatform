@@ -115,9 +115,9 @@ public sealed class WattsStrogatzSmallWorldTopology : IPsoTopology
                 } // Finish the current indexed update before advancing candidate.
 
                 if (candidates.Count == 0)
-                {
+                { // Apply the case selected by the size of the inputs or current state.
                     continue;
-                }
+                } // Finish processing the size-dependent case.
 
                 int replacement =
                     candidates[random.NextInt32(candidates.Count)];

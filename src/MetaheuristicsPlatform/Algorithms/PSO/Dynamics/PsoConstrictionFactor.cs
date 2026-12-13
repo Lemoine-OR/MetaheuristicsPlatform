@@ -30,7 +30,7 @@ public static class PsoConstrictionFactor
         } // Keep the validation failure inside the guard condition.
 
         double discriminant =
-            Math.Sqrt(
+            Math.Sqrt( // Take the square root of the expression assembled below.
                 (phi * phi) -
                 (4.0 * phi));
 

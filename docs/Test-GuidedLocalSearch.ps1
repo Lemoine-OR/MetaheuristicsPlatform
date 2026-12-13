@@ -36,7 +36,7 @@ if ($versionText -lt [version]"0.26.0") { # Check the repository version against
     throw "v0.26 GLS validation: expected repository version 0.26.0 or later." # Report that the repository version does not meet the validation requirement.
 } # Continue only for a repository version supported by this check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "src\MetaheuristicsPlatform\Algorithms\Neighborhood\GuidedLocalSearchContracts.cs" @( # Resolve this input relative to the repository before testing its content.
         "IGuidedLocalSearchFeatureEnumerator", # Require this specific source or documentation marker in the checked file.
         "IGuidedLocalSearchFeatureModel", # Require this specific source or documentation marker in the checked file.
@@ -44,7 +44,7 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "GuidedLocalSearchState" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "src\MetaheuristicsPlatform\Algorithms\Neighborhood\GuidedLocalSearchParameters.cs" @( # Resolve this input relative to the repository before testing its content.
         "GuidedLocalSearchParameters", # Require this specific source or documentation marker in the checked file.
         "PenaltyWeight", # Require this specific source or documentation marker in the checked file.
@@ -53,7 +53,7 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "SelectionPolicy" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "src\MetaheuristicsPlatform\Algorithms\Neighborhood\GuidedLocalSearchReferences.cs" @( # Resolve this input relative to the repository before testing its content.
         "TsangVoudouris1997", # Require this specific source or documentation marker in the checked file.
         "VoudourisTsang1999", # Require this specific source or documentation marker in the checked file.
@@ -61,7 +61,7 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "10.1016/S0377-2217(98)00099-X" # Require the recorded publication DOI to remain present.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "src\MetaheuristicsPlatform\Algorithms\Neighborhood\GuidedLocalSearchOptimizer.cs" @( # Resolve this input relative to the repository before testing its content.
         "GuidedLocalSearchOptimizer", # Require this specific source or documentation marker in the checked file.
         'Id = "guided-local-search-voudouris-tsang-1999"', # Require this specific source or documentation marker in the checked file.
@@ -71,7 +71,7 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "PromoteOwnedExternalProbeSnapshot" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "tests\MetaheuristicsPlatform.Tests\GuidedLocalSearchTests.cs" @( # Resolve this input relative to the repository before testing its content.
         "GlsPenalizationEscapesOriginalLocalOptimum", # Require this specific source or documentation marker in the checked file.
         "GlsPenalizesAllMaximumUtilityTies", # Require this specific source or documentation marker in the checked file.
@@ -80,7 +80,7 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "DescriptorCarriesCanonicalGuidedLocalSearchReferences" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "docs\pages\algorithms\guided-local-search-voudouris-tsang-1999.md" @( # Resolve this input relative to the repository before testing its content.
         "## Mathematical details", # Require a section for the method's mathematical formulation.
         "u_i", # Require this specific source or documentation marker in the checked file.
@@ -88,17 +88,17 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "10.1016/S0377-2217(98)00099-X" # Require the recorded publication DOI to remain present.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "docs\guided-local-search-catalog.json" @( # Resolve this input relative to the repository before testing its content.
         '"guided-local-search-voudouris-tsang-1999"' # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "src\MetaheuristicsPlatform\Catalog\MetaheuristicAlgorithmIds.cs" @( # Resolve this input relative to the repository before testing its content.
         '"guided-local-search-voudouris-tsang-1999"' # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "src\MetaheuristicsPlatform\Catalog\MetaheuristicCatalog.cs" @( # Resolve this input relative to the repository before testing its content.
         '"guided-local-search-voudouris-tsang-1999"' # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
@@ -129,6 +129,6 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
-Write-Host <# Emit the validation or build status after its checks complete. #> `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> `
     "Guided Local Search validation passed: canonical feature penalties + exact-delta fast paths." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

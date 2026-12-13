@@ -29,7 +29,7 @@ public sealed class OptimizationContextRandomTests // Group the scenarios that e
             SearchSpaces = SearchSpaceKind.Continuous
         }; // Keep the completed fixture settings together as one input.
 
-        return new OptimizationContext<double>(
+        return new OptimizationContext<double>( // Package this path's result using OptimizationContext<double>.
             descriptor, // Pass the implementation descriptor to OptimizationContext<double>.
             new ScalarProblem(),
             new ImmutableSolutionCloner<double>(),

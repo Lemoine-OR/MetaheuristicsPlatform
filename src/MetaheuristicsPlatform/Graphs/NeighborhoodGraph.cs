@@ -55,7 +55,7 @@ public sealed class NeighborhoodGraph
 
     /// <summary>Returns whether an undirected edge exists.</summary>
     public bool ContainsEdge(int from, int to) // Returns whether an undirected edge exists.
-    {
+    { // Prepare the local state needed to produce the result of ContainsEdge.
         ValidateNode(from);
         ValidateNode(to);
 
@@ -74,17 +74,17 @@ public sealed class NeighborhoodGraph
             }
 
             if (value < to)
-            {
+            { // Keep the work that requires this condition separate from its alternative.
                 low = mid + 1;
-            }
+            } // Finish the selected case before the common continuation.
             else
             { // Handle the complementary case after the preceding condition failed.
                 high = mid - 1;
-            }
+            } // Finish the alternative path before continuing.
         } // Return to the condition before attempting another pass.
 
         return false;
-    }
+    } // End ContainsEdge after resolving its result or failure path.
 
     private void ValidateNode(int node)
     { // Check the preconditions handled by ValidateNode.

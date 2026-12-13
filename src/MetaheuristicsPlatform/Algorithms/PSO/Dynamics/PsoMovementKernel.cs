@@ -29,7 +29,7 @@ internal static class PsoMovementKernel
     { // Keep the intermediate state for UpdateRange local to this update.
         for (int particle = start; // Process the particle at the current swarm index.
              particle < end;
-             particle++)
+             particle++) // Advance the index of the particle being processed after accounting for the current item.
         { // Process the current item selected by the particle index.
             if (influencePolicy is
                 CanonicalBestInfluencePolicy canonical)
@@ -294,7 +294,7 @@ internal static class PsoMovementKernel
         double velocity,
         ReadOnlySpan<double> limits,
         int dimension) // Use the coordinate count of the representation processed by this operation.
-    {
+    { // Prepare the local state needed to produce the result of LimitVelocity.
         if (limits.IsEmpty)
         {
             return velocity; // Return the particle velocity data to the caller.
@@ -306,7 +306,7 @@ internal static class PsoMovementKernel
             velocity, // Pass the particle velocity data to Clamp.
             -limit,
             limit);
-    }
+    } // End LimitVelocity after resolving its result or failure path.
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private static void ApplyBoundary(
@@ -363,7 +363,7 @@ internal static class PsoMovementKernel
         ref double velocity,
         double lower,
         double upper)
-    {
+    { // Limit intermediate state for Reflect to the current operation.
         double width =
             upper - lower;
 
@@ -386,18 +386,18 @@ internal static class PsoMovementKernel
         }
 
         if (shifted <= width)
-        {
+        { // Keep the work that requires this condition separate from its alternative.
             position =
                 lower + shifted; // Include the lower bound as an additive contribution.
-        }
+        } // Finish the selected case before the common continuation.
         else
         { // Handle the complementary case after the preceding condition failed.
             position =
                 upper -
                 (shifted - width);
-        }
+        } // Finish the alternative path before continuing.
 
         // Reflection changes the direction of travel at the boundary.
         velocity = -velocity; // Update the particle velocity data for the current search step.
-    }
+    } // Return control to the caller after Reflect completes.
 } // End the scope of the members that make up PsoMovementKernel.

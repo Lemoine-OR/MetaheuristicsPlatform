@@ -34,7 +34,7 @@ public sealed class MoCmaEsOptimizer :
 
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
-        new()
+        new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.MoCmaEs,
             Name = "Multi-objective CMA-ES",
@@ -104,12 +104,12 @@ public sealed class MoCmaEsOptimizer :
                             candidate, // Capture the candidate solution in the state snapshot.
                             Identity(dimension),
                             initialSigma,
-                            parameters.SuccessTarget))
+                            parameters.SuccessTarget)) // Use the configured success target for this operation.
                 .ToList(); // Materialize the sequence for stable indexed access or local changes.
 
         for (int generation = 0; // Index this pass using the configured generation limit as its boundary.
              generation < parameters.MaximumGenerations;
-             generation++)
+             generation++) // Advance the current generation index after accounting for the current item.
         { // Process the current item selected by the generation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
@@ -194,7 +194,7 @@ public sealed class MoCmaEsOptimizer :
                         Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                             parent.Sigma,
                             1e-12),
-                        parameters.CovarianceLearningRate);
+                        parameters.CovarianceLearningRate); // Use the configured covariance learning rate for this operation.
 
                 offspring.Add(
                     new StrategyState(
@@ -216,7 +216,7 @@ public sealed class MoCmaEsOptimizer :
                         .Select(state => state.Candidate)
                         .ToList(),
                     parameters.PopulationSize, // Use the configured population size when determining the next selection.
-                    problem.ObjectiveSenses);
+                    problem.ObjectiveSenses); // Compare each objective in the direction specified by the problem.
 
             Dictionary<MoCandidate, StrategyState> map =
                 union.ToDictionary(
@@ -229,7 +229,7 @@ public sealed class MoCmaEsOptimizer :
                     .ToList(); // Materialize the sequence for stable indexed access or local changes.
         } // Finish the current indexed update before advancing generation.
 
-        return new MultiobjectiveOptimizationResult(
+        return new MultiobjectiveOptimizationResult( // Package this path's result using MultiobjectiveOptimizationResult.
             MultiobjectiveToolkit.ResultFront(
                 states.Select(state => state.Candidate).ToList(),
                 problem.ObjectiveSenses),
@@ -239,7 +239,7 @@ public sealed class MoCmaEsOptimizer :
     } // End the run after its result or stopping path has been resolved.
 
     private static double[,] Identity(int dimension)
-    {
+    { // Prepare the local state needed to produce the result of Identity.
         double[,] matrix =
             new double[dimension, dimension];
 
@@ -247,14 +247,14 @@ public sealed class MoCmaEsOptimizer :
             matrix[i, i] = 1.0;
 
         return matrix;
-    }
+    } // End Identity after resolving its result or failure path.
 
     private static double[,] RankOneUpdate(
         double[,] covariance,
         ReadOnlySpan<double> step,
         double sigma,
         double learningRate)
-    {
+    { // Prepare the local state needed to produce the result of RankOneUpdate.
         int dimension = step.Length;
 
         double[,] result =
@@ -281,5 +281,5 @@ public sealed class MoCmaEsOptimizer :
                     1e-12);
 
         return result;
-    }
+    } // End RankOneUpdate after resolving its result or failure path.
 } // End the scope of the members that make up MoCmaEsOptimizer.

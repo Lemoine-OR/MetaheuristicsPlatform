@@ -64,7 +64,7 @@ public class AdvancedAntColonyBenchmarks // Keep the benchmark operation with th
     { // Keep scenario setup and checks for Enumerator together.
         private int _i;
         public bool MoveNext(out int component)
-        {
+        { // Prepare the local state needed to produce the result of MoveNext.
             _i++;
             if (_i <= 4)
             {
@@ -73,7 +73,7 @@ public class AdvancedAntColonyBenchmarks // Keep the benchmark operation with th
             }
             component = 0;
             return false;
-        }
+        } // End MoveNext after resolving its result or failure path.
     } // End the fixture scope for Enumerator.
 
     private sealed class Model :

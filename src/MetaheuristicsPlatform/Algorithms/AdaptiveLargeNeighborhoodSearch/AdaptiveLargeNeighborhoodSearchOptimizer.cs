@@ -111,7 +111,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchOptimizer<TSolution,TRemoved>
 
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
-        new()
+        new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.AdaptiveLargeNeighborhoodSearch,
             Name = "Adaptive Large Neighborhood Search - Ropke-Pisinger",
@@ -122,7 +122,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchOptimizer<TSolution,TRemoved>
                 MetaheuristicMechanism.Neighborhood |
                 MetaheuristicMechanism.Trajectory |
                 MetaheuristicMechanism.Constructive |
-                MetaheuristicMechanism.MemoryBased |
+                MetaheuristicMechanism.MemoryBased | // Advertise the algorithm's use of retained search history.
                 MetaheuristicMechanism.Adaptive,
             SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
                 SearchSpaceKind.Binary | // Include this representation in the descriptor's supported-space mask.
@@ -132,10 +132,10 @@ public sealed class AdaptiveLargeNeighborhoodSearchOptimizer<TSolution,TRemoved>
                 SearchSpaceKind.Mixed, // Include mixed variable representations in the supported-space mask.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References = // Associate the descriptor with its existing scientific reference records.
-            [
+            [ // Provide the following sequence in the order expected by its consumer.
                 AdaptiveLargeNeighborhoodSearchReferences.RopkePisinger2006,
                 AdaptiveLargeNeighborhoodSearchReferences.PisingerRopke2007
-            ]
+            ] // Complete the sequence before passing its elements to the next operation.
         };
 
     /// <summary>Creates the default configuration for this optimizer.</summary>
@@ -181,8 +181,8 @@ public sealed class AdaptiveLargeNeighborhoodSearchOptimizer<TSolution,TRemoved>
         ILargeNeighborhoodAcceptancePolicy acceptance =
             _acceptanceOverride ??
             new GeometricSimulatedAnnealingLargeNeighborhoodAcceptancePolicy(
-                parameters.InitialTemperature,
-                parameters.CoolingRate);
+                parameters.InitialTemperature, // Use the configured initial temperature for this operation.
+                parameters.CoolingRate); // Use the configured cooling rate for this operation.
 
         IAdaptiveLargeNeighborhoodOperatorSelectionSession selectionSession =
             _selectionStrategy.CreateSession(
@@ -202,9 +202,9 @@ public sealed class AdaptiveLargeNeighborhoodSearchOptimizer<TSolution,TRemoved>
 
         var initialState =
             CreateState(
-                iterationsCompleted: 0,
+                iterationsCompleted: 0, // Supply the iteration value explicitly at this interface boundary.
                 segment: 1,
-                iterationInSegment: 0,
+                iterationInSegment: 0, // Supply the iteration value explicitly at this interface boundary.
                 currentObjective: double.NaN,
                 bestObjective: problem.Sense.WorstValue(),
                 lastCandidateObjective: double.NaN,
@@ -241,9 +241,9 @@ public sealed class AdaptiveLargeNeighborhoodSearchOptimizer<TSolution,TRemoved>
 
         AdaptiveLargeNeighborhoodSearchState state = // Compute the current algorithm state once for the operations that follow.
             CreateState( // Compute the current algorithm state using the operation and inputs below.
-                iterationsCompleted: 0,
+                iterationsCompleted: 0, // Supply the iteration value explicitly at this interface boundary.
                 segment: 1,
-                iterationInSegment: 0,
+                iterationInSegment: 0, // Supply the iteration value explicitly at this interface boundary.
                 currentObjective, // Record the current incumbent objective in the progress snapshot.
                 bestObjective: context.State.BestFitness, // Use the best objective recorded by the shared run context at this checkpoint.
                 lastCandidateObjective: currentObjective, // Record the current incumbent objective in the progress snapshot.
@@ -273,7 +273,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchOptimizer<TSolution,TRemoved>
 
         for (int iteration = 1; // Index this pass using the configured iteration limit as its boundary.
              iteration <= parameters.MaximumIterations;
-             iteration++)
+             iteration++) // Advance the current iteration index after accounting for the current item.
         { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
@@ -282,10 +282,10 @@ public sealed class AdaptiveLargeNeighborhoodSearchOptimizer<TSolution,TRemoved>
                     context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
                     iteration); // Use the current iteration index when determining the next selection.
 
-            int destroyIndex =
+            int destroyIndex = // Record the destroy index for later lookup or update.
                 selection.DestroyIndex;
 
-            int repairIndex =
+            int repairIndex = // Record the repair index for later lookup or update.
                 selection.RepairIndex;
 
             AdaptiveLargeNeighborhoodDestroyOperator<TSolution,TRemoved> destroy =
@@ -294,7 +294,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchOptimizer<TSolution,TRemoved>
             AdaptiveLargeNeighborhoodRepairOperator<TSolution,TRemoved> repair =
                 _repairOperators[repairIndex];
 
-            double bestBefore =
+            double bestBefore = // Keep the best before available while comparing subsequent candidates.
                 context.State.BestFitness;
 
             TSolution candidate = // Compute the candidate solution once for the operations that follow.
@@ -304,7 +304,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchOptimizer<TSolution,TRemoved>
             TRemoved removed =
                 destroy.Operator.Destroy(
                     ref candidate, // Pass the candidate solution to Destroy.
-                    parameters.DestructionSize,
+                    parameters.DestructionSize, // Use the configured destruction size for this operation.
                     problem, // Pass the problem definition to Destroy.
                     context.Random); // Use the run-owned random stream instead of drawing from unrelated state.
 
@@ -330,7 +330,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchOptimizer<TSolution,TRemoved>
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                 CreateState(
-                    iterationsCompleted: iteration - 1,
+                    iterationsCompleted: iteration - 1, // Supply the iteration value explicitly at this interface boundary.
                     segment,
                     iterationInSegment,
                     currentObjective, // Record the current incumbent objective in the progress snapshot.
@@ -416,15 +416,15 @@ public sealed class AdaptiveLargeNeighborhoodSearchOptimizer<TSolution,TRemoved>
                 reward);
 
             if (accepted)
-            {
+            { // Keep the work that requires this condition separate from its alternative.
                 current = candidate; // Update the incumbent solution for the current search step.
                 currentObjective = candidateObjective; // Update the incumbent objective for the current search step.
                 acceptedCandidates++;
-            }
+            } // Finish the selected case before the common continuation.
             else
             { // Handle the complementary case after the preceding condition failed.
                 rejectedCandidates++;
-            }
+            } // Finish the alternative path before continuing.
 
             selectionSession.CompleteIteration(
                 iteration); // Carry the current iteration index across the search step boundary.
@@ -537,8 +537,8 @@ public sealed class AdaptiveLargeNeighborhoodSearchOptimizer<TSolution,TRemoved>
             iterationsCompleted,
             segment,
             iterationInSegment,
-            currentObjective,
-            bestObjective,
+            currentObjective, // Initialize the constructed value using the incumbent objective.
+            bestObjective, // Initialize the constructed value using the best objective recorded so far.
             lastCandidateObjective,
             destroyOperatorId,
             repairOperatorId,
@@ -555,11 +555,11 @@ public sealed class AdaptiveLargeNeighborhoodSearchOptimizer<TSolution,TRemoved>
 
     private static void RequireFiniteObjective(
         double objective)
-    {
+    { // Limit intermediate state for RequireFiniteObjective to the current operation.
         if (!double.IsFinite(objective))
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Adaptive Large Neighborhood Search requires finite objective values.");
         } // Keep the validation failure inside the guard condition.
-    }
+    } // Return control to the caller after RequireFiniteObjective completes.
 } // End the scope of the members that make up AdaptiveLargeNeighborhoodSearchOptimizer.

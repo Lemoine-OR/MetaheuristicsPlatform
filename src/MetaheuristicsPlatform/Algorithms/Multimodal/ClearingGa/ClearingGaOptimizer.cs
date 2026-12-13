@@ -13,7 +13,7 @@ public sealed class ClearingGaOptimizer :
 { // Keep the implementation and owned state for ClearingGaOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
-        new()
+        new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.ClearingGa,
             Name = "Clearing Genetic Algorithm",
@@ -24,7 +24,7 @@ public sealed class ClearingGaOptimizer :
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References = // Associate the descriptor with its existing scientific reference records.
-                new[]
+                new[] // Build the sequence from the typed elements supplied below.
                 { // List the values in the order expected by the receiving operation.
                     ClearingGaOptimizerReferences.Primary
                 } // Keep the array entries together as one ordered input.
@@ -67,7 +67,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
 
     for (int generation = 0; // Index this pass using the configured generation limit as its boundary.
          generation < parameters.MaximumGenerations;
-         generation++)
+         generation++) // Advance the current generation index after accounting for the current item.
     { // Process the current item selected by the generation index.
         cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
@@ -92,15 +92,15 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                     second.Position,
                     problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
                     random, // Pass the caller's random stream to SbxChild.
-                    parameters.CrossoverProbability,
-                    parameters.DistributionIndex);
+                    parameters.CrossoverProbability, // Use the configured crossover probability for this operation.
+                    parameters.DistributionIndex); // Use the configured distribution index for this operation.
 
             MultimodalToolkit.PolynomialMutate(
                 child,
                 problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
                 random, // Pass the caller's random stream to PolynomialMutate.
                 mutationProbability,
-                parameters.DistributionIndex);
+                parameters.DistributionIndex); // Use the configured distribution index for this operation.
 
             offspring.Add(
                 MultimodalToolkit.Evaluate(
@@ -119,12 +119,12 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
             ApplyClearing(union, parameters.PopulationSize, parameters.NicheRadius, parameters.NicheCapacity, problem.Sense);
     } // Finish the current indexed update before advancing generation.
 
-    return new MultimodalOptimizationResult(
+    return new MultimodalOptimizationResult( // Package this path's result using MultimodalOptimizationResult.
         MultimodalToolkit.ExtractDistinctOptima(
             population, // Pass the parent population to ExtractDistinctOptima.
             problem.Sense, // Carry the problem's minimize or maximize direction into this operation.
-            parameters.NicheRadius,
-            parameters.MaximumOptima),
+            parameters.NicheRadius, // Use the configured niche radius for this operation.
+            parameters.MaximumOptima), // Use the configured maximum optima for this operation.
         evaluations, // Pass the objective-evaluation count to MultimodalOptimizationResult.
         parameters.MaximumGenerations, // Pass the configured generation limit to MultimodalOptimizationResult.
         seed); // Pass the seed controlling the stochastic sequence to MultimodalOptimizationResult.
@@ -167,13 +167,13 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                     continue;
 
                 if (winners < nicheCapacity)
-                {
+                { // Keep the work that requires this condition separate from its alternative.
                     winners++;
-                }
+                } // Finish the selected case before the common continuation.
                 else
                 { // Handle the complementary case after the preceding condition failed.
                     ordered[j].Cleared = true;
-                }
+                } // Finish the alternative path before continuing.
             } // Finish the current indexed update before advancing j.
         } // Finish the current indexed update before advancing i.
 

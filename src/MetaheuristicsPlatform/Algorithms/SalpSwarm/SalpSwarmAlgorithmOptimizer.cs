@@ -14,13 +14,13 @@ public sealed class SalpSwarmAlgorithmOptimizer :
 { // Keep the implementation and owned state for SalpSwarmAlgorithmOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
-        new()
+        new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.SalpSwarmAlgorithm,
             Name = "Salp Swarm Algorithm",
             Acronym = "SSA",
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
-            Families = MetaheuristicFamily.SwarmIntelligence,
+            Families = MetaheuristicFamily.SwarmIntelligence, // Classify the implementation as a swarm intelligence method.
             Mechanisms = MetaheuristicMechanism.Swarm,
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
@@ -99,13 +99,13 @@ public sealed class SalpSwarmAlgorithmOptimizer :
                 return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
         } // Finish the current indexed update before advancing i.
 
-        int foodIndex = BestIndex(objectives, problem.Sense);
+        int foodIndex = BestIndex(objectives, problem.Sense); // Record the food index for later lookup or update.
         double[] food = (double[])salps[foodIndex].Clone();
         double foodFitness = objectives[foodIndex];
 
         for (int iteration = 1; // Index this pass using the configured iteration limit as its boundary.
              iteration <= parameters.MaximumIterations;
-             iteration++)
+             iteration++) // Advance the current iteration index after accounting for the current item.
         { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
@@ -128,14 +128,14 @@ public sealed class SalpSwarmAlgorithmOptimizer :
                 c1,
                 foodFitness);
 
-            int leaderCount = n / 2;
+            int leaderCount = n / 2; // Track the leader count separately from the candidate data.
 
             // The authors' MATLAB code updates the complete chain first.
             // Food is therefore frozen throughout this position-update loop.
             for (int i = 0; i < n; i++) // Process all n indexed items in order.
             { // Process the current item selected by the i index.
                 if (i < leaderCount)
-                {
+                { // Apply the case selected by the size of the inputs or current state.
                     for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
                     { // Process the current item selected by the d index.
                         double c2 = context.Random.NextDouble();
@@ -152,7 +152,7 @@ public sealed class SalpSwarmAlgorithmOptimizer :
                                 ? food[d] + displacement
                                 : food[d] - displacement;
                     } // Finish the current indexed update before advancing d.
-                }
+                } // Finish processing the size-dependent case.
                 else
                 { // Handle the complementary case after the preceding condition failed.
                     for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
@@ -164,7 +164,7 @@ public sealed class SalpSwarmAlgorithmOptimizer :
                                 salps[i - 1][d]
                             );
                     } // Finish the current indexed update before advancing d.
-                }
+                } // Finish the alternative path before continuing.
             } // Finish the current indexed update before advancing i.
 
             // Boundary repair, fitness evaluation and Food update are a
@@ -197,7 +197,7 @@ public sealed class SalpSwarmAlgorithmOptimizer :
 
             StoppingDecision iterationStop = context.EvaluateStopping(state);
             if (iterationStop.ShouldStop)
-                return context.Complete(iterationStop, state);
+                return context.Complete(iterationStop, state); // Finalize optimization through the shared context so its accounting is retained.
         } // Finish the current indexed update before advancing iteration.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
@@ -216,7 +216,7 @@ public sealed class SalpSwarmAlgorithmOptimizer :
     } // Finish construction before returning the requested component or value.
 
     private static int BestIndex(ReadOnlySpan<double> values, OptimizationSense sense)
-    {
+    { // Prepare the local state needed to produce the result of BestIndex.
         int best = 0; // Initialize the best solution retained so far before accumulating contributions.
         for (int i = 1; i < values.Length; i++)
         { // Process the current item selected by the i index.
@@ -224,11 +224,11 @@ public sealed class SalpSwarmAlgorithmOptimizer :
                 best = i; // Update the best solution retained so far for the current search step.
         } // Finish the current indexed update before advancing i.
         return best; // Return the best solution retained so far to the caller.
-    }
+    } // End BestIndex after resolving its result or failure path.
 
     private static void RequireFinite(double value)
-    {
+    { // Limit intermediate state for RequireFinite to the current operation.
         if (!double.IsFinite(value)) // Guard against NaN or infinite values before subsequent numerical work.
             throw new InvalidOperationException("SSA requires finite objective values.");
-    }
+    } // Return control to the caller after RequireFinite completes.
 } // End the scope of the members that make up SalpSwarmAlgorithmOptimizer.

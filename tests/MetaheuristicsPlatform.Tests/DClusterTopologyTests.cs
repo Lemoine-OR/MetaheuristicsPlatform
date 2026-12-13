@@ -23,7 +23,7 @@ public sealed class DClusterTopologyTests // Group the scenarios that exercise t
 
         var context = new PsoTopologyContext(
             20,
-            iteration: 7,
+            iteration: 7, // Supply the iteration value explicitly at this interface boundary.
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
             currentFitness: fitness); // Pass the fitness data to PsoTopologyContext.
 
@@ -62,7 +62,7 @@ public sealed class DClusterTopologyTests // Group the scenarios that exercise t
 
         var context = new PsoTopologyContext(
             20,
-            iteration: 1,
+            iteration: 1, // Supply the iteration value explicitly at this interface boundary.
             OptimizationSense.Maximize, // Treat higher objective values as preferable.
             currentFitness: fitness); // Pass the fitness data to PsoTopologyContext.
 
@@ -87,7 +87,7 @@ public sealed class DClusterTopologyTests // Group the scenarios that exercise t
 
         var context = new PsoTopologyContext(
             21,
-            iteration: 0,
+            iteration: 0, // Supply the iteration value explicitly at this interface boundary.
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
             currentFitness: fitness); // Pass the fitness data to PsoTopologyContext.
 

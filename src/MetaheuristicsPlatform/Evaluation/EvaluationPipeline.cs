@@ -155,7 +155,7 @@ public sealed class EvaluationPipeline<TCandidate, TSolution> :
             feedbackApplied = true;
         }
 
-        return new EvaluationPipelineResult<TSolution>(
+        return new EvaluationPipelineResult<TSolution>( // Package this path's result using EvaluationPipelineResult<TSolution>.
             fitness, // Pass the fitness data to EvaluationPipelineResult<TSolution>.
             solution, // Pass the solution representation to EvaluationPipelineResult<TSolution>.
             repaired,
@@ -274,7 +274,7 @@ public sealed class EvaluationPipeline<TCandidate, TSolution> :
         _metricsSink!.RecordEvaluation(
             in measurement);
 
-        return new EvaluationPipelineResult<TSolution>(
+        return new EvaluationPipelineResult<TSolution>( // Package this path's result using EvaluationPipelineResult<TSolution>.
             fitness, // Pass the fitness data to EvaluationPipelineResult<TSolution>.
             solution, // Pass the solution representation to EvaluationPipelineResult<TSolution>.
             repaired,

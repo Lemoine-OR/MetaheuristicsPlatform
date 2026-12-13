@@ -126,18 +126,18 @@ public sealed class ImperialistCompetitiveAlgorithmOptimizer :
             if (empires.Count > 1)
                 ImperialisticCompetition(empires, objectives, problem.Sense, parameters.ColonyCostWeight, context.Random);
 
-            int bestIndex = BestIndex(objectives, problem.Sense);
+            int bestIndex = BestIndex(objectives, problem.Sense); // Keep the best index available while comparing subsequent candidates.
             state = new ImperialistCompetitiveAlgorithmState(iteration, ImperialistCompetitiveAlgorithmPhase.CompletedIteration, empires.Count, objectives[bestIndex]); // Update the current algorithm state for the current search step.
             context.CompleteIteration(state.BestFitness, state);
             StoppingDecision iterationStop = context.EvaluateStopping(state);
             if (iterationStop.ShouldStop) return context.Complete(iterationStop, state);
         } // Finish the current indexed update before advancing iteration.
 
-        return context.Complete(StoppingDecision.Stop("MaximumICAIterations", "The configured ICA iteration limit was reached."), state);
+        return context.Complete(StoppingDecision.Stop("MaximumICAIterations", "The configured ICA iteration limit was reached."), state); // Finalize optimization through the shared context so its accounting is retained.
     } // End the run after its result or stopping path has been resolved.
 
     private static void Assimilate(double[] colony, double[] imperialist, double[] candidate, double[] direction, double[] orthogonal, ImperialistCompetitiveAlgorithmParameters parameters, IRandomSource random)
-    {
+    { // Limit intermediate state for Assimilate to the current operation.
         double distanceSquared = 0.0;
         for (int d = 0; d < colony.Length; d++) { direction[d] = imperialist[d] - colony[d]; distanceSquared += direction[d] * direction[d]; }
         double distance = Math.Sqrt(distanceSquared); // Compute the computed distance once for the operations that follow.
@@ -154,7 +154,7 @@ public sealed class ImperialistCompetitiveAlgorithmOptimizer :
         double invNorm = 1.0 / Math.Sqrt(normSquared);
         double ca = Math.Cos(angle), sa = Math.Sin(angle);
         for (int d = 0; d < colony.Length; d++) candidate[d] = colony[d] + step * (ca * direction[d] + sa * orthogonal[d] * invNorm);
-    }
+    } // Return control to the caller after Assimilate completes.
 
     private static List<Empire> CreateInitialEmpires(double[] objectives, OptimizationSense sense, int imperialistCount, IRandomSource random)
     { // Prepare the inputs and configuration assembled by CreateInitialEmpires.
@@ -170,7 +170,7 @@ public sealed class ImperialistCompetitiveAlgorithmOptimizer :
     } // Finish construction before returning the requested component or value.
 
     private static void ImperialisticCompetition(List<Empire> empires, double[] objectives, OptimizationSense sense, double colonyWeight, IRandomSource random)
-    {
+    { // Limit intermediate state for ImperialisticCompetition to the current operation.
         double[] totalCosts = empires.Select(e => TotalCost(e, objectives, sense, colonyWeight)).ToArray();
         int weakest = 0;
         for (int i = 1; i < totalCosts.Length; i++) if (totalCosts[i] > totalCosts[weakest]) weakest = i;
@@ -185,27 +185,27 @@ public sealed class ImperialistCompetitiveAlgorithmOptimizer :
         if (weak.Colonies.Count > 0) weak.Colonies.Remove(transferable);
         empires[winner].Colonies.Add(transferable);
         if (weak.Colonies.Count == 0)
-        {
+        { // Apply the case selected by the size of the inputs or current state.
             if (transferable != weak.ImperialistIndex) empires[winner].Colonies.Add(weak.ImperialistIndex);
             empires.RemoveAt(weakest);
-        }
-    }
+        } // Finish processing the size-dependent case.
+    } // Return control to the caller after ImperialisticCompetition completes.
 
     private static double TotalCost(Empire e, double[] objectives, OptimizationSense sense, double weight)
-    {
+    { // Prepare the local state needed to produce the result of TotalCost.
         double result = OrientedCost(objectives[e.ImperialistIndex], sense);
         if (e.Colonies.Count == 0) return result;
         double mean = e.Colonies.Average(i => OrientedCost(objectives[i], sense)); // Compute the current mean once for the operations that follow.
         return result + weight * mean;
-    }
+    } // End TotalCost after resolving its result or failure path.
 
     private static int Roulette(double[] weights, double total, IRandomSource random)
-    {
+    { // Prepare the local state needed to produce the result of Roulette.
         if (!(total > 0.0) || !double.IsFinite(total)) return 0;
         double threshold = random.NextDouble() * total, cumulative = 0.0;
         for (int i = 0; i < weights.Length; i++) { cumulative += weights[i]; if (threshold < cumulative) return i; }
         return weights.Length - 1;
-    }
+    } // End Roulette after resolving its result or failure path.
 
     private static double OrientedCost(double value, OptimizationSense sense) => sense == OptimizationSense.Minimize ? value : -value;
     private static void SwapCountries(double[][] x, double[] f, int a, int b) { (x[a], x[b]) = (x[b], x[a]); (f[a], f[b]) = (f[b], f[a]); }

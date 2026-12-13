@@ -61,7 +61,7 @@ public sealed class FPAScientificTests // Group the scenarios that exercise this
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new FlowerPollinationOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
-                CreateSphere(4),
+                CreateSphere(4), // Use the sphere objective over four decision coordinates.
                 new FlowerPollinationParameters
                 { // Supply the configuration values before the constructed object is used.
                     PopulationSize = 6, // Fix the initial population size for this scenario.
@@ -113,7 +113,7 @@ public sealed class FPAScientificTests // Group the scenarios that exercise this
 
     private static OptimizationResult<double[]> Run(ulong seed) => // Run the fixture with a caller-selected seed to make controlled comparisons possible.
         new FlowerPollinationOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
-            CreateSphere(5),
+            CreateSphere(5), // Use the sphere objective over five decision coordinates.
             new FlowerPollinationParameters
                 { // Supply the configuration values before the constructed object is used.
                     PopulationSize = 6, // Fix the initial population size for this scenario.
@@ -147,14 +147,14 @@ public sealed class FPAScientificTests // Group the scenarios that exercise this
 
     private static double Sphere( // Define the sum-of-squares objective used to exercise this optimizer.
         ReadOnlySpan<double> x) // Read the candidate coordinates without copying them for the sphere objective.
-    {
+    { // Prepare the local state needed to produce the result of Sphere.
         double sum = 0.0; // Start the coordinate sum from its additive identity.
 
         for (int i = 0; i < x.Length; i++) // Visit each element of x in index order.
             sum += x[i] * x[i]; // Accumulate this contribution in the running sum.
 
         return sum; // Return the contributions accumulated over the input coordinates.
-    }
+    } // End Sphere after resolving its result or failure path.
 
     private sealed class NeverStoppingCriterion : // Provide a fixture policy that leaves termination to the other configured limits.
         IStoppingCriterion

@@ -1,7 +1,7 @@
 using MetaheuristicsPlatform.Callbacks; // Use the shared hooks for recording optimization progress.
 using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
-using MetaheuristicsPlatform.Neighborhoods;
+using MetaheuristicsPlatform.Neighborhoods; // Use the shared neighborhood definition and candidate enumeration contracts.
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 using MetaheuristicsPlatform.Trajectory;
 using MetaheuristicsPlatform.Trajectory.Moves; // Use the platform contracts for proposing, evaluating, and applying moves.
@@ -99,7 +99,7 @@ public sealed class SimulatedAnnealingOptimizer<
 
     /// <summary>Gets the catalog identity, supported search spaces, and literature for this optimizer.</summary>
     public MetaheuristicDescriptor Descriptor { get; } =
-        new()
+        new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = "simulated-annealing-metropolis",
             Name = "Simulated Annealing",
@@ -121,7 +121,7 @@ public sealed class SimulatedAnnealingOptimizer<
                 SearchSpaceKind.Mixed, // Include mixed variable representations in the supported-space mask.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References = // Associate the descriptor with its existing scientific reference records.
-                new[]
+                new[] // Build the sequence from the typed elements supplied below.
                 { // List the values in the order expected by the receiving operation.
                     SimulatedAnnealingReferences.MetropolisEtAl1953,
                     SimulatedAnnealingReferences.KirkpatrickGelattVecchi1983
@@ -249,9 +249,9 @@ public sealed class SimulatedAnnealingOptimizer<
                     0,
                 WorseningTransitions:
                     0,
-                DeltaEvaluations:
+                DeltaEvaluations: // Supply the objective-call accounting for this operation or result.
                     0,
-                FullEvaluations:
+                FullEvaluations: // Supply the objective-call accounting for this operation or result.
                     0,
                 ConsecutiveSamplingFailures:
                     0);
@@ -287,7 +287,7 @@ public sealed class SimulatedAnnealingOptimizer<
                     state); // Supply the algorithm's state snapshot for this lifecycle operation.
         } // Keep the early return scoped to a positive stop decision.
 
-        long transitionIndex = 0;
+        long transitionIndex = 0; // Record the transition index for later lookup or update.
 
         while (true)
         { // Perform one pass while the loop condition still permits progress.
@@ -338,7 +338,7 @@ public sealed class SimulatedAnnealingOptimizer<
             }
 
             consecutiveSamplingFailures = 0;
-            transitionIndex++;
+            transitionIndex++; // Advance the transition index before processing the next candidate.
 
             // Use one temperature throughout a level and publish cooling only after its last step.
             acceptancePolicy.SetTemperature(
@@ -349,7 +349,7 @@ public sealed class SimulatedAnnealingOptimizer<
                     ref solution, // Pass the solution representation to Execute.
                     currentObjective, // Pass the incumbent objective to Execute.
                     context.State.BestFitness, // Use the best objective recorded by the shared run context at this checkpoint.
-                    in move,
+                    in move, // Pass the existing move by read-only reference without copying its representation.
                     transitionIndex,
                     problem.Sense, // Carry the problem's minimize or maximize direction into this operation.
                     context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
@@ -391,7 +391,7 @@ public sealed class SimulatedAnnealingOptimizer<
                             statistics.Attempts,
                         AcceptedTransitions:
                             statistics.Accepted,
-                        InitialTemperature:
+                        InitialTemperature: // Use the configured initial temperature for this operation.
                             parameters.InitialTemperature,
                         CurrentTemperature: // Pass the current temperature to SimulatedAnnealingCoolingContext.
                             temperature)
@@ -431,7 +431,7 @@ public sealed class SimulatedAnnealingOptimizer<
                 temperature = // Update the current temperature for the current search step.
                     Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                         nextTemperature,
-                        parameters.MinimumTemperature);
+                        parameters.MinimumTemperature); // Use the configured minimum temperature for this operation.
 
                 // Reset the local window while retaining the run-wide trajectory statistics.
                 transitionsInLevel = 0;
@@ -493,9 +493,9 @@ public sealed class SimulatedAnnealingOptimizer<
         in TrajectoryStatisticsAccumulator statistics,
         int consecutiveSamplingFailures) =>
         new(
-            currentObjective,
-            bestObjective,
-            temperature,
+            currentObjective, // Initialize the constructed value using the incumbent objective.
+            bestObjective, // Initialize the constructed value using the best objective recorded so far.
+            temperature, // Initialize the constructed value using the current temperature.
             temperatureLevel,
             transitionsInLevel,
             statistics.Attempts,

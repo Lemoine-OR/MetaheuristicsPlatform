@@ -50,10 +50,10 @@ public sealed class GraspOptimizer<TSolution> :
             SearchSpaceKind.Continuous,
         IsStochastic = true, // Indicate that the algorithm consumes a random stream.
         References = // Associate the descriptor with its existing scientific reference records.
-        [
+        [ // Provide the following sequence in the order expected by its consumer.
             GraspReferences.FeoResende1989,
             GraspReferences.FeoResende1995
-        ]
+        ] // Complete the sequence before passing its elements to the next operation.
     };
 
     /// <inheritdoc />
@@ -86,11 +86,11 @@ public sealed class GraspOptimizer<TSolution> :
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         var state = new GraspState(
-            OuterIterationsCompleted: 0,
+            OuterIterationsCompleted: 0, // Supply the iteration value explicitly at this interface boundary.
             ConstructionSteps: 0,
-            GreedyScoreEvaluations: 0,
+            GreedyScoreEvaluations: 0, // Supply the objective-call accounting for this operation or result.
             AcceptedLocalMoves: 0,
-            Alpha: parameters.Alpha);
+            Alpha: parameters.Alpha); // Use the configured alpha for this operation.
 
         context.Start(state); // Publish the initial state before advancing the search.
 
@@ -108,8 +108,8 @@ public sealed class GraspOptimizer<TSolution> :
                 _construction.Construct(
                     problem, // Pass the problem definition to Construct.
                     context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
-                    parameters.Alpha,
-                    parameters.MaximumConstructionSteps,
+                    parameters.Alpha, // Use the configured alpha for this operation.
+                    parameters.MaximumConstructionSteps, // Use the configured maximum construction steps for this operation.
                     cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
             totalConstructionSteps +=
@@ -122,7 +122,7 @@ public sealed class GraspOptimizer<TSolution> :
                 totalConstructionSteps,
                 totalGreedyScoreEvaluations,
                 totalAcceptedLocalMoves,
-                parameters.Alpha);
+                parameters.Alpha); // Use the configured alpha for this operation.
 
             TSolution solution =
                 constructionResult.Solution;
@@ -156,14 +156,14 @@ public sealed class GraspOptimizer<TSolution> :
                 totalConstructionSteps,
                 totalGreedyScoreEvaluations,
                 totalAcceptedLocalMoves,
-                parameters.Alpha);
+                parameters.Alpha); // Use the configured alpha for this operation.
 
             if (localResult.StoppingDecision.ShouldStop)
-            {
+            { // Honor the current stop decision before attempting more search work.
                 return context.Complete( // Finalize the run using the stop decision and state supplied below.
                     localResult.StoppingDecision,
                     state); // Supply the algorithm's state snapshot for this lifecycle operation.
-            }
+            } // Keep the termination handling within the positive stop branch.
 
             context.CompleteIteration( // Publish the algorithm state at the completed-iteration boundary.
                 localResult.Fitness,
@@ -187,7 +187,7 @@ public sealed class GraspOptimizer<TSolution> :
                 totalConstructionSteps,
                 totalGreedyScoreEvaluations,
                 totalAcceptedLocalMoves,
-                parameters.Alpha));
+                parameters.Alpha)); // Use the configured alpha for this operation.
     } // End the run after its result or stopping path has been resolved.
 } // End the scope of the members that make up GraspOptimizer.
 

@@ -38,7 +38,7 @@ public sealed class PsoAdaptiveExecutionIntegrationTests // Group the scenarios 
     private static OptimizationResult<double[]> Run(
         PsoExecutionMode movementMode,
         EvaluationParallelMode evaluationMode)
-    {
+    { // Prepare the local state needed to produce the result of Run.
         var problem =
             new ContinuousOptimizationProblem(
                 BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
@@ -47,7 +47,7 @@ public sealed class PsoAdaptiveExecutionIntegrationTests // Group the scenarios 
                     5.12), // Apply the same upper endpoint to every decision coordinate.
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
                 static position =>
-                {
+                { // Keep the callback's work scoped to the current invocation.
                     double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
                     for (int i = 0;
@@ -107,5 +107,5 @@ public sealed class PsoAdaptiveExecutionIntegrationTests // Group the scenarios 
             }, // Keep the completed fixture settings together as one input.
             cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
-    }
+    } // End Run after resolving its result or failure path.
 } // End the fixture scope for PsoAdaptiveExecutionIntegrationTests.

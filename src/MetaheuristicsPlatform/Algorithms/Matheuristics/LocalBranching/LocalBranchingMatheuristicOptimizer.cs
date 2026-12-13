@@ -13,7 +13,7 @@ public sealed class LocalBranchingMatheuristicOptimizer :
 { // Keep the implementation and owned state for LocalBranchingMatheuristicOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
-        new()
+        new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.LocalBranchingMatheuristic,
             Name = "Local Branching",
@@ -21,10 +21,10 @@ public sealed class LocalBranchingMatheuristicOptimizer :
             SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
             Families = // Group the implementation under the scientific families listed below.
                 MetaheuristicFamily.Other |
-                MetaheuristicFamily.Hybrid,
+                MetaheuristicFamily.Hybrid, // Include hybrid search in the descriptor's family classification.
             Mechanisms = // Record the operational mechanisms exposed in the descriptor.
                 MetaheuristicMechanism.Hybrid |
-                MetaheuristicMechanism.Adaptive |
+                MetaheuristicMechanism.Adaptive | // Advertise the algorithm's adaptive update mechanism.
                 MetaheuristicMechanism.Decomposition,
             SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
                 SearchSpaceKind.Continuous | // Include this representation in the descriptor's supported-space mask.
@@ -34,7 +34,7 @@ public sealed class LocalBranchingMatheuristicOptimizer :
                 SearchSpaceKind.Mixed, // Include mixed variable representations in the supported-space mask.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References = // Associate the descriptor with its existing scientific reference records.
-                new[]
+                new[] // Build the sequence from the typed elements supplied below.
                 { // List the values in the order expected by the receiving operation.
                     LocalBranchingMatheuristicOptimizerReferences.Primary
                 } // Keep the array entries together as one ordered input.
@@ -52,7 +52,7 @@ public sealed class LocalBranchingMatheuristicOptimizer :
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     { // Enter the optimization pipeline for the supplied problem and controls.
-        ArgumentNullException.ThrowIfNull(domain);
+        ArgumentNullException.ThrowIfNull(domain); // Require a domain before obtaining its objective, operators, or representation.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         parameters.Validate(); // Reject inconsistent search settings before using them.
         ExactRepairToolkit.ValidateDomain(domain);
@@ -73,8 +73,8 @@ public sealed class LocalBranchingMatheuristicOptimizer :
             ExactRepairRequest request =
                 BuildLocalBranchingRequest(
                     best, // Pass the best solution retained so far to BuildLocalBranchingRequest.
-                    parameters.HammingRadius,
-                    parameters.NodeLimit);
+                    parameters.HammingRadius, // Use the configured hamming radius for this operation.
+                    parameters.NodeLimit); // Use the configured node limit for this operation.
 
             MatheuristicSolveResult result =
                 ExactRepairToolkit.SolveExact(
@@ -115,7 +115,7 @@ public sealed class LocalBranchingMatheuristicOptimizer :
         MatheuristicPoint incumbent,
         int hammingRadius,
         int nodeLimit) =>
-        new()
+        new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Mode = MatheuristicSolveMode.OriginalObjective,
             ReferenceValues = incumbent.Values,

@@ -16,7 +16,7 @@ $root =
         $PSScriptRoot
 
 $project =
-    Join-Path <# Resolve the path from the specified base and child location. #> `
+    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
         $PSScriptRoot `
         "MetaheuristicsPlatform.Benchmarks\MetaheuristicsPlatform.Benchmarks.csproj"
 
@@ -24,7 +24,7 @@ $timestamp =
     Get-Date -Format "yyyyMMdd-HHmmss"
 
 $report =
-    Join-Path <# Resolve the path from the specified base and child location. #> `
+    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
         $PSScriptRoot `
         "Reports\DeCalibration\$timestamp"
 
@@ -57,9 +57,9 @@ $filters =
         }
     }
 
-Push-Location $root
+Push-Location $root # Use the selected checkout as the base for relative paths in this operation.
 
-try {
+try { # Keep this operation under the cleanup that follows.
     foreach ($filter in $filters) {
         dotnet run `
             -c Release `
@@ -73,13 +73,13 @@ try {
     }
 
     $artifacts =
-        Join-Path <# Resolve the path from the specified base and child location. #> `
+        Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
             $root `
             "BenchmarkDotNet.Artifacts\results"
 
     if (Test-Path $artifacts) { # Choose this path based on the path existence check.
-        Copy-Item <# Stage the source artifact at the destination expected by downstream consumers. #> `
-            -Path (Join-Path $artifacts "*De*") <# Resolve the path from the specified base and child location. #> `
+        Copy-Item <# Stage the source artifact at the destination expected by downstream consumers. #> <# Stage a copy of the input artifact for the next build or validation step. #> `
+            -Path (Join-Path $artifacts "*De*") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
             -Destination $report `
             -Force `
             -ErrorAction SilentlyContinue
@@ -101,5 +101,5 @@ Processors: $([Environment]::ProcessorCount)
     Write-Host "Report: $report"
 }
 finally {
-    Pop-Location
-}
+    Pop-Location # Restore the calling location after the checkout-scoped operation.
+} # Finish cleanup before control returns to the caller.

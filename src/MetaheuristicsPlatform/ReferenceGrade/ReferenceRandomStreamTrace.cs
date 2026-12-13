@@ -37,7 +37,7 @@ public sealed class ReferenceRandomStreamTrace // Records the derivation of name
     public ulong DeriveSeed( // Derives a reproducible seed from the master seed, stream name and ordinal.
         string streamName, // The name of the logical random stream.
         int ordinal = 0) // The occurrence or slot index within that stream.
-    {
+    { // Prepare the local state needed to produce the result of DeriveSeed.
         if (string.IsNullOrWhiteSpace(streamName))
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Random stream name must not be empty.",
@@ -58,5 +58,5 @@ public sealed class ReferenceRandomStreamTrace // Records the derivation of name
         ulong seed = BinaryPrimitives.ReadUInt64LittleEndian(hash.AsSpan(0, 8)); // Compute the seed controlling the stochastic sequence once for the operations that follow.
         _entries.Add(new ReferenceRandomStreamEntry(streamName.Trim(), ordinal, seed));
         return seed; // Return the seed controlling the stochastic sequence to the caller.
-    }
+    } // End DeriveSeed after resolving its result or failure path.
 } // End the scope of the members that make up ReferenceRandomStreamTrace.

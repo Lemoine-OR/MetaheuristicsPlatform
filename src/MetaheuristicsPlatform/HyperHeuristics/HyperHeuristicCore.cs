@@ -145,7 +145,7 @@ internal static class HyperHeuristicToolkit
     public static void ValidateDomain(
         IHyperHeuristicDomain domain)
     { // Check the preconditions handled by ValidateDomain.
-        ArgumentNullException.ThrowIfNull(domain);
+        ArgumentNullException.ThrowIfNull(domain); // Require a domain before obtaining its objective, operators, or representation.
         ArgumentNullException.ThrowIfNull(domain.Heuristics);
 
         if (domain.Heuristics.Count == 0)
@@ -192,7 +192,7 @@ internal static class HyperHeuristicToolkit
         int heuristicIndex,
         IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         ref int evaluations)
-    {
+    { // Prepare the local state needed to produce the result of CloneAndApply.
         IHyperHeuristicSolution solution = // Compute the solution representation once for the operations that follow.
             current.Solution.Clone(); // Compute the solution representation using the operation and inputs below.
 
@@ -204,7 +204,7 @@ internal static class HyperHeuristicToolkit
             domain,
             solution, // Supply the solution representation to the evaluation operation.
             ref evaluations); // Supply the objective-evaluation count to the evaluation operation.
-    }
+    } // End CloneAndApply after resolving its result or failure path.
 
     public static HyperHeuristicCandidate Evaluate(
         IHyperHeuristicDomain domain,
@@ -218,9 +218,9 @@ internal static class HyperHeuristicToolkit
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Hyper-heuristic domain evaluation must return a finite value.");
 
-        evaluations++;
+        evaluations++; // Advance the objective-evaluation count after accounting for the current item.
 
-        return new HyperHeuristicCandidate(
+        return new HyperHeuristicCandidate( // Package this path's result using HyperHeuristicCandidate.
             solution, // Pass the solution representation to HyperHeuristicCandidate.
             objective); // Pass the objective value to HyperHeuristicCandidate.
     } // Finish this evaluation path before returning control to the caller.
@@ -228,56 +228,56 @@ internal static class HyperHeuristicToolkit
     public static double Key(
         double objective,
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
-    {
+    { // Prepare the local state needed to produce the result of Key.
         return sense == OptimizationSense.Minimize
             ? objective
             : -objective;
-    }
+    } // End Key after resolving its result or failure path.
 
     public static bool Better(
         double left,
         double right,
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
-    {
+    { // Prepare the local state needed to produce the result of Better.
         return Key(left, sense) <
                Key(right, sense);
-    }
+    } // End Better after resolving its result or failure path.
 
     public static double SignedImprovement(
         double before,
         double after,
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
-    {
+    { // Prepare the local state needed to produce the result of SignedImprovement.
         return
             Key(before, sense) -
             Key(after, sense);
-    }
+    } // End SignedImprovement after resolving its result or failure path.
 
     public static double Improvement(
         double before,
         double after,
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
-    {
+    { // Prepare the local state needed to produce the result of Improvement.
         return Math.Max(
             0.0,
             SignedImprovement(
                 before,
                 after,
                 sense)); // Pass the objective direction to SignedImprovement.
-    }
+    } // End Improvement after resolving its result or failure path.
 
     public static int RandomHeuristic(
         IHyperHeuristicDomain domain,
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-    {
+    { // Prepare the local state needed to produce the result of RandomHeuristic.
         return random.NextInt32(
             domain.Heuristics.Count);
-    }
+    } // End RandomHeuristic after resolving its result or failure path.
 
     public static int BestScoreIndex(
         IReadOnlyList<double> scores,
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-    {
+    { // Prepare the local state needed to produce the result of BestScoreIndex.
         double best = // Compute the best solution retained so far once for the operations that follow.
             scores.Max(); // Compute the best solution retained so far using the operation and inputs below.
 
@@ -289,12 +289,12 @@ internal static class HyperHeuristicToolkit
         return ties[
             random.NextInt32( // Select an integer index using the supplied random stream and bounds.
                 ties.Length)];
-    }
+    } // End BestScoreIndex after resolving its result or failure path.
 
     public static double FeatureDistance(
         IReadOnlyList<double> first,
         IReadOnlyList<double> second)
-    {
+    { // Prepare the local state needed to produce the result of FeatureDistance.
         if (first.Count != second.Count)
             return double.PositiveInfinity;
 
@@ -310,7 +310,7 @@ internal static class HyperHeuristicToolkit
         } // Finish the current indexed update before advancing i.
 
         return Math.Sqrt(total);
-    }
+    } // End FeatureDistance after resolving its result or failure path.
 
     public static HyperHeuristicOptimizationResult Result(
         HyperHeuristicCandidate best,
@@ -318,13 +318,13 @@ internal static class HyperHeuristicToolkit
         int evaluations,
         int iterations,
         ulong seed)
-    {
-        return new HyperHeuristicOptimizationResult(
+    { // Prepare the local state needed to produce the result of Result.
+        return new HyperHeuristicOptimizationResult( // Package this path's result using HyperHeuristicOptimizationResult.
             best.Solution,
             best.Objective,
             trace,
             evaluations, // Pass the objective-evaluation count to HyperHeuristicOptimizationResult.
             iterations, // Pass the iteration count to HyperHeuristicOptimizationResult.
             seed); // Pass the seed controlling the stochastic sequence to HyperHeuristicOptimizationResult.
-    }
+    } // End Result after resolving its result or failure path.
 } // End the scope of the members that make up HyperHeuristicToolkit.

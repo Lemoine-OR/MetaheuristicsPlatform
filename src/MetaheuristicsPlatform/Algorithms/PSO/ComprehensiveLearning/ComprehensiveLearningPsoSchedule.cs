@@ -8,7 +8,7 @@ public static class ComprehensiveLearningPsoSchedule // Provides the learning sc
     /// <param name="swarmSize">The number of particles in the swarm.</param>
     /// <returns>The probability used during exemplar selection.</returns>
     public static double LearningProbability(int particleIndex, int swarmSize) // Computes an index-dependent probability of learning from another particle.
-    {
+    { // Prepare the local state needed to produce the result of LearningProbability.
         if (swarmSize <= 1) throw new ArgumentOutOfRangeException(nameof(swarmSize));
         if ((uint)particleIndex >= (uint)swarmSize) throw new ArgumentOutOfRangeException(nameof(particleIndex));
 
@@ -20,7 +20,7 @@ public static class ComprehensiveLearningPsoSchedule // Provides the learning sc
             0.45 *
             (Math.Exp(exponent) - 1.0) /
             (Math.Exp(10.0) - 1.0);
-    }
+    } // End LearningProbability after resolving its result or failure path.
 
     /// <summary>Computes the scheduled inertia at the current progress.</summary>
     /// <param name="completedIterations">The number of iterations completed before this update.</param>
@@ -33,9 +33,9 @@ public static class ComprehensiveLearningPsoSchedule // Provides the learning sc
         int maximumIterations, // The configured iteration budget.
         double initialWeight, // The inertia weight at the beginning of the schedule.
         double finalWeight) // The inertia weight at the end of the schedule.
-    {
+    { // Prepare the local state needed to produce the result of InertiaWeight.
         if (maximumIterations <= 0) throw new ArgumentOutOfRangeException(nameof(maximumIterations)); // Handle the case where the iteration limit has no positive value.
         double progress = Math.Clamp((double)completedIterations / maximumIterations, 0.0, 1.0);
         return initialWeight + (finalWeight - initialWeight) * progress;
-    }
+    } // End InertiaWeight after resolving its result or failure path.
 } // End the scope of the members that make up ComprehensiveLearningPsoSchedule.

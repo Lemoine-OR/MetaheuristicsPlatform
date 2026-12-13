@@ -18,14 +18,14 @@ public sealed class OnePointGeneticCrossoverMethod<T> :
         T[] secondParent, // Second parent supplied to crossover.
         IOptimizationProblem<T[]> problem, // Problem supplying the objective and any domain-specific constraints.
         IRandomSource random) // Run-owned random source available to the operation.
-    {
+    { // Prepare the local state needed to produce the result of Crossover.
         ValidateParents(firstParent, secondParent, random);
 
         T[] firstChild = (T[])firstParent.Clone();
         T[] secondChild = (T[])secondParent.Clone();
 
         if (firstParent.Length < 2)
-            return new(firstChild, secondChild);
+            return new(firstChild, secondChild); // Package the values below in the result type declared by this method.
 
         int cut =
             random.NextInt32(1, firstParent.Length);
@@ -38,8 +38,8 @@ public sealed class OnePointGeneticCrossoverMethod<T> :
             secondChild[index] = firstParent[index];
         } // Finish the current indexed update before advancing index.
 
-        return new(firstChild, secondChild);
-    }
+        return new(firstChild, secondChild); // Package the values below in the result type declared by this method.
+    } // End Crossover after resolving its result or failure path.
 
     internal static void ValidateParents(
         T[] firstParent,
@@ -73,7 +73,7 @@ public sealed class TwoPointGeneticCrossoverMethod<T> :
         T[] secondParent, // Second parent supplied to crossover.
         IOptimizationProblem<T[]> problem, // Problem supplying the objective and any domain-specific constraints.
         IRandomSource random) // Run-owned random source available to the operation.
-    {
+    { // Prepare the local state needed to produce the result of Crossover.
         OnePointGeneticCrossoverMethod<T>.ValidateParents(
             firstParent,
             secondParent,
@@ -83,7 +83,7 @@ public sealed class TwoPointGeneticCrossoverMethod<T> :
         T[] secondChild = (T[])secondParent.Clone();
 
         if (firstParent.Length < 2)
-            return new(firstChild, secondChild);
+            return new(firstChild, secondChild); // Package the values below in the result type declared by this method.
 
         int left =
             random.NextInt32(firstParent.Length - 1);
@@ -101,8 +101,8 @@ public sealed class TwoPointGeneticCrossoverMethod<T> :
             secondChild[index] = firstParent[index];
         } // Finish the current indexed update before advancing index.
 
-        return new(firstChild, secondChild);
-    }
+        return new(firstChild, secondChild); // Package the values below in the result type declared by this method.
+    } // End Crossover after resolving its result or failure path.
 } // End the scope of the members that make up TwoPointGeneticCrossoverMethod.
 
 /// <summary>Uniform crossover with an explicit per-locus exchange probability.</summary>
@@ -139,7 +139,7 @@ public sealed class UniformGeneticCrossoverMethod<T> :
         T[] secondParent, // Second parent supplied to crossover.
         IOptimizationProblem<T[]> problem, // Problem supplying the objective and any domain-specific constraints.
         IRandomSource random) // Run-owned random source available to the operation.
-    {
+    { // Prepare the local state needed to produce the result of Crossover.
         OnePointGeneticCrossoverMethod<T>.ValidateParents(
             firstParent,
             secondParent,
@@ -159,6 +159,6 @@ public sealed class UniformGeneticCrossoverMethod<T> :
             }
         } // Finish the current indexed update before advancing index.
 
-        return new(firstChild, secondChild);
-    }
+        return new(firstChild, secondChild); // Package the values below in the result type declared by this method.
+    } // End Crossover after resolving its result or failure path.
 } // End the scope of the members that make up UniformGeneticCrossoverMethod.

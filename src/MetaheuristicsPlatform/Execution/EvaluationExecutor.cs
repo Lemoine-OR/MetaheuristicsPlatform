@@ -26,7 +26,7 @@ public static class EvaluationExecutor
         EvaluationExecutionOptions options, // Scheduling mode, worker limit, and coarse-range budget.
         CandidateRangeAction action, // Callback for a range of candidate indices. It must support simultaneous calls when evaluated in parallel.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
-    {
+    { // Limit intermediate state for ForCandidates to the current operation.
         if (candidateCount <= 0)
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
@@ -102,7 +102,7 @@ public static class EvaluationExecutor
                     processors,
                     candidateCount);
 
-        int requestedRangeCount =
+        int requestedRangeCount = // Track the requested range count separately from the candidate data.
             Math.Min( // Choose the smaller operand, preserving the upper bound encoded by the comparison.
                 candidateCount,
                 checked(
@@ -117,7 +117,7 @@ public static class EvaluationExecutor
                     requestedRangeCount - 1) /
                 requestedRangeCount);
 
-        int actualRangeCount =
+        int actualRangeCount = // Track the actual range count separately from the candidate data.
             (candidateCount +
                 rangeSize - 1) /
             rangeSize;
@@ -127,7 +127,7 @@ public static class EvaluationExecutor
             actualRangeCount,
             parallelOptions,
             rangeIndex =>
-            {
+            { // Keep the callback's work scoped to the current invocation.
                 int start =
                     rangeIndex *
                     rangeSize;
@@ -139,5 +139,5 @@ public static class EvaluationExecutor
 
                 action(start, end);
             });
-    }
+    } // Return control to the caller after ForCandidates completes.
 } // End the scope of the members that make up EvaluationExecutor.

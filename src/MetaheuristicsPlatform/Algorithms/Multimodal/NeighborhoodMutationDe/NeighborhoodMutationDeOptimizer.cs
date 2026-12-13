@@ -13,7 +13,7 @@ public sealed class NeighborhoodMutationDeOptimizer :
 { // Keep the implementation and owned state for NeighborhoodMutationDeOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
-        new()
+        new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.NeighborhoodMutationDe,
             Name = "Neighborhood-Mutation Differential Evolution",
@@ -24,7 +24,7 @@ public sealed class NeighborhoodMutationDeOptimizer :
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References = // Associate the descriptor with its existing scientific reference records.
-                new[]
+                new[] // Build the sequence from the typed elements supplied below.
                 { // List the values in the order expected by the receiving operation.
                     NeighborhoodMutationDeOptimizerReferences.Primary
                 } // Keep the array entries together as one ordered input.
@@ -59,7 +59,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
 
         for (int generation = 0; // Index this pass using the configured generation limit as its boundary.
              generation < parameters.MaximumGenerations;
-             generation++)
+             generation++) // Advance the current generation index after accounting for the current item.
         { // Process the current item selected by the generation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
@@ -74,7 +74,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                         i,
                         Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                             3,
-                            parameters.NeighborhoodSize));
+                            parameters.NeighborhoodSize)); // Use the configured neighborhood size for this operation.
 
                 double[] trialPosition =
                     NeighborhoodMutation(
@@ -101,12 +101,12 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
             population = next; // Update the parent population for the current search step.
         } // Finish the current indexed update before advancing generation.
 
-        return new MultimodalOptimizationResult(
+        return new MultimodalOptimizationResult( // Package this path's result using MultimodalOptimizationResult.
             MultimodalToolkit.ExtractDistinctOptima(
                 population, // Pass the parent population to ExtractDistinctOptima.
                 problem.Sense, // Carry the problem's minimize or maximize direction into this operation.
-                parameters.NicheRadius,
-                parameters.MaximumOptima),
+                parameters.NicheRadius, // Use the configured niche radius for this operation.
+                parameters.MaximumOptima), // Use the configured maximum optima for this operation.
             evaluations, // Pass the objective-evaluation count to MultimodalOptimizationResult.
             parameters.MaximumGenerations, // Pass the configured generation limit to MultimodalOptimizationResult.
             seed); // Pass the seed controlling the stochastic sequence to MultimodalOptimizationResult.
@@ -119,14 +119,14 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         IContinuousMultimodalOptimizationProblem problem,
         IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         NeighborhoodMutationDeParameters parameters)
-    {
+    { // Prepare the local state needed to produce the result of NeighborhoodMutation.
         return MultimodalToolkit.DifferentialTrial(
             population, // Provide the population from which this generation reads or selects candidates.
             targetIndex, // Pass the target candidate index to DifferentialTrial.
             neighborhood,
             problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
             random, // Pass the caller's random stream to DifferentialTrial.
-            parameters.DifferentialWeight,
-            parameters.CrossoverProbability);
-    }
+            parameters.DifferentialWeight, // Use the configured differential weight for this operation.
+            parameters.CrossoverProbability); // Use the configured crossover probability for this operation.
+    } // End NeighborhoodMutation after resolving its result or failure path.
 } // End the scope of the members that make up NeighborhoodMutationDeOptimizer.

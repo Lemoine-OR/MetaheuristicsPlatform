@@ -66,7 +66,7 @@ public sealed class DeExternalArchive :
     public void Add( // Registers a vector with the bounded archive.
         ReadOnlySpan<double> vector, // Coordinates to retain for future mutation.
         IRandomSource random) // Run-owned source available for archive replacement.
-    {
+    { // Limit intermediate state for Add to the current operation.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         if (vector.Length != Dimension)
@@ -85,7 +85,7 @@ public sealed class DeExternalArchive :
             return;
         }
 
-        int removedIndex =
+        int removedIndex = // Record the removed index for later lookup or update.
             random.NextInt32( // Select an integer index using the supplied random stream and bounds.
                 Capacity + 1);
 
@@ -97,7 +97,7 @@ public sealed class DeExternalArchive :
 
         vector.CopyTo(
             GetSlot(removedIndex));
-    }
+    } // Return control to the caller after Add completes.
 
     /// <summary>
     /// Zero-allocation indexed read access used by archive-aware DE mutation.
@@ -121,7 +121,7 @@ public sealed class DeExternalArchive :
     public void TrimToCount(
         int maxCount,
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-    {
+    { // Limit intermediate state for TrimToCount to the current operation.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         if (maxCount < 0 ||
@@ -133,11 +133,11 @@ public sealed class DeExternalArchive :
 
         while (_count > maxCount)
         { // Perform one pass while the loop condition still permits progress.
-            int removedIndex =
+            int removedIndex = // Record the removed index for later lookup or update.
                 random.NextInt32( // Select an integer index using the supplied random stream and bounds.
                     _count);
 
-            int lastIndex =
+            int lastIndex = // Record the last index for later lookup or update.
                 _count - 1;
 
             if (removedIndex != lastIndex)
@@ -149,7 +149,7 @@ public sealed class DeExternalArchive :
 
             _count--;
         } // Return to the condition before attempting another pass.
-    }
+    } // Return control to the caller after TrimToCount completes.
 
     /// <summary>Copies a sampled archive vector into caller-owned storage.</summary>
     /// <param name="random">Run-owned source used to choose an archive entry.</param>

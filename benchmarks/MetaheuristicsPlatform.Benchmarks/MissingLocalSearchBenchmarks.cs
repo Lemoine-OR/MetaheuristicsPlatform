@@ -1,7 +1,7 @@
 using BenchmarkDotNet.Attributes; // Expose benchmark lifecycle and measurement metadata to the runner.
 using MetaheuristicsPlatform.Algorithms.Neighborhood; // Bring the algorithm family under evaluation into scope.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
-using MetaheuristicsPlatform.Neighborhoods;
+using MetaheuristicsPlatform.Neighborhoods; // Use the shared neighborhood definition and candidate enumeration contracts.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 using MetaheuristicsPlatform.Trajectory.Moves; // Use the platform contracts for proposing, evaluating, and applying moves.
@@ -43,14 +43,14 @@ public class MissingLocalSearchBenchmarks // Keep the benchmark operation with t
             FineSteps, MoveOperator, LocalSearchSelectionPolicy.BestImprovement,
             moveApplicability: _bounds); // Pass the applicable variable bounds to MoveLocalSearchProcedure<int, int, int, StepEnumerator>.
         _localNeighborhoods =
-        [
+        [ // Provide the following sequence in the order expected by its consumer.
             _descent,
             new MoveLocalSearchProcedure<int, int, int, StepEnumerator>(
                 new StepNeighborhood(BasinWidth), MoveOperator,
                 LocalSearchSelectionPolicy.BestImprovement, moveApplicability: _bounds)
         ];
         _shakingNeighborhoods =
-        [
+        [ // Provide the following sequence in the order expected by its consumer.
             new BoundedShake(BasinWidth, Capacity),
             new BoundedShake(BasinWidth * 4, Capacity)
         ];
@@ -130,12 +130,12 @@ public class MissingLocalSearchBenchmarks // Keep the benchmark operation with t
         public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
 
         public double Evaluate(int solution)
-        {
+        { // Prepare the local state needed to produce the result of Evaluate.
             // The periodic term creates local optima; the distance term orders the basins.
             int phase = solution % BasinWidth;
             int distanceToBasin = Math.Min(phase, BasinWidth - phase);
             return 16 * distanceToBasin * distanceToBasin + Math.Abs(solution - target);
-        }
+        } // End Evaluate after resolving its result or failure path.
     } // End the fixture scope for MultiBasinProblem.
 
     private sealed class StepNeighborhood(int step) : IEnumeratedNeighborhood<int, int, StepEnumerator>
@@ -148,7 +148,7 @@ public class MissingLocalSearchBenchmarks // Keep the benchmark operation with t
         private int _index;
 
         public bool MoveNext(out int move)
-        {
+        { // Prepare the local state needed to produce the result of MoveNext.
             move = _index == 0 ? -step : step;
             if (_index < 2)
             {
@@ -157,7 +157,7 @@ public class MissingLocalSearchBenchmarks // Keep the benchmark operation with t
             }
 
             return false;
-        }
+        } // End MoveNext after resolving its result or failure path.
     } // End the fixture scope for StepEnumerator.
 
     private sealed class StepOperator : IReversibleMoveOperator<int, int, int>
@@ -196,7 +196,7 @@ public class MissingLocalSearchBenchmarks // Keep the benchmark operation with t
         private bool _emitted;
 
         public bool MoveNext(out int feature)
-        {
+        { // Prepare the local state needed to produce the result of MoveNext.
             feature = location;
             if (_emitted)
             {
@@ -205,6 +205,6 @@ public class MissingLocalSearchBenchmarks // Keep the benchmark operation with t
 
             _emitted = true;
             return true;
-        }
+        } // End MoveNext after resolving its result or failure path.
     } // End the fixture scope for FeatureEnumerator.
 } // End the fixture scope for MissingLocalSearchBenchmarks.

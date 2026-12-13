@@ -89,14 +89,14 @@ public sealed class ReducedVariableNeighborhoodSearchOptimizer<TSolution> :
         StoppingDecision stop = context.EvaluateStopping(); // Check whether the current evaluation counters or state require termination.
         if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
         { // Take the requested termination path before starting another search step.
-            return context.Complete(stop);
+            return context.Complete(stop); // Finalize optimization through the shared context so its accounting is retained.
         } // Keep the early return scoped to a positive stop decision.
 
         int acceptedCandidates = 0;
 
         for (int cycle = 1; cycle <= parameters.MaximumCycles; cycle++)
         { // Process the current item selected by the cycle index.
-            int neighborhoodIndex = 0;
+            int neighborhoodIndex = 0; // Record the neighborhood index for later lookup or update.
 
             while (neighborhoodIndex < _shakingNeighborhoods.Length)
             { // Perform one pass while the loop condition still permits progress.
@@ -121,8 +121,8 @@ public sealed class ReducedVariableNeighborhoodSearchOptimizer<TSolution> :
                 } // Keep the improvement update within the successful comparison branch.
                 else
                 { // Handle the complementary case after the preceding condition failed.
-                    neighborhoodIndex++;
-                }
+                    neighborhoodIndex++; // Advance the neighborhood index before processing the next candidate.
+                } // Finish the alternative path before continuing.
 
                 state = CreateState( // Update the current algorithm state for the current search step.
                     "RVNS", cycle - 1, neighborhoodIndex,
@@ -298,19 +298,19 @@ public sealed class GeneralVariableNeighborhoodSearchOptimizer<TSolution> :
         StoppingDecision stop = context.EvaluateStopping(); // Check whether the current evaluation counters or state require termination.
         if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
         { // Take the requested termination path before starting another search step.
-            return context.Complete(stop);
+            return context.Complete(stop); // Finalize optimization through the shared context so its accounting is retained.
         } // Keep the early return scoped to a positive stop decision.
 
         var vnd = new VariableNeighborhoodDescentProcedure<TSolution>(
             _localSearchNeighborhoods,
-            parameters.MaximumNeighborhoodRestarts);
+            parameters.MaximumNeighborhoodRestarts); // Use the configured maximum neighborhood restarts for this operation.
 
         int acceptedCandidates = 0;
         long acceptedLocalMoves = 0;
 
         for (int cycle = 1; cycle <= parameters.MaximumCycles; cycle++)
         { // Process the current item selected by the cycle index.
-            int neighborhoodIndex = 0;
+            int neighborhoodIndex = 0; // Record the neighborhood index for later lookup or update.
 
             while (neighborhoodIndex < _shakingNeighborhoods.Length)
             { // Perform one pass while the loop condition still permits progress.
@@ -344,9 +344,9 @@ public sealed class GeneralVariableNeighborhoodSearchOptimizer<TSolution> :
                 acceptedLocalMoves += localResult.AcceptedMoves;
 
                 if (localResult.StoppingDecision.ShouldStop)
-                {
-                    return context.Complete(localResult.StoppingDecision);
-                }
+                { // Honor the current stop decision before attempting more search work.
+                    return context.Complete(localResult.StoppingDecision); // Finalize optimization through the shared context so its accounting is retained.
+                } // Keep the termination handling within the positive stop branch.
 
                 if (problem.Sense.IsBetter(candidateFitness, currentFitness))
                 { // Enter the replacement path only for a better objective under the configured sense.
@@ -357,8 +357,8 @@ public sealed class GeneralVariableNeighborhoodSearchOptimizer<TSolution> :
                 } // Keep the improvement update within the successful comparison branch.
                 else
                 { // Handle the complementary case after the preceding condition failed.
-                    neighborhoodIndex++;
-                }
+                    neighborhoodIndex++; // Advance the neighborhood index before processing the next candidate.
+                } // Finish the alternative path before continuing.
 
                 state = CreateState( // Update the current algorithm state for the current search step.
                     "GVNS", cycle - 1, neighborhoodIndex,
@@ -520,7 +520,7 @@ public sealed class SkewedVariableNeighborhoodSearchOptimizer<TSolution> :
         StoppingDecision stop = context.EvaluateStopping(); // Check whether the current evaluation counters or state require termination.
         if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
         { // Take the requested termination path before starting another search step.
-            return context.Complete(stop);
+            return context.Complete(stop); // Finalize optimization through the shared context so its accounting is retained.
         } // Keep the early return scoped to a positive stop decision.
 
         int acceptedCandidates = 0;
@@ -529,7 +529,7 @@ public sealed class SkewedVariableNeighborhoodSearchOptimizer<TSolution> :
 
         for (int cycle = 1; cycle <= parameters.MaximumCycles; cycle++)
         { // Process the current item selected by the cycle index.
-            int neighborhoodIndex = 0;
+            int neighborhoodIndex = 0; // Record the neighborhood index for later lookup or update.
 
             while (neighborhoodIndex < _shakingNeighborhoods.Length)
             { // Perform one pass while the loop condition still permits progress.
@@ -563,9 +563,9 @@ public sealed class SkewedVariableNeighborhoodSearchOptimizer<TSolution> :
                 acceptedLocalMoves += localResult.AcceptedMoves;
 
                 if (localResult.StoppingDecision.ShouldStop)
-                {
-                    return context.Complete(localResult.StoppingDecision);
-                }
+                { // Honor the current stop decision before attempting more search work.
+                    return context.Complete(localResult.StoppingDecision); // Finalize optimization through the shared context so its accounting is retained.
+                } // Keep the termination handling within the positive stop branch.
 
                 bool accept =
                     problem.Sense.IsBetter(candidateFitness, currentFitness);
@@ -596,16 +596,16 @@ public sealed class SkewedVariableNeighborhoodSearchOptimizer<TSolution> :
                 }
 
                 if (accept)
-                {
+                { // Keep the work that requires this condition separate from its alternative.
                     current = candidate; // Update the incumbent solution for the current search step.
                     currentFitness = candidateFitness; // Update the current fitness for the current search step.
                     acceptedCandidates++;
                     neighborhoodIndex = 0;
-                }
+                } // Finish the selected case before the common continuation.
                 else
                 { // Handle the complementary case after the preceding condition failed.
-                    neighborhoodIndex++;
-                }
+                    neighborhoodIndex++; // Advance the neighborhood index before processing the next candidate.
+                } // Finish the alternative path before continuing.
 
                 state = CreateState( // Update the current algorithm state for the current search step.
                     "SVNS", cycle - 1, neighborhoodIndex,

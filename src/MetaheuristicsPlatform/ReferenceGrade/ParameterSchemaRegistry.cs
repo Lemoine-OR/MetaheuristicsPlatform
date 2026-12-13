@@ -47,7 +47,7 @@ public sealed class ParameterSchemaRegistry // Stores parameter schemas keyed by
     public void Register( // Associates an algorithm identifier with its parameter descriptors.
         string algorithmId, // The identifier associated with the algorithm.
         IEnumerable<ReferenceParameterDescriptor> descriptors) // The parameter descriptors registered for the algorithm.
-    {
+    { // Limit intermediate state for Register to the current operation.
         if (string.IsNullOrWhiteSpace(algorithmId))
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Algorithm ID must not be empty.",
@@ -67,7 +67,7 @@ public sealed class ParameterSchemaRegistry // Stores parameter schemas keyed by
         if (!_schemas.TryAdd(algorithmId.Trim(), items))
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "A parameter schema is already registered for this stable algorithm ID.");
-    }
+    } // Return control to the caller after Register completes.
 
     /// <summary>Looks up the parameter schema associated with an algorithm identifier.</summary>
     /// <param name="algorithmId">The identifier associated with the algorithm.</param>

@@ -73,11 +73,11 @@ public sealed class OptimizationContext<TSolution>
 
     /// <summary>Gets the current common state.</summary>
     public OptimizationState State => new(
-        _iteration,
-        _evaluations,
+        _iteration, // Initialize the constructed value using the current iteration index.
+        _evaluations, // Initialize the constructed value using the objective-evaluation count.
         Elapsed,
         _hasBestSolution,
-        _bestFitness,
+        _bestFitness, // Initialize the constructed value using the best objective recorded so far.
         _lastImprovementIteration,
         _lastImprovementEvaluation,
         _improvementCount,
@@ -86,7 +86,7 @@ public sealed class OptimizationContext<TSolution>
 
     /// <summary>Starts the common lifecycle.</summary>
     public void Start(object? algorithmState = null) // Starts the common lifecycle.
-    {
+    { // Limit intermediate state for Start to the current operation.
         if (_started)
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new InvalidOperationException("Optimization context has already been started.");
@@ -102,7 +102,7 @@ public sealed class OptimizationContext<TSolution>
             OptimizationEventKind.Started,
             currentFitness: null,
             algorithmData: algorithmState);
-    }
+    } // Return control to the caller after Start completes.
 
     /// <summary>
     /// Evaluates a solution, updates common counters and best-so-far state,
@@ -129,7 +129,7 @@ public sealed class OptimizationContext<TSolution>
             _lastImprovementIteration = _iteration;
             _lastImprovementEvaluation = _evaluations;
             _lastImprovementElapsed = Elapsed;
-            _improvementCount++;
+            _improvementCount++; // Advance the improvement count before processing the next candidate.
 
             Emit(
                 OptimizationCallbackEvents.BestImproved,
@@ -146,14 +146,14 @@ public sealed class OptimizationContext<TSolution>
     /// current best-so-far value.
     /// </summary>
     public bool WouldImprove(double fitness)
-    {
+    { // Prepare the local state needed to produce the result of WouldImprove.
         EnsureRunning();
 
         return !_hasBestSolution ||
             _problem.Sense.IsBetter(
                 fitness, // Pass the fitness data to IsBetter.
                 _bestFitness); // Pass the best objective recorded so far to IsBetter.
-    }
+    } // End WouldImprove after resolving its result or failure path.
 
     /// <summary>
     /// Registers a fitness value evaluated externally, without supplying a
@@ -164,7 +164,7 @@ public sealed class OptimizationContext<TSolution>
     public void RegisterExternalEvaluation(
         double fitness,
         object? algorithmData = null)
-    {
+    { // Limit intermediate state for RegisterExternalEvaluation to the current operation.
         EnsureRunning();
 
         if (WouldImprove(fitness))
@@ -180,7 +180,7 @@ public sealed class OptimizationContext<TSolution>
             OptimizationEventKind.EvaluationCompleted,
             fitness, // Pass the fitness data to Emit.
             algorithmData);
-    }
+    } // Return control to the caller after RegisterExternalEvaluation completes.
 
     /// <summary>
     /// Registers a candidate and its externally computed fitness.
@@ -190,7 +190,7 @@ public sealed class OptimizationContext<TSolution>
         TSolution solution,
         double fitness,
         object? algorithmData = null)
-    {
+    { // Limit intermediate state for RegisterExternalEvaluation to the current operation.
         EnsureRunning();
 
         _evaluations++;
@@ -216,7 +216,7 @@ public sealed class OptimizationContext<TSolution>
                 _evaluations;
             _lastImprovementElapsed =
                 Elapsed;
-            _improvementCount++;
+            _improvementCount++; // Advance the improvement count before processing the next candidate.
 
             Emit(
                 OptimizationCallbackEvents.BestImproved,
@@ -224,7 +224,7 @@ public sealed class OptimizationContext<TSolution>
                 fitness, // Pass the fitness data to Emit.
                 algorithmData);
         } // Keep the improvement update within the successful comparison branch.
-    }
+    } // Return control to the caller after RegisterExternalEvaluation completes.
     /// <summary>
     /// Registers an externally evaluated candidate whose solution object is already
     /// an owned immutable snapshot for this optimization context. No second clone
@@ -234,7 +234,7 @@ public sealed class OptimizationContext<TSolution>
         TSolution ownedSnapshot,
         double fitness,
         object? algorithmData = null)
-    {
+    { // Limit intermediate state for RegisterOwnedExternalEvaluationSnapshot to the current operation.
         EnsureRunning();
 
         _evaluations++;
@@ -259,7 +259,7 @@ public sealed class OptimizationContext<TSolution>
                 _evaluations;
             _lastImprovementElapsed =
                 Elapsed;
-            _improvementCount++;
+            _improvementCount++; // Advance the improvement count before processing the next candidate.
 
             Emit(
                 OptimizationCallbackEvents.BestImproved,
@@ -267,7 +267,7 @@ public sealed class OptimizationContext<TSolution>
                 fitness, // Pass the fitness data to Emit.
                 algorithmData);
         } // Keep the improvement update within the successful comparison branch.
-    }
+    } // Return control to the caller after RegisterOwnedExternalEvaluationSnapshot completes.
     /// <summary>
     /// Registers an externally computed candidate objective as a probe evaluation without
     /// promoting the candidate to best-so-far. This supports best-candidate selection
@@ -277,7 +277,7 @@ public sealed class OptimizationContext<TSolution>
     public long RegisterExternalProbeEvaluation(
         double fitness,
         object? algorithmData = null)
-    {
+    { // Prepare the local state needed to produce the result of RegisterExternalProbeEvaluation.
         EnsureRunning();
 
         _evaluations++;
@@ -289,7 +289,7 @@ public sealed class OptimizationContext<TSolution>
             algorithmData);
 
         return _evaluations; // Return the objective-evaluation count to the caller.
-    }
+    } // End RegisterExternalProbeEvaluation after resolving its result or failure path.
 
     /// <summary>
     /// Promotes a previously registered probe evaluation to best-so-far without counting a
@@ -300,7 +300,7 @@ public sealed class OptimizationContext<TSolution>
         double fitness,
         long evaluationIndex,
         object? algorithmData = null)
-    {
+    { // Limit intermediate state for PromoteOwnedExternalProbeSnapshot to the current operation.
         EnsureRunning();
 
         if (evaluationIndex <= 0 || evaluationIndex > _evaluations)
@@ -320,14 +320,14 @@ public sealed class OptimizationContext<TSolution>
         _lastImprovementIteration = _iteration;
         _lastImprovementEvaluation = evaluationIndex;
         _lastImprovementElapsed = Elapsed;
-        _improvementCount++;
+        _improvementCount++; // Advance the improvement count before processing the next candidate.
 
         Emit(
             OptimizationCallbackEvents.BestImproved,
             OptimizationEventKind.BestImproved,
             fitness, // Pass the fitness data to Emit.
             algorithmData);
-    }
+    } // Return control to the caller after PromoteOwnedExternalProbeSnapshot completes.
     /// <summary>Marks one algorithm iteration as completed.</summary>
     public void CompleteIteration(double? currentFitness = null, object? algorithmState = null) // Marks one algorithm iteration as completed.
     { // Resolve the final state and accounting for this operation.
@@ -398,7 +398,7 @@ public sealed class OptimizationContext<TSolution>
             _bestFitness, // Pass the best objective recorded so far to Emit.
             algorithmData);
 
-        return new OptimizationResult<TSolution>
+        return new OptimizationResult<TSolution> // Package this path's result using OptimizationResult<TSolution>.
         { // Supply the configuration values before the constructed object is used.
             Algorithm = _descriptor,
             BestSolution = _bestSolution,
@@ -422,7 +422,7 @@ public sealed class OptimizationContext<TSolution>
         OptimizationEventKind kind,
         double? currentFitness,
         object? algorithmData)
-    {
+    { // Limit intermediate state for Emit to the current operation.
         if (_callback is null ||
             (_options.CallbackEvents & requiredFlag) == 0 ||
             (_callback.Events & requiredFlag) == 0)
@@ -434,17 +434,17 @@ public sealed class OptimizationContext<TSolution>
             kind,
             State,
             _hasBestSolution ? _bestSolution : default,
-            currentFitness,
+            currentFitness, // Initialize the constructed value using the current fitness.
             algorithmData);
 
         _callback.OnEvent(in optimizationEvent);
-    }
+    } // Return control to the caller after Emit completes.
 
     private TimeSpan Elapsed =>
         _clockRunning ? Stopwatch.GetElapsedTime(_clockTicks) : Stopwatch.GetElapsedTime(0, _clockTicks);
 
     private void EnsureRunning()
-    {
+    { // Limit intermediate state for EnsureRunning to the current operation.
         if (!_started)
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new InvalidOperationException("Optimization context has not been started.");
@@ -454,5 +454,5 @@ public sealed class OptimizationContext<TSolution>
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new InvalidOperationException("Optimization context has already been completed.");
         } // Continue into the operation only when the guard permits it.
-    }
+    } // Return control to the caller after EnsureRunning completes.
 } // End the scope of the members that make up OptimizationContext.

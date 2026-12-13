@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate
 public class VectorNichePsoOptimizerBenchmarks // Keep the benchmark operation with the reusable inputs that define its workload.
 { // Keep scenario setup and checks for VectorNichePsoOptimizerBenchmarks together.
     private readonly ContinuousMultimodalOptimizationProblem _problem =
-        new(
+        new( // Construct the value that holds the problem definition.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 4, // Size this bounded fixture to the required number of coordinates.
                 -1.0, // Apply the same lower endpoint to every decision coordinate.

@@ -9,12 +9,12 @@ namespace MetaheuristicsPlatform.Algorithms.ScatterSearch;
 /// from the updated RefSet.
 /// </summary>
 public enum ScatterSearchReferenceSetRefreshMode
-{
+{ // Group the supported values of ScatterSearchReferenceSetRefreshMode.
     /// <summary>Uses a snapshot of the reference set for an entire round.</summary>
     RoundSnapshot = 0, // Uses a snapshot of the reference set for an entire round.
     /// <summary>Makes reference-set changes visible to subsequent selections immediately.</summary>
     DynamicImmediate = 1 // Makes reference-set changes visible to subsequent selections immediately.
-}
+} // Close the set of named values used by this enumeration.
 
 /// <summary>
 /// Optional advanced RefSet rebuilding method invoked after a complete stable
@@ -160,9 +160,9 @@ public sealed class TwoTierScatterSearchReferenceSetUpdateMethod<TSolution> :
                     referenceSet,
                     candidate.Solution,
                     distance) < MinimumQualityDistance) // Use the computed distance as an input to the comparison.
-            {
+            { // Apply the case selected by the size of the inputs or current state.
                 continue;
-            }
+            } // Finish processing the size-dependent case.
 
             referenceSet.Add(
                 ClonePoint(
@@ -182,7 +182,7 @@ public sealed class TwoTierScatterSearchReferenceSetUpdateMethod<TSolution> :
         while (referenceSet.Count < referenceSetSize)
         { // Perform one pass while the loop condition still permits progress.
             ScatterSearchReferencePoint<TSolution>? selected = null;
-            double selectedDistance = double.NegativeInfinity;
+            double selectedDistance = double.NegativeInfinity; // Retain the selected distance for the comparison or update below.
 
             foreach (ScatterSearchReferencePoint<TSolution> candidate in remaining)
             { // Handle the current candidate from the input sequence.
@@ -194,17 +194,17 @@ public sealed class TwoTierScatterSearchReferenceSetUpdateMethod<TSolution> :
                     continue;
                 }
 
-                double minimumDistance =
+                double minimumDistance = // Retain the minimum distance for the comparison or update below.
                     MinimumDistance(
                         referenceSet,
                         candidate.Solution,
                         distance); // Use the computed distance as an input to the comparison.
 
                 if (minimumDistance > selectedDistance)
-                {
+                { // Keep the work that requires this condition separate from its alternative.
                     selectedDistance = minimumDistance;
                     selected = candidate;
-                }
+                } // Finish the selected case before the common continuation.
                 else if (minimumDistance == selectedDistance &&
                          selected is not null &&
                          sense.IsBetter(
@@ -262,14 +262,14 @@ public sealed class TwoTierScatterSearchReferenceSetUpdateMethod<TSolution> :
                 candidate.Solution,
                 distance)) // Pass the computed distance to IsDuplicate.
         {
-            return false;
+            return false; // Report that this attempt could not produce a usable result.
         }
 
-        int worstQualityIndex = 0;
+        int worstQualityIndex = 0; // Record the worst quality index for later lookup or update.
 
         for (int i = 1; i < QualityTierSize; i++)
         { // Process the current item selected by the i index.
-            if (sense.IsBetter(
+            if (sense.IsBetter( // Use the optimization direction to decide whether the proposed value improves the reference.
                     referenceSet[worstQualityIndex].Objective,
                     referenceSet[i].Objective))
             { // Enter the replacement path only for a better objective under the configured sense.
@@ -277,7 +277,7 @@ public sealed class TwoTierScatterSearchReferenceSetUpdateMethod<TSolution> :
             } // Keep the improvement update within the successful comparison branch.
         } // Finish the current indexed update before advancing i.
 
-        if (sense.IsBetter(
+        if (sense.IsBetter( // Use the optimization direction to decide whether the proposed value improves the reference.
                 candidate.Objective,
                 referenceSet[worstQualityIndex].Objective) &&
             MeetsQualityDistanceAfterReplacement(
@@ -292,10 +292,10 @@ public sealed class TwoTierScatterSearchReferenceSetUpdateMethod<TSolution> :
                     solutionCloner, // Pass the solution snapshot policy to ClonePoint.
                     isNew: true);
 
-            return true;
+            return true; // Report that the attempted operation succeeded.
         } // Keep the improvement update within the successful comparison branch.
 
-        int leastDiverseIndex = QualityTierSize;
+        int leastDiverseIndex = QualityTierSize; // Record the least diverse index for later lookup or update.
         double leastDiversity =
             MinimumDistanceExcluding(
                 referenceSet,
@@ -327,7 +327,7 @@ public sealed class TwoTierScatterSearchReferenceSetUpdateMethod<TSolution> :
                 distance); // Use the computed distance as an input to the comparison.
 
         if (candidateDiversity <= leastDiversity)
-            return false;
+            return false; // Report that this attempt could not produce a usable result.
 
         referenceSet[leastDiverseIndex] =
             ClonePoint(
@@ -335,7 +335,7 @@ public sealed class TwoTierScatterSearchReferenceSetUpdateMethod<TSolution> :
                 solutionCloner, // Pass the solution snapshot policy to ClonePoint.
                 isNew: true);
 
-        return true;
+        return true; // Report that the attempted operation succeeded.
     } // Return the outcome after resolving the method's success and failure paths.
 
     private bool MeetsQualityDistanceAfterReplacement(
@@ -343,7 +343,7 @@ public sealed class TwoTierScatterSearchReferenceSetUpdateMethod<TSolution> :
         int replacedIndex,
         TSolution candidate,
         IScatterSearchDistance<TSolution> distance)
-    {
+    { // Prepare the local state needed to produce the result of MeetsQualityDistanceAfterReplacement.
         if (MinimumQualityDistance == 0.0 ||
             QualityTierSize == 1)
         {
@@ -368,13 +368,13 @@ public sealed class TwoTierScatterSearchReferenceSetUpdateMethod<TSolution> :
         } // Finish the current indexed update before advancing i.
 
         return minimum >= MinimumQualityDistance;
-    }
+    } // End MeetsQualityDistanceAfterReplacement after resolving its result or failure path.
 
     private bool IsDuplicate(
         IList<ScatterSearchReferencePoint<TSolution>> referenceSet,
         TSolution candidate,
         IScatterSearchDistance<TSolution> distance)
-    {
+    { // Prepare the local state needed to produce the result of IsDuplicate.
         foreach (ScatterSearchReferencePoint<TSolution> member in referenceSet)
         { // Handle the current member from the input sequence.
             if (CheckedDistance(
@@ -382,18 +382,18 @@ public sealed class TwoTierScatterSearchReferenceSetUpdateMethod<TSolution> :
                     candidate, // Use the candidate solution as an input to the comparison.
                     distance) <= DuplicateDistanceTolerance) // Use the computed distance as an input to the comparison.
             {
-                return true;
+                return true; // Report that the tested condition holds on this path.
             }
         } // Finish the current member before advancing the sequence.
 
-        return false;
-    }
+        return false; // Report that the tested condition fails on this path.
+    } // End IsDuplicate after resolving its result or failure path.
 
     private static double MinimumDistance(
         IList<ScatterSearchReferencePoint<TSolution>> referenceSet,
         TSolution candidate,
         IScatterSearchDistance<TSolution> distance)
-    {
+    { // Prepare the local state needed to produce the result of MinimumDistance.
         double minimum = double.PositiveInfinity;
 
         foreach (ScatterSearchReferencePoint<TSolution> member in referenceSet)
@@ -409,14 +409,14 @@ public sealed class TwoTierScatterSearchReferenceSetUpdateMethod<TSolution> :
         } // Finish the current member before advancing the sequence.
 
         return minimum;
-    }
+    } // End MinimumDistance after resolving its result or failure path.
 
     private static double MinimumDistanceExcluding(
         IList<ScatterSearchReferencePoint<TSolution>> referenceSet,
         int excludedIndex,
         TSolution candidate,
         IScatterSearchDistance<TSolution> distance)
-    {
+    { // Prepare the local state needed to produce the result of MinimumDistanceExcluding.
         double minimum = double.PositiveInfinity;
 
         for (int i = 0; i < referenceSet.Count; i++)
@@ -435,13 +435,13 @@ public sealed class TwoTierScatterSearchReferenceSetUpdateMethod<TSolution> :
         } // Finish the current indexed update before advancing i.
 
         return minimum;
-    }
+    } // End MinimumDistanceExcluding after resolving its result or failure path.
 
     private static double CheckedDistance(
         TSolution left,
         TSolution right,
         IScatterSearchDistance<TSolution> distance)
-    {
+    { // Prepare the local state needed to produce the result of CheckedDistance.
         double value =
             distance.Distance(
                 in left,
@@ -455,7 +455,7 @@ public sealed class TwoTierScatterSearchReferenceSetUpdateMethod<TSolution> :
         } // Keep the validation failure inside the guard condition.
 
         return value;
-    }
+    } // End CheckedDistance after resolving its result or failure path.
 
     private static ScatterSearchReferencePoint<TSolution> ClonePoint(
         ScatterSearchReferencePoint<TSolution> point,
@@ -470,7 +470,7 @@ public sealed class TwoTierScatterSearchReferenceSetUpdateMethod<TSolution> :
         double left,
         double right,
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
-    {
+    { // Prepare the local state needed to produce the result of CompareObjectives.
         if (sense.IsBetter(left, right))
             return -1;
 
@@ -478,7 +478,7 @@ public sealed class TwoTierScatterSearchReferenceSetUpdateMethod<TSolution> :
             return 1;
 
         return 0;
-    }
+    } // End CompareObjectives after resolving its result or failure path.
 } // End the scope of the members that make up TwoTierScatterSearchReferenceSetUpdateMethod.
 
 /// <summary>
@@ -547,15 +547,15 @@ public sealed class MaxMinScatterSearchReferenceSetRebuildingMethod<TSolution> :
                     point => point,
                     Comparer<ScatterSearchReferencePoint<TSolution>>.Create(
                         (left, right) =>
-                        {
-                            if (sense.IsBetter(
+                        { // Keep the callback's work scoped to the current invocation.
+                            if (sense.IsBetter( // Use the optimization direction to decide whether the proposed value improves the reference.
                                     left.Objective,
                                     right.Objective))
                             { // Enter the replacement path only for a better objective under the configured sense.
                                 return -1;
                             } // Keep the improvement update within the successful comparison branch.
 
-                            if (sense.IsBetter(
+                            if (sense.IsBetter( // Use the optimization direction to decide whether the proposed value improves the reference.
                                     right.Objective,
                                     left.Objective))
                             { // Enter the replacement path only for a better objective under the configured sense.
@@ -583,7 +583,7 @@ public sealed class MaxMinScatterSearchReferenceSetRebuildingMethod<TSolution> :
         while (rebuilt.Count < targetSize)
         { // Perform one pass while the loop condition still permits progress.
             ScatterSearchReferencePoint<TSolution>? selected = null;
-            double selectedDistance = double.NegativeInfinity;
+            double selectedDistance = double.NegativeInfinity; // Retain the selected distance for the comparison or update below.
 
             foreach (ScatterSearchReferencePoint<TSolution> candidate in remaining)
             { // Handle the current candidate from the input sequence.
@@ -595,17 +595,17 @@ public sealed class MaxMinScatterSearchReferenceSetRebuildingMethod<TSolution> :
                     continue;
                 }
 
-                double minimumDistance =
+                double minimumDistance = // Retain the minimum distance for the comparison or update below.
                     MinimumDistance(
                         rebuilt,
                         candidate.Solution,
                         distance); // Use the computed distance as an input to the comparison.
 
                 if (minimumDistance > selectedDistance)
-                {
+                { // Keep the work that requires this condition separate from its alternative.
                     selectedDistance = minimumDistance;
                     selected = candidate;
-                }
+                } // Finish the selected case before the common continuation.
                 else if (minimumDistance == selectedDistance &&
                          selected is not null &&
                          sense.IsBetter(
@@ -617,7 +617,7 @@ public sealed class MaxMinScatterSearchReferenceSetRebuildingMethod<TSolution> :
             } // Finish the current candidate before advancing the sequence.
 
             if (selected is null)
-                return false;
+                return false; // Report that this attempt could not produce a usable result.
 
             rebuilt.Add(
                 new ScatterSearchReferencePoint<TSolution>(
@@ -633,14 +633,14 @@ public sealed class MaxMinScatterSearchReferenceSetRebuildingMethod<TSolution> :
         foreach (ScatterSearchReferencePoint<TSolution> point in rebuilt)
             referenceSet.Add(point);
 
-        return true;
+        return true; // Report that the attempted operation succeeded.
     } // Return the outcome after resolving the method's success and failure paths.
 
     private bool IsDuplicate(
         IReadOnlyList<ScatterSearchReferencePoint<TSolution>> referenceSet,
         TSolution candidate,
         IScatterSearchDistance<TSolution> distance)
-    {
+    { // Prepare the local state needed to produce the result of IsDuplicate.
         foreach (ScatterSearchReferencePoint<TSolution> member in referenceSet)
         { // Handle the current member from the input sequence.
             if (CheckedDistance(
@@ -648,18 +648,18 @@ public sealed class MaxMinScatterSearchReferenceSetRebuildingMethod<TSolution> :
                     candidate, // Use the candidate solution as an input to the comparison.
                     distance) <= DuplicateDistanceTolerance) // Use the computed distance as an input to the comparison.
             {
-                return true;
+                return true; // Report that the tested condition holds on this path.
             }
         } // Finish the current member before advancing the sequence.
 
-        return false;
-    }
+        return false; // Report that the tested condition fails on this path.
+    } // End IsDuplicate after resolving its result or failure path.
 
     private static double MinimumDistance(
         IReadOnlyList<ScatterSearchReferencePoint<TSolution>> referenceSet,
         TSolution candidate,
         IScatterSearchDistance<TSolution> distance)
-    {
+    { // Prepare the local state needed to produce the result of MinimumDistance.
         double minimum = double.PositiveInfinity;
 
         foreach (ScatterSearchReferencePoint<TSolution> member in referenceSet)
@@ -675,13 +675,13 @@ public sealed class MaxMinScatterSearchReferenceSetRebuildingMethod<TSolution> :
         } // Finish the current member before advancing the sequence.
 
         return minimum;
-    }
+    } // End MinimumDistance after resolving its result or failure path.
 
     private static double CheckedDistance(
         TSolution left,
         TSolution right,
         IScatterSearchDistance<TSolution> distance)
-    {
+    { // Prepare the local state needed to produce the result of CheckedDistance.
         double value =
             distance.Distance(
                 in left,
@@ -695,7 +695,7 @@ public sealed class MaxMinScatterSearchReferenceSetRebuildingMethod<TSolution> :
         } // Keep the validation failure inside the guard condition.
 
         return value;
-    }
+    } // End CheckedDistance after resolving its result or failure path.
 } // End the scope of the members that make up MaxMinScatterSearchReferenceSetRebuildingMethod.
 
 /// <summary>
@@ -720,7 +720,7 @@ public sealed class GloverScatterSearchSubsetGenerationMethod<TSolution> :
     /// <returns>The subsets selected for combination.</returns>
     public IReadOnlyList<ScatterSearchSubset<TSolution>> Generate( // Generates subsets from the current reference set.
         IReadOnlyList<ScatterSearchReferencePoint<TSolution>> referenceSet) // Reference set used or updated by the operation.
-    {
+    { // Prepare the local state needed to produce the result of Generate.
         ArgumentNullException.ThrowIfNull(referenceSet);
 
         if (referenceSet.Count < 2)
@@ -769,7 +769,7 @@ public sealed class GloverScatterSearchSubsetGenerationMethod<TSolution> :
 
         foreach (int[] pair in type1)
         { // Handle the current pair from the input sequence.
-            int bestOutside =
+            int bestOutside = // Keep the best outside available while comparing subsequent candidates.
                 FindBestOutside(
                     ranked.Length,
                     pair);
@@ -798,7 +798,7 @@ public sealed class GloverScatterSearchSubsetGenerationMethod<TSolution> :
 
         foreach (int[] triple in type2)
         { // Handle the current triple from the input sequence.
-            int bestOutside =
+            int bestOutside = // Keep the best outside available while comparing subsequent candidates.
                 FindBestOutside(
                     ranked.Length,
                     triple);
@@ -824,7 +824,7 @@ public sealed class GloverScatterSearchSubsetGenerationMethod<TSolution> :
 
         for (int size = 5; size <= ranked.Length; size++)
         { // Process the current item selected by the size index.
-            int[] bestSubset =
+            int[] bestSubset = // Keep the best subset available while comparing subsequent candidates.
                 Enumerable
                     .Range(0, size)
                     .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
@@ -837,12 +837,12 @@ public sealed class GloverScatterSearchSubsetGenerationMethod<TSolution> :
         } // Finish the current indexed update before advancing size.
 
         return result;
-    }
+    } // End Generate after resolving its result or failure path.
 
     private static bool AddUniqueRaw(
         IList<int[]> target,
         int[] subset)
-    {
+    { // Prepare the local state needed to produce the result of AddUniqueRaw.
         string key =
             string.Join(
                 ",",
@@ -861,14 +861,14 @@ public sealed class GloverScatterSearchSubsetGenerationMethod<TSolution> :
 
         target.Add(subset);
         return true;
-    }
+    } // End AddUniqueRaw after resolving its result or failure path.
 
     private static void AddIfAdmissible(
         int[] rankedIndices,
         IReadOnlyList<RankedPoint> ranked,
         ISet<string> emitted,
         ICollection<ScatterSearchSubset<TSolution>> result)
-    {
+    { // Limit intermediate state for AddIfAdmissible to the current operation.
         var members =
             rankedIndices
                 .Select(index => ranked[index].Point)
@@ -888,12 +888,12 @@ public sealed class GloverScatterSearchSubsetGenerationMethod<TSolution> :
         result.Add(
             new ScatterSearchSubset<TSolution>(
                 members));
-    }
+    } // Return control to the caller after AddIfAdmissible completes.
 
     private static int FindBestOutside(
         int count,
         IReadOnlyCollection<int> current)
-    {
+    { // Prepare the local state needed to produce the result of FindBestOutside.
         for (int i = 0; i < count; i++)
         { // Process the current item selected by the i index.
             if (!current.Contains(i))
@@ -901,13 +901,13 @@ public sealed class GloverScatterSearchSubsetGenerationMethod<TSolution> :
         } // Finish the current indexed update before advancing i.
 
         return -1;
-    }
+    } // End FindBestOutside after resolving its result or failure path.
 
     private static int CompareObjectives(
         double left,
         double right,
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
-    {
+    { // Prepare the local state needed to produce the result of CompareObjectives.
         if (sense.IsBetter(left, right))
             return -1;
 
@@ -915,7 +915,7 @@ public sealed class GloverScatterSearchSubsetGenerationMethod<TSolution> :
             return 1;
 
         return 0;
-    }
+    } // End CompareObjectives after resolving its result or failure path.
 
     private sealed record RankedPoint(
         ScatterSearchReferencePoint<TSolution> Point,

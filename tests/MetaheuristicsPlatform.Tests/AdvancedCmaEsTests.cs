@@ -59,7 +59,7 @@ public sealed class AdvancedCmaEsTests // Group the scenarios that exercise this
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             active
                 ? new ActiveCmaEsOptimizer().Optimize(
-                    CreateSphere(4),
+                    CreateSphere(4), // Use the sphere objective over four decision coordinates.
                     parameters, // Apply the method-specific configuration selected by the caller.
                     new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                     new MaxEvaluationsStoppingCriterion(7),
@@ -67,7 +67,7 @@ public sealed class AdvancedCmaEsTests // Group the scenarios that exercise this
                     cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                         TestContext.Current.CancellationToken)
                 : new SeparableCmaEsOptimizer().Optimize(
-                    CreateSphere(4),
+                    CreateSphere(4), // Use the sphere objective over four decision coordinates.
                     parameters, // Apply the method-specific configuration selected by the caller.
                     new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                     new MaxEvaluationsStoppingCriterion(7),
@@ -186,7 +186,7 @@ public sealed class AdvancedCmaEsTests // Group the scenarios that exercise this
 
     private static OptimizationResult<double[]> RunSeparable() =>
         new SeparableCmaEsOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
-            CreateSphere(5),
+            CreateSphere(5), // Use the sphere objective over five decision coordinates.
             new CmaEsParameters
             { // Supply the configuration values before the constructed object is used.
                 PopulationSize = 10, // Fix the initial population size for this scenario.
@@ -222,7 +222,7 @@ public sealed class AdvancedCmaEsTests // Group the scenarios that exercise this
 
     private static double Sphere( // Define the sum-of-squares objective used to exercise this optimizer.
         ReadOnlySpan<double> x) // Read the candidate coordinates without copying them for the sphere objective.
-    {
+    { // Prepare the local state needed to produce the result of Sphere.
         double sum = 0.0; // Start the coordinate sum from its additive identity.
 
         for (int i = 0; i < x.Length; i++) // Visit each element of x in index order.
@@ -231,11 +231,11 @@ public sealed class AdvancedCmaEsTests // Group the scenarios that exercise this
         } // Finish the current indexed update before advancing i.
 
         return sum; // Return the contributions accumulated over the input coordinates.
-    }
+    } // End Sphere after resolving its result or failure path.
 
     private static double RotatedLikeQuadratic(
         ReadOnlySpan<double> x)
-    {
+    { // Prepare the local state needed to produce the result of RotatedLikeQuadratic.
         double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
         for (int i = 0; i < x.Length; i++) // Visit each element of x in index order.
@@ -253,7 +253,7 @@ public sealed class AdvancedCmaEsTests // Group the scenarios that exercise this
         } // Finish the current indexed update before advancing i.
 
         return sum; // Return the running sum to the caller.
-    }
+    } // End RotatedLikeQuadratic after resolving its result or failure path.
 
     private sealed class NeverStoppingCriterion : // Provide a fixture policy that leaves termination to the other configured limits.
         IStoppingCriterion

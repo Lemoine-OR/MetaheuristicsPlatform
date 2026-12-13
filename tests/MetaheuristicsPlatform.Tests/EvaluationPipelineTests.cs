@@ -24,7 +24,7 @@ public sealed class EvaluationPipelineTests // Group the scenarios that exercise
                 repair:
                     new DelegateSolutionRepair<MutableSolution>(
                         static (solution, _) =>
-                        {
+                        { // Keep the callback's work scoped to the current invocation.
                             if (solution.Value >= 0)
                             {
                                 return false;
@@ -125,7 +125,7 @@ public sealed class EvaluationPipelineTests // Group the scenarios that exercise
             improver:
                 new DelegateSolutionImprover<MutableSolution>(
                     static (solution, _) =>
-                    {
+                    { // Keep the callback's work scoped to the current invocation.
                         solution.Value /= 2;
                         return true;
                     }),
@@ -139,7 +139,7 @@ public sealed class EvaluationPipelineTests // Group the scenarios that exercise
                             MutableSolution solution,
                             ref int candidate,
                             CancellationToken _) => // Receive the cancellation signal owned by the caller.
-                        {
+                        { // Keep the callback's work scoped to the current invocation.
                             candidate = // Update the candidate solution for the current search step.
                                 solution.Value;
                         })

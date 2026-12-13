@@ -111,7 +111,7 @@ public static class DeDistinctIndexSampler
         IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         int populationSize, // Use the number of active candidates rather than the allocated population capacity.
         int excluded)
-    {
+    { // Prepare the local state needed to produce the result of NextDifferent.
         int candidate;
 
         do
@@ -123,5 +123,5 @@ public static class DeDistinctIndexSampler
         while (candidate == excluded);
 
         return candidate; // Return the candidate solution to the caller.
-    }
+    } // End NextDifferent after resolving its result or failure path.
 } // End the scope of the members that make up DeDistinctIndexSampler.

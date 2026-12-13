@@ -22,7 +22,7 @@ public sealed class EvaluationPipelineProblemAdapterTests // Group the scenarios
                 improver:
                     new DelegateSolutionImprover<MutableSolution>(
                         static (solution, _) =>
-                        {
+                        { // Keep the callback's work scoped to the current invocation.
                             solution.Value = 1;
                             return true;
                         }),
@@ -62,7 +62,7 @@ public sealed class EvaluationPipelineProblemAdapterTests // Group the scenarios
                             MutableSolution solution,
                             ref int candidate,
                             CancellationToken _) => // Receive the cancellation signal owned by the caller.
-                        {
+                        { // Keep the callback's work scoped to the current invocation.
                             candidate = // Update the candidate solution for the current search step.
                                 solution.Value;
                         }));

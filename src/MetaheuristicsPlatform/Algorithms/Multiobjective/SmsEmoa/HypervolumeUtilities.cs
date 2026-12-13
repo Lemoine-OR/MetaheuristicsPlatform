@@ -7,17 +7,17 @@ internal static class HypervolumeUtilities
         IReadOnlyList<MoCandidate> front,
         int index,
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
-    {
+    { // Prepare the local state needed to produce the result of Contribution.
         double total = Hypervolume(front, senses); // Compute the running sum once for the operations that follow.
         List<MoCandidate> reduced = new(front.Count - 1);
         for (int i = 0; i < front.Count; i++)
             if (i != index) reduced.Add(front[i]);
         return Math.Max(0.0, total - Hypervolume(reduced, senses));
-    }
+    } // End Contribution after resolving its result or failure path.
     private static double Hypervolume(
         IReadOnlyList<MoCandidate> points,
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
-    {
+    { // Prepare the local state needed to produce the result of Hypervolume.
         if (points.Count == 0) return 0.0;
         int dimensions = senses.Count;
         double[][] normalized = new double[points.Count][];
@@ -41,9 +41,9 @@ internal static class HypervolumeUtilities
             reference[objective] = max + Math.Max(1e-9, 0.1 * Math.Max(max - min, 1e-9));
         } // Finish the current indexed update before advancing objective.
         return Recursive(normalized, reference, dimensions);
-    }
+    } // End Hypervolume after resolving its result or failure path.
     private static double Recursive(double[][] points, double[] reference, int dimensions)
-    {
+    { // Prepare the local state needed to produce the result of Recursive.
         if (points.Length == 0) return 0.0;
         if (dimensions == 1)
         {
@@ -72,5 +72,5 @@ internal static class HypervolumeUtilities
             }
         } // Finish the current indexed update before advancing i.
         return volume;
-    }
+    } // End Recursive after resolving its result or failure path.
 } // End the scope of the members that make up HypervolumeUtilities.

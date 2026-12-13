@@ -14,13 +14,13 @@ public sealed class GreyWolfOptimizer :
 { // Keep the implementation and owned state for GreyWolfOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
-        new()
+        new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.GreyWolfOptimizer,
             Name = "Grey Wolf Optimizer",
             Acronym = "GWO",
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
-            Families = MetaheuristicFamily.SwarmIntelligence,
+            Families = MetaheuristicFamily.SwarmIntelligence, // Classify the implementation as a swarm intelligence method.
             Mechanisms = MetaheuristicMechanism.Swarm,
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
@@ -91,7 +91,7 @@ public sealed class GreyWolfOptimizer :
         } // Finish the current indexed update before advancing i.
 
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
-            new OptimizationContext<double[]>(
+            new OptimizationContext<double[]>( // Create shared evaluation, stopping, and progress accounting for continuous vectors.
                 Descriptor,
                 problem, // Pass the problem definition to OptimizationContext<double[]>.
                 solutionCloner, // Pass the solution snapshot policy to OptimizationContext<double[]>.
@@ -134,7 +134,7 @@ public sealed class GreyWolfOptimizer :
 
         for (int iteration = 1; // Index this pass using the configured iteration limit as its boundary.
              iteration <= parameters.MaximumIterations;
-             iteration++)
+             iteration++) // Advance the current iteration index after accounting for the current item.
         { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
@@ -251,7 +251,7 @@ public sealed class GreyWolfOptimizer :
                 context.EvaluateStopping(state); // Check the configured stopping policy against the current run snapshot.
 
             if (iterationStop.ShouldStop)
-                return context.Complete(iterationStop, state);
+                return context.Complete(iterationStop, state); // Finalize optimization through the shared context so its accounting is retained.
         } // Finish the current indexed update before advancing iteration.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
@@ -267,7 +267,7 @@ public sealed class GreyWolfOptimizer :
         double a,
         double r1,
         double r2)
-    {
+    { // Prepare the local state needed to produce the result of Encircle.
         double coefficientA =
             (2.0 * a * r1) -
             a;
@@ -283,12 +283,12 @@ public sealed class GreyWolfOptimizer :
         return
             leader -
             (coefficientA * distance);
-    }
+    } // End Encircle after resolving its result or failure path.
 
     private static int[] BestThree(
         ReadOnlySpan<double> values,
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
-    {
+    { // Prepare the local state needed to produce the result of BestThree.
         int[] order =
             Enumerable.Range(
                 0,
@@ -300,7 +300,7 @@ public sealed class GreyWolfOptimizer :
         Array.Sort(
             order,
             (left, right) =>
-            {
+            { // Keep the callback's work scoped to the current invocation.
                 if (snapshot[left] == snapshot[right])
                     return left.CompareTo(right);
 
@@ -312,19 +312,19 @@ public sealed class GreyWolfOptimizer :
             });
 
         return
-        [
+        [ // Provide the following sequence in the order expected by its consumer.
             order[0],
             order[1],
             order[2]
         ];
-    }
+    } // End BestThree after resolving its result or failure path.
 
     private static void RequireFinite(double value)
-    {
+    { // Limit intermediate state for RequireFinite to the current operation.
         if (!double.IsFinite(value)) // Guard against NaN or infinite values before subsequent numerical work.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "GWO requires finite objective values.");
         } // Keep the validation failure inside the guard condition.
-    }
+    } // Return control to the caller after RequireFinite completes.
 } // End the scope of the members that make up GreyWolfOptimizer.

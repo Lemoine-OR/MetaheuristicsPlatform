@@ -9,10 +9,10 @@ $p=Join-Path $Root $r
 if(-not(Test-Path -LiteralPath $p)){throw "Dueck acceptance validation: missing '$r'."}
 [System.IO.File]::ReadAllText($p,[System.Text.Encoding]::UTF8)
 } # Return to the caller after decoding the requested file.
-function C([string]$r,[string[]]$m){
+function C([string]$r,[string[]]$m){ # Keep the work and temporary values for C local to this helper.
 $t=Read-Utf8 $r
 foreach($x in $m){if(-not$t.Contains($x)){throw "Dueck acceptance validation: '$r' missing '$x'."}}
-}
+} # Return control to the caller after C completes.
 
 $v=(Read-Utf8 "version.json")|ConvertFrom-Json
 if([version]([string]$v.version)-lt[version]"0.34.0"){throw "Dueck acceptance validation: expected 0.34.0 or later."}

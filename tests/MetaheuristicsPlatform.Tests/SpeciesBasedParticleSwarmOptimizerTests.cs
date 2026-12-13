@@ -34,7 +34,7 @@ public sealed class SpeciesBasedPsoScientificTests // Group the scenarios that e
     public void BetterSeedClaimsNearbyParticleInsideSpeciesRadius()
     { // Set up the input and exercise the contract under test.
         double[][] positions =
-        [
+        [ // Provide the following sequence in the order expected by its consumer.
             [0.0, 0.0],
             [0.1, 0.0],
             [3.0, 3.0]
@@ -68,11 +68,11 @@ public sealed class SpeciesBasedPsoScientificTests // Group the scenarios that e
             Sphere); // Use the sum-of-squares objective with its known minimum at the origin.
 
     private static double Sphere(ReadOnlySpan<double> x) // Provide the sum-of-squares objective used by the bounded-vector fixture.
-    {
+    { // Prepare the local state needed to produce the result of Sphere.
         double sum = 0.0; // Start the coordinate sum from its additive identity.
         for (int i = 0; i < x.Length; i++) sum += x[i] * x[i]; // Accumulate one squared term per coordinate of the sphere objective.
         return sum; // Return the contributions accumulated over the input coordinates.
-    }
+    } // End Sphere after resolving its result or failure path.
 
     private sealed class NeverStoppingCriterion : IStoppingCriterion // Provide a fixture policy that leaves termination to the other configured limits.
     { // Keep scenario setup and checks for NeverStoppingCriterion together.

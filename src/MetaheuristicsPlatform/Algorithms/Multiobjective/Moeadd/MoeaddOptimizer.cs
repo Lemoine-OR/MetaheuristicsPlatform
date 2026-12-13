@@ -15,7 +15,7 @@ public sealed class MoeaddOptimizer :
 { // Keep the implementation and owned state for MoeaddOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
-        new()
+        new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = MetaheuristicAlgorithmIds.Moeadd,
             Name = "MOEA/DD",
@@ -61,7 +61,7 @@ public sealed class MoeaddOptimizer :
         double[][] references =
             ReferenceDirectionUtilities.DasDennis(
                 problem.ObjectiveCount,
-                parameters.ReferenceDivisions);
+                parameters.ReferenceDivisions); // Use the configured reference divisions for this operation.
 
         double mutationProbability =
             parameters.MutationProbability < 0
@@ -70,13 +70,13 @@ public sealed class MoeaddOptimizer :
 
         for (int generation = 0; // Index this pass using the configured generation limit as its boundary.
              generation < parameters.MaximumGenerations;
-             generation++)
+             generation++) // Advance the current generation index after accounting for the current item.
         { // Process the current item selected by the generation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             MultiobjectiveToolkit.SortFronts(
                 population, // Pass the parent population to SortFronts.
-                problem.ObjectiveSenses);
+                problem.ObjectiveSenses); // Compare each objective in the direction specified by the problem.
 
             List<MoCandidate> offspring =
                 new(parameters.PopulationSize);
@@ -100,15 +100,15 @@ public sealed class MoeaddOptimizer :
                         second.Position,
                         problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
                         random, // Pass the caller's random stream to SbxChild.
-                        parameters.CrossoverProbability,
-                        parameters.DistributionIndex);
+                        parameters.CrossoverProbability, // Use the configured crossover probability for this operation.
+                        parameters.DistributionIndex); // Use the configured distribution index for this operation.
 
                 MultiobjectiveToolkit.PolynomialMutate(
                     child,
                     problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
                     random, // Pass the caller's random stream to PolynomialMutate.
                     mutationProbability,
-                    parameters.DistributionIndex);
+                    parameters.DistributionIndex); // Use the configured distribution index for this operation.
 
                 problem.SearchSpace.Clamp(child);
 
@@ -130,11 +130,11 @@ public sealed class MoeaddOptimizer :
                     union,
                     parameters.PopulationSize, // Use the configured population size when determining the next selection.
                     references,
-                    parameters.PbiTheta,
-                    problem.ObjectiveSenses);
+                    parameters.PbiTheta, // Use the configured pbi theta for this operation.
+                    problem.ObjectiveSenses); // Compare each objective in the direction specified by the problem.
         } // Finish the current indexed update before advancing generation.
 
-        return new MultiobjectiveOptimizationResult(
+        return new MultiobjectiveOptimizationResult( // Package this path's result using MultiobjectiveOptimizationResult.
             MultiobjectiveToolkit.ResultFront(
                 population, // Pass the parent population to ResultFront.
                 problem.ObjectiveSenses),
@@ -161,10 +161,10 @@ public sealed class MoeaddOptimizer :
         foreach (List<MoCandidate> front in fronts)
         { // Handle the current front from the input sequence.
             if (selected.Count + front.Count <= size)
-            {
+            { // Apply the case selected by the size of the inputs or current state.
                 selected.AddRange(front);
                 continue;
-            }
+            } // Finish processing the size-dependent case.
 
             int needed =
                 size -
@@ -194,7 +194,7 @@ public sealed class MoeaddOptimizer :
         double theta,
         IReadOnlyList<OptimizationSense> senses, // Carry one optimization direction per objective coordinate.
         int needed)
-    {
+    { // Prepare the local state needed to produce the result of DecompositionPick.
         Dictionary<int, List<(MoCandidate Candidate, double Value)>> regions =
             new();
 
@@ -242,10 +242,10 @@ public sealed class MoeaddOptimizer :
                     regions[region];
 
                 if (list.Count == 0)
-                {
+                { // Apply the case selected by the size of the inputs or current state.
                     regions.Remove(region);
                     continue;
-                }
+                } // Finish processing the size-dependent case.
 
                 int best = // Compute the best solution retained so far once for the operations that follow.
                     Enumerable.Range(0, list.Count) // Compute the best solution retained so far using the operation and inputs below.
@@ -263,5 +263,5 @@ public sealed class MoeaddOptimizer :
         } // Return to the condition before attempting another pass.
 
         return chosen;
-    }
+    } // End DecompositionPick after resolving its result or failure path.
 } // End the scope of the members that make up MoeaddOptimizer.

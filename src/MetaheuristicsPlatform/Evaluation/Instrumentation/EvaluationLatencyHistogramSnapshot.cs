@@ -18,7 +18,7 @@ public sealed class EvaluationLatencyHistogramSnapshot
     public long TotalObservations // Total number of observations recorded by the component.
     { // Keep the property's read and write policies with its declaration.
         get
-        {
+        { // Resolve the value exposed by this property.
             long total = 0; // Initialize the running sum before accumulating contributions.
 
             for (int i = 0; i < Buckets.Count; i++)
@@ -27,7 +27,7 @@ public sealed class EvaluationLatencyHistogramSnapshot
             } // Finish the current indexed update before advancing i.
 
             return total; // Return the running sum to the caller.
-        }
+        } // Finish reading the property value.
     } // Close the access contract before the next type member.
 
     /// <summary>Resolves the time boundary associated with a histogram bucket.</summary>
@@ -42,7 +42,7 @@ public sealed class EvaluationLatencyHistogramSnapshot
         } // Continue into the operation only when the guard permits it.
 
         double upperTicks =
-            Math.Pow(
+            Math.Pow( // Apply the specified exponent to the supplied base.
                 2.0,
                 bucketIndex + 1);
 

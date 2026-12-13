@@ -88,11 +88,11 @@ public sealed class LShadeSuccessHistoryMemory
     /// <returns>Whether the slot is terminal.</returns>
     public bool IsCrossoverTerminal( // Checks whether a memory slot uses terminal crossover handling.
         int index) // Index of the entry to read.
-    {
+    { // Prepare the local state needed to produce the result of IsCrossoverTerminal.
         ValidateIndex(index);
 
         return _terminalCrossover[index];
-    }
+    } // End IsCrossoverTerminal after resolving its result or failure path.
 
     /// <summary>Reads the crossover probability associated with a stored index.</summary>
     /// <param name="index">Index of the entry to read.</param>
@@ -155,14 +155,14 @@ public sealed class LShadeSuccessHistoryMemory
     } // Finish the update before the next search step observes the resulting state.
 
     private void Advance()
-    {
+    { // Limit intermediate state for Advance to the current operation.
         Position++;
 
         if (Position == Capacity)
         {
             Position = 0;
         }
-    }
+    } // Return control to the caller after Advance completes.
 
     private void ValidateIndex(int index)
     { // Check the preconditions handled by ValidateIndex.
