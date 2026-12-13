@@ -43,7 +43,7 @@ if ($InputFile.EndsWith(
     [System.StringComparison]::OrdinalIgnoreCase)) {
 
     $nestedHelperPattern =
-        '(?s)\r?\n    private readonly struct GuidedDescentResult\s*\{.*?\r?\n    \}\r?\n\}\s*$'
+        '(?s)\r?\n    private readonly struct GuidedDescentResult\s*\{.*?\r?\n    \}[ \t]*(?://[^\r\n]*)?\r?\n\}[ \t]*(?://[^\r\n]*)?\s*$'
 
     $filtered =
         [regex]::Replace(

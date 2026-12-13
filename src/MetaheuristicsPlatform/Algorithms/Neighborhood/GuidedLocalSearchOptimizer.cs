@@ -73,7 +73,7 @@ public sealed class GuidedLocalSearchOptimizer<
 
     /// <inheritdoc />
     public MetaheuristicDescriptor Descriptor { get; } = new()
-    {
+    { // Supply the configuration values before the constructed object is used.
         Id = "guided-local-search-voudouris-tsang-1999",
         Name = "Guided Local Search - Voudouris-Tsang",
         Acronym = "GLS",
@@ -83,17 +83,17 @@ public sealed class GuidedLocalSearchOptimizer<
                      MetaheuristicMechanism.Trajectory |
                      MetaheuristicMechanism.MemoryBased,
         SearchSpaces = SearchSpaceKind.Continuous |
-                       SearchSpaceKind.Binary |
-                       SearchSpaceKind.Integer |
-                       SearchSpaceKind.Permutation |
-                       SearchSpaceKind.Combinatorial |
+                       SearchSpaceKind.Binary | // Include this representation in the descriptor's supported-space mask.
+                       SearchSpaceKind.Integer | // Include this representation in the descriptor's supported-space mask.
+                       SearchSpaceKind.Permutation | // Include this representation in the descriptor's supported-space mask.
+                       SearchSpaceKind.Combinatorial | // Include this representation in the descriptor's supported-space mask.
                        SearchSpaceKind.Mixed,
         IsStochastic = true, // Indicate that the algorithm consumes a random stream.
         References = new[]
-        {
+        { // List the values in the order expected by the receiving operation.
             GuidedLocalSearchReferences.TsangVoudouris1997,
             GuidedLocalSearchReferences.VoudourisTsang1999
-        }
+        } // Keep the array entries together as one ordered input.
     };
 
     /// <inheritdoc />
@@ -147,13 +147,13 @@ public sealed class GuidedLocalSearchOptimizer<
                 totalPenaltyIncrements,
                 currentObjective,
                 currentPenaltySum,
-                problem.Sense,
+                problem.Sense, // Carry the problem's minimize or maximize direction into this operation.
                 parameters.PenaltyWeight));
 
         if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
-        {
+        { // Take the requested termination path before starting another search step.
             return context.Complete(stop);
-        }
+        } // Keep the early return scoped to a positive stop decision.
 
         GuidedDescentResult initialDescent = Descend(
             ref current,
@@ -198,7 +198,7 @@ public sealed class GuidedLocalSearchOptimizer<
                     totalPenaltyIncrements,
                     currentObjective,
                     currentPenaltySum,
-                    problem.Sense,
+                    problem.Sense, // Carry the problem's minimize or maximize direction into this operation.
                     parameters.PenaltyWeight);
 
                 return context.Complete( // Finalize the run using the stop decision and state supplied below.
@@ -226,18 +226,18 @@ public sealed class GuidedLocalSearchOptimizer<
                 totalPenaltyIncrements,
                 currentObjective,
                 currentPenaltySum,
-                problem.Sense,
+                problem.Sense, // Carry the problem's minimize or maximize direction into this operation.
                 parameters.PenaltyWeight);
 
-            context.CompleteIteration(
+            context.CompleteIteration( // Publish the algorithm state at the completed-iteration boundary.
                 currentObjective,
                 penaltyState);
 
             stop = context.EvaluateStopping(penaltyState);
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
-            {
+            { // Take the requested termination path before starting another search step.
                 return context.Complete(stop, penaltyState);
-            }
+            } // Keep the early return scoped to a positive stop decision.
 
             GuidedDescentResult descent = Descend(
                 ref current,
@@ -269,7 +269,7 @@ public sealed class GuidedLocalSearchOptimizer<
             totalPenaltyIncrements,
             currentObjective,
             currentPenaltySum,
-            problem.Sense,
+            problem.Sense, // Carry the problem's minimize or maximize direction into this operation.
             parameters.PenaltyWeight);
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
@@ -290,7 +290,7 @@ public sealed class GuidedLocalSearchOptimizer<
         GuidedLocalSearchParameters parameters,
         OptimizationContext<TSolution> context,
         ISolutionCloner<TSolution> solutionCloner,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
     {
         int acceptedInPhase = 0;
 
@@ -332,10 +332,10 @@ public sealed class GuidedLocalSearchOptimizer<
                         context.Problem);
 
                 if (candidatePenaltySum < 0)
-                {
+                { // Stop at the input or state boundary when the preceding guard fails.
                     throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                         "A GLS penalty-delta evaluator returned a negative penalty sum.");
-                }
+                } // Continue into the operation only when the guard permits it.
 
                 var probeState = CreateState(
                     penaltyUpdates,
@@ -458,12 +458,12 @@ public sealed class GuidedLocalSearchOptimizer<
                 context.Problem.Sense,
                 parameters.PenaltyWeight);
 
-            context.CompleteIteration(
+            context.CompleteIteration( // Publish the algorithm state at the completed-iteration boundary.
                 currentObjective,
-                state);
+                state); // Publish the algorithm-specific state after completing this iteration.
 
             StoppingDecision stepStop =
-                context.EvaluateStopping(state);
+                context.EvaluateStopping(state); // Check the configured stopping policy against the current run snapshot.
             if (stepStop.ShouldStop)
             {
                 return new GuidedDescentResult(
@@ -578,10 +578,10 @@ public sealed class GuidedLocalSearchOptimizer<
                 _featureModel.GetFeatureCost(in solution, in feature);
 
             if (!double.IsFinite(cost) || cost < 0.0)
-            {
+            { // Reject values that fail the numeric validity check before further arithmetic.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "GLS feature costs must be finite and non-negative.");
-            }
+            } // Keep the validation failure inside the guard condition.
 
             penalties.TryGetValue(feature, out int penalty);
             double utility = cost / (1.0 + penalty);
@@ -604,7 +604,7 @@ public sealed class GuidedLocalSearchOptimizer<
     private static double Augment(
         double objective,
         long penaltySum,
-        OptimizationSense sense,
+        OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         double penaltyWeight)
     {
         double scaledPenalty = penaltyWeight * penaltySum;
@@ -621,7 +621,7 @@ public sealed class GuidedLocalSearchOptimizer<
         long totalPenaltyIncrements,
         double currentObjective,
         long currentPenaltySum,
-        OptimizationSense sense,
+        OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         double penaltyWeight) =>
         new(
             penaltyUpdates,
